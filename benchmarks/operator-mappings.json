@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "reference": "Oracle retained AIR supercircle algebra, continuous mode4 real-arithmetic extension; not native GPU executed output",
+  "mappings": [
+    {
+      "repository": "rdev/liquid-glass-react",
+      "revision": "ac48eab18d1f7f444ae30002d240cae29c863a21",
+      "path": "src/shader-utils.ts",
+      "blob": "e0957ff52def44d3dc31038fd1a75b6f3f4bcc27",
+      "lines": [
+        24,
+        27
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "helper",
+      "scope": "Adapted from shuding/liquid-glass; normalized helper, not whole renderer",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "shuding/liquid-glass",
+      "revision": "a2d2e847f793430e3409a52927af815a23f4d372",
+      "path": "liquid-glass.js",
+      "blob": "876fd61e0ecb4ee812776da66bd3099646ac1e64",
+      "lines": [
+        23,
+        26
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "helper",
+      "scope": "Normalized helper; not whole renderer",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "ybouane/liquidglass",
+      "revision": "59af227103795f06421a96e2c7d3dceb081decd2",
+      "path": "src/shaders.ts",
+      "blob": "daa399aa9ae84bfa45df40c4ddf0f0ff1f4d89fc",
+      "lines": [
+        122,
+        124
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "GLSL rounded-rectangle signed distance",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "amarnath3003/quickLiquid",
+      "revision": "01822b77bf0d5daf1fbedac0b591154eca43adbb",
+      "path": "packages/quick-liquid/src/math/sdf.ts",
+      "blob": "2e2ae7c8471d0a277dbe76a35806f368aa24aa15",
+      "lines": [
+        26,
+        44
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "CPU closed-form distance preceding raster encoding",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "VII-Cae/hyalite--liquid-glass",
+      "revision": "b9f27192a7256bf5295bf027b582b86864f9b59d",
+      "path": "hyalite.js",
+      "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a",
+      "lines": [
+        209,
+        216
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Equal-radius specialization of four-corner distance",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "Oliverrr2424/webgl-apple-liquid-glass",
+      "revision": "e8030bd0732bc91652e44b85f84e2ed7aa498679",
+      "path": "src/v2-shaders.js",
+      "blob": "0017393bf5de4aaae547206615723d67335bb847",
+      "lines": [
+        63,
+        65
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "coverage-field",
+      "scope": "v2 silhouette field; separately softened normals excluded",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "PallavAg/liquid-glass-web-react",
+      "revision": "8c615458a0496a007a0fd1d3aa7a9716698f8f03",
+      "path": "src/core/displacementMap.ts",
+      "blob": "8982fabebc040678080c6810735dc46254a9b364",
+      "lines": [
+        82,
+        82
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "coverage-field",
+      "scope": "Mirrored quadrant distance before map encoding",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "jeantimex/glass-effect-webgpu",
+      "revision": "b237df16b1dba5392a6ec1df9f58e99c91be46d5",
+      "path": "src/glass/shaders/glass.wgsl",
+      "blob": "2e5133860ce3117bc32399ec782c9f6613351727",
+      "lines": [
+        501,
+        503
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "WGSL rounded rectangle helper",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "samasante/liquid-glass",
+      "revision": "4e7b769e1df7e5a7d3669fef22417fe3d2f79ade",
+      "path": "src/displacement.ts",
+      "blob": "59ef5a00bf9556e86f5a4ff968416a9255375eb0",
+      "lines": [
+        426,
+        430
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Mirrored quadrant distance, Euclidean cornerDistance at lines 369-370",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "zakisheriff/Liquid-Glass",
+      "revision": "3d6fd4ee4f76fa12904e3e0650204f0547aceed3",
+      "path": "src/engine/refraction.ts",
+      "blob": "35e3f088a80b4b16683a4ff5857fbc7fa03f90fc",
+      "lines": [
+        235,
+        241
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Sign reversed from upstream positive-inside convention",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "bilalgursen/liquid-glass",
+      "revision": "6b3913ff171ad592a4d8c8b8a9d72fb64647c305",
+      "path": "src/components/liquid-glass/controls/glass/refractionMap.ts",
+      "blob": "535ff29115772a717f32318715741802bdf67caf",
+      "lines": [
+        19,
+        22
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Rounded route invokes sdBox with half extents minus radius, then subtracts radius",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "lucaperullo/simple-liquid-glass",
+      "revision": "ea84dc99124d87295553040e1b55eaa9fceab2c7",
+      "path": "src/core/displacementField.ts",
+      "blob": "e1455bd9e9e9366fddc8e4cd713679e3d13f32af",
+      "lines": [
+        51,
+        57
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Valid-radius specialization of clamped radius",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "naughtyduk/liquidGL",
+      "revision": "88f681ab7035fd55b04f63edff1841e32c4199e9",
+      "path": "scripts/liquidGL.js",
+      "blob": "b76e6872bf1c93ecacff646d09a77f5ce5f24ddb",
+      "lines": [
+        2591,
+        2592
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "coverage-field",
+      "scope": "GLSL overlay mask, not a claim about upstream refraction",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    }
+  ]
+}

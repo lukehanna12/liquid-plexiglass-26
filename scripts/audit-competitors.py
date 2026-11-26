@@ -3,6 +3,7 @@
 import concurrent.futures, hashlib, json, pathlib, re, subprocess, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANDIDATES = json.loads((ROOT / "benchmarks/competitors.json").read_text())["competitors"]
+MAPPINGS = {m["repository"]:m for m in json.loads((ROOT / "benchmarks/operator-mappings.json").read_text())["mappings"]}
 PATTERNS = {
  "webgpu": r"\b(?:navigator\.gpu|GPUDevice|createRenderPipeline|createComputePipeline|@fragment|@compute)\b",
  "webgl": r"\b(?:webgl2?|WebGLRenderingContext|gl_FragColor|sampler2D)\b",
@@ -38,6 +39,15 @@ def audit(c):
                 name=filename.decode("utf-8","replace");fp=pathlib.PurePosixPath(name)
                 if kind!="blob" or mode not in {"100644","100755"} or fp.suffix.lower() not in EXT or set(fp.parts)&SKIP or int(size)>500_000:continue
                 eligible.append((name,oid,int(size)))
+            mapping=MAPPINGS.get(c["repository"])
+            row["operator_mapping_verified"]=False
+            if mapping and mapping["revision"]==sha:
+                observed=subprocess.check_output(["git","-C",tmp,"rev-parse",sha+":"+mapping["path"]],text=True,timeout=10).strip()
+                if observed!=mapping["blob"]:raise RuntimeError("reviewed operator blob mismatch")
+                lines=subprocess.check_output(["git","-C",tmp,"cat-file","blob",observed],timeout=10).decode("utf-8").splitlines()
+                lo,hi=mapping["lines"]
+                if not 1<=lo<=hi<=len(lines):raise RuntimeError("reviewed operator line range invalid")
+                row["operator_mapping_verified"]=True
             eligible.sort(key=lambda x:(not any(k in x[0].lower() for k in ("shader","glass","render","src/","lib/")),x[0]))
             evidence={k:[] for k in PATTERNS};count=0;total=0;h=hashlib.sha256()
             for name,oid,size in eligible:
