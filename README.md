@@ -1,0 +1,44 @@
+# Liquid Plexiglass 26
+
+Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
+
+**Status: research release candidate; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+
+## Start
+- Node 22+; Rust stable; Python 3.11+.
+- `npm test`, `cargo test`, `node scripts/parity.mjs`, `cargo build --release`
+- `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
+- Browser CI: `npm install --no-save --package-lock=false playwright@1.56.1`, `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
+- Source census: `python3 scripts/audit-competitors.py`; portable timing: `npm run bench`.
+
+## Browser API
+```js
+import { Glass, glassEffect, ContinuousScene, createCanvasRenderer } from "./web/index.mjs";
+const source = new ContinuousScene(2, 2, [0.1,0.2,0.3,1, 0.5,0.2,0.1,1, 0.2,0.5,0.1,1, 0.7,0.8,0.3,1], {step:[400,300]});
+const surface = glassEffect({id:"toolbar",rect:[20,30,260,64],shape:"capsule",glass:Glass.regular.interactive()});
+const canvas = document.querySelector("canvas");
+const renderer = await createCanvasRenderer(canvas,source);
+renderer.draw(surface,{density:devicePixelRatio,magnification:1,samples:2});
+await renderer.idle();
+// On teardown:
+renderer.dispose();
+```
+All optical distances use logical points. Input pixels are linear RGBA; the display fragment encodes sRGB. Set the canvas backing dimensions explicitly (CSS dimensions multiplied by output density). Use `render` for premultiplied linear float readback; `sample` for individual logical samples. Identity emits transparent coverage. A fixed raster source has finite information; the geometry and optical mapping are evaluated independently of display density. The f32 GPU precision, path budgets and sample integration limits are explicit.
+
+## Rust
+```rust
+use liquid_plexiglass_26::{Scene,Interaction,public::{Glass,PublicShape}};
+let scene=Scene::new(1,1,vec![[0.2,0.4,0.6,1.0]],[0.,0.],[1.,1.]).unwrap();
+let surface=Glass::REGULAR.interactive(true).surface([0.,0.,120.,60.],PublicShape::Capsule,Interaction::default()).unwrap();
+let rgba=surface.evaluate(&scene,[60.,30.]).unwrap();
+```
+No runtime Rust dependencies. The low-level API accepts explicit native-mode fields, source sampling, material rows and interaction state. Rust and JavaScript execute independently to make numerical comparisons meaningful.
+
+## Evidence and limits
+- [Architecture and coverage](docs/ARCHITECTURE.md)
+- [Native completion gate](docs/NATIVE_GATE.md)
+- [Pinned competitor benchmark protocol](benchmarks/README.md)
+- [Oracle witness manifest](evidence/oracle/manifest.json)
+- [Site provenance](evidence/provenance.json)
+
+The private Oracle is not a universal native renderer. Do not infer global exact pixel equivalence from finite internal witness tests, or infer comparative superiority from repository stars, source scans or CPU/GPU parity. The public site description is a release goal, not a completed proof. All release claims are gated by evidence.

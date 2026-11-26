@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Optical capture fixture</title><style>html,body{margin:0;padding:0;overflow:hidden}canvas,img{position:absolute;top:0;left:0;display:block;image-rendering:pixelated}</style><script type="module">
+import {Glass,glassEffect,ContinuousScene,createCanvasRenderer} from "../web/index.mjs";
+window.captureFixture=async function(c,density){
+ const source=await fetch("/benchmark-output/capture/"+c.source_raw);if(!source.ok)throw Error("Missing source fixture");
+ const bytes=new Uint8Array(await source.arrayBuffer());if(bytes.length!==c.width*c.height*4)throw Error("Invalid source");
+ const img=document.createElement("img");img.src="/benchmark-output/capture/"+c.source;img.width=c.width;img.height=c.height;document.body.append(img);await img.decode();
+ const decode=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+ const scene=new ContinuousScene(c.width,c.height,Float32Array.from(bytes,(v,i)=>i%4===3?v/255:decode(v)));
+ const canvas=document.createElement("canvas");canvas.width=c.width*density;canvas.height=c.height*density;canvas.style.width=c.width+"px";canvas.style.height=c.height+"px";document.body.append(canvas);
+ const r=await createCanvasRenderer(canvas,scene,{offscreen:true,integrator:"direct"});const surface=glassEffect({id:c.case,rect:c.rect,shape:c.shape,radii:c.radii??[12,12,12,12],glass:new Glass({style:c.style,scheme:c.scheme,tint:c.tint})});
+ r.draw(surface,{density,samples:2});await r.idle();const pixels=await r.readPixels();r.dispose();
+ const straight=new Uint8ClampedArray(pixels);for(let i=0;i<straight.length;i+=4){const a=straight[i+3];if(a>0&&a<255)for(let j=0;j<3;j++)straight[i+j]=Math.round(straight[i+j]*255/a);}
+ canvas.getContext("2d").putImageData(new ImageData(straight,canvas.width,canvas.height),0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+};
+</script>

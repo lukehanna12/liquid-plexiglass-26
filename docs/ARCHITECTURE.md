@@ -1,0 +1,25 @@
+# Architecture and claim boundaries
+
+## Shared model
+Pinned Oracle data and pinned DoFinances continuous-glass research are retained with Git blob identities. Browser compute and fragment entrypoints call the same WGSL evaluator. Rust and JS independently transcribe the logical equations and are cross-tested. Regular native half4 face rows are decoded and tested against both process traces. The clear profile retains the existing site projection; the observed clear face rows do not establish a general clear compositor. Material blur pitch, lighting, tint, interactive motion and merging are explicit browser extensions of finite evidence. They are not hidden claims of native arithmetic.
+
+Logical geometry includes native modes 4/5, a Euclidean round/capsule extension, and normalized Bézier outlines. Fixed bilinear backdrop sampling and analytic footprint integration are independent of output density; retained finite dyadic compatibility helpers are separate from continuous real-valued extension. GPU f32 has a finite numerical domain; path budgets may reject ambiguous boundaries. No fixed geometry raster, pixel-size-dependent SDF cache or baked normal maps. Canvas pixels, sampled backdrops and finite antialiasing necessarily remain finite.
+
+## Public surface matrix
+| API/feature | Web | Rust | Qualification |
+|---|---|---|---|
+| regular / clear / identity | Glass | public::Glass | finite material evidence plus projection |
+| tint / interactive / appearance | yes | yes | authored lighting, no native dynamic proof |
+| rectangles / capsules / circles / asymmetric corners | yes | yes | finite modes + analytic shapes |
+| arbitrary vector contours | CPU/GPU Bézier | not ported | simple disjoint or nested outlines, bounded |
+| effect identity / namespace | yes | application-managed | authored semantics |
+| container spacing / union | continuous grouping and union evaluation | not ported | smooth-min approximation, no native merger law |
+| matched/materialize/identity transitions | yes | application-managed | interpolation, no native timing proof |
+| glass / prominent button | yes | style constructors | authored tint |
+| AppKit view lifecycle, native content interaction, environmental accessibility | host integration required | host integration required | not a full AppKit replacement |
+| exact dynamic compositor, EDR / ColorSync | not established | not established | Oracle obligations |
+
+The WebGPU union compute route supplies the continuous union field from the CPU; ordinary geometry and optical evaluation run entirely in the shader. The direct fragment route supports single surfaces. A production host should own layer ordering, source acquisition, accessibility, native control semantics and device-loss recovery. The demo does not capture arbitrary DOM content automatically.
+
+## Native evidence boundaries
+The Oracle's three open obligations are LG-SR-NATIVE (general AIR-to-G14G arithmetic), LG-Q-NUMERICAL (display color pipeline), LG-P-SCALARS (final blur radius scale). The goal here is comparative fidelity, not closure of all Oracle proofs. No native law is inferred solely from appearance. Native visual captures are used as independent validation of the projection, not as substitutes for recovered internals.

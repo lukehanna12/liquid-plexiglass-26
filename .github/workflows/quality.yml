@@ -17,6 +17,8 @@ jobs:
           node-version: 22
       - uses: dtolnay/rust-toolchain@stable
       - run: npm test
+      - run: python3 -m unittest discover -s tests -p "*_test.py"
+      - run: python3 scripts/fixtures.py prepare
       - run: cargo test
       - run: node scripts/parity.mjs
       - run: cargo build --release
