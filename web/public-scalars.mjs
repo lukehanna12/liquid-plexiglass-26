@@ -1,0 +1,15 @@
+// Direct finite public relations from DoFinances' sidebar-glass-oracle.js.
+// The general final blur scale is open in the Oracle.
+export function nativePublicBlurRadius(style,width,height){
+ if(!["regular","clear"].includes(style)||![width,height].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid public dimensions/material");
+ const m=Math.min(width,height);
+ return style==="regular"?Math.min(4,Math.max(2,2+((m-48)/112)*2)):Math.min(10,Math.max(5,5+((m-48)/72)*5));
+}
+export function observedBlurWord(radius,transformScale=1,surfaceScale=.25){
+ if(![radius,transformScale,surfaceScale].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid explicit blur inputs");
+ const f=Math.fround;return f(f(radius)*f(f(transformScale*surfaceScale)*f(1.6)));
+}
+export function airTextureMipLOD(blurWord,distribution){
+ if(![blurWord,distribution].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid blur distribution");
+ const f=Math.fround,t=f(f(blurWord)*f(distribution));return Math.max(0,Math.log2(t<2?f(f(.5*t)+1):t));
+}

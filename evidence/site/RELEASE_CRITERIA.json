@@ -1,0 +1,107 @@
+{
+  "schema": "dofinances-continuous-release-gate-v2",
+  "productionBaseline": "3908e7f50618bc38ba734178d2ff37fe2bbab50a",
+  "oracleBaseline": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+  "scope": "Website-specific public renderer replacement for /, /login and /projects. Authenticated /app renderer is outside this public research integration and remains unchanged.",
+  "policy": "Candidate only until all website gates pass with independent retained comparative evidence. Existing material, interaction, color and compositing behavior retained. No universal Apple proof is required for site release.",
+  "gates": [
+    {
+      "id": "site-vector-geometry",
+      "status": "passed",
+      "reason": "All sixteen authored icon optical boundaries pass finite reference controls; original browser glyph coverage retained with local-reuse heading, six size reference error below 0.060 logical pixels. Candidate default title verified.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    },
+    {
+      "id": "site-coordinate-separation",
+      "status": "passed",
+      "reason": "Finite aligned geometry and fixed route controls plus actual Chromium browser zoom on Home and Projects (6 resize and 6 resolution media events) and native WebKit pageZoom (3 resize events) pass automatic framebuffer rebuilds. No explicit reflow. One physical display only; external monitor switch untested, not claimed.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    },
+    {
+      "id": "site-optical-reconstruction",
+      "status": "passed",
+      "reason": "Fixed reference base/Home/route source and two-layer dynamic composition pass reference controls, including all 16 real artworks. Original site mip producer retained intentionally; native private mip selection deferred, not claimed.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    },
+    {
+      "id": "site-material-interaction-preservation",
+      "status": "passed",
+      "reason": "Reference Chromium actual mouse and full-motion real-art Projects and actual packaged login checks pass; native WebKit Home, Projects, original-font title, card expansion/retarget, two-layer filter, packaged login hover/press and return pass. Occluded native view CSS hover does not activate on either baseline or candidate, so no physical WebKit hover equivalence claimed. Original WebGPU startup fallback verified.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    },
+    {
+      "id": "site-comparative-fidelity",
+      "status": "passed",
+      "reason": "Finite independent geometric reference shows about 669x lower mean icon RGB error and 10x lower mean heading RGB error, with original glyph alpha unchanged. No universal displayed or native output equivalence claimed.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    },
+    {
+      "id": "production-performance-and-regressions",
+      "status": "passed",
+      "reason": "692 tests pass, production build and real login pass. Eight paired reference scroll trials median 892.7 vs 887.8ms, 34 frames each; one cold entry pair 1093 vs 589ms. Reference-device scope only, no universal platform approval. Final startup selection/compatibility tests bring repository count to 694; default activation in Chromium and WebKit and controlled missing-vector asset fallback verified.",
+      "evidence": "research/continuous-glass/SITE_VALIDATION.json"
+    }
+  ],
+  "deferredNativeProofs": [
+    {
+      "id": "continuous-procedural-field",
+      "status": "passed",
+      "scope": "Finite CPU/GPU mode 4, mode 5, Euclidean primitives and simple closed vector paths; not general topology or native fidelity."
+    },
+    {
+      "id": "coordinate-separation",
+      "status": "passed",
+      "scope": "Finite density/magnification and rebased edge controls."
+    },
+    {
+      "id": "fixed-source-reconstruction",
+      "status": "passed",
+      "scope": "Finite mathematical box and diamond reconstruction on CPU/GPU; fixed native mip lattice with encoded channel correction and continuous logical LOD consumer on CPU. Exact native encoded BGRA8 sampler independently implemented on CPU/GPU."
+    },
+    {
+      "id": "complete-vector-ingestion",
+      "status": "open",
+      "reason": "All 16 current authored round-stroke icon assets ingest and run on GPU; 36,864 browser membership comparisons and 576 GPU controls retained as finite diagnostics. Independent direct stroke union supports 105/106 outline/browser disagreement points in favor of the outline, one in favor of original browser at 1x. Exact general stroke/boolean tolerances, robust singular normals, arbitrary SVG styles/transforms, portability and exact browser glyph shaping remain open."
+    },
+    {
+      "id": "native-parameter-and-blur",
+      "status": "open",
+      "reason": "Live Clear and Regular variable-blur compute dispatches and complete mip textures recovered; independent mathematical replay matches all 11 textures across four captured native cases. Exact 13-tap weights and finite copy/downsample arithmetic validated. Unrestricted public scale/radius, crop, source capture, level and branch selection still open (LG-P-SCALARS)."
+    },
+    {
+      "id": "native-numerical-semantics",
+      "status": "open",
+      "reason": "15,992 independent copy/even-mip channels and 2,068 native odd BGRA8 mip channels exact in software; 24,576 native linear and 98,304 native trilinear BGRA8 lanes matched by integer WebGPU. Signed-half arbitrary sampling and full native program equivalence remain open (LG-SR-NATIVE)."
+    },
+    {
+      "id": "native-output-semantics",
+      "status": "open",
+      "reason": "LG-Q-NUMERICAL remains open; runtime color and EDR chain not established."
+    },
+    {
+      "id": "native-interaction",
+      "status": "open",
+      "reason": "Offscreen local event control delivered hover enter/move/exit, but interactive and noninteractive Clear had identical model/presentation and output-hash sequence. Genuine active native interaction state, hover/click/release operator not recovered."
+    },
+    {
+      "id": "native-heldout-output",
+      "status": "open",
+      "reason": "Four native Clear/Regular intermediate-resource chains now reproduced mathematically byte-for-byte with captured input and ABI. Offscreen output stripe classes retained. Equivalent final fragment/material and active-display output lineage is not established."
+    },
+    {
+      "id": "production-performance-and-regressions",
+      "status": "open",
+      "reason": "Fixed-source GPU prefix integration passes finite CPU comparisons and accelerates a 128-query large-footprint benchmark; memory overhead, large artwork binding budgets, full-frame performance, 16 moving surfaces, overlap, scroll/route transitions and production regression validation remain open."
+    }
+  ],
+  "latestResearchValidation": {
+    "commit": "0f9e1c384df5745ec705036a3210a7e3b65798fd",
+    "path": "research/continuous-glass/VALIDATION.json",
+    "scope": "Finite native and browser math checks, including exact encoded BGRA8 explicit LOD sampler; no complete native Glass proof."
+  },
+  "latestSiteValidation": {
+    "commit": "7230dabc684afbb825ada9975ff03b77fff72836",
+    "path": "research/continuous-glass/SITE_VALIDATION.json",
+    "scope": "All finite website-specific gates supported; independent native proof and physical monitor/other hardware validation remain deferred. Deployment still requires existing CI."
+  }
+}

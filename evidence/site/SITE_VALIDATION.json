@@ -1,0 +1,841 @@
+{
+  "schema": "dofinances-site-integration-validation-v1",
+  "scope": "Public renderer candidate only; no production deploy or native proof closure.",
+  "baseline": "3908e7f50618bc38ba734178d2ff37fe2bbab50a",
+  "testedCandidate": "7230dabc684afbb825ada9975ff03b77fff72836",
+  "device": {
+    "chip": "Apple M2",
+    "gpu": "Apple Metal 3",
+    "shaderF16": true,
+    "browser": "Chrome 158"
+  },
+  "tests": {
+    "command": "node --test tests/*.test.mjs research/continuous-glass/*.test.mjs",
+    "passed": 686,
+    "failed": 0,
+    "trace": "8ebb5a7a-b8cf-46cf-8893-946bfe35e67e"
+  },
+  "shader": {
+    "bothPipelineFormatsCompiled": true,
+    "reference": "f53a8f877a79959b0fca73e557c735db4fbc88d1"
+  },
+  "vectors": {
+    "assets": 16,
+    "curves": 1816,
+    "rawCurveBytes": 87168,
+    "rawCurveSHA256": "7afef33d70a6793c91b8e9d7e9540ae95026a582eb958b81889af4c9eab46070",
+    "candidateOpticalAtlasSize": 0,
+    "remainingHazeBytes": 2359296,
+    "currentSampleCacheBytes": 8388608,
+    "legacyMaskAndHazeBytes": 11829248
+  },
+  "attachmentComparison": {
+    "commit": "91e3594bedabb83068566ddd9f3ceb4c9aed67e3",
+    "trace": "e3691920-c68e-4073-aafb-8c13191eb920",
+    "source": "Synthetic RGBA16Float source and owned fragment attachment; actual site baseline/candidate shaders; not native or displayed screenshots.",
+    "cases": [
+      {
+        "dpr": 1,
+        "width": 400,
+        "height": 384,
+        "icons": 16,
+        "cached": 16,
+        "cacheDirectByteDifferences": 0,
+        "nonfinite": 0,
+        "meanRGB": 0.01070379211075811,
+        "p99RGB": 0.0736083984375,
+        "maxRGB": 0.34814453125,
+        "maxAlpha": 0.0009765625,
+        "baselineDrawMs": [
+          0.6000003814697266,
+          0.5999994277954102,
+          0.5
+        ],
+        "candidateDrawMs": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "buildMs": 31.40000057220459
+      },
+      {
+        "dpr": 2,
+        "width": 800,
+        "height": 768,
+        "icons": 16,
+        "cached": 16,
+        "cacheDirectByteDifferences": 0,
+        "nonfinite": 0,
+        "meanRGB": 0.001061351731639459,
+        "p99RGB": 0.018798828125,
+        "maxRGB": 0.3319091796875,
+        "maxAlpha": 0.0009765625,
+        "baselineDrawMs": [
+          1,
+          0.9000005722045898,
+          1
+        ],
+        "candidateDrawMs": [
+          0.8999996185302734,
+          0.9000005722045898,
+          1
+        ],
+        "buildMs": 35.80000019073486
+      }
+    ]
+  },
+  "browser": {
+    "baseline": {
+      "commit": "4b564783f199bc7e87ae1dfb6cb418a01a2facf6",
+      "trace": "0b3c821c-aa11-493d-90dd-25410d123e31",
+      "scrollMs": 401.4
+    },
+    "candidate": {
+      "commit": "989547c170515b2cbc632aa478fa657d4e72ac6e",
+      "trace": "c005cd69-c38b-442d-86fc-8e8bb8366f43",
+      "scrollMs": 460,
+      "previousScrollMs": 552.5,
+      "errors": 0,
+      "exceptions": 0,
+      "afterScroll": {
+        "icons": 16,
+        "cacheBuilds": 16,
+        "cacheHits": 260,
+        "cacheMisses": 0
+      },
+      "afterResize": {
+        "icons": 16,
+        "cacheBuilds": 32,
+        "cacheHits": 276,
+        "cacheMisses": 0
+      }
+    },
+    "limits": "Local Home and Projects using fixture for remote artwork, 1400x880 -> 1024x720 at DPR2, reduced motion. Login stub not actual sign-in. Single baseline and two candidate runs; not a robust full-page performance benchmark."
+  },
+  "referenceDensity": {
+    "dpr": 2,
+    "reason": "Preserve the tested Retina baseline's authored physical-pixel optical lengths and scale them relative to the source lattice. Intentionally changes old DPR1 optics. Further cross-density and held-out geometry validation required."
+  },
+  "unresolved": [
+    "No external monitor attached; physical monitor switch not exercised. Native browser zoom events verified in two engines. WebKit occluded host cannot activate physical CSS hover on either baseline or candidate; actual pointer behavior verified in reference Chrome and login pointer handlers exercised in WebKit.",
+    "Other GPU vendors, full Safari browser UI and mobile hardware not independently measured. Automatic selection guarded by qualified device capabilities and startup fallback; baseline remains available. Browser-local title approximation is not exact native font geometry.",
+    "No universal native Apple proof; retained deferred native obligations unchanged. Production deployment not yet confirmed; GitHub Actions required."
+  ],
+  "previousTestedCandidate": "989547c170515b2cbc632aa478fa657d4e72ac6e",
+  "latest": {
+    "date": "2026-11-26",
+    "scope": "Finite reference Mac M2 / Chrome 158 public site validation. Not an unrestricted native or cross-browser proof.",
+    "tests": {
+      "passed": 692,
+      "failed": 0,
+      "trace": "2a060890-e959-4863-8be2-7bd8eba2a61e",
+      "commit": "3917b2822ed5bc36bace5ee3246837ffdf56b3bd"
+    },
+    "systemTitle": {
+      "mode": "local-reuse",
+      "originalBrowserAlphaRetained": true,
+      "reference": "CoreText word-specific filled-union boundary; local probe --union, no font file or outline distributed",
+      "sixLogicalSizes": [
+        51.75,
+        54.375,
+        60.625,
+        63,
+        66.25,
+        69.75
+      ],
+      "maxIndependentBoundaryError": 0.0595372,
+      "maxReusableBoundaryError": 0.05568194,
+      "segments": 717,
+      "convergence": 0.07335776950873582,
+      "traces": [
+        "ce8dd520-6bf3-4932-bae5-3d320dda70df",
+        "bbc62089-6fd0-47db-957a-b3e7ba579a2e",
+        "2a060890-e959-4863-8be2-7bd8eba2a61e"
+      ],
+      "limits": "Finite approximation to the browser-local original word; alpha not replaced; not exact source font Beziers. Unresolved glyph contour retains original sampled heading."
+    },
+    "titleOpticalReference": {
+      "channels": 52953,
+      "baselineMean": 0.07609624338404863,
+      "candidateMean": 0.007600332435223365,
+      "baselineP99": 0.3603516,
+      "candidateP99": 0.0629883,
+      "baselineMax": 0.57568,
+      "candidateMax": 0.2983398,
+      "alphaEqualPixels": 86400,
+      "cacheMax": 0.0009765625,
+      "nonfinite": 0,
+      "trace": "c38acee2-7ca9-45c6-82c8-d096ac3b5537",
+      "scope": "Independent Float64 union-corrected boundary with bounded optical derivative, same site material and coverage; not native fragment-output equivalence."
+    },
+    "iconOpticalReference": {
+      "channels": 1464408,
+      "coveredIconSamples": 46763,
+      "referenceSegments": 40066,
+      "baselineMean": 0.001618611296918949,
+      "candidateMean": 0.0000024186882420287328,
+      "baselineP99": 0.028930664,
+      "candidateP99": 0,
+      "baselineMax": 0.297119,
+      "candidateMax": 0.0068359375,
+      "cacheDirectByteDifferences": 0,
+      "trace": "c7c498e0-a870-4491-be22-34d127c1b9bc",
+      "scope": "Independent Float64 adaptive flattening of packed filled outlines and bounded derivatives; actual site shader, synthetic source."
+    },
+    "routeReference": {
+      "densities": [
+        1,
+        3
+      ],
+      "channels": 36864,
+      "max": 0,
+      "regions": 4,
+      "titleMode": "local-reuse",
+      "cacheMisses": 0,
+      "dpr3CacheBytes": 21495808,
+      "traces": [
+        "655a40f6-83e1-4d91-937e-607285bdf83e",
+        "f4f1a160-b7bf-4edc-ab06-604a6d77fd4b"
+      ],
+      "scope": "Owned reference optical attachments, four bounded samples, not entire displayed frame."
+    },
+    "realArtwork": {
+      "decoded": 16,
+      "trace": "8cef7971-484d-4758-8f5c-56d45901a23a"
+    },
+    "fullMotion": {
+      "steps": [
+        "hover",
+        "pressed",
+        "expanded",
+        "retargeted",
+        "overlap",
+        "filtered",
+        "restored",
+        "home"
+      ],
+      "errors": 0,
+      "exceptions": 0,
+      "overlapLayers": [
+        1,
+        2
+      ],
+      "filteredCards": 8,
+      "restoredCards": 16,
+      "realArtwork": true,
+      "trace": "fbb412e6-2e1a-45b1-8e87-f9f5f29589c0"
+    },
+    "performance": {
+      "baselineMs": [
+        793.6,
+        906.7,
+        782.6,
+        989,
+        878.7,
+        869.6,
+        1093,
+        1287.6
+      ],
+      "candidateMs": [
+        932.7,
+        828.7,
+        986.3,
+        794.9,
+        994.6,
+        768.7,
+        842.9,
+        1067.4
+      ],
+      "medianBaselineMs": 892.7,
+      "medianCandidateMs": 887.8,
+      "framesPerTrial": 34,
+      "traces": [
+        "3e8d7a92-f853-4636-bef3-b752a172ec24",
+        "417b5eb1-b55c-48fe-a031-ecb903e3c18a"
+      ],
+      "cold": {
+        "baselineHomeMs": 791,
+        "candidateHomeMs": 558,
+        "baselineEntryMs": 1093,
+        "candidateEntryMs": 589,
+        "trace": "1b3ef7ca-6dd4-4a9c-90af-a03c0b29660c",
+        "scope": "One pair; reduced motion; not a statistically established speedup."
+      },
+      "scope": "Warm scrolling, 8 trials each in both renderer orders; local fixture artwork; comparable reference-device performance. No universal memory/performance approval."
+    },
+    "productionBuild": {
+      "passed": true,
+      "trace": "410b4725-3e11-4400-bbea-6b31da71ff15",
+      "note": "npm install in temporary checkout because repository has no package-lock.json; existing Framer Motion use client bundler warning."
+    },
+    "realLogin": {
+      "passed": true,
+      "hover": 1,
+      "press": 1,
+      "returnedHome": true,
+      "errors": 0,
+      "trace": "0c1dcf15-06a9-4f66-b9e6-72b26255ba03"
+    },
+    "safari": {
+      "status": "blocked",
+      "reason": "Safari WebDriver requires Allow remote automation in Safari Developer settings. No preference changed.",
+      "trace": "d1cb5899-9331-4541-b0b2-773ec4bac4f6"
+    },
+    "crossEngineRelease": {
+      "commit": "7230dabc684afbb825ada9975ff03b77fff72836",
+      "date": "2026-11-26",
+      "scope": "Finite site-specific validation on the reference Apple M2 using actual Chromium and native WebKit with nonpersistent data store. Not universal platform proof.",
+      "tests": {
+        "passed": 694,
+        "failed": 0,
+        "trace": "0f5a4390-6f46-4035-8a68-642d90f9354f",
+        "commit": "6954acd1916d4e52433a884543034e462abdf9c1"
+      },
+      "chromiumNativeZoom": {
+        "trace": "4c35bb02-4aee-4149-9f0f-6b7aa28a20ef",
+        "commit": "3fb3eae96caa7d6dbc26ec903a7fe8900d352416",
+        "browser": "Chrome for Testing from existing local browser cache; isolated temporary extension calls chrome.tabs.setZoom",
+        "routes": [
+          "home",
+          "projects"
+        ],
+        "factors": [
+          1.25,
+          0.8,
+          1,
+          1.25,
+          0.8,
+          1
+        ],
+        "resizeEvents": 6,
+        "resolutionMediaEvents": 6,
+        "resizeSubmissions": 8,
+        "manualReflow": false,
+        "gpuErrors": 0,
+        "exceptions": 0,
+        "vectorHeadingAfterAllProjectZooms": true,
+        "scope": "Actual browser zoom, not CDP DPR emulation. Single attached physical display."
+      },
+      "webkitNativeZoom": {
+        "trace": "9dedcb15-8b61-421b-a292-6d171461dbc4",
+        "commit": "87cb5bed57a935fed7d4d0428c865386392f4679",
+        "host": "WKWebView native WebKit with nonpersistent data store and M2 WebGPU shader-f16 adapter",
+        "factors": [
+          1.25,
+          0.8,
+          1
+        ],
+        "dpr": [
+          2.5,
+          1.600000023841858,
+          2
+        ],
+        "resizeEvents": 3,
+        "resolutionMediaEvents": 0,
+        "resizeSubmissions": 3,
+        "manualReflow": false,
+        "gpuErrors": 0,
+        "vectorHeading": true,
+        "filterReferenceIcons": 16,
+        "scope": "Native WKWebView pageZoom; physical monitor switch and full Safari browser chrome not tested."
+      },
+      "webkitInteractions": {
+        "trace": "aa8b9451-8c02-4b65-a164-1f23d951797c",
+        "commit": "dd3367e201c78e55451fb210a40796254f528081",
+        "steps": [
+          "home",
+          "projects",
+          "expanded",
+          "retargeted",
+          "overlap",
+          "filtered",
+          "login",
+          "returned-home"
+        ],
+        "overlapLayers": [
+          1,
+          2
+        ],
+        "loginHover": 0.9921489969027301,
+        "loginPress": 0.9758003315453981,
+        "gpuErrors": 0,
+        "scope": "DOM route events and synthetic browser-native PointerEvent objects for login. Actual Chrome mouse input and full-motion real-art validation retained from prior evidence. CSS :hover cannot be induced by native view events in the occluded WebKit host: both baseline and candidate fail identically; not claimed as a passed physical hover test.",
+        "hoverDiagnostics": {
+          "baselineTrace": "1a9b8039-8e1e-4d68-bf75-9dc17769d7ae",
+          "candidateTrace": "c3445ed8-27f4-460d-91e2-95e0f6095ec0",
+          "both": "no CSS hover activated, all icon hover values zero, WebGPU ready and error-free"
+        }
+      },
+      "defaultSelection": {
+        "trace": "8d97288d-f358-4afb-8497-965eaabf9c2f",
+        "commit": "7230dabc684afbb825ada9975ff03b77fff72836",
+        "chromium": {
+          "renderer": "continuous-candidate",
+          "projects": "ready",
+          "originalFontVector": true,
+          "errors": 0
+        },
+        "controlledVectorAssetFailure": {
+          "renderer": "baseline",
+          "status": "ready",
+          "reason": "Continuous icon data unavailable",
+          "errors": 0
+        },
+        "webkit": {
+          "trace": "509272f9-b4bf-4a8a-8208-62705539e8ac",
+          "renderer": "continuous-candidate",
+          "loginHover": 0.9945486744331257,
+          "loginPress": 0.9771586196065393,
+          "errors": 0,
+          "returnedHome": true
+        },
+        "policy": "Default for qualified f16-capable WebGPU with adequate initial source/workgroup/array limits; explicit glass-renderer=baseline preserves original pipeline; candidate startup error falls back to original WebGPU before presentation. Existing CSS fallback retained for unavailable/lost GPU. Experimental forced continuous still available."
+      },
+      "productionBuild": {
+        "trace": "d170e5f0-dbf5-47c4-8c6d-5b0738473cba",
+        "passed": true,
+        "scope": "Actual built login from prior code with no production modifications except candidate default/fallback selection and startup compilation refactor; final release workflow must independently build."
+      },
+      "ciCompatibility": {
+        "blockedRun": 45769531704,
+        "issue": "Node22 lacks DataView.setFloat16; four retained numerical hash tests failed before deployment",
+        "fixCommit": "5175d15608489c89379fdf4244b174ef4fe4ae21",
+        "trace": "dc59459d-92cb-45d3-8c1c-5a0f6ca21fb1",
+        "localTests": 696,
+        "failed": 0,
+        "disabledFloat16API": {
+          "passed": 11,
+          "failed": 0
+        },
+        "expectedHashesChanged": false
+      }
+    }
+  },
+  "previousTurn": {
+    "date": "2026-11-25",
+    "tests": {
+      "commit": "130e213f330e3dfb8b8d7a444df53f6c84aa32e6",
+      "passed": 686,
+      "failed": 0,
+      "trace": "42e5758a-a4b2-4b3d-942d-43077dd75e51",
+      "note": "Two static assertions updated for explicit source lattice and lazy dimension-aware allocation; no original behavioral tests removed."
+    },
+    "iconMagnification": {
+      "commit": "89b0e85a1396cd199811ebdfe3c9a35cfc80602b",
+      "trace": "d93f8ba9-551d-4c97-9389-217cbc933437",
+      "scope": "96 authored packed control points at each scale, independent Float64 nearest-curve and parity solver; not native or final optical pixels.",
+      "signDisagreements": 0,
+      "scales": [
+        1,
+        2,
+        16,
+        64,
+        1024
+      ],
+      "legacyMaxIn24UnitSpace": 0.82348256,
+      "candidateMaxIn24UnitSpace": [
+        0.000427927,
+        0.000427927,
+        0.000153294,
+        0.0000784309,
+        0.0000264931
+      ],
+      "legacyMeanAtOne": 0.02052602,
+      "candidateMeanAtOne": 0.00001605849
+    },
+    "densityOutput": {
+      "commit": "0931025889db5794743555ea5d1cd0907b4bfdd2",
+      "trace": "34d1abbb-c5c2-4e3c-8208-d5e275a3e77b",
+      "source": [
+        380,
+        300
+      ],
+      "cases": 6,
+      "oneToThree": {
+        "channels": 42147,
+        "p99": 0,
+        "max": 0.00048828125,
+        "mean": 1.0716306172444065e-7
+      },
+      "twoToSix": {
+        "channels": 171423,
+        "p99": 0,
+        "max": 0.00048828125,
+        "mean": 9.114879566919259e-8
+      },
+      "retinaBaseline": {
+        "channels": 171423,
+        "p99": 0.0018310546875,
+        "max": 0.0048828125,
+        "mean": 0.00035617691490175254
+      },
+      "normalTwoToSix": {
+        "channels": 171423,
+        "max": 0.00048828125
+      },
+      "acceptance": {
+        "max": 0.02,
+        "p99": 0.003,
+        "passed": true
+      },
+      "scope": "Interior aligned samples only, not AA edge or icon/title composited appearance. Stable edge offsets eliminate mode5 cancellation; native half corner selection preserved for normals."
+    },
+    "fixedBase": {
+      "trace": "e56c23f9-a768-42e1-adbe-24368e265109",
+      "commit": "170206ec59c311b4c1c48d4c39c133a0bb0d47df",
+      "source": [
+        2800,
+        1672
+      ],
+      "dpr": [
+        2,
+        1,
+        1.5,
+        3,
+        2
+      ],
+      "outputs": [
+        [
+          2800,
+          1672
+        ],
+        [
+          1400,
+          836
+        ],
+        [
+          2100,
+          1254
+        ],
+        [
+          4200,
+          2508
+        ],
+        [
+          2800,
+          1672
+        ]
+      ],
+      "sceneBuilds": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "regionSHA256": "b4d481e121306dfd97ea19fd00c756049181095651c3cb3b94c95fb909ce3937",
+      "scope": "One owned internal texture region, no displayed pixels. Explicit reflow required for CDP DPR changes. Real screen-change event not proven."
+    },
+    "title": {
+      "trace": "6bf8ed86-e0f1-40f1-8145-864e33d74d10",
+      "commit": "130e213f330e3dfb8b8d7a444df53f6c84aa32e6",
+      "reference": "Mac system SF, Projects word only, 550 weight",
+      "curves": 199,
+      "geometryHeldoutSizes": 7,
+      "normalizedCoordinates": 8134,
+      "coordinateDifferences": 0,
+      "coverageRelativeAlphaDifference": [
+        0.04655,
+        0.06048
+      ],
+      "finalCoverage": "Original browser alpha, not outline rasterization",
+      "localOptIn": true,
+      "assetDistributed": false,
+      "scope": "Reference machine only. Browser metrics determine placement. Outline generated locally; no font or outline asset in repo. Other platform and delivery unresolved."
+    },
+    "browser": {
+      "trace": "6bf8ed86-e0f1-40f1-8145-864e33d74d10",
+      "home": "ready",
+      "projects": "ready",
+      "resized": "ready",
+      "scrollMs": 542.6,
+      "frames": 16,
+      "errors": 0,
+      "exceptions": 0,
+      "earlierCandidateMs": 402.8,
+      "scope": "Fixture artwork, reduced motion; scroll timing variable, no performance pass."
+    },
+    "homeUnderlay": {
+      "commit": "059335514f5c11da887e2430c9645a4cd686445f",
+      "trace": "e71bb2b3-c539-4741-8d8a-ff04a8d969b1",
+      "densities": [
+        1,
+        3
+      ],
+      "outputs": [
+        [
+          1400,
+          836
+        ],
+        [
+          4200,
+          2508
+        ]
+      ],
+      "source": [
+        2800,
+        1672
+      ],
+      "underlay": [
+        2800,
+        1672
+      ],
+      "hover": [
+        1,
+        1
+      ],
+      "press": [
+        1,
+        1
+      ],
+      "errors": 0,
+      "exceptions": 0,
+      "scope": "Real mouse events; fixed Home underlay except simultaneous route layers, which use actual output spacing."
+    },
+    "build": {
+      "trace": "4d3b3fef-7e5c-4648-99f6-9e46f99e9391",
+      "command": "npm install --no-audit --no-fund --cache ../npm-cache; npm run build; node scripts/package-public-login-route.mjs",
+      "passed": true,
+      "warnings": "npm blocked optional install scripts; bundler warns on motion use client directives."
+    },
+    "realLogin": {
+      "commit": "8066f9108697d67edac8beb4a85c7bf4425c88da",
+      "trace": "262057c8-d43d-426e-a62f-fe11d6dbc05c",
+      "webgpu": true,
+      "panes": 7,
+      "hover": 1,
+      "press": 1,
+      "returnedHome": true,
+      "errors": 0,
+      "exceptions": 0,
+      "scope": "Packaged actual React login, no account credentials or submission."
+    },
+    "iconAttachment": {
+      "commit": "8066f9108697d67edac8beb4a85c7bf4425c88da",
+      "trace": "cdc594d3-db93-4b52-bda9-370e1dd4a531",
+      "dpr1": {
+        "meanRGB": 0.010703724956191662,
+        "p99": 0.0736083984375,
+        "max": 0.34814453125,
+        "cacheBuildMs": 30.5,
+        "baselineMs": [
+          0.7,
+          0.7,
+          0.6
+        ],
+        "candidateMs": [
+          0.6,
+          0.6,
+          0.9
+        ]
+      },
+      "dpr2": {
+        "meanRGB": 0.0010604624220609872,
+        "p99": 0.018798828125,
+        "max": 0.3319091796875,
+        "cacheBuildMs": 36.5,
+        "baselineMs": [
+          1.3,
+          1.2,
+          1.1
+        ],
+        "candidateMs": [
+          3.8,
+          3,
+          1.3
+        ]
+      },
+      "cacheByteDifferences": 0,
+      "nonfinite": 0,
+      "scope": "Local ordinary-size icon appearance outliers persist; timings insufficient for approval."
+    }
+  },
+  "previousLatest": {
+    "date": "2026-11-25",
+    "scope": "Reference Mac M2 Chrome 158, bounded public renderer controls; no production deploy or native proof closure.",
+    "tests": {
+      "passed": 688,
+      "failed": 0,
+      "trace": "c9810852-68f1-48ab-891b-d101f166c30d",
+      "newTests": "Reference coverage scaling and anisotropic projection. Static assertions updated for separate optical attachment bindings."
+    },
+    "iconMedialAxis": {
+      "commit": "bb00f6623fcd87698d6fbd08d6f7a5f4e33d31f7",
+      "trace": "550a6cea-5585-4908-866f-ba422f4b86c1",
+      "cases": 16,
+      "originalMaxNormalError": 0.9423407396608692,
+      "candidateMaxNormalError": 0.0005762256774792203,
+      "referenceMaxPerturbation": 0.001321833005672711,
+      "scope": "Independent Float64 packed-curve distance and bounded centered-difference vector at each icon's largest observed candidate/baseline color deviation. The bounded vector is a deliberate site adapter correction, not recovered Apple evidence. Signed distance is continuous; no universal solver precision guarantee."
+    },
+    "iconMagnification": {
+      "trace": "e41812b8-6eb6-40c1-889c-63eaac31f6f1",
+      "samples": 480,
+      "signDisagreements": 0,
+      "scales": [
+        1,
+        2,
+        16,
+        64,
+        1024
+      ],
+      "maxDistanceError": [
+        0.0004279270280296288,
+        0.0004279270280296288,
+        0.00015329434165423095,
+        0.00007843090781634032,
+        0.00002649313197577996
+      ],
+      "maxNormalError": [
+        0.0019751731509081868,
+        0.0019751731509081868,
+        0.0008630524781063122,
+        0.0002795166063736977,
+        0.00013134095341704852
+      ]
+    },
+    "parallelCache": {
+      "trace": "60981cf9-d067-455a-9e41-860df95d7f2b",
+      "commit": "d48c611c68a973379cd2245bf21e21bc75ff8210",
+      "buildMs": 25.5,
+      "submissions": 1,
+      "cacheDirectByteDifferences": 0
+    },
+    "finalIconAttachment": {
+      "trace": "47066d7f-e935-4bbe-bd4c-83f07d405928",
+      "commit": "b83056ce616d8deeaa1a4fd15bb3a399e1337787",
+      "cacheBuildMs": 28.1,
+      "cacheDirectByteDifferences": 0,
+      "nonfinite": 0,
+      "baselineMs": [
+        2.2,
+        2.1,
+        2
+      ],
+      "candidateMs": [
+        3.7,
+        2.4,
+        2.3
+      ],
+      "meanRGB": 0.0012859304275480098,
+      "maxRGB": 0.297119140625,
+      "scope": "DPR2 owned optical attachment. Localized deviations remain despite better independent bounded gradient agreement."
+    },
+    "routeReference": {
+      "commit": "837d7bb36ed79e7aefd388c150805c969ee42878",
+      "traces": [
+        "39157817-c3a2-4b65-a0b5-3db09660d8ec",
+        "b1cf6369-e08c-4097-995b-8ee600bcbf36"
+      ],
+      "source": [
+        2800,
+        1672
+      ],
+      "densities": [
+        1,
+        3
+      ],
+      "regions": [
+        [
+          66,
+          242,
+          24,
+          24
+        ],
+        [
+          57,
+          136,
+          24,
+          24
+        ],
+        [
+          50,
+          226,
+          24,
+          24
+        ],
+        [
+          100,
+          150,
+          24,
+          24
+        ]
+      ],
+      "channels": 36864,
+      "max": 0,
+      "errors": 0,
+      "scope": "Reference optical attachments with system title fallback. Four bounded source regions; not whole-frame equality."
+    },
+    "coverage": {
+      "commit": "b83056ce616d8deeaa1a4fd15bb3a399e1337787",
+      "trace": "7d798c45-970b-4e25-8686-44493a833c76",
+      "interiorChannels": 213573,
+      "interiorMax": 0.00048828125,
+      "thinRectangle": {
+        "oneToThreeMax": 0,
+        "twoToSixMax": 0.00016276041666662966,
+        "twoToSixAreaRelativeError": 2.019360414978193e-7
+      },
+      "curvedMax": 0.1338840060763889,
+      "curvedMaxRelativeAreaError": 0.00008037698798379574,
+      "scope": "Matched footprint aggregation; exact rectangle area, retained curved fwidth ramp. No general AA equivalence claim."
+    },
+    "portableTitle": {
+      "commit": "e76547507af3a1046ca752acf2fd2e801ed7ab27",
+      "trace": "179ba217-10c3-4c74-9762-70597aaf550e",
+      "source": "Inter fixed word graphic from OFL font blob 047c92f6e2212473dc436020afed689527076d44; no font file distributed.",
+      "curves": 190,
+      "coverageCases": 12,
+      "relativeAlphaDifferenceRange": [
+        0.18412463914015115,
+        0.23697569211891947
+      ],
+      "scope": "Optional alternate wordmark, not approved substitute for original system-font design. Browser typography is otherwise retained.",
+      "finalLogicalBaselineCorrection": {
+        "commit": "cea3a903d17c233f17ada7967098c0ad7cb2da6d",
+        "traces": [
+          "217aba70-854c-403e-8f0b-53b4456da66d",
+          "ed974398-0a35-40af-992b-acd4bc0060a9"
+        ],
+        "channels": 36864,
+        "referenceRegionMax": 0.0009765625,
+        "p99": 0,
+        "errors": 0
+      }
+    },
+    "performance": {
+      "commit": "b83056ce616d8deeaa1a4fd15bb3a399e1337787",
+      "traces": [
+        "911579d7-98c9-47d9-99c8-0b0e47ae400e",
+        "081cc88d-8f35-4585-8889-541a7f42356e",
+        "2cc2afd7-f093-4e56-92ed-5986f7b8786b"
+      ],
+      "baseline": [
+        335.2,
+        468.8,
+        660.7
+      ],
+      "candidate": [
+        395.3,
+        502.3,
+        519.6
+      ],
+      "framesPerRun": 16,
+      "scope": "Three sequential paired local fixture browser runs at DPR2, portable title enabled. Mixed results; performance not approved."
+    },
+    "productionBuild": {
+      "trace": "caaa3754-51ea-487d-b16f-d698a2fc8421",
+      "passed": true,
+      "warnings": "Bundler motion use client warning, optional install scripts warning."
+    },
+    "realLogin": {
+      "trace": "c9810852-68f1-48ab-891b-d101f166c30d",
+      "webgpu": true,
+      "hover": 1,
+      "press": 1,
+      "returnedHome": true,
+      "errors": 0,
+      "exceptions": 0
+    }
+  }
+}

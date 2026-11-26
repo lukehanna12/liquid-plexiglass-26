@@ -1,0 +1,19 @@
+{
+  "name": "@dofinances/liquid-plexiglass-26",
+  "version": "0.1.0-rc.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./web/index.mjs",
+    "./reference": "./web/reference.mjs",
+    "./webgpu": "./web/gpu-evaluator.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test web/*.test.mjs tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "bench": "node scripts/bench.mjs"
+  }
+}
