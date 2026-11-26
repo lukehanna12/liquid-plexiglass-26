@@ -42,11 +42,12 @@ def audit(c):
             mapping=MAPPINGS.get(c["repository"])
             row["operator_mapping_verified"]=False
             if mapping and mapping["revision"]==sha:
-                observed=subprocess.check_output(["git","-C",tmp,"rev-parse",sha+":"+mapping["path"]],text=True,timeout=10).strip()
-                if observed!=mapping["blob"]:raise RuntimeError("reviewed operator blob mismatch")
-                lines=subprocess.check_output(["git","-C",tmp,"cat-file","blob",observed],timeout=10).decode("utf-8").splitlines()
-                lo,hi=mapping["lines"]
-                if not 1<=lo<=hi<=len(lines):raise RuntimeError("reviewed operator line range invalid")
+                for receipt in [mapping,*mapping.get("support",[])]:
+                    observed=subprocess.check_output(["git","-C",tmp,"rev-parse",sha+":"+receipt["path"]],text=True,timeout=10).strip()
+                    if observed!=receipt["blob"]:raise RuntimeError("reviewed operator blob mismatch")
+                    lines=subprocess.check_output(["git","-C",tmp,"cat-file","blob",observed],timeout=10).decode("utf-8").splitlines()
+                    lo,hi=receipt["lines"]
+                    if not 1<=lo<=hi<=len(lines):raise RuntimeError("reviewed operator line range invalid")
                 row["operator_mapping_verified"]=True
             eligible.sort(key=lambda x:(not any(k in x[0].lower() for k in ("shader","glass","render","src/","lib/")),x[0]))
             evidence={k:[] for k in PATTERNS};count=0;total=0;h=hashlib.sha256()

@@ -135,12 +135,13 @@
       "blob": "35e3f088a80b4b16683a4ff5857fbc7fa03f90fc",
       "lines": [
         235,
-        241
+        258
       ],
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Sign reversed from upstream positive-inside convention",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "normal": true
     },
     {
       "repository": "bilalgursen/liquid-glass",
@@ -182,6 +183,166 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "coverage-field",
       "scope": "GLSL overlay mask, not a claim about upstream refraction",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "tomacco/amazing-glass",
+      "revision": "3115241891281a5066f14a6ecfaefa9a2b7603fd",
+      "path": "src/core/optics.ts",
+      "blob": "faa0f3252c34e7d2571547160018bace2209a3c1",
+      "lines": [
+        17,
+        31
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Circular arc distance and outward normal; both are used for optical maps.",
+      "normal": true,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "9und30/glassy-liquid",
+      "revision": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+      "path": "src/core/shape.ts",
+      "blob": "31cac41968c7eac15b33838fe7aa8979ef184b52",
+      "lines": [
+        68,
+        117
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Top-left corner field and full mirrored wrapper; reverse positive-inside depth.",
+      "normal": true,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "shayann07/liquidglass",
+      "revision": "9effb52bcb9d36e8048666b935f9d4ac46b99b47",
+      "path": "ports/npm/optics.mjs",
+      "blob": "cbb380a40173690bcdd588129c8bed3ee0ca3279",
+      "lines": [
+        23,
+        28
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Native-inspired npm path, circular cornerPower=2; other profiles unscored.",
+      "normal": false,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "martin65536/liquid-glass-webgl",
+      "revision": "0b90f9fc1cea8c7e59825f9aff1cbb96674b5b80",
+      "path": "src/components/liquid-glass/shaders/sdf.ts",
+      "blob": "b3ccff5367b9331134b7cea13e3b64602d7249be",
+      "lines": [
+        39,
+        44
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Explicit circular shader route only; continuous route separately unqualified.",
+      "normal": false,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "0kzh/glisse",
+      "revision": "4922c852a6866ee9991d2f8c715bb1cfbe7aa2b9",
+      "path": "src/internal/refraction.ts",
+      "blob": "b0d4f784bbf9a8f5c7bcfaa74b5272a909bb6e80",
+      "lines": [
+        390,
+        396
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Sign reversed from positive-inside distance; outward normal before map quantization.",
+      "normal": true,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "arya3d/liquid-glass-webgpu",
+      "revision": "90cb73931bbaf38bd54b3263cd3fda1daef1869c",
+      "path": "src/glassPassShader.ts",
+      "blob": "3a574df132bddde08284c5131173ecb2d31b305d",
+      "lines": [
+        71,
+        83
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Shader helper in common logical aspect-normalized units.",
+      "normal": false,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "namipsg/liquid-glass-forge",
+      "revision": "7b65acbf0c3161a84ad0b373ac3ae9e1550b438e",
+      "path": "packages/cpu/src/kernel.ts",
+      "blob": "d96b46f0ea2f9926b8c423da27386df50518f2fa",
+      "lines": [
+        163,
+        170
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "CPU geometry and outward normal, before coverage/weight.",
+      "normal": true,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "AndrewPrifer/liquid-dom",
+      "revision": "dd342ab663d718e8b4edf4cd39983b9a873360a7",
+      "path": "packages/core/src/shaders.ts",
+      "blob": "c751dd2b29a2e691ebb268e06753bf0dbaccf30b",
+      "lines": [
+        222,
+        243
+      ],
+      "operator": "pnorm-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Default smoothing 0.6, effective cap min(short half/r-1,0.6), exponent delta 10/3.",
+      "normal": false,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "support": [
+        {
+          "path": "packages/core/src/corner-smoothing.ts",
+          "blob": "b69d2f2d90b02fff1806a84175c36ae66ff8376c",
+          "lines": [
+            1,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "robinWongM/liquid-glass",
+      "revision": "c87b06546329bc25f71a019664d728731d44813b",
+      "path": "src/glass/sdf/analyticShader.ts",
+      "blob": "432933f0ff1b6c206aa659af21a6671e695ef57f",
+      "lines": [
+        9,
+        75
+      ],
+      "operator": "air-mode4-half-normalized",
+      "stage": "optical-field",
+      "scope": "Native-derived mode4, zero blend, identity normal matrix; normalized lane is rounded to half before multiplying radius.",
+      "normal": true,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "Glass-HQ/liquid-glass",
+      "revision": "d59b17c113574983017ca468ea8fb88ab4746353",
+      "path": "packages/liquid-glass/src/render/shaders/glass.frag.glsl",
+      "blob": "8cbb57f91d138d3caac732e87bd57028ef0277f3",
+      "lines": [
+        99,
+        187
+      ],
+      "operator": "hermite-polar-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Equal corner radii, full smoothing input 1, edge-specific caps; polar Hermite signed normal projection.",
+      "normal": false,
       "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
     }
   ]

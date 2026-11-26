@@ -4,12 +4,10 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {mode4Field} from "../web/native-field.mjs";
+import {OPERATORS,circularField} from "../benchmarks/operators.mjs";
 const root=new URL("../",import.meta.url);
 const read=async p=>JSON.parse(await readFile(new URL(p,root),"utf8"));
-export function circularDistance(x,y,w,h,r){
- const qx=Math.abs(x)-w/2+r,qy=Math.abs(y)-h/2+r;
- return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;
-}
+export function circularDistance(x,y,w,h,r){return circularField(x,y,w,h,r).distance;}
 export function cases(){
  const out=[];
  // No calibration, no dense stored data. Each point is an analytic query.
@@ -32,6 +30,14 @@ export function measure(evaluate,points=cases()){
  }
  return {points:points.length,normalizedMae:sum/points.length,normalizedRmse:Math.sqrt(square/points.length),normalizedMaxError:max,signMismatch};
 }
+export function measureNormal(evaluate,points=cases()){
+ let sum=0,max=0,count=0;
+ for(const p of points){const n=mode4Field(p.x,p.y,p.w,p.h,p.r).opticalNormal,got=evaluate(p.x,p.y,p.w,p.h,p.r).normal;
+ if(!got||!n||Math.hypot(...got)===0||Math.hypot(...n)===0)continue;
+ const e=Math.atan2(Math.abs(n[0]*got[1]-n[1]*got[0]),n[0]*got[0]+n[1]*got[1]);sum+=e*e;max=Math.max(max,e);count++;
+ }
+ return {points:count,rmsRadians:count?Math.sqrt(sum/count):null,maxRadians:count?max:null};
+}
 export async function run(){
  const registry=(await read("benchmarks/competitors.json")).competitors;
  const mappings=(await read("benchmarks/operator-mappings.json")).mappings;
@@ -42,13 +48,14 @@ export async function run(){
   if(!m||source?.status!=="scanned"||source?.operator_mapping_verified!==true||m.revision!==c.revision){
    results.push({repository:c.repository,revision:c.revision,status:"unmapped",score:null,reason:m?"Pinned mapping could not be verified":"No reviewed corresponding operator"});continue;
   }
-  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure(circularDistance)});
+  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null});
  }
  const measured=results.filter(x=>x.status==="measured-model-operator");
- const report={schema:1,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"single mathematical primitive; helpers, optical fields and coverage fields distinguished; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:measured.length?1:0,requiredCompetitors:30,fullComparativeGate:false,results};
+ const distinct=new Set(measured.map(x=>x.source.operator)).size;
+ const report={schema:1,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
  await mkdir(new URL("benchmark-output/",root),{recursive:true});
  await writeFile(new URL("benchmark-output/operator-comparison.json",root),JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({mapped:measured.length,corpus:results.length,pointsPerOperator:cases().length,score:measured[0]?.score??null,fullComparativeGate:false}));
+ console.log(JSON.stringify({mapped:measured.length,corpus:results.length,pointsPerOperator:cases().length,operatorClasses:Object.fromEntries([...new Set(measured.map(x=>x.source.operator))].map(k=>[k,measured.find(x=>x.source.operator===k).score])),fullComparativeGate:false}));
  return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await run();

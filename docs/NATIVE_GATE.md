@@ -16,7 +16,7 @@ The runner has a 50-minute wall-clock budget for its test subprocesses, short pr
 
 ## Release requirements not yet satisfied
 
-- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 13 source-bound primitive mappings are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
+- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 23 source-bound geometry mappings are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
 - Native event/appearance behavior and entire public interface coverage, with matched Rust/WebGPU path and container parity.
 - Continuous optical extrapolation justified against measured internal constraints, not invented native coefficients. General final blur selection, native GPU arithmetic and output color stages remain open.
 - Actual Apple hardware and browser page zoom validation. Finite floating-point fallback is not an arbitrary precision proof.
