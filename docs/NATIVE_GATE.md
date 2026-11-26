@@ -1,6 +1,6 @@
 # Native completion gate
 
-This gate targets the original 25F80/M2 machine. Do not pool evidence from another build, GPU, display scale or color mode. A one-hour **initial acceptance pass** is a planning budget, not a guarantee of completion. In particular, the 40-source census is finished but 30 real competitor capture adapters are not yet finished.
+This gate targets the original 25F80/M2 machine. Do not pool evidence from another build, GPU, display scale or color mode. A one-hour **initial acceptance pass** is a planning budget, not a guarantee of completion. In particular, the 40-source census is finished but the exploratory 12-adapter browser pilot does not yet fulfill the 30-qualified-competitor requirement.
 
 ## Before reconnecting
 The portable suite, native witness tests, source census and cross-language parity can run without the local Mac. Use the CI artifacts for exact revisions and source evidence. The repository remains private. Do not upload competitor code or proprietary Oracle data to a public site.
