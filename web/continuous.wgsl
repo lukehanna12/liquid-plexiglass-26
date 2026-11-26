@@ -151,13 +151,11 @@ fn diamondSource(center:vec2<f32>,pitch:vec2<f32>,cell:vec2<i32>)->vec4<f32>{
  }
  return out;
 }
-@compute @workgroup_size(64)
-fn main(@builtin(global_invocation_id) gid:vec3<u32>){
- let i=gid.x;if(i>=arrayLength(&queries)){return;}let q=queries[i];
+fn evaluateQuery(q:Query)->Result{
  var f=vec3<f32>(0.0);var bounds=vec4<f32>(0.0);
  if(q.geometry.y==7.0){
   let path=pathField(q.pathPoint);f=path.field.xyz;bounds=path.bounds;
-  if(path.field.w==0.0){results[i]=Result(vec4<f32>(f,0.0),vec4<f32>(0.0),vec4<f32>(0.0,0.0,0.0,-1.0),bounds);return;}
+  if(path.field.w==0.0){return Result(vec4<f32>(f,0.0),vec4<f32>(0.0),vec4<f32>(0.0,0.0,0.0,-1.0),bounds);}
  }else{f=geometry(q);}
  let disp=envelope(f.x,q.geometry.z,q.geometry.w);
  // Existing authored interaction, now in logical point units; not a recovered native law.
@@ -178,5 +176,10 @@ fn main(@builtin(global_invocation_id) gid:vec3<u32>){
   color=vec3<f32>(q.material.y)+clamp(src.rgb+vec3<f32>(edge+light),vec3<f32>(0.0),vec3<f32>(1.0))*(q.material.z-q.material.y);
  }
  color=mix(color,q.tint.rgb,sat(q.tint.a)*q.material.w);
- results[i]=Result(vec4<f32>(f,disp),src,vec4<f32>(color,select(0.0,1.0,f.x<=0.0)),bounds);
+ return Result(vec4<f32>(f,disp),src,vec4<f32>(color,select(0.0,1.0,f.x<=0.0)),bounds);
+}
+
+@compute @workgroup_size(64)
+fn main(@builtin(global_invocation_id) gid:vec3<u32>){
+ let i=gid.x;if(i<arrayLength(&queries)){results[i]=evaluateQuery(queries[i]);}
 }

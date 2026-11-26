@@ -53,7 +53,7 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
 export function sample(surface,scene,x,y,state){
  if(surface.glass.style==="identity")return [0,0,0,0];
  if(surface.path)throw Error("Vector paths use the WebGPU evaluator; CPU contour evaluation is separately exported.");
- const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond"});return a.slice(8,12);
+ const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function render(surface,scene,viewport,state){
  if(surface.glass.style==="identity")return new Float32Array(viewport.width*viewport.height*4);
@@ -82,3 +82,5 @@ export function glassEffectTransition(from,to,t,style="matchedGeometry"){
 }
 export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){return Glass.regular.tint(prominent&&tint[3]===0?[.15,.4,.9,.75]:tint).interactive();}
 export function stepInteraction(value,velocity,target,dt,rate=26){return glassSpring(value,velocity,target,dt,rate);}
+
+export {createCanvasRenderer} from "./canvas.mjs";

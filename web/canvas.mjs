@@ -1,0 +1,36 @@
+import {packPrefix} from "./gpu-evaluator.mjs";
+import {ContinuousScene} from "./sampling.mjs";
+import {makeQuery} from "./index.mjs";
+export async function createCanvasRenderer(canvas,scene,{path=null,integrator="prefix"}={}){
+ if(!(scene instanceof ContinuousScene)||!["prefix","direct"].includes(integrator))throw new TypeError("Fixed source and valid integrator required");
+ const adapter=await navigator.gpu?.requestAdapter();if(!adapter)throw Error("WebGPU unavailable");
+ const device=await adapter.requestDevice();const context=canvas.getContext("webgpu");if(!context){device.destroy();throw Error("WebGPU canvas unavailable");}
+ const buffers=[];let disposed=false;
+ const make=(data,usage)=>{const b=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});new Uint8Array(b.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));b.unmap();buffers.push(b);return b;};
+ try{
+ const code=await Promise.all(["vector-path.wgsl","continuous.wgsl","canvas.wgsl"].map(async name=>{const response=await fetch(new URL(name,import.meta.url));if(!response.ok)throw Error(name);return response.text();}));
+ const shader=device.createShaderModule({code:code.join("\n")});const info=await shader.getCompilationInfo();const errors=info.messages.filter(x=>x.type==="error");if(errors.length)throw Error(errors.map(x=>x.message).join("\n"));
+ const format=navigator.gpu.getPreferredCanvasFormat();context.configure({device,format,alphaMode:"premultiplied"});
+ const pipeline=await device.createRenderPipelineAsync({layout:"auto",vertex:{module:shader,entryPoint:"vertexMain"},fragment:{module:shader,entryPoint:"fragmentMain",targets:[{format}]},primitive:{topology:"triangle-list"}});
+ const source=Float32Array.from(scene.rgba),prefixBytes=(scene.width+1)*(scene.height+1)*32;
+ if(source.byteLength>device.limits.maxStorageBufferBindingSize||integrator==="prefix"&&prefixBytes>device.limits.maxStorageBufferBindingSize)throw RangeError("Source exceeds GPU binding budget");
+ const src=make(source,GPUBufferUsage.STORAGE),meta=make(Float32Array.from([scene.width,scene.height,0,0,...scene.step,integrator==="prefix"?1:0,1]),GPUBufferUsage.UNIFORM);
+ const vector=make(path?.curves??new Float32Array(12),GPUBufferUsage.STORAGE),prefix=make(integrator==="prefix"?packPrefix(scene.width,scene.height,source):new Float32Array(4),GPUBufferUsage.STORAGE);
+ const uniform=make(new Float32Array(72),GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
+ const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[[1,src],[2,meta],[4,vector],[5,prefix],[6,uniform]].map(([binding,buffer])=>({binding,resource:{buffer}}))});
+ return {adapter:adapter.info,draw(surface,{origin=[0,0],density=1,magnification=1,samples=2}={},state={}){
+ if(disposed)throw Error("Renderer disposed");
+ const rate=density*magnification;if(!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite)||!Number.isFinite(rate)||density<=0||magnification<=0||!Number.isInteger(samples)||samples<1||samples>4||!canvas.width||!canvas.height||Math.max(canvas.width,canvas.height)>device.limits.maxTextureDimension2D)throw RangeError("Invalid canvas viewport");
+ const identity=surface.glass.style==="identity";if(!identity){
+ if(surface.path!==path)throw Error("Vector path must match renderer construction");
+ const q=makeQuery(surface,...origin,state),data=new Float32Array(72);data.set(q);data.set(q.logical.diamondStep,14);
+ const gx=(origin[0]-scene.origin[0])/scene.step[0],gy=(origin[1]-scene.origin[1])/scene.step[1],ix=Math.floor(gx),iy=Math.floor(gy);
+ if(![ix,iy].every(x=>Number.isSafeInteger(x)&&Math.abs(x)<=1048576))throw RangeError("Source origin outside transport range");
+ data.set([0,0,rate,samples],56);data.set([q.logical.geometry[0],q.logical.geometry[1],q[20],q[21]],60);data.set([gx-ix,gy-iy,ix,iy],64);if(path)data.set([...path.origin,path.normalizedTolerance,path.scale],68);
+ device.queue.writeBuffer(uniform,0,data);
+ }
+ const encoder=device.createCommandEncoder(),pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}]});
+ if(!identity){pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);}pass.end();device.queue.submit([encoder.finish()]);
+ },async idle(){await device.queue.onSubmittedWorkDone();},dispose(){if(!disposed){disposed=true;context.unconfigure();for(const b of buffers)b.destroy();device.destroy();}}};
+ }catch(e){context.unconfigure();for(const b of buffers)b.destroy();device.destroy();throw e;}
+}
