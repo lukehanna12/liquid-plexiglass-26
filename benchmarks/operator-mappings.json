@@ -328,7 +328,25 @@
       "stage": "optical-field",
       "scope": "Native-derived mode4, zero blend, identity normal matrix; normalized lane is rounded to half before multiplying radius.",
       "normal": true,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "support": [
+        {
+          "path": "src/glass/material/shader.ts",
+          "blob": "0b85f8c6091e610b532bfc15cff4069a66858cd2",
+          "lines": [
+            95,
+            145
+          ]
+        },
+        {
+          "path": "src/glass/material/shader.ts",
+          "blob": "0b85f8c6091e610b532bfc15cff4069a66858cd2",
+          "lines": [
+            219,
+            244
+          ]
+        }
+      ]
     },
     {
       "repository": "Glass-HQ/liquid-glass",

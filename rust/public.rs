@@ -24,6 +24,12 @@ impl Glass{
   }};
   Ok(Material{amount:if regular{(-0.8*d).max(-60.)}else{(-d).max(-60.)},depth:if regular{(0.25*d).min(20.)}else{(0.36*d).min(20.)},face,kernel:Kernel::Diamond{pitch:[pitch;2]},tint:self.rgba,film:1.})
  }
+ pub fn air_background_surface(self,rect:[f64;4],shape:PublicShape)->Result<Surface>{
+  if self.interactive||self.rgba[3]!=0.{return Err(Error("AIR background requires static untinted material"))}
+  let mut s=self.surface(rect,shape,Interaction::default())?;
+  if let Face::Regular{rows}=s.material.face{s.material.face=Face::AirBackground{rows};}
+  Ok(s)
+ }
  pub fn surface(self,rect:[f64;4],shape:PublicShape,interaction:Interaction)->Result<Surface>{
   if !finite(&rect)||rect[2]<=0.||rect[3]<=0.{return Err(Error("invalid rect"))}let size=[rect[2],rect[3]];
   let shape=shape.resolve(size)?;

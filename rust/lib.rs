@@ -120,7 +120,7 @@ impl Scene {
 #[derive(Clone,Copy,Debug)]
 pub enum Kernel{Box{radius:Vec2},Diamond{pitch:Vec2}}
 #[derive(Clone,Copy,Debug)]
-pub enum Face{Clear{black:f64,white:f64},Regular{rows:[[f64;4];3]},Identity}
+pub enum Face{Clear{black:f64,white:f64},Regular{rows:[[f64;4];3]},AirBackground{rows:[[f64;4];3]},Identity}
 #[derive(Clone,Copy,Debug)]
 pub struct Material{pub amount:f64,pub depth:f64,pub face:Face,pub kernel:Kernel,pub tint:Color,pub film:f64}
 #[derive(Clone,Copy,Debug,Default)]
@@ -144,10 +144,11 @@ impl Surface{
   let shift=[0,1].map(|k|prox*(rel[k]*(i.hover*0.55+i.press*1.1)+i.velocity[k]*(i.hover*0.42+i.press*0.65)));
   let at=[p[0]+f.normal[0]*disp+shift[0],p[1]+f.normal[1]*disp+shift[1]];
   let src=match m.kernel{Kernel::Box{radius}=>scene.integrate(at,radius)?,Kernel::Diamond{pitch}=>scene.diamond(at,pitch)?};
+  if let Face::AirBackground{rows}=m.face{return air_material::background(src,rows)}
   let rim=(-f.distance.abs()*1.16).exp();let edge=(rim*0.28).clamp(0.,0.28);
   let light=prox*(i.hover*0.075+i.press*0.06)+rim*prox*i.press*0.035;
   let mut color=[0.;4];
-  for k in 0..3{let c=match m.face{Face::Clear{black,white}=>black+sat(src[k]+edge+light)*(white-black),Face::Regular{rows}=>sat(src[0]*rows[k][0]+src[1]*rows[k][1]+src[2]*rows[k][2]+rows[k][3]+(edge+light)*0.75),Face::Identity=>0.};color[k]=mix(c,m.tint[k],m.tint[3]*m.film)}color[3]=1.;
+  for k in 0..3{let c=match m.face{Face::Clear{black,white}=>black+sat(src[k]+edge+light)*(white-black),Face::Regular{rows}=>sat(src[0]*rows[k][0]+src[1]*rows[k][1]+src[2]*rows[k][2]+rows[k][3]+(edge+light)*0.75),Face::AirBackground{..}=>unreachable!(),Face::Identity=>0.};color[k]=mix(c,m.tint[k],m.tint[3]*m.film)}color[3]=1.;
   if !finite(&color){return Err(Error("nonfinite color"))}Ok(color)
  }
 }
@@ -180,3 +181,5 @@ mod tests{
 pub mod public;
 
 pub mod vector;
+
+pub mod air_material;

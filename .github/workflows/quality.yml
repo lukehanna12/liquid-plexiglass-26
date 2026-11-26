@@ -22,6 +22,7 @@ jobs:
       - run: cargo test
       - run: node scripts/parity.mjs
       - run: node scripts/optical-parity.mjs
+      - run: node scripts/air-parity.mjs
       - run: python3 -m py_compile native/qualify.py
       - run: cargo build --release
 

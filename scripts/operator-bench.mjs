@@ -5,6 +5,7 @@ import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {mode4Field} from "../web/native-field.mjs";
 import {OPERATORS,circularField} from "../benchmarks/operators.mjs";
+import {airLPHFace,AIR_LPH_EPSILON} from "../web/air-material.mjs";
 const root=new URL("../",import.meta.url);
 const read=async p=>JSON.parse(await readFile(new URL(p,root),"utf8"));
 export function circularDistance(x,y,w,h,r){return circularField(x,y,w,h,r).distance;}
@@ -52,7 +53,15 @@ export async function run(){
  }
  const measured=results.filter(x=>x.status==="measured-model-operator");
  const distinct=new Set(measured.map(x=>x.source.operator)).size;
- const report={schema:1,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
+ const peer=measured.find(x=>x.repository==="robinWongM/liquid-glass");
+ // Compare a corresponding internal stage under explicit low-alpha controls.
+ // The reference is the pinned LPH SSA real-arithmetic counterpart, not
+ // native execution. LPF or unknown precision modes are not scored here.
+ let materialStageComparison=null;
+ if(peer){const rows=[1,0,0,0,0,1,0,0,0,0,1,0];let sum=0,max=0,count=0;
+ for(const alpha of [0,1e-7,1e-6,1e-5,AIR_LPH_EPSILON/2,AIR_LPH_EPSILON,2*AIR_LPH_EPSILON,.01,.5,1])for(const v of [-2,-.3,.1,.5,1,2]){const src=[alpha*v,alpha*.7,alpha*.3,alpha],native=airLPHFace(src,rows);for(let i=0;i<3;i++){const got=(Math.abs(src[i])<.000001?0:src[i])/Math.max(alpha,.000001);const e=Math.abs(got-native[i]);sum+=e*e;max=Math.max(max,e);count++;}}
+ materialStageComparison={repository:peer.repository,operator:"LPH source snap and unpremultiplication",reference:"pinned AIR source lines 453-470, half epsilon 0x068E",explicitPrecision:"LPH real-arithmetic continuation only",channels:count,rms:Math.sqrt(sum/count),max,scope:"not a full-material or displayed-color score"};}
+ const report={schema:1,materialStageComparison,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
  await mkdir(new URL("benchmark-output/",root),{recursive:true});
  await writeFile(new URL("benchmark-output/operator-comparison.json",root),JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify({mapped:measured.length,corpus:results.length,pointsPerOperator:cases().length,operatorClasses:Object.fromEntries([...new Set(measured.map(x=>x.source.operator))].map(k=>[k,measured.find(x=>x.source.operator===k).score])),fullComparativeGate:false}));

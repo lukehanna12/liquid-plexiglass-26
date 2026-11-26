@@ -151,6 +151,16 @@ fn diamondSource(center:vec2<f32>,pitch:vec2<f32>,cell:vec2<i32>)->vec4<f32>{
  }
  return out;
 }
+// AIR no-bleed LPH source lines 453-524, 674-698: continuous
+// arithmetic counterpart with measured static face opacity=1, clamp=1, EDR=1.
+// Input sample is premultiplied working-space RGBA. No authored lighting.
+fn airBackgroundFace(src:vec4<f32>,q:Query)->vec3<f32>{
+ let epsilon=1678.0/16777216.0;
+ let snapped=select(src.rgb,vec3<f32>(0.0),abs(src.rgb)<vec3<f32>(epsilon));
+ let straight=snapped/max(src.a,epsilon);
+ let color=vec3<f32>(dot(straight,q.face0.xyz)+q.face0.w,dot(straight,q.face1.xyz)+q.face1.w,dot(straight,q.face2.xyz)+q.face2.w);
+ return clamp(color,vec3<f32>(-.75),vec3<f32>(1.0));
+}
 fn evaluateQuery(q:Query)->Result{
  var f=vec3<f32>(0.0);var bounds=vec4<f32>(0.0);
  if(q.geometry.y==7.0){
@@ -167,6 +177,7 @@ fn evaluateQuery(q:Query)->Result{
  var src:vec4<f32>;
  if(scene.step.w>0.0){src=diamondSource(center,q.source.zw,cell);}
  else{src=integrateSource(center,q.source.zw,cell);}
+ if(q.interaction.z==1.0){return Result(vec4<f32>(f,disp),src,vec4<f32>(airBackgroundFace(src,q),select(0.0,1.0,f.x<=0.0)),bounds);}
  let rim=exp(-abs(f.x)*1.16);let edge=clamp(rim*.28,0.0,.28);
  let light=prox*(hover*.075+press*.06)+rim*prox*press*.035;
  var color:vec3<f32>;
