@@ -20,3 +20,20 @@ jobs:
       - run: cargo test
       - run: node scripts/parity.mjs
       - run: cargo build --release
+
+      - run: npm run bench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-numerical-benchmark
+          path: benchmark-output/
+  competitor-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/audit-competitors.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinned-competitor-source-audit
+          path: benchmark-output/

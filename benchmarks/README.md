@@ -1,0 +1,9 @@
+# Benchmark protocol
+
+The pinned registry contains 40 discovered public candidates, ordered by GitHub stars. This is a transparent search population, not proof of exhaustive web discovery or optical rank. Some are reusable demonstrations, not packaged libraries; source audit labels must retain that distinction. The source census scans actual pinned Git blobs without installing or executing third-party code; regex hits are inspection pointers, not feature certification.
+
+Run `python3 scripts/audit-competitors.py` for a reproducible static inventory. Run `npm run bench` for our logical CPU throughput. Neither gives a fidelity ranking. The native ranking requires aligned captures of the identical source, glass state, crop, color space and output density, and a host adapter for each competitor. The scorer rejects missing/mismatched controls and never assigns zero to unsupported cases. Do not compare different native versions, screenshots from unrelated demos, or a simulation against itself.
+
+For a measured ranking, create a capture manifest containing target, required_cases (unique ids), native (frame entries) and candidates (name, revision, frames). Each frame entry contains case, file (raw RGBA8 relative path), sha256, width, height, color_space, density, source_sha256, roi ([x,y,w,h]). Capture the entire scene with an identical background and viewport; use an agreed fixed lens ROI. Include a separate edge band and interior case set if needed. Run `python3 scripts/score.py capture-manifest.json --output benchmark-output/fidelity.json`.
+
+Use default parameters first, then a fixed calibration subset for optional fitted parameters. Lock fitted settings before holdout measurements. Report all coverage, failed captures, frame times, environment and error distributions. A competitor without a supported shape remains unranked for the full suite. No native visual capture is present in the portable checkout; actual native ranking is outstanding.

@@ -1,0 +1,194 @@
+{
+  "target": {
+    "macOS": "26.5.1",
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "scene": {
+    "width": 512,
+    "height": 384,
+    "source": "fixed seeded color/stripe/grid pattern; fixture seed 193 and 197",
+    "color": "sRGB display capture or explicitly tagged linear internal data; never compare mixed spaces"
+  },
+  "cases": [
+    {
+      "id": "clear-pill-dark",
+      "style": "clear",
+      "shape": "capsule",
+      "scheme": "dark",
+      "rect": [
+        96,
+        132,
+        320,
+        64
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "regular-pill-light",
+      "style": "regular",
+      "shape": "capsule",
+      "scheme": "light",
+      "rect": [
+        96,
+        132,
+        320,
+        64
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "regular-square-dark",
+      "style": "regular",
+      "shape": "rounded-rectangle",
+      "scheme": "dark",
+      "rect": [
+        160,
+        96,
+        192,
+        192
+      ],
+      "radii": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "clear-thin",
+      "style": "clear",
+      "shape": "capsule",
+      "scheme": "dark",
+      "rect": [
+        96,
+        140,
+        320,
+        22
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "clear-tinted",
+      "style": "clear",
+      "shape": "rounded-rectangle",
+      "scheme": "light",
+      "rect": [
+        96,
+        96,
+        320,
+        120
+      ],
+      "radii": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "tint": [
+        0.1,
+        0.4,
+        0.8,
+        0.3
+      ]
+    },
+    {
+      "id": "regular-asymmetric",
+      "style": "regular",
+      "shape": "rounded-rectangle",
+      "scheme": "dark",
+      "rect": [
+        96,
+        96,
+        320,
+        120
+      ],
+      "radii": [
+        12,
+        24,
+        36,
+        48
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "clear-large",
+      "style": "clear",
+      "shape": "rounded-rectangle",
+      "scheme": "dark",
+      "rect": [
+        32,
+        32,
+        448,
+        320
+      ],
+      "radii": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "identity-control",
+      "style": "identity",
+      "shape": "rectangle",
+      "scheme": "dark",
+      "rect": [
+        96,
+        132,
+        320,
+        64
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "density": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "heldoutSeeds": [
+    193,
+    197
+  ]
+}
