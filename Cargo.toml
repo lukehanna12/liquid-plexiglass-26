@@ -1,0 +1,17 @@
+[package]
+name = "liquid-plexiglass-26"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Continuous optical material evaluator, target-locked macOS evidence"
+
+[lib]
+path = "rust/lib.rs"
+
+[[bin]]
+name = "lp26"
+path = "rust/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
