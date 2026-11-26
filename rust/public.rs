@@ -15,9 +15,10 @@ impl Glass{
   if !finite(&size)||size.iter().any(|x|*x<=0.)||!self.rgba.iter().all(|x|(0. ..=1.).contains(x)){return Err(Error("invalid public material"))}
   let d=size[0].min(size[1]);let regular=self.style==Style::Regular;
   let radius=native_public_blur_radius(regular,size)?;
-  let word=observed_blur_word(radius as f32,1.,if regular{0.25}else{0.5})?;
+  // Finite selected offscreen Surface scale, not the initial backdrop scale.
+  let word=observed_blur_word(radius as f32,1.,0.25)?;
   let pitch=(2f64.powf(blur_lod(word,1.)?)/4.).max(0.125);
-  let face=match self.style{Style::Identity=>Face::Identity,Style::Clear=>Face::Clear{black:0.,white:1.},Style::Regular=>{
+  let face=match self.style{Style::Identity=>Face::Identity,Style::Clear=>Face::Regular{rows:match self.scheme{Scheme::Dark=>[[0.8994140625,-0.169921875,-0.0170745849609375,0.09747314453125],[-0.05047607421875,0.7802734375,-0.0171661376953125,0.09747314453125],[-0.050537109375,-0.1697998046875,0.9326171875,0.09747314453125]],Scheme::Light=>[[0.85205078125,-0.1610107421875,-0.01617431640625,0.280029296875],[-0.047821044921875,0.7392578125,-0.016265869140625,0.280029296875],[-0.047882080078125,-0.160888671875,0.8837890625,0.280029296875]]}},Style::Regular=>{
    let (large,small)=match self.scheme{Scheme::Dark=>([[0.56689453125,-0.279052734375,-0.028106689453125,0.1300048828125],[-0.0828857421875,0.37109375,-0.028167724609375,0.1300048828125],[-0.08294677734375,-0.27880859375,0.6220703125,0.1300048828125]],[[0.654296875,-0.32177734375,-0.032440185546875,0.07501220703125],[-0.09564208984375,0.42822265625,-0.032501220703125,0.07501220703125],[-0.095703125,-0.32177734375,0.71728515625,0.07501220703125]]),Scheme::Light=>([[0.57421875,-0.255615234375,-0.0257568359375,0.6748046875],[-0.07598876953125,0.394287109375,-0.0258331298828125,0.6748046875],[-0.0760498046875,-0.255615234375,0.6240234375,0.6748046875]],[[0.61767578125,-0.4453125,-0.044891357421875,0.85009765625],[-0.13232421875,0.3046875,-0.044952392578125,0.85009765625],[-0.13232421875,-0.445068359375,0.705078125,0.85009765625]])};
    let t=((d-60.)/5.).clamp(0.,1.);let rows=std::array::from_fn(|i|std::array::from_fn(|j|mix(small[i][j],large[i][j],t)));Face::Regular{rows}
   }};

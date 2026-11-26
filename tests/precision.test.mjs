@@ -30,3 +30,10 @@ test("presentation fallback encodes each final subsample before averaging",async
  const a=renderCPU(s,scene,view,{},(_s,_b,x)=>[x,x,x,1],undefined,x=>x*x);
  assert.equal(a[0],.3125);
 });
+
+test("logical fallback retains original coefficient and corner precision instead of f32 transport rounding",async()=>{
+ const {query,pointReference}=await import("../web/gpu-evaluator.mjs");
+ const a=query({x:17.000000001,y:9.000000001,w:40,h:30,r:7,mode:5,radii:[-7.00000001,-6.00000001,-5.00000001,-4.00000001],sceneX:61,sceneY:21,amount:-17.0000001,depth:6.00000001,diamondStep:[.75,.75]});
+ const g=pointReference(a,scene,{kernel:"diamond",precision:"logical"}),t=pointReference(a,scene,{kernel:"diamond"});
+ assert.equal(a.logical.lanes[8],-7.00000001);assert.notEqual(a[8],a.logical.lanes[8]);assert.ok(g.every(Number.isFinite)&&t.every(Number.isFinite));assert.notDeepEqual(g,t);
+});

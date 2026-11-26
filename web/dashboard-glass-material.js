@@ -4,7 +4,8 @@
  * 12 public cases / 36 same-event 264-byte CPU->mapped->Metal binding
  * joins per process. Face matrix is exactly bytes 128..151 of binding 1.
  * The captured rows are HALF, not scalar black/white endpoint blends.
- * Clear deliberately retains the established public rendering path.
+ * Clear rows below retain the observed scheme-specific native bindings.
+ * Their extension beyond the recorded geometry is explicitly unproved.
  */
 import {nativePublicBlurRadius,observedBlurWord} from "./public-scalars.mjs";
 export const GLASS_MATERIALS=Object.freeze(["clear","regular","dropdown","clock-text"]);
@@ -15,6 +16,14 @@ export const NATIVE_REGULAR_FACE_HEX=Object.freeze({
  light:Object.freeze({large:"983817b498a66639ddac4f369da66639deac17b4fe386639",
    small:"f13820b7bfa9cd3a3cb0e034c1a9cd3a3cb01fb7a439cd3a"})
 });
+export const NATIVE_CLEAR_FACE_HEX=Object.freeze({
+ dark:"323b70b15fa43d2e76aa3e3a65a43d2e78aa6fb1763b3d2e",
+ light:"d13a27b124a47b341faaea392aa47b3421aa26b1123b7b34"
+});
+export function resolveClearFace(scheme){
+ if(!Object.hasOwn(NATIVE_CLEAR_FACE_HEX,scheme))throw RangeError("Unknown material scheme");
+ return decodeFaceHalfRows(NATIVE_CLEAR_FACE_HEX[scheme]);
+}
 export function decodeFaceHalfRows(hex){
  if(!/^[0-9a-f]{48}$/.test(hex))throw new RangeError("Expected three little-endian half4 rows");
  const out=[];

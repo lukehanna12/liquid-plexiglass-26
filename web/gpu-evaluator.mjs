@@ -5,7 +5,9 @@ import {ContinuousScene} from "./sampling.mjs";
 import {diamond} from "./native-diamond.mjs";
 export const LANES=56,OUTPUT=16;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dot=(a,b)=>a.reduce((z,x,i)=>z+x*b[i],0);
-export function pointReference(a,scene,{kernel="box",lod=null,field=null}={}){
+export function pointReference(a,scene,{kernel="box",lod=null,field=null,precision="transport"}={}){
+ if(precision==="logical"){const exact=a.logical?.lanes;if(!exact)throw RangeError("Missing logical parameters");const logical=a.logical;a=exact;Object.defineProperty(a,"logical",{value:logical,configurable:true});}
+ else if(precision!=="transport")throw RangeError("Unknown query precision");
  const [x,y,w,h,r]=a.logical?.geometry??a;const [, , , , ,mode,amount,depth]=a;
  const g=field??(mode===4?mode4Field(x,y,w,h,r):mode===5?mode5Field(x,y,w,h,Array.from(a.slice(8,12))):roundedBoxField(x,y,w,h,r));
  const n=g.opticalNormal??g.gradient??[0,0],d=g.distance,disp=refractionEnvelope(d,amount,depth).displacement;
@@ -20,8 +22,9 @@ export function pointReference(a,scene,{kernel="box",lod=null,field=null}={}){
 }
 function stagePitch(a){const s=a.logical?.diamondStep;if(!s||s.length!==2||!s.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Explicit logical diamondStep required");return s;}
 export function query({x,y,w,h,r,mode=4,radii=[-r,-r,-r,-r],amount=-60,depth=20,sceneX=x,sceneY=y,blur=[4,4],diamondStep=null,regular=false,face=[.05,.8],tint=[0,0,0,0],film=.25,pointer=[0,0,0,0],hover=0,press=0,rows=[1,0,0,0,0,1,0,0,0,0,1,0]}){
- const a=Float32Array.from([x,y,w,h,r,mode,amount,depth,...radii,sceneX,sceneY,...blur,regular?1:0,...face,film,x-pointer[0],y-pointer[1],pointer[2],pointer[3],...tint,...rows,hover,press,0,0,x-w/2,-x-w/2,y-h/2,-y-h/2,0,0,0,0,0,0,0,0]);
- Object.defineProperty(a,"logical",{value:{geometry:[x,y,w,h,r],source:[sceneX,sceneY],diamondStep}});
+ const lanes=Float64Array.from([x,y,w,h,r,mode,amount,depth,...radii,sceneX,sceneY,...blur,regular?1:0,...face,film,x-pointer[0],y-pointer[1],pointer[2],pointer[3],...tint,...rows,hover,press,0,0,x-w/2,-x-w/2,y-h/2,-y-h/2,0,0,0,0,0,0,0,0]);
+ const a=Float32Array.from(lanes);
+ Object.defineProperty(a,"logical",{value:{geometry:[x,y,w,h,r],source:[sceneX,sceneY],diamondStep,lanes}});
  if(a.length!==LANES||!a.every(Number.isFinite)||w<=0||h<=0||depth<=0||blur.some(v=>v<0)||![4,5,6,7].includes(mode)||r<0||(mode===4&&r===0)||(mode===5&&radii.some(v=>v===0))||(mode===6&&r>Math.min(w,h)/2))throw new RangeError("Invalid experimental query");
  return a;
 }

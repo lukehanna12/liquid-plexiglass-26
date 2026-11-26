@@ -1,0 +1,141 @@
+{
+  "schema": "liquid-plexiglass-live-public-blur-encoder-join-v1",
+  "target": {
+    "build": "25F80",
+    "cpu": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_glass_public_binding.swift",
+  "producer_source": "model/primary_evidence/scalars/live_swiftui_public_radius_source.json",
+  "heldout_source": "model/primary_evidence/scalars/live_public_geometry_radius_heldout.json",
+  "related_mathematical_body": "model/primary_evidence/scalars/live_blur_dataflow.json.xz",
+  "code": {
+    "quartzcore_render_body_unslid": "0x18a7780dc",
+    "quartzcore_render_product_unslid": "0x18a778b4c",
+    "quartzcore_fragment_arg_encoder_unslid": "0x18a639bfc",
+    "cpu_to_metal_memcopy_done_unslid": "0x18a639cd0",
+    "encoder_buffer_binding_done_unslid": "0x18a639d34"
+  },
+  "abi": {
+    "fragment_arg_index": 1,
+    "source_bytes": 264,
+    "source_blur_offset": 88,
+    "source_blur_bytes": 4
+  },
+  "cases": [
+    {
+      "case_index": 0,
+      "style": "regular",
+      "min_dimension": 75,
+      "public_blur_radius": 2.482142857142857,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "e32b7e3f",
+      "mapped_argument_source_hex": "e32b7e3f",
+      "encoder_bound_argument_hex": "e32b7e3f",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 1,
+      "style": "clear",
+      "min_dimension": 75,
+      "public_blur_radius": 6.875,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "00003040",
+      "mapped_argument_source_hex": "00003040",
+      "encoder_bound_argument_hex": "00003040",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 2,
+      "style": "regular",
+      "min_dimension": 48.1,
+      "public_blur_radius": 2.0017857142857145,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "9dfb4c3f",
+      "mapped_argument_source_hex": "9dfb4c3f",
+      "encoder_bound_argument_hex": "9dfb4c3f",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 3,
+      "style": "clear",
+      "min_dimension": 48.1,
+      "public_blur_radius": 5.006944444444445,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "832d0040",
+      "mapped_argument_source_hex": "832d0040",
+      "encoder_bound_argument_hex": "832d0040",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 4,
+      "style": "regular",
+      "min_dimension": 112,
+      "public_blur_radius": 3.142857142857143,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "0feaa03f",
+      "mapped_argument_source_hex": "0feaa03f",
+      "encoder_bound_argument_hex": "0feaa03f",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 5,
+      "style": "clear",
+      "min_dimension": 112,
+      "public_blur_radius": 9.444444444444445,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "1dc77140",
+      "mapped_argument_source_hex": "1dc77140",
+      "encoder_bound_argument_hex": "1dc77140",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 6,
+      "style": "regular",
+      "min_dimension": 160,
+      "public_blur_radius": 4,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "cdcccc3f",
+      "mapped_argument_source_hex": "cdcccc3f",
+      "encoder_bound_argument_hex": "cdcccc3f",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    },
+    {
+      "case_index": 7,
+      "style": "clear",
+      "min_dimension": 120,
+      "public_blur_radius": 10,
+      "selected_factor_hex": "cdcccc3e",
+      "cpu_product_hex": "00008040",
+      "mapped_argument_source_hex": "00008040",
+      "encoder_bound_argument_hex": "00008040",
+      "cpu_product_count": 1,
+      "verified_mapped_copy_count": 3,
+      "verified_encoder_bind_count": 3
+    }
+  ],
+  "totals": {
+    "public_style_geometry_cases": 8,
+    "cpu_product_observations": 8,
+    "exact_mapped_buffer_copies": 24,
+    "exact_encoder_buffer_identity_joins": 24,
+    "exact_validated_copy_bytes": 6336
+  },
+  "method": "Offscreen NSGlassEffectView mutated using public style and frame only. LLDB at byte-identical native GlassBackgroundFilter::render product, MetalBufferPool::encode_fragment_arg mapped-buffer post-copy and encoder callback return. For each matched index-1 264-byte upload, compare all 264 source bytes to actual mapped destination; then match (pool address, offset), MTLBuffer pointer and 264 bytes at callback return. Verify Float32 word at offset 88 against CPU product for same public case, without relying on pixel hashes.",
+  "finite_limit": "The eight selected public styles/geometry cases do not structurally enumerate every renderer state, downsample/mipmap path, transform scale, or all target future environments; direct shader function/draw identity for these eight was not separately recorded. This is an exact same-case source→mapped MTLBuffer→encoder binding witness, not full universal public scalar closure.",
+  "status": "LG-P-SCALARS-OPEN"
+}

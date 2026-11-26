@@ -1,0 +1,286 @@
+{
+  "schema": "liquid-plexiglass-swiftui-thin-clear-rect-finite-v1",
+  "target": {
+    "macos": "26.5.1",
+    "build": "25F80",
+    "device": "MacBook Air M2 (Mac14,15)",
+    "gpu": "Apple M2 / G14G target family",
+    "xcode": "26.5",
+    "display_backing_scale": 2
+  },
+  "source": "Owned mounted NSHostingView SwiftUI Glass.clear.interactive(on), in: .rect; flat opaque gray backdrop, centered within 900x400pt borderless dark-appearance window; CAFilter KVC read after layout/CATransaction.flush.",
+  "scope": "Finite 8 geometry derivation configurations at 700pt width plus 3 independent heldout width/height configurations (320/700/820pt) with interactive false/true and two in-process repetitions, repeated byte-identically in two separately launched native processes per probe. 44 observed controls per process across both probe programs. This measures public SwiftUI-to-CAFilter state only; NOT CPU-to-Metal binding, GPU execution, dynamics, native texture/color/output pixel equivalence or a universal height formula.",
+  "groups": [
+    {
+      "id": "derivation",
+      "source": "model/probes/target_swiftui_thin_clear_rect.swift",
+      "source_sha256": "8ca673f8eaafec0df00e44dcf5321b8cb18eb764006fc7a1efc9901a6d29db6d",
+      "stdout_sha256": "0a2657a0a8be54e5bd8539cdc6382262537a8112e4af13fb63670639e11a0558",
+      "process_replicates": 2,
+      "within_process_replicates": 2,
+      "interactive_controls": [
+        false,
+        true
+      ],
+      "full_output_word_identical_between_independent_processes": true,
+      "rows": [
+        {
+          "requested_width": 700,
+          "requested_height": 16.275,
+          "native_width": 700.0000000000001,
+          "native_height": 16,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c030000000000000",
+          "inputInnerRefractionHeight_f64": "40170a3d70a3d70a",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 18.89453125,
+          "native_width": 700.0000000000001,
+          "native_height": 19,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c033000000000000",
+          "inputInnerRefractionHeight_f64": "401b5c28f5c28f5c",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 22.575,
+          "native_width": 700.0000000000001,
+          "native_height": 23,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c037000000000000",
+          "inputInnerRefractionHeight_f64": "40208f5c28f5c28f",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 24,
+          "native_width": 700.0000000000001,
+          "native_height": 24,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c038000000000000",
+          "inputInnerRefractionHeight_f64": "402147ae147ae148",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 30,
+          "native_width": 700.0000000000001,
+          "native_height": 30,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c03e000000000000",
+          "inputInnerRefractionHeight_f64": "4025999999999999",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 47.5,
+          "native_width": 700.0000000000001,
+          "native_height": 47.5,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c047c00000000000",
+          "inputInnerRefractionHeight_f64": "4031199999999999",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 48.5,
+          "native_width": 700.0000000000001,
+          "native_height": 48.5,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014238e38e38e39",
+          "inputInnerRefractionAmount_f64": "c048400000000000",
+          "inputInnerRefractionHeight_f64": "403175c28f5c28f6",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 84,
+          "native_width": 700.0000000000001,
+          "native_height": 84,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "401e000000000000",
+          "inputInnerRefractionAmount_f64": "c04e000000000000",
+          "inputInnerRefractionHeight_f64": "4034000000000000",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heldout",
+      "source": "model/probes/target_swiftui_thin_clear_rect_heldout.swift",
+      "source_sha256": "cf1e5a98507587c3d6d00816d83babc0ce29ca84070eddb57c6540203cbb3a7a",
+      "stdout_sha256": "b83100e83cf3fe1f12d9327a90b619b23bc0a48cee785ee041e022a8c1020596",
+      "process_replicates": 2,
+      "within_process_replicates": 2,
+      "interactive_controls": [
+        false,
+        true
+      ],
+      "full_output_word_identical_between_independent_processes": true,
+      "rows": [
+        {
+          "requested_width": 320,
+          "requested_height": 17.375,
+          "native_width": 320,
+          "native_height": 17,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c031000000000000",
+          "inputInnerRefractionHeight_f64": "40187ae147ae147b",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 700,
+          "requested_height": 20.125,
+          "native_width": 700.0000000000001,
+          "native_height": 20,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c034000000000000",
+          "inputInnerRefractionHeight_f64": "401ccccccccccccc",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        },
+        {
+          "requested_width": 820,
+          "requested_height": 22.125,
+          "native_width": 820,
+          "native_height": 22,
+          "backdrop_scale_f64": "3fe0000000000000",
+          "filters": 1,
+          "inputBlurRadius_f64": "4014000000000000",
+          "inputInnerRefractionAmount_f64": "c036000000000000",
+          "inputInnerRefractionHeight_f64": "401fae147ae147ae",
+          "inputOuterRefractionAmount_f64": "0000000000000000",
+          "inputOuterRefractionHeight_f64": "0000000000000000",
+          "inputFaceColorMatrixWhite_f64": "3fe99999a0000000",
+          "inputFaceColorMatrixBlack_f64": "3fa99999a0000000",
+          "inputFaceColorMatrixFillColor_rgba": [
+            1,
+            1,
+            1,
+            0.05000000074505806
+          ]
+        }
+      ]
+    }
+  ],
+  "verified_finite_relation": "At resolved backdrop heights 16,17,19,20,22,23,24,30,47.5,48.5,84pt, observed inputInnerRefractionAmount = -min(60,nativeHeight); inputInnerRefractionHeight = min(20,0.36*nativeHeight); inputBlurRadius = clamp(5+(nativeHeight-48)*5/72,5,10). Observed scale=0.5. Claim is only the recorded finite rows.",
+  "negative_control": "The earlier ten-case geometry projection max(-60,-0.8*d) and min(20,0.25*d) disagrees with this straight-rect SwiftUI case (e.g. native height 19 -> amount -19, height 6.84). Do not replace the previous distinct stimulus. The current browser color mix to black also conflicts with the measured white face fill INPUT, but this measurement does not prove the shader's executed fill/compositing equation.",
+  "limits": [
+    "No direct shader fragment identity, binding byte length, renderer-selected mip/cache/scale or output attachment captured.",
+    "Static interactive(on/off) has identical inspected keys and values; no conclusion about pointer-event dynamics.",
+    "Two-point long-edge flat geometry, not a rounded capsule or arbitrarily sized CSS browser rect.",
+    "Exact native height follows the observed snapped layer bounds at 2x backing scale; requested browser CSS height is not an exact native point-height mapping.",
+    "The empirical finite relations must not be extrapolated to HDR, P3, other hardware/OS builds or arbitrary transparent/animated content.",
+    "LG-P-SCALARS, LG-SR-NATIVE and LG-Q-NUMERICAL remain OPEN."
+  ]
+}

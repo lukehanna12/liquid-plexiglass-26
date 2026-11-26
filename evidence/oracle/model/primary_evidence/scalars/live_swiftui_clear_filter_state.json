@@ -1,0 +1,253 @@
+{
+  "schema": "liquid-plexiglass-public-swiftui-to-ca-filter-finite-v1",
+  "evidence_id": "E-P-SWIFTUI-CLEAR-CA-FILTER-FINITE",
+  "target": {
+    "build": "25F80",
+    "os": "macOS 26.5.1",
+    "device": "Apple M2",
+    "gpu": "G14G",
+    "sdk": "MacOSX26.5.sdk"
+  },
+  "scope": "Finite mounted NSHostingView on exact macOS target with 400x280 hosting bounds, 128x84 glass shape and 19-point corner radius, SwiftUI Glass.regular/clear and interactive Boolean controls. Raw native CAFilter input keys and values are read after layout/display/transaction flush. Six case slots in two independently repeated process executions. Native renderer GPU binding and event-dependent dynamics are not established.",
+  "public_inputs": {
+    "host_bounds_points": [
+      400,
+      280
+    ],
+    "glass_bounds_points": [
+      128,
+      84
+    ],
+    "corner_radius_points": 19,
+    "background": "Color.gray",
+    "tint": "none"
+  },
+  "native_probe_source_sha256": {
+    "model/probes/target_swiftui_clear_filter_state.swift": "2ddc2f2d40db14c41cf78e67641b6da7e96246ba9bf3449466cca7ef89b6b0d8",
+    "model/probes/target_swiftui_clear_filter_state.m": "2c68a2c2c5b854bd02e0bf8dfb56e85e47572681a4016fe6d59dcb70f6155aae"
+  },
+  "observation": {
+    "native_process_replicates": 2,
+    "all_semantic_case_observations_exact_replicate": true,
+    "case_sequence": [
+      "regular_off",
+      "clear_off",
+      "clear_on",
+      "clear_off_again",
+      "regular_on",
+      "regular_off_again"
+    ],
+    "style_by_case": {
+      "regular_off": "regular",
+      "clear_off": "clear",
+      "clear_on": "clear",
+      "clear_off_again": "clear",
+      "regular_on": "regular",
+      "regular_off_again": "regular"
+    },
+    "interaction_by_case": {
+      "regular_off": false,
+      "clear_off": false,
+      "clear_on": true,
+      "clear_off_again": false,
+      "regular_on": true,
+      "regular_off_again": false
+    },
+    "common_layer_topology": [
+      "depth=0 class=NSViewBackingLayer width=400.0 height=280.0",
+      "depth=1 class=CALayer width=400.0 height=280.0",
+      "depth=1 class=CALayer width=128.0 height=84.0",
+      "depth=2 class=SwiftUI.SDFLayer width=128.0 height=84.0",
+      "depth=3 class=CALayer width=0.0 height=0.0",
+      "depth=3 class=CALayer width=128.0 height=84.0",
+      "depth=4 class=CABackdropLayer width=128.0 height=84.0",
+      "depth=5 class=CASDFLayer width=128.0 height=84.0",
+      "depth=6 class=CALayer width=0.0 height=0.0",
+      "depth=7 class=CASDFElementLayer width=128.0 height=84.0",
+      "depth=4 class=_TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer width=128.0 height=84.0",
+      "depth=4 class=CASDFLayer width=128.0 height=84.0",
+      "depth=5 class=_TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer width=0.0 height=0.0"
+    ],
+    "input_counts": {
+      "glassBackground": 55,
+      "vibrantColorMatrix": 4
+    },
+    "filter_inputs_by_style": {
+      "regular": {
+        "glassBackground": {
+          "inputSourceSublayerName": "STRING @0",
+          "inputInnerRefractionAmount": "NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000",
+          "inputInnerRefractionHeight": "NUMBER type=d double_bits=4034000000000000 float_bits=41a00000",
+          "inputOuterRefractionAmount": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputOuterRefractionHeight": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputRefractionDistance0": "NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000",
+          "inputRefractionDistance1": "NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000",
+          "inputRefractionOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurRadius": "NUMBER type=d double_bits=4005249249249249 float_bits=40292492",
+          "inputBlurOpacity0": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity1": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity2": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity3": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity4": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurDistance0": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance1": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance2": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance3": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance4": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputFaceOpacity": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputFaceColorMatrixWhite": "NUMBER type=f double_bits=3fe3333340000000 float_bits=3f19999a",
+          "inputFaceColorMatrixBlack": "NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd",
+          "inputFaceColorMatrixSaturation": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputFaceColorMatrixFillColor": "CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fd6666660000000",
+          "inputBleedAmount": "NUMBER type=d double_bits=403d666666666666 float_bits=41eb3333",
+          "inputBleedHeight": "NUMBER type=d double_bits=403d666666666666 float_bits=41eb3333",
+          "inputBleedBlurRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedDistance0": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBleedDistance1": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedDarkenBlend": "NUMBER type=c double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedColorMatrixWhite": "NUMBER type=f double_bits=3fe0000000000000 float_bits=3f000000",
+          "inputBleedColorMatrixBlack": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedColorMatrixSaturation": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBleedColorMatrixFillColor": "NULL",
+          "inputShadowOffset": "VALUE size=16 hex=00000000000000000000000000002040",
+          "inputShadowAmount": "NUMBER type=d double_bits=404a400000000000 float_bits=42520000",
+          "inputShadowHeight": "NUMBER type=d double_bits=4040cccccccccccd float_bits=42066666",
+          "inputShadowOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowColorMatrixWhite": "NUMBER type=f double_bits=3fe0000000000000 float_bits=3f000000",
+          "inputShadowColorMatrixBlack": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowColorMatrixSaturation": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputShadowColorMatrixFillColor": "NULL",
+          "inputShadowDistanceOffset": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowBlurRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRHoldingToneEnabled": "NUMBER type=c double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRHoldingToneWhite": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputSDRGradientDistance0": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRGradientDistance1": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRShadowOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputMaxHeadroom": "NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00",
+          "inputShadowVibrancyContribution": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputClamp": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputClampPreserveHue": "NUMBER type=c double_bits=0000000000000000 float_bits=00000000"
+        },
+        "vibrantColorMatrix": {
+          "inputColorMatrix": "VALUE size=80 hex=7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+          "inputBackdropAware": "NULL",
+          "inputClamp": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputClampPreserveHue": "NULL"
+        }
+      },
+      "clear": {
+        "glassBackground": {
+          "inputSourceSublayerName": "STRING @0",
+          "inputInnerRefractionAmount": "NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000",
+          "inputInnerRefractionHeight": "NUMBER type=d double_bits=4034000000000000 float_bits=41a00000",
+          "inputOuterRefractionAmount": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputOuterRefractionHeight": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputRefractionDistance0": "NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000",
+          "inputRefractionDistance1": "NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000",
+          "inputRefractionOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurRadius": "NUMBER type=d double_bits=401e000000000000 float_bits=40f00000",
+          "inputBlurOpacity0": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity1": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity2": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity3": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurOpacity4": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBlurDistance0": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance1": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance2": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance3": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBlurDistance4": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputFaceOpacity": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputFaceColorMatrixWhite": "NUMBER type=f double_bits=3fe99999a0000000 float_bits=3f4ccccd",
+          "inputFaceColorMatrixBlack": "NUMBER type=f double_bits=3fa99999a0000000 float_bits=3d4ccccd",
+          "inputFaceColorMatrixSaturation": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputFaceColorMatrixFillColor": "CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fa99999a0000000",
+          "inputBleedAmount": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedHeight": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedBlurRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedDistance0": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBleedDistance1": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputBleedDarkenBlend": "NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBleedColorMatrixWhite": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputBleedColorMatrixBlack": "NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000",
+          "inputBleedColorMatrixSaturation": "NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a",
+          "inputBleedColorMatrixFillColor": "NULL",
+          "inputShadowOffset": "VALUE size=16 hex=00000000000000000000000000002040",
+          "inputShadowAmount": "NUMBER type=d double_bits=404a400000000000 float_bits=42520000",
+          "inputShadowHeight": "NUMBER type=d double_bits=4040cccccccccccd float_bits=42066666",
+          "inputShadowOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowColorMatrixWhite": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputShadowColorMatrixBlack": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowColorMatrixSaturation": "NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a",
+          "inputShadowColorMatrixFillColor": "CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000",
+          "inputShadowDistanceOffset": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowBlurRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputShadowRadius": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRHoldingToneEnabled": "NUMBER type=c double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRHoldingToneWhite": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputSDRGradientDistance0": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRGradientDistance1": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputSDRShadowOpacity": "NUMBER type=f double_bits=0000000000000000 float_bits=00000000",
+          "inputMaxHeadroom": "NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00",
+          "inputShadowVibrancyContribution": "NUMBER type=d double_bits=0000000000000000 float_bits=00000000",
+          "inputClamp": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputClampPreserveHue": "NUMBER type=c double_bits=0000000000000000 float_bits=00000000"
+        },
+        "vibrantColorMatrix": {
+          "inputColorMatrix": "VALUE size=80 hex=7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+          "inputBackdropAware": "NULL",
+          "inputClamp": "NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000",
+          "inputClampPreserveHue": "NULL"
+        }
+      }
+    },
+    "regular_clear_changed_glass_background_keys": [
+      "inputBleedAmount",
+      "inputBleedColorMatrixBlack",
+      "inputBleedColorMatrixSaturation",
+      "inputBleedColorMatrixWhite",
+      "inputBleedDarkenBlend",
+      "inputBleedHeight",
+      "inputBlurRadius",
+      "inputFaceColorMatrixBlack",
+      "inputFaceColorMatrixFillColor",
+      "inputFaceColorMatrixWhite",
+      "inputShadowColorMatrixFillColor",
+      "inputShadowColorMatrixSaturation",
+      "inputShadowColorMatrixWhite"
+    ],
+    "regular_clear_changed_vibrant_color_matrix_keys": [],
+    "interactive_control_changed_observed_filter_keys": [],
+    "observed_blur_radius_by_style": {
+      "regular": "NUMBER type=d double_bits=4005249249249249 float_bits=40292492",
+      "clear": "NUMBER type=d double_bits=401e000000000000 float_bits=40f00000"
+    },
+    "case_semantic_sha256_per_process": [
+      {
+        "regular_off": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26",
+        "clear_off": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "clear_on": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "clear_off_again": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "regular_on": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26",
+        "regular_off_again": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26"
+      },
+      {
+        "regular_off": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26",
+        "clear_off": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "clear_on": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "clear_off_again": "a6a7b90567ad649d8dc2c3705cce4af77689441ed65815edc4014eac037a7d40",
+        "regular_on": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26",
+        "regular_off_again": "856952c8997e0aab2f3412a273e05a3c59be507fa06848bee1f0768f5ef81f26"
+      }
+    ]
+  },
+  "limitations": [
+    "The absence of an off/on static CAFilter input difference does not establish absence of actual event-dependent interactive lighting, geometry or GPU uniforms.",
+    "Synthetic NSEvents in a separate exploratory attempt lacked verified SwiftUI event-handler delivery and are not used for this evidence.",
+    "The finite SwiftUI public-to-CAFilter observation does not prove all public style, environment, or scene states or the full final_blur_radius_scale producer.",
+    "No same-event compositor bound texture, GPU sampler state, native G14G instruction semantics, ColorSync/EDR output or final display resource was captured."
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "schema": "liquid-plexiglass-swiftui-shape-filter-25f80-finite-v1",
+  "target": {
+    "build": "25F80",
+    "os": "macOS 26.5.1",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_swiftui_shape_filter_inputs.swift",
+  "source_sha256": "4a6105974ab886156baa16e750d0b939a443caac39725a3ebbc9cc15f18158ba",
+  "replicates": 2,
+  "replicate_equal": true,
+  "scope": "Five selected native SwiftUI Glass.clear noninteractive shape controls, exact CAFilter glassBackground input-key map; does not prove GPU-selected uniforms or rendered pixels.",
+  "controls": [
+    {
+      "index": 20,
+      "inputs": {
+        "inputBleedAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fe8000000000000"
+        },
+        "inputBleedColorMatrixFillColor": {
+          "type": "null",
+          "bits": null
+        },
+        "inputBleedColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputBleedColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDarkenBlend": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance2": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance3": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance4": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurOpacity0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity1": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity2": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity3": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity4": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurRadius": {
+          "type": "number",
+          "bits": "401b800000000000"
+        },
+        "inputClamp": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputClampPreserveHue": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputFaceColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fa99999a0000000"
+        },
+        "inputFaceColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputFaceColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputFaceColorMatrixWhite": {
+          "type": "number",
+          "bits": "3fe99999a0000000"
+        },
+        "inputFaceOpacity": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputInnerRefractionAmount": {
+          "type": "number",
+          "bits": "c04e000000000000"
+        },
+        "inputInnerRefractionHeight": {
+          "type": "number",
+          "bits": "4034000000000000"
+        },
+        "inputMaxHeadroom": {
+          "type": "number",
+          "bits": "40c3878000000000"
+        },
+        "inputOuterRefractionAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputOuterRefractionHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputRefractionDistance0": {
+          "type": "number",
+          "bits": "bff0000000000000"
+        },
+        "inputRefractionDistance1": {
+          "type": "number",
+          "bits": "bfe0000000000000"
+        },
+        "inputRefractionOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneEnabled": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputSDRShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowAmount": {
+          "type": "number",
+          "bits": "4047700000000000"
+        },
+        "inputShadowBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixBlack": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputShadowColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputShadowDistanceOffset": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowHeight": {
+          "type": "number",
+          "bits": "403e000000000000"
+        },
+        "inputShadowOffset": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowVibrancyContribution": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSourceSublayerName": {
+          "type": "other",
+          "bits": null
+        }
+      }
+    },
+    {
+      "index": 24,
+      "inputs": {
+        "inputBleedAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fe8000000000000"
+        },
+        "inputBleedColorMatrixFillColor": {
+          "type": "null",
+          "bits": null
+        },
+        "inputBleedColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputBleedColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDarkenBlend": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance2": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance3": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance4": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurOpacity0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity1": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity2": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity3": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity4": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurRadius": {
+          "type": "number",
+          "bits": "4016eaaaaaaaaaab"
+        },
+        "inputClamp": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputClampPreserveHue": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputFaceColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fa99999a0000000"
+        },
+        "inputFaceColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputFaceColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputFaceColorMatrixWhite": {
+          "type": "number",
+          "bits": "3fe99999a0000000"
+        },
+        "inputFaceOpacity": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputInnerRefractionAmount": {
+          "type": "number",
+          "bits": "c04d400000000000"
+        },
+        "inputInnerRefractionHeight": {
+          "type": "number",
+          "bits": "4034000000000000"
+        },
+        "inputMaxHeadroom": {
+          "type": "number",
+          "bits": "40c3878000000000"
+        },
+        "inputOuterRefractionAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputOuterRefractionHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputRefractionDistance0": {
+          "type": "number",
+          "bits": "bff0000000000000"
+        },
+        "inputRefractionDistance1": {
+          "type": "number",
+          "bits": "bfe0000000000000"
+        },
+        "inputRefractionOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneEnabled": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputSDRShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowAmount": {
+          "type": "number",
+          "bits": "4042480000000000"
+        },
+        "inputShadowBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixBlack": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputShadowColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputShadowDistanceOffset": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowHeight": {
+          "type": "number",
+          "bits": "4037666666666667"
+        },
+        "inputShadowOffset": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowVibrancyContribution": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSourceSublayerName": {
+          "type": "other",
+          "bits": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "inputs": {
+        "inputBleedAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fe8000000000000"
+        },
+        "inputBleedColorMatrixFillColor": {
+          "type": "null",
+          "bits": null
+        },
+        "inputBleedColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputBleedColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDarkenBlend": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance2": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance3": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance4": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurOpacity0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity1": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity2": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity3": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity4": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurRadius": {
+          "type": "number",
+          "bits": "4016eaaaaaaaaaab"
+        },
+        "inputClamp": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputClampPreserveHue": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputFaceColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fa99999a0000000"
+        },
+        "inputFaceColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputFaceColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputFaceColorMatrixWhite": {
+          "type": "number",
+          "bits": "3fe99999a0000000"
+        },
+        "inputFaceOpacity": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputInnerRefractionAmount": {
+          "type": "number",
+          "bits": "c04d400000000000"
+        },
+        "inputInnerRefractionHeight": {
+          "type": "number",
+          "bits": "4034000000000000"
+        },
+        "inputMaxHeadroom": {
+          "type": "number",
+          "bits": "40c3878000000000"
+        },
+        "inputOuterRefractionAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputOuterRefractionHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputRefractionDistance0": {
+          "type": "number",
+          "bits": "bff0000000000000"
+        },
+        "inputRefractionDistance1": {
+          "type": "number",
+          "bits": "bfe0000000000000"
+        },
+        "inputRefractionOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneEnabled": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputSDRShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowAmount": {
+          "type": "number",
+          "bits": "4042480000000000"
+        },
+        "inputShadowBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixBlack": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputShadowColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputShadowDistanceOffset": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowHeight": {
+          "type": "number",
+          "bits": "4037666666666667"
+        },
+        "inputShadowOffset": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowVibrancyContribution": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSourceSublayerName": {
+          "type": "other",
+          "bits": null
+        }
+      }
+    },
+    {
+      "index": 32,
+      "inputs": {
+        "inputBleedAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fe8000000000000"
+        },
+        "inputBleedColorMatrixFillColor": {
+          "type": "null",
+          "bits": null
+        },
+        "inputBleedColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputBleedColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDarkenBlend": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance2": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance3": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance4": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurOpacity0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity1": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity2": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity3": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity4": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurRadius": {
+          "type": "number",
+          "bits": "4016eaaaaaaaaaab"
+        },
+        "inputClamp": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputClampPreserveHue": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputFaceColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fa99999a0000000"
+        },
+        "inputFaceColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputFaceColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputFaceColorMatrixWhite": {
+          "type": "number",
+          "bits": "3fe99999a0000000"
+        },
+        "inputFaceOpacity": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputInnerRefractionAmount": {
+          "type": "number",
+          "bits": "c04d400000000000"
+        },
+        "inputInnerRefractionHeight": {
+          "type": "number",
+          "bits": "4034000000000000"
+        },
+        "inputMaxHeadroom": {
+          "type": "number",
+          "bits": "40c3878000000000"
+        },
+        "inputOuterRefractionAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputOuterRefractionHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputRefractionDistance0": {
+          "type": "number",
+          "bits": "bff0000000000000"
+        },
+        "inputRefractionDistance1": {
+          "type": "number",
+          "bits": "bfe0000000000000"
+        },
+        "inputRefractionOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneEnabled": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputSDRShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowAmount": {
+          "type": "number",
+          "bits": "4042480000000000"
+        },
+        "inputShadowBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixBlack": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputShadowColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputShadowDistanceOffset": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowHeight": {
+          "type": "number",
+          "bits": "4037666666666667"
+        },
+        "inputShadowOffset": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowVibrancyContribution": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSourceSublayerName": {
+          "type": "other",
+          "bits": null
+        }
+      }
+    },
+    {
+      "index": 34,
+      "inputs": {
+        "inputBleedAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fe8000000000000"
+        },
+        "inputBleedColorMatrixFillColor": {
+          "type": "null",
+          "bits": null
+        },
+        "inputBleedColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputBleedColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDarkenBlend": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBleedDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBleedOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance2": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance3": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurDistance4": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputBlurOpacity0": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity1": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity2": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity3": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurOpacity4": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputBlurRadius": {
+          "type": "number",
+          "bits": "4016eaaaaaaaaaab"
+        },
+        "inputClamp": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputClampPreserveHue": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputFaceColorMatrixBlack": {
+          "type": "number",
+          "bits": "3fa99999a0000000"
+        },
+        "inputFaceColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputFaceColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputFaceColorMatrixWhite": {
+          "type": "number",
+          "bits": "3fe99999a0000000"
+        },
+        "inputFaceOpacity": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputInnerRefractionAmount": {
+          "type": "number",
+          "bits": "c04d400000000000"
+        },
+        "inputInnerRefractionHeight": {
+          "type": "number",
+          "bits": "4034000000000000"
+        },
+        "inputMaxHeadroom": {
+          "type": "number",
+          "bits": "40c3878000000000"
+        },
+        "inputOuterRefractionAmount": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputOuterRefractionHeight": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputRefractionDistance0": {
+          "type": "number",
+          "bits": "bff0000000000000"
+        },
+        "inputRefractionDistance1": {
+          "type": "number",
+          "bits": "bfe0000000000000"
+        },
+        "inputRefractionOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance0": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRGradientDistance1": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneEnabled": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSDRHoldingToneWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputSDRShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowAmount": {
+          "type": "number",
+          "bits": "4042480000000000"
+        },
+        "inputShadowBlurRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixBlack": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowColorMatrixFillColor": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowColorMatrixSaturation": {
+          "type": "number",
+          "bits": "3ff3333340000000"
+        },
+        "inputShadowColorMatrixWhite": {
+          "type": "number",
+          "bits": "3ff0000000000000"
+        },
+        "inputShadowDistanceOffset": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowHeight": {
+          "type": "number",
+          "bits": "4037666666666667"
+        },
+        "inputShadowOffset": {
+          "type": "other",
+          "bits": null
+        },
+        "inputShadowOpacity": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowRadius": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputShadowVibrancyContribution": {
+          "type": "number",
+          "bits": "0000000000000000"
+        },
+        "inputSourceSublayerName": {
+          "type": "other",
+          "bits": null
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only selected shapes; KVC NSNumber scalars and null/other classifications.",
+    "No pointer movement or clicks occurred.",
+    "Private Metal binding, filter input-to-output causal link and selected output pixel chain remain unproven."
+  ],
+  "evidence_id": "E-P-SWIFTUI-SHAPE-GEOMETRY-FINITE"
+}
