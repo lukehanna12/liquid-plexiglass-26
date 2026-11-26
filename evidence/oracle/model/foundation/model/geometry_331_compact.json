@@ -1,0 +1,140 @@
+{
+  "all_case_two_field_matches": 662,
+  "d_definition": "min(resolved CABackdropLayer bounds.width, resolved CABackdropLayer bounds.height)",
+  "equations": {
+    "inputBleedAmount": ".35*d",
+    "inputBleedHeight": ".35*d",
+    "inputBlurDistance0": "-.5*d",
+    "inputBlurDistance4": ".2*d",
+    "inputInnerRefractionAmount": "max(-60,-.8*d)",
+    "inputInnerRefractionHeight": "min(20,.25*d)",
+    "inputOuterRefractionAmount": ".2*d",
+    "inputOuterRefractionHeight": ".125*d",
+    "inputShadowAmount": "min(75,.625*d)",
+    "inputShadowHeight": ".4*d"
+  },
+  "geometry_case_ids": [
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304
+  ],
+  "geometry_ten_field_matches": 100,
+  "limitations": [
+    "only original 10 geometry cases establish all 10 sampled relations",
+    "only inputShadowAmount and inputShadowHeight checked across all 331 original cases",
+    "public requested width/height may differ from resolved layer bounds (case 299: 83.25 becomes 83.0)",
+    "no arbitrary-input, other-environment, CPU algorithm, shader, or pixel equivalence established"
+  ],
+  "original_archive_sha256": "cef2321939cd3fc9677702e159fc260bbf6539146b6aaae09f435a4d8685e1e1",
+  "original_static_bridge_sha256": "af8a40c086b55c3581392d756304ff913628f5d1b9ead916f7114de6484a2678",
+  "recorded_geometry_samples": [
+    {
+      "backdrop_height": 1.0,
+      "backdrop_width": 1.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA/AAAAAAAA8D8=",
+      "case_id": 295,
+      "filter_template_id": "template_27",
+      "min_bounds_bits_hex": "0x3ff0000000000000",
+      "public_height": 1.0,
+      "public_width": 1.0
+    },
+    {
+      "backdrop_height": 2.0,
+      "backdrop_width": 2.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEA=",
+      "case_id": 296,
+      "filter_template_id": "template_28",
+      "min_bounds_bits_hex": "0x4000000000000000",
+      "public_height": 2.0,
+      "public_width": 2.0
+    },
+    {
+      "backdrop_height": 31.0,
+      "backdrop_width": 31.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9AAAAAAAAAP0A=",
+      "case_id": 297,
+      "filter_template_id": "template_35",
+      "min_bounds_bits_hex": "0x403f000000000000",
+      "public_height": 31.0,
+      "public_width": 31.0
+    },
+    {
+      "backdrop_height": 58.0,
+      "backdrop_width": 58.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAE1AAAAAAAAATUA=",
+      "case_id": 298,
+      "filter_template_id": "template_29",
+      "min_bounds_bits_hex": "0x404d000000000000",
+      "public_height": 58.0,
+      "public_width": 58.0
+    },
+    {
+      "backdrop_height": 83.0,
+      "backdrop_width": 117.5,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAYF1AAAAAAADAVEA=",
+      "case_id": 299,
+      "filter_template_id": "template_30",
+      "min_bounds_bits_hex": "0x4054c00000000000",
+      "public_height": 83.25,
+      "public_width": 117.5
+    },
+    {
+      "backdrop_height": 255.0,
+      "backdrop_width": 255.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAA4G9AAAAAAADgb0A=",
+      "case_id": 300,
+      "filter_template_id": "template_31",
+      "min_bounds_bits_hex": "0x406fe00000000000",
+      "public_height": 255.0,
+      "public_width": 255.0
+    },
+    {
+      "backdrop_height": 190.0,
+      "backdrop_width": 300.0,
+      "bounds_base64": "AAAAAAAAED0AAAAAAAAAAAAAAAAAwHJAAAAAAADAZ0A=",
+      "case_id": 301,
+      "filter_template_id": "template_00",
+      "min_bounds_bits_hex": "0x4067c00000000000",
+      "public_height": 190.0,
+      "public_width": 300.0
+    },
+    {
+      "backdrop_height": 319.99999999999994,
+      "backdrop_width": 384.00000000000006,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAQvQEAAAAAAHhA////////c0A=",
+      "case_id": 302,
+      "filter_template_id": "template_32",
+      "min_bounds_bits_hex": "0x4073ffffffffffff",
+      "public_height": 320.0,
+      "public_width": 384.0
+    },
+    {
+      "backdrop_height": 260.0,
+      "backdrop_width": 430.0,
+      "bounds_base64": "AAAAAAAAAAAAAAAAAAAQvQAAAAAA4HpAAAAAAABAcEA=",
+      "case_id": 303,
+      "filter_template_id": "template_33",
+      "min_bounds_bits_hex": "0x4070400000000000",
+      "public_height": 260.0,
+      "public_width": 430.0
+    },
+    {
+      "backdrop_height": 383.0,
+      "backdrop_width": 511.0,
+      "bounds_base64": "AAAAAAAABr0AAAAAAAAQvQAAAAAA8H9AAAAAAADwd0A=",
+      "case_id": 304,
+      "filter_template_id": "template_34",
+      "min_bounds_bits_hex": "0x4077f00000000000",
+      "public_height": 383.0,
+      "public_width": 511.0
+    }
+  ],
+  "schema": "source-recorded-geometry-to-filter-binary64-v1"
+}

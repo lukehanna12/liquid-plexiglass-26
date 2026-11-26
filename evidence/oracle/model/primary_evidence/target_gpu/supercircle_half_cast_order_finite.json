@@ -1,0 +1,76 @@
+{
+  "schema": "liquid-plexiglass-supercircle-half-cast-order-finite-v1",
+  "evidence_id": "E-R-SUPERCIRCLE-HALF-CAST-ORDER-FINITE",
+  "target": {
+    "os": "macOS 26.5.1",
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_supercircle_half_cast_order.swift",
+  "source_sha256": "ce90225953747bc4a84963dfaabb8d1488b0da2371817e4e7d59c5380549013a",
+  "source_bytes": 2175,
+  "static_air": {
+    "path": "model/foundation/canonical_evidence/records/glass_background_sdf_no_bleed_lph.ssa.json.gz",
+    "sha256": "1c038958ce291c58caef6e7d43d7518d92bccf840cd61639e8ebff1e989aba4d",
+    "lines": [
+      1125,
+      1140,
+      1141,
+      1142,
+      1143,
+      1144,
+      1145,
+      1146,
+      1150
+    ]
+  },
+  "scope": "Eight finite input controls executed by an owned runtime-compiled Metal compute kernel with fast math disabled. Four different and four equal output pairs establish that intermediate binary16 cast placement is not generally interchangeable with final-only casting for this composed expression. Does not execute Apple's Glass shader or establish its fast-math, native ISA, or public input semantics.",
+  "lineage": "The owned Swift executable loads exactly 128 input bytes into a shared MTLBuffer; the compute encoder binds input at index 0 and output at index 1, dispatches one thread per row, waits for successful command completion, and reads exactly 32 bytes from that same output buffer. Two independently launched processes produced identical output bytes.",
+  "input_layout": "Little-endian float32 k, normalized, hx, hy",
+  "output_layout": "Little-endian uint16 staged bits, final-only bits",
+  "input_bytes": 128,
+  "output_bytes": 32,
+  "input_sha256": "24ab81a18eaf18bcd43a4a5a3c57de24593959d5e399eec21a20b62db6cf1738",
+  "output_sha256": "7af42bed8460192d469cfd280f7fe8cb661f929ff8b200df051a48bc7bc3ed93",
+  "process_replicates": 2,
+  "rows": [
+    {
+      "input_hex": "695be8411f6f45bf2e490fc1d7a0d440",
+      "output_hex": "99cd9acd"
+    },
+    {
+      "input_hex": "695be841000080bf2e490fc1a27cadbf",
+      "output_hex": "9acf9acf"
+    },
+    {
+      "input_hex": "3791df42000080bf19f2a0c3921d09c2",
+      "output_hex": "91d890d8"
+    },
+    {
+      "input_hex": "3791df42000080bf19f2a0c323bbd4c1",
+      "output_hex": "53d853d8"
+    },
+    {
+      "input_hex": "2dfb1e42b0580ebfd3044ac28d298d41",
+      "output_hex": "87cd86cd"
+    },
+    {
+      "input_hex": "2dfb1e42d3171fbfd3044ac281b97041",
+      "output_hex": "2dce2dce"
+    },
+    {
+      "input_hex": "4bab4340000080bfddf3d6c3a11f3ebf",
+      "output_hex": "99c39ac3"
+    },
+    {
+      "input_hex": "4bab4340000080bfddf3d6c36eec0abf",
+      "output_hex": "33c333c3"
+    }
+  ],
+  "limits": [
+    "Selected controls, not a frequency estimate over arbitrary geometry or rendered pixels.",
+    "Owned precise arithmetic is not authoritative evidence of Apple Glass fast-math execution.",
+    "No global proof obligation is closed."
+  ]
+}

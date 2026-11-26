@@ -1,0 +1,462 @@
+{
+  "schema": "liquid-plexiglass-status-v3",
+  "target": {
+    "product": "macOS 26 SwiftUI Liquid Glass",
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G",
+    "generalized_to_other_targets": false
+  },
+  "repository_properties": {
+    "self_contained_for_accepted_claims": true,
+    "external_named_source_dependencies": [],
+    "historical_transport_names_canonical": false,
+    "visual_similarity_is_evidence": false,
+    "screen_capture_or_displayed_pixels_are_evidence": false
+  },
+  "objective": "Minimal independently reproducible mathematical evidence base for a future deterministic cross-platform Liquid Glass implementation.",
+  "executable": "model/foundation/model/evidence_runtime.py",
+  "evidence_index": "model/EVIDENCE_INDEX.json",
+  "open_proofs": "model/OPEN_PROOFS.json",
+  "non_identifiability": "model/NON_IDENTIFIABILITY.json",
+  "verified_capabilities": [
+    {
+      "id": "C-PUBLIC-252",
+      "scope": "252 retained finite core public-state cases; exact filter-template identity and complete serialized-layer digest classes.",
+      "evidence": "E-PUBLIC-FINITE"
+    },
+    {
+      "id": "C-ENV-32",
+      "scope": "32 retained environment cases at one fixed baseline; exact filter-template and complete serialized-layer digest classes.",
+      "evidence": "E-PUBLIC-FINITE"
+    },
+    {
+      "id": "C-GEOMETRY-10",
+      "scope": "10 retained geometry cases with exact binary64 scalar relations; two shadow fields checked across 331 recorded cases.",
+      "evidence": "E-PUBLIC-FINITE"
+    },
+    {
+      "id": "C-AIR-12",
+      "scope": "12 exact retained AIR SSA graphs totaling 7,432 static instructions.",
+      "evidence": "E-CANONICAL-STAGES"
+    },
+    {
+      "id": "C-PRIVATE-ROUTE-6",
+      "scope": "Six internal program IDs under retained private route inputs. The target-locked resolver/LPF-LPH selector obligation is now closed separately; unrestricted scalar/geometry producer closure remains tracked by LG-P-SCALARS.",
+      "evidence": "E-CANONICAL-STAGES"
+    },
+    {
+      "id": "C-NATIVE-CLASSES",
+      "scope": "15 retained Glass native variants grouped into 11 text-equivalence classes; no native numerical equivalence claim.",
+      "evidence": "E-CANONICAL-STAGES"
+    },
+    {
+      "id": "C-CA-FILTER",
+      "scope": "331-case CAFilter state graph with 6,816 filter occurrences, 60 chain signatures and 108 unique filter configurations.",
+      "evidence": "E-CANONICAL-STAGES"
+    },
+    {
+      "id": "C-TARGET-GPU-FINITE",
+      "scope": "Finite Apple M2/G14G numerical oracle behavior including fast/precise and DAZ/FTZ observations.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-AIR-FNEG",
+      "scope": "Independent static audit records 22 opcodes across 7,432 AIR instructions, including 90 fneg instructions omitted by an earlier contract.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-DISPLAY-TOPOLOGY",
+      "scope": "Finite display/GPU/VSync topology only; no pixel or residual compositor equation.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-SRGB-TRC",
+      "scope": "1,024 retained u16 samples per RGB channel exactly match the standard extended-sRGB piecewise curve.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-V12-NEGATIVE",
+      "scope": "Retained finite contradictions, missing bindings, zero-texture counterevidence, resolver limits and other bounded negative evidence.",
+      "evidence": "E-V12-BOUNDED"
+    },
+    {
+      "id": "C-SELECTOR-STATIC-2",
+      "scope": "Two exact current selector-related function bodies are retained. The complete create_fragment_shader name-selection domain is now structurally exhausted: all nonzero primary names append exact suffix _lph, the fallback selects only fixed_frag_lph_cph/cpf, and both routes converge on the sole loader call. LPF is unreachable on 25F80/M2/G14G.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-NATIVE-PAIRING-NEG-4",
+      "scope": "Four finite AIR-descriptor/native pairing events mapped to zero canonical native body classes.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-OUTPUT-COLOR-CONTROL-8",
+      "scope": "Eight exact standalone extended-sRGB→active-display color conversions using the retained 4,064-byte display profile; not joined to Liquid Glass runtime output.",
+      "evidence": "E-OUTPUT-COLOR-CONTROL"
+    },
+    {
+      "id": "C-RESOLVER-UNIVERSE-59",
+      "scope": "All 59 indirect BR/BLR sites in the current conservative strict QuartzCore resolver universe are enumerated; 24 retain finite runtime samples. A separate structural disposition proof now classifies all 59 as bounded local intra-function switch dispatches irrelevant to inter-function Glass resolution.",
+      "evidence": "E-RESOLVER-CURRENT"
+    },
+    {
+      "id": "C-SCALAR-LIVE-V5-9-OF-10",
+      "scope": "Post-v5 current-target reconciliation validates 9/10 required scalar/geometry families on the exact live Glass fragment route (binding 1, 272 bytes). Only final_blur_radius_scale remains open because v5 exposed a radius-5 regime change without independent held-out validation of the <5 branch or a retained render/downsample scale-selection producer.",
+      "evidence": "E-V5-RECONCILIATION"
+    },
+    {
+      "id": "C-SDF-MODE4-JOIN-100",
+      "scope": "100 exact same-case CPU 48-byte SDF state → live shader binding-1 byte joins across 48 cases for mode 4.0 / glass_background_sdf_no_bleed_lph.",
+      "evidence": "E-SDF-BRIDGE"
+    },
+    {
+      "id": "C-DIRECT-GLASS-190",
+      "scope": "190 direct Apple shader executions completed; 20 tested direct configurations are input-sensitive. Selected exact target buffers and uniforms are retained.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-NATIVE-BRIDGE-11-OF-11",
+      "scope": "All 11 current native body classes have content-addressed exact identity bridges, locally retained representative object bytes, and unambiguous retained AIR counterparts. Candidate G14G instruction semantics and universal AIR/native equivalence remain open.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-COMPOSITOR-REPLAY-2",
+      "scope": "Earlier two-case finite replay/substitution evidence: distinct substituted post-Glass states and stable final hashes established memoryless behavior, but that earlier witness had no direct-successor lineage. The current direct-successor frontier is advanced separately by C-COMPOSITOR-SUCCESSOR-M2-12.",
+      "evidence": "E-COMPOSITOR-FINITE"
+    },
+    {
+      "id": "C-COMPOSITOR-SUCCESSOR-M2-12",
+      "scope": "Twelve finite 25F80/M2/G14G cases retain same-attachment actor/action/resource lineage for two post-Glass A2Xghfc successors, 24 exact ingress/egress joins, 13,744 pixels satisfying the exact first-successor half source-over equation, 589,824 pixels of exact second-successor replay, 589,824 pixels invariant to the tested unused uniform lanes, and 2,698 pixels changed by the tested active lanes. Internal Metal resources only; no universal residual-operator claim.",
+      "evidence": "E-COMPOSITOR-FINITE"
+    },
+    {
+      "id": "C-COMPOSITOR-C-STAGE-M2-12",
+      "scope": "Exact target-locked second-successor operator for the live A2Xghfc/VfxXgh program and retained configuration on 25F80/M2/G14G. Six derivation and six held-out cases span two deterministic seeds and exact/zero/constant/checker destination classes; both RGBA16Float attachments and 589,824 held-out attachment pixels reproduce bit-exactly from exact owned predictor source. Internal Metal resources only; no display-derived evidence, cross-target claim, or universal claim beyond the recorded program/configuration domain.",
+      "evidence": "E-COMPOSITOR-FINITE"
+    },
+    {
+      "id": "C-OUTPUT-FIXED-150",
+      "scope": "Exact standalone ColorSync→fixed lineage is retained with 150 deterministic chain rows and a 300-row fixed encoding oracle; the actual repeated runtime EDR/final-target chain is not closed.",
+      "evidence": "E-OUTPUT-CHAIN"
+    },
+    {
+      "id": "C-AIR-INT-37",
+      "scope": "37 selected float32 bit patterns executed on Apple M2 through a retained compiled oracle covering air.convert.s.i32.f.f32, air.abs.s.i32, and float round-trip; exact AIR and metallib bytes are retained.",
+      "evidence": "E-SDF-BRIDGE"
+    },
+    {
+      "id": "C-RESOLVER-LOCAL-SWITCH-59",
+      "scope": "All 59 strict indirect-control sites are structurally disposed as index-bounded local jump-table dispatches with every reconstructed bounded target inside the exact containing function; resolver-site semantics/irrelevance is complete.",
+      "evidence": "E-RESOLVER-CURRENT"
+    },
+    {
+      "id": "C-SELECTOR-BIT4-SLICE",
+      "scope": "The exact create_fragment_shader fallback exposes bit 4 with reachable indices 0 and 1; both retained MTLPixelFormat_codes entries are LPH-named and the selected pointer is joined to the sole loader-name argument. Combined with the primary _lph domain, this is part of the universal target selector proof.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-SDF-MODE5-CONTROL-FLOW",
+      "scope": "Exact 2,932-byte CPU body and four-lane private mode predicate are mechanically checked. The repeated private cornerRadii producer now exercises the mode5 branch and exact live CPU48→binding1 joins; a universal public-state producer formula remains unproved.",
+      "evidence": "E-SDF-BRIDGE"
+    },
+    {
+      "id": "C-NATIVE-SEMANTIC-PROGRESS-11",
+      "scope": "All 11 native body classes retain unambiguous AIR counterparts, exact current-target object bytes and complete two-region candidate partitions. v5 adds 24/24 exact finite AIR↔current-native paired outputs across six LPH Glass entrypoints, modes 4/5 and two seeds. This remains counterexample-search evidence: foreground SDF is still vacuous, authoritative G14G instruction semantics are not established, and mechanical universal AIR/native equivalence remains open.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-SELECTOR-PRIMARY-TYPE-INDEX",
+      "scope": "The complete 128-entry texture_function_info table reaches all 64 fragment_shader_type_info records. All 62 backing strings and the exact _lph suffix are retained; every one of the 63 nonzero primary records constructs an LPH name and flows to the sole loader call when nonnull.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-SELECTOR-PIPELINE-CALLS",
+      "scope": "The retained get_pipeline_descriptor body has exactly two direct create_fragment_shader calls with encoded bool arguments 1 and 0. The callee stores/forwards that bool independently of name selection, whose complete domain is LPH-only.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-SELECTOR-TYPE-INFO-POINTER-DOMAIN",
+      "scope": "All 64 reachable fragment_shader_type_info records are structurally exhausted. Record 0 has zero word0; records 1–63 map to 62 retained string objects whose complete backing strings are retained and append exact suffix _lph. Word1 remains a complete low-7-bit draw flag domain; its semantic labels are not required for selector closure.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-NATIVE-DECODE-SCOPE-6",
+      "scope": "For all six locally retained current-target native bodies, the prior candidate prefix boundary is followed by a substantial nonzero exact-byte tail; the former complete-candidate-decode interpretation is rejected.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-SELECTOR-TEXTURE-FUNCTION-INFO-IDENTITY",
+      "scope": "texture_function_info is exactly identified and all 128 stride-8 entries are retained. Their low-six-bit values reach all type-info indices 0..63; combined with the retained string domain this selector source is exhausted.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-NATIVE-CANDIDATE-PARTITION-11",
+      "scope": "All 11 locally retained current-target native Glass texts have exact rehashable two-region boundaries covering the full text with no padding; both regions terminate in the retained candidate stop word. A pinned candidate decoder reported zero unmatched bytes over every text. This is candidate partition evidence only, not validated G14G semantics.",
+      "evidence": "E-TARGET-GPU"
+    },
+    {
+      "id": "C-SELECTOR-LPH-UNIVERSAL",
+      "scope": "Target-locked universal precision selection for CA::OGL::MetalContext::create_fragment_shader on 25F80 / Apple M2 / G14G: every successful loader-name route is LPH; the complete six-function Glass LPH set is selected by the primary domain, fallback names are LPH-only, and LPF is unreachable. This closes LG-P-UNIVERSAL but not LG-P-SCALARS or numerical obligations.",
+      "evidence": "E-SELECTOR-STATIC"
+    },
+    {
+      "id": "C-NATIVE-PAIR-V5-24",
+      "scope": "Twenty-four finite paired AIR/current-native executions across six LPH Glass entrypoints, modes 4/5 and two seeds produced exact matching output hashes. The four foreground-SDF pairs share one output hash and are therefore not a nonvacuous closure witness.",
+      "evidence": "E-V5-RECONCILIATION"
+    },
+    {
+      "id": "C-CQ-V5-TRACE-NEG-2",
+      "scope": "Two v5 Metal System Trace runs observed maximumPotentialEDR=2 but produced identical all-zero candidate source buffers; the proposed source IOSurface IDs had zero seed rows in the trace and live IOSurface lookup failed. No C/Q lineage or numerical operator is admitted from this run.",
+      "evidence": "E-V5-RECONCILIATION"
+    },
+    {
+      "id": "C-SDF-REACHABLE-MODE-BRIDGE",
+      "scope": "LG-P2S-SDF closed at its exact reachable-mode/finite-join criterion: the legacy 100 mode4 joins plus eight new same-event joins, including four mode5 observations across two distinct states, each rebuilt twice, on glass_background_sdf_no_bleed_lph. No universal input-domain or native numerical equivalence claim.",
+      "evidence": "E-SDF-BRIDGE"
+    },
+    {
+      "id": "C-LIVE-BLUR-DATAFLOW-48",
+      "scope": "Exact finite float32 key narrowing, selected-scale multiplication and final blur word to CPU upload and binding 1 across 48 cases. Public-state/downsample selection remains open.",
+      "evidence": "E-LIVE-BLUR-DATAFLOW"
+    },
+    {
+      "id": "C-LIVE-SURFACE-SCALE-JOINS-64",
+      "scope": "64 finite early child-surface call result to live Glass double scale operand joins, including 32 public cases and 32 private diagnostics; 127 observed parent links. Internal child selection and universal public-state producer remain unproved.",
+      "evidence": "E-LIVE-SURFACE-SCALE-JOINS"
+    },
+    {
+      "id": "C-LIVE-CACHE-SCALE-JOINS-32",
+      "scope": "32 finite same-case/thread ordered cache +0x1c scale and +0x30 Surface loads, exact LayerNode output stores, returned Surface identity, and live Glass double-scale operands. Public cache-field writer and universal scalar producer remain unproved.",
+      "evidence": "E-LIVE-CACHE-SCALE-JOINS"
+    },
+    {
+      "id": "C-P-DESIGNLIBRARY-SDF-BOUNDED",
+      "scope": "Exact 25F80/M2 DesignLibrary local SDFStyle→CAFilter normal-return CFG, four finite native SDF aggregate/source-to-boxed joins, two finite negative writer candidates, and twenty regular/clear public geometry radius interpolation cases replaying exact binary64 target outputs. Public source enumeration and alternate writers remain unproved.",
+      "evidence": "E-P-DESIGNLIBRARY-SDF-BOUNDED"
+    },
+    {
+      "id": "C-P-PUBLIC-STYLE-TO-METAL-20",
+      "scope": "Twenty exact public regular/clear state interventions on 25F80/M2 join native style/radius producers, SDFStyle, QuartzCore capture/cache/mipmap selection, native Float32 radius/factor product and sixty complete 264-byte mapped/bound Metal argument copies in same-process ordered events. Finite target evidence only; the encoder binding does not establish GPU execution or unrestricted public selection.",
+      "evidence": "E-P-PUBLIC-NATIVE-ENCODER-BOUNDED"
+    },
+    {
+      "id": "C-P-PUBLIC-AFFINE-SCALE-32",
+      "scope": "Thirty-two finite public affine/tint/raster/root-scale cases reproduce exact Float32 f32(f32(native_transform_f64*native_surface_f64)*1.6f32) and ninety-six complete Metal argument buffer identities, repeated in a second target process. Requested affine scale differs from actual native transform operand at initial regular 0.25x case; one immediate Double product checkpoint is absent. No universal transform mapping is claimed.",
+      "evidence": "E-P-PUBLIC-AFFINE-MIPMAP-BOUNDED"
+    },
+    {
+      "id": "C-P-PUBLIC-MIPMAP-TRANSITION-80",
+      "scope": "Eighty public regular/clear affine/width scale cases over three controlled target-native sweeps reproduce the selected native Float32 factor and 240 full source-to-MTLBuffer encoder binding pairs. On one 500x500 offscreen scene the regular Surface+0x94 mipmap bit7 transition occurs after scale 2.01x and by 2.02x; four first-of-width requested 2x interventions actually use native transform 1x, and two immediate intermediate products were not directly observed. No structural universal threshold or renderer choice is proved.",
+      "evidence": "E-P-PUBLIC-AFFINE-MIPMAP-BOUNDED"
+    },
+    {
+      "id": "C-N-CANDIDATE-G14G-ISA-CENSUS-11",
+      "scope": "Eleven retained current G14G native Glass text classes have complete two-region G13-derived candidate opcode census: forty candidate mnemonic forms, thirty-five descriptor classes and zero candidate unknowns under the pinned decoder hypothesis. This is not authoritative G14G opcode/descriptor semantics or a mechanical AIR/native equivalence proof.",
+      "evidence": "E-N-G14G-CANDIDATE-OPCODE-CENSUS"
+    },
+    {
+      "id": "R-G14G-LINEAR-SAMPLER-FINITE",
+      "scope": "On 25F80/M2/G14G, 4096 independent held-out Metal RGBA8Unorm single-impulse linear samples match the retained finite piecewise interpolation curve word-exactly, after 4096 derivation inputs. An additional 4096 two-dimensional RGBA stimuli and both impulse runs show 24,576 exact half-path Float32-result equals binary16 round-to-nearest-even-of-float-path words. Exact source, input coordinates, and readback words retained. Not proof of actual Glass sampling instructions or arbitrary native texture semantics. A plain q8-weight FP64 bilinear reference rounded to Float32 mismatches 15,808 of 16,384 separate two-dimensional RGBA native words (576 exact matches); the 1D impulse curve is not generalized to arbitrary source patterns.",
+      "evidence": "E-R-G14G-LINEAR-SAMPLER-FINITE"
+    },
+    {
+      "id": "R-G14G-EXPLICIT-LOD-FINITE",
+      "evidence": "E-R-G14G-EXPLICIT-LOD-FINITE",
+      "scope": "A target M2/G14G Metal explicit-LOD RGBA16Float three-level texture microprobe validates a bit-exact finite equivalent coefficient: floor(64*round_binary16_RNE(lod))/64, then piecewise mip interpolation. 4096 derivation plus 4096 held-out Float32 and half-output words agree; bypassing binary16 disagrees for 64 and 75 cases. Does not identify native Glass sampler .6 nor prove an internal hardware half-conversion implementation."
+    },
+    {
+      "id": "R-G14G-FORMAT-BILINEAR-FINITE",
+      "evidence": "E-R-G14G-FORMAT-BILINEAR-FINITE",
+      "scope": "A native target-locked no-mip 4x4 basis sampler experiment derives 1/256 spatially quantized bilinear weights. Across 4,096 derivation and 4,096 held-out positive positions per format, RGBA32Float is exact and RGBA8Unorm is exact with round-half-up numerator/4080 encoding; RGBA16Float is exact for positive/signed unit-basis using binary16 midpoint ties away from zero (+0 at zero). Independently mixed RGBA32Float and RGBA8Unorm are exact over 16,384 words each; 38 of 16,384 mixed RGBA16Float words contradict the simple one-pass-half model. Finite sampled domain only: does not close native Glass sampler identity, mip reduction or LG-SR-NATIVE."
+    },
+    {
+      "id": "P-SWIFTUI-CLEAR-INTERACTIVE-VALUE-FINITE",
+      "evidence": "E-P-INTERACTIVE-CLEAR-PUBLIC-VALUE-FINITE",
+      "scope": "Target-locked in-process SwiftUICore public Glass.clear.interactive(true) and Glass.clear.interactive(false) differ at byte offset 32 (0 to 1), and Regular to Clear differs at offset 0 (0 to 2). The 41-byte value and 48-byte stride were independently observed in three native process executions. Does not identify a private layer/material state writer, GPU binding, event-dependent dynamics, or full native renderer equivalence."
+    },
+    {
+      "id": "P-SWIFTUI-CLEAR-CA-FILTER-FINITE",
+      "evidence": "E-P-SWIFTUI-CLEAR-CA-FILTER-FINITE",
+      "scope": "From mounted public SwiftUI Glass regular/clear on target macOS 26.5.1, a 13-layer native SDF/Backdrop graph contains exactly 55 glassBackground and 4 vibrantColorMatrix filter inputs. Six alternating static style/interactive cases exactly repeat in two native process executions. Style Regular→Clear changes 13 glassBackground inputs including Double radius 2.642857142857143→7.5, matching the already independently validated public height interpolation. Static interactive toggling changes no observed filter inputs or layer topology. This does not establish event-dependent lighting, GPU uniform binding, or unrestricted public scalar selection."
+    },
+    {
+      "id": "R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
+      "evidence": "E-R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
+      "scope": "Target Apple M2 MSL linear RGBA16Float sampling across 2 coordinate sequences × 4096 positions × 4 color channels: float-return, half-return and explicit half conversion yield identical 32768 output words, whereas half-quantized texture coordinates differ at exactly 5754 and 5759 words. This is not proof of actual Glass sampler-state/coordinate-producer identity."
+    },
+    {
+      "id": "R-G14G-HALF-MIXED-TAP-FINITE",
+      "evidence": "E-R-G14G-HALF-MIXED-TAP-FINITE",
+      "scope": "Target Apple M2 G14G RGBA16Float owned-texture samples with 11 non-equivalent texel patterns × 2 coordinate sequences (360448 native output words): 5 restricted dyadic tap families obey bit-exact half midpoint-away bilinear prediction (163840 words), while four-tap general patterns exhibit precise negative counterexamples including 39 grid/38 heldout positive-mixed sample words. Signed-mirror full mixed texel source and GPU return are exact 32768-word sign inverses. Universal texture interpolation, Glass shader equivalence and all global proofs remain OPEN."
+    },
+    {
+      "id": "P-SWIFTUI-EDGE-GEOMETRY-SCALAR-FINITE",
+      "evidence": "E-P-SWIFTUI-EDGE-GEOMETRY-SCALAR-FINITE",
+      "scope": "Exact target-locked SwiftUI public→native geometry quantization for 246 untransformed controlled observations: height computed by snapping requested top and bottom edges independently to a 2x backing grid with absolute center offset; verified in 126 fractional and 90 offset interventions plus 30 static style/interactive controls. All 254 native CAFilter blur Double words are exactly reproducible from observed native height and public Regular/Clear clamp/interpolation; all 254 backdrop scales are exactly 0.25/0.5; two native process runs agree. Restricted finite proof only: transformed geometry may carry precision perturbations, and final renderer selected-scale/product, texture sampling, interaction dynamics and global P/S/R/C/Q renderer equivalence remain open."
+    },
+    {
+      "id": "P-SWIFTUI-TINT-SCHEME-NATIVE-FINITE",
+      "evidence": "E-P-SWIFTUI-TINT-SCHEME-NATIVE-FINITE",
+      "scope": "Finite target-locked public SwiftUI Regular/Clear/tint/colorScheme and static interactive selectors to exact CA layer/filter graph: 104 native states × 2 independent process captures, exact 55/4/4 filter input words, 13->20 layer and 2->3 CAFilter branch on any tint, including zero alpha. The extra 80-byte vibrantColorMatrix carries tint opacity in Float32 word 18 (96/96 tinted matches), with other 19 words constant within color scheme; the original glassBackground inputs do not depend on tested tint, but 3 Clear or 10 Regular inputs depend on colorScheme. All inspected static interactive controls are layer/filter invariant. RGB hue application, event-dependent lighting, GPU sampler equivalence, final ColorSync/EDR and global scalar selection are not closed."
+    },
+    {
+      "id": "R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
+      "evidence": "E-R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
+      "scope": "For target 25F80 Apple M2, independent native RGBA16Float sampler mask interventions prove 1 nonzero texel is sufficient for exact one-pass half-away predictor (131072 native words), but 2 nonzero texels are sufficient to refute it (all six pair layouts show repeated precise signed residuals across two coordinate grids). Full 622592 native Float32 channel words retained and deterministic tested, including 32768 exact full-pattern sign-bit inverse comparisons. No complete arbitrary-format/native Glass sampler semantic identification or global shader equivalence."
+    },
+    {
+      "id": "R-G14G-HALF-AXIS-WEIGHT-FINITE",
+      "evidence": "E-R-G14G-HALF-AXIS-WEIGHT-FINITE",
+      "scope": "For target 25F80/M2 native standalone RGBA16Float sampler, 23 controlled fixed-axis-weight grids across three positive input texture masks retain 1,130,496 exact Float32 readback words. Holding one normalized coordinate at texel center or selected simple fractions yields 442,368/442,368 exact half-away predictions; holding at non-simple k/256 fractions yields finite half-ULP residuals, already with two nonzero texel contributors, refuting a four-tap-only explanation. These are exact finite arithmetic constraints, not a complete G14G instruction or Glass compositor sampler model."
+    },
+    {
+      "id": "R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
+      "evidence": "E-R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
+      "scope": "Exact finite target Apple M2/G14G standalone RGBA16Float sampler: 19 dyadic exponent scales of six signed source support patterns on two independent coordinate grids give 3,735,552 retained native Float32 output words; 3,686,044/3,686,044 normal-range outputs exactly follow rescaling of exponent-zero hardware output, 49,508/49,508 boundary cases follow exact bilinear math plus final half-away rounding (including ten smallest-normal boundary promotions and 920 midpoint cases distinguishing ties-even). Signs invert exactly except 2,432 positive-zero sparse-source cases; earlier exact halfway and above-midpoint parity controls refute one-pass correct rounding for normal outputs. These finite numerical constraints do not prove the full native ISA, actual Glass shader resource identity, universal scalar selection or output color pipeline."
+    },
+    {
+      "id": "R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
+      "evidence": "E-R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
+      "scope": "Finite exact G14G RGBA16Float sampler lookup for ten fixed source textures over 257x257 8-bit spatial-weight index domain, independently repeated and retained at two interior coordinate offsets: 5,283,920 native Float32 output words; all 2,641,960 offset pairs identical; all 262,144 prior independent native samples with matching source textures join exactly to the weight-domain lookup. A 1/256-spatial-bilinear plus half-away formula reproduces 181,800/181,800 output words per coordinate variant whenever kx or ky is a multiple of 32; all 4,450 residual words outside the exact domain per variant are retained. No universal arbitrary-texture G14G arithmetic or actual SwiftUI Glass shader resource identity is established; LG-P-SCALARS, LG-SR-NATIVE, LG-Q-NUMERICAL remain OPEN."
+    },
+    {
+      "id": "R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
+      "evidence": "E-R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
+      "scope": "Exact target G14G finite counterevidence to extrapolating the previous ten-texture kx%32 or ky%32 interpolation rule. Native tests of 64 deterministic previously untested normal binary16 texel patterns over all 4545 such weight-index pairs retain 2,327,040 GPU Float32 words; across each coordinate variant, 4961 near-midpoint errors arise (including 1611 entirely positive-texture cases). Every new texture has failures; two within-cell offsets and independent native process runs are word-exact. The original ten fixed-source lookup remains verified, but no general texture-independent half interpolation operator, actual Glass sampler identity, or global numerical proof is claimed."
+    },
+    {
+      "id": "P-SWIFTUI-THIN-CLEAR-RECT-FINITE",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-RECT-FINITE",
+      "scope": "Exact finite SwiftUI Glass.clear .rect dark state at 25F80/M2: 11 measured native width/height configurations, 4 repeated on/off state observations per case and exact identical stdout across two independently launched native processes per harness. Thin 16..23pt native states report blur 5, signed inner amount -height, refraction height 0.36*height (f64 exact), white face-fill RGBA (1,1,1,0.05) and backdrop scale 0.5. Older unrelated 10-case geometry equations cannot be substituted. No final Metal blur/cache selection, pointer response, output-color or universal claim."
+    },
+    {
+      "id": "C-P-SWIFTUI-THIN-CLEAR-SAME-EVENT-METAL-8",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-SAME-EVENT-METAL-8",
+      "scope": "Finite, repeated owned SwiftUI .glassEffect(Glass.clear, in:.rect) 25F80/M2 offscreen renderer same-event cache/mipmap and 24-per-run complete 264-byte CPU-to-Metal buffer identity joins. 19pt: native blur input 5.0, layer scale 0.5, mipmap flag 0x82, selected cache 0.25, CPU f32 blur word 2.0. Native function loads including glass_background_sdf_no_bleed_lph and variable_blur_downsample_compute_agx2 plus two subsequent draws/case independently repeat. No universal renderer scalar rule, direct pipeline pointer/resource-to-draw join, G14G arithmetic or ColorSync/EDR closure."
+    },
+    {
+      "id": "C-P-SWIFTUI-THIN-CLEAR-NATIVE-AGX-DRAW-8",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-AGX-DRAW-8",
+      "scope": "Target-locked eight-case, two independent process G14G driver-level experiment: 40 actual native Metal draws and 24 complete Glass-argument joins per process; at 19pt MTLRenderPipelineState label com.apple.coreanimation.PBGRABsovXm_TghzA2Xhf_Isrc and fragment buffer slot 1 at byte offsets 1136, 2640, 4832; exact 264-byte CPU source=encoder memory=driver-live mapped bytes, and f32 blur word 2.0. 48.5pt control offsets 1152,2656,4848 and blur word 2.013889. This does not establish internal shader identity from the label, universal scale laws, executed GPU arithmetic, or final display output."
+    },
+    {
+      "id": "C-P-PUBLIC-RECIPROCAL-54",
+      "scope": "Finite target-locked 54 public offscreen regular/clear configurations, two process repetitions each, 108 exact CA::OGL::capture_backdrop scalar reads: renderer reciprocal-control +0x408 remained zero, renderer scale +0x48 was Float32 0.25 regular/0.5 clear; no observations at two candidate static direct store breakpoints. Other writers, nonzero branch and unrestricted final_blur_radius_scale remain unproved.",
+      "evidence": "E-P-PUBLIC-RECIPROCAL-54"
+    },
+    {
+      "id": "C-P-LAYERNODE-GUARDED-CACHE-54",
+      "evidence": "E-P-LAYERNODE-GUARDED-CACHE-54",
+      "scope": "Bit-exact target native finite guarded LayerNode cache-scale transfer: two offscreen public regular/clear matrices (20 geometry, 34 affine/width) each captured in two independent processes. 108 same-thread cache+0x1c -> s8 -> float& destination joins using the exact 1048-byte native implementation; 0.125 and 0.25 source scales across the observed surface-cache/mipmap branches. The structural branch predicate is checked from machine bytes; this is not a universal public-scale writer/selection or P/SR/Q closure."
+    },
+    {
+      "id": "C-P-SURFACE-FLAG-MIPMAP-54",
+      "evidence": "E-P-SURFACE-FLAG-MIPMAP-54",
+      "scope": "Four independent 25F80/M2/G14G target-native process traces prove two Surface+0x94 flag writes and the subsequent same-object prepare_blur_mipmap read, including exact bit7 gating and Float32 half-cache-scale decision. 108 observations of 54 distinct public offscreen regular/clear geometry/affine/width states with exact opcode windows. The upstream internal bit7-selection input and alternate Surface paths are not exhaustively derived from public state; LG-P-SCALARS remains open."
+    },
+    {
+      "id": "C-P-VARIABLE-BLUR-LEVEL-100",
+      "evidence": "E-P-VARIABLE-BLUR-LEVEL-100",
+      "scope": "100 public geometry/affine/threshold cases ×2 independent processes prove selected finite M2 25F80 native helper integer mip-level relation from exact Float32 inputs and result structure to Surface bit7 and mipmap decision, with 200 same-thread target-native causal joins, independent prior native Surface flag references and full helper code bytes. This bounds and explains the observed 2.01–2.02 affine transition without proving universal public-state producer or renderer state selection. LG-P-SCALARS remains OPEN."
+    },
+    {
+      "id": "C-P-BLUR-CALLER-INPUT-80",
+      "evidence": "E-P-BLUR-CALLER-INPUT-80",
+      "scope": "Finite 160 exact same-thread public Glass backdrop-group/renderer transform/cache Float32-scale to variable-blur helper-input joins, 80 public affine/near/fine cases repeated in six independent 25F80/M2/G14G native processes. Full 500-byte native caller and independently pinned source, rendered CPU scale and downstream Surface flag verifications. Optional intermediate arithmetic debugger checkpoint misses are explicit; complete material/renderer selection and all global P/SR/Q obligations remain open."
+    },
+    {
+      "id": "C-P-BACKDROP-GROUP-TWO-WRITERS-54",
+      "evidence": "E-P-BACKDROP-GROUP-TWO-WRITERS-54",
+      "scope": "54 public regular/clear offscreen geometry+affine states, each repeated in two exact 25F80/M2/G14G native processes, retain 108 source-to-native-updater-two-stores-to-same-BackdropGroup-mipmap-helper/Surface flag causal joins with original target machine-code bytes. Native stores for +0x2d0 and +0x2cc identified and selected public below/above 5 source-radius states covered. Global LG-P-SCALARS, LG-SR-NATIVE, LG-Q-NUMERICAL remain OPEN."
+    },
+    {
+      "id": "C-SWIFTUI-SHAPE-GEOMETRY-40",
+      "scope": "40 finite native SwiftUI regular/clear shape × static interactive controls on 25F80/M2/G14G, two process-identical captures; five complete Clear 55-input CAFilter maps. At common 58.5pt native bounds, a circle, capsule, rounded rectangle and straight rectangle have equal filter inputs. Larger square differs at only four dimension-dependent fields. No native click/hover, GPU uniform lineage, output pixel or universal numerical claim.",
+      "evidence": "E-P-SWIFTUI-SHAPE-GEOMETRY-FINITE"
+    },
+    {
+      "id": "P-SWIFTUI-REGULAR-FACE-GEOMETRY-FINITE",
+      "evidence": "E-P-SWIFTUI-REGULAR-FACE-GEOMETRY-FINITE",
+      "scope": "Two native process runs of 34 Regular controls: geometry, blur, scale, zero opacity and stable large-surface face values, with explicit nonrepeating small face inputs. Finite filter state only; no GPU or output proof."
+    },
+    {
+      "id": "P-SWIFTUI-REGULAR-FACE-BINDING-FINITE",
+      "evidence": "E-P-SWIFTUI-REGULAR-FACE-BINDING-FINITE",
+      "scope": "Two independent mounted SwiftUI rectangle process runs on 25F80/M2; 12 style/geometry/scheme/static-interaction cases, three exact 264-byte CPU/mapped/encoder joins each per process. All three native half4 face rows at offsets 128..151 agree across repetitions; retained exact face, geometry and blur byte slices. No universal adaptive producer, executed G14G dot, dynamic interaction, or output equivalence."
+    },
+    {
+      "id": "P-APPKIT-POPUP-MENU-FILTER-FINITE",
+      "evidence": "E-P-APPKIT-POPUP-MENU-FILTER-FINITE",
+      "scope": "Two independent process-identical active NSPopUpButton menu captures on 25F80/M2; 2, 4 and 8 rows in each appearance. Exact panel/row bounds, SDF radius, backdrop scale and numeric/null/color CAFilter input readbacks. Distinct menu geometry and blur inputs, selected-row backdrop Gaussian radius and monochrome color. No GPU uniform, animation, compositor or output-color equivalence; global obligations unchanged."
+    },
+    {
+      "id": "P-APPKIT-POPUP-MENU-SELECTION-FINITE",
+      "evidence": "E-P-APPKIT-POPUP-MENU-SELECTION-FINITE",
+      "scope": "One active native AppKit process, four-item NSPopUpButton menu, both schemes on 25F80/M2. Exact selected-row layer order, frames, radius, Gaussian input, backdrop scale, colorMonochrome color, softLightBlendMode tint and accent fill inputs. Accent RGB is configuration-dependent. No native blend/color-space execution or pixel equivalence claim."
+    },
+    {
+      "id": "P-LOGINUIKIT-CLOCK-TEXT-FINITE",
+      "evidence": "E-P-LOGINUIKIT-CLOCK-TEXT-FINITE",
+      "scope": "Two process-identical owned, non-visible LoginUIKit clock layer observations, six size/appearance/font/weight configurations on 25F80/M2. Fixed CAFilter, ordered contents-SDF, gradient and key/fill parameters; one separate matching-scalar 256-byte QuartzCore CPU/mapped/Metal encoder binding witness. No live shader dispatch identity, universal font/SDF producer, exact G14G execution, compositor color or output equivalence."
+    },
+    {
+      "id": "R-CLOCK-TEXT-EFFECT-OPERATORS-STATIC",
+      "evidence": "E-R-CLOCK-TEXT-EFFECT-OPERATORS-STATIC",
+      "scope": "Static AIR helper bodies extracted from the target QuartzCore default.metallib fixed_frag_lph_cph bitcode. Exact source and helper text identities. No runtime program selection, producer packing, native execution, or output equivalence."
+    },
+    {
+      "id": "C-P-SWIFTUI-LARGE-SHAPE-GEOMETRY-12",
+      "scope": "12 held-out public CAFilter configurations (six extreme-size/aspect geometries, Clear and Regular), repeated identically; eight exact material scalars using resolved dimensions, including thin Clear at height 8. No general quantization, dynamics, or native output claim.",
+      "evidence": "E-P-SWIFTUI-LARGE-SHAPE-GEOMETRY-FINITE"
+    },
+    {
+      "id": "C-R-SUPERCIRCLE-HALF-CAST-ORDER-8",
+      "scope": "Eight exact owned M2 Metal compute controls, four distinguishing intermediate half cast placement from final-only rounding and four equal controls; two independently repeated identical outputs. Static AIR order retained; no native shader execution equivalence.",
+      "evidence": "E-R-SUPERCIRCLE-HALF-CAST-ORDER-FINITE"
+    },
+    {
+      "id": "C-R-G14G-PUBLIC-BLIT-MIPMAP-9",
+      "scope": "Finite public Metal blit mip generation: nine shapes, 252 channel values, two identical process runs. Quantized center-aligned model matches numeric values; simple 2x2 box has 83 mismatches. No private Glass producer equivalence.",
+      "evidence": "E-R-G14G-PUBLIC-BLIT-MIPMAP-FINITE"
+    },
+    {
+      "id": "C-Q-APPKIT-OFFSCREEN-STRIPE-PHASE-23",
+      "evidence": "E-Q-APPKIT-OFFSCREEN-STRIPE-PHASE-FINITE",
+      "scope": "23 finite public AppKit offscreen controls, two identical process runs per case. Two four-position phase classes on the owned BGRA8 row for both styles, with exact differing full texture hashes. Not private blur kernel or active-display proof."
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-DYADIC-4864",
+      "evidence": "E-R-G14G-LIVE-VARIABLE-BLUR-REPLAY",
+      "scope": "Actual native dispatch/resource lineage for one Clear case, byte-identical independent replay of three complete mip levels; 144 impulse words and 4864 even-dimension held-out channel values match independent math. Odd dimensions and full native output remain unresolved."
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-COPY-11128",
+      "evidence": "E-R-G14G-VARIABLE-BLUR-COPY-STYLE-HELDOUTS",
+      "scope": "11,128 exact independent copy-stage channels across two formats/five crops; eleven complete live intermediate mip textures reproduced mathematically across four Clear/Regular cases, capture supplied. Public scalar selection and final output remain open."
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-ODD-SAMPLER-4136",
+      "evidence": "E-R-G14G-VARIABLE-BLUR-ODD-SAMPLER",
+      "scope": "Six independent odd-sized cases in two formats, repeated launches; exact measured public MSL sampler values plus independent half FMA predict all 4136 native AGX2 output channels. Portable sampler rounding remains open."
+    },
+    {
+      "id": "C-R-G14G-BGRA8-LINEAR-24576",
+      "evidence": "E-R-G14G-BGRA8-LINEAR-SAMPLER-FINITE",
+      "scope": "Finite exact software BGRA8 sampler across 24576 fresh lanes, plus 3172 retained distinct-position lanes and 2068 private odd-dimension downsample outputs. Float32 coordinate multiply, q8 ties-up weights, q4 encoded code ties-up, then half conversion. Other formats and universal semantics open."
+    },
+    {
+      "id": "C-R-G14G-BGRA8-TRILINEAR-98304",
+      "evidence": "E-R-G14G-BGRA8-TRILINEAR-FINITE",
+      "scope": "Finite exact owned MSL normalized clamp-edge BGRA8Unorm half4 sampler, explicit LOD; half LOD then q6 fractional floor; two q16 upper weights rounded ties upward, lower weights by column complement, q4 encoded-code ties upward then half. 32768 derivation and 65536 independent held-out lanes, exact point and output hashes; no universal native Glass or Q proof."
+    }
+  ],
+  "unresolved_proof_ids": [
+    "LG-P-SCALARS",
+    "LG-Q-NUMERICAL",
+    "LG-SR-NATIVE"
+  ],
+  "universal_native_pixel_model_proven": false,
+  "retained_evidence_frontier": "model/RETAINED_EVIDENCE_FRONTIER.json",
+  "closure_criteria": "model/CLOSURE_CRITERIA.json"
+}

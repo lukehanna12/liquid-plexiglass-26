@@ -1,0 +1,640 @@
+{
+  "schema": "lg-variable-blur-live-replay-v1",
+  "target": {
+    "model": "Mac14,15",
+    "build": "25F80",
+    "gpu": "Apple M2 G14G",
+    "metallibSha256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a"
+  },
+  "provenance": {
+    "researchCommit": "4cb135b7cdd2e708a342bd6338ec6cf3351cdfa4",
+    "sourcePaths": [
+      "model/probes/native-compute-trace.m",
+      "model/probes/target-native-compute-trace.swift",
+      "model/probes/target-native-kernel-replay.m"
+    ],
+    "traceCommit": "2f17ac5a63c761439b000bab4751c75928698bc7",
+    "sourceSHA256": [
+      "77f03ea1d546140ee194fd478df825dca4cc02f703a27426daad519eb2dd51b6",
+      "e1ccca03fbd8a08552c2d268af740510383bf23c2cad87db35d6f5f2cbf226e4",
+      "2faa1ce0f7e7c16a7491ec68de0587e3b0493d50fb75f03a63b069060e612b6c"
+    ],
+    "airExtractSha256": "0321431ba765e9956cc86402e7ea3fb6f230c07f2e1f7bea441d669b258ad10b"
+  },
+  "live": {
+    "style": "clear",
+    "geometry": [
+      108,
+      76
+    ],
+    "sourceStripe": 63,
+    "replicates": 2,
+    "format": "BGRA8Unorm",
+    "outputSha256": "2ad7f6e12da3f7422de96bfbb6533f178828e263c41e54dbcfdf0913ce7d88b1",
+    "traceOutputEqualsUninstrumented": true,
+    "sourceAndSurfaceDistinct": true,
+    "allDownsampleBindingsSameSurface": true,
+    "dispatches": [
+      {
+        "function": "variable_blur_copy_base_mip_compute",
+        "uniform": "ebffebff00000000000000003500250080008000400040000000010000000000",
+        "grid": [
+          4,
+          4,
+          1
+        ],
+        "threads": [
+          20,
+          20,
+          1
+        ],
+        "imageblock": [
+          32,
+          32
+        ]
+      },
+      {
+        "function": "variable_blur_downsample_compute_agx2",
+        "uniform": "00000100200020000000003d0000003d",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "threads": [
+          16,
+          16,
+          1
+        ],
+        "imageblock": [
+          16,
+          32
+        ]
+      },
+      {
+        "function": "variable_blur_downsample_compute_agx2",
+        "uniform": "01000200100010000000803d0000803d",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "threads": [
+          16,
+          16,
+          1
+        ],
+        "imageblock": [
+          16,
+          32
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "width": 64,
+        "height": 64,
+        "level": 0,
+        "role": "capture",
+        "sha256": "ed1630d1940773f827e5421f08c3761f8d68170b61346e2032ae0d1431ee608c",
+        "rowGroups": [
+          [
+            39,
+            [
+              [
+                26,
+                "2b2b2bff"
+              ],
+              [
+                1,
+                "888888ff"
+              ],
+              [
+                28,
+                "2b2b2bff"
+              ],
+              [
+                9,
+                "00000000"
+              ]
+            ]
+          ],
+          [
+            25,
+            [
+              [
+                64,
+                "00000000"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "width": 64,
+        "height": 64,
+        "level": 0,
+        "role": "surface",
+        "sha256": "c8745a3d86c60e73396e2bb15b9de2d5d4c206fd5fdd688108a1a8b768dc8e99",
+        "rowGroups": [
+          [
+            64,
+            [
+              [
+                21,
+                "2b2b2bff"
+              ],
+              [
+                1,
+                "2e2e2eff"
+              ],
+              [
+                1,
+                "363636ff"
+              ],
+              [
+                1,
+                "3e3e3eff"
+              ],
+              [
+                1,
+                "363636ff"
+              ],
+              [
+                1,
+                "2e2e2eff"
+              ],
+              [
+                38,
+                "2b2b2bff"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "width": 32,
+        "height": 32,
+        "level": 1,
+        "role": "surface",
+        "sha256": "b5f479f7ccb45a3641138b92e5a69cad89d1e9d25f6e5d058571c74b927e31dc",
+        "rowGroups": [
+          [
+            32,
+            [
+              [
+                9,
+                "2b2b2bff"
+              ],
+              [
+                1,
+                "2c2c2cff"
+              ],
+              [
+                1,
+                "303030ff"
+              ],
+              [
+                1,
+                "333333ff"
+              ],
+              [
+                1,
+                "323232ff"
+              ],
+              [
+                1,
+                "2e2e2eff"
+              ],
+              [
+                18,
+                "2b2b2bff"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "width": 16,
+        "height": 16,
+        "level": 2,
+        "role": "surface",
+        "sha256": "02f7f3b55da57b3f41c79cb1950b11867074c28e12541b3a319bca26aa133322",
+        "rowGroups": [
+          [
+            16,
+            [
+              [
+                4,
+                "2b2b2bff"
+              ],
+              [
+                1,
+                "2d2d2dff"
+              ],
+              [
+                2,
+                "2f2f2fff"
+              ],
+              [
+                1,
+                "2d2d2dff"
+              ],
+              [
+                8,
+                "2b2b2bff"
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "replicates": 2,
+    "outputHashes": [
+      "ed1630d1940773f827e5421f08c3761f8d68170b61346e2032ae0d1431ee608c",
+      "c8745a3d86c60e73396e2bb15b9de2d5d4c206fd5fdd688108a1a8b768dc8e99",
+      "b5f479f7ccb45a3641138b92e5a69cad89d1e9d25f6e5d058571c74b927e31dc",
+      "02f7f3b55da57b3f41c79cb1950b11867074c28e12541b3a319bca26aa133322"
+    ],
+    "stdoutHashes": {
+      "replay": "9ad40b84895f55865e777286d4daada29eee724d7493649cc306279be7724608",
+      "impulse": "b274f842b8e67c5bf9549162138a9616a58ca3f19699f517a847ba67cc959b41",
+      "impulse2d": "d7e44e0e2f92a4074f79de3b457af8ae9ed3e97426077c4e3bcf2aea2cc2b059",
+      "matrix": "fe346beaabf37fb7cb5b27b98b362db024df3ddb2314f7752c3f99fb01390ad7"
+    }
+  },
+  "kernel": {
+    "weightWords": [
+      "2b36",
+      "2cef",
+      "2dc6",
+      "2ec0"
+    ],
+    "groups": [
+      [
+        [
+          0,
+          -2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "impulse2d": {
+      "offsetStart": -5,
+      "words": [
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "2336",
+          "2336",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "2336",
+          "2336",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "24ef",
+          "24ef",
+          "25c6",
+          "25c6",
+          "24ef",
+          "24ef",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "24ef",
+          "24ef",
+          "25c6",
+          "25c6",
+          "24ef",
+          "24ef",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "2336",
+          "2336",
+          "25c6",
+          "25c6",
+          "26c0",
+          "26c0",
+          "25c6",
+          "25c6",
+          "2336",
+          "2336",
+          "0000"
+        ],
+        [
+          "0000",
+          "2336",
+          "2336",
+          "25c6",
+          "25c6",
+          "26c0",
+          "26c0",
+          "25c6",
+          "25c6",
+          "2336",
+          "2336",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "24ef",
+          "24ef",
+          "25c6",
+          "25c6",
+          "24ef",
+          "24ef",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "24ef",
+          "24ef",
+          "25c6",
+          "25c6",
+          "24ef",
+          "24ef",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "2336",
+          "2336",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "2336",
+          "2336",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      ]
+    },
+    "matrix": [
+      {
+        "index": 0,
+        "w": 8,
+        "h": 6,
+        "type": 0,
+        "inputSha256": "7cf2b35a4bb6e409858cc130e92162bede5d4cca8ef37697f6abb51b7683694b",
+        "outputSha256": "51ab7d669fef7faa54f358ea40f526ebd3b82f7f68a14e6c2a0564ba901c5d98",
+        "observedMismatches": 0
+      },
+      {
+        "index": 0,
+        "w": 8,
+        "h": 6,
+        "type": 1,
+        "inputSha256": "844757f956a2a83d39280ca2c13d425c4b62262188aa693a7decd8a6f78a615e",
+        "outputSha256": "6b9d2f58b78f8a53049d278a4dee5eb67a5ae788a0f96d9f98e1a93b5500e9ff",
+        "observedMismatches": 0
+      },
+      {
+        "index": 1,
+        "w": 10,
+        "h": 8,
+        "type": 0,
+        "inputSha256": "2a2cf1a0b7848ce51fc9a5c834625ec0d433498b29d487449de2623da8d6df70",
+        "outputSha256": "0007ab9560117034a7b0049cde52008bfd38cb8d6936b624ce591daff6cefee7",
+        "observedMismatches": 0
+      },
+      {
+        "index": 1,
+        "w": 10,
+        "h": 8,
+        "type": 1,
+        "inputSha256": "d0c350545f86c67e0d5f1a503c8112648e766a704300b12c22b408a09e31cc9f",
+        "outputSha256": "7b63306b82803f6f2c7678af179379f2e99d2c57be094d1686d3c4ff96ab768b",
+        "observedMismatches": 0
+      },
+      {
+        "index": 2,
+        "w": 16,
+        "h": 16,
+        "type": 0,
+        "inputSha256": "1773fb0b8c240dd8978e7c97843f36924cf0fb23ed3afc7b28b51c3b86c5c894",
+        "outputSha256": "945ee15c6fbc33c7d01b92703471db6f217970544c4a16cc8a1bdad40a1dc0c5",
+        "observedMismatches": 0
+      },
+      {
+        "index": 2,
+        "w": 16,
+        "h": 16,
+        "type": 1,
+        "inputSha256": "2f8d0051cf7f0ef1f2330f01ac0ec6c0a12d821a09fc40878b85a9736f3828e4",
+        "outputSha256": "a26a8d1c3e1bfd79d0ca300a9740194882675253bcb9dcb3f62c80517c195795",
+        "observedMismatches": 0
+      },
+      {
+        "index": 3,
+        "w": 32,
+        "h": 64,
+        "type": 0,
+        "inputSha256": "5c64f5daf108114fe5fa1890068dc7df70c8931f6774484a7d17bcf54d026ea6",
+        "outputSha256": "b4563c900055488f7267e34b03391bb5f9cc5e0a861ca5e6d21afd6acbda547e",
+        "observedMismatches": 0
+      },
+      {
+        "index": 3,
+        "w": 32,
+        "h": 64,
+        "type": 1,
+        "inputSha256": "fb4e408447bfa3659d06cf74139dcbcf1414aa2d7c9339e24b688c0bd6c38041",
+        "outputSha256": "d5acd707a9bcb679c2a420a7b3effe517de8599b0e5af4107cbaf664360760e1",
+        "observedMismatches": 0
+      },
+      {
+        "index": 4,
+        "w": 9,
+        "h": 7,
+        "type": 0,
+        "inputSha256": "95b450fc3e7eb25406117fb9775454da9021d9ec1a5a1865048380e2d19cbb6d",
+        "outputSha256": "52661f1aedbc21b2780d23c5cf101677ce6d929daf23cbcbdd62137921cefab5",
+        "observedMismatches": 1
+      },
+      {
+        "index": 4,
+        "w": 9,
+        "h": 7,
+        "type": 1,
+        "inputSha256": "de25b3cdf3ee128e50ad300bbcc72be535fa17d5918ed10dd9cebaff14ff56ab",
+        "outputSha256": "0a9fac28c0afb9f674c4cf8a3c589f7a7a6daa768074abe522dce83e567c29af",
+        "observedMismatches": null
+      },
+      {
+        "index": 5,
+        "w": 17,
+        "h": 11,
+        "type": 0,
+        "inputSha256": "b50bcd665790ef0a46ee173339a2b299be031e770d04b04a11ddd413710321d8",
+        "outputSha256": "980d5b60dab1c60f34a61819a853f9a6a12ef6bf3f6e992cf25ccf90abea0c58",
+        "observedMismatches": 4
+      },
+      {
+        "index": 5,
+        "w": 17,
+        "h": 11,
+        "type": 1,
+        "inputSha256": "eb0f153eb11aa8dd959c798d8004b2d1f30380342e80a74241b68ca9d7b8b9f5",
+        "outputSha256": "2239515f5bd279a93c1d25ee03a0f0208f8a092fcec5969bb262154cbb6ae91e",
+        "observedMismatches": 1
+      },
+      {
+        "index": 6,
+        "w": 63,
+        "h": 31,
+        "type": 0,
+        "inputSha256": "1c12c6b52870aa035739195a4ec8fbebb2559db31d577137a9a161f29d855fc6",
+        "outputSha256": "594fa98ac6e08bab550c3037c20d4e41035374e06f79127ec094e1a2fb0adeec",
+        "observedMismatches": 118
+      },
+      {
+        "index": 6,
+        "w": 63,
+        "h": 31,
+        "type": 1,
+        "inputSha256": "061088c5c0005d556bd8771882b545896a4dd7d09c571af786c828cd119d8dd5",
+        "outputSha256": "0ace6284d72241c6dbd9615b39315c73cc0142680df95a8da921c4a1961784da",
+        "observedMismatches": 24
+      }
+    ],
+    "scope": "Four even-sized pairs exact for half group sums plus half FMA accumulation; 4864 channel values. Odd sizes not closed: fractional weights quantized to 1/256 are a candidate, not exact; no universal kernel-selection, color/output, or interaction proof."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "lg-g14g-bgra8-linear-sampler-v1",
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_bgra8_linear_sampler.m",
+  "source_sha256": "f92a99e4d46bef28cce8629a92e14ceb68e09e9115e3d6249626e9aa202cf30f",
+  "source_bytes": 2855,
+  "stdout_sha256": "89afb37eb3b1604ff023c78db08054447df3a6c2b5a5cf64c1b0e4eb7ae98401",
+  "process_replicates": 2,
+  "cases": [
+    {
+      "i": 0,
+      "w": 16,
+      "h": 16,
+      "input": "17086dec33dce719d3581646727a33dda82a32f5400aa37c8d7902a1e907e7ff",
+      "points": "b295546f2e0289f5a08a0b1986460afc34cce3bfd20c9b8f35fdca82a90a381d",
+      "output": "0d9dda42556fab2893e472d74ee7ae64f0e94e699a735a9447dc6513ed539bba"
+    },
+    {
+      "i": 1,
+      "w": 29,
+      "h": 19,
+      "input": "ab5e1d6d5dc268706021961959b0ba187f94d98d9dbf7e5fe82a63f225af03b6",
+      "points": "f41ad90bc56a1806a6824d4d0578924130d99bc873eb9aef210b1426756bc390",
+      "output": "57c82fbdbf8f8d3c24f0b32c4d839073ab5d20d9f785611744d76758509657d7"
+    },
+    {
+      "i": 2,
+      "w": 7,
+      "h": 11,
+      "input": "7f4b69951b0267a9e380165545ff451eba5c8eb558410eec9d240be07a0f6082",
+      "points": "48ce89bd4cc746ab330cd26f57f5cb50b658fc54ba1866dbbc6ff50045339c0a",
+      "output": "72eaa2db57253ab4b8bf025c48a3461fcd9ed8e411d24a6036c9fc5c519f8d9a"
+    },
+    {
+      "i": 3,
+      "w": 64,
+      "h": 32,
+      "input": "5d7f261962998da6330dbdbb89a643390a67ac50d4682015e935f1ccec779942",
+      "points": "519c1fd515133bd6de75f50c988aa3cf2483f256f45a1bff6224a5abee860e0f",
+      "output": "9c91551de111b696bfaa5116de9a80313b4c9f14df5bd68b6a2bb3956cd6fac3"
+    },
+    {
+      "i": 4,
+      "w": 1,
+      "h": 9,
+      "input": "4cf3e18eeefb48c2527751ff0d136fa70186d41b8b79df6f0ec2111c5c4c3450",
+      "points": "926f3c581bacb1adf35a4822bd74792424ea85344afc7fc478d88621a54c1d7b",
+      "output": "b08891764f53a21861e59521b613cac2587cd0c85d4a529df8f115696abf376a"
+    },
+    {
+      "i": 5,
+      "w": 9,
+      "h": 1,
+      "input": "c0610303781831184ee2527af745e910c39f3244482d32352c95f5ef124e8eb6",
+      "points": "7988b81e6e7a162e56ffa857f823186972a2341502be3e30775897f39aad001d",
+      "output": "8c4ef3218ddcb1f5e72350d8e3b4792bacdf3e1c3793dc3941093cefebbe9420"
+    }
+  ],
+  "queriesPerCase": 1024,
+  "scope": "Owned public normalized clamp-to-edge linear BGRA8Unorm texture sampling, explicit LOD 0, half4 return, six independent dimensions including singleton axes. Quantize Float32 normalized coordinate times extent to nearest 1/256 texel (ties upward), round interpolated code to nearest 1/16 (ties upward), divide by 255 then binary16 round-to-nearest. Exact 24576 held-out lanes; retained odd-size sample and native private-kernel outputs independently reconstructed. No claim for other formats, arbitrary sampler configurations, full runtime LOD or Q stage."
+}

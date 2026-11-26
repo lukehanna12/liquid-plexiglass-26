@@ -1,0 +1,76 @@
+{
+  "target": "macOS 26.5.1 25F80 / Apple M2 G14G",
+  "source": "model/probes/target_bgra8_trilinear.m",
+  "source_sha256": "52d73cf181b76fd0b749b83aada8c6aeb03cb1fee6c5c93622dbc1ec9d2b5350",
+  "source_bytes": 3061,
+  "derivation_stdout_sha256": "a5a22bb484b2b2817a6ac63243bbc5501fa04d3928a2f9d7927b6642971019e0",
+  "heldout_stdout_sha256": "ae1ed4d78c95e4cec7cf99ea19377f242952a02d808c9e2a13f4f047532040a8",
+  "repetitions": 2,
+  "scope": "Owned public MSL half4 normalized clamp-edge linear spatial and linear mip sampler with explicit LOD, nonconstant independently generated BGRA8Unorm levels. Four derivation textures and four independent heldout textures. Not universal sampler or native Glass execution/output proof.",
+  "cases": [
+    {
+      "i": 0,
+      "w": 16,
+      "h": 16,
+      "n": 2048,
+      "points": "979705f357713f14dde917320f1676d086b6d8abc2aac5beb98be4b9f70d637e",
+      "output": "01b18303e36a780597b0c779da18d6a21aed0af122cf04c0d0074fd6c882f3bf"
+    },
+    {
+      "i": 1,
+      "w": 29,
+      "h": 19,
+      "n": 2048,
+      "points": "60a982c423c84f24b786f79014fc9b80a898003e4bf5c8dabaccc6a360fe2736",
+      "output": "2469175ad79d4977740bef67185031beafdc00a1300e65eb12c0ed1e5aaa2f92"
+    },
+    {
+      "i": 2,
+      "w": 7,
+      "h": 11,
+      "n": 2048,
+      "points": "ad96cbff6d0ab099a882ad8c510603c9771662aabe36625b1e641e1a20722c69",
+      "output": "e984caee3d02a2e8079182d3afb452e1b0f0c843fd2f09cc6068bde33ac135b1"
+    },
+    {
+      "i": 3,
+      "w": 1,
+      "h": 9,
+      "n": 2048,
+      "points": "a476450ea87cc912603e46e5064674a85b30f85e63abb4c3ed7595221e69659c",
+      "output": "5f7cdd318629810f49187067ac8d48f0c8e0553621729a6b15252bbe438d05ed"
+    },
+    {
+      "i": 11,
+      "w": 15,
+      "h": 21,
+      "n": 4096,
+      "points": "70c694ccb3ce8f83c4f4650ddff715830dfde1f027447f371147580b75af3e65",
+      "output": "18b7d8fd44749adf644d253a53016413ceca123ab90c8eb15c6e8938d8faebd7"
+    },
+    {
+      "i": 12,
+      "w": 33,
+      "h": 9,
+      "n": 4096,
+      "points": "24fc1b85f4196d4f9d0d0449186e89d0a601b33b4a62e9b501e6891d26a163f4",
+      "output": "5c4f3790ec482e456da48dc271ae552ba68aeb63dff393234643d8c0840c21ea"
+    },
+    {
+      "i": 13,
+      "w": 128,
+      "h": 65,
+      "n": 4096,
+      "points": "e7b12ee552b9e7f850fbee4b82d63963eb0179821e1f23c8a85553ac7ae097b1",
+      "output": "768f3398867383fd42d9085b9a3bf9f2a6c18d154cd0ece1ece2fd138b33d403"
+    },
+    {
+      "i": 14,
+      "w": 11,
+      "h": 1,
+      "n": 4096,
+      "points": "c26d7b8df98f98524131920eddb8f32b901425a8c929c891c142f1e57941b972",
+      "output": "9325a8ffd43951437c88652d8b43bd56f4b7b8b5b3ff533bf9db5b3325eaccd7"
+    }
+  ]
+}
