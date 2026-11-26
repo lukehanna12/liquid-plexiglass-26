@@ -4,6 +4,25 @@ use super::*;
 #[derive(Clone,Copy,Debug,PartialEq,Eq)] pub enum Scheme{Dark,Light}
 #[derive(Clone,Copy,Debug,PartialEq)] pub enum PublicShape{Rectangle,Rounded([f64;4]),Capsule,Circle}
 #[derive(Clone,Copy,Debug,PartialEq)] pub struct Glass{pub style:Style,pub scheme:Scheme,pub rgba:Color,pub interactive:bool}
+#[derive(Clone,Copy,Debug)] pub struct BlurContext{pub helper_width:u32,pub helper_height:u32,pub other_radius:f64,pub transform_scale:f64}
+#[derive(Clone,Copy,Debug,PartialEq)] pub struct MipSelection{pub available:u32,pub maximum:u32,pub level:u32,pub product:f32,pub other_product:f32,pub surface_flags:u32}
+pub fn native_mip_selection(width:u32,height:u32,radius:f32,other:f32)->Result<MipSelection>{
+ if width==0||height==0||width>4096||height>4096||[radius,other].iter().any(|v|!v.is_finite()||*v<=0.||*v>=10000.){return Err(Error("outside retained helper input domain"))}
+ let p=other*1.6f32;let q=radius*1.6f32;
+ let available=(width.max(height).ilog2()+1).min(2u32.max((p as f64).log2().ceil().max(0.) as u32+1));
+ if available>7{return Err(Error("unqualified mip-count branch"))}
+ let maximum=available.saturating_sub(1);let level=maximum.min((q as f64).log2().floor().max(0.) as u32);
+ Ok(MipSelection{available,maximum,level,product:q,other_product:p,surface_flags:2+if level>0{128}else{0}})
+}
+pub fn native_blur_context(regular:bool,size:Vec2,c:BlurContext)->Result<(MipSelection,f64,f32)>{
+ if !finite(&[c.other_radius,c.transform_scale])||c.other_radius<=0.||c.transform_scale<=0.{return Err(Error("explicit native caller operands required"))}
+ let radius=native_public_blur_radius(regular,size)?;let capture=if regular{0.25}else{0.5};
+ let factor=(c.transform_scale*capture) as f32;
+ let mip=native_mip_selection(c.helper_width,c.helper_height,radius as f32*factor,c.other_radius as f32*factor)?;
+ let scale=capture*if mip.level>0{0.5}else{1.};
+ let word=radius as f32*(((c.transform_scale*scale) as f32)*1.6f32);
+ Ok((mip,scale,word))
+}
 impl Glass{
  pub const REGULAR:Self=Self{style:Style::Regular,scheme:Scheme::Dark,rgba:[0.;4],interactive:false};
  pub const CLEAR:Self=Self{style:Style::Clear,..Self::REGULAR};
@@ -11,12 +30,13 @@ impl Glass{
  pub fn tint(mut self,rgba:Color)->Result<Self>{if !rgba.iter().all(|x|(0. ..=1.).contains(x)){return Err(Error("invalid tint"))}self.rgba=rgba;Ok(self)}
  pub fn interactive(mut self,active:bool)->Self{self.interactive=active;self}
  pub fn appearance(mut self,scheme:Scheme)->Self{self.scheme=scheme;self}
- pub fn material(self,size:Vec2)->Result<Material>{
+ pub fn material(self,size:Vec2)->Result<Material>{self.material_with_context(size,None)}
+ pub fn material_with_context(self,size:Vec2,context:Option<BlurContext>)->Result<Material>{
   if !finite(&size)||size.iter().any(|x|*x<=0.)||!self.rgba.iter().all(|x|(0. ..=1.).contains(x)){return Err(Error("invalid public material"))}
   let d=size[0].min(size[1]);let regular=self.style==Style::Regular;
   let radius=native_public_blur_radius(regular,size)?;
   // Finite selected offscreen Surface scale, not the initial backdrop scale.
-  let word=observed_blur_word(radius as f32,1.,0.25)?;
+  let word=if let Some(c)=context{if self.style!=Style::Identity{native_blur_context(regular,size,c)?.2}else{observed_blur_word(radius as f32,1.,0.25)?}}else{observed_blur_word(radius as f32,1.,0.25)?};
   let pitch=(2f64.powf(blur_lod(word,1.)?)/4.).max(0.125);
   let face=match self.style{Style::Identity=>Face::Identity,Style::Clear=>Face::Regular{rows:match self.scheme{Scheme::Dark=>[[0.8994140625,-0.169921875,-0.0170745849609375,0.09747314453125],[-0.05047607421875,0.7802734375,-0.0171661376953125,0.09747314453125],[-0.050537109375,-0.1697998046875,0.9326171875,0.09747314453125]],Scheme::Light=>[[0.85205078125,-0.1610107421875,-0.01617431640625,0.280029296875],[-0.047821044921875,0.7392578125,-0.016265869140625,0.280029296875],[-0.047882080078125,-0.160888671875,0.8837890625,0.280029296875]]}},Style::Regular=>{
    let (large,small)=match self.scheme{Scheme::Dark=>([[0.56689453125,-0.279052734375,-0.028106689453125,0.1300048828125],[-0.0828857421875,0.37109375,-0.028167724609375,0.1300048828125],[-0.08294677734375,-0.27880859375,0.6220703125,0.1300048828125]],[[0.654296875,-0.32177734375,-0.032440185546875,0.07501220703125],[-0.09564208984375,0.42822265625,-0.032501220703125,0.07501220703125],[-0.095703125,-0.32177734375,0.71728515625,0.07501220703125]]),Scheme::Light=>([[0.57421875,-0.255615234375,-0.0257568359375,0.6748046875],[-0.07598876953125,0.394287109375,-0.0258331298828125,0.6748046875],[-0.0760498046875,-0.255615234375,0.6240234375,0.6748046875]],[[0.61767578125,-0.4453125,-0.044891357421875,0.85009765625],[-0.13232421875,0.3046875,-0.044952392578125,0.85009765625],[-0.13232421875,-0.445068359375,0.705078125,0.85009765625]])};
@@ -30,10 +50,11 @@ impl Glass{
   if let Face::Regular{rows}=s.material.face{s.material.face=Face::AirBackground{rows};}
   Ok(s)
  }
- pub fn surface(self,rect:[f64;4],shape:PublicShape,interaction:Interaction)->Result<Surface>{
+ pub fn surface(self,rect:[f64;4],shape:PublicShape,interaction:Interaction)->Result<Surface>{self.surface_with_context(rect,shape,interaction,None)}
+ pub fn surface_with_context(self,rect:[f64;4],shape:PublicShape,interaction:Interaction,context:Option<BlurContext>)->Result<Surface>{
   if !finite(&rect)||rect[2]<=0.||rect[3]<=0.{return Err(Error("invalid rect"))}let size=[rect[2],rect[3]];
   let shape=shape.resolve(size)?;
-  Ok(Surface{center:[rect[0]+rect[2]/2.,rect[1]+rect[3]/2.],size,shape,material:self.material(size)?,interaction:if self.interactive{interaction}else{Interaction::default()}})
+  Ok(Surface{center:[rect[0]+rect[2]/2.,rect[1]+rect[3]/2.],size,shape,material:self.material_with_context(size,context)?,interaction:if self.interactive{interaction}else{Interaction::default()}})
  }
 }
 impl PublicShape{

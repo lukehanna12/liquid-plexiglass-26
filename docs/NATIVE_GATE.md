@@ -12,7 +12,7 @@ Run:
 python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle
 ```
 
-The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry and optical parity, the Oracle's existing public-radius and container-factor reproductions, and actual Apple hardware WebGPU (no forced software backend), including headed canvas submit/resize/deep zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser menu zoom and visual viewport behavior still need manual confirmation.
+The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry, optical, AIR material and explicit mip-context parity, the Oracle's existing public-radius and container-factor reproductions, and actual Apple hardware WebGPU (no forced software backend), including headed canvas submit/resize/deep zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser menu zoom and visual viewport behavior still need manual confirmation.
 
 ## Release requirements not yet satisfied
 

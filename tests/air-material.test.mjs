@@ -17,8 +17,9 @@ test("LPH alpha threshold, matrix face, signed clamp and holding tone",()=>{
  const hue=airLPHComposite([0,0,0,0],[2,1,-1,1],1,{clampLimit:1,preserveHue:true});assert.deepEqual(hue,[1,.5,-.5,1]);
 });
 test("explicit static AIR background bypasses invented presentation lighting",()=>{
- const s=glassEffect({id:"air",rect:[0,0,20,20],glass:Glass.clear,projection:"air-background"});
+ const s=glassEffect({id:"air",rect:[0,0,20,20],shape:"rectangle",glass:Glass.clear,projection:"air-background"});
  const scene=new ContinuousScene(1,1,[.2,.3,.4,1]);
+ assert.equal(sample(s,scene,10,.1)[3],1);
  assert.notDeepEqual(sample(s,scene,10,.1),sample(glassEffect({...s,projection:"presentation"}),scene,10,.1));
  assert.throws(()=>glassEffect({...s,glass:Glass.clear.interactive()}),/static, untinted/);
 });

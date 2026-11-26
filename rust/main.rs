@@ -15,6 +15,8 @@ fn optical(){
  }
 }
 fn main(){
+ if std::env::args().any(|x|x=="--mip"){for line in io::stdin().lock().lines(){let line=line.unwrap();if line.trim().is_empty(){continue}let v:Vec<f64>=line.split_whitespace().map(|s|s.parse().unwrap()).collect();assert_eq!(v.len(),7);let c=liquid_plexiglass_26::public::BlurContext{helper_width:v[3] as u32,helper_height:v[4] as u32,other_radius:v[5],transform_scale:v[6]};let(m,scale,word)=liquid_plexiglass_26::public::native_blur_context(v[0]==0.,[v[1],v[2]],c).unwrap();println!("{} {} {} {} {} {:.17} {}",m.available,m.maximum,m.level,m.product.to_bits(),m.other_product.to_bits(),scale,word.to_bits());}return}
+
  if std::env::args().any(|x|x=="--air-face"){for line in io::stdin().lock().lines(){let line=line.unwrap();if line.trim().is_empty(){continue}let v:Vec<f64>=line.split_whitespace().map(|s|s.parse().unwrap()).collect();assert_eq!(v.len(),16);let c=liquid_plexiglass_26::air_material::background(v[..4].try_into().unwrap(),std::array::from_fn(|i|v[4+i*4..8+i*4].try_into().unwrap())).unwrap();println!("{:.17} {:.17} {:.17} {:.17}",c[0],c[1],c[2],c[3]);}return}
  if std::env::args().any(|x|x=="--optical"){optical();return}
 
