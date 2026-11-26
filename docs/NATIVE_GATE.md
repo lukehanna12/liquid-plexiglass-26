@@ -12,11 +12,11 @@ Run:
 python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle
 ```
 
-The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry, optical, AIR material and explicit mip-context parity, the Oracle's existing public-radius and container-factor reproductions, and actual Apple hardware WebGPU (no forced software backend), including headed canvas submit/resize/deep zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser menu zoom and visual viewport behavior still need manual confirmation.
+The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry, optical, AIR material, analytic vector and explicit mip-context parity, the Oracle's existing public-radius and container-factor reproductions, and actual Apple hardware WebGPU (no forced software backend), including headed canvas submit/resize/deep zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser menu zoom and visual viewport behavior still need manual confirmation.
 
 ## Release requirements not yet satisfied
 
-- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 23 source-bound geometry mappings are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
+- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 24 source-bound geometry mappings are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
 - Native event/appearance behavior and entire public interface coverage, with matched Rust/WebGPU path and container parity.
 - Continuous optical extrapolation justified against measured internal constraints, not invented native coefficients. General final blur selection, native GPU arithmetic and output color stages remain open.
 - Actual Apple hardware and browser page zoom validation. Finite floating-point fallback is not an arbitrary precision proof.

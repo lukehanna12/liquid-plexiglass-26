@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {contourField} from "../web/vector-field.mjs";
+const square=(r)=>[[[-r,-r],[r,-r]],[[r,-r],[r,r]],[[r,r],[-r,r]],[[-r,r],[-r,-r]]];
+const reverse=c=>c.slice().reverse().map(s=>s.slice().reverse());
+const curved=[[[-10,0],[-10,-8],[0,-12],[10,0]],[[10,0],[10,8],[0,12],[-10,0]]];
+const cases=[];
+for(const scale of [.01,1,1000])for(const contours of [[square(10)],[square(10),square(4)],[square(10),reverse(square(4))],[curved]])for(const rule of ["evenodd","nonzero"])for(const p of [[1.1,2.3],[6.1,2.4],[13.2,3.7],[-7.5,4.2]])cases.push({contours:contours.map(c=>c.map(s=>s.map(a=>a.map(x=>x*scale)))),rule,p:p.map(x=>x*scale),tolerance:1e-7*scale,scale});
+const encode=c=>[c.tolerance,c.rule==="evenodd"?0:1,...c.p,c.contours.length,...c.contours.flatMap(a=>[a.length,...a.flatMap(s=>[s.length,...s.flat()])])].join(" ");
+const run=spawnSync("cargo",["run","--quiet","--","--vector"],{input:cases.map(encode).join("\n")+"\n",encoding:"utf8"});assert.equal(run.status,0,run.stderr);const lines=run.stdout.trim().split("\n");assert.equal(lines.length,cases.length);
+let max=0;cases.forEach((c,i)=>{const f=contourField(c.contours,c.p,{fillRule:c.rule,tolerance:c.tolerance});assert.ok(f.converged&&f.distance!==null);const a=lines[i].split(" ").map(Number);const n=f.nearestOffset.map(v=>-v/f.distance);const e=Math.abs(a[0]-f.distance)/c.scale;assert.ok(e<3e-7,JSON.stringify({i,a,f,e}));for(let k=0;k<2;k++)assert.ok(Math.abs(a[k+1]-n[k])<.002,JSON.stringify({i,a,n}));max=Math.max(max,e);});console.log(JSON.stringify({cases:cases.length,normalizedMaxDistanceError:max,scope:"analytic vector parity, simple nested contours, both fill rules"}));

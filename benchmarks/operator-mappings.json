@@ -362,6 +362,21 @@
       "scope": "Equal corner radii, full smoothing input 1, edge-specific caps; polar Hermite signed normal projection.",
       "normal": false,
       "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "huozhi/vaso",
+      "revision": "af5ba08fdc23c5d44eae3ed72150a8f9dc229462",
+      "path": "src/core/field.ts",
+      "blob": "24ad9a986dd8d8479b84fcf2a7d225fce8834e88",
+      "lines": [
+        13,
+        20
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Single rounded-rectangle helper preceding group smoothing and raster map encoding.",
+      "normal": false,
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
     }
   ]
 }

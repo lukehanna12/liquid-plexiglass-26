@@ -1,7 +1,8 @@
 //! Query-local analytic curve fields with adaptive control-hull bounds.
-//! Simple, nonintersecting contours; even-odd fill. No fixed tessellation.
+//! Simple, nonintersecting contours; both winding fill rules. No fixed tessellation.
 use super::*;
-#[derive(Clone,Debug)]pub struct Path{contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum FillRule{EvenOdd,NonZero}
+#[derive(Clone,Debug)]pub struct Path{contours:Vec<Vec<Vec<Vec2>>>,active:Vec<bool>,tolerance:f64,fill_rule:FillRule}
 fn dist(a:Vec2,b:Vec2)->f64{(a[0]-b[0]).hypot(a[1]-b[1])}
 fn lerp(a:Vec2,b:Vec2,t:f64)->Vec2{[mix(a[0],b[0],t),mix(a[1],b[1],t)]}
 fn split(c:&[Vec2],t:f64)->(Vec<Vec2>,Vec<Vec2>){let mut row=c.to_vec();let mut a=vec![row[0]];let mut b=vec![*row.last().unwrap()];while row.len()>1{row=row.windows(2).map(|w|lerp(w[0],w[1],t)).collect();a.push(row[0]);b.push(*row.last().unwrap());}b.reverse();(a,b)}
@@ -19,20 +20,32 @@ fn extrema(c:&[Vec2])->Vec<f64>{
  if z.len()==3{let a=z[0]-2.*z[1]+z[2];let b=2.*(z[1]-z[0]);let cc=z[0];if a==0.{if b!=0.{roots.push(-cc/b)}}else{let disc=b*b-4.*a*cc;if disc>=0.{let q=-0.5*(b+(if b>=0.{1.}else{-1.})*disc.sqrt());if q==0.{roots.push(-b/(2.*a))}else{roots.push(q/a);roots.push(cc/q)}}}}
  roots.retain(|x|*x>0.&&*x<1.);roots.sort_by(f64::total_cmp);roots.dedup();roots
 }
-fn crossing(c:&[Vec2])->Result<bool>{let mut ts=vec![0.];ts.extend(extrema(c));ts.push(1.);let mut parity=false;let eps=128.*f64::EPSILON*c.iter().flat_map(|x|x.iter()).fold(1f64,|a,b|a.max(b.abs()));
- for w in ts.windows(2){let(mut lo,mut hi)=(w[0],w[1]);let a=at(c,lo)[1];let b=at(c,hi)[1];let up=a<=0.&&b>0.;let down=b<=0.&&a>0.;if !up&&!down{continue}for _ in 0..64{let m=(lo+hi)/2.;if m==lo||m==hi{break}if (at(c,m)[1]<=0.)==up{lo=m}else{hi=m}}let x=at(c,(lo+hi)/2.)[0];if x.abs()<=eps{return Err(Error("unresolved vector boundary"))}if x>0.{parity=!parity}}
- Ok(parity)
+fn crossing(c:&[Vec2])->Result<i32>{let mut ts=vec![0.];ts.extend(extrema(c));ts.push(1.);let mut winding=0;let eps=128.*f64::EPSILON*c.iter().flat_map(|x|x.iter()).fold(1f64,|a,b|a.max(b.abs()));
+ for w in ts.windows(2){let(mut lo,mut hi)=(w[0],w[1]);let a=at(c,lo)[1];let b=at(c,hi)[1];let up=a<=0.&&b>0.;let down=b<=0.&&a>0.;if !up&&!down{continue}for _ in 0..64{let m=(lo+hi)/2.;if m==lo||m==hi{break}if (at(c,m)[1]<=0.)==up{lo=m}else{hi=m}}let x=at(c,(lo+hi)/2.)[0];if x.abs()<=eps{return Err(Error("unresolved vector boundary"))}if x>0.{winding+=if up{1}else{-1}}}
+ Ok(winding)
+}
+fn area(contour:&[Vec<Vec2>])->f64{
+ let o=contour[0][0];let g=(3f64/5.).sqrt()/2.;let mut sum=0.;
+ for c in contour{let a:Vec<Vec2>=c.iter().map(|p|[p[0]-o[0],p[1]-o[1]]).collect();let n=(a.len()-1) as f64;let d:Vec<Vec2>=a.windows(2).map(|w|[(w[1][0]-w[0][0])*n,(w[1][1]-w[0][1])*n]).collect();
+ for(t,w)in [(0.5-g,5./18.),(0.5,4./9.),(0.5+g,5./18.)]{let p=at(&a,t);let q=at(&d,t);sum+=w*(p[0]*q[1]-p[1]*q[0]);}}
+ sum/2.
 }
 impl Path{
- pub fn new(contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64)->Result<Self>{
+ pub fn new(contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64)->Result<Self>{Self::new_with_fill_rule(contours,tolerance,FillRule::EvenOdd)}
+ pub fn new_with_fill_rule(contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64,fill_rule:FillRule)->Result<Self>{
  if contours.is_empty()||!tolerance.is_finite()||tolerance<=0.||contours.iter().map(Vec::len).sum::<usize>()>1024{return Err(Error("invalid path budget"))}
  for c in &contours{if c.is_empty(){return Err(Error("empty contour"))}if c.iter().any(|v|v.len()<2){return Err(Error("invalid curve controls"))}for(i,v)in c.iter().enumerate(){if !(2..=4).contains(&v.len())||v.iter().any(|p|!finite(p)){return Err(Error("invalid curve controls"))}if *v.last().unwrap()!=c[(i+1)%c.len()][0]{return Err(Error("open contour"))}}}
- Ok(Self{contours,tolerance})
+ let mut active=vec![];
+ for(i,c)in contours.iter().enumerate(){let p=c[0][0];let mut outside=0;
+ for(j,other)in contours.iter().enumerate(){if i==j{continue}for segment in other{let local:Vec<Vec2>=segment.iter().map(|a|[a[0]-p[0],a[1]-p[1]]).collect();outside+=crossing(&local)?;}}
+ let a=area(c);if !a.is_finite()||a==0.{return Err(Error("degenerate contour"))}let orientation=if a>0.{1}else{-1};
+ active.push(fill_rule==FillRule::EvenOdd||(outside==0)!=(outside+orientation==0));}
+ Ok(Self{contours,active,tolerance,fill_rule})
  }
  pub fn field(&self,p:Vec2)->Result<Field>{
- if !finite(&p){return Err(Error("invalid query"))}let mut best=[f64::INFINITY,0.];let mut parity=false;
- for contour in &self.contours{for segment in contour{let c:Vec<Vec2>=segment.iter().map(|a|[a[0]-p[0],a[1]-p[1]]).collect();let v=nearest(&c,self.tolerance)?;if len(v)<len(best){best=v}parity^=crossing(&c)?;}}
- let d=len(best);if d<=self.tolerance{return Err(Error("unresolved vector boundary"))}let s=if parity{-1.}else{1.};Ok(Field{distance:d*s,normal:[-best[0]/d*s,-best[1]/d*s]})
+ if !finite(&p){return Err(Error("invalid query"))}let mut best=[f64::INFINITY,0.];let mut winding=0;
+ for(i,contour)in self.contours.iter().enumerate(){for segment in contour{let c:Vec<Vec2>=segment.iter().map(|a|[a[0]-p[0],a[1]-p[1]]).collect();if !self.active[i]{continue}let v=nearest(&c,self.tolerance)?;if len(v)<len(best){best=v}winding+=crossing(&c)?;}}
+ let d=len(best);if !d.is_finite()||d<=self.tolerance{return Err(Error("unresolved vector boundary"))}let inside=match self.fill_rule{FillRule::EvenOdd=>winding.abs()%2==1,FillRule::NonZero=>winding!=0};let s=if inside{-1.}else{1.};Ok(Field{distance:d*s,normal:[-best[0]/d*s,-best[1]/d*s]})
  }
  pub fn sample(&self,surface:&Surface,scene:&Scene,p:Vec2)->Result<Color>{let local=[p[0]-surface.center[0],p[1]-surface.center[1]];surface.evaluate_field(scene,p,self.field(local)?)}
 }
