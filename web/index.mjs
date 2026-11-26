@@ -25,7 +25,7 @@ export class Glass {
 }
 export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default"}){
  if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string")throw RangeError("Invalid surface");
- if(path&&(!path.curves||shape!=="path"))throw RangeError("Use a prepared vector path with shape=path");
+ if((shape==="path"&&!path)||(path&&(!path.curves||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace});
 }
