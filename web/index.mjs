@@ -1,4 +1,6 @@
 import {query,pointReference,createEvaluator,renderTile} from "./gpu-evaluator.mjs";
+import {precisionPlan,renderCPU} from "./precision.mjs";
+export {precisionPlan} from "./precision.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial} from "./dashboard-glass-material.js";
@@ -38,9 +40,9 @@ export function material(surface){
  const pitch=Math.max(.125,2**airTextureMipLOD(word,1)/4);
  return {amount:m.innerAmount,depth:m.innerHeight,regular:glass.style==="regular",rows:m.faceRows??[1,0,0,0,0,1,0,0,0,0,1,0],face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,scope:SCOPE};
 }
-export function field(surface,x,y){
+export function field(surface,x,y,{tolerance=surface.path?.tolerance}={}){
  const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
- if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:surface.path.tolerance});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?[(px-q.nearest[0])/d*sign,(py-q.nearest[1])/d*sign]:[0,0]};}
+ if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?[(px-q.nearest[0])/d*sign,(py-q.nearest[1])/d*sign]:[0,0]};}
  if(g.renderMode===6||g.radius===0&&g.nativeMode===4)return roundedBoxField(px,py,w,h,g.radius);
  return g.nativeMode===4?mode4Field(px,py,w,h,g.radius):mode5Field(px,py,w,h,g.cornerLanes);
 }
@@ -52,13 +54,16 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
 }
 export function sample(surface,scene,x,y,state){
  if(surface.glass.style==="identity")return [0,0,0,0];
- const g=surface.path?field(surface,x,y):null;
+ const g=surface.path?field(surface,x,y,{tolerance:state?.fieldTolerance}):null;
  const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond",field:g});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function render(surface,scene,viewport,state){
- if(surface.glass.style==="identity")return new Float32Array(viewport.width*viewport.height*4);
+ const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
+ if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
+ if(surface.glass.style==="identity")return new Float32Array(options.width*options.height*4);
+ if(plan.route==="cpu")return renderCPU(surface,scene,options,state,sample,plan);
  const gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond"});
- try{return await renderTile(gpu,{...viewport,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
+ try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
  finally{gpu.dispose();}
 }
 // Public semantic counterparts. Union planning and transition interpolation are

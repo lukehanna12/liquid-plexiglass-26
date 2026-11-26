@@ -1,16 +1,17 @@
 import {packPrefix} from "./gpu-evaluator.mjs";
 import {ContinuousScene} from "./sampling.mjs";
-import {makeQuery} from "./index.mjs";
+import {makeQuery,sample} from "./index.mjs";
+import {precisionPlan,renderCPU} from "./precision.mjs";
 export async function createCanvasRenderer(canvas,scene,{path=null,integrator="prefix",offscreen=false}={}){
  if(!(scene instanceof ContinuousScene)||!["prefix","direct"].includes(integrator))throw new TypeError("Fixed source and valid integrator required");
  const adapter=await navigator.gpu?.requestAdapter();if(!adapter)throw Error("WebGPU unavailable");
  const device=await adapter.requestDevice();const context=offscreen?null:canvas.getContext("webgpu");if(!offscreen&&!context){device.destroy();throw Error("WebGPU canvas unavailable");}
- const buffers=[];let disposed=false,target=null;
+ const buffers=[];let disposed=false,target=null,lastRoute=null,cpuPixels=null;
  const make=(data,usage)=>{const b=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});new Uint8Array(b.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));b.unmap();buffers.push(b);return b;};
  try{
  const code=await Promise.all(["vector-path.wgsl","continuous.wgsl","canvas.wgsl"].map(async name=>{const response=await fetch(new URL(name,import.meta.url));if(!response.ok)throw Error(name);return response.text();}));
  const shader=device.createShaderModule({code:code.join("\n")});const info=await shader.getCompilationInfo();const errors=info.messages.filter(x=>x.type==="error");if(errors.length)throw Error(errors.map(x=>x.message).join("\n"));
- const format=offscreen?"rgba8unorm":navigator.gpu.getPreferredCanvasFormat();context?.configure({device,format,alphaMode:"premultiplied"});
+ const format=offscreen?"rgba8unorm":navigator.gpu.getPreferredCanvasFormat();context?.configure({device,format,alphaMode:"premultiplied",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_DST});
  const pipeline=await device.createRenderPipelineAsync({layout:"auto",vertex:{module:shader,entryPoint:"vertexMain"},fragment:{module:shader,entryPoint:"fragmentMain",targets:[{format}]},primitive:{topology:"triangle-list"}});
  const source=Float32Array.from(scene.rgba),prefixBytes=(scene.width+1)*(scene.height+1)*32;
  if(source.byteLength>device.limits.maxStorageBufferBindingSize||integrator==="prefix"&&prefixBytes>device.limits.maxStorageBufferBindingSize)throw RangeError("Source exceeds GPU binding budget");
@@ -18,10 +19,26 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
  const vector=make(path?.curves??new Float32Array(12),GPUBufferUsage.STORAGE),prefix=make(integrator==="prefix"?packPrefix(scene.width,scene.height,source):new Float32Array(4),GPUBufferUsage.STORAGE);
  const uniform=make(new Float32Array(72),GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST);
  const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[[1,src],[2,meta],[4,vector],[5,prefix],[6,uniform]].map(([binding,buffer])=>({binding,resource:{buffer}}))});
- return {adapter:adapter.info,draw(surface,{origin=[0,0],density=1,magnification=1,samples=2}={},state={}){
+ return {adapter:adapter.info,get lastRoute(){return lastRoute;},draw(surface,{origin=[0,0],density=1,magnification=1,samples=2}={},state={}){
  if(disposed)throw Error("Renderer disposed");
  const rate=density*magnification;if(!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite)||!Number.isFinite(rate)||density<=0||magnification<=0||!Number.isInteger(samples)||samples<1||samples>4||!canvas.width||!canvas.height||Math.max(canvas.width,canvas.height)>device.limits.maxTextureDimension2D)throw RangeError("Invalid canvas viewport");
- const identity=surface.glass.style==="identity";if(!identity){
+ const identity=surface.glass.style==="identity";
+ const viewport={width:canvas.width,height:canvas.height,origin,density,magnification,samples};
+ const plan=precisionPlan(surface,scene,viewport);
+ if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
+ lastRoute=identity?"identity":plan.route;
+ cpuPixels=null;
+ if(!identity&&plan.route==="cpu"){
+  const rgba=renderCPU(surface,scene,viewport,state,sample,plan);
+  const bytes=new Uint8Array(rgba.length);
+  const srgb=x=>{x=Math.max(0,Math.min(1,x));return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;};
+  for(let i=0;i<rgba.length;i+=4){const a=rgba[i+3];bytes[i+3]=Math.round(a*255);if(a>0)for(let k=0;k<3;k++)bytes[i+k]=Math.round(srgb(rgba[i+k]/a)*a*255);}
+  if(offscreen){cpuPixels=bytes;return;}
+  if(format==="bgra8unorm"){for(let i=0;i<bytes.length;i+=4){const b=bytes[i];bytes[i]=bytes[i+2];bytes[i+2]=b;}}
+  else if(format!=="rgba8unorm")throw Error("Unsupported canvas fallback format");
+  device.queue.writeTexture({texture:context.getCurrentTexture()},bytes,{bytesPerRow:canvas.width*4},[canvas.width,canvas.height]);return;
+ }
+ if(!identity){
  if(surface.path!==path)throw Error("Vector path must match renderer construction");
  const q=makeQuery(surface,...origin,state),data=new Float32Array(72);data.set(q);data.set(q.logical.diamondStep,14);
  const gx=(origin[0]-scene.origin[0])/scene.step[0],gy=(origin[1]-scene.origin[1])/scene.step[1],ix=Math.floor(gx),iy=Math.floor(gy);
@@ -32,6 +49,6 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
  if(offscreen&&(!target||target.width!==canvas.width||target.height!==canvas.height)){target?.destroy();target=device.createTexture({size:[canvas.width,canvas.height],format,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});}
  const encoder=device.createCommandEncoder(),pass=encoder.beginRenderPass({colorAttachments:[{view:(offscreen?target:context.getCurrentTexture()).createView(),clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}]});
  if(!identity){pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);}pass.end();device.queue.submit([encoder.finish()]);
- },async idle(){await device.queue.onSubmittedWorkDone();},async readPixels(){if(!offscreen||!target||disposed)throw Error("Offscreen frame required");const stride=Math.ceil(canvas.width*4/256)*256,buf=device.createBuffer({size:stride*canvas.height,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});try{const encoder=device.createCommandEncoder();encoder.copyTextureToBuffer({texture:target},{buffer:buf,bytesPerRow:stride},[canvas.width,canvas.height]);device.queue.submit([encoder.finish()]);await buf.mapAsync(GPUMapMode.READ);const raw=new Uint8Array(buf.getMappedRange()),out=new Uint8Array(canvas.width*canvas.height*4);for(let y=0;y<canvas.height;y++)out.set(raw.subarray(y*stride,y*stride+canvas.width*4),y*canvas.width*4);return out;}finally{buf.destroy();}},dispose(){if(!disposed){disposed=true;context?.unconfigure();target?.destroy();for(const b of buffers)b.destroy();device.destroy();}}};
+ },async idle(){await device.queue.onSubmittedWorkDone();},async readPixels(){if(!offscreen||disposed)throw Error("Offscreen frame required");if(cpuPixels)return cpuPixels.slice();if(!target)throw Error("Offscreen frame required");const stride=Math.ceil(canvas.width*4/256)*256,buf=device.createBuffer({size:stride*canvas.height,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});try{const encoder=device.createCommandEncoder();encoder.copyTextureToBuffer({texture:target},{buffer:buf,bytesPerRow:stride},[canvas.width,canvas.height]);device.queue.submit([encoder.finish()]);await buf.mapAsync(GPUMapMode.READ);const raw=new Uint8Array(buf.getMappedRange()),out=new Uint8Array(canvas.width*canvas.height*4);for(let y=0;y<canvas.height;y++)out.set(raw.subarray(y*stride,y*stride+canvas.width*4),y*canvas.width*4);return out;}finally{buf.destroy();}},dispose(){if(!disposed){disposed=true;context?.unconfigure();target?.destroy();for(const b of buffers)b.destroy();device.destroy();}}};
  }catch(e){context?.unconfigure();target?.destroy();for(const b of buffers)b.destroy();device.destroy();throw e;}
 }

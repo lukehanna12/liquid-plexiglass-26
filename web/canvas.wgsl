@@ -13,9 +13,11 @@ fn encodeSRGB(x:vec3<f32>)->vec3<f32>{
  let n=u32(frame.view.w);let rate=frame.view.z;var out=vec4<f32>(0);
  for(var j=0u;j<n;j++){for(var i=0u;i<n;i++){
   let delta=(floor(pos.xy)+(vec2<f32>(f32(i),f32(j))+.5)/f32(n))/rate;
-  var q=frame.base;let p=frame.localOrigin.xy+delta;let h=q.pointSize.zw*.5;
+  var q=frame.base;let p=frame.localOrigin.xy+delta;
   q.pointSize=vec4<f32>(p,q.pointSize.zw);
-  q.edgeOffsets=vec4<f32>(p.x-h.x,-p.x-h.x,p.y-h.y,-p.y-h.y);
+  // Edge offsets are independently rebased on the host before f32 conversion.
+  // Do not reconstruct them by subtracting large, rounded center coordinates.
+  q.edgeOffsets=frame.base.edgeOffsets+vec4<f32>(delta.x,-delta.x,delta.y,-delta.y);
   q.pointer=vec4<f32>(frame.localOrigin.zw+delta,q.pointer.zw);
   let g=frame.gridOrigin.xy+delta/scene.step.xy;
   let cell=vec2<i32>(frame.gridOrigin.zw)+vec2<i32>(floor(g));

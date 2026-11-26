@@ -23,7 +23,7 @@ await renderer.idle();
 // On teardown:
 renderer.dispose();
 ```
-All optical distances use logical points. Input pixels are linear RGBA; the display fragment encodes sRGB. Set the canvas backing dimensions explicitly (CSS dimensions multiplied by output density). Use `render` for premultiplied linear float readback; `sample` for individual logical samples. Identity emits transparent coverage. A fixed raster source has finite information; the geometry and optical mapping are evaluated independently of display density. The f32 GPU precision, path budgets and sample integration limits are explicit.
+All optical distances use logical points. Input pixels are linear RGBA; the display fragment encodes sRGB. Set the canvas backing dimensions explicitly (CSS dimensions multiplied by output density). Use `render` for premultiplied linear float readback; `sample` for individual logical samples. Identity emits transparent coverage. A fixed raster source has finite information; the geometry and optical mapping are evaluated independently of display density. The f32 GPU precision, path budgets and sample integration limits are explicit. The canvas and readback APIs use a footprint-relative coordinate precision heuristic and a direct f64 fallback at deep zoom. The studio redraws on physical output size changes. Higher precision beyond f64 remains outstanding.
 
 ## Rust
 ```rust
@@ -35,6 +35,7 @@ let rgba=surface.evaluate(&scene,[60.,30.]).unwrap();
 No runtime Rust dependencies. The low-level API accepts explicit native-mode fields, source sampling, material rows and interaction state. Rust and JavaScript execute independently to make numerical comparisons meaningful.
 
 ## Evidence and limits
+- [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)
 - [Architecture and coverage](docs/ARCHITECTURE.md)
 - [Native completion gate](docs/NATIVE_GATE.md)
 - [Pinned competitor benchmark protocol](benchmarks/README.md)
