@@ -23,3 +23,10 @@ test("world coordinates that cannot resolve the output footprint fail closed",as
  const shifted=glassEffect({id:"far",rect:[1e14,1e14,120,60]});
  await assert.rejects(render(shifted,scene,{width:1,height:1,origin:[1e14,1e14],magnification:1e6,samples:1}),/precision exhausted/);
 });
+
+test("presentation fallback encodes each final subsample before averaging",async()=>{
+ const {renderCPU}=await import("../web/precision.mjs");
+ const view={width:1,height:1,origin:[0,0],samples:2};
+ const a=renderCPU(s,scene,view,{},(_s,_b,x)=>[x,x,x,1],undefined,x=>x*x);
+ assert.equal(a[0],.3125);
+});

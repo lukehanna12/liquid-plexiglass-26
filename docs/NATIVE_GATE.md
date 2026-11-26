@@ -16,7 +16,7 @@ The current native fixture is an authored capture harness, not a verified run. F
 
 ## Required acceptance
 - Native and browser raw frames are aligned, same source hash, color space, density and ROI; both holdout seeds used.
-- At least 30 pinned independent competitors produce valid comparable output on a common case intersection; full-suite ranking separately records unsupported cases.
+- At least 30 pinned independent competitors provide comparable internal-operator measurements on common native witness inputs; full-suite ranking separately records unsupported or unidentified operations. Optional pixel captures are not a substitute.
 - LP26 wins a preregistered primary internal-operator fidelity metric on held-out native witnesses without hiding any material or geometry regressions; report uncertainty, missing comparability and failures. Pixel metrics are secondary.
 - Rust and actual WebGPU pipeline tests pass on target. No geometry map resolution dependency over the stated numerical domain; validate actual browser zoom, precision dispatch and final-output redraw. The current f64 fallback is finite, not an arbitrary-precision proof. Real browser canvas qualification, not just shader compile.
 - Public behavior coverage gaps resolved or website claim narrowed with owner approval.

@@ -157,6 +157,10 @@ impl Viewport{
  pub fn render(&self,surface:&Surface,scene:&Scene)->Result<Vec<Color>>{
   let n=self.width.checked_mul(self.height).ok_or(Error("tile overflow"))?;let rate=self.density*self.magnification;
   if n==0||n>16_777_216||!finite(&[rate,self.density,self.magnification,self.origin[0],self.origin[1]])||self.density<=0.||self.magnification<=0.||rate<=0.||!(1..=16).contains(&self.samples){return Err(Error("invalid viewport"))}
+  // Bound coordinate transport relative to the requested output footprint.
+  // This is a dispatch guard, not a formal bound on the entire optical operator.
+  let extent=self.origin.into_iter().chain(surface.center).chain(surface.size).chain(scene.origin).chain(scene.step).map(f64::abs).fold(1f64,f64::max).max(self.width as f64/rate).max(self.height as f64/rate);
+  if extent*f64::EPSILON*16.>1./(16.*rate){return Err(Error("coordinate precision exhausted; rebase or use higher precision"))}
   let mut out=vec![[0.;4];n];let count=(self.samples*self.samples) as f64;
   for y in 0..self.height{for x in 0..self.width{for sy in 0..self.samples{for sx in 0..self.samples{
    let p=[self.origin[0]+(x as f64+(sx as f64+0.5)/self.samples as f64)/rate,self.origin[1]+(y as f64+(sy as f64+0.5)/self.samples as f64)/rate];

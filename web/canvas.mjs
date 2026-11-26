@@ -29,10 +29,10 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
  lastRoute=identity?"identity":plan.route;
  cpuPixels=null;
  if(!identity&&plan.route==="cpu"){
-  const rgba=renderCPU(surface,scene,viewport,state,sample,plan);
-  const bytes=new Uint8Array(rgba.length);
   const srgb=x=>{x=Math.max(0,Math.min(1,x));return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;};
-  for(let i=0;i<rgba.length;i+=4){const a=rgba[i+3];bytes[i+3]=Math.round(a*255);if(a>0)for(let k=0;k<3;k++)bytes[i+k]=Math.round(srgb(rgba[i+k]/a)*a*255);}
+  // Match the fragment route: encode each sample before premultiplied averaging.
+  const rgba=renderCPU(surface,scene,viewport,state,sample,plan,srgb);
+  const bytes=Uint8Array.from(rgba,v=>Math.round(Math.max(0,Math.min(1,v))*255));
   if(offscreen){cpuPixels=bytes;return;}
   if(format==="bgra8unorm"){for(let i=0;i<bytes.length;i+=4){const b=bytes[i];bytes[i]=bytes[i+2];bytes[i+2]=b;}}
   else if(format!=="rgba8unorm")throw Error("Unsupported canvas fallback format");

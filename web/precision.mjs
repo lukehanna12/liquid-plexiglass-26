@@ -15,7 +15,7 @@ export function precisionPlan(surface,scene,{width,height,origin=[0,0],density=1
  const route=cpuEstimate>budget?"unsupported":gpuEstimate>budget||pathEstimate>budget?"cpu":"gpu";
  return Object.freeze({route,rate,pixel,budget,gpuEstimate,cpuEstimate,pathTolerance:pathEstimate});
 }
-export function renderCPU(surface,scene,viewport,state,sample,plan=precisionPlan(surface,scene,viewport)){
+export function renderCPU(surface,scene,viewport,state,sample,plan=precisionPlan(surface,scene,viewport),encode=x=>x){
  if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase the scene or use a higher precision evaluator");
  const {width,height,origin=[0,0],samples=2}=viewport,rate=plan.rate;
  const out=new Float32Array(width*height*4),count=samples*samples;
@@ -27,7 +27,7 @@ export function renderCPU(surface,scene,viewport,state,sample,plan=precisionPlan
   for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate;
    const c=sample(surface,scene,px,py,options);
-   for(let k=0;k<3;k++)out[i+k]+=c[k]*c[3]/count;
+   for(let k=0;k<3;k++)out[i+k]+=encode(c[k])*c[3]/count;
    out[i+3]+=c[3]/count;
   }
  }
