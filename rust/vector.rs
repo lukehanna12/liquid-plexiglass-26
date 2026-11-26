@@ -1,0 +1,39 @@
+//! Query-local analytic curve fields with adaptive control-hull bounds.
+//! Simple, nonintersecting contours; even-odd fill. No fixed tessellation.
+use super::*;
+#[derive(Clone,Debug)]pub struct Path{contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64}
+fn dist(a:Vec2,b:Vec2)->f64{(a[0]-b[0]).hypot(a[1]-b[1])}
+fn lerp(a:Vec2,b:Vec2,t:f64)->Vec2{[mix(a[0],b[0],t),mix(a[1],b[1],t)]}
+fn split(c:&[Vec2],t:f64)->(Vec<Vec2>,Vec<Vec2>){let mut row=c.to_vec();let mut a=vec![row[0]];let mut b=vec![*row.last().unwrap()];while row.len()>1{row=row.windows(2).map(|w|lerp(w[0],w[1],t)).collect();a.push(row[0]);b.push(*row.last().unwrap());}b.reverse();(a,b)}
+fn at(c:&[Vec2],t:f64)->Vec2{let mut a=c.to_vec();while a.len()>1{a=a.windows(2).map(|w|lerp(w[0],w[1],t)).collect()}a[0]}
+fn lower(c:&[Vec2])->f64{let mut lo=[f64::INFINITY;2];let mut hi=[f64::NEG_INFINITY;2];for p in c{for k in 0..2{lo[k]=lo[k].min(p[k]);hi[k]=hi[k].max(p[k]);}}let pad=64.*f64::EPSILON*lo.iter().chain(hi.iter()).fold(1f64,|a,b|a.max(b.abs()));(lo[0].max(-hi[0]).max(0.).hypot(lo[1].max(-hi[1]).max(0.))-pad).max(0.)}
+fn nearest(c:&[Vec2],tolerance:f64)->Result<Vec2>{
+ if c.len()==2{let a=c[0];let b=[c[1][0]-a[0],c[1][1]-a[1]];let d=len(b);let t=if d==0.{0.}else{sat(-(a[0]*b[0]+a[1]*b[1])/(d*d))};return Ok(lerp(c[0],c[1],t))}
+ let mut best=if len(c[0])<len(*c.last().unwrap()){c[0]}else{*c.last().unwrap()};let mut stack=vec![c.to_vec()];let mut nodes=0usize;
+ while let Some(v)=stack.pop(){nodes+=1;if nodes>200_000{return Err(Error("curve budget exhausted"))}if lower(&v)>=len(best)-tolerance{continue}let(l,r)=split(&v,0.5);let mid=*l.last().unwrap();if len(mid)<len(best){best=mid}if l==v||r==v{return Err(Error("curve subdivision exhausted"))}if lower(&l)<lower(&r){stack.push(r);stack.push(l)}else{stack.push(l);stack.push(r)}}
+ Ok(best)
+}
+fn extrema(c:&[Vec2])->Vec<f64>{
+ let d:Vec<f64>=c.windows(2).map(|w|w[1][1]-w[0][1]).collect();let scale=d.iter().fold(0f64,|a,b|a.max(b.abs()));if scale==0.{return vec![]}let z:Vec<f64>=d.iter().map(|x|x/scale).collect();let mut roots=vec![];
+ if z.len()==2{let a=z[1]-z[0];if a!=0.{roots.push(-z[0]/a)}}
+ if z.len()==3{let a=z[0]-2.*z[1]+z[2];let b=2.*(z[1]-z[0]);let cc=z[0];if a==0.{if b!=0.{roots.push(-cc/b)}}else{let disc=b*b-4.*a*cc;if disc>=0.{let q=-0.5*(b+(if b>=0.{1.}else{-1.})*disc.sqrt());if q==0.{roots.push(-b/(2.*a))}else{roots.push(q/a);roots.push(cc/q)}}}}
+ roots.retain(|x|*x>0.&&*x<1.);roots.sort_by(f64::total_cmp);roots.dedup();roots
+}
+fn crossing(c:&[Vec2])->Result<bool>{let mut ts=vec![0.];ts.extend(extrema(c));ts.push(1.);let mut parity=false;let eps=128.*f64::EPSILON*c.iter().flat_map(|x|x.iter()).fold(1f64,|a,b|a.max(b.abs()));
+ for w in ts.windows(2){let(mut lo,mut hi)=(w[0],w[1]);let a=at(c,lo)[1];let b=at(c,hi)[1];let up=a<=0.&&b>0.;let down=b<=0.&&a>0.;if !up&&!down{continue}for _ in 0..64{let m=(lo+hi)/2.;if m==lo||m==hi{break}if (at(c,m)[1]<=0.)==up{lo=m}else{hi=m}}let x=at(c,(lo+hi)/2.)[0];if x.abs()<=eps{return Err(Error("unresolved vector boundary"))}if x>0.{parity=!parity}}
+ Ok(parity)
+}
+impl Path{
+ pub fn new(contours:Vec<Vec<Vec<Vec2>>>,tolerance:f64)->Result<Self>{
+ if contours.is_empty()||!tolerance.is_finite()||tolerance<=0.||contours.iter().map(Vec::len).sum::<usize>()>1024{return Err(Error("invalid path budget"))}
+ for c in &contours{if c.is_empty(){return Err(Error("empty contour"))}if c.iter().any(|v|v.len()<2){return Err(Error("invalid curve controls"))}for(i,v)in c.iter().enumerate(){if !(2..=4).contains(&v.len())||v.iter().any(|p|!finite(p)){return Err(Error("invalid curve controls"))}if *v.last().unwrap()!=c[(i+1)%c.len()][0]{return Err(Error("open contour"))}}}
+ Ok(Self{contours,tolerance})
+ }
+ pub fn field(&self,p:Vec2)->Result<Field>{
+ if !finite(&p){return Err(Error("invalid query"))}let mut best=[f64::INFINITY,0.];let mut parity=false;
+ for contour in &self.contours{for segment in contour{let c:Vec<Vec2>=segment.iter().map(|a|[a[0]-p[0],a[1]-p[1]]).collect();let v=nearest(&c,self.tolerance)?;if len(v)<len(best){best=v}parity^=crossing(&c)?;}}
+ let d=len(best);if d<=self.tolerance{return Err(Error("unresolved vector boundary"))}let s=if parity{-1.}else{1.};Ok(Field{distance:d*s,normal:[-best[0]/d*s,-best[1]/d*s]})
+ }
+ pub fn sample(&self,surface:&Surface,scene:&Scene,p:Vec2)->Result<Color>{let local=[p[0]-surface.center[0],p[1]-surface.center[1]];surface.evaluate_field(scene,p,self.field(local)?)}
+}
+#[cfg(test)]mod tests{use super::*;#[test]fn vector_square(){let p=Path::new(vec![vec![vec![[-10.,-10.],[10.,-10.]],vec![[10.,-10.],[10.,10.]],vec![[10.,10.],[-10.,10.]],vec![[-10.,10.],[-10.,-10.]]]],1e-6).unwrap();assert_eq!(p.field([3.,0.]).unwrap(),Field{distance:-7.,normal:[1.,0.]});assert_eq!(p.field([12.,0.]).unwrap(),Field{distance:2.,normal:[1.,0.]});}}

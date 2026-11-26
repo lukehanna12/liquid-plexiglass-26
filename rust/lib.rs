@@ -131,6 +131,11 @@ impl Surface{
  pub fn evaluate(&self,scene:&Scene,p:Vec2)->Result<Color>{
   let m=self.material;if matches!(m.face,Face::Identity){return Ok([0.;4])}
   let local=[p[0]-self.center[0],p[1]-self.center[1]];let f=self.shape.field(local,self.size)?;
+  self.evaluate_field(scene,p,f)
+ }
+ pub fn evaluate_field(&self,scene:&Scene,p:Vec2,f:Field)->Result<Color>{
+  let m=self.material;if matches!(m.face,Face::Identity){return Ok([0.;4])}
+  if !finite(&[p[0],p[1],f.distance,f.normal[0],f.normal[1]]){return Err(Error("invalid explicit continuous field"))}
   if f.distance>0.{return Ok([0.;4])}
   let disp=envelope(f.distance,m.amount,m.depth)?;let i=self.interaction;
   if !finite(&[i.pointer[0],i.pointer[1],i.velocity[0],i.velocity[1],i.hover,i.press,m.film])||!(0. ..=1.).contains(&i.hover)||!(0. ..=1.).contains(&i.press)||!(0. ..=1.).contains(&m.film)||!m.tint.iter().all(|v|(0. ..=1.).contains(v)){return Err(Error("invalid material/interaction"))}
@@ -169,3 +174,5 @@ mod tests{
 }
 
 pub mod public;
+
+pub mod vector;

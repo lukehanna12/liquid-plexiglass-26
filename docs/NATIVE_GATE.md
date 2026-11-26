@@ -12,7 +12,7 @@ The portable suite, native witness tests, source census and cross-language parit
 4. 30-50 minutes: provided the competitor adapters have already been implemented and captured, assemble the full candidate capture set and run `python3 scripts/fixtures.py manifest --density 2` (requires Pillow for ICC conversion), then `python3 scripts/score.py benchmark-output/capture/capture-manifest.json --output benchmark-output/fidelity.json`. Unsupported cases remain incomplete.
 5. 50-60 minutes: verify ranking, regressions, public API coverage and scope, then decide whether the site claims can be promoted. Never mark a release as ready simply because the time budget elapsed.
 
-The current native fixture is an authored capture harness, not a verified run. Full benchmark adapters for at least 30 independent implementations, missing Rust vector/container/transition parity, and native event/appearance qualification remain engineering work. Therefore total completion in an hour cannot presently be promised.
+The current native fixture is an authored capture harness, not a verified run. Full benchmark adapters for at least 30 independent implementations, remaining full Rust/WebGPU vector and container cross-parity, and native event/appearance qualification remain engineering work. Therefore total completion in an hour cannot presently be promised.
 
 ## Required acceptance
 - Native and browser raw frames are aligned, same source hash, color space, density and ROI; both holdout seeds used.

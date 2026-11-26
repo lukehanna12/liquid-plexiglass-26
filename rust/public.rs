@@ -41,3 +41,24 @@ impl PublicShape{
 }
 pub fn glass_button_style(prominent:bool)->Glass{let g=Glass::REGULAR.interactive(true);if prominent{g.tint([0.15,0.4,0.9,0.75]).expect("constant tint")}else{g}}
 #[cfg(test)]mod tests{use super::*;#[test]fn public_profiles(){let g=Glass::CLEAR.surface([0.,0.,120.,60.],PublicShape::Capsule,Interaction::default()).unwrap();assert_eq!(g.material.amount,-60.);assert_eq!(g.material.depth,20.);assert_eq!(g.shape,Shape::Rounded{radius:30.});assert!(Glass::REGULAR.surface([0.,0.,120.,60.],PublicShape::Circle,Interaction::default()).is_err());assert!(matches!(Glass::REGULAR.material([220.,95.]).unwrap().face,Face::Regular{..}));}}
+
+#[derive(Clone,Debug)]pub struct NamedSurface{pub id:String,pub namespace:String,pub union:Option<String>,pub surface:Surface}
+pub fn union_field(surfaces:&[Surface],p:Vec2,spacing:f64)->Result<Field>{
+ if surfaces.is_empty()||!spacing.is_finite()||spacing<0.{return Err(Error("invalid union"))}
+ let field=|s:&Surface|s.shape.field([p[0]-s.center[0],p[1]-s.center[1]],s.size);
+ let mut a=field(&surfaces[0])?;
+ for s in &surfaces[1..]{let b=field(s)?;if spacing==0.{if b.distance<a.distance{a=b}continue}let h=sat(0.5+0.5*(b.distance-a.distance)/spacing);let n=[mix(b.normal[0],a.normal[0],h),mix(b.normal[1],a.normal[1],h)];let l=len(n);a=Field{distance:mix(b.distance,a.distance,h)-spacing*h*(1.-h),normal:if l>0.{[n[0]/l,n[1]/l]}else{[0.;2]}}}
+ Ok(a)
+}
+pub fn sample_union(surfaces:&[Surface],scene:&Scene,p:Vec2,spacing:f64)->Result<Color>{let f=union_field(surfaces,p,spacing)?;surfaces[0].evaluate_field(scene,p,f)}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]pub enum Transition{Matched,Materialize,Identity}
+pub fn transition(from:&NamedSurface,to:&NamedSurface,t:f64,kind:Transition)->Result<(Surface,f64)>{
+ if !(0. ..=1.).contains(&t){return Err(Error("invalid transition"))}
+ if kind==Transition::Identity{return Ok((if t<1.{from.surface}else{to.surface},1.))}
+ if kind==Transition::Materialize{return Ok((to.surface,t))}
+ if from.id!=to.id||from.namespace!=to.namespace{return Err(Error("identity mismatch"))}
+ let mut s=to.surface;s.center=std::array::from_fn(|i|mix(from.surface.center[i],to.surface.center[i],t));s.size=std::array::from_fn(|i|mix(from.surface.size[i],to.surface.size[i],t));
+ s.shape=match(from.surface.shape,to.surface.shape){(Shape::Mode4{radius:a},Shape::Mode4{radius:b})=>Shape::Mode4{radius:mix(a,b,t)},(Shape::Rounded{radius:a},Shape::Rounded{radius:b})=>Shape::Rounded{radius:mix(a,b,t)},(Shape::Mode5{radii:a},Shape::Mode5{radii:b})=>Shape::Mode5{radii:std::array::from_fn(|i|mix(a[i],b[i],t))},_=>return Err(Error("mixed shape transition requires host path morph"))};Ok((s,1.))
+}
+pub fn interaction_step(value:f64,velocity:f64,target:f64,dt:f64,rate:f64)->Result<Vec2>{if !finite(&[value,velocity,target,dt,rate])||rate<=0.{return Err(Error("invalid spring"))}let dt=dt.clamp(0.,0.05);let offset=value-target;let j=velocity+rate*offset;let decay=(-rate*dt).exp();Ok([target+(offset+j*dt)*decay,(velocity-rate*j*dt)*decay])}
+#[cfg(test)]mod public_semantics{use super::*;#[test]fn continuous_union(){let a=Glass::CLEAR.surface([0.,0.,30.,30.],PublicShape::Capsule,Interaction::default()).unwrap();let b=Glass::CLEAR.surface([35.,0.,30.,30.],PublicShape::Capsule,Interaction::default()).unwrap();assert!(union_field(&[a,b],[15.,15.],10.).unwrap().distance<0.);assert!(union_field(&[a,b],[90.,90.],10.).unwrap().distance>0.);}}
