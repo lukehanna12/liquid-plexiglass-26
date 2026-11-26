@@ -156,7 +156,7 @@ fn evaluateQuery(q:Query)->Result{
  if(q.geometry.y==7.0){
   let path=pathField(q.pathPoint);f=path.field.xyz;bounds=path.bounds;
   if(path.field.w==0.0){return Result(vec4<f32>(f,0.0),vec4<f32>(0.0),vec4<f32>(0.0,0.0,0.0,-1.0),bounds);}
- }else{f=geometry(q);}
+ }else if(q.geometry.y==8.0){f=q.pathPoint.xyz;}else{f=geometry(q);}
  let disp=envelope(f.x,q.geometry.z,q.geometry.w);
  // Existing authored interaction, now in logical point units; not a recovered native law.
  let d=min(q.pointSize.z,q.pointSize.w);let reach=max(24.0,d*.8)*clamp(q.pointSize.zw/max(d,1.0),vec2<f32>(1.0),vec2<f32>(2.4));

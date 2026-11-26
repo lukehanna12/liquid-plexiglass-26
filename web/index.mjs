@@ -40,7 +40,7 @@ export function material(surface){
 }
 export function field(surface,x,y){
  const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
- if(surface.path)throw Error("Use contourField with original contours, or the prepared WebGPU path.");
+ if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:surface.path.tolerance});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?[(px-q.nearest[0])/d*sign,(py-q.nearest[1])/d*sign]:[0,0]};}
  if(g.renderMode===6||g.radius===0&&g.nativeMode===4)return roundedBoxField(px,py,w,h,g.radius);
  return g.nativeMode===4?mode4Field(px,py,w,h,g.radius):mode5Field(px,py,w,h,g.cornerLanes);
 }
@@ -52,8 +52,8 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
 }
 export function sample(surface,scene,x,y,state){
  if(surface.glass.style==="identity")return [0,0,0,0];
- if(surface.path)throw Error("Vector paths use the WebGPU evaluator; CPU contour evaluation is separately exported.");
- const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+ const g=surface.path?field(surface,x,y):null;
+ const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond",field:g});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function render(surface,scene,viewport,state){
  if(surface.glass.style==="identity")return new Float32Array(viewport.width*viewport.height*4);
@@ -67,7 +67,9 @@ export class GlassEffectContainer {
  constructor({spacing=0}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
  add(surface){if(this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
  groups(){
-  const g=new Map();for(const s of this.surfaces){const key=JSON.stringify([s.namespace,s.union??s.id,s.union!==null]);if(!g.has(key))g.set(key,[]);g.get(key).push(s);}return [...g.values()];
+  const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
+  const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
+  for(const s of active){const same=g=>g.some(t=>t.namespace===s.namespace&&JSON.stringify(t.glass)===JSON.stringify(s.glass)&&((s.union!==null&&s.union===t.union)||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
  }
 }
 export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
@@ -84,3 +86,21 @@ export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){return Glass.re
 export function stepInteraction(value,velocity,target,dt,rate=26){return glassSpring(value,velocity,target,dt,rate);}
 
 export {createCanvasRenderer} from "./canvas.mjs";
+
+// Smooth minimum is a portable container behavior, NOT an identified native merger.
+// At spacing=0 this is the pointwise union field (not exact Euclidean distance in overlap).
+export function unionField(group,x,y,spacing=0){
+ if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid union");
+ let g=field(group[0],x,y),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};
+ for(const s of group.slice(1)){g=field(s,x,y);const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
+}
+function groupQuery(group,x,y,spacing,state){
+ if(group.some(s=>JSON.stringify(s.glass)!==JSON.stringify(group[0].glass)))throw Error("Union requires matching materials");
+ const q=makeQuery(group[0],x,y,state),f=unionField(group,x,y,spacing);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
+}
+export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
+ const q=groupQuery(group,x,y,spacing,state),a=pointReference(q,scene,{kernel:"diamond",field:{distance:q[48],opticalNormal:[q[49],q[50]]}});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+}
+export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
+ const gpu=await createEvaluator(scene,{kernel:"diamond"});try{return await renderTile(gpu,{...viewport,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
+}
