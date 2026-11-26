@@ -29,3 +29,30 @@ export function publicFilterScalars(style,width,height,{selectedSurfaceScale=.25
   scope:"finite public SwiftUI CAFilter relations; selected Surface scale supplied or finite offscreen default; unresolved general producer"
  });
 }
+
+// Target helper body 1524c3ab...; 100 public cases, two independent runs.
+// Inputs are the actual helper dimensions and two Float32 operands, not
+// display pixel dimensions or zoom. The retained positive domain is finite.
+export function nativeMipSelection(width,height,radiusOperand,otherOperand){
+ if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>0&&v<10000))throw RangeError("Outside retained helper input domain");
+ const f=Math.fround,p=f(f(otherOperand)*f(1.6)),q=f(f(radiusOperand)*f(1.6));
+ const available=Math.min(Math.floor(Math.log2(Math.max(width,height)))+1,Math.max(2,Math.max(0,Math.ceil(Math.log2(p)))+1));
+ if(available>7)throw RangeError("Unqualified mip-count branch");
+ const maximum=Math.max(0,available-1),level=Math.min(maximum,Math.max(0,Math.floor(Math.log2(q))));
+ return Object.freeze({available,maximum,level,product:q,otherProduct:p,surfaceFlags:2+(level?128:0)});
+}
+export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1}){
+ if(!Number.isFinite(transformScale)||transformScale<=0||!Number.isFinite(otherRadius)||otherRadius<=0)throw RangeError("Explicit native caller operands required");
+ const radius=nativePublicBlurRadius(style,width,height),captureScale=style==="regular"?.25:.5,f=Math.fround;
+ const factor=f(transformScale*captureScale);
+ const mip=nativeMipSelection(helperWidth,helperHeight,f(f(radius)*factor),f(f(otherRadius)*factor));
+ const selectedSurfaceScale=captureScale*(mip.level?.5:1);
+ return Object.freeze({...mip,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
+}
+// Exact CPU packing relation, separate from the continuous shader algebra.
+export function nativeBlurAlpha([a0,a1,a2,a3]){
+ const f=Math.fround;return [f(a0),f(f(a0)-f(a1)),f(f(a1)-f(a2)),f(f(a2)-f(a3))];
+}
+export function nativeComplexRefraction(inner,outer,[a0,a1,a2,a3]){
+ const f=Math.fround;return Number(f(inner)!==0||f(outer)!==0||f(a0)!==f(a1)||f(a1)!==f(a2)||f(a2)!==f(a3));
+}

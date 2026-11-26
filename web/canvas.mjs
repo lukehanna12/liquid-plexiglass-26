@@ -27,12 +27,14 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
  const viewport={width:canvas.width,height:canvas.height,origin,density,magnification,samples};
  const plan=precisionPlan(surface,scene,viewport);
  if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
- lastRoute=identity?"identity":plan.route;
+ // The fragment route cannot report a per-subsample unresolved curve back to the host.
+ // Use the adaptive CPU solver for vector presentation instead of silently dropping coverage.
+ lastRoute=identity?"identity":surface.path?"cpu":plan.route;
  cpuPixels=null;
- if(!identity&&plan.route==="cpu"){
+ if(!identity&&lastRoute==="cpu"){
   const srgb=x=>{x=Math.max(0,Math.min(1,x));return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;};
   // Match the fragment route: encode each sample before premultiplied averaging.
-  const rgba=renderCPU(surface,scene,viewport,state,sample,plan,srgb);
+  const rgba=renderCPU(surface,scene,viewport,state,sample,{...plan,route:"cpu"},srgb);
   const bytes=Uint8Array.from(rgba,v=>Math.round(Math.max(0,Math.min(1,v))*255));
   if(offscreen){cpuPixels=bytes;return;}
   if(format==="bgra8unorm"){for(let i=0;i<bytes.length;i+=4){const b=bytes[i];bytes[i]=bytes[i+2];bytes[i+2]=b;}}

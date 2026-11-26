@@ -30,7 +30,7 @@ export function closestCurve(c,p,{tolerance=1e-6,maxNodes=200000}={}){
  // Translate to query-local coordinates to avoid large world origins in the solver.
  const local=c.map(a=>[a[0]-p[0],a[1]-p[1]]),origin=[0,0];
  const shift=a=>[a[0]+p[0],a[1]+p[1]];
- if(c.length===2){const a=closestLine(local,origin),d=Math.hypot(...a.point);return {...a,point:shift(a.point),distance:d,lower:d,upper:d,converged:true,nodes:1};}
+ if(c.length===2){const a=closestLine(local,origin),d=Math.hypot(...a.point);return {...a,point:shift(a.point),offset:a.point,distance:d,lower:d,upper:d,converged:true,nodes:1};}
  let best={distance:Infinity,t:0,point:local[0]},nodes=0,stack=[{c:local,a:0,b:1,lower:bounds(local,origin)}],discarded=Infinity;
  function candidate(q,t){const d=Math.hypot(...q);if(d<best.distance)best={distance:d,t,point:q};}
  candidate(local[0],0);candidate(local.at(-1),1);
@@ -44,7 +44,7 @@ export function closestCurve(c,p,{tolerance=1e-6,maxNodes=200000}={}){
   stack.push(...children);
  }
  const lower=Math.min(best.distance,discarded,...stack.map(n=>n.lower));
- return {...best,point:shift(best.point),lower,upper:best.distance,converged:best.distance-lower<=tolerance,nodes};
+ return {...best,point:shift(best.point),offset:best.point,lower,upper:best.distance,converged:best.distance-lower<=tolerance,nodes};
 }
 // Split at roots of y'(t). A monotone interval can contain at most one
 // half-open upward/downward crossing. Horizontal extrema cancel by construction.
@@ -120,7 +120,7 @@ export function contourField(contours,p,{tolerance=1e-6,fillRule="nonzero",maxNo
  const signKnown=!uncertain&&lower>0;
  const signedInterval=signKnown?(inside?[-best.upper,-lower]:[lower,best.upper]):[-best.upper,best.upper];
  return {distance:signKnown?(inside?-best.distance:best.distance):null,signedInterval,inside:signKnown?inside:null,
-  winding,converged:converged&&best.upper-lower<=tolerance,nodes,nearest:best.point,lower,upper:best.upper,
+  winding,converged:converged&&best.upper-lower<=tolerance,nodes,nearest:best.point,nearestOffset:best.offset,lower,upper:best.upper,
   // Nearest point alone cannot certify uniqueness at medial axes or seams.
   gradient:null};
 }
@@ -160,6 +160,5 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
  }
  if(!rows.length||rows.length>1024*12)throw new RangeError("Path segment budget exceeded");
  const normalizedTolerance=tolerance/scale;
- if(normalizedTolerance<1e-5)throw new RangeError("Requested path tolerance below Float32 reference guard");
- return {origin,scale,tolerance,normalizedTolerance,curves:Float32Array.from(rows),contours,fillRule};
+ return {origin,scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5,curves:Float32Array.from(rows),contours,fillRule};
 }

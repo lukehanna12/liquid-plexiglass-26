@@ -4,11 +4,11 @@ export {precisionPlan} from "./precision.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial,resolveClearFace} from "./dashboard-glass-material.js";
-import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars} from "./public-scalars.mjs";
+import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction} from "./public-scalars.mjs";
 import {mode4Field,mode5Field} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
-export {ContinuousScene,createEvaluator,renderTile,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars};
+export {ContinuousScene,createEvaluator,renderTile,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};
 export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
@@ -25,17 +25,19 @@ export class Glass {
  interactive(enabled=true){return new Glass({style:this.style,tint:this.rgba,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.rgba,interactive:this.isInteractive,scheme});}
 }
-export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default"}){
+export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",blurContext=null}){
  if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string")throw RangeError("Invalid surface");
  if((shape==="path"&&!path)||(path&&(!path.curves||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace});
+ const context=blurContext===null?null:Object.freeze({...blurContext});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace,blurContext:context});
 }
 export function material(surface){
  const {glass,rect}=surface;const [, ,w,h]=rect;
  if(glass.style==="identity")return null;
  const m=glass.style==="regular"?resolveRegularMaterial({width:w,height:h,scheme:glass.scheme}):projectFiniteNativeClearGlass(w,h);
- const filter=publicFilterScalars(glass.style,w,h);
+ const selected=surface.blurContext?nativeBlurContext(glass.style,w,h,surface.blurContext):null;
+ const filter=publicFilterScalars(glass.style,w,h,selected??{});
  // Continuous footprint extension of the retained diamond weights. The
  // selected Surface operand, unlike initial backdrop scale, is .25 on the
  // finite public offscreen route. The general producer remains open.
@@ -47,7 +49,7 @@ export function material(surface){
 }
 export function field(surface,x,y,{tolerance=surface.path?.tolerance}={}){
  const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
- if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?[(px-q.nearest[0])/d*sign,(py-q.nearest[1])/d*sign]:[0,0]};}
+ if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?q.nearestOffset.map(v=>-v/d*sign):[0,0]};}
  if(g.renderMode===6||g.radius===0&&g.nativeMode===4)return roundedBoxField(px,py,w,h,g.radius);
  return g.nativeMode===4?mode4Field(px,py,w,h,g.radius):mode5Field(px,py,w,h,g.cornerLanes);
 }
@@ -69,6 +71,7 @@ export async function render(surface,scene,viewport,state){
  if(plan.route==="cpu")return renderCPU(surface,scene,options,state,sample,plan);
  const gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond"});
  try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
+ catch(e){if(surface.path&&String(e.message).includes("Unresolved vector path sample"))return renderCPU(surface,scene,options,state,sample,{...plan,route:"cpu"});throw e;}
  finally{gpu.dispose();}
 }
 // Public semantic counterparts. Union planning and transition interpolation are
@@ -99,23 +102,23 @@ export {createCanvasRenderer} from "./canvas.mjs";
 
 // Smooth minimum is a portable container behavior, NOT an identified native merger.
 // At spacing=0 this is the pointwise union field (not exact Euclidean distance in overlap).
-export function unionField(group,x,y,spacing=0){
+export function unionField(group,x,y,spacing=0,tolerance){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid union");
- let g=field(group[0],x,y),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};
- for(const s of group.slice(1)){g=field(s,x,y);const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
+ let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};
+ for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
 }
 function groupQuery(group,x,y,spacing,state){
  if(group.some(s=>JSON.stringify(s.glass)!==JSON.stringify(group[0].glass)))throw Error("Union requires matching materials");
- const q=makeQuery(group[0],x,y,state),f=unionField(group,x,y,spacing);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
+ const q=makeQuery(group[0],x,y,state),f=unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
 }
 export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
- const q=groupQuery(group,x,y,spacing,state),a=pointReference(q,scene,{kernel:"diamond",field:unionField(group,x,y,spacing),precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+ const q=groupQuery(group,x,y,spacing,state),a=pointReference(q,scene,{kernel:"diamond",field:unionField(group,x,y,spacing,state?.fieldTolerance),precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
  if(!Array.isArray(group)||!group.length)throw RangeError("Invalid union");
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y)=>sampleUnion(group,b,x,y,{spacing,state}),{...plans[0],route:"cpu"});
+ if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu"});
  const gpu=await createEvaluator(scene,{kernel:"diamond"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
 }

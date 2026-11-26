@@ -23,3 +23,5 @@ The WebGPU union compute route supplies the continuous union field from the CPU;
 
 ## Native evidence boundaries
 The Oracle's three open obligations are LG-SR-NATIVE (general AIR-to-G14G arithmetic), LG-Q-NUMERICAL (display color pipeline), LG-P-SCALARS (final blur radius scale). The goal here is comparative fidelity, not closure of all Oracle proofs. No native law is inferred solely from appearance. Native visual captures are used only for integration and regression validation, not as substitutes for recovered internals or as the optimization objective. See [native-first optical and resolution contract](EVIDENCE_POLICY.md).
+
+The optional explicit `blurContext` carries the native mip helper dimensions, second radius operand and transform scale. Its selected-scale path is qualified on 200 retained causal joins. This is not a public universal producer of those operands. Vector canvas presentation uses adaptive CPU evaluation where the fragment interface cannot report unresolved subsamples, and readback falls back on an unresolved GPU curve. Original curves remain authoritative at every magnification.

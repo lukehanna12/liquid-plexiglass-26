@@ -1,0 +1,71 @@
+{
+  "aggregate_air_conversion_closure": {
+    "closure_status": "reachable_domain_closed_for_target_arm64",
+    "complex_refraction_calls": 8,
+    "intrinsic": "air.convert.u.i1.f.f32",
+    "other_sources": 0,
+    "reachable_input_domain_f32": [
+      0.0,
+      1.0
+    ],
+    "total_calls": 26,
+    "x86_workaround_calls": 18
+  },
+  "authority": "Internal-only, mechanically derived from retained arm64 QuartzCore assembly and exact AIR/LLVM call-site dataflow. No displayed output used.",
+  "evidence": [
+    {
+      "path": "NORMALIZED_EVIDENCE/P2_CPU_AIR_BRIDGE/GlassBackgroundFilter.render.asm.txt",
+      "sha256": "51208e3c4e04a337234f740f007c7770eb7dded645e945b536fd286364c79609"
+    },
+    {
+      "path": "NORMALIZED_EVIDENCE/P2_CPU_AIR_BRIDGE/QuartzCore Glass CPU-to-AIR Bridge.json",
+      "sha256": "3705c9a964b1400939738ea9a163bd993557501a78915b7d66e1afc251d4abb0"
+    }
+  ],
+  "schema": "liquidglass.p_to_s.feature_gate_contract.v1",
+  "target_scope": "Analyzed target arm64 QuartzCore build represented by the retained CPU-to-AIR bridge evidence.",
+  "uniforms": {
+    "complex_refraction": {
+      "GlassBackgroundUniforms_offset_bytes": 256,
+      "air_consumers": 8,
+      "assembly_receipts": [
+        "0x18A7788BC outer vs 0",
+        "0x18A7788C8 inner vs 0",
+        "0x18A7788EC a0 vs a1",
+        "0x18A7788F8 a1 vs a2",
+        "0x18A778960 a2 vs a3",
+        "0x18A7789BC Boolean selection",
+        "0x18A778C98 ucvtf",
+        "0x18A778E14 store to x19+0x200 -> uniform byte offset 256"
+      ],
+      "boolean_equation": "NE(outer,0) OR NE(inner,0) OR NE(a0,a1) OR NE(a1,a2) OR NE(a2,a3)",
+      "consequence": "All 8 reachable air.convert.u.i1.f.f32 sites sourcing complex_refraction receive exact f32 in {0,1}.",
+      "float_encoding": "ucvtf(Boolean) -> exact f32 0.0 or 1.0",
+      "inputs": {
+        "a0": "key[0x15F]",
+        "a1": "key[0x160]",
+        "a2": "key[0x161]",
+        "a3": "key[0x162]",
+        "inner_refraction_amount": "key[0x182]",
+        "outer_refraction_amount": "key[0x18B]"
+      },
+      "ordered_not_equal_semantics": "ARM FCMP condition NE: true for unequal or unordered (NaN).",
+      "reachable_f32_domain": [
+        0.0,
+        1.0
+      ]
+    },
+    "x86_workaround": {
+      "GlassBackgroundUniforms_offset_bytes": 252,
+      "air_consumers": 18,
+      "assembly_receipts": [
+        "0x18A778E0C str wzr, [x19,#0x1fc] where uniform base is x19+0x100 -> byte offset 252"
+      ],
+      "consequence": "All 18 reachable air.convert.u.i1.f.f32 sites sourcing x86_workaround receive exact +0.0f on this target.",
+      "cpu_equation": "x86_workaround := +0.0f",
+      "reachable_f32_domain": [
+        0.0
+      ]
+    }
+  }
+}

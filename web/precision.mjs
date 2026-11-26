@@ -12,7 +12,7 @@ export function precisionPlan(surface,scene,{width,height,origin=[0,0],density=1
  const cpuEstimate=world*Number.EPSILON*16;
  const pathEstimate=surface.path?.tolerance??0;
  // A path's stored tolerance and f32 transport cannot support arbitrarily deep zoom.
- const route=cpuEstimate>budget?"unsupported":gpuEstimate>budget||pathEstimate>budget?"cpu":"gpu";
+ const route=cpuEstimate>budget?"unsupported":gpuEstimate>budget||pathEstimate>budget||surface.path?.gpuEligible===false?"cpu":"gpu";
  return Object.freeze({route,rate,pixel,budget,gpuEstimate,cpuEstimate,pathTolerance:pathEstimate});
 }
 export function renderCPU(surface,scene,viewport,state,sample,plan=precisionPlan(surface,scene,viewport),encode=x=>x){

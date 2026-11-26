@@ -30,3 +30,25 @@ test("native large and thin geometry inputs are compared using resolved dimensio
  const thin=read("model/primary_evidence/scalars/live_swiftui_thin_clear_rect_finite.json");
  for(const group of thin.groups)for(const c of group.rows){const m=publicFilterScalars("clear",c.native_width,c.native_height);close(m.radius,decode(c.inputBlurRadius_f64));close(m.innerAmount,decode(c.inputInnerRefractionAmount_f64));close(m.innerHeight,decode(c.inputInnerRefractionHeight_f64));}
 });
+
+test("retained native mip helper, all 200 causal joins, and exact Surface flag words",async()=>{
+ const {gunzipSync}=await import("node:zlib");
+ const {nativeMipSelection}=await import("../web/public-scalars.mjs");
+ const d=read("model/derived_evidence/variable_blur_level_producer_100_case.json");let count=0;
+ for(const g of d.groups)for(const run of g.runs){const raw=gunzipSync(Buffer.from(run.raw_trace_gzip_b64,"base64"));assert.equal(createHash("sha256").update(raw).digest("hex"),run.raw_trace_sha256);const {events}=JSON.parse(raw);
+ for(let i=0;i<events.length;i+=7){const [a,b,c,creator,flag,store,consumer]=events.slice(i,i+7);assert.equal(a.stage,"helper_entry");const v=nativeMipSelection(a.w1,a.w2,Buffer.from(a.input_s0,"hex").readFloatLE(),Buffer.from(a.input_s1,"hex").readFloatLE());
+ assert.equal(v.available,b.w21);assert.equal(v.maximum,b.w20);assert.equal(v.level,b.level);assert.equal(v.product,Buffer.from(b.s9_product,"hex").readFloatLE());assert.equal(v.surfaceFlags,Buffer.from(consumer.surface_flag_le,"hex").readUInt16LE());assert.equal(c.result_w4,Buffer.from(Uint32Array.of(v.level).buffer).toString("hex"));count++;}}
+ assert.equal(count,200);
+});
+test("all 254 native SwiftUI edge cases use resolved geometry and retain exact radius bits",()=>{
+ const d=read("model/primary_evidence/scalars/live_swiftui_edge_geometry_finite.json");const decode=h=>Buffer.from(h,"hex").readDoubleBE();let count=0;
+ for(const g of d.datasets)for(const c of g.cases){const h=decode(c.native_height_f64_be),w=c.native_width_f64_be?decode(c.native_width_f64_be):250;
+ assert.equal(nativePublicBlurRadius(c.style,w,h),decode(c.native_blur_f64_be),g.id+"/"+c.index);if(!c.transformed){const t=decode(c.requested_height_f64_be),off=decode(c.offset_f64_be);const predicted=(Math.floor(2*(240+off+t/2)+.5)-Math.floor(2*(240+off-t/2)+.5))/2;assert.equal(predicted,h);}count++;}
+ assert.equal(count,254);
+});
+test("explicit native blur caller state is separate from viewport magnification",async()=>{
+ const {Glass,glassEffect,material,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction}=await import("../web/index.mjs");
+ const context={helperWidth:128,helperHeight:128,otherRadius:12,transformScale:1};const s=glassEffect({id:"context",rect:[0,0,120,60],glass:Glass.clear,blurContext:context});
+ const expected=nativeBlurContext("clear",120,60,context);assert.equal(material(s).filter.blurWord,expected.blurWord);assert.equal(material(s).filter.selectedSurfaceScale,expected.selectedSurfaceScale);
+ assert.deepEqual(nativeBlurAlpha([1,.75,.5,.25]),[1,.25,.25,.25]);assert.equal(nativeComplexRefraction(0,0,[1,1,1,1]),0);assert.equal(nativeComplexRefraction(0,0,[1,1,1,0]),1);
+});
