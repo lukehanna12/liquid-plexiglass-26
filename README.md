@@ -43,3 +43,7 @@ No runtime Rust dependencies. The low-level API accepts explicit native-mode fie
 - [Site provenance](evidence/provenance.json)
 
 The private Oracle is not a universal native renderer. Do not infer global exact pixel equivalence from finite internal witness tests, or infer comparative superiority from repository stars, source scans or CPU/GPU parity. The public site description is a release goal, not a completed proof. All release claims are gated by evidence.
+
+## Target qualification
+
+After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md).

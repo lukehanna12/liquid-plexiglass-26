@@ -1,22 +1,23 @@
 # Native completion gate
 
-This gate targets the original 25F80/M2 machine. Do not pool evidence from another build, GPU, display scale or color mode. A one-hour **initial acceptance pass** is a planning budget, not a guarantee of completion. In particular, the 40-source census is finished but the exploratory 12-adapter browser pilot does not yet fulfill the 30-qualified-competitor requirement.
+Magnification neither improves nor degrades intrinsic optical fidelity. Native internal measurements and recovered operators are the primary evidence; final pixels are secondary integration diagnostics. Do not tune coefficients to screenshots.
 
-## Before reconnecting
-The portable suite, native witness tests, source census and cross-language parity can run without the local Mac. Use the CI artifacts for exact revisions and source evidence. The repository remains private. Do not upload competitor code or proprietary Oracle data to a public site.
+## Prepared target session
 
-## Target session
-1. 0-5 minutes: check `sw_vers`, chip and GPU, Xcode SDK and screen capture permissions. Keep standard SDR color and a consistent display scale. Do not downgrade or modify the OS to match.
-2. 5-20 minutes: run `bash native/capture.sh` from a GUI session. It compiles a public SwiftUI fixture with the same deterministic source and logical geometry as the browser. The helper is unqualified until run on the target; failed captures, missing permission or dimension mismatches stop the gate. The native screenshot is an integration regression check, never native mathematical evidence or the primary ranking metric.
-3. 20-30 minutes: install pinned Playwright, run `LP_DENSITY=2 node scripts/capture-web.mjs` at the actual native density. Verify real Apple GPU compute, direct browser canvas and offscreen output. Use actual browser color settings. Run `npm test && cargo test && node scripts/parity.mjs`.
-4. 30-50 minutes: provided the competitor adapters have already been implemented and captured, assemble the full candidate capture set and run `python3 scripts/fixtures.py manifest --density 2` (requires Pillow for ICC conversion), then `python3 scripts/score.py benchmark-output/capture/capture-manifest.json --output benchmark-output/fidelity.json`. Unsupported cases remain incomplete.
-5. 50-60 minutes: verify ranking, regressions, public API coverage and scope, then decide whether the site claims can be promoted. Never mark a release as ready simply because the time budget elapsed.
+Prerequisites: macOS build 25F80, Apple M2, working GUI and debugger permissions, Xcode SDK, Node 22+, Cargo, Python 3.11+, pinned Oracle checkout at 9ba14d6e18442cd2b833a64a2983d9783f38d8aa, and Playwright 1.56.1 with Chromium already installed. Do not downgrade the OS, bypass permissions or install software in the qualification command.
 
-The current native fixture is an authored capture harness, not a verified run. Full benchmark adapters for at least 30 independent implementations, remaining full Rust/WebGPU vector and container cross-parity, and native event/appearance qualification remain engineering work. Therefore total completion in an hour cannot presently be promised.
+Run:
 
-## Required acceptance
-- Native and browser raw frames are aligned, same source hash, color space, density and ROI; both holdout seeds used.
-- At least 30 pinned independent competitors provide comparable internal-operator measurements on common native witness inputs; full-suite ranking separately records unsupported or unidentified operations. Optional pixel captures are not a substitute.
-- LP26 wins a preregistered primary internal-operator fidelity metric on held-out native witnesses without hiding any material or geometry regressions; report uncertainty, missing comparability and failures. Pixel metrics are secondary.
-- Rust and actual WebGPU pipeline tests pass on target. No geometry map resolution dependency over the stated numerical domain; validate actual browser zoom, precision dispatch and final-output redraw. The current f64 fallback is finite, not an arbitrary-precision proof. Real browser canvas qualification, not just shader compile.
-- Public behavior coverage gaps resolved or website claim narrowed with owner approval.
+```sh
+python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle
+```
+
+The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry and optical parity, the Oracle's existing public-radius and container-factor reproductions, and actual Apple hardware WebGPU (no forced software backend), including headed canvas submit/resize/deep zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser menu zoom and visual viewport behavior still need manual confirmation.
+
+## Release requirements not yet satisfied
+
+- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 13 source-bound primitive mappings are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
+- Native event/appearance behavior and entire public interface coverage, with matched Rust/WebGPU path and container parity.
+- Continuous optical extrapolation justified against measured internal constraints, not invented native coefficients. General final blur selection, native GPU arithmetic and output color stages remain open.
+- Actual Apple hardware and browser page zoom validation. Finite floating-point fallback is not an arbitrary precision proof.
+- Do not promote the website claims until the evidence passes. The target test workload is bounded to approximately an hour after prerequisites; unresolved engineering is not time-certified.

@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Bounded internal-first target qualification. Never upgrades release claims."""
+import argparse, json, os, pathlib, platform, subprocess, sys, time
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+ORACLE = "9ba14d6e18442cd2b833a64a2983d9783f38d8aa"
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--oracle", required=True, type=pathlib.Path)
+    args = p.parse_args()
+    oracle = args.oracle.resolve()
+    out = ROOT / "benchmark-output"
+    out.mkdir(exist_ok=True)
+    start = time.monotonic()
+    report = {"target":"25F80 / M2", "budgetSeconds": 3000, "checks": [], "releaseQualified":False,
+              "remainingReleaseGates":["30 comparable competitor operator suites", "complete native public behavior and interaction coverage", "unproved native scalar and color stages"]}
+    def save():
+        report["elapsedSeconds"] = round(time.monotonic()-start, 2)
+        (out/"native-qualification.json").write_text(json.dumps(report,indent=2)+"\n")
+    def capture(cmd, cwd=ROOT):
+        return subprocess.check_output(cmd, cwd=cwd, text=True, timeout=20).strip()
+    def run(name, cmd, cwd=ROOT, limit=300, env=None):
+        remaining=3000-(time.monotonic()-start)
+        if remaining<=0: raise TimeoutError("Qualification budget exhausted")
+        t=time.monotonic()
+        row={"name":name,"status":"running"};report["checks"].append(row);save()
+        try:
+            result=subprocess.run(cmd,cwd=cwd,env=env,timeout=min(remaining,limit),check=False,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            (out/(name+".log")).write_text(result.stdout)
+            row["exitCode"]=result.returncode
+            row["status"]="passed" if result.returncode==0 else "failed"
+            if result.returncode: raise RuntimeError(name+" failed")
+        except BaseException:
+            row["status"]="failed";raise
+        finally:
+            row["seconds"]=round(time.monotonic()-t,2);save()
+    try:
+        if platform.system()!="Darwin" or platform.machine()!="arm64":raise RuntimeError("Exact macOS Apple silicon target required")
+        if capture(["sw_vers","-buildVersion"])!="25F80":raise RuntimeError("Build mismatch")
+        if capture(["sysctl","-n","machdep.cpu.brand_string"])!="Apple M2":raise RuntimeError("Chip mismatch")
+        report["sdk"]=capture(["xcrun","--sdk","macosx","--show-sdk-version"])
+        report["sourceCommit"]=capture(["git","rev-parse","HEAD"])
+        report["oracleCommit"]=capture(["git","rev-parse","HEAD"],oracle)
+        if report["oracleCommit"]!=ORACLE:raise RuntimeError("Oracle revision mismatch")
+        for repo in (ROOT,oracle):
+            for opts in ([],["--cached"]):
+                subprocess.run(["git","diff",*opts,"--quiet"],cwd=repo,check=True,timeout=20)
+        if int(capture(["node","-p","process.versions.node.split('.')[0]"]))<22:raise RuntimeError("Node 22+ required")
+        capture(["cargo","--version"])
+        if not (ROOT/"node_modules/playwright/package.json").is_file():raise RuntimeError("Install pinned Playwright before session")
+        save()
+        run("portable",["npm","test"])
+        run("rust",["cargo","test"])
+        run("field-parity",["node","scripts/parity.mjs"])
+        run("optical-parity",["node","scripts/optical-parity.mjs"])
+        run("native-public-radius",[sys.executable,"model/probes/verify_public_glass_geometry_radius.py"],oracle,300)
+        run("native-container-factors",[sys.executable,"model/probes/verify_public_container_factors.py"],oracle,420)
+        run("apple-webgpu",["node","scripts/gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
+        report["targetChecksPassed"]=True
+    except BaseException as e:
+        report["targetChecksPassed"]=False;report["error"]=str(e);raise
+    finally:save()
+if __name__=="__main__":main()

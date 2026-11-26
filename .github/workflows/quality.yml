@@ -21,6 +21,8 @@ jobs:
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
       - run: node scripts/parity.mjs
+      - run: node scripts/optical-parity.mjs
+      - run: python3 -m py_compile native/qualify.py
       - run: cargo build --release
 
       - run: npm run bench

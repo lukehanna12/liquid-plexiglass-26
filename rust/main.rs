@@ -1,6 +1,22 @@
 use liquid_plexiglass_26::{Shape,envelope};
 use std::io::{self,BufRead};
+fn optical(){
+ use liquid_plexiglass_26::{Scene,Interaction,public::{Glass,Style,Scheme,PublicShape}};
+ let rgba=(0..576).map(|i|std::array::from_fn(|k|if k==3{1.}else{(((i*4+k)*29)%257) as f64/256.})).collect();
+ let scene=Scene::new(24,24,rgba,[0.,0.],[3.,3.]).unwrap();
+ for line in io::stdin().lock().lines(){
+  let line=line.unwrap();if line.trim().is_empty(){continue}
+  let v:Vec<f64>=line.split_whitespace().map(|s|s.parse().unwrap()).collect();assert_eq!(v.len(),22);
+  let glass=Glass{style:match v[0] as u8{0=>Style::Regular,1=>Style::Clear,2=>Style::Identity,_=>panic!("style")},scheme:if v[1]==0.{Scheme::Dark}else{Scheme::Light},rgba:[v[12],v[13],v[14],v[15]],interactive:v[11]!=0.};
+  let shape=match v[2] as u8{0=>PublicShape::Rectangle,1=>PublicShape::Rounded([v[5],v[6],v[7],v[8]]),2=>PublicShape::Capsule,3=>PublicShape::Circle,_=>panic!("shape")};
+  let s=glass.surface([8.,10.,v[3],v[4]],shape,Interaction{pointer:[v[16],v[17]],velocity:[v[18],v[19]],hover:v[20],press:v[21]}).unwrap();
+  let c=s.evaluate(&scene,[v[9],v[10]]).unwrap();
+  println!("{:.17} {:.17} {:.17} {:.17}",c[0],c[1],c[2],c[3]);
+ }
+}
 fn main(){
+ if std::env::args().any(|x|x=="--optical"){optical();return}
+
  // A simple deterministic line protocol for cross-language numerical fixtures.
  // mode x y w h radius tl tr br bl amount height
  for line in io::stdin().lock().lines(){
