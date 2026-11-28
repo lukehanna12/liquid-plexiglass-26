@@ -1,0 +1,79 @@
+{
+  "schema": "liquid-plexiglass-direct-exact-samples-v2",
+  "source_sha256": "e1f4fe023268965ac02822884b65c3b85fe8f17feb77fd3d05e36dd977a6df5f",
+  "finite_scope": "One selected mode-4 SDF LPH configuration; exact retained target bytes for seed, selected uniform perturbation and EDR-scale comparisons.",
+  "configuration": "sdf_filter_vert_lph|glass_background_sdf_lph|av1|m4|p1|sd2|mk0",
+  "rows": [
+    {
+      "label": "base_seed1",
+      "path": "base_seed1.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "71667337a102b9bd29d9c238054d7196582133d6fdb5624cb5f52af9ffe802f9",
+      "uniform_path": "base_uniform.bin",
+      "uniform_sha256": "faaaf5caa85233b208ac63fa9af37f9851cbffbaa4c0ed10dc8b8728b7b7e189"
+    },
+    {
+      "label": "base_seed2",
+      "path": "base_seed2.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "683c12e0859eb3c1221d7e4a92facb34df9ba59b20345e4acc73d94ba2daffc4",
+      "uniform_path": "base_uniform.bin",
+      "uniform_sha256": "faaaf5caa85233b208ac63fa9af37f9851cbffbaa4c0ed10dc8b8728b7b7e189"
+    },
+    {
+      "label": "color_matrices_seed1",
+      "path": "color_matrices_seed1.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "b71a729dc31d0d2e15338cf8120ddf5c1158dd3717e7cc4b7c086d90f827a764",
+      "uniform_path": "color_matrices_uniform.bin",
+      "uniform_sha256": "1a2d46d600f5162ac33ff0b275b8ccc77290248e7ca08319f7b1e0c7d9b5717c"
+    },
+    {
+      "label": "holding_tone_seed1",
+      "path": "holding_tone_seed1.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "345546af075da098367bb30952e315a0ea1bcab488e3e9eae647fa39ce67bff4",
+      "uniform_path": "holding_tone_uniform.bin",
+      "uniform_sha256": "af73884d09d4aa06377210c04b2a96bab8ade100fc46115fe3bde25cf9d9e12e"
+    },
+    {
+      "label": "clamp_limit_seed1",
+      "path": "clamp_limit_seed1.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "b4619636e2ddd6eed12b2746e0f87928e9cc470c31cc0f2a517cfc56dd963fc1",
+      "uniform_path": "clamp_limit_uniform.bin",
+      "uniform_sha256": "d3ae0c50dd932c1f182e41bdabf3d3ad44e4e3514d8d9a736a60efd2e85fb997"
+    },
+    {
+      "label": "shadow_face_opacity_seed1",
+      "target_ref": "base_seed1",
+      "uniform_path": "shadow_face_opacity_uniform.bin",
+      "uniform_sha256": "1b94072ca5f5894c6f9a8e5aa3fac2f72f3937223e86630d526f68d0809d7fa0",
+      "scope": "Distinct retained uniform bytes produced the same target hash as base in this single finite configuration/seed only."
+    },
+    {
+      "label": "edr05_seed3",
+      "path": "edr05_seed3.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "a84efb6b03b16f850b8fbefb1408bee2c7d30d00f50e99189468f51f42d909ff",
+      "uniform_path": "base_uniform.bin",
+      "uniform_sha256": "faaaf5caa85233b208ac63fa9af37f9851cbffbaa4c0ed10dc8b8728b7b7e189"
+    },
+    {
+      "label": "edr10_seed3",
+      "path": "edr10_seed3.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "d58fbbea703fec1330509fccca3d6835e8c73349d44ea9361fffbef562f70f02",
+      "uniform_path": "base_uniform.bin",
+      "uniform_sha256": "faaaf5caa85233b208ac63fa9af37f9851cbffbaa4c0ed10dc8b8728b7b7e189"
+    },
+    {
+      "label": "edr20_seed3",
+      "path": "edr20_seed3.bin.xz",
+      "target_bytes": 32768,
+      "target_sha256": "2532778c62bc34ac330b11f5f71a345ab5a3e875960423239694fe4e86a66356",
+      "uniform_path": "base_uniform.bin",
+      "uniform_sha256": "faaaf5caa85233b208ac63fa9af37f9851cbffbaa4c0ed10dc8b8728b7b7e189"
+    }
+  ]
+}

@@ -36,18 +36,24 @@ export function publicFilterScalars(style,width,height,{selectedSurfaceScale=.25
 export function nativeMipSelection(width,height,radiusOperand,otherOperand){
  if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>0&&v<10000))throw RangeError("Outside retained helper input domain");
  const f=Math.fround,p=f(f(otherOperand)*f(1.6)),q=f(f(radiusOperand)*f(1.6));
+ if(!(p>0&&q>0&&Number.isFinite(p)&&Number.isFinite(q)))throw RangeError("Invalid f32 helper products");
  const available=Math.min(Math.floor(Math.log2(Math.max(width,height)))+1,Math.max(2,Math.max(0,Math.ceil(Math.log2(p)))+1));
  if(available>7)throw RangeError("Unqualified mip-count branch");
  const maximum=Math.max(0,available-1),level=Math.min(maximum,Math.max(0,Math.floor(Math.log2(q))));
  return Object.freeze({available,maximum,level,product:q,otherProduct:p,surfaceFlags:2+(level?128:0)});
 }
-export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1}){
- if(!Number.isFinite(transformScale)||transformScale<=0||!Number.isFinite(otherRadius)||otherRadius<=0)throw RangeError("Explicit native caller operands required");
- const radius=nativePublicBlurRadius(style,width,height),captureScale=style==="regular"?.25:.5,f=Math.fround;
- const factor=f(transformScale*captureScale);
- const mip=nativeMipSelection(helperWidth,helperHeight,f(f(radius)*factor),f(f(otherRadius)*factor));
+// Explicit native caller ABI. Capture scale is a supplied renderer operand,
+// not inferred from browser zoom. The observed mip flag-to-scale branch is finite.
+export function nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale}){
+ if(![radius,otherRadius,captureScale,transformScale].every(v=>Number.isFinite(v)&&v>0)||captureScale>1)throw RangeError("Invalid native caller operands");
+ const f=Math.fround,factor=f(transformScale*captureScale),radiusOperand=f(f(radius)*factor),otherOperand=f(f(otherRadius)*factor);
+ const mip=nativeMipSelection(helperWidth,helperHeight,radiusOperand,otherOperand);
  const selectedSurfaceScale=captureScale*(mip.level?.5:1);
- return Object.freeze({...mip,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
+ return Object.freeze({...mip,factor,radiusOperand,otherOperand,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
+}
+export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1}){
+ const radius=nativePublicBlurRadius(style,width,height),captureScale=style==="regular"?.25:.5;
+ return nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale});
 }
 // Exact CPU packing relation, separate from the continuous shader algebra.
 export function nativeBlurAlpha([a0,a1,a2,a3]){

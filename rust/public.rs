@@ -59,6 +59,9 @@ pub fn native_mip_selection(
     }
     let p = other * 1.6f32;
     let q = radius * 1.6f32;
+    if !(p.is_finite() && q.is_finite() && p > 0. && q > 0.) {
+        return Err(Error("invalid f32 helper products"));
+    }
     let available =
         (width.max(height).ilog2() + 1).min(2u32.max((p as f64).log2().ceil().max(0.) as u32 + 1));
     if available > 7 {
@@ -75,29 +78,72 @@ pub fn native_mip_selection(
         surface_flags: 2 + if level > 0 { 128 } else { 0 },
     })
 }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BlurCaller {
+    pub helper_width: u32,
+    pub helper_height: u32,
+    pub radius: f64,
+    pub other_radius: f64,
+    pub capture_scale: f64,
+    pub transform_scale: f64,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BlurCallerResult {
+    pub mip: MipSelection,
+    pub factor: f32,
+    pub radius_operand: f32,
+    pub other_operand: f32,
+    pub selected_surface_scale: f64,
+    pub blur_word: f32,
+}
+pub fn native_blur_caller(c: BlurCaller) -> Result<BlurCallerResult> {
+    if !finite(&[c.radius, c.other_radius, c.capture_scale, c.transform_scale])
+        || [c.radius, c.other_radius, c.capture_scale, c.transform_scale]
+            .iter()
+            .any(|v| *v <= 0.)
+        || c.capture_scale > 1.
+    {
+        return Err(Error("invalid native caller operands"));
+    }
+    let factor = (c.transform_scale * c.capture_scale) as f32;
+    let radius_operand = c.radius as f32 * factor;
+    let other_operand = c.other_radius as f32 * factor;
+    let mip = native_mip_selection(
+        c.helper_width,
+        c.helper_height,
+        radius_operand,
+        other_operand,
+    )?;
+    let selected_surface_scale = c.capture_scale * if mip.level > 0 { 0.5 } else { 1. };
+    let blur_word =
+        c.radius as f32 * (((c.transform_scale * selected_surface_scale) as f32) * 1.6f32);
+    if !blur_word.is_finite() {
+        return Err(Error("invalid blur word"));
+    }
+    Ok(BlurCallerResult {
+        mip,
+        factor,
+        radius_operand,
+        other_operand,
+        selected_surface_scale,
+        blur_word,
+    })
+}
 pub fn native_blur_context(
     regular: bool,
     size: Vec2,
     c: BlurContext,
 ) -> Result<(MipSelection, f64, f32)> {
-    if !finite(&[c.other_radius, c.transform_scale])
-        || c.other_radius <= 0.
-        || c.transform_scale <= 0.
-    {
-        return Err(Error("explicit native caller operands required"));
-    }
     let radius = native_public_blur_radius(regular, size)?;
-    let capture = if regular { 0.25 } else { 0.5 };
-    let factor = (c.transform_scale * capture) as f32;
-    let mip = native_mip_selection(
-        c.helper_width,
-        c.helper_height,
-        radius as f32 * factor,
-        c.other_radius as f32 * factor,
-    )?;
-    let scale = capture * if mip.level > 0 { 0.5 } else { 1. };
-    let word = radius as f32 * (((c.transform_scale * scale) as f32) * 1.6f32);
-    Ok((mip, scale, word))
+    let out = native_blur_caller(BlurCaller {
+        helper_width: c.helper_width,
+        helper_height: c.helper_height,
+        radius,
+        other_radius: c.other_radius,
+        capture_scale: if regular { 0.25 } else { 0.5 },
+        transform_scale: c.transform_scale,
+    })?;
+    Ok((out.mip, out.selected_surface_scale, out.blur_word))
 }
 impl Glass {
     pub const REGULAR: Self = Self {

@@ -2,7 +2,7 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: research release candidate 0.1.0-rc.3; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: research release candidate 0.1.0-rc.4; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start
 - Node 22+; Rust stable; Python 3.11+.
@@ -33,6 +33,18 @@ let surface=Glass::REGULAR.interactive(true).surface([0.,0.,120.,60.],PublicShap
 let rgba=surface.evaluate(&scene,[60.,30.]).unwrap();
 ```
 No runtime Rust dependencies. The low-level API accepts explicit native-mode fields, source sampling, material rows and interaction state. Rust and JavaScript execute independently to make numerical comparisons meaningful.
+
+## Explicit native optical operands
+
+The no-bleed AIR route is separate from the authored presentation profile. Supply an immutable mip lattice, normalized capture coordinates and the observed optical uniform words. The continuous evaluator supports the recovered inner/outer refraction, shadow, mip distribution, face and shadow matrices, holding tone, clamp and EDR scale. For example, with caller-supplied native data:
+
+    const uniforms = decodeAirNoBleedUniforms(bytes, {layout:"sdf272", edr:1});
+    const source = new AirMipSource(levels);
+    const result = await renderAirFrame(surface, source, uniforms,
+      {width:320, height:64, origin:[0,0], samples:2},
+      {sourceRect:[0,0,640,480]});
+
+The output is premultiplied working-space RGBA, not display-space pixels. This route uses analytic geometry with final-pixel quadrature, not native fragment derivative emulation. It does not infer missing private uniform producers. The original browser presentation remains unchanged. See [RC4 qualification](docs/QUALIFICATION-RC4.md).
 
 ## Explicit output and vector tools
 

@@ -27,6 +27,8 @@ jobs:
       - run: node scripts/vector-parity.mjs
       - run: node scripts/public-parity.mjs
       - run: node scripts/output-parity.mjs
+      - run: node scripts/air-optics-parity.mjs
+      - run: python3 scripts/check-native-caller-fixtures.py
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check
       - run: npm pack --dry-run --json
@@ -65,6 +67,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
       - run: node scripts/vector-gpu-check.mjs
+      - run: node scripts/air-optics-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

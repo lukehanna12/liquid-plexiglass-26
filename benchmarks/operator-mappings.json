@@ -112,7 +112,25 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "WGSL rounded rectangle helper",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "circle-snell-ray",
+        "lines": [
+          225,
+          291
+        ],
+        "scope": "normalized inward edge displacement profile, explicit controls; not final material"
+      },
+      "support": [
+        {
+          "path": "src/glass/shaders/glass.wgsl",
+          "blob": "2e5133860ce3117bc32399ec782c9f6613351727",
+          "lines": [
+            225,
+            291
+          ]
+        }
+      ]
     },
     {
       "repository": "samasante/liquid-glass",
@@ -198,7 +216,25 @@
       "stage": "optical-field",
       "scope": "Circular arc distance and outward normal; both are used for optical maps.",
       "normal": true,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "squircle-snell-table",
+        "lines": [
+          81,
+          111
+        ],
+        "scope": "normalized inward edge displacement profile, explicit controls; not final material"
+      },
+      "support": [
+        {
+          "path": "src/core/optics.ts",
+          "blob": "faa0f3252c34e7d2571547160018bace2209a3c1",
+          "lines": [
+            81,
+            111
+          ]
+        }
+      ]
     },
     {
       "repository": "9und30/glassy-liquid",
@@ -258,7 +294,25 @@
       "stage": "optical-field",
       "scope": "Sign reversed from positive-inside distance; outward normal before map quantization.",
       "normal": true,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "squircle-snell-selection",
+        "lines": [
+          357,
+          405
+        ],
+        "scope": "normalized inward edge displacement profile, explicit controls; not final material"
+      },
+      "support": [
+        {
+          "path": "src/internal/refraction.ts",
+          "blob": "b0d4f784bbf9a8f5c7bcfaa74b5272a909bb6e80",
+          "lines": [
+            357,
+            405
+          ]
+        }
+      ]
     },
     {
       "repository": "arya3d/liquid-glass-webgpu",

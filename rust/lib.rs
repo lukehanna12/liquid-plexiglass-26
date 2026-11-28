@@ -725,3 +725,7 @@ pub mod vector;
 pub mod air_material;
 
 pub mod output_color;
+
+pub mod native_tint;
+
+pub mod air_optics;

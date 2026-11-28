@@ -194,7 +194,166 @@ fn output_contract() {
         }
     }
 }
+fn air_optics_contract() {
+    use liquid_plexiglass_26::{
+        air_material::Composite,
+        air_optics::{MipSource, Point, Uniforms},
+        native_tint::static_tint_graph,
+        public::{native_blur_caller, BlurCaller, Scheme, Style},
+    };
+    let levels = [(8, 6), (4, 3), (2, 1), (1, 1)]
+        .into_iter()
+        .enumerate()
+        .map(|(l, (w, h))| {
+            let values = (0..w * h)
+                .map(|i| {
+                    let a = (((i * 13 + l * 7) % 19) + 1) as f64 / 20.;
+                    [
+                        a * (((i * 29 + l * 11) % 97) as f64 / 96.),
+                        a * (((i * 31 + l * 13) % 89) as f64 / 88.),
+                        a * (((i * 37 + l * 17) % 83) as f64 / 82.),
+                        a,
+                    ]
+                })
+                .collect();
+            (w, h, values)
+        })
+        .collect();
+    let source = MipSource::new(levels).unwrap();
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|s| s.parse().unwrap())
+            .collect();
+        match v[0] as usize {
+            0 => {
+                let a = &v[1..];
+                assert_eq!(a.len(), 72);
+                let p = Point {
+                    uv: [a[0], a[1]],
+                    normal: [a[2], a[3]],
+                    distance: a[4],
+                    shadow_distance: a[5],
+                    coverage: a[6],
+                    shadow_shape_opacity: a[7],
+                };
+                let u = Uniforms {
+                    displacement_matrix: a[8..12].try_into().unwrap(),
+                    face_rows: std::array::from_fn(|i| {
+                        a[12 + i * 4..16 + i * 4].try_into().unwrap()
+                    }),
+                    shadow_rows: std::array::from_fn(|i| {
+                        a[24 + i * 4..28 + i * 4].try_into().unwrap()
+                    }),
+                    blur_weights: a[36..40].try_into().unwrap(),
+                    blur_distances: a[40..44].try_into().unwrap(),
+                    inner_amount: a[44],
+                    inner_height: a[45],
+                    outer_amount: a[46],
+                    outer_height: a[47],
+                    blur_word: a[48],
+                    shadow_amount: a[49],
+                    shadow_height: a[50],
+                    shadow_distance_offset: a[51],
+                    shadow_coverage_scale: a[52],
+                    shadow_blur_word: a[53],
+                    face_opacity: a[54],
+                    shadow_opacity: a[55],
+                    shadow_face_opacity: a[56],
+                    shadow_base_alpha: a[57],
+                    outer_opacity: a[58],
+                    outer_start: a[59],
+                    outer_end: a[60],
+                    complex: a[61] != 0.,
+                    composite: Composite {
+                        distance: a[4],
+                        holding_opacity: a[62],
+                        holding_start: a[63],
+                        holding_end: a[64],
+                        holding_white: a[65],
+                        clamp_limit: a[66],
+                        edr: a[67],
+                        preserve_hue: a[68] != 0.,
+                    },
+                };
+                let o = source.evaluate(p, &u).unwrap();
+                println!(
+                    "{:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {}",
+                    o.rgba[0],
+                    o.rgba[1],
+                    o.rgba[2],
+                    o.rgba[3],
+                    o.inner_lod.unwrap_or(-1.),
+                    o.outer_lod.unwrap_or(-1.),
+                    o.shadow_lod.unwrap_or(-1.),
+                    o.shadow_weight,
+                    u8::from(o.discarded)
+                );
+            }
+            1 => {
+                let o = native_blur_caller(BlurCaller {
+                    helper_width: v[1] as u32,
+                    helper_height: v[2] as u32,
+                    radius: v[3],
+                    other_radius: v[4],
+                    capture_scale: v[5],
+                    transform_scale: v[6],
+                })
+                .unwrap();
+                println!(
+                    "{} {} {} {} {} {} {}",
+                    o.radius_operand.to_bits(),
+                    o.other_operand.to_bits(),
+                    o.mip.available,
+                    o.mip.level,
+                    o.mip.surface_flags,
+                    o.selected_surface_scale,
+                    o.blur_word.to_bits()
+                );
+            }
+            2 => {
+                let g = static_tint_graph(
+                    if v[1] == 0. {
+                        Style::Regular
+                    } else {
+                        Style::Clear
+                    },
+                    if v[2] == 0. {
+                        Scheme::Light
+                    } else {
+                        Scheme::Dark
+                    },
+                    if v[3] < 0. { None } else { Some(v[3]) },
+                )
+                .unwrap();
+                let hex = |m: [f32; 20]| {
+                    m.into_iter()
+                        .flat_map(|v| v.to_le_bytes())
+                        .map(|b| format!("{:02x}", b))
+                        .collect::<String>()
+                };
+                println!(
+                    "{} {} {} {} {}",
+                    g.layer_count,
+                    g.filter_count,
+                    g.base_scale,
+                    g.tint_matrix.map(hex).unwrap_or_else(|| "-".into()),
+                    hex(g.vibrancy)
+                );
+            }
+            _ => panic!("air optics mode"),
+        }
+    }
+}
 fn main() {
+    if std::env::args().any(|x| x == "--air-optics-contract") {
+        air_optics_contract();
+        return;
+    }
     if std::env::args().any(|x| x == "--output-contract") {
         output_contract();
         return;

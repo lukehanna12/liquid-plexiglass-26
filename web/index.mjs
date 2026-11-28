@@ -1,7 +1,17 @@
 import {query,pointReference,createEvaluator,renderTile} from "./gpu-evaluator.mjs";
-import {precisionPlan,renderCPU} from "./precision.mjs";
+import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
+export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
+import {AirMipSource} from "./air-mip-source.mjs";
+export {AirMipSource};
+import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
+export {createAirOpticsEvaluator};
+import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
+export {evaluateAirNoBleed,validateAirUniforms};
+export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
+export {nativeBlurCaller} from "./public-scalars.mjs";
+export {nativeStaticTintGraph} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
 export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
@@ -156,4 +166,34 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
  if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
  const gpu=await createEvaluator(scene,{kernel:"diamond"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
+}
+
+// Explicit host mapping. No inference of native capture coordinates or uniforms.
+// Coverage is final-pixel quadrature, not an emulation of native fwidth.
+export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0]}={}){
+ if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
+ if(surface.glass.style==="identity")throw RangeError("AIR frame requires optical geometry");
+ validateAirUniforms(uniforms);
+ const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
+ const plan=precisionPlan(surface,{origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},view);
+ if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
+ const useGPU=backend!=="cpu"&&plan.route==="gpu"&&Boolean(globalThis.navigator?.gpu);
+ if(backend==="gpu"&&!useGPU)throw Error("WebGPU unavailable");
+ const gpu=useGPU?await createAirOpticsEvaluator(source):null,out=new Float32Array(width*height*4),count=samples*samples;
+ const [left,top,w,h]=sourceRect,options={tolerance:plan.budget};
+ let batch=[],indices=[];
+ const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
+ const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
+ try{
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
+   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=field(surface,px,py,options);
+   const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:field(surface,px+shadowOffset[0],py+shadowOffset[1],options).distance;
+   const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
+   const i=y*width+x;
+   if(gpu){batch.push(p);indices.push(i);if(batch.length===4096)await flush();}
+   else accumulate(i,evaluateAirNoBleed(p,uniforms,(uv,lod)=>source.sample(uv,lod)).rgba);
+  }
+  if(gpu)await flush();
+  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
+ }finally{gpu?.dispose();}
 }
