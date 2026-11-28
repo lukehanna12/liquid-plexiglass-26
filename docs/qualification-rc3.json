@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "target": "25F80 / M2 / SDK 26.5",
+  "targetQualification": {
+    "target": "25F80 / M2",
+    "budgetSeconds": 3000,
+    "checks": [
+      {
+        "name": "portable",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 2.87
+      },
+      {
+        "name": "rust",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.62
+      },
+      {
+        "name": "field-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.51
+      },
+      {
+        "name": "optical-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.41
+      },
+      {
+        "name": "air-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.36
+      },
+      {
+        "name": "mip-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.33
+      },
+      {
+        "name": "vector-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 3.34
+      },
+      {
+        "name": "public-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.38
+      },
+      {
+        "name": "output-parity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.34
+      },
+      {
+        "name": "output-witness-integrity",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 0.06
+      },
+      {
+        "name": "native-public-radius",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 28.12
+      },
+      {
+        "name": "native-container-factors",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 41.67
+      },
+      {
+        "name": "apple-webgpu",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 4.95
+      },
+      {
+        "name": "apple-vector-webgpu",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 2.87
+      },
+      {
+        "name": "browser-tab-zoom",
+        "status": "passed",
+        "exitCode": 0,
+        "seconds": 2.52
+      }
+    ],
+    "releaseQualified": false,
+    "remainingReleaseGates": [
+      "30 comparable competitor operator suites",
+      "complete native public behavior and interaction coverage",
+      "unproved native scalar and color stages"
+    ],
+    "sdk": "26.5",
+    "sourceCommit": "dde285f0282a0f296b66256203dd3faed9854044",
+    "oracleCommit": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+    "elapsedSeconds": 89.97,
+    "targetChecksPassed": true
+  },
+  "targetWebGPU": {
+    "airBackgroundQueries": 60,
+    "airBackgroundMaxAbsoluteError": 7.96981538653263e-07,
+    "deepZoom": "f64 direct final-frame fallback at 1e6x",
+    "queries": 270,
+    "fieldMaxAbsoluteError": 9.919079069220516e-06,
+    "colorMaxAbsoluteError": 5.686362103407561e-07,
+    "canvas": "offscreen fragment readback, scene update, stale frame rejection, resize and disposal; display pixels not qualified",
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "presentation": "headed canvas submit, resize and direct deep zoom",
+    "native": true
+  },
+  "targetVectorWebGPU": {
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "resolvedVectorQueries": 24,
+    "unresolvedVectorQueries": 0,
+    "exactBoundaryRejections": 2,
+    "maxDistance": 3.113942874055642e-06,
+    "maxColor": 1.2005439398166118e-06,
+    "unionCount": 128,
+    "unionMax": 8.75782856235574e-08,
+    "scope": "owned GPU/CPU continuous vector and authored union parity; not native vector or merger equivalence"
+  },
+  "browserZoom": {
+    "browser": "Chromium headed, isolated tab zoom API",
+    "rows": [
+      {
+        "zoom": 1,
+        "dpr": 2,
+        "visualScale": 1,
+        "width": 1920,
+        "height": 1280,
+        "cssWidth": 960,
+        "cssHeight": 640,
+        "status": "gpu | 1.00\u00d7 | 1920 x 1280 physical pixels | continuous geometry"
+      },
+      {
+        "zoom": 1.25,
+        "dpr": 2.5,
+        "visualScale": 1,
+        "width": 1900,
+        "height": 1267,
+        "cssWidth": 760,
+        "cssHeight": 506.6625061035156,
+        "status": "gpu | 1.00\u00d7 | 1900 x 1267 physical pixels | continuous geometry"
+      },
+      {
+        "zoom": 1.5,
+        "dpr": 3,
+        "visualScale": 1,
+        "width": 1880,
+        "height": 1253,
+        "cssWidth": 626.6666870117188,
+        "cssHeight": 417.77606201171875,
+        "status": "gpu | 1.00\u00d7 | 1880 x 1253 physical pixels | continuous geometry"
+      },
+      {
+        "zoom": 1,
+        "dpr": 2,
+        "visualScale": 1,
+        "width": 1920,
+        "height": 1280,
+        "cssWidth": 960,
+        "cssHeight": 640,
+        "status": "gpu | 1.00\u00d7 | 1920 x 1280 physical pixels | continuous geometry"
+      }
+    ],
+    "visualViewport": {
+      "dpr": 2,
+      "visualScale": 1.5,
+      "width": 2880,
+      "height": 1920,
+      "cssWidth": 960,
+      "cssHeight": 640,
+      "status": "gpu | 1.00\u00d7 | 2880 x 1920 physical pixels | continuous geometry"
+    },
+    "scope": "actual browser tab zoom; visual viewport scale is CDP-emulated, not a native trackpad gesture; numeric backing-store validation only"
+  },
+  "publicSDKControls": {
+    "defaultShapeCases": 5,
+    "equalityControls": 17,
+    "target": "25F80 / M2",
+    "rows": [
+      "DEFAULT 20.0 20.0 18 18 true",
+      "DEFAULT 120.0 40.0 18 18 true",
+      "DEFAULT 40.0 120.0 18 18 true",
+      "DEFAULT 243.5 38.5 18 18 true",
+      "DEFAULT 18.5 95.5 18 18 true",
+      "EQUALITY true true true false false false false",
+      "TINT true true true false true",
+      "INTERACTIVE true false true true true"
+    ],
+    "scope": "finite public path element equality and Glass value semantics, not rendered native optics"
+  },
+  "publicSDKProbeSHA256": "bb9b60d3867072fea8844b701f88a0690b7766dff20d115d325774476a7ca964",
+  "SDKDeclarationSHA256": {
+    "SwiftUICore": "18577568a167a7ab27abd42968891cf913d455a9bbd3d30b01eda8f8011af0db",
+    "SwiftUI": "da276921c83f2fa0e00bb3892865cfb4d3326d895984947c260b018306433bef",
+    "AppKitNSGlassEffectView": "146793398f6b95e18fed8bc10e922011ed10aece3ffc316ab4fdf1e8275d5036"
+  },
+  "comparison": {
+    "verifiedWorkflow": 46178391735,
+    "sourceCommit": "187e0f580bfcd5e9da5cb7c38d76c79d9c132f23",
+    "scanned": 40,
+    "mapped": 30,
+    "distinctOperators": 6,
+    "pointsPerOperator": 1156,
+    "fullComparativeGate": false
+  },
+  "constructionBenchmark": {
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
+    "repeats": 4,
+    "medianBeforeMs": 189.71945800000003,
+    "medianAfterMs": 55.10116699999999,
+    "scope": "local construction benchmark, unchanged sampled control; not a native fidelity or render throughput metric"
+  },
+  "fixedEncoding": {
+    "rows": 300,
+    "exactRows": 297,
+    "distinctInputsPerFormat": 20,
+    "repeats": 3,
+    "residualFormat": "bgra10XR_sRGB",
+    "maxResidualCode": 1
+  },
+  "verifiedCIForQualifiedSource": 46187644932,
+  "packageSmoke": {
+    "npmTarballBytes": 62219,
+    "npmFiles": 38,
+    "consumerImportAndSample": "passed",
+    "rustReleaseBuild": "passed",
+    "private": true
+  }
+}

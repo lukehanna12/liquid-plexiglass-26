@@ -50,4 +50,4 @@ The private Oracle is not a universal native renderer. Do not infer global exact
 
 ## Target qualification
 
-After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md) and [checkpoint evidence](docs/CHECKPOINT.md).
+After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).

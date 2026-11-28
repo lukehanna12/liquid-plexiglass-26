@@ -58,6 +58,7 @@ def main():
         run("public-parity",["node","scripts/public-parity.mjs"])
         run("output-parity",["node","scripts/output-parity.mjs"])
         run("output-witness-integrity",[sys.executable,"scripts/check-output-fixtures.py"])
+        run("native-public-surface",[sys.executable,"native/verify_public_surface.py"],limit=150)
         run("native-public-radius",[sys.executable,"model/probes/verify_public_glass_geometry_radius.py"],oracle,300)
         run("native-container-factors",[sys.executable,"model/probes/verify_public_container_factors.py"],oracle,420)
         run("apple-webgpu",["node","scripts/gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})

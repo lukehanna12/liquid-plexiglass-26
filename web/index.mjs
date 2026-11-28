@@ -37,7 +37,8 @@ export class Glass {
  static get regular(){return new Glass();}
  static get clear(){return new Glass({style:"clear"});}
  static get identity(){return new Glass({style:"identity"});}
- tint(rgba){return new Glass({style:this.style,tint:rgba,interactive:this.isInteractive,scheme:this.scheme});}
+ tint(rgba){if(rgba===null)return this;return new Glass({style:this.style,tint:rgba,interactive:this.isInteractive,scheme:this.scheme});}
+ equals(other){return other instanceof Glass&&this.style===other.style&&this.scheme===other.scheme&&this.isInteractive===other.isInteractive&&this.rgba.every((v,i)=>v===other.rgba[i]);}
  interactive(enabled=true){return new Glass({style:this.style,tint:this.rgba,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.rgba,interactive:this.isInteractive,scheme});}
 }
@@ -50,6 +51,8 @@ export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangl
  const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace,blurContext:context,projection});
 }
+// Explicit native-default shape counterpart; keep the existing browser constructor stable.
+export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
 export function material(surface){
  if(materials.has(surface))return materials.get(surface);
  const {glass,rect}=surface;const [, ,w,h]=rect;
@@ -127,7 +130,7 @@ export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  const mix=(a,b)=>a+(b-a)*t;
  return {surface:glassEffect({...to,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
 }
-export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){return Glass.regular.tint(prominent&&tint[3]===0?[.15,.4,.9,.75]:tint).interactive();}
+export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){if(prominent instanceof Glass)return prominent.interactive();if(typeof prominent!=="boolean")throw TypeError("Prominent flag or Glass required");return Glass.regular.tint(prominent&&tint[3]===0?[.15,.4,.9,.75]:tint).interactive();}
 export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,velocity,target,dt,rate].every(Number.isFinite)||rate<=0)throw RangeError("Invalid spring");return glassSpring(value,velocity,target,dt,rate);}
 
 export {createCanvasRenderer} from "./canvas.mjs";

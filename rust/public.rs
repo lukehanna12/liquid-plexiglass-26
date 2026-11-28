@@ -121,6 +121,13 @@ impl Glass {
         self.rgba = rgba;
         Ok(self)
     }
+    /// Native finite value semantics: a nil tint is a no-op, not a reset.
+    pub fn tint_optional(self, rgba: Option<Color>) -> Result<Self> {
+        match rgba {
+            Some(color) => self.tint(color),
+            None => Ok(self),
+        }
+    }
     pub fn interactive(mut self, active: bool) -> Self {
         self.interactive = active;
         self
@@ -580,6 +587,10 @@ impl Effect {
         effect.resolve(Interaction::default())?;
         Ok(effect)
     }
+    /// Explicit counterpart to the public SwiftUI default shape on the measured domain.
+    pub fn default_shape(id: impl Into<String>, rect: [f64; 4], glass: Glass) -> Result<Self> {
+        Self::new(id, rect, glass, PublicShape::Capsule)
+    }
     pub fn with_identity(
         mut self,
         id: impl Into<String>,
@@ -826,5 +837,37 @@ mod effect_tests {
         }
         assert_eq!(c.groups().len(), 1);
         assert_eq!(c.groups()[0].len(), 3);
+    }
+}
+
+/// Explicit material counterpart to SwiftUI's glass button style overload.
+pub fn glass_button_style_for(glass: Glass) -> Glass {
+    glass.interactive(true)
+}
+#[cfg(test)]
+mod public_value_tests {
+    use super::*;
+    #[test]
+    fn native_value_controls() {
+        let r = Glass::REGULAR;
+        let red = r.tint([1., 0., 0., 1.]).unwrap();
+        let blue = r.tint([0., 0., 1., 1.]).unwrap();
+        assert_eq!(r.tint_optional(None).unwrap(), r);
+        assert_eq!(red.tint_optional(None).unwrap(), red);
+        assert_ne!(red, r);
+        assert_eq!(red.tint(blue.rgba).unwrap(), blue);
+        assert_eq!(r.interactive(true).interactive(false), r);
+        assert_eq!(
+            Effect::default_shape("native-default", [0., 0., 120., 40.], r)
+                .unwrap()
+                .resolve(Interaction::default())
+                .unwrap()
+                .shape,
+            Shape::Rounded { radius: 20. }
+        );
+        assert_eq!(
+            glass_button_style_for(Glass::CLEAR),
+            Glass::CLEAR.interactive(true)
+        );
     }
 }

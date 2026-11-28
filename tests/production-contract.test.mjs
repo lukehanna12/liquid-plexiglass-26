@@ -57,3 +57,14 @@ test("fixed mip native and continuous consumers retain an identical immutable so
  src.fill(0);entries[0].level.values.fill(0);entries.splice(0,1);
  assert.deepEqual(f.native(1,1,0),before);assert.deepEqual(f.continuous(1,1,0),c);
 });
+
+test("finite SwiftUI value semantics and explicit default shape counterpart",async()=>{
+ const {defaultGlassEffect,glassButtonStyle}=await import("../web/index.mjs");
+ const r=Glass.regular,red=r.tint([1,0,0,1]),blue=r.tint([0,0,1,1]);
+ assert.ok(r.equals(Glass.regular));assert.equal(r.tint(null),r);assert.equal(red.tint(null),red);
+ assert.ok(!red.equals(r));assert.ok(red.tint([0,0,1,1]).equals(blue));
+ assert.ok(r.interactive().interactive(false).equals(r));assert.ok(glassButtonStyle(Glass.clear).equals(Glass.clear.interactive()));
+ const s=defaultGlassEffect({id:"native-default",rect:[0,0,120,40]});
+ assert.equal(s.shape,"capsule");assert.equal(s.geometry.radius,20);
+ assert.equal(glassEffect({id:"existing",rect:[0,0,120,40]}).shape,"rounded-rectangle");
+});

@@ -15,7 +15,7 @@ Logical geometry includes native modes 4/5, a Euclidean round/capsule extension,
 | effect identity / namespace | yes | Effect descriptor | authored semantics |
 | container spacing / union | continuous grouping and union evaluation | EffectContainer and explicit union field | smooth-min approximation, no native merger law |
 | matched/materialize/identity transitions | yes | Effect descriptor matched / materialize / identity | interpolation, no native timing proof |
-| glass / prominent button | yes | style constructors | authored tint |
+| glass / prominent button | yes, explicit Glass overload | style constructors | authored tint and event response |
 | AppKit view lifecycle, native content interaction, environmental accessibility | host integration required | host integration required | not a full AppKit replacement |
 | exact dynamic compositor, EDR / ColorSync | not established | not established | Oracle obligations |
 
@@ -29,3 +29,5 @@ The optional explicit `blurContext` carries the native mip helper dimensions, se
 The explicit `projection: "air-background"` route (Rust `Glass::air_background_surface`) implements the finite static, untinted no-bleed LPH face and clamp stages, with no authored rim or interaction contribution. It consumes premultiplied working-space RGBA and uses the exact retained half epsilon 0x068E. The original presentation profile remains distinct; the foreground and final display stages are not claimed as recovered. The full AIR graph is pinned by its original blob identity, and low-alpha and signed color controls verify the continuous algebra independently across Rust, JS and WebGPU.
 
 The explicit standalone output-stage API is deliberately separate from the presentation shader. It evaluates signed extended-sRGB, the retained ColorSync curve/matrix parameters and five fixed-target encodings. The fixed encoding candidate matches 297 of 300 retained rows; the three remaining sRGB XR rows differ by one code. This is finite output-stage evidence, not runtime Q closure. See [output contract](OUTPUT_COLOR.md).
+
+The public SDK value probe separately validates five default-shape path-element comparisons and 17 equality controls. The explicit native-default descriptor is a capsule counterpart; nil tint is a no-op. The existing browser constructor default is unchanged. These public-value controls do not prove the private dynamic renderer or arbitrary SwiftUI Shape behavior.
