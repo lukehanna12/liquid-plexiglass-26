@@ -377,6 +377,100 @@
       "scope": "Single rounded-rectangle helper preceding group smoothing and raster map encoding.",
       "normal": false,
       "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "dashersw/liquid-glass-js",
+      "revision": "78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a",
+      "path": "button.js",
+      "blob": "d30d5734b78d79949b42eae3e56d3c031f14864e",
+      "lines": [
+        224,
+        231
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Centered logical coordinates; shape and mask distance",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "archisvaze/liquid-glass",
+      "revision": "dd9e4acdbd614fa4335e51da0540f3b5e5811296",
+      "path": "webgl.html",
+      "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132",
+      "lines": [
+        228,
+        231
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Rounded rectangle field, not finite-difference normal",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "CruxGarden/plasma-ui",
+      "revision": "8a93bee4780eba47eefcb5d9725ffe782d8421f6",
+      "path": "src/shaders.ts",
+      "blob": "3578a9e5c5743265889e924fe4bff9d8bf08366e",
+      "lines": [
+        34,
+        42
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "optical-field",
+      "scope": "Equal-radius specialization; distance only",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "WXperia/liquid-glass-vue",
+      "revision": "650931807a5ae74c6ddf397f3f5191db4f5756a6",
+      "path": "src/lib/workers/shader-worker.ts",
+      "blob": "1d2b5307a697cb20e78d1052886353ca55e168a8",
+      "lines": [
+        10,
+        24
+      ],
+      "operator": "circular-rounded-rectangle-distance",
+      "stage": "helper",
+      "scope": "Normalized texture generator helper with half extents",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "leefanv/liqui-design",
+      "revision": "27fea1b66069fcb8dcce133486c6fe5f49744db9",
+      "path": "packages/glass/src/LiquiGlass.tsx",
+      "blob": "03062617150bdbee12f42c09d452188e5da03ab3",
+      "lines": [
+        193,
+        240
+      ],
+      "operator": "squircle-first-order-distance",
+      "stage": "optical-field",
+      "scope": "Explicit non-round branch; matched effective radius, no CSS inflation",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+    },
+    {
+      "repository": "iyinchao/liquid-glass-studio",
+      "revision": "36e8ef2e512886605c488ad760f1899b909b64ee",
+      "path": "src/shaders/lib/sdf.glsl",
+      "blob": "b20364c193b54441ca2fb63c0c082e4ed3c30dde",
+      "lines": [
+        11,
+        118
+      ],
+      "operator": "cubic-transition-distance",
+      "stage": "optical-field",
+      "scope": "Explicit smoothing=1; bounded source search, no fit to native evidence",
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "support": [
+        {
+          "path": "src/utils/smoothShapeUtils.ts",
+          "blob": "12028556c5386d0face01d87a5dc6ab8252a71a2",
+          "lines": [
+            12,
+            39
+          ]
+        }
+      ]
     }
   ]
 }

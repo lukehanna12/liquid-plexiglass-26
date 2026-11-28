@@ -1,2 +1,30 @@
-import http from "node:http";import {readFile} from "node:fs/promises";import path from "node:path";import {fileURLToPath} from "node:url";const root=path.resolve(fileURLToPath(new URL("..",import.meta.url)));const types={".mjs":"text/javascript",".js":"text/javascript",".wgsl":"text/plain",".html":"text/html",".json":"application/json"};
-http.createServer(async(req,res)=>{try{const u=new URL(req.url,"http://localhost"),p=path.resolve(root,"."+decodeURIComponent(u.pathname==="/"?"/demo/index.html":u.pathname));if(!p.startsWith(root+path.sep))throw Error();const b=await readFile(p);res.writeHead(200,{"Content-Type":types[path.extname(p)]??"application/octet-stream","X-Content-Type-Options":"nosniff"});res.end(b);}catch{res.writeHead(404);res.end("Not found");}}).listen(3000,"127.0.0.1",()=>console.log("http://127.0.0.1:3000"));
+import http from "node:http";
+import {readFile,realpath} from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+
+const root=await realpath(fileURLToPath(new URL("..",import.meta.url)));
+const types={".mjs":"text/javascript",".js":"text/javascript",".wgsl":"text/plain",".html":"text/html",".json":"application/json",".png":"image/png",".rgba":"application/octet-stream",".css":"text/css"};
+export async function startServer(port=0){
+ const server=http.createServer(async(req,res)=>{
+  try{
+   if(req.method!=="GET"&&req.method!=="HEAD"){res.writeHead(405,{Allow:"GET, HEAD"});res.end();return;}
+   const pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+   const local=pathname==="/"?"/demo/index.html":pathname;
+   if(!["/web/","/demo/","/benchmark-output/capture/"].some(p=>local.startsWith(p)))throw Error("Restricted path");
+   const resolved=await realpath(path.resolve(root,"."+local));
+   const relative=path.relative(root,resolved).split(path.sep).join("/");
+   if(!["web/","demo/","benchmark-output/capture/"].some(p=>relative.startsWith(p))||relative.split("/").some(p=>p.startsWith(".")))throw Error("Restricted path");
+   const type=types[path.extname(resolved)];
+   if(!type)throw Error("Unsupported asset");
+   const data=await readFile(resolved);
+   res.writeHead(200,{"Content-Type":type,"X-Content-Type-Options":"nosniff","Cache-Control":"no-store"});
+   res.end(req.method==="HEAD"?undefined:data);
+  }catch{res.writeHead(404);res.end("Not found");}
+ });
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(port,"127.0.0.1",resolve);});
+ return {url:"http://127.0.0.1:"+server.address().port,close:()=>new Promise((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeAllConnections();})};
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const server=await startServer(3000);console.log(server.url);
+}

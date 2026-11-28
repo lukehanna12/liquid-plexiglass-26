@@ -54,28 +54,44 @@ export function axisTerms(n,lo,hi){
  return result;
 }
 export class ContinuousScene{
+ #rgba; #prefix;
  constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={}){
-  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||rgba.length!==width*height*4||!Array.from(rgba).every(Number.isFinite)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
-  this.width=width;this.height=height;this.origin=origin.slice();this.step=step.slice();this.rgba=Float64Array.from(rgba);
+  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>16_777_216||!rgba||rgba.length!==width*height*4||!Array.from(rgba).every(Number.isFinite)||!Array.isArray(origin)||!Array.isArray(step)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
+  this.width=width;this.height=height;this.origin=Object.freeze(origin.slice());this.step=Object.freeze(step.slice());this.#rgba=Float64Array.from(rgba);
   // Node-value summed-area table; geometry/footprint coordinates are independent of source storage.
-  const stride=width+1;this.prefix=new Float64Array(stride*(height+1)*4);
+  const stride=width+1;this.#prefix=new Float64Array(stride*(height+1)*4);
   for(let y=0;y<height;y++){
    const sum=[0,0,0,0];
    for(let x=0;x<width;x++)for(let c=0;c<4;c++){
-    sum[c]+=rgba[(y*width+x)*4+c];
-    this.prefix[((y+1)*stride+x+1)*4+c]=sum[c]+this.prefix[(y*stride+x+1)*4+c];
+    sum[c]+=this.#rgba[(y*width+x)*4+c];
+    this.#prefix[((y+1)*stride+x+1)*4+c]=sum[c]+this.#prefix[(y*stride+x+1)*4+c];
    }
   }
+  Object.freeze(this);
  }
+ // Source snapshots are immutable; callers receive defensive copies. No GPU/CPU divergence from mutations.
+ get rgba(){return this.#rgba.slice();}
  rect(a,b,c,d,k){
   // Inclusive node rectangle. Use direct fetch for small support to reduce cancellation.
-  if((b-a+1)*(d-c+1)<=16){let z=0;for(let y=c;y<=d;y++)for(let x=a;x<=b;x++)z+=this.rgba[(y*this.width+x)*4+k];return z;}
-  const p=(x,y)=>this.prefix[(y*(this.width+1)+x)*4+k];
+  if((b-a+1)*(d-c+1)<=16){let z=0;for(let y=c;y<=d;y++)for(let x=a;x<=b;x++)z+=this.#rgba[(y*this.width+x)*4+k];return z;}
+  const p=(x,y)=>this.#prefix[(y*(this.width+1)+x)*4+k];
   return p(b+1,d+1)-p(a,d+1)-p(b+1,c)+p(a,c);
  }
  box(x,y,rx=0,ry=rx){
   if(![x,y,rx,ry].every(Number.isFinite)||rx<0||ry<0)throw new RangeError("Invalid box");
   const X=(x-this.origin[0])/this.step[0],Y=(y-this.origin[1])/this.step[1],a=rx/this.step[0],b=ry/this.step[1];
+  if(![X,Y,a,b].every(Number.isFinite))throw new RangeError("Source lattice coordinates overflow");
+  // Point reconstruction is the zero-footprint case of the same hat integral.
+  // Constant-size support avoids constructing sparse ranges for every diamond tap.
+  if(a===0&&b===0){
+   const u=clamp(X,0,this.width-1),v=clamp(Y,0,this.height-1);
+   const i=Math.floor(u),j=Math.min(i+1,this.width-1),k=Math.floor(v),l=Math.min(k+1,this.height-1);
+   const tx=u-i,ty=v-k,out=[0,0,0,0];
+   const aa=(k*this.width+i)*4,bb=(l*this.width+i)*4,cc=(k*this.width+j)*4,dd=(l*this.width+j)*4;
+   const w00=(1-tx)*(1-ty),w01=(1-tx)*ty,w10=tx*(1-ty),w11=tx*ty;
+   for(let c=0;c<4;c++)out[c]=w00*this.#rgba[aa+c]+w01*this.#rgba[bb+c]+w10*this.#rgba[cc+c]+w11*this.#rgba[dd+c];
+   return out;
+  }
   const xs=axisTerms(this.width,X-a,X+a),ys=axisTerms(this.height,Y-b,Y+b),out=[0,0,0,0];
   for(const [i,j,wx] of xs)for(const [k,l,wy] of ys)for(let c=0;c<4;c++)out[c]+=wx*wy*this.rect(i,j,k,l,c);
   return out;

@@ -1,6 +1,7 @@
 // Owned GPU query and tile evaluation. The production renderer never imports this module.
 import {mode4Field,mode5Field} from "./native-field.mjs";
 import {roundedBoxField,refractionEnvelope} from "./reference.mjs";
+import {validateViewport} from "./precision.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {diamond} from "./native-diamond.mjs";
 import {airLPHBackground} from "./air-material.mjs";
@@ -46,45 +47,57 @@ export function packPrefix(width,height,source){
  return out;
 }
 export async function createEvaluator(scene,{path=null,integrator="prefix",kernel="box"}={}){
- if(!["box","diamond"].includes(kernel))throw new RangeError("Invalid kernel");
+ if(!["box","diamond"].includes(kernel)||!["prefix","direct"].includes(integrator))throw new RangeError("Invalid kernel");
  if(!(scene instanceof ContinuousScene))throw new TypeError("Fixed source required");
- const adapter=await navigator.gpu?.requestAdapter({powerPreference:"high-performance"});
+ const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new Error("No WebGPU adapter");
  const device=await adapter.requestDevice();
- const chunks=await Promise.all(["./vector-path.wgsl","./continuous.wgsl"].map(async name=>await(await fetch(new URL(name,import.meta.url))).text()));
+ const owned=[],errors=[];let disposed=false,lost=false;
+ const onError=e=>errors.push(e.error?.message??"Uncaptured GPU error");
+ device.addEventListener("uncapturederror",onError);
+ device.lost.then(info=>{lost=true;if(!disposed)errors.push(info.message||"Device lost");});
+ const alive=()=>{if(disposed)throw Error("Evaluator disposed");if(lost||errors.length)throw Error(errors.join("; ")||"Device lost");};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);for(const b of owned)b.destroy();device.destroy();}};
+ try{
+ const chunks=await Promise.all(["./vector-path.wgsl","./continuous.wgsl"].map(async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error("Shader unavailable: "+name);return r.text();}));
  const shader=device.createShaderModule({code:chunks.join("\n")});
- const info=await shader.getCompilationInfo();const errors=info.messages.filter(x=>x.type==="error");
- if(errors.length)throw new Error(errors.map(e=>e.lineNum+":"+e.linePos+" "+e.message).join("\n"));
+ const info=await shader.getCompilationInfo();const compilationErrors=info.messages.filter(x=>x.type==="error");
+ if(compilationErrors.length)throw new Error(compilationErrors.map(e=>e.lineNum+":"+e.linePos+" "+e.message).join("\n"));
  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module:shader,entryPoint:"main"}});
- const make=(data,usage)=>{const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();return buffer;};
+ const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError("GPU buffer limit");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});if(track)owned.push(buffer);new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();return buffer;};
  if(!["prefix","direct"].includes(integrator))throw new RangeError("Invalid integrator");
  const source=Float32Array.from(scene.rgba),prefixBytes=(scene.width+1)*(scene.height+1)*32;
- if(integrator==="prefix"&&prefixBytes>device.limits.maxStorageBufferBindingSize){device.destroy();throw new RangeError("Prefix source exceeds experimental GPU binding budget");}
+ const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
+ if(source.byteLength>limit||integrator==="prefix"&&prefixBytes>limit||!source.every(Number.isFinite)||!Float32Array.from(scene.step).every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Source exceeds GPU binding or f32 domain");
  const src=make(source,GPUBufferUsage.STORAGE);
  const prefix=make(integrator==="prefix"?packPrefix(scene.width,scene.height,source):new Float32Array(4),GPUBufferUsage.STORAGE);
  const meta=make(Float32Array.from([scene.width,scene.height,0,0,...scene.step,integrator==="prefix"?1:0,kernel==="diamond"?1:0]),GPUBufferUsage.UNIFORM);
  const vector=make(path?.curves??new Float32Array(12),GPUBufferUsage.STORAGE);
- let disposed=false;
+ alive();
  return {adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,device:adapter.info.device,description:adapter.info.description,isFallbackAdapter:adapter.info.isFallbackAdapter},
  async evaluate(rows){
-  if(disposed||!rows.length||rows.length>65536||rows.some(x=>x.length!==LANES))throw new RangeError("Invalid query batch");
+  alive();if(!Array.isArray(rows)||!rows.length||rows.length>65536||rows.some(x=>x?.length!==LANES||!x.every(Number.isFinite)))throw new RangeError("Invalid query batch");
   const data=new Float32Array(rows.length*LANES);rows.forEach((a,i)=>{data.set(a,i*LANES);if(kernel==="diamond")data.set(stagePitch(a),i*LANES+14);const [x,y]=a.logical?.source??[a[12],a[13]];const gx=(x-scene.origin[0])/scene.step[0],gy=(y-scene.origin[1])/scene.step[1];
    const ix=Math.floor(gx),iy=Math.floor(gy);
    if(![ix,iy].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1048576))throw new RangeError("Source cell outside experimental transport range");
    data[i*LANES+12]=gx-ix;data[i*LANES+13]=gy-iy;data[i*LANES+52]=ix;data[i*LANES+53]=iy;if(a[5]===7){if(!path)throw new RangeError("Vector query requires prepared path");const [px,py]=a.logical?.geometry??a;data.set([(px-path.origin[0])/path.scale,(py-path.origin[1])/path.scale,path.normalizedTolerance,path.scale],i*LANES+48);}});
-  const input=make(data,GPUBufferUsage.STORAGE),size=rows.length*OUTPUT*4;
-  const out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC}),read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
+  if(!data.every(Number.isFinite)||data.byteLength>limit)throw RangeError("Query batch exceeds GPU binding or f32 domain");
+  let input,out,read;const size=rows.length*OUTPUT*4;
   try{
+   input=make(data,GPUBufferUsage.STORAGE,false);
+   out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});
+   read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
    const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[input,src,meta,out,vector,prefix].map((buffer,binding)=>({binding,resource:{buffer}}))});
    const encoder=device.createCommandEncoder(),pass=encoder.beginComputePass();pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(Math.ceil(rows.length/64));pass.end();encoder.copyBufferToBuffer(out,0,read,0,size);device.queue.submit([encoder.finish()]);
-   await read.mapAsync(GPUMapMode.READ);const values=new Float32Array(read.getMappedRange()).slice();read.unmap();return values;
-  }finally{input.destroy();out.destroy();read.destroy();}
+   await read.mapAsync(GPUMapMode.READ);const values=new Float32Array(read.getMappedRange()).slice();read.unmap();alive();if(!values.every(Number.isFinite))throw Error("Nonfinite GPU result");return values;
+  }finally{input?.destroy();out?.destroy();read?.destroy();}
  },
- dispose(){if(!disposed){disposed=true;src.destroy();meta.destroy();vector.destroy();prefix.destroy();device.destroy();}}
+ dispose
  };
+ }catch(e){dispose();throw e;}
 }
 export async function renderTile(evaluator,{width,height,origin=[0,0],density=1,magnification=1,samples=4,makeQuery}){
- if(![width,height,samples].every(x=>Number.isInteger(x)&&x>0)||samples>16||!(density>0&&magnification>0)||!Number.isFinite(density*magnification))throw new RangeError("Invalid tile");
+ validateViewport({width,height,origin,density,magnification,samples});if(typeof makeQuery!=="function")throw TypeError("Query factory required");
  const out=new Float32Array(width*height*4),rate=density*magnification;
  const spp=samples*samples;
  let rows=[],indices=[];

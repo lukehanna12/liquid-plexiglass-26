@@ -133,6 +133,9 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
   if(!Array.isArray(c)||!c.length)throw new RangeError("Empty contour");c.forEach(segment);
   for(let i=0;i<c.length;i++)if(dist(c[i].at(-1),c[(i+1)%c.length][0])!==0)throw new RangeError("Unclosed path");
  }
+ // A prepared path is a stable CPU/GPU snapshot. Freeze copied controls
+ // rather than letting external mutations alter one backend only.
+ contours=Object.freeze(contours.map(c=>Object.freeze(c.map(s=>Object.freeze(s.map(p=>Object.freeze(p.slice())))))));
  const active=[];
  for(let i=0;i<contours.length;i++){
   const c=contours[i];let winding=0;
@@ -160,5 +163,6 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
  }
  if(!rows.length||rows.length>1024*12)throw new RangeError("Path segment budget exceeded");
  const normalizedTolerance=tolerance/scale;
- return {origin,scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5,curves:Float32Array.from(rows),contours,fillRule};
+ const transport=Float32Array.from(rows);
+ return Object.freeze({origin:Object.freeze(origin),scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5,get curves(){return transport.slice();},contours,fillRule});
 }

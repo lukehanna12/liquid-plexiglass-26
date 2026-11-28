@@ -16,7 +16,7 @@ test("nonfinite operator measurements cannot be silently ranked",()=>{
 test("stronger competing analytic models retain distinct operator arithmetic",async()=>{
  const {OPERATORS}=await import("../benchmarks/operators.mjs");const {measureNormal}=await import("../scripts/operator-bench.mjs");
  const reports=Object.values(OPERATORS).map(op=>measure((...a)=>op(...a).distance));
- assert.equal(reports.length,4);assert.ok(new Set(reports.map(r=>r.normalizedRmse)).size===4);
+ assert.equal(reports.length,6);assert.ok(new Set(reports.map(r=>r.normalizedRmse)).size===6);
  const robin=reports[2];assert.ok(robin.normalizedRmse<reports[0].normalizedRmse);
  assert.ok(measureNormal(OPERATORS["air-mode4-half-normalized"]).rmsRadians<1e-12);
 });

@@ -25,6 +25,9 @@ jobs:
       - run: node scripts/air-parity.mjs
       - run: node scripts/mip-parity.mjs
       - run: node scripts/vector-parity.mjs
+      - run: node scripts/public-parity.mjs
+      - run: cargo fmt --all --check
+      - run: npm pack --dry-run --json
       - run: python3 -m py_compile native/qualify.py
       - run: cargo build --release
 

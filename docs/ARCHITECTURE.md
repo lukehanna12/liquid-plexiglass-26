@@ -11,10 +11,10 @@ Logical geometry includes native modes 4/5, a Euclidean round/capsule extension,
 | regular / clear / identity | Glass | public::Glass | finite material evidence plus projection |
 | tint / interactive / appearance | yes | yes | authored lighting, no native dynamic proof |
 | rectangles / capsules / circles / asymmetric corners | yes | yes | finite modes + analytic shapes |
-| arbitrary vector contours | CPU/GPU Bézier | adaptive even-odd curve field | simple disjoint or nested outlines, bounded |
-| effect identity / namespace | yes | application-managed | authored semantics |
-| container spacing / union | continuous grouping and union evaluation | explicit continuous union field | smooth-min approximation, no native merger law |
-| matched/materialize/identity transitions | yes | same-shape matched / materialize / identity | interpolation, no native timing proof |
+| arbitrary vector contours | CPU/GPU Bézier | adaptive even-odd and nonzero curve field | simple disjoint or nested outlines, bounded |
+| effect identity / namespace | yes | Effect descriptor | authored semantics |
+| container spacing / union | continuous grouping and union evaluation | EffectContainer and explicit union field | smooth-min approximation, no native merger law |
+| matched/materialize/identity transitions | yes | Effect descriptor matched / materialize / identity | interpolation, no native timing proof |
 | glass / prominent button | yes | style constructors | authored tint |
 | AppKit view lifecycle, native content interaction, environmental accessibility | host integration required | host integration required | not a full AppKit replacement |
 | exact dynamic compositor, EDR / ColorSync | not established | not established | Oracle obligations |

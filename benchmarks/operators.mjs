@@ -46,9 +46,72 @@ export function hermiteField(x,y,w,h,r){
  const [rho,derivative]=phi>.7853982?polarTransition(sx,phi):polarTransition(sy,1.5707963-phi);
  return {distance:Math.max((l-r*rho)/Math.hypot(1,derivative/rho),edge)};
 }
+// Matched effective radius, explicitly selecting the non-round branch.
+export function squircleField(x,y,w,h,r){
+ const a=Math.abs(x)-w/2+r,b=Math.abs(y)-h/2+r;
+ if(a>0&&b>0){
+  const u=a**3,v=b**3,q=(a*u+b*v)**.25,l=Math.hypot(u,v)||1;
+  return {distance:(q-r)*q**3/l,normal:[Math.sign(x)*u/l,Math.sign(y)*v/l]};
+ }
+ return circularField(x,y,w,h,r);
+}
+// Independent transcription of the cubic/circle transition algorithm, with
+// explicit smoothing=1 and the source's own bounded search iterations.
+function fitCorner(available){
+ const k=a=>{
+  if(a<.0001)return [0,0,0,0];
+  const sn=Math.sin(a),d=2*Math.sin(a/2)**2,c=d/Math.tan(a),b=3*d*d/(2*sn**3);
+  return [b,c,d,3*b+c-sn];
+ };
+ let lo=0,hi=Math.PI/4;if(k(hi)[3]<=available)return k(hi);
+ for(let i=0;i<32;i++){const m=(lo+hi)/2;if(k(m)[3]>available)hi=m;else lo=m;}
+ return k(lo);
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l);};
+const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function cubicCandidate(p,k){
+ const [b,c,d]=k,pos=t=>[b*(6*t-3*t*t)+c*t**3,d*t**3],tan=t=>[6*b*(1-t)+3*c*t*t,3*d*t*t];
+ let lo=0,hi=1,t=0,best=1e30,prev=[0,0];
+ for(let i=0;i<8;i++){
+  const from=i/8,next=pos(from+.125),edge=sub(next,prev),u=clamp(dot(sub(p,prev),edge)/Math.max(dot(edge,edge),1e-12),0,1);
+  const delta=sub(p,prev.map((v,j)=>v+u*edge[j])),dist=dot(delta,delta);
+  if(dist<best){best=dist;t=from+u/8;lo=Math.max(0,from-.125);hi=Math.min(1,from+.25);}
+  prev=next;
+ }
+ for(let i=0;i<10;i++){
+  const off=sub(pos(t),p),v=tan(t),f=dot(off,v);if(f>0)hi=t;else lo=t;
+  const der=dot(v,v)+dot(off,[-6*b+6*c*t,6*d*t]);let next=t-f/Math.max(der,1e-8);
+  if(Math.abs(next-t)<5e-7)break;if(next<=lo||next>=hi||der<=0)next=(lo+hi)/2;t=next;
+ }
+ const off=sub(p,pos(t)),v=tan(t),end=sub(p,[3*b+c,d]);
+ let result=[dot(off,off),dot(off,[v[1],-v[0]])];
+ if(dot(p,p)<result[0])result=[dot(p,p),-p[1]];
+ if(dot(end,end)<result[0])result=[dot(end,end),dot(end,[d,-c])];
+ return result;
+}
+export function cubicTransitionField(x,y,w,h,r){
+ if(r<1e-7)return circularField(x,y,w,h,0);
+ const p=[Math.abs(x)/r,Math.abs(y)/r],half=[w/(2*r),h/(2*r)];
+ const top=fitCorner(Math.max(0,half[0]-1)),side=fitCorner(Math.max(0,half[1]-1));
+ const start=[Math.max(0,half[0]-1-top[3]),Math.max(0,half[1]-1-side[3])];
+ const a=sub(p,[clamp(p[0],0,start[0]),half[1]]),b=sub(p,[half[0],clamp(p[1],0,start[1])]);
+ let near=[dot(a,a),a[1]];const choose=c=>{if(c[0]<near[0])near=c;};choose([dot(b,b),b[0]]);
+ const rad=sub(p,half.map(v=>v-1)),sn=side[2]>0?norm([side[1],side[2]]):[1,0],tn=top[2]>0?norm([top[2],top[1]]):[0,1];
+ let cp=rad.map(v=>v/Math.max(Math.hypot(...rad),1e-7));
+ if(cross(sn,rad)<0)cp=sn;else if(cross(rad,tn)<0)cp=tn;else if(dot(rad,rad)<1e-12)cp=sn;
+ const off=sub(rad,cp);choose([dot(off,off),dot(off,cp)]);
+ for(const [q,k] of [[[p[0]-start[0],half[1]-p[1]],top],[[p[1]-start[1],half[0]-p[0]],side]]){
+  if(k[2]<=0)continue;const extent=[3*k[0]+k[1],k[2]],bo=q.map((v,i)=>Math.max(-v,v-extent[i],0));
+  if(dot(bo,bo)<near[0])choose(cubicCandidate(q,k));
+ }
+ return {distance:Math.sqrt(Math.max(near[0],0))*(near[1]<0?-1:1)*r};
+}
 export const OPERATORS=Object.freeze({
  "circular-rounded-rectangle-distance":circularField,
  "pnorm-rounded-rectangle-distance":pnormField,
  "air-mode4-half-normalized":halfNormalizedField,
- "hermite-polar-rounded-rectangle-distance":hermiteField
+ "hermite-polar-rounded-rectangle-distance":hermiteField,
+ "squircle-first-order-distance":squircleField,
+ "cubic-transition-distance":cubicTransitionField
 });

@@ -1,6 +1,8 @@
 import {query,pointReference,createEvaluator,renderTile} from "./gpu-evaluator.mjs";
 import {precisionPlan,renderCPU} from "./precision.mjs";
-export {precisionPlan} from "./precision.mjs";
+export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
+export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
+export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial,resolveClearFace} from "./dashboard-glass-material.js";
@@ -14,6 +16,17 @@ export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+const materials=new WeakMap();
+const freezeData=value=>{
+ if(value&&typeof value==="object"&&!Object.isFrozen(value)&&!ArrayBuffer.isView(value)){
+  for(const child of Object.values(value))freezeData(child);
+  Object.freeze(value);
+ }
+ return value;
+};
+const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
+ a.glass.isInteractive===b.glass.isInteractive&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
+ a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
 export class Glass {
  constructor({style="regular",tint=[0,0,0,0],interactive=false,scheme="dark"}={}){
   if(!["regular","clear","identity"].includes(style)||!finite(tint)||tint.length!==4||!tint.every(unit)||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
@@ -27,15 +40,16 @@ export class Glass {
  appearance(scheme){return new Glass({style:this.style,tint:this.rgba,interactive:this.isInteractive,scheme});}
 }
 export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",blurContext=null,projection="presentation"}){
- if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string")throw RangeError("Invalid surface");
- if((shape==="path"&&!path)||(path&&(!path.curves||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
+ if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string"||!namespace||union!==null&&(typeof union!=="string"||!union))throw RangeError("Invalid surface");
+ if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.rgba[3]!==0))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
- const context=blurContext===null?null:Object.freeze({...blurContext});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+ const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace,blurContext:context,projection});
 }
 export function material(surface){
+ if(materials.has(surface))return materials.get(surface);
  const {glass,rect}=surface;const [, ,w,h]=rect;
  if(glass.style==="identity")return null;
  const m=glass.style==="regular"?resolveRegularMaterial({width:w,height:h,scheme:glass.scheme}):projectFiniteNativeClearGlass(w,h);
@@ -46,9 +60,11 @@ export function material(surface){
  // finite public offscreen route. The general producer remains open.
  const pitch=Math.max(.125,2**airTextureMipLOD(filter.blurWord,1)/4);
  const rows=m.faceRows??resolveClearFace(glass.scheme);
- return {amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
+ const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
   faceScope:m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
-  scope:SCOPE};
+  scope:SCOPE});
+ if(Object.isFrozen(surface))materials.set(surface,resolved);
+ return resolved;
 }
 export function field(surface,x,y,{tolerance=surface.path?.tolerance}={}){
  const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
@@ -63,9 +79,16 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
  return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.rows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
 }
 export function sample(surface,scene,x,y,state){
+ if(!(scene instanceof ContinuousScene)||![x,y].every(Number.isFinite))throw RangeError("Finite logical point and fixed source required");
  if(surface.glass.style==="identity")return [0,0,0,0];
- const g=surface.path?field(surface,x,y,{tolerance:state?.fieldTolerance}):null;
- const a=pointReference(makeQuery(surface,x,y,state),scene,{kernel:"diamond",field:g,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+ const q=makeQuery(surface,x,y,state);
+ const g=field(surface,x,y,{tolerance:state?.fieldTolerance});
+ if(g.distance>0)return [0,0,0,0];
+ const a=pointReference(q,scene,{kernel:"diamond",field:g,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+}
+export function renderReference(surface,scene,viewport,state){
+ const options={samples:4,...viewport},plan=precisionPlan(surface,scene,options);
+ return renderCPU(surface,scene,options,state,sample,{...plan,route:plan.route==="unsupported"?"unsupported":"cpu"});
 }
 export async function render(surface,scene,viewport,state){
  const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
@@ -81,11 +104,11 @@ export async function render(surface,scene,viewport,state){
 // portable authored behavior, not native morph/merge equations.
 export class GlassEffectContainer {
  constructor({spacing=0}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
- add(surface){if(this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
+ add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
  groups(){
   const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
   const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
-  for(const s of active){const same=g=>g.some(t=>t.namespace===s.namespace&&JSON.stringify(t.glass)===JSON.stringify(s.glass)&&t.projection===s.projection&&JSON.stringify(t.blurContext)===JSON.stringify(s.blurContext)&&((s.union!==null&&s.union===t.union)||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
+  for(const s of active){const same=g=>g.some(t=>t.namespace===s.namespace&&sameMaterial(t,s)&&((s.union!==null&&s.union===t.union)||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
  }
 }
 export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
@@ -95,11 +118,15 @@ export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  if(style==="identity")return {surface:t<1?from:to,opacity:1};
  if(style==="materialize")return {surface:to,opacity:t};
  if(from.id!==to.id||from.namespace!==to.namespace)throw Error("Matched geometry requires matching identity");
+ if(t===0)return {surface:from,opacity:1};
+ if(t===1)return {surface:to,opacity:1};
+ if(from.shape!==to.shape||!sameMaterial(from,to)||from.union!==to.union)throw Error("Matched geometry requires matching shape and material; use a host crossfade or materialize transition");
+ if(from.path!==to.path||from.path&&from.rect.slice(2).some((v,i)=>v!==to.rect[i+2]))throw Error("Vector morph or resizing requires explicit host geometry");
  const mix=(a,b)=>a+(b-a)*t;
  return {surface:glassEffect({...to,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
 }
 export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){return Glass.regular.tint(prominent&&tint[3]===0?[.15,.4,.9,.75]:tint).interactive();}
-export function stepInteraction(value,velocity,target,dt,rate=26){return glassSpring(value,velocity,target,dt,rate);}
+export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,velocity,target,dt,rate].every(Number.isFinite)||rate<=0)throw RangeError("Invalid spring");return glassSpring(value,velocity,target,dt,rate);}
 
 export {createCanvasRenderer} from "./canvas.mjs";
 
@@ -107,21 +134,21 @@ export {createCanvasRenderer} from "./canvas.mjs";
 // At spacing=0 this is the pointwise union field (not exact Euclidean distance in overlap).
 export function unionField(group,x,y,spacing=0,tolerance){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid union");
- let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};
- for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
+ let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};
+ for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
 }
-function groupQuery(group,x,y,spacing,state){
- if(group.some(s=>JSON.stringify(s.glass)!==JSON.stringify(group[0].glass)||s.projection!==group[0].projection||JSON.stringify(s.blurContext)!==JSON.stringify(group[0].blurContext)))throw Error("Union requires matching materials");
- const q=makeQuery(group[0],x,y,state),f=unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
+function groupQuery(group,x,y,spacing,state,computed){
+ if(!Array.isArray(group)||!group.length||group.some(s=>!sameMaterial(s,group[0])||s.glass.style==="identity"))throw Error("Union requires nonidentity matching materials");
+ const q=makeQuery(group[0],x,y,state),f=computed??unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
 }
 export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
- const q=groupQuery(group,x,y,spacing,state),a=pointReference(q,scene,{kernel:"diamond",field:unionField(group,x,y,spacing,state?.fieldTolerance),precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+ const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
  if(!Array.isArray(group)||!group.length)throw RangeError("Invalid union");
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu"});
+ if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
  const gpu=await createEvaluator(scene,{kernel:"diamond"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
 }
