@@ -1,0 +1,23 @@
+# Integration and technical demonstration
+
+## Logical coordinates
+Construct a ContinuousScene from fixed source samples and a logical origin and pitch. Source snapshots are immutable; updateScene replaces the entire source without changing optical geometry or reallocating a compatible renderer. The summed-area integral is allocated only when a large CPU footprint requires it. A GPU direct integrator avoids the corresponding GPU prefix buffer; select it deliberately for large live sources when only diamond sampling is needed.
+
+Use Glass.regular, Glass.clear or Glass.identity and glassEffect to define a surface. A viewport specifies physical output width/height, logical origin, density, magnification and final-pixel sample count. Geometric resizing modifies public bounds; display density and magnification do not. For CPU-only or deterministic execution use renderReference. For WebGPU readback use render; the precision planner routes exhausted f32 coordinate budgets to f64. The finite f64 domain fails closed rather than fabricating precision.
+
+## Live presentation
+Create the canvas renderer once, use draw with the current viewport and pointer state, await idle when verification or synchronized readback is required, and dispose on teardown. A source-size change requires a new renderer. Observe deviceLost and recreate resources after a genuine device loss. Readback is available only for offscreen renderers, after a successful draw; source replacement and resize invalidate the previous frame.
+
+The host supplies the backdrop, content ordering, accessibility and actual UI controls. The library does not capture arbitrary DOM content or substitute for a native AppKit view hierarchy.
+
+## Vector geometry
+prepareVectorPath accepts simple, closed, mutually disjoint or nested line/quadratic/cubic outline contours in surface-centered logical coordinates. The fill rules are nonzero and evenodd. Arbitrary intersecting outlines, elliptical CSS corner radii and ambiguous boundaries are deliberately not silently approximated. The SVG helpers support a documented opaque silhouette subset and bounded arc conversion. Rust Path::render evaluates original controls with a footprint-relative numerical tolerance. For WGSL vector readback the unresolved flag triggers a direct CPU retry; exact or ambiguous boundaries may still fail closed. Smooth unions are an authored host approximation, not a recovered native fusion law.
+
+## Reproducible demonstration
+1. Run npm test, cargo test and npm run check:parity.
+2. Run npm run serve. Open the localhost studio and vary material, appearance, shape and magnification independently.
+3. Compare geometry and material at the same logical point using precisionPlan and sample. Demonstrate the direct f64 final-frame path at deep zoom.
+4. On the target Mac, run native/qualify.py with the pinned Oracle checkout and isolated Playwright browser. Inspect the machine-readable report and the native source witness identities.
+5. Review the competitor report by mathematical operator class, not stars or unsupported-stage penalties.
+
+The most important interview distinction is that continuous geometry and optical evaluation preserve their mathematical model under magnification. That does not increase the information in a fixed raster backdrop, establish arbitrary-precision arithmetic or prove the full proprietary native compositor.

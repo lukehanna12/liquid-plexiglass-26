@@ -66,7 +66,7 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module:shader,entryPoint:"main"}});
  const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError("GPU buffer limit");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});if(track)owned.push(buffer);new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();return buffer;};
  if(!["prefix","direct"].includes(integrator))throw new RangeError("Invalid integrator");
- const source=Float32Array.from(scene.rgba),prefixBytes=(scene.width+1)*(scene.height+1)*32;
+ const source=scene.toFloat32(),prefixBytes=(scene.width+1)*(scene.height+1)*32;
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  if(source.byteLength>limit||integrator==="prefix"&&prefixBytes>limit||!source.every(Number.isFinite)||!Float32Array.from(scene.step).every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Source exceeds GPU binding or f32 domain");
  const src=make(source,GPUBufferUsage.STORAGE);

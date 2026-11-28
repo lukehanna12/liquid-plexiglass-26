@@ -2,11 +2,11 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: research release candidate 0.1.0-rc.2; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: research release candidate 0.1.0-rc.3; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start
 - Node 22+; Rust stable; Python 3.11+.
-- `npm test`, `cargo test`, `node scripts/parity.mjs`, `cargo build --release`
+- `npm test`, `cargo test`, `npm run check:parity`, `cargo build --release`
 - `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
 - Browser CI: `npm install --no-save --package-lock=false playwright@1.56.1`, `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
 - Source census: `python3 scripts/audit-competitors.py`; portable timing: `npm run bench`.
@@ -33,6 +33,10 @@ let surface=Glass::REGULAR.interactive(true).surface([0.,0.,120.,60.],PublicShap
 let rgba=surface.evaluate(&scene,[60.,30.]).unwrap();
 ```
 No runtime Rust dependencies. The low-level API accepts explicit native-mode fields, source sampling, material rows and interaction state. Rust and JavaScript execute independently to make numerical comparisons meaningful.
+
+## Explicit output and vector tools
+
+The low-level library includes signed extended-sRGB transfer, standalone ColorSync parameter evaluation and fixed-format output encoding diagnostics. These are separate from the production presentation path and do not select native runtime display state. See [output contract](docs/OUTPUT_COLOR.md). Rust vector rendering and JavaScript vector/union WebGPU readback evaluate original controls at each final pixel footprint. The [integration guide](docs/INTEGRATION.md) describes source updates, precision and reproducible demonstrations.
 
 ## Evidence and limits
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)

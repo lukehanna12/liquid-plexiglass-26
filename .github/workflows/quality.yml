@@ -26,6 +26,8 @@ jobs:
       - run: node scripts/mip-parity.mjs
       - run: node scripts/vector-parity.mjs
       - run: node scripts/public-parity.mjs
+      - run: node scripts/output-parity.mjs
+      - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check
       - run: npm pack --dry-run --json
       - run: python3 -m py_compile native/qualify.py
@@ -62,6 +64,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
+      - run: node scripts/vector-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

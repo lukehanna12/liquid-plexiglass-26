@@ -48,3 +48,12 @@ test("local studio server does not expose repository or native evidence",async()
   for(const p of ["/.git/config","/evidence/oracle/manifest.json","/web/%2e%2e/.git/config","/Cargo.toml"])assert.equal((await fetch(server.url+p)).status,404);
  }finally{await server.close();}
 });
+
+test("fixed mip native and continuous consumers retain an identical immutable source snapshot",async()=>{
+ const {fixedMipScenes,fixedMipField}=await import("../web/index.mjs");
+ const src=Uint8Array.from({length:4*4*4},(_,i)=>i%4===3?255:i*3%256);
+ const entries=fixedMipScenes(src,4,4,{base:[0,0],limits:[0,0,3,3],baseSize:[4,4],mipSize:[2,2],noBaseMip:false});
+ const f=fixedMipField(entries),before=f.native(1,1,0),c=f.continuous(1,1,0);
+ src.fill(0);entries[0].level.values.fill(0);entries.splice(0,1);
+ assert.deepEqual(f.native(1,1,0),before);assert.deepEqual(f.continuous(1,1,0),c);
+});

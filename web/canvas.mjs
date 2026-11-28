@@ -5,7 +5,7 @@ import {precisionPlan,renderCPU} from "./precision.mjs";
 
 const srgb=x=>{x=Math.max(0,Math.min(1,x));return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;};
 function transport(scene,integrator){
- const source=Float32Array.from(scene.rgba);
+ const source=scene.toFloat32();
  if(!source.every(Number.isFinite))throw RangeError("Source outside f32 transport domain");
  const meta=Float32Array.from([scene.width,scene.height,0,0,...scene.step,integrator==="prefix"?1:0,1]);
  if(!meta.every(Number.isFinite)||meta[4]<=0||meta[5]<=0)throw RangeError("Source lattice outside f32 transport domain");

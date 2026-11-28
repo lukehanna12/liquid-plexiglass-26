@@ -516,6 +516,15 @@ pub struct Viewport {
 }
 impl Viewport {
     pub fn render(&self, surface: &Surface, scene: &Scene) -> Result<Vec<Color>> {
+        self.render_with(surface, scene, |p, _| surface.evaluate(scene, p))
+    }
+    // Shared final-pixel quadrature for independently evaluated logical fields.
+    pub(crate) fn render_with(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        mut sample: impl FnMut(Vec2, f64) -> Result<Color>,
+    ) -> Result<Vec<Color>> {
         let n = self
             .width
             .checked_mul(self.height)
@@ -582,9 +591,13 @@ impl Viewport {
                             self.origin[1]
                                 + (y as f64 + (sy as f64 + 0.5) / self.samples as f64) / rate,
                         ];
-                        let c = surface.evaluate(scene, p)?;
+                        let c = sample(p, pixel / 16.)?;
+                        if !finite(&c) || !(0. ..=1.).contains(&c[3]) {
+                            return Err(Error("invalid output sample"));
+                        }
                         for k in 0..4 {
-                            out[y * self.width + x][k] += c[k] / count
+                            out[y * self.width + x][k] +=
+                                c[k] * if k < 3 { c[3] } else { 1. } / count
                         }
                     }
                 }
@@ -710,3 +723,5 @@ pub mod public;
 pub mod vector;
 
 pub mod air_material;
+
+pub mod output_color;

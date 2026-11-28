@@ -54,26 +54,37 @@ export function axisTerms(n,lo,hi){
  return result;
 }
 export class ContinuousScene{
- #rgba; #prefix;
+ #rgba; #prefix=null;
  constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={}){
-  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>16_777_216||!rgba||rgba.length!==width*height*4||!Array.from(rgba).every(Number.isFinite)||!Array.isArray(origin)||!Array.isArray(step)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
+  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>16_777_216||!rgba||rgba.length!==width*height*4||!Array.isArray(origin)||!Array.isArray(step)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
   this.width=width;this.height=height;this.origin=Object.freeze(origin.slice());this.step=Object.freeze(step.slice());this.#rgba=Float64Array.from(rgba);
-  // Node-value summed-area table; geometry/footprint coordinates are independent of source storage.
-  const stride=width+1;this.#prefix=new Float64Array(stride*(height+1)*4);
-  for(let y=0;y<height;y++){
-   const sum=[0,0,0,0];
-   for(let x=0;x<width;x++)for(let c=0;c<4;c++){
-    sum[c]+=this.#rgba[(y*width+x)*4+c];
-    this.#prefix[((y+1)*stride+x+1)*4+c]=sum[c]+this.#prefix[(y*stride+x+1)*4+c];
-   }
-  }
+  if(!this.#rgba.every(Number.isFinite))throw new RangeError("Nonfinite fixed source");
   Object.freeze(this);
  }
  // Source snapshots are immutable; callers receive defensive copies. No GPU/CPU divergence from mutations.
  get rgba(){return this.#rgba.slice();}
+ // Most optical queries are point samples (diamond taps). Defer the exact
+ // integral prefix until a footprint actually needs it, without changing the
+ // source lattice or reconstructed values.
+ #ensurePrefix(){
+  if(this.#prefix)return;
+  // Node-value summed-area table; geometry/footprint coordinates are independent of source storage.
+  const width=this.width,height=this.height,stride=width+1;
+  const prefix=new Float64Array(stride*(height+1)*4);
+  for(let y=0;y<height;y++){
+   const sum=[0,0,0,0];
+   for(let x=0;x<width;x++)for(let c=0;c<4;c++){
+    sum[c]+=this.#rgba[(y*width+x)*4+c];
+    prefix[((y+1)*stride+x+1)*4+c]=sum[c]+prefix[(y*stride+x+1)*4+c];
+   }
+  }
+  this.#prefix=prefix;
+ }
+ toFloat32(){return Float32Array.from(this.#rgba);}
  rect(a,b,c,d,k){
   // Inclusive node rectangle. Use direct fetch for small support to reduce cancellation.
   if((b-a+1)*(d-c+1)<=16){let z=0;for(let y=c;y<=d;y++)for(let x=a;x<=b;x++)z+=this.#rgba[(y*this.width+x)*4+k];return z;}
+  this.#ensurePrefix();
   const p=(x,y)=>this.#prefix[(y*(this.width+1)+x)*4+k];
   return p(b+1,d+1)-p(a,d+1)-p(b+1,c)+p(a,c);
  }

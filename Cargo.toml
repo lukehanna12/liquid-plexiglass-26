@@ -1,9 +1,9 @@
 [package]
 name = "liquid-plexiglass-26"
-version = "0.1.0-rc.2"
+version = "0.1.0-rc.3"
 edition = "2021"
 publish = false
-include = ["rust/**", "Cargo.toml", "Cargo.lock", "README.md", "docs/**"]
+include = ["/rust/**", "/Cargo.toml", "/Cargo.lock", "/README.md", "/docs/**"]
 description = "Continuous optical material evaluator, target-locked macOS evidence"
 
 [lib]

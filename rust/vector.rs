@@ -254,6 +254,14 @@ impl Path {
         })
     }
     pub fn field(&self, p: Vec2) -> Result<Field> {
+        self.field_with_tolerance(p, self.tolerance)
+    }
+    /// Refine only the numerical curve-solving budget, never the geometry.
+    pub fn field_with_tolerance(&self, p: Vec2, tolerance: f64) -> Result<Field> {
+        if !tolerance.is_finite() || tolerance <= 0. {
+            return Err(Error("invalid curve tolerance"));
+        }
+        let tolerance = tolerance.min(self.tolerance);
         if !finite(&p) {
             return Err(Error("invalid query"));
         }
@@ -265,7 +273,7 @@ impl Path {
                 if !self.active[i] {
                     continue;
                 }
-                let v = nearest(&c, self.tolerance)?;
+                let v = nearest(&c, tolerance)?;
                 if len(v) < len(best) {
                     best = v
                 }
@@ -273,7 +281,7 @@ impl Path {
             }
         }
         let d = len(best);
-        if !d.is_finite() || d <= self.tolerance {
+        if !d.is_finite() || d <= tolerance {
             return Err(Error("unresolved vector boundary"));
         }
         let inside = match self.fill_rule {
@@ -289,6 +297,21 @@ impl Path {
     pub fn sample(&self, surface: &Surface, scene: &Scene, p: Vec2) -> Result<Color> {
         let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
         surface.evaluate_field(scene, p, self.field(local)?)
+    }
+    /// Render directly from original vector controls at each final pixel footprint.
+    pub fn render(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        viewport: &Viewport,
+    ) -> Result<Vec<Color>> {
+        viewport.render_with(surface, scene, |p, budget| {
+            if matches!(surface.material.face, Face::Identity) {
+                return Ok([0.; 4]);
+            }
+            let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
+            surface.evaluate_field(scene, p, self.field_with_tolerance(local, budget)?)
+        })
     }
 }
 #[cfg(test)]
@@ -320,5 +343,44 @@ mod tests {
                 normal: [1., 0.]
             }
         );
+    }
+}
+
+#[cfg(test)]
+mod render_tests {
+    use super::*;
+    #[test]
+    fn final_vector_render_preserves_original_controls_at_deep_zoom() {
+        let path = Path::new(
+            vec![vec![
+                vec![[-10., -10.], [10., -10.]],
+                vec![[10., -10.], [10., 10.]],
+                vec![[10., 10.], [-10., 10.]],
+                vec![[-10., 10.], [-10., -10.]],
+            ]],
+            0.001,
+        )
+        .unwrap();
+        let scene = Scene::new(1, 1, vec![[0.2, 0.4, 0.6, 1.]], [0., 0.], [1., 1.]).unwrap();
+        let surface = public::Glass::CLEAR
+            .surface(
+                [0., 0., 40., 40.],
+                public::PublicShape::Rectangle,
+                Interaction::default(),
+            )
+            .unwrap();
+        let p = [25., 24.];
+        let expected = path.sample(&surface, &scene, p).unwrap();
+        for m in [1., 2., 100., 1e6] {
+            let v = Viewport {
+                width: 1,
+                height: 1,
+                origin: p.map(|x| x - 0.5 / m),
+                density: 1.,
+                magnification: m,
+                samples: 1,
+            };
+            assert_eq!(path.render(&surface, &scene, &v).unwrap()[0], expected);
+        }
     }
 }

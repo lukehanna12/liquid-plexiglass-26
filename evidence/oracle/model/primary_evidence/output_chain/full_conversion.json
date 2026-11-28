@@ -1,0 +1,158 @@
+{
+  "schema": "liquid-plexiglass-colorsync-full-conversion-v1",
+  "source_sha256": "e1f4fe023268965ac02822884b65c3b85fe8f17feb77fd3d05e36dd977a6df5f",
+  "stage_count": 7,
+  "profile_sequence": {
+    "count": 2,
+    "canonical_sha256": "12e73c0791d9db03b26e3b11b05bcd1f8a55de2f2d4e83bd3e3ba6d89d40954c",
+    "transforms": [
+      {
+        "tag": "DeviceToPCS",
+        "rendering_intent": "Relative",
+        "black_point_compensation": false,
+        "profile_sha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+      },
+      {
+        "tag": "PCSToDevice",
+        "rendering_intent": "Relative",
+        "black_point_compensation": false,
+        "profile_sha256": "47c55eb1baccbb8d8fd3b1a868dae4406af7100fc42c2b1790c468cf2e9ec0fd"
+      }
+    ]
+  },
+  "code_fragment": {
+    "type": "FullConversion",
+    "canonical_sha256": "bc8eb5db3b90307af129326f0a103f083b16e6232fefe662dff6f8f688702a3c",
+    "canonical_bytes": 5337
+  },
+  "stages": [
+    {
+      "kind": "curve",
+      "channel": 0,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 1,
+      "param_curve": [
+        2.4000000953674316,
+        0.9478672742843628,
+        0.05213269963860512,
+        0.07739938050508499,
+        0.040449999272823334,
+        0,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    },
+    {
+      "kind": "curve",
+      "channel": 1,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 1,
+      "param_curve": [
+        2.4000000953674316,
+        0.9478672742843628,
+        0.05213269963860512,
+        0.07739938050508499,
+        0.040449999272823334,
+        0,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    },
+    {
+      "kind": "curve",
+      "channel": 2,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 1,
+      "param_curve": [
+        2.4000000953674316,
+        0.9478672742843628,
+        0.05213269963860512,
+        0.07739938050508499,
+        0.040449999272823334,
+        0,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    },
+    {
+      "kind": "matrix",
+      "one_channel_active": false,
+      "one_channel_input": false,
+      "matrix": [
+        [
+          0.8224260807037354,
+          0.17755700647830963,
+          0.000016891721315914765,
+          0
+        ],
+        [
+          0.0332198292016983,
+          0.9667982459068298,
+          -0.00001806962609407492,
+          0
+        ],
+        [
+          0.01707417704164982,
+          0.07237478345632553,
+          0.9105510711669922,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": "curve",
+      "channel": 0,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 4,
+      "param_curve": [
+        0.4166666567325592,
+        1.1371190547943115,
+        0,
+        12.920000076293945,
+        0.003130804980173707,
+        -0.054999999701976776,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    },
+    {
+      "kind": "curve",
+      "channel": 1,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 4,
+      "param_curve": [
+        0.4166666567325592,
+        1.1371190547943115,
+        0,
+        12.920000076293945,
+        0.003130804980173707,
+        -0.054999999701976776,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    },
+    {
+      "kind": "curve",
+      "channel": 2,
+      "channels": 3,
+      "signed_reflection": true,
+      "gamma_id": 4,
+      "param_curve": [
+        0.4166666567325592,
+        1.1371190547943115,
+        0,
+        12.920000076293945,
+        0.003130804980173707,
+        -0.054999999701976776,
+        0
+      ],
+      "pure_gamma_original_trc": false
+    }
+  ],
+  "scope": "Normalized exact numerical stage parameters only; provider object descriptions, memory addresses and filesystem URLs are intentionally excluded."
+}

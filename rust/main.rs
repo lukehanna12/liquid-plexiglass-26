@@ -137,7 +137,68 @@ fn public_effects() {
         println!("{:.17} {:.17} {:.17} {:.17}", c[0], c[1], c[2], c[3]);
     }
 }
+fn output_contract() {
+    use liquid_plexiglass_26::{
+        air_material::{self, Composite},
+        output_color::{self, Format},
+    };
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|s| s.parse().unwrap())
+            .collect();
+        match v[0] as usize {
+            0..=4 => {
+                let f = [
+                    Format::Rgba16Float,
+                    Format::Bgra8Unorm,
+                    Format::Bgra8UnormSrgb,
+                    Format::Bgra10Xr,
+                    Format::Bgra10XrSrgb,
+                ][v[0] as usize];
+                let b = output_color::encode_fixed_output(v[1..5].try_into().unwrap(), f).unwrap();
+                println!(
+                    "{}",
+                    b.iter().map(|x| format!("{:02x}", x)).collect::<String>()
+                );
+            }
+            5 => {
+                let c = output_color::standalone_display_conversion(v[1..5].try_into().unwrap())
+                    .unwrap();
+                println!("{:.17} {:.17} {:.17} {:.17}", c[0], c[1], c[2], c[3]);
+            }
+            6 => {
+                let c = air_material::composite(
+                    v[1..5].try_into().unwrap(),
+                    v[5..9].try_into().unwrap(),
+                    v[9],
+                    Composite {
+                        distance: v[10],
+                        holding_opacity: v[11],
+                        holding_start: v[12],
+                        holding_end: v[13],
+                        holding_white: v[14],
+                        clamp_limit: v[15],
+                        preserve_hue: v[16] != 0.,
+                        edr: v[17],
+                    },
+                )
+                .unwrap();
+                println!("{:.17} {:.17} {:.17} {:.17}", c[0], c[1], c[2], c[3]);
+            }
+            _ => panic!("output contract"),
+        }
+    }
+}
 fn main() {
+    if std::env::args().any(|x| x == "--output-contract") {
+        output_contract();
+        return;
+    }
     if std::env::args().any(|x| x == "--public-effects") {
         public_effects();
         return;

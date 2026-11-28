@@ -29,6 +29,7 @@ export function airLPHComposite(shadow,face,coverage,{distance=0,holdingOpacity=
   else for(let k=0;k<3;k++)rgb[k]=clamp(rgb[k],-.75,clampLimit);
   m=[...rgb.map(v=>v*alpha),alpha];
  }
- return [...m.slice(0,3).map(v=>v*edr),m[3]];
+ const result=[...m.slice(0,3).map(v=>v*edr),m[3]];
+ if(!result.every(Number.isFinite))throw RangeError("Nonfinite AIR composite");return result;
 }
 export function airLPHBackground(sample,rows){return airLPHComposite([0,0,0,0],airLPHFace(sample,rows),1,{clampLimit:1});}
