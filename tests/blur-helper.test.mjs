@@ -15,5 +15,5 @@ test("native capture expansion uses explicit other radius and aligned bounds",()
  assert.equal(nativeBlurCaller(c).selectedSurfaceScale,.25);assert.equal(nativeBlurCaller({...c,globalMipGate:1}).selectedSurfaceScale,.5);
  // Native Float32 log2 can round a below-threshold product to the power.
  const m=nativeMipSelection(4096,4096,value(0x409fffff),20);
- assert.equal(m.level,3);
+ assert.equal(m.level,3);assert.equal(m.product,value(0x40ffffff));
 });

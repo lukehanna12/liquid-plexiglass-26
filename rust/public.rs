@@ -108,10 +108,7 @@ pub fn native_mip_capture_bounds(
     other: f32,
     bounds: [i32; 4],
 ) -> Result<MipCaptureBounds> {
-    if bounds.iter().any(|v| v.unsigned_abs() > 10_000_000)
-        || bounds[2] < 0
-        || bounds[3] < 0
-    {
+    if bounds.iter().any(|v| v.unsigned_abs() > 10_000_000) || bounds[2] < 0 || bounds[3] < 0 {
         return Err(Error("invalid finite capture bounds"));
     }
     let mip = native_mip_selection(width, height, radius, other)?;
@@ -134,8 +131,7 @@ pub fn native_mip_capture_bounds(
     let ey = (oy / a + sh / a).ceil();
     Ok(MipCaptureBounds {
         mip,
-        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a]
-            .map(|v| v as i32),
+        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a].map(|v| v as i32),
     })
 }
 
@@ -161,7 +157,10 @@ pub fn native_blur_caller(c: BlurCaller) -> Result<BlurCallerResult> {
     native_blur_caller_with_gate(c, 0)
 }
 
-pub fn native_blur_caller_with_gate(c: BlurCaller, global_mip_gate: u8) -> Result<BlurCallerResult> {
+pub fn native_blur_caller_with_gate(
+    c: BlurCaller,
+    global_mip_gate: u8,
+) -> Result<BlurCallerResult> {
     if !finite(&[c.radius, c.other_radius, c.capture_scale, c.transform_scale])
         || c.radius < 0.
         || c.other_radius < 0.
@@ -181,7 +180,12 @@ pub fn native_blur_caller_with_gate(c: BlurCaller, global_mip_gate: u8) -> Resul
         other_operand,
     )?;
     mip.surface_flags = native_mip_surface_flags(mip.level, global_mip_gate);
-    let selected_surface_scale = c.capture_scale * if mip.surface_flags & 128 != 0 { 0.5 } else { 1. };
+    let selected_surface_scale = c.capture_scale
+        * if mip.surface_flags & 128 != 0 {
+            0.5
+        } else {
+            1.
+        };
     let blur_word =
         c.radius as f32 * (((c.transform_scale * selected_surface_scale) as f32) * 1.6f32);
     if !blur_word.is_finite() {

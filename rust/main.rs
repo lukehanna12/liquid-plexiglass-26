@@ -414,7 +414,10 @@ fn blur_helper_contract() {
             m.available,
             m.alignment,
             m.log_level,
-            x, y, w, h,
+            x,
+            y,
+            w,
+            h,
             native_mip_surface_flags(m.level, v[8] as u8)
         );
     }
