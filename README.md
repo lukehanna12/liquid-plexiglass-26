@@ -71,3 +71,5 @@ The private Oracle is not a universal native renderer. Do not infer global exact
 After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
 
 The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, odd half mip hashes, and independent fractional-mip native controls. It is an explicit compatibility path, not the continuous logical optical field.
+
+The explicit native blur helper now supports the zero-radius/secondary operand branch and distinguishes the alignment cap from the reported mip count. See [native blur helper](docs/BLUR_HELPER.md).

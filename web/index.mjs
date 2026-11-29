@@ -13,7 +13,7 @@ export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
 export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
-export {nativeBlurCaller} from "./public-scalars.mjs";
+export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags} from "./public-scalars.mjs";
 export {nativeStaticTintGraph} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
@@ -61,7 +61,7 @@ export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangl
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
- const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+ const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,blurContext:context,projection});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.

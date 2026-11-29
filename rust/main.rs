@@ -385,7 +385,45 @@ fn half_sampler_contract() {
         }
     }
 }
+fn blur_helper_contract() {
+    use liquid_plexiglass_26::public::{native_mip_capture_bounds, native_mip_surface_flags};
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|x| x.parse().unwrap())
+            .collect();
+        let out = native_mip_capture_bounds(
+            v[0] as u32,
+            v[1] as u32,
+            v[2] as f32,
+            v[3] as f32,
+            [v[4] as i32, v[5] as i32, v[6] as i32, v[7] as i32],
+        )
+        .unwrap();
+        let m = out.mip;
+        let [x, y, w, h] = out.padded_bounds;
+        println!(
+            "{} {} {} {} {} {} {} {} {} {} {}",
+            m.product.to_bits(),
+            m.other_product.to_bits(),
+            m.level,
+            m.available,
+            m.alignment,
+            m.log_level,
+            x, y, w, h,
+            native_mip_surface_flags(m.level, v[8] as u8)
+        );
+    }
+}
 fn main() {
+    if std::env::args().any(|x| x == "--blur-helper") {
+        blur_helper_contract();
+        return;
+    }
     if std::env::args().any(|x| x == "--half-sampler") {
         half_sampler_contract();
         return;

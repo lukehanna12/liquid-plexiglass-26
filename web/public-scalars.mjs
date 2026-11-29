@@ -34,26 +34,59 @@ export function publicFilterScalars(style,width,height,{selectedSurfaceScale=.25
 // Inputs are the actual helper dimensions and two Float32 operands, not
 // display pixel dimensions or zoom. The retained positive domain is finite.
 export function nativeMipSelection(width,height,radiusOperand,otherOperand){
- if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>0&&v<10000))throw RangeError("Outside retained helper input domain");
+ if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>=0&&v<10000))throw RangeError("Outside retained helper input domain");
  const f=Math.fround,p=f(f(otherOperand)*f(1.6)),q=f(f(radiusOperand)*f(1.6));
- if(!(p>0&&q>0&&Number.isFinite(p)&&Number.isFinite(q)))throw RangeError("Invalid f32 helper products");
- const available=Math.min(Math.floor(Math.log2(Math.max(width,height)))+1,Math.max(2,Math.max(0,Math.ceil(Math.log2(p)))+1));
- if(available>7)throw RangeError("Unqualified mip-count branch");
- const maximum=Math.max(0,available-1),level=Math.min(maximum,Math.max(0,Math.floor(Math.log2(q))));
- return Object.freeze({available,maximum,level,product:q,otherProduct:p,surfaceFlags:2+(level?128:0)});
+ if(!(p>=0&&q>=0&&Number.isFinite(p)&&Number.isFinite(q)))throw RangeError("Invalid f32 helper products");
+ // The native helper calls log2f before floor/ceil. In particular, values
+ // just below or above powers of two can round to the integer boundary.
+ const dimension=Math.floor(f(Math.log2(Math.max(width,height))))+1;
+ const scale=Math.max(0,Math.ceil(f(Math.log2(p))))+1;
+ const available=Math.min(dimension,scale===1&&p!==0?2:scale);
+ const maximum=Math.max(0,available-1),logLevel=Math.max(0,Math.floor(f(Math.log2(q)))),level=Math.min(maximum,logLevel);
+ // The cap affects alignment, not the selected level or reported mip count.
+ const alignment=2**Math.min(available,7);
+ return Object.freeze({available,maximum,level,logLevel,alignment,product:q,otherProduct:p,surfaceFlags:nativeMipSurfaceFlags(level)});
+}
+}
+// Exact retained Surface flag predicate. The caller must supply the global
+// byte if using a non-default branch; its unrestricted producer is not known.
+export function nativeMipSurfaceFlags(level,globalByte=0){
+ if(!Number.isSafeInteger(level)||level<0||!Number.isInteger(globalByte)||globalByte<0||globalByte>255)throw RangeError("Invalid Surface mip gate operands");
+ return 2+(level!==0&&(globalByte&1)===0?128:0);
+}
+// Reproduce the native f64 fused operation size + f32(other)*5.6 exactly
+// before final round-to-nearest-even. Integer bounds and a nonnegative f32
+// operand keep the result normal and make power-of-two rescaling exact.
+const f32Transport=new DataView(new ArrayBuffer(4));
+function expandedSize(size,other){
+ if(other===0)return size;
+ f32Transport.setFloat32(0,other,true);
+ const bits=f32Transport.getUint32(0,true),e=(bits>>>23)&255,m=(bits&0x7fffff)+(e?0x800000:0);
+ const scale=(e?e-150:-149)-50;
+ const n=(BigInt(size)<<BigInt(-scale))+BigInt(m)*BigInt(5.6*2**50);
+ return Number(n)*2**scale;
+}
+export function nativeMipCaptureBounds(width,height,radiusOperand,otherOperand,bounds){
+ if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=10_000_000)||bounds[2]<0||bounds[3]<0)throw RangeError("Invalid finite capture bounds");
+ const mip=nativeMipSelection(width,height,radiusOperand,otherOperand),[x,y,w,h]=bounds;
+ // The target bypasses expansion and alignment for empty bounds.
+ if(!w||!h)return Object.freeze({...mip,paddedBounds:Object.freeze(bounds.slice())});
+ const other=Math.fround(otherOperand),a=mip.alignment,ox=x-other*2.8,oy=y-other*2.8,sw=expandedSize(w,other),sh=expandedSize(h,other);
+ const sx=Math.floor(ox/a),sy=Math.floor(oy/a),ex=Math.ceil(ox/a+sw/a),ey=Math.ceil(oy/a+sh/a);
+ return Object.freeze({...mip,paddedBounds:Object.freeze([sx*a,sy*a,(ex-sx)*a,(ey-sy)*a])});
 }
 // Explicit native caller ABI. Capture scale is a supplied renderer operand,
 // not inferred from browser zoom. The observed mip flag-to-scale branch is finite.
-export function nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale}){
- if(![radius,otherRadius,captureScale,transformScale].every(v=>Number.isFinite(v)&&v>0)||captureScale>1)throw RangeError("Invalid native caller operands");
+export function nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale,globalMipGate=0}){
+ if(![radius,otherRadius].every(v=>Number.isFinite(v)&&v>=0)||![captureScale,transformScale].every(v=>Number.isFinite(v)&&v>0)||captureScale>1)throw RangeError("Invalid native caller operands");
  const f=Math.fround,factor=f(transformScale*captureScale),radiusOperand=f(f(radius)*factor),otherOperand=f(f(otherRadius)*factor);
  const mip=nativeMipSelection(helperWidth,helperHeight,radiusOperand,otherOperand);
- const selectedSurfaceScale=captureScale*(mip.level?.5:1);
- return Object.freeze({...mip,factor,radiusOperand,otherOperand,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
+ const surfaceFlags=nativeMipSurfaceFlags(mip.level,globalMipGate),selectedSurfaceScale=captureScale*(surfaceFlags&128?.5:1);
+ return Object.freeze({...mip,surfaceFlags,globalMipGate,factor,radiusOperand,otherOperand,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
 }
-export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1}){
+export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1,globalMipGate=0}){
  const radius=nativePublicBlurRadius(style,width,height),captureScale=style==="regular"?.25:.5;
- return nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale});
+ return nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale,globalMipGate});
 }
 // Exact CPU packing relation, separate from the continuous shader algebra.
 export function nativeBlurAlpha([a0,a1,a2,a3]){

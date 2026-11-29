@@ -1,0 +1,11 @@
+# Native variable-blur helper | explicit finite operands
+
+The original Oracle retains the 1,124-byte QuartzCore helper body at unslid 0x18a70e540, SHA-256 1524c3ababb78bb6ab618c8ce9cf3479655f8b9e644f063cad2c57dfed3d66b7. RC6 previously validated the positive retained domain, but used double-precision logarithms and rejected available mip counts above seven.
+
+The exact target helper multiplies each Float32 operand by 1.6f, invokes log2f, then floors or ceils the rounded Float32 result. The dimension count is floor(log2(max(width,height)))+1. A zero secondary product permits one scale level; a positive secondary product permits at least two. The available count is the lesser dimension/scale count. The maximum selected level is count-1; only capture alignment is capped to 2^min(count,7). Integer-level decisions were tested directly against the identity-checked native helper, including near-power-of-two Float32 boundaries.
+
+For finite positive integer Bounds, the origin shifts by -2.8 times the secondary Float32 input (converted to Double), and dimensions expand by 5.6 times that input using fused Double multiply-add. The helper floors the aligned origin and ceils the aligned end, then rescales the bounds. Empty bounds remain unchanged in the tested domain. The JS model uses exact integer dyadic arithmetic for the fused expansion; Rust uses f64 mul_add.
+
+The separate native creator reads the global byte, XORs it with one and ANDs with the nonzero selected-level Boolean. Thus the low bit disables Surface bit7; the separate bit1 is set subsequently. The API exposes the predicate and explicit control rather than assuming the unrestricted producer of the global byte. Existing public finite witnesses use zero. The library does not invoke private native code.
+
+Reproduce the bounded native helper in an owned isolated process on build 25F80/M2 using `node native/verify-blur-helper.mjs`. The probe verifies the installed helper's full byte hash before calling it and compares native results with the portable model. `node scripts/blur-helper-parity.mjs` verifies the independent Rust implementation. No active-display or public-state completeness claim follows from explicit native operand evaluation.

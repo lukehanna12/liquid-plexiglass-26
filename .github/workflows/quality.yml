@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/output-parity.mjs
       - run: node scripts/air-optics-parity.mjs
       - run: node scripts/half-sampler-parity.mjs
+      - run: node scripts/blur-helper-parity.mjs
       - run: python3 scripts/check-native-caller-fixtures.py
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check

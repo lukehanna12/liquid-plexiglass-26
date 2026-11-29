@@ -39,6 +39,8 @@ pub struct MipSelection {
     pub available: u32,
     pub maximum: u32,
     pub level: u32,
+    pub log_level: u32,
+    pub alignment: u32,
     pub product: f32,
     pub other_product: f32,
     pub surface_flags: u32,
@@ -55,31 +57,87 @@ pub fn native_mip_selection(
         || height > 4096
         || [radius, other]
             .iter()
-            .any(|v| !v.is_finite() || *v <= 0. || *v >= 10000.)
+            .any(|v| !v.is_finite() || *v < 0. || *v >= 10000.)
     {
         return Err(Error("outside retained helper input domain"));
     }
     let p = other * 1.6f32;
     let q = radius * 1.6f32;
-    if !(p.is_finite() && q.is_finite() && p > 0. && q > 0.) {
+    if !(p.is_finite() && q.is_finite() && p >= 0. && q >= 0.) {
         return Err(Error("invalid f32 helper products"));
     }
-    let available =
-        (width.max(height).ilog2() + 1).min(2u32.max((p as f64).log2().ceil().max(0.) as u32 + 1));
-    if available > 7 {
-        return Err(Error("unqualified mip-count branch"));
-    }
+    let dimension = (width.max(height) as f32).log2().floor() as u32 + 1;
+    let scale = (p as f64).log2() as f32;
+    let scale = scale.ceil().max(0.) as u32 + 1;
+    let available = dimension.min(if scale == 1 && p != 0. { 2 } else { scale });
     let maximum = available.saturating_sub(1);
-    let level = maximum.min((q as f64).log2().floor().max(0.) as u32);
+    let log_level = ((q as f64).log2() as f32).floor().max(0.) as u32;
+    let level = maximum.min(log_level);
+    let alignment = 1 << available.min(7);
     Ok(MipSelection {
         available,
         maximum,
         level,
+        log_level,
+        alignment,
         product: q,
         other_product: p,
-        surface_flags: 2 + if level > 0 { 128 } else { 0 },
+        surface_flags: native_mip_surface_flags(level, 0),
     })
 }
+/// The low bit of the explicit global byte disables the Surface mip branch.
+pub fn native_mip_surface_flags(level: u32, global_byte: u8) -> u32 {
+    2 + if level != 0 && global_byte & 1 == 0 {
+        128
+    } else {
+        0
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MipCaptureBounds {
+    pub mip: MipSelection,
+    pub padded_bounds: [i32; 4],
+}
+
+/// Finite native helper capture expansion and power-of-two alignment.
+pub fn native_mip_capture_bounds(
+    width: u32,
+    height: u32,
+    radius: f32,
+    other: f32,
+    bounds: [i32; 4],
+) -> Result<MipCaptureBounds> {
+    if bounds.iter().any(|v| v.unsigned_abs() > 10_000_000)
+        || bounds[2] < 0
+        || bounds[3] < 0
+    {
+        return Err(Error("invalid finite capture bounds"));
+    }
+    let mip = native_mip_selection(width, height, radius, other)?;
+    if bounds[2] == 0 || bounds[3] == 0 {
+        return Ok(MipCaptureBounds {
+            mip,
+            padded_bounds: bounds,
+        });
+    }
+    let [x, y, w, h] = bounds.map(f64::from);
+    let other = other as f64;
+    let a = mip.alignment as f64;
+    let ox = x - other * 2.8;
+    let oy = y - other * 2.8;
+    let sw = other.mul_add(5.6, w);
+    let sh = other.mul_add(5.6, h);
+    let sx = (ox / a).floor();
+    let sy = (oy / a).floor();
+    let ex = (ox / a + sw / a).ceil();
+    let ey = (oy / a + sh / a).ceil();
+    Ok(MipCaptureBounds {
+        mip,
+        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a].map(|v| v as i32),
+    })
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BlurCaller {
     pub helper_width: u32,
@@ -99,10 +157,15 @@ pub struct BlurCallerResult {
     pub blur_word: f32,
 }
 pub fn native_blur_caller(c: BlurCaller) -> Result<BlurCallerResult> {
+    native_blur_caller_with_gate(c, 0)
+}
+
+pub fn native_blur_caller_with_gate(c: BlurCaller, global_mip_gate: u8) -> Result<BlurCallerResult> {
     if !finite(&[c.radius, c.other_radius, c.capture_scale, c.transform_scale])
-        || [c.radius, c.other_radius, c.capture_scale, c.transform_scale]
-            .iter()
-            .any(|v| *v <= 0.)
+        || c.radius < 0.
+        || c.other_radius < 0.
+        || c.capture_scale <= 0.
+        || c.transform_scale <= 0.
         || c.capture_scale > 1.
     {
         return Err(Error("invalid native caller operands"));
@@ -110,13 +173,14 @@ pub fn native_blur_caller(c: BlurCaller) -> Result<BlurCallerResult> {
     let factor = (c.transform_scale * c.capture_scale) as f32;
     let radius_operand = c.radius as f32 * factor;
     let other_operand = c.other_radius as f32 * factor;
-    let mip = native_mip_selection(
+    let mut mip = native_mip_selection(
         c.helper_width,
         c.helper_height,
         radius_operand,
         other_operand,
     )?;
-    let selected_surface_scale = c.capture_scale * if mip.level > 0 { 0.5 } else { 1. };
+    mip.surface_flags = native_mip_surface_flags(mip.level, global_mip_gate);
+    let selected_surface_scale = c.capture_scale * if mip.surface_flags & 128 != 0 { 0.5 } else { 1. };
     let blur_word =
         c.radius as f32 * (((c.transform_scale * selected_surface_scale) as f32) * 1.6f32);
     if !blur_word.is_finite() {

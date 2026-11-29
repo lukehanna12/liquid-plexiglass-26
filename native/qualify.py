@@ -59,6 +59,8 @@ def main():
         run("output-parity",["node","scripts/output-parity.mjs"])
         run("air-optics-parity",["node","scripts/air-optics-parity.mjs"])
         run("half-sampler-parity",["node","scripts/half-sampler-parity.mjs"])
+        run("blur-helper-parity",["node","scripts/blur-helper-parity.mjs"])
+        run("native-blur-helper",["node","native/verify-blur-helper.mjs"],limit=180)
         run("native-caller-integrity",[sys.executable,"scripts/check-native-caller-fixtures.py"])
         run("output-witness-integrity",[sys.executable,"scripts/check-output-fixtures.py"])
         run("native-public-surface",[sys.executable,"native/verify_public_surface.py"],limit=150)
