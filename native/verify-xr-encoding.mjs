@@ -26,8 +26,8 @@ for(const line of raw.trim().split("\n")){
  assert.equal(nums.length,8);assert.ok(nums.every(Number.isSafeInteger));
  const b=Buffer.alloc(16);nums.slice(0,4).forEach((v,i)=>b.writeUInt32LE(v,i*4));
  const rgba=Array.from({length:4},(_,i)=>b.readFloatLE(i*4)),want=nums.slice(4);
- const old=[rgba[2],rgba[1],rgba[0],rgba[3]].map((x,i)=>code(i===3?x:encodeSRGB(x)));
- const out=Buffer.from(encodeFixedOutput(rgba,"bgra10XR_sRGB"));
+ const old=[rgba[2],rgba[1],rgba[0],rgba[3]].map((x,i)=>code(i===3||group==="alphaLinear"?x:encodeSRGB(x)));
+ const out=Buffer.from(encodeFixedOutput(rgba,group==="alphaLinear"?"bgra10XR":"bgra10XR_sRGB"));
  const got=Array.from({length:4},(_,i)=>out.readUInt16LE(i*2)>>6);
  const g=groups[group]??={rows:0,baselineRgbMismatch:0,rgbMismatch:0,nearBlackRgbMismatch:0,baselineAlphaMismatch:0,alphaMismatch:0,maxCodeError:0,residualExamples:[]};
  const idx=g.rows++,rgb=got.slice(0,3).some((x,i)=>x!==want[i]);
@@ -37,10 +37,11 @@ for(const line of raw.trim().split("\n")){
  g.maxCodeError=Math.max(g.maxCodeError,...got.map((x,i)=>Math.abs(x-want[i])));
  if((rgb||got[3]!==want[3])&&g.residualExamples.length<12)g.residualExamples.push({rgba,native:want,candidate:got});
 }
-assert.deepEqual(Object.keys(groups).sort(),["alpha","grid","heldout"]);
+assert.deepEqual(Object.keys(groups).sort(),["alpha","alphaExtended","alphaLinear","grid","heldout"]);
 assert.equal(groups.grid.rows,2052);assert.equal(groups.heldout.rows,4100);assert.equal(groups.alpha.rows,2048);
-assert.ok(groups.grid.rgbMismatch<groups.grid.baselineRgbMismatch);
+assert.equal(groups.grid.rgbMismatch,5);assert.equal(groups.grid.baselineRgbMismatch,190);
 assert.equal(groups.heldout.rgbMismatch,5);assert.equal(groups.heldout.nearBlackRgbMismatch,0);
-assert.equal(groups.alpha.alphaMismatch,2);
+assert.equal(groups.alpha.alphaMismatch,0);
+for(const name of ["alphaExtended","alphaLinear"]){assert.equal(groups[name].rows,4096);assert.equal(groups[name].alphaMismatch,0);assert.equal(groups[name].rgbMismatch,0);}
 assert.ok(Object.values(groups).every(g=>g.maxCodeError<=1));
 console.log(JSON.stringify({target:"25F80 / M2",scope:"standalone offscreen Metal XR sRGB target, not native Glass compositor",groups},null,2));

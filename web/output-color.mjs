@@ -48,6 +48,7 @@ export function encodeFixedOutput(rgba,format){
   src.forEach((x,i)=>view.setUint16(i*2,halfTowardZeroBits(x),true));return out;
  }
  const bgra=[src[2],src[1],src[0],src[3]];
+ if(format.startsWith("bgra10"))bgra[3]=clamp(bgra[3],0,1);
  if(format==="bgra10XR_sRGB"){
   for(let i=0;i<4;i++){
    const h=decodeBinary16(binary16Bits(bgra[i])),v=Number.isFinite(h)?h:bgra[i];

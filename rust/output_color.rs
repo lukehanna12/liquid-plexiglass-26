@@ -100,6 +100,9 @@ pub fn encode_fixed_output(rgba: Color, format: Format) -> Result<Vec<u8>> {
         return Ok(out);
     }
     let mut a = [src[2], src[1], src[0], src[3]];
+    if matches!(format, Format::Bgra10Xr | Format::Bgra10XrSrgb) {
+        a[3] = a[3].clamp(0., 1.);
+    }
     if format == Format::Bgra10XrSrgb {
         for (i, x) in a.iter_mut().enumerate() {
             let h = decode_half(half_bits(*x));

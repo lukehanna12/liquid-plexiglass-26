@@ -21,10 +21,12 @@ desc.vertexFunction = library.makeFunction(name: "vertexMain")
 desc.fragmentFunction = library.makeFunction(name: "fragmentMain")
 desc.colorAttachments[0].pixelFormat = .bgra10_xr_srgb
 let pipeline = try device.makeRenderPipelineState(descriptor: desc)
+desc.colorAttachments[0].pixelFormat = .bgra10_xr
+let linearPipeline = try device.makeRenderPipelineState(descriptor: desc)
 
-func capture(_ group: String, _ values: [SIMD4<Float>]) {
+func capture(_ group: String, _ values: [SIMD4<Float>], linear: Bool = false) {
     let n = values.count
-    let td = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra10_xr_srgb, width: n, height: 1, mipmapped: false)
+    let td = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: linear ? .bgra10_xr : .bgra10_xr_srgb, width: n, height: 1, mipmapped: false)
     td.storageMode = .shared
     td.usage = .renderTarget
     guard let target = device.makeTexture(descriptor: td),
@@ -35,7 +37,7 @@ func capture(_ group: String, _ values: [SIMD4<Float>]) {
     pass.colorAttachments[0].loadAction = .dontCare
     pass.colorAttachments[0].storeAction = .store
     guard let enc = command.makeRenderCommandEncoder(descriptor: pass) else { fatalError("Encoder unavailable") }
-    enc.setRenderPipelineState(pipeline)
+    enc.setRenderPipelineState(linear ? linearPipeline : pipeline)
     enc.setFragmentBuffer(buffer, offset: 0, index: 0)
     enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
     enc.endEncoding()
@@ -62,3 +64,6 @@ let heldout = controls + (0..<2048).map { Float(-0.0063)+Float($0)*Float(0.00000
 capture("grid", grid.map(gray))
 capture("heldout", heldout.map(gray))
 capture("alpha", (0..<2048).map { SIMD4<Float>(0.001,0.5,1,Float($0)*Float(0.0004897)) })
+let extendedAlpha = (0..<4096).map { SIMD4<Float>(0.001,0.5,1,Float(-0.5)+Float($0)*Float(0.0004897)) }
+capture("alphaExtended", extendedAlpha)
+capture("alphaLinear", extendedAlpha, linear: true)
