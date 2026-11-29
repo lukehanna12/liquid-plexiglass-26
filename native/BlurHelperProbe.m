@@ -28,7 +28,7 @@ int main(){@autoreleasepool{
         int32_t bounds[4]={x,y,bw,bh};
         union{uint32_t u[32];float f[32];double d[16];}out={0};
         helper(&out,w,h,bounds,value(r),value(o));
-        printf("%u %u %u %u %u %u %.0f %.0f %.0f %.0f\n",out.u[0],out.u[1],out.u[2],out.u[3],(uint32_t)out.f[4],(uint32_t)out.f[5],out.d[5],out.d[6],out.d[7],out.d[8]);
+        printf("%u %u %u %u %u %d %d %d %d %.0f %.0f %.0f %.0f\n",out.u[0],out.u[1],out.u[2],out.u[3],(uint32_t)out.f[4],(int32_t)out.u[5],(int32_t)out.u[6],(int32_t)out.u[7],(int32_t)out.u[8],out.d[5],out.d[6],out.d[7],out.d[8]);
     }
     return ferror(stdin)?4:0;
 }}

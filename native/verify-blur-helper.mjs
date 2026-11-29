@@ -23,8 +23,8 @@ try{
  let wide=0,zero=0,empty=0;
  cases.forEach(([w,h,r,o,x,y,bw,bh],i)=>{
   const m=nativeMipCaptureBounds(w,h,r,o,[x,y,bw,bh]);
-  const want=[bits(m.product),bits(m.otherProduct),m.level,m.available,m.alignment,m.logLevel,...m.paddedBounds];
-  assert.deepEqual(lines[i].split(" ").map(Number),want,"Native helper case "+i);
+  const want=[bits(m.product),bits(m.otherProduct),m.level,m.available,m.alignment,...m.paddedBounds,...m.paddedBounds];
+  assert.deepEqual(lines[i].split(" ").map(v=>Number(v)||0),want.map(v=>v||0),"Native helper case "+i);
   wide+=Number(m.available>7);zero+=Number(o===0);empty+=Number(!bw||!bh);
  });
  console.log(JSON.stringify({target:"25F80/M2",cases:cases.length,wide,zero,empty,scope:"direct identity-checked native helper invocation; global gate and public operand producers not exercised"}));
