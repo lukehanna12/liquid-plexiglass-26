@@ -56,7 +56,33 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "CPU closed-form distance preceding raster encoding",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "smoothstep-edge-intensity",
+        "lines": [
+          143,
+          154
+        ],
+        "scope": "normalized inward edge intensity helper only; not complete displacement, geometry, or composition"
+      },
+      "support": [
+        {
+          "path": "packages/quick-liquid/src/math/sdf.ts",
+          "blob": "2e2ae7c8471d0a277dbe76a35806f368aa24aa15",
+          "lines": [
+            143,
+            154
+          ]
+        },
+        {
+          "path": "packages/quick-liquid/src/math/sdf.ts",
+          "blob": "2e2ae7c8471d0a277dbe76a35806f368aa24aa15",
+          "lines": [
+            176,
+            181
+          ]
+        }
+      ]
     },
     {
       "repository": "VII-Cae/hyalite--liquid-glass",
@@ -84,7 +110,25 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "coverage-field",
       "scope": "v2 silhouette field; separately softened normals excluded",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "shallow-refraction-power",
+        "lines": [
+          249,
+          264
+        ],
+        "scope": "normalized shallow-refraction component only; capture fold, center magnification, pressure and normal blending excluded"
+      },
+      "support": [
+        {
+          "path": "src/v2-shaders.js",
+          "blob": "0017393bf5de4aaae547206615723d67335bb847",
+          "lines": [
+            249,
+            264
+          ]
+        }
+      ]
     },
     {
       "repository": "PallavAg/liquid-glass-web-react",
@@ -159,7 +203,25 @@
       "stage": "optical-field",
       "scope": "Sign reversed from upstream positive-inside convention",
       "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
-      "normal": true
+      "normal": true,
+      "refractionProfile": {
+        "operator": "squircle-snell-table-256",
+        "lines": [
+          136,
+          159
+        ],
+        "scope": "normalized inward edge displacement profile; 256 f32 table entries and source interpolation; not final material"
+      },
+      "support": [
+        {
+          "path": "src/engine/refraction.ts",
+          "blob": "35e3f088a80b4b16683a4ff5857fbc7fa03f90fc",
+          "lines": [
+            136,
+            159
+          ]
+        }
+      ]
     },
     {
       "repository": "bilalgursen/liquid-glass",

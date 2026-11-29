@@ -110,7 +110,7 @@ export async function render(surface,scene,viewport,state){
  if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
  if(surface.glass.style==="identity")return new Float32Array(options.width*options.height*4);
  if(plan.route==="cpu")return renderCPU(surface,scene,options,state,sample,plan);
- const gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond"});
+ const gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond",integrator:"direct"});
  try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
  catch(e){if(surface.path&&String(e.message).includes("Unresolved vector path sample"))return renderCPU(surface,scene,options,state,sample,{...plan,route:"cpu"});throw e;}
  finally{gpu.dispose();}
@@ -165,7 +165,7 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
  if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
- const gpu=await createEvaluator(scene,{kernel:"diamond"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
+ const gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
 }
 
 // Explicit host mapping. No inference of native capture coordinates or uniforms.

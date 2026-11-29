@@ -13,6 +13,18 @@ export function profile(operator,bezel,thickness,ior=1.5){
   const values=Float32Array.from({length:128},(_,i)=>{const t=Math.max(.001,i/127),s=squircle(t),a=Math.atan((1-t)**3/s**3);return Math.tan(a-Math.asin(Math.sin(a)/1.5))*(thickness+s*bezel);});
   return t=>t>=1?0:tableAt(values,t);
  }
+ if(operator==="squircle-snell-table-256"){
+  const values=Float32Array.from({length:256},(_,i)=>{
+   const q=1-Math.max(.002,i/255),base=1-q**4,height=base**.25;
+   const a=Math.atan(q**3/Math.max(1e-4,base**.75));
+   return Math.tan(a-Math.asin(Math.sin(a)/ior))*thickness*(.35+.65*height);
+  });
+  return t=>t<0||t>=1?0:tableAt(values,t);
+ }
+ if(operator==="smoothstep-edge-intensity"){
+  return t=>{const x=clamp(1-t,0,1);return x*x*(3-2*x);};
+ }
+ if(operator==="shallow-refraction-power")return t=>(1-clamp(t,0,1))**2.2;
  if(operator==="circle-snell-ray")return t=>{
   const l=Math.max(0,t-.001),r=Math.min(1,t+.001),d=(circle(r)-circle(l))/Math.max(r-l,.000001),mag=Math.hypot(d,1),nx=-d/mag,ny=-1/mag,eta=1/ior,k=1-eta*eta*(1-ny*ny);
   if(k<0)return 0;const rx=-(eta*ny+Math.sqrt(k))*nx,ry=eta-(eta*ny+Math.sqrt(k))*ny;

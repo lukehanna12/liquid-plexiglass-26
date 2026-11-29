@@ -9,7 +9,7 @@ Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous log
 - `npm test`, `cargo test`, `npm run check:parity`, `cargo build --release`
 - `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
 - Browser CI: `npm install --no-save --package-lock=false playwright@1.56.1`, `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
-- Source census: `python3 scripts/audit-competitors.py`; portable timing: `npm run bench`.
+- Source census: `python3 scripts/audit-competitors.py`; matched operator report: `node scripts/operator-bench.mjs`; portable timing: `npm run bench`.
 
 ## Browser API
 ```js

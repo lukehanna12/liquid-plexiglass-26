@@ -11,7 +11,7 @@ function transport(scene,integrator){
  if(!meta.every(Number.isFinite)||meta[4]<=0||meta[5]<=0)throw RangeError("Source lattice outside f32 transport domain");
  return {source,meta,prefix:integrator==="prefix"?packPrefix(scene.width,scene.height,source):new Float32Array(4)};
 }
-export async function createCanvasRenderer(canvas,scene,{path=null,integrator="prefix",offscreen=false}={}){
+export async function createCanvasRenderer(canvas,scene,{path=null,integrator="direct",offscreen=false}={}){
  if(!(scene instanceof ContinuousScene)||!["prefix","direct"].includes(integrator)||typeof offscreen!=="boolean")throw TypeError("Fixed source and valid integrator required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter();
  if(!adapter)throw Error("WebGPU unavailable");
@@ -86,6 +86,7 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
    },
    draw(surface,{origin=[0,0],density=1,magnification=1,samples=2}={},state={}){
     alive();if(reading)throw Error("Frame readback in progress");
+    lastFrame=null;
     const width=canvas.width,height=canvas.height;
     if(!Number.isSafeInteger(samples)||samples<1||samples>4||Math.max(width,height)>device.limits.maxTextureDimension2D)throw RangeError("Invalid canvas viewport");
     const viewport={width,height,origin,density,magnification,samples};
@@ -135,6 +136,7 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="p
     if(bytes)return bytes.slice();
     if(!target)throw Error("Offscreen frame required");
     const stride=Math.ceil(width*4/256)*256;
+    if(stride*height>device.limits.maxBufferSize)throw RangeError("Readback exceeds GPU buffer budget");
     const buf=device.createBuffer({size:stride*height,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     reading=true;
     try{
