@@ -10,6 +10,8 @@ export {createAirOpticsEvaluator};
 import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
 export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
+export {nativeHalfBlendBits,nativeHalfAxis,NativeHalfTexture} from "./half-sampler.mjs";
+export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeBlurCaller} from "./public-scalars.mjs";
 export {nativeStaticTintGraph} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";

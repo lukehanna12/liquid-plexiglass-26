@@ -785,6 +785,7 @@ pub mod output_color;
 pub mod native_tint;
 
 pub mod air_optics;
+pub mod half_sampler;
 
 #[cfg(test)]
 mod rebased_frame_tests {

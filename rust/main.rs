@@ -350,7 +350,33 @@ fn air_optics_contract() {
         }
     }
 }
+fn half_sampler_contract() {
+    use liquid_plexiglass_26::half_sampler::{axis, blend_bits};
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: Vec<f64> = line.split_whitespace().map(|x| x.parse().unwrap()).collect();
+        if v[0] == 0. {
+            let bits = blend_bits(
+                [v[1] as u16, v[2] as u16, v[3] as u16, v[4] as u16],
+                v[5] as u32,
+                v[6] as u32,
+            )
+            .unwrap();
+            println!("{bits}");
+        } else {
+            let (a, b, k) = axis(v[1], v[2] as usize).unwrap();
+            println!("{a} {b} {k}");
+        }
+    }
+}
 fn main() {
+    if std::env::args().any(|x| x == "--half-sampler") {
+        half_sampler_contract();
+        return;
+    }
     if std::env::args().any(|x| x == "--air-optics-contract") {
         air_optics_contract();
         return;

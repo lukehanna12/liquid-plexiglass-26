@@ -3,6 +3,7 @@
 import {ContinuousScene} from "./sampling.mjs";
 import {nativeFixedMipChain} from "./native-diamond.mjs";
 import {sampleBGRA8Mip} from "./bgra8-sampler.mjs";
+import {NativeHalfTexture} from "./half-sampler.mjs";
 export function fixedMipScenes(src,w,h,{origin=[0,0],step=[1,1],...abi}){
  if(!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite)||!Array.isArray(step)||step.length!==2||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid source coordinate map");
  const unorm=abi.unorm??true;
@@ -30,6 +31,7 @@ export function fixedMipField(entries){
   return {scene,level:{width,height,values:bytes?Uint8Array.from(values):Float64Array.from(values)}};
  });
  const levels=snapshots.map(e=>e.level);
+ const halfLevels=encoding==="rgba16float"?levels.map(l=>NativeHalfTexture.fromValues(l.width,l.height,l.values)):null;
  const pitch=[base.width*base.step[0],base.height*base.step[1]],left=base.origin.map((v,i)=>v-base.step[i]/2);
  for(const {scene:s} of snapshots)for(let i=0;i<2;i++){
   const n=i?s.height:s.width;
@@ -45,8 +47,9 @@ export function fixedMipField(entries){
    return A.map((v,c)=>v+(B[c]-v)*p);
   },
   native(x,y,lod){
-   finite(x,y,lod);if(encoding!=="bgra8-unorm-normalized-rgba")throw RangeError("Signed half sampler unresolved");
-   const [u,v]=uv(x,y);return [2,1,0,3].map(c=>sampleBGRA8Mip(levels,u,v,lod,c));
+   finite(x,y,lod);const [u,v]=uv(x,y);
+   if(halfLevels){if(!Number.isInteger(lod))throw RangeError("Fractional half mip interpolation remains unqualified");const l=halfLevels[Math.max(0,Math.min(last,lod))];return [0,1,2,3].map(c=>l.sample(u,v,c));}
+   return [2,1,0,3].map(c=>sampleBGRA8Mip(levels,u,v,lod,c));
   }
  });
 }

@@ -58,6 +58,7 @@ def main():
         run("public-parity",["node","scripts/public-parity.mjs"])
         run("output-parity",["node","scripts/output-parity.mjs"])
         run("air-optics-parity",["node","scripts/air-optics-parity.mjs"])
+        run("half-sampler-parity",["node","scripts/half-sampler-parity.mjs"])
         run("native-caller-integrity",[sys.executable,"scripts/check-native-caller-fixtures.py"])
         run("output-witness-integrity",[sys.executable,"scripts/check-output-fixtures.py"])
         run("native-public-surface",[sys.executable,"native/verify_public_surface.py"],limit=150)
