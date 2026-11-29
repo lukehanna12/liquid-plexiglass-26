@@ -21,3 +21,9 @@ prepareVectorPath accepts simple, closed, mutually disjoint or nested line/quadr
 5. Review the competitor report by mathematical operator class, not stars or unsupported-stage penalties.
 
 The most important interview distinction is that continuous geometry and optical evaluation preserve their mathematical model under magnification. That does not increase the information in a fixed raster backdrop, establish arbitrary-precision arithmetic or prove the full proprietary native compositor.
+
+## Large-world coordinates
+
+Use `rebaseFrame(surface, scene, viewport, state, {anchor, originOffset})` to translate the surface, source, viewport and active pointer together. Source texels and the lazy integral remain shared. `renderRebasedReference` and `renderRebased` evaluate the resulting frame. Rust exposes `Viewport::rebase`, `Viewport::render_rebased` and `Path::render_rebased`; source clones share immutable texels.
+
+The optional `originOffset` is added after removing the common anchor, preserving subpixel viewport motion rather than rounding it away in a large absolute coordinate. This does not recover input precision already discarded by a host or establish arbitrary-precision local arithmetic. Ordinary APIs continue to reject exhausted precision.

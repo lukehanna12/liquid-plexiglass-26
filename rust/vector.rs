@@ -298,6 +298,18 @@ impl Path {
         let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
         surface.evaluate_field(scene, p, self.field(local)?)
     }
+    /// Localize world coordinates without changing the original vector controls.
+    pub fn render_rebased(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        viewport: &Viewport,
+        anchor: Vec2,
+        origin_offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        let (surface, scene, viewport) = viewport.rebase(surface, scene, anchor, origin_offset)?;
+        self.render(&surface, &scene, &viewport)
+    }
     /// Render directly from original vector controls at each final pixel footprint.
     pub fn render(
         &self,

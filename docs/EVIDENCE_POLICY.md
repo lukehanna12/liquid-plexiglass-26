@@ -21,3 +21,5 @@ The primary comparative gate is numerical fidelity of identified internal operat
 
 ## Current limits
 The Oracle's LG-SR-NATIVE, LG-Q-NUMERICAL and LG-P-SCALARS are open. Authored lighting, continuous blur-pitch selection, out-of-domain face extrapolation, tint, merging and interaction are unqualified browser projections, not new native evidence. They must not be tuned to beat screenshots or promoted to native rules. Preserve their explicit scope until stronger internal evidence replaces them. No claim of 100% native fidelity or unlimited magnification is made by the present finite implementation.
+
+Explicit common-anchor rebasing removes avoidable large-world cancellation when surface, source and viewport share a nearby anchor. Independently supplied viewport offsets are applied after subtraction. This changes coordinate representation, not native optical equations. Local arithmetic remains bounded.

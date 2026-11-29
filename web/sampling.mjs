@@ -53,21 +53,25 @@ export function axisTerms(n,lo,hi){
  if(end>start+1){add(start+1,start+1,.5/len);add(start+2,end-1,1/len);add(end,end,.5/len);}
  return result;
 }
+const sharedScene=Symbol("immutable source storage");
 export class ContinuousScene{
- #rgba; #prefix=null;
- constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={}){
+ #rgba; #integral;
+ constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={},internal){
   if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>16_777_216||!rgba||rgba.length!==width*height*4||!Array.isArray(origin)||!Array.isArray(step)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
-  this.width=width;this.height=height;this.origin=Object.freeze(origin.slice());this.step=Object.freeze(step.slice());this.#rgba=Float64Array.from(rgba);
-  if(!this.#rgba.every(Number.isFinite))throw new RangeError("Nonfinite fixed source");
+  this.width=width;this.height=height;this.origin=Object.freeze(origin.slice());this.step=Object.freeze(step.slice());this.#rgba=internal?.key===sharedScene?rgba:Float64Array.from(rgba);
+  this.#integral=internal?.key===sharedScene?internal.integral:{prefix:null};
+  if(internal?.key!==sharedScene&&!this.#rgba.every(Number.isFinite))throw new RangeError("Nonfinite fixed source");
   Object.freeze(this);
  }
  // Source snapshots are immutable; callers receive defensive copies. No GPU/CPU divergence from mutations.
  get rgba(){return this.#rgba.slice();}
+ // Share immutable texels and the lazily allocated integral across origins.
+ withOrigin(origin){return new ContinuousScene(this.width,this.height,this.#rgba,{origin,step:this.step},{key:sharedScene,integral:this.#integral});}
  // Most optical queries are point samples (diamond taps). Defer the exact
  // integral prefix until a footprint actually needs it, without changing the
  // source lattice or reconstructed values.
  #ensurePrefix(){
-  if(this.#prefix)return;
+  if(this.#integral.prefix)return;
   // Node-value summed-area table; geometry/footprint coordinates are independent of source storage.
   const width=this.width,height=this.height,stride=width+1;
   const prefix=new Float64Array(stride*(height+1)*4);
@@ -78,14 +82,14 @@ export class ContinuousScene{
     prefix[((y+1)*stride+x+1)*4+c]=sum[c]+prefix[(y*stride+x+1)*4+c];
    }
   }
-  this.#prefix=prefix;
+  this.#integral.prefix=prefix;
  }
  toFloat32(){return Float32Array.from(this.#rgba);}
  rect(a,b,c,d,k){
   // Inclusive node rectangle. Use direct fetch for small support to reduce cancellation.
   if((b-a+1)*(d-c+1)<=16){let z=0;for(let y=c;y<=d;y++)for(let x=a;x<=b;x++)z+=this.#rgba[(y*this.width+x)*4+k];return z;}
   this.#ensurePrefix();
-  const p=(x,y)=>this.#prefix[(y*(this.width+1)+x)*4+k];
+  const p=(x,y)=>this.#integral.prefix[(y*(this.width+1)+x)*4+k];
   return p(b+1,d+1)-p(a,d+1)-p(b+1,c)+p(a,c);
  }
  box(x,y,rx=0,ry=rx){

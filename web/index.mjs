@@ -101,6 +101,30 @@ export function sample(surface,scene,x,y,state){
  if(g.distance>0)return [0,0,0,0];
  const a=pointReference(q,scene,{kernel:"diamond",field:g,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
+// Remove a common world anchor before generating final samples.
+export function rebaseFrame(surface,scene,viewport,state={}, {anchor=viewport?.origin??[0,0],originOffset=[0,0]}={}){
+ if(!(scene instanceof ContinuousScene)||!finite(anchor)||anchor.length!==2||!finite(originOffset)||originOffset.length!==2)throw RangeError("Invalid frame anchor");
+ const view=validateViewport(viewport),relative=p=>p.map((v,i)=>v-anchor[i]);
+ const rect=[...relative(surface.rect.slice(0,2)),...surface.rect.slice(2)];
+ const origin=relative(view.origin).map((v,i)=>v+originOffset[i]),sourceOrigin=relative(scene.origin);
+ const p=state.pointer??[0,0,0,0];
+ if(!finite(p)||p.length!==4)throw RangeError("Invalid interaction pointer");
+ const active=surface.glass.isInteractive&&((state.hover??0)!==0||(state.press??0)!==0);
+ const pointer=active?[...relative(p.slice(0,2)),...p.slice(2)]:[...origin,...p.slice(2)];
+ if(![...rect,...origin,...sourceOrigin,...pointer].every(Number.isFinite))throw RangeError("Local coordinates overflow");
+ const localized=glassEffect({...surface,rect,radii:surface.geometry.radii});
+ const source=scene.withOrigin(sourceOrigin);
+ const localView={width:view.width,height:view.height,origin:Object.freeze(origin),density:view.density,magnification:view.magnification,samples:view.samples};
+ return Object.freeze({surface:localized,scene:source,viewport:Object.freeze(localView),state:Object.freeze({...state,pointer:Object.freeze(pointer)})});
+}
+export function renderRebasedReference(surface,scene,viewport,state,options){
+ const frame=rebaseFrame(surface,scene,{samples:4,...viewport},state,options);
+ return renderReference(frame.surface,frame.scene,frame.viewport,frame.state);
+}
+export async function renderRebased(surface,scene,viewport,state,options){
+ const frame=rebaseFrame(surface,scene,{samples:4,...viewport},state,options);
+ return render(frame.surface,frame.scene,frame.viewport,frame.state);
+}
 export function renderReference(surface,scene,viewport,state){
  const options={samples:4,...viewport},plan=precisionPlan(surface,scene,options);
  return renderCPU(surface,scene,options,state,sample,{...plan,route:plan.route==="unsupported"?"unsupported":"cpu"});

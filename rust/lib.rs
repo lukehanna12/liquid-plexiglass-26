@@ -1,7 +1,7 @@
 //! Continuous, logical-point CPU implementation. No rasterized geometry.
 //! Native algebra is bounded evidence, not a claim of universal equivalence.
 #![forbid(unsafe_code)]
-use std::fmt;
+use std::{fmt, sync::Arc};
 
 pub const TARGET: &str = "macOS 26.5.1 / 25F80 / Apple M2 / G14G";
 pub type Vec2 = [f64; 2];
@@ -259,7 +259,7 @@ pub fn axis_weights(n: usize, lo: f64, hi: f64) -> Result<Vec<f64>> {
 pub struct Scene {
     width: usize,
     height: usize,
-    rgba: Vec<Color>,
+    rgba: Arc<[Color]>,
     origin: Vec2,
     step: Vec2,
 }
@@ -285,9 +285,19 @@ impl Scene {
         Ok(Self {
             width,
             height,
-            rgba,
+            rgba: rgba.into(),
             origin,
             step,
+        })
+    }
+    /// Share immutable texels while changing the logical lattice origin.
+    pub fn with_origin(&self, origin: Vec2) -> Result<Self> {
+        if !finite(&origin) {
+            return Err(Error("invalid source origin"));
+        }
+        Ok(Self {
+            origin,
+            ..self.clone()
         })
     }
     /// Exact bilinear reconstruction on the fixed source lattice in constant time.
@@ -518,6 +528,52 @@ impl Viewport {
     pub fn render(&self, surface: &Surface, scene: &Scene) -> Result<Vec<Color>> {
         self.render_with(surface, scene, |p, _| surface.evaluate(scene, p))
     }
+    /// Localize the surface, source, viewport and active pointer together.
+    pub fn rebase(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        anchor: Vec2,
+        origin_offset: Vec2,
+    ) -> Result<(Surface, Scene, Self)> {
+        if !finite(&anchor) || !finite(&origin_offset) {
+            return Err(Error("invalid frame anchor"));
+        }
+        let relative = |p: Vec2| [p[0] - anchor[0], p[1] - anchor[1]];
+        let center = relative(surface.center);
+        let mut origin = relative(self.origin);
+        for i in 0..2 {
+            origin[i] += origin_offset[i];
+        }
+        let mut interaction = surface.interaction;
+        interaction.pointer = if interaction.hover != 0. || interaction.press != 0. {
+            relative(interaction.pointer)
+        } else {
+            origin
+        };
+        if !finite(&center) || !finite(&origin) || !finite(&interaction.pointer) {
+            return Err(Error("local coordinates overflow"));
+        }
+        Ok((
+            Surface {
+                center,
+                interaction,
+                ..*surface
+            },
+            scene.with_origin(relative(scene.origin))?,
+            Self { origin, ..*self },
+        ))
+    }
+    pub fn render_rebased(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        anchor: Vec2,
+        origin_offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        let (surface, scene, viewport) = self.rebase(surface, scene, anchor, origin_offset)?;
+        viewport.render(&surface, &scene)
+    }
     // Shared final-pixel quadrature for independently evaluated logical fields.
     pub(crate) fn render_with(
         &self,
@@ -729,3 +785,54 @@ pub mod output_color;
 pub mod native_tint;
 
 pub mod air_optics;
+
+#[cfg(test)]
+mod rebased_frame_tests {
+    use super::*;
+
+    #[test]
+    fn large_world_translation_preserves_subpixel_optics_and_shares_source() {
+        let a = 1e14;
+        let source =
+            Scene::new(2, 2, vec![[0.2, 0.3, 0.4, 1.]; 4], [0.; 2], [128.; 2]).unwrap();
+        let distant = source.with_origin([a; 2]).unwrap();
+        assert!(Arc::ptr_eq(&source.rgba, &distant.rgba));
+        let surface = public::Glass::CLEAR
+            .surface(
+                [0., 0., 120., 60.],
+                public::PublicShape::Capsule,
+                Interaction::default(),
+            )
+            .unwrap();
+        let far = Surface {
+            center: [a + 60., a + 30.],
+            ..surface
+        };
+        let local = Viewport {
+            width: 1,
+            height: 1,
+            origin: [60., -1e-6],
+            density: 1.,
+            magnification: 1e6,
+            samples: 1,
+        };
+        let view = Viewport {
+            origin: [a + 60., a],
+            ..local
+        };
+        assert!(view.render(&far, &distant).is_err());
+        for offset in [-1e-6, 1e-6] {
+            let expected = Viewport {
+                origin: [60., offset],
+                ..local
+            }
+            .render(&surface, &source)
+            .unwrap();
+            let actual = view
+                .render_rebased(&far, &distant, [a; 2], [0., offset])
+                .unwrap();
+            assert_eq!(expected, actual);
+            assert_eq!(actual[0][3], if offset < 0. { 0. } else { 1. });
+        }
+    }
+}
