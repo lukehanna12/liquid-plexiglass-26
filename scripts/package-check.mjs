@@ -10,7 +10,9 @@ const temp=mkdtempSync(join(tmpdir(),"lp26-package-"));
 const npm=process.platform==="win32"?"npm.cmd":"npm";
 const exec=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:"utf8",timeout:60000,maxBuffer:4*1024*1024});
 try{
- const [pack]=JSON.parse(exec(npm,["pack","--json","--ignore-scripts","--pack-destination",temp],root));
+ const packed=JSON.parse(exec(npm,["pack","--json","--ignore-scripts","--pack-destination",temp],root));
+ const pack=Array.isArray(packed)?packed[0]:packed;
+ assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
  for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/index.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
