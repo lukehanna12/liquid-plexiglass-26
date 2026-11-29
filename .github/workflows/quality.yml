@@ -31,7 +31,7 @@ jobs:
       - run: python3 scripts/check-native-caller-fixtures.py
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check
-      - run: npm pack --dry-run --json
+      - run: npm run check:package
       - run: python3 -m py_compile native/qualify.py
       - run: cargo build --release
 

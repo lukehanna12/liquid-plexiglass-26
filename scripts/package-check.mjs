@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+
+const root=fileURLToPath(new URL("..",import.meta.url));
+const temp=mkdtempSync(join(tmpdir(),"lp26-package-"));
+const npm=process.platform==="win32"?"npm.cmd":"npm";
+const exec=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:"utf8",timeout:60000,maxBuffer:4*1024*1024});
+try{
+ const [pack]=JSON.parse(exec(npm,["pack","--json","--ignore-scripts","--pack-destination",temp],root));
+ assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/index.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
+ const consumer=join(temp,"consumer");mkdirSync(consumer);
+ writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
+ exec(npm,["install","--offline","--ignore-scripts","--no-audit","--no-fund","--no-package-lock",join(temp,pack.filename)],consumer);
+ const installed=join(consumer,"node_modules","@dofinances","liquid-plexiglass-26");
+ const metadata=JSON.parse(readFileSync(join(installed,"package.json")));
+ assert.equal(metadata.private,true);assert.equal(metadata.version,pack.version);
+ const smoke=`
+import assert from "node:assert/strict";
+import {Glass,ContinuousScene,glassEffect,renderReference} from "@dofinances/liquid-plexiglass-26";
+import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
+import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
+import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
+const source=new ContinuousScene(1,1,[.2,.4,.6,1]);
+const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,shape:"capsule"});
+const frame=renderReference(surface,source,{width:2,height:2,origin:[7,7],samples:1});
+assert.equal(frame.length,16);assert.ok(frame.every(Number.isFinite));assert.ok(frame[3]>.5);
+assert.equal(typeof roundedBoxField,"function");assert.equal(typeof createEvaluator,"function");
+const server=await startServer();
+try{
+ for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl"]){
+  const response=await fetch(server.url+path);assert.equal(response.status,200,path);assert.ok((await response.text()).length>0,path);
+ }
+ assert.equal((await fetch(server.url+"/package.json")).status,404);
+ assert.equal((await fetch(server.url+"/evidence/provenance.json")).status,404);
+}finally{await server.close();}
+`;
+ writeFileSync(join(consumer,"smoke.mjs"),smoke);exec(process.execPath,["smoke.mjs"],consumer);
+ console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:3,installedConsumer:"passed",shaderServing:"passed"}));
+}finally{rmSync(temp,{recursive:true,force:true});}

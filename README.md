@@ -2,11 +2,11 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: research release candidate 0.1.0-rc.4; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: research release candidate 0.1.0-rc.5; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
-## Start
+## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+.
-- `npm test`, `cargo test`, `npm run check:parity`, `cargo build --release`
+- `npm test`, `cargo test`, `npm run check:parity`, `npm run check:package`, `cargo build --release`
 - `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
 - Browser CI: `npm install --no-save --package-lock=false playwright@1.56.1`, `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
 - Source census: `python3 scripts/audit-competitors.py`; matched operator report: `node scripts/operator-bench.mjs`; portable timing: `npm run bench`.
@@ -50,7 +50,12 @@ The output is premultiplied working-space RGBA, not display-space pixels. This r
 
 The low-level library includes signed extended-sRGB transfer, standalone ColorSync parameter evaluation and fixed-format output encoding diagnostics. These are separate from the production presentation path and do not select native runtime display state. See [output contract](docs/OUTPUT_COLOR.md). Rust vector rendering and JavaScript vector/union WebGPU readback evaluate original controls at each final pixel footprint. The [integration guide](docs/INTEGRATION.md) describes source updates, precision and reproducible demonstrations.
 
+## Private package distribution
+
+Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled.
+
 ## Evidence and limits
+- [RC5 qualification](docs/QUALIFICATION-RC5.md)
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)
 - [Architecture and coverage](docs/ARCHITECTURE.md)
 - [Native completion gate](docs/NATIVE_GATE.md)

@@ -1,6 +1,6 @@
 {
   "name": "@dofinances/liquid-plexiglass-26",
-  "version": "0.1.0-rc.4",
+  "version": "0.1.0-rc.5",
   "private": true,
   "type": "module",
   "exports": {
@@ -15,6 +15,7 @@
     "test": "node --test web/*.test.mjs tests/*.test.mjs",
     "serve": "node scripts/serve.mjs",
     "bench": "node scripts/bench.mjs",
+    "check:package": "node scripts/package-check.mjs",
     "check:parity": "node scripts/parity.mjs && node scripts/optical-parity.mjs && node scripts/air-parity.mjs && node scripts/mip-parity.mjs && node scripts/vector-parity.mjs && node scripts/public-parity.mjs && node scripts/output-parity.mjs && node scripts/air-optics-parity.mjs"
   },
   "description": "Native-evidence continuous optical field with independent Rust and WebGPU implementations",
