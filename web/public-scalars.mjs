@@ -47,7 +47,6 @@ export function nativeMipSelection(width,height,radiusOperand,otherOperand){
  const alignment=2**Math.min(available,7);
  return Object.freeze({available,maximum,level,logLevel,alignment,product:q,otherProduct:p,surfaceFlags:nativeMipSurfaceFlags(level)});
 }
-}
 // Exact retained Surface flag predicate. The caller must supply the global
 // byte if using a non-default branch; its unrestricted producer is not known.
 export function nativeMipSurfaceFlags(level,globalByte=0){
@@ -81,7 +80,7 @@ export function nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,ca
  if(![radius,otherRadius].every(v=>Number.isFinite(v)&&v>=0)||![captureScale,transformScale].every(v=>Number.isFinite(v)&&v>0)||captureScale>1)throw RangeError("Invalid native caller operands");
  const f=Math.fround,factor=f(transformScale*captureScale),radiusOperand=f(f(radius)*factor),otherOperand=f(f(otherRadius)*factor);
  const mip=nativeMipSelection(helperWidth,helperHeight,radiusOperand,otherOperand);
- const surfaceFlags=nativeMipSurfaceFlags(mip.level,globalMipGate),selectedSurfaceScale=captureScale*(surfaceFlags&128?.5:1);
+ const surfaceFlags=nativeMipSurfaceFlags(mip.level,globalMipGate),selectedSurfaceScale=captureScale*((surfaceFlags&128)!==0?.5:1);
  return Object.freeze({...mip,surfaceFlags,globalMipGate,factor,radiusOperand,otherOperand,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
 }
 export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1,globalMipGate=0}){

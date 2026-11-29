@@ -66,7 +66,7 @@ pub fn native_mip_selection(
     if !(p.is_finite() && q.is_finite() && p >= 0. && q >= 0.) {
         return Err(Error("invalid f32 helper products"));
     }
-    let dimension = (width.max(height) as f32).log2().floor() as u32 + 1;
+    let dimension = ((width.max(height) as f64).log2() as f32).floor() as u32 + 1;
     let scale = (p as f64).log2() as f32;
     let scale = scale.ceil().max(0.) as u32 + 1;
     let available = dimension.min(if scale == 1 && p != 0. { 2 } else { scale });
@@ -134,7 +134,8 @@ pub fn native_mip_capture_bounds(
     let ey = (oy / a + sh / a).ceil();
     Ok(MipCaptureBounds {
         mip,
-        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a].map(|v| v as i32),
+        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a]
+            .map(|v| v as i32),
     })
 }
 
