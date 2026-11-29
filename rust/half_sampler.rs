@@ -207,11 +207,19 @@ impl MipTexture {
         let last = self.levels.len() - 1;
         // Clamp before half conversion; integral endpoints are exactly representable.
         let l = (lod as f32 as f64).clamp(0., last as f64);
-        let exp = if l == 0. { -24 } else { ((l.log2().floor() as i32).max(-14)) - 10 };
+        let exp = if l == 0. {
+            -24
+        } else {
+            ((l.log2().floor() as i32).max(-14)) - 10
+        };
         let step = 2f64.powi(exp);
         let a = (l / step).floor();
         let fraction = l / step - a;
-        let rounded = (a + if fraction > 0.5 || fraction == 0.5 && a % 2. != 0. { 1. } else { 0. }) * step;
+        let rounded = (a + if fraction > 0.5 || fraction == 0.5 && a % 2. != 0. {
+            1.
+        } else {
+            0.
+        }) * step;
         let q = (rounded * 64.).floor() as usize;
         let level = q / 64;
         let r = (q % 64) as u32;
