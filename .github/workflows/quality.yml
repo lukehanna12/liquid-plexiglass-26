@@ -69,6 +69,7 @@ jobs:
       - run: node scripts/gpu-check.mjs
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs
+      - run: node scripts/half-sampler-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

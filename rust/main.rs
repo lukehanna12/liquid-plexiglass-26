@@ -357,7 +357,10 @@ fn half_sampler_contract() {
         if line.trim().is_empty() {
             continue;
         }
-        let v: Vec<f64> = line.split_whitespace().map(|x| x.parse().unwrap()).collect();
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|x| x.parse().unwrap())
+            .collect();
         if v[0] == 0. {
             let bits = blend_bits(
                 [v[1] as u16, v[2] as u16, v[3] as u16, v[4] as u16],

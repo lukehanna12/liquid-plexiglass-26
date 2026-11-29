@@ -94,7 +94,11 @@ pub fn axis(u: f64, n: usize) -> Result<(usize, usize, u32)> {
         return Err(Error("half coordinate transport overflow"));
     }
     let i = z.floor() as usize;
-    Ok((i, (i + 1).min(n - 1), ((z - i as f32) * 256.).round() as u32))
+    Ok((
+        i,
+        (i + 1).min(n - 1),
+        ((z - i as f32) * 256.).round() as u32,
+    ))
 }
 
 pub struct Texture {
@@ -113,7 +117,11 @@ impl Texture {
         {
             return Err(Error("invalid finite RGBA16Float texture"));
         }
-        Ok(Self { width, height, words })
+        Ok(Self {
+            width,
+            height,
+            words,
+        })
     }
     pub fn sample_bits(&self, u: f64, v: f64, c: usize) -> Result<u16> {
         if c > 3 {

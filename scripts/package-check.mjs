@@ -14,7 +14,7 @@ try{
  const pack=Array.isArray(packed)?packed[0]:(packed.filename?packed:packed["@dofinances/liquid-plexiglass-26"]);
  assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
- for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/index.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/index.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
  const consumer=join(temp,"consumer");mkdirSync(consumer);
  writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
@@ -36,7 +36,7 @@ assert.equal(frame.length,16);assert.ok(frame.every(Number.isFinite));assert.ok(
 assert.equal(typeof roundedBoxField,"function");assert.equal(typeof createEvaluator,"function");
 const server=await startServer();
 try{
- for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl"]){
+ for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl","/web/half-sampler.wgsl"]){
   const response=await fetch(server.url+path);assert.equal(response.status,200,path);assert.ok((await response.text()).length>0,path);
  }
  assert.equal((await fetch(server.url+"/package.json")).status,404);
