@@ -30,7 +30,7 @@ The explicit `projection: "air-background"` route (Rust `Glass::air_background_s
 
 The explicit standalone output-stage API is deliberately separate from the presentation shader. It evaluates signed extended-sRGB, the retained ColorSync curve/matrix parameters and five fixed-target encodings. The fixed encoding candidate matches 297 of 300 retained rows; the three remaining sRGB XR rows differ by one code. This is finite output-stage evidence, not runtime Q closure. See [output contract](OUTPUT_COLOR.md).
 
-The public SDK value probe separately validates five default-shape path-element comparisons and 17 equality controls. The explicit native-default descriptor is a capsule counterpart; nil tint is a no-op. The existing browser constructor default is unchanged. These public-value controls do not prove the private dynamic renderer or arbitrary SwiftUI Shape behavior.
+The public SDK value probe separately validates five default-shape path-element comparisons and 24 equality controls, including absent versus explicitly transparent tint and distinct zero-opacity colors. The explicit native-default descriptor is a capsule counterpart; nil tint is a no-op. The existing browser constructor default is unchanged. These public-value controls do not prove the private dynamic renderer or arbitrary SwiftUI Shape behavior.
 
 ## Explicit LPH optical route (RC4)
 

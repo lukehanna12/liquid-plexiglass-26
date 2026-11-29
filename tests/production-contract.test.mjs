@@ -79,3 +79,23 @@ test("high-level diamond presentation does not allocate a redundant GPU prefix",
  assert.match(canvas,/lastFrame=null;\s*const width=canvas.width/);
  assert.match(canvas,/stride\*height>device.limits.maxBufferSize/);
 });
+
+test("native transparent tint value semantics survive descriptor operations and grouping",async()=>{
+ const {glassButtonStyle,nativeStaticTintGraph}=await import("../web/index.mjs");
+ const r=Glass.regular,c=r.tint([0,0,0,0]),red=r.tint([1,0,0,0]),blue=r.tint([0,0,1,0]);
+ assert.equal(r.hasTint,false);assert.equal(c.hasTint,true);
+ assert.ok(!c.equals(r)&&!red.equals(r)&&!red.equals(blue)&&!c.equals(red));
+ assert.equal(c.tint(null),c);assert.ok(c.interactive(false).equals(c));
+ assert.ok(!Glass.identity.tint([0,0,0,0]).equals(Glass.identity));
+ assert.ok(c.appearance("light").appearance("dark").equals(c));
+ assert.ok(glassButtonStyle().equals(r.interactive()));
+ assert.ok(glassButtonStyle(true,[0,0,0,0]).equals(c.interactive()));
+ const a=glassEffect({id:"a",rect:[0,0,40,30],glass:r});
+ const b=glassEffect({id:"b",rect:[0,0,40,30],glass:c});
+ assert.equal(new GlassEffectContainer({spacing:5}).add(a).add(b).groups().length,2);
+ assert.throws(()=>glassEffect({...a,glass:c,projection:"air-background"}),/untinted/);
+ assert.throws(()=>glassEffectTransition(a,glassEffect({...a,glass:c}),.5),/material/);
+ const s=scene();assert.deepEqual(sample(a,s,15,15),sample(b,s,15,15));
+ const graph=g=>nativeStaticTintGraph({style:g.style,scheme:g.scheme,opacity:g.hasTint?g.rgba[3]:null});
+ assert.equal(graph(r).layerCount,13);assert.equal(graph(c).layerCount,20);
+});

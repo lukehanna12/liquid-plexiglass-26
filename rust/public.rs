@@ -23,6 +23,8 @@ pub struct Glass {
     pub style: Style,
     pub scheme: Scheme,
     pub rgba: Color,
+    /// Distinguishes an explicitly supplied transparent color from no tint.
+    pub has_tint: bool,
     pub interactive: bool,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -150,6 +152,7 @@ impl Glass {
         style: Style::Regular,
         scheme: Scheme::Dark,
         rgba: [0.; 4],
+        has_tint: false,
         interactive: false,
     };
     pub const CLEAR: Self = Self {
@@ -165,6 +168,7 @@ impl Glass {
             return Err(Error("invalid tint"));
         }
         self.rgba = rgba;
+        self.has_tint = true;
         Ok(self)
     }
     /// Native finite value semantics: a nil tint is a no-op, not a reset.
@@ -193,6 +197,7 @@ impl Glass {
         if !finite(&size)
             || size.iter().any(|x| *x <= 0.)
             || !self.rgba.iter().all(|x| (0. ..=1.).contains(x))
+            || (!self.has_tint && self.rgba != [0.; 4])
         {
             return Err(Error("invalid public material"));
         }
@@ -348,7 +353,7 @@ impl Glass {
         })
     }
     pub fn air_background_surface(self, rect: [f64; 4], shape: PublicShape) -> Result<Surface> {
-        if self.interactive || self.rgba[3] != 0. {
+        if self.interactive || self.has_tint {
             return Err(Error("AIR background requires static untinted material"));
         }
         let mut s = self.surface(rect, shape, Interaction::default())?;
@@ -677,7 +682,7 @@ impl Effect {
             self.glass
                 .surface_with_context(self.rect, self.shape, interaction, self.context)?;
         if self.air_background {
-            if self.glass.interactive || self.glass.rgba[3] != 0. {
+            if self.glass.interactive || self.glass.has_tint {
                 return Err(Error("AIR background requires static untinted material"));
             }
             if let Face::Regular { rows } = s.material.face {
@@ -901,6 +906,21 @@ mod public_value_tests {
         assert_eq!(r.tint_optional(None).unwrap(), r);
         assert_eq!(red.tint_optional(None).unwrap(), red);
         assert_ne!(red, r);
+        let clear = r.tint([0.; 4]).unwrap();
+        let red_zero = r.tint([1., 0., 0., 0.]).unwrap();
+        let blue_zero = r.tint([0., 0., 1., 0.]).unwrap();
+        assert_ne!(clear, r);
+        assert_ne!(red_zero, r);
+        assert_ne!(red_zero, blue_zero);
+        assert_ne!(clear, red_zero);
+        assert_eq!(clear.tint_optional(None).unwrap(), clear);
+        assert_eq!(clear.interactive(false), clear);
+        assert_ne!(Glass::IDENTITY.tint([0.; 4]).unwrap(), Glass::IDENTITY);
+        assert!(clear.has_tint);
+        assert!(!r.has_tint);
+        assert!(clear
+            .air_background_surface([0., 0., 120., 40.], PublicShape::Capsule)
+            .is_err());
         assert_eq!(red.tint(blue.rgba).unwrap(), blue);
         assert_eq!(r.interactive(true).interactive(false), r);
         assert_eq!(

@@ -32,3 +32,8 @@ let blue = r.tint(.blue)
 let on = r.interactive()
 print("TINT",red.tint(nil) == red,red.tint(.red) == red,red.tint(.blue) == blue,red.tint(.blue) == red,blue.tint(.red) == red)
 print("INTERACTIVE",on.interactive(false) == r,on.interactive(false) == on,on.interactive() == on,red.interactive().tint(nil) == red.interactive(),red.interactive(false) == red)
+
+let clearTint = r.tint(.clear)
+let redZero = r.tint(.red.opacity(0))
+let blueZero = r.tint(.blue.opacity(0))
+print("ZERO", clearTint == r, redZero == r, redZero == blueZero, clearTint == redZero, clearTint.tint(nil) == clearTint, clearTint.interactive(false) == clearTint, Glass.identity.tint(.clear) == Glass.identity)

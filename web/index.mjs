@@ -37,27 +37,27 @@ const freezeData=value=>{
  return value;
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
- a.glass.isInteractive===b.glass.isInteractive&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
+ a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
  a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
 export class Glass {
- constructor({style="regular",tint=[0,0,0,0],interactive=false,scheme="dark"}={}){
-  if(!["regular","clear","identity"].includes(style)||!finite(tint)||tint.length!==4||!tint.every(unit)||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
-  this.style=style;this.rgba=Object.freeze(tint.slice());this.isInteractive=interactive;this.scheme=scheme;Object.freeze(this);
+ constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
+  if(!["regular","clear","identity"].includes(style)||tint!==null&&(!finite(tint)||tint.length!==4||!tint.every(unit))||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
+  this.style=style;this.hasTint=tint!==null;this.rgba=Object.freeze(tint===null?[0,0,0,0]:tint.slice());this.isInteractive=interactive;this.scheme=scheme;Object.freeze(this);
  }
  static get regular(){return new Glass();}
  static get clear(){return new Glass({style:"clear"});}
  static get identity(){return new Glass({style:"identity"});}
  tint(rgba){if(rgba===null)return this;return new Glass({style:this.style,tint:rgba,interactive:this.isInteractive,scheme:this.scheme});}
- equals(other){return other instanceof Glass&&this.style===other.style&&this.scheme===other.scheme&&this.isInteractive===other.isInteractive&&this.rgba.every((v,i)=>v===other.rgba[i]);}
- interactive(enabled=true){return new Glass({style:this.style,tint:this.rgba,interactive:enabled,scheme:this.scheme});}
- appearance(scheme){return new Glass({style:this.style,tint:this.rgba,interactive:this.isInteractive,scheme});}
+ equals(other){return other instanceof Glass&&this.style===other.style&&this.scheme===other.scheme&&this.isInteractive===other.isInteractive&&this.hasTint===other.hasTint&&this.rgba.every((v,i)=>v===other.rgba[i]);}
+ interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
+ appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
 }
 export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",blurContext=null,projection="presentation"}){
  if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string"||!namespace||union!==null&&(typeof union!=="string"||!union))throw RangeError("Invalid surface");
  if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
- if(projection==="air-background"&&(glass.isInteractive||glass.rgba[3]!==0))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
+ if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
  const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace,blurContext:context,projection});
 }
@@ -140,7 +140,7 @@ export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  const mix=(a,b)=>a+(b-a)*t;
  return {surface:glassEffect({...to,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
 }
-export function glassButtonStyle(prominent=false,tint=[0,0,0,0]){if(prominent instanceof Glass)return prominent.interactive();if(typeof prominent!=="boolean")throw TypeError("Prominent flag or Glass required");return Glass.regular.tint(prominent&&tint[3]===0?[.15,.4,.9,.75]:tint).interactive();}
+export function glassButtonStyle(prominent=false,tint=null){if(prominent instanceof Glass)return prominent.interactive();if(typeof prominent!=="boolean")throw TypeError("Prominent flag or Glass required");return Glass.regular.tint(prominent&&tint===null?[.15,.4,.9,.75]:tint).interactive();}
 export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,velocity,target,dt,rate].every(Number.isFinite)||rate<=0)throw RangeError("Invalid spring");return glassSpring(value,velocity,target,dt,rate);}
 
 export {createCanvasRenderer} from "./canvas.mjs";

@@ -40,6 +40,7 @@ fn optical() {
                 Scheme::Light
             },
             rgba: [v[12], v[13], v[14], v[15]],
+            has_tint: true,
             interactive: v[11] != 0.,
         };
         let shape = match v[2] as u8 {

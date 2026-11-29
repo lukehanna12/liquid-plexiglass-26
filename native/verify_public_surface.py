@@ -30,10 +30,11 @@ def run():
         "DEFAULT 18.5 95.5 18 18 true",
         "EQUALITY true true true false false false false",
         "TINT true true true false true", "INTERACTIVE true false true true true",
+        "ZERO false false false false true true false",
     ]
     if rows != expected:
         raise AssertionError({"expected": expected, "observed": rows})
-    print(json.dumps({"defaultShapeCases": 5, "equalityControls": 17, "target": "25F80 / M2",
+    print(json.dumps({"defaultShapeCases": 5, "equalityControls": 24, "target": "25F80 / M2",
                       "rows": rows, "scope": "finite public path element equality and Glass value semantics, not rendered native optics"}))
 
 if __name__ == "__main__":
