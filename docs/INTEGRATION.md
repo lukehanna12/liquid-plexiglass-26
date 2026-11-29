@@ -31,3 +31,5 @@ The optional `originOffset` is added after removing the common anchor, preservin
 The finite half-texture compatibility API exposes nativeHalfBlendBits, NativeHalfTexture, NativeHalfMipTexture, nativeHalfTrilinearBits and nativeHalfDownsample (Rust: half_sampler). The continuous source reconstruction is separate. Explicit half mip sampling supports the recovered fractional LOD model using a two-level exponent alignment. See [the sampler arithmetic](HALF_SAMPLER.md).
 
 The target-specific `nativeMipCaptureBounds` computes the explicit helper's scalar outputs and padded capture rectangle, independently of display density or zoom. `nativeMipSurfaceFlags` applies the low-bit global mip gate; pass `globalMipGate` to `nativeBlurCaller` when that renderer operand is known. The default remains the observed zero control. These APIs do not infer the native global control or arbitrary public renderer inputs.
+
+Rust exposes the corresponding `native_mip_capture_bounds` and `native_blur_caller_with_gate`; `BlurContext::global_mip_gate` must be zero for the observed public offscreen branch, or supplied from measured renderer state for another branch.

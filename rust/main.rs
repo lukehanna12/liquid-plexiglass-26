@@ -499,12 +499,13 @@ fn main() {
                 .split_whitespace()
                 .map(|s| s.parse().unwrap())
                 .collect();
-            assert_eq!(v.len(), 7);
+            assert!(v.len() == 7 || v.len() == 8);
             let c = liquid_plexiglass_26::public::BlurContext {
                 helper_width: v[3] as u32,
                 helper_height: v[4] as u32,
                 other_radius: v[5],
                 transform_scale: v[6],
+                global_mip_gate: v.get(7).copied().unwrap_or(0.) as u8,
             };
             let (m, scale, word) =
                 liquid_plexiglass_26::public::native_blur_context(v[0] == 0., [v[1], v[2]], c)

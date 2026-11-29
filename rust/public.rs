@@ -33,6 +33,8 @@ pub struct BlurContext {
     pub helper_height: u32,
     pub other_radius: f64,
     pub transform_scale: f64,
+    /// Explicit renderer byte; zero is the observed public offscreen default.
+    pub global_mip_gate: u8,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct MipSelection {
@@ -206,14 +208,17 @@ pub fn native_blur_context(
     c: BlurContext,
 ) -> Result<(MipSelection, f64, f32)> {
     let radius = native_public_blur_radius(regular, size)?;
-    let out = native_blur_caller(BlurCaller {
-        helper_width: c.helper_width,
-        helper_height: c.helper_height,
-        radius,
-        other_radius: c.other_radius,
-        capture_scale: if regular { 0.25 } else { 0.5 },
-        transform_scale: c.transform_scale,
-    })?;
+    let out = native_blur_caller_with_gate(
+        BlurCaller {
+            helper_width: c.helper_width,
+            helper_height: c.helper_height,
+            radius,
+            other_radius: c.other_radius,
+            capture_scale: if regular { 0.25 } else { 0.5 },
+            transform_scale: c.transform_scale,
+        },
+        c.global_mip_gate,
+    )?;
     Ok((out.mip, out.selected_surface_scale, out.blur_word))
 }
 impl Glass {
