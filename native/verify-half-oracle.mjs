@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import {join} from "node:path";
-import {nativeHalfBlendBits,nativeHalfAxis} from "../web/half-sampler.mjs";
+import {nativeHalfAxis,nativeHalfBlendBits} from "../web/half-sampler.mjs";
 import {decodeBinary16} from "../web/binary16.mjs";
 const oracle=process.argv[2];if(!oracle)throw Error("Pinned Oracle checkout required");
 const commit=execFileSync("git",["rev-parse","HEAD"],{cwd:oracle,encoding:"utf8"}).trim();
@@ -13,13 +13,15 @@ function verify(name,coordinateKey,texKey,outKey,patternKey){
  const corpus=read(name);let count=0;
  for(const group of corpus.sets){
   const xy=Buffer.from(group[coordinateKey],"hex"),n=xy.length/8;
-  const weights=Array.from({length:n},(_,i)=>[nativeHalfAxis(xy.readFloatLE(i*8),4)[2],nativeHalfAxis(xy.readFloatLE(i*8+4),4)[2]]);
+  const coords=Array.from({length:n},(_,i)=>[nativeHalfAxis(xy.readFloatLE(i*8),4),nativeHalfAxis(xy.readFloatLE(i*8+4),4)]);
   for(const p of group[patternKey]){
    const tex=Buffer.from(p[texKey],"hex"),actual=Buffer.from(p[outKey],"hex");
-   const taps=Array.from({length:4},(_,c)=>[[1,1],[2,1],[1,2],[2,2]].map(([x,y])=>tex.readUInt16LE(((y*4+x)*4+c)*2)));
+   const words=Array.from({length:64},(_,i)=>tex.readUInt16LE(i*2));
    assert.equal(actual.length,n*16);
    for(let i=0;i<n;i++)for(let c=0;c<4;c++){
-    const v=decodeBinary16(nativeHalfBlendBits(taps[c],...weights[i]));
+    const [[a,b,kx],[d,e,ky]]=coords[i];
+    const taps=[(d*4+a)*4+c,(d*4+b)*4+c,(e*4+a)*4+c,(e*4+b)*4+c].map(j=>words[j]);
+    const v=decodeBinary16(nativeHalfBlendBits(taps,kx,ky));
     if(v!==actual.readFloatLE(i*16+c*4))throw Error("Oracle mismatch "+[name,group.variant,p.name,i,c,v,actual.readFloatLE(i*16+c*4)].join("/"));
     count++;
    }
