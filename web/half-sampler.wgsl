@@ -21,7 +21,7 @@ fn blend(q:Query)->u32{
  let kx=q.weights.x;let ky=q.weights.y;
  if(kx>256u||ky>256u){return 0xffffffffu;}
  let w=vec4<u32>((256u-kx)*(256u-ky),kx*(256u-ky),(256u-kx)*ky,kx*ky);
- var products=vec4<u32>(0u);var scales=vec4<i32>(0);var common=-128;
+ var products=vec4<u32>(0u);var scales=vec4<i32>(0);var sharedExponent=-128;
  for(var i=0u;i<4u;i++){
   let b=q.taps[i];let e=i32((b>>10u)&31u);
   if(b>65535u||e==31){return 0xffffffffu;}
@@ -29,18 +29,18 @@ fn blend(q:Query)->u32{
   if(m==0u||w[i]==0u){continue;}
   let scale=select(-24,e-25,e!=0);
   products[i]=m*w[i];scales[i]=scale;
-  common=max(common,scale+i32(firstLeadingBit(m))+i32(firstLeadingBit(w[i]))-16);
+  sharedExponent=max(sharedExponent,scale+i32(firstLeadingBit(m))+i32(firstLeadingBit(w[i]))-16);
  }
- if(common==-128){return 0u;}
+ if(sharedExponent==-128){return 0u;}
  var sum=0;
  for(var i=0u;i<4u;i++){
   if(products[i]==0u){continue;}
-  let shift=scales[i]+1-common;var v=0u;
+  let shift=scales[i]+1-sharedExponent;var v=0u;
   if(shift>=0){v=products[i]<<u32(shift);}
   else if(shift> -32){v=products[i]>>u32(-shift);}
   sum+=select(i32(v),-i32(v),(q.taps[i]&32768u)!=0u);
  }
- return pack(sum,common-17);
+ return pack(sum,sharedExponent-17);
 }
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) gid:vec3<u32>){
