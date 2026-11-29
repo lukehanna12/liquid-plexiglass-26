@@ -17,11 +17,12 @@ export async function createHalfSamplerEvaluator(){
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    async evaluate(rows){
     check();
-    if(!Array.isArray(rows)||!rows.length||rows.length>65536||rows.length*32>limit)throw RangeError("Invalid half sampler batch");
-    const input=new Uint32Array(rows.length*8);
-    rows.forEach(({taps,kx,ky},i)=>{
-     if(taps?.length!==4||!Array.from(taps).every(b=>Number.isInteger(b)&&b>=0&&b<=65535&&(b&0x7c00)!==0x7c00)||![kx,ky].every(k=>Number.isInteger(k)&&k>=0&&k<=256))throw RangeError("Invalid finite half sampler operand");
-     input.set([...taps,kx,ky,0,0],i*8);
+    if(!Array.isArray(rows)||!rows.length||rows.length>65536||rows.length*64>limit)throw RangeError("Invalid half sampler batch");
+    const input=new Uint32Array(rows.length*16);
+    const valid=t=>t?.length===4&&Array.from(t).every(b=>Number.isInteger(b)&&b>=0&&b<=65535&&(b&0x7c00)!==0x7c00);
+    rows.forEach(({taps,kx,ky,tapsB=[0,0,0,0],bx=0,by=0,r=0},i)=>{
+     if(!valid(taps)||!valid(tapsB)||![kx,ky,bx,by].every(k=>Number.isInteger(k)&&k>=0&&k<=256)||!Number.isInteger(r)||r<0||r>63)throw RangeError("Invalid finite half sampler operand");
+     input.set([...taps,...tapsB,kx,ky,bx,by,r,0,0,0],i*16);
     });
     let src,out,read;
     try{

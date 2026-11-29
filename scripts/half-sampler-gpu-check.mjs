@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {startServer} from "./serve.mjs";
-import {halfCases} from "./half-sampler-cases.mjs";
-import {nativeHalfBlendBits} from "../web/half-sampler.mjs";
+import {halfCases,mipCases} from "./half-sampler-cases.mjs";
+import {nativeHalfBlendBits,nativeHalfTrilinearBits} from "../web/half-sampler.mjs";
 import {mkdir,writeFile} from "node:fs/promises";
 const native=process.env.LP_NATIVE==="1";
 if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Native Apple silicon required");
-const rows=halfCases(),want=rows.map(r=>nativeHalfBlendBits(r.taps,r.kx,r.ky)),server=await startServer();
+const rows=[...halfCases(),...mipCases()],want=rows.map(r=>r.tapsB?nativeHalfTrilinearBits(r.taps,r.tapsB,r.kx,r.ky,r.bx,r.by,r.r):nativeHalfBlendBits(r.taps,r.kx,r.ky)),server=await startServer();
 let browser;
 try{
  const browserPath=process.env.LP_BROWSER;

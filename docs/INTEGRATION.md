@@ -28,4 +28,4 @@ Use `rebaseFrame(surface, scene, viewport, state, {anchor, originOffset})` to tr
 
 The optional `originOffset` is added after removing the common anchor, preserving subpixel viewport motion rather than rounding it away in a large absolute coordinate. This does not recover input precision already discarded by a host or establish arbitrary-precision local arithmetic. Ordinary APIs continue to reject exhausted precision.
 
-The finite half-texture compatibility API exposes nativeHalfBlendBits, NativeHalfTexture and nativeHalfDownsample (Rust: half_sampler). The continuous source reconstruction is separate. Integer-level half mip sampling is supported; fractional half LOD remains explicitly rejected. See [the sampler arithmetic](HALF_SAMPLER.md).
+The finite half-texture compatibility API exposes nativeHalfBlendBits, NativeHalfTexture and nativeHalfDownsample (Rust: half_sampler). The continuous source reconstruction is separate. Explicit half mip sampling supports the recovered fractional LOD model using a two-level exponent alignment. See [the sampler arithmetic](HALF_SAMPLER.md).

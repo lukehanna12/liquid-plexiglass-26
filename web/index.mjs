@@ -11,7 +11,7 @@ import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
 export {evaluateAirNoBleed,validateAirUniforms};
 export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
 export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
-export {nativeHalfBlendBits,nativeHalfAxis,NativeHalfTexture} from "./half-sampler.mjs";
+export {nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeBlurCaller} from "./public-scalars.mjs";
 export {nativeStaticTintGraph} from "./native-tint.mjs";

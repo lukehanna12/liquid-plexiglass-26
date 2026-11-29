@@ -19,7 +19,7 @@ kernel void probe(texture2d<float,access::sample> tex [[texture(0)]],
 let pipeline=try device.makeComputePipelineState(function:library.makeFunction(name:"probe")!)
 let folder=URL(fileURLWithPath:CommandLine.arguments[1],isDirectory:true)
 let mode=CommandLine.arguments[2]
-guard ["linear","mip","axis"].contains(mode) else{fatalError("Invalid probe mode")}
+guard ["linear","mip","mip-heldout","axis"].contains(mode) else{fatalError("Invalid probe mode")}
 let count=4096
 func write<T>(_ values:[T],_ name:String)throws{
     try values.withUnsafeBytes {try Data($0).write(to:folder.appendingPathComponent(name))}
@@ -56,32 +56,35 @@ if mode=="axis"{
         try write(capture(tex,points),"axis-\(n)-results.bin")
     }
 }else{
-    let mip=mode=="mip"
-    var rng:UInt32=mip ? 0xab719d2d : 0x79f2ab31
+    let mip=mode != "linear", heldout=mode=="mip-heldout"
+    var rng:UInt32=heldout ? 0x52ade73f : mip ? 0xab719d2d : 0x79f2ab31
     func next()->UInt32 {rng = rng &* 1664525 &+ 1013904223;return rng}
     var points=[SIMD4<Float>]()
     for _ in 0..<count{
         let x=Int(next()>>16)%1536-256,y=Int(next()>>16)%1536-256
-        let z=mip ? (Float(Int(next()>>16)%4096-512)+0.25)/1024 : 0
+        let z=mip ? (Float(Int(next()>>16)%(heldout ? 8192 : 4096)-512)+0.25)/1024 : 0
         points.append(SIMD4((Float(x)+0.125)/1024,(Float(y)+0.375)/1024,z,0))
     }
     try write(points,"\(mode)-points.bin")
-    for index in 0..<(mip ? 4 : 12){
-        let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba16Float,width:4,height:4,mipmapped:mip)
+    for index in 0..<(heldout ? 6 : mip ? 4 : 12){
+        let sizes=[(9,7),(17,11),(63,31),(1,9),(11,1),(16,8)]
+        let (width,height)=heldout ? sizes[index] : (4,4)
+        let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba16Float,width:width,height:height,mipmapped:mip)
         desc.usage=[.shaderRead]
         let tex=device.makeTexture(descriptor:desc)!
         var all=[UInt16]()
-        for level in 0..<(mip ? 3 : 1){
-            let n=4>>level
+        let levelCount=tex.mipmapLevelCount
+        for level in 0..<levelCount{
+            let w=max(1,width>>level), h=max(1,height>>level)
             var source=[UInt16]()
-            for _ in 0..<n*n*4{
+            for _ in 0..<w*h*4{
                 let r=next(),m=UInt16((r>>12)&1023),sign=UInt16((r>>16)&0x8000)
                 let e:UInt16
-                if mip {e=index==0 ? 14 : index==1 ? UInt16(1+((r>>2)%30)) : index==2 ? UInt16((r>>2)%2) : UInt16((r>>2)%31)}
+                if mip {e=index%4==0 ? 14 : index%4==1 ? UInt16(1+((r>>2)%30)) : index%4==2 ? UInt16((r>>2)%2) : UInt16((r>>2)%31)}
                 else {e=index<6 ? UInt16(1+((r>>2)%30)) : index<9 ? UInt16((r>>2)%2) : UInt16((r>>2)%31)}
                 source.append(sign|(e<<10)|m)
             }
-            source.withUnsafeBytes{tex.replace(region:MTLRegionMake2D(0,0,n,n),mipmapLevel:level,withBytes:$0.baseAddress!,bytesPerRow:n*8)}
+            source.withUnsafeBytes{tex.replace(region:MTLRegionMake2D(0,0,w,h),mipmapLevel:level,withBytes:$0.baseAddress!,bytesPerRow:w*8)}
             all.append(contentsOf:source)
         }
         try write(all,"\(mode)-source-\(index).bin")

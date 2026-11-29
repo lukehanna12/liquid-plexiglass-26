@@ -351,7 +351,7 @@ fn air_optics_contract() {
     }
 }
 fn half_sampler_contract() {
-    use liquid_plexiglass_26::half_sampler::{axis, blend_bits};
+    use liquid_plexiglass_26::half_sampler::{axis, blend_bits, trilinear_bits};
     for line in io::stdin().lock().lines() {
         let line = line.unwrap();
         if line.trim().is_empty() {
@@ -366,6 +366,16 @@ fn half_sampler_contract() {
                 [v[1] as u16, v[2] as u16, v[3] as u16, v[4] as u16],
                 v[5] as u32,
                 v[6] as u32,
+            )
+            .unwrap();
+            println!("{bits}");
+        } else if v[0] == 2. {
+            let bits = trilinear_bits(
+                [v[1] as u16, v[2] as u16, v[3] as u16, v[4] as u16],
+                [v[5] as u16, v[6] as u16, v[7] as u16, v[8] as u16],
+                [v[9] as u32, v[10] as u32],
+                [v[11] as u32, v[12] as u32],
+                v[13] as u32,
             )
             .unwrap();
             println!("{bits}");

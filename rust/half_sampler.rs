@@ -41,12 +41,11 @@ pub fn blend_bits(taps: [u16; 4], kx: u32, ky: u32) -> Result<u16> {
     if kx > 256 || ky > 256 || taps.iter().any(|b| b & 0x7c00 == 0x7c00) {
         return Err(Error("finite half words and Q8 weights required"));
     }
-    let weights = [
-        (256 - kx) * (256 - ky),
-        kx * (256 - ky),
-        (256 - kx) * ky,
-        kx * ky,
-    ];
+    let (sum, e) = align(taps, mip_weights(kx, ky, 64)?);
+    pack(sum, e - 17)
+}
+
+fn align(taps: [u16; 4], weights: [u32; 4]) -> (i32, i32) {
     let mut products = [0u32; 4];
     let mut exponents = [0i32; 4];
     let mut common = -128;
@@ -64,7 +63,7 @@ pub fn blend_bits(taps: [u16; 4], kx: u32, ky: u32) -> Result<u16> {
         common = common.max(scale + log2i(m) + log2i(w) - 16);
     }
     if common == -128 {
-        return Ok(0);
+        return (0, -128);
     }
     let mut sum = 0i32;
     for i in 0..4 {
@@ -81,7 +80,40 @@ pub fn blend_bits(taps: [u16; 4], kx: u32, ky: u32) -> Result<u16> {
         } as i32;
         sum += if taps[i] & 0x8000 != 0 { -v } else { v };
     }
-    pack(sum, common - 17)
+    (sum, common)
+}
+
+pub fn mip_weights(kx: u32, ky: u32, r: u32) -> Result<[u32; 4]> {
+    if kx > 256 || ky > 256 || r > 64 {
+        return Err(Error("invalid half mip weights"));
+    }
+    let a = ((256 - kx) * (256 - ky) * r + 32) / 64;
+    let b = (kx * (256 - ky) * r + 32) / 64;
+    Ok([a, b, (256 - kx) * r * 4 - a, kx * r * 4 - b])
+}
+
+pub fn trilinear_bits(
+    a: [u16; 4],
+    b: [u16; 4],
+    a_weights: [u32; 2],
+    b_weights: [u32; 2],
+    r: u32,
+) -> Result<u16> {
+    if r > 63 || a.iter().chain(b.iter()).any(|w| w & 0x7c00 == 0x7c00) {
+        return Err(Error("invalid finite half mip operands"));
+    }
+    let (sa, ea) = align(a, mip_weights(a_weights[0], a_weights[1], 64 - r)?);
+    let (sb, eb) = align(b, mip_weights(b_weights[0], b_weights[1], r)?);
+    let e = ea.max(eb);
+    let rebase = |s: i32, exp: i32| {
+        let shift = e - exp;
+        if shift >= 32 {
+            0
+        } else {
+            (s.unsigned_abs() >> shift) as i32 * s.signum()
+        }
+    };
+    pack(rebase(sa, ea) + rebase(sb, eb), e - 17)
 }
 
 /// Native coordinate witness: f32 multiplication, f32 subtraction, Q8 ties up.
@@ -123,14 +155,18 @@ impl Texture {
             words,
         })
     }
-    pub fn sample_bits(&self, u: f64, v: f64, c: usize) -> Result<u16> {
+    fn taps(&self, u: f64, v: f64, c: usize) -> Result<([u16; 4], [u32; 2])> {
         if c > 3 {
             return Err(Error("invalid half channel"));
         }
         let (a, b, x) = axis(u, self.width)?;
         let (d, e, y) = axis(v, self.height)?;
         let at = |x, y| self.words[(y * self.width + x) * 4 + c];
-        blend_bits([at(a, d), at(b, d), at(a, e), at(b, e)], x, y)
+        Ok(([at(a, d), at(b, d), at(a, e), at(b, e)], [x, y]))
+    }
+    pub fn sample_bits(&self, u: f64, v: f64, c: usize) -> Result<u16> {
+        let (taps, [x, y]) = self.taps(u, v, c)?;
+        blend_bits(taps, x, y)
     }
 }
 
@@ -145,5 +181,45 @@ mod tests {
         assert_eq!(blend_bits([0x0001, 0, 0, 0], 128, 0).unwrap(), 1);
         assert_eq!(axis(0.12548828125, 4).unwrap(), (0, 1, 1));
         assert!(blend_bits([0x7c00; 4], 0, 0).is_err());
+    }
+}
+
+/// Explicit half mip texture with the recovered per-level alignment rule.
+pub struct MipTexture {
+    levels: Vec<Texture>,
+}
+impl MipTexture {
+    pub fn new(levels: Vec<Texture>) -> Result<Self> {
+        if levels.is_empty()
+            || levels.len() > 12
+            || levels.windows(2).any(|l| {
+                l[1].width != (l[0].width / 2).max(1) || l[1].height != (l[0].height / 2).max(1)
+            })
+        {
+            return Err(Error("invalid half mip chain"));
+        }
+        Ok(Self { levels })
+    }
+    pub fn sample_bits(&self, u: f64, v: f64, lod: f64, c: usize) -> Result<u16> {
+        if !lod.is_finite() {
+            return Err(Error("finite mip LOD required"));
+        }
+        let last = self.levels.len() - 1;
+        // Clamp before half conversion; integral endpoints are exactly representable.
+        let l = (lod as f32 as f64).clamp(0., last as f64);
+        let exp = if l == 0. { -24 } else { ((l.log2().floor() as i32).max(-14)) - 10 };
+        let step = 2f64.powi(exp);
+        let a = (l / step).floor();
+        let fraction = l / step - a;
+        let rounded = (a + if fraction > 0.5 || fraction == 0.5 && a % 2. != 0. { 1. } else { 0. }) * step;
+        let q = (rounded * 64.).floor() as usize;
+        let level = q / 64;
+        let r = (q % 64) as u32;
+        let (a, aw) = self.levels[level].taps(u, v, c)?;
+        if r == 0 {
+            return blend_bits(a, aw[0], aw[1]);
+        }
+        let (b, bw) = self.levels[(level + 1).min(last)].taps(u, v, c)?;
+        trilinear_bits(a, b, aw, bw, r)
     }
 }
