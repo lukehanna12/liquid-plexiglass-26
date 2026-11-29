@@ -37,7 +37,8 @@ export function halfTowardZeroBits(value){
 }
 export const OUTPUT_FORMATS=Object.freeze(["rgba16Float","bgra8Unorm","bgra8Unorm_sRGB","bgra10XR","bgra10XR_sRGB"]);
 // Mathematical encoding candidate. A half-quantized linear XR intermediate
-// matches the retained finite rows; the sRGB XR conversion still has residuals.
+// and a measured half/Q13 sRGB XR candidate match retained finite rows.
+// The independently swept XR control domain still contains one-code residuals.
 export function encodeFixedOutput(rgba,format){
  if(!finite(rgba)||!OUTPUT_FORMATS.includes(format))throw RangeError("Invalid explicit output");
  const src=rgba.map(Math.fround);
@@ -47,7 +48,12 @@ export function encodeFixedOutput(rgba,format){
   src.forEach((x,i)=>view.setUint16(i*2,halfTowardZeroBits(x),true));return out;
  }
  const bgra=[src[2],src[1],src[0],src[3]];
- if(format.endsWith("_sRGB"))for(let i=0;i<3;i++)bgra[i]=encodeSRGB(bgra[i]);
+ if(format==="bgra10XR_sRGB"){
+  for(let i=0;i<4;i++){
+   const h=decodeBinary16(binary16Bits(bgra[i])),v=Number.isFinite(h)?h:bgra[i];
+   bgra[i]=i===3?v:encodeSRGB(even(v*8192)/8192);
+  }
+ }else if(format.endsWith("_sRGB"))for(let i=0;i<3;i++)bgra[i]=encodeSRGB(bgra[i]);
  if(format.startsWith("bgra10")){
   const out=new Uint8Array(8),view=new DataView(out.buffer);
   bgra.forEach((x,i)=>{const v=format==="bgra10XR"?decodeBinary16(binary16Bits(x)):x;view.setUint16(i*2,clamp(even(384+510*v),0,1023)*64,true);});return out;

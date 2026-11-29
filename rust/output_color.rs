@@ -100,7 +100,17 @@ pub fn encode_fixed_output(rgba: Color, format: Format) -> Result<Vec<u8>> {
         return Ok(out);
     }
     let mut a = [src[2], src[1], src[0], src[3]];
-    if matches!(format, Format::Bgra8UnormSrgb | Format::Bgra10XrSrgb) {
+    if format == Format::Bgra10XrSrgb {
+        for (i, x) in a.iter_mut().enumerate() {
+            let h = decode_half(half_bits(*x));
+            let v = if h.is_finite() { h } else { *x };
+            *x = if i == 3 {
+                v
+            } else {
+                encode_srgb(even(v * 8192.) / 8192.)?
+            };
+        }
+    } else if format == Format::Bgra8UnormSrgb {
         for v in &mut a[..3] {
             *v = encode_srgb(*v)?
         }

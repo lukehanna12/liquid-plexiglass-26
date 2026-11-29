@@ -1,0 +1,64 @@
+import Foundation
+import Metal
+import simd
+
+guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
+    fatalError("Metal unavailable")
+}
+let library = try device.makeLibrary(source: """
+#include <metal_stdlib>
+using namespace metal;
+vertex float4 vertexMain(uint i [[vertex_id]]) {
+    const float2 p[3] = {float2(-1,-1),float2(3,-1),float2(-1,3)};
+    return float4(p[i],0,1);
+}
+fragment float4 fragmentMain(float4 p [[position]], constant float4 *input [[buffer(0)]]) {
+    return input[uint(p.x)];
+}
+""", options: nil)
+let desc = MTLRenderPipelineDescriptor()
+desc.vertexFunction = library.makeFunction(name: "vertexMain")
+desc.fragmentFunction = library.makeFunction(name: "fragmentMain")
+desc.colorAttachments[0].pixelFormat = .bgra10_xr_srgb
+let pipeline = try device.makeRenderPipelineState(descriptor: desc)
+
+func capture(_ group: String, _ values: [SIMD4<Float>]) {
+    let n = values.count
+    let td = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra10_xr_srgb, width: n, height: 1, mipmapped: false)
+    td.storageMode = .shared
+    td.usage = .renderTarget
+    guard let target = device.makeTexture(descriptor: td),
+          let buffer = values.withUnsafeBytes({ device.makeBuffer(bytes: $0.baseAddress!, length: $0.count) }),
+          let command = queue.makeCommandBuffer() else { fatalError("Allocation failed") }
+    let pass = MTLRenderPassDescriptor()
+    pass.colorAttachments[0].texture = target
+    pass.colorAttachments[0].loadAction = .dontCare
+    pass.colorAttachments[0].storeAction = .store
+    guard let enc = command.makeRenderCommandEncoder(descriptor: pass) else { fatalError("Encoder unavailable") }
+    enc.setRenderPipelineState(pipeline)
+    enc.setFragmentBuffer(buffer, offset: 0, index: 0)
+    enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+    enc.endEncoding()
+    command.commit()
+    command.waitUntilCompleted()
+    guard command.status == .completed else { fatalError(String(describing: command.error)) }
+    var result = [UInt16](repeating: 0, count: 4*n)
+    result.withUnsafeMutableBytes {
+        target.getBytes($0.baseAddress!, bytesPerRow: 8*n, from: MTLRegionMake2D(0,0,n,1), mipmapLevel: 0)
+    }
+    for i in 0..<n {
+        let v = values[i]
+        let bits = [v.x.bitPattern, v.y.bitPattern, v.z.bitPattern, v.w.bitPattern].map(String.init)
+        let codes = result[(4*i)..<(4*i+4)].map { String($0 >> 6) }
+        print(([group] + bits + codes).joined(separator: " "))
+    }
+}
+func gray(_ x: Float) -> SIMD4<Float> { SIMD4(x,x,x,1) }
+let controls: [Float] = [0.001,0,1,0.5]
+let grid = controls + (0..<1024).map { Float(-0.005)+Float($0)*Float(0.000017) }
+    + (0..<1024).map { Float(-0.6)+Float($0)*Float(0.002123) }
+let heldout = controls + (0..<2048).map { Float(-0.0063)+Float($0)*Float(0.000006731) }
+    + (0..<2048).map { Float(-0.8)+Float($0)*Float(0.001417) }
+capture("grid", grid.map(gray))
+capture("heldout", heldout.map(gray))
+capture("alpha", (0..<2048).map { SIMD4<Float>(0.001,0.5,1,Float($0)*Float(0.0004897)) })

@@ -9,7 +9,7 @@ const rgba=bits=>{const b=Buffer.alloc(16);bits.forEach((x,i)=>b.writeUInt32LE(x
 test("signed extended sRGB reference is invertible without clamping",()=>{
  for(const x of [-4,-1,-.5,-.04,0,.04,.5,1,4])assert.ok(Math.abs(encodeSRGB(decodeSRGB(x))-x)<1e-7);
 });
-test("fixed target encoding witnesses: exact half, BGRA8 and linear XR, bounded sRGB XR residuals",()=>{
+test("fixed target encoding witnesses: all five finite format controls reproduce",()=>{
  const counts={};
  for(const r of fixtures.rows){
   const got=Buffer.from(encodeFixedOutput(rgba(r.input_bits),r.format)),expected=Buffer.from(r.pixel_hex,"hex");
@@ -20,7 +20,7 @@ test("fixed target encoding witnesses: exact half, BGRA8 and linear XR, bounded 
  assert.equal(fixtures.rows.length,300);
  for(const f of ["rgba16Float","bgra8Unorm","bgra8Unorm_sRGB"])assert.deepEqual(counts[f],{n:60,exact:60,maxCodeError:0});
  assert.deepEqual(counts.bgra10XR,{n:60,exact:60,maxCodeError:0});
- assert.deepEqual(counts.bgra10XR_sRGB,{n:60,exact:57,maxCodeError:1});
+ assert.deepEqual(counts.bgra10XR_sRGB,{n:60,exact:60,maxCodeError:0});
 });
 test("half render-target truncation differs explicitly from IEEE nearest-even",()=>{
  assert.equal(halfTowardZeroBits(.18),0x31c2);assert.equal(halfTowardZeroBits(-.18),0xb1c2);
@@ -35,4 +35,14 @@ test("standalone ColorSync real arithmetic model matches retained conversion wit
   for(let k=0;k<4;k++)max=Math.max(max,Math.abs(y[k]-dst.readFloatLE(i+4*k)));
  }
  assert.ok(max<2e-5,"max error "+max);
+});
+test("XR candidate preserves signed extended values, alpha and saturation",()=>{
+ const code=(x,a=1)=>{const b=Buffer.from(encodeFixedOutput([x,x,x,a],"bgra10XR_sRGB"));return [b.readUInt16LE(0)>>6,b.readUInt16LE(6)>>6];};
+ assert.deepEqual(code(.001),[390,894]);
+ assert.deepEqual(code(0,0),[384,384]);
+ assert.deepEqual(code(1),[894,894]);
+ assert.deepEqual(code(-1e30,1e30),[0,1023]);
+ assert.deepEqual(code(1e30,-1e30),[1023,0]);
+ // Independent Metal residuals are not corrected with a lookup table.
+ for(const [x,native] of [[-.3749000132083893,54],[-.014982044696807861,318],[.08704197406768799,551],[.21315497159957886,639],[1.525296926498413,997]])assert.ok(Math.abs(code(x)[0]-native)<=1);
 });
