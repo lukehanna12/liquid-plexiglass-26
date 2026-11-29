@@ -536,7 +536,7 @@ impl Viewport {
         anchor: Vec2,
         origin_offset: Vec2,
     ) -> Result<(Surface, Scene, Self)> {
-        if !finite(&anchor) || !finite(&origin_offset) {
+        if !finite(&anchor) || !finite(&origin_offset) || !finite(&surface.interaction.pointer) {
             return Err(Error("invalid frame anchor"));
         }
         let relative = |p: Vec2| [p[0] - anchor[0], p[1] - anchor[1]];
@@ -793,8 +793,7 @@ mod rebased_frame_tests {
     #[test]
     fn large_world_translation_preserves_subpixel_optics_and_shares_source() {
         let a = 1e14;
-        let source =
-            Scene::new(2, 2, vec![[0.2, 0.3, 0.4, 1.]; 4], [0.; 2], [128.; 2]).unwrap();
+        let source = Scene::new(2, 2, vec![[0.2, 0.3, 0.4, 1.]; 4], [0.; 2], [128.; 2]).unwrap();
         let distant = source.with_origin([a; 2]).unwrap();
         assert!(Arc::ptr_eq(&source.rgba, &distant.rgba));
         let surface = public::Glass::CLEAR

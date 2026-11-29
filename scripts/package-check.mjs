@@ -24,13 +24,14 @@ try{
  assert.equal(metadata.private,true);assert.equal(metadata.version,pack.version);
  const smoke=`
 import assert from "node:assert/strict";
-import {Glass,ContinuousScene,glassEffect,renderReference} from "@dofinances/liquid-plexiglass-26";
+import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference} from "@dofinances/liquid-plexiglass-26";
 import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
 import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
 import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
 const source=new ContinuousScene(1,1,[.2,.4,.6,1]);
 const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,shape:"capsule"});
 const frame=renderReference(surface,source,{width:2,height:2,origin:[7,7],samples:1});
+assert.deepEqual(renderRebasedReference(surface,source,{width:2,height:2,origin:[7,7],samples:1}),frame);
 assert.equal(frame.length,16);assert.ok(frame.every(Number.isFinite));assert.ok(frame[3]>.5);
 assert.equal(typeof roundedBoxField,"function");assert.equal(typeof createEvaluator,"function");
 const server=await startServer();

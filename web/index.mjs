@@ -59,7 +59,7 @@ export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangl
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
  const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,geometry,path,union,namespace,blurContext:context,projection});
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,blurContext:context,projection});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
 export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
