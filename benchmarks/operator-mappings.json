@@ -96,7 +96,41 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Equal-radius specialization of four-corner distance",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "hyalite-squircle-raw",
+        "lines": [
+          247,
+          253
+        ],
+        "scope": "raw default squircle Snell displacement before slope limiting, table construction and encoding"
+      },
+      "support": [
+        {
+          "path": "hyalite.js",
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a",
+          "lines": [
+            247,
+            253
+          ]
+        },
+        {
+          "path": "hyalite.js",
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a",
+          "lines": [
+            146,
+            151
+          ]
+        },
+        {
+          "path": "hyalite.js",
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a",
+          "lines": [
+            220,
+            230
+          ]
+        }
+      ]
     },
     {
       "repository": "Oliverrr2424/webgl-apple-liquid-glass",
@@ -263,7 +297,33 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "coverage-field",
       "scope": "GLSL overlay mask, not a claim about upstream refraction",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "smoothstep-edge-bevel-component",
+        "lines": [
+          3063,
+          3067
+        ],
+        "scope": "scalar offset magnitude with refraction and bevel-depth amplitudes set equal; ignores centre fade, normals, geometry distance saturation and tilt"
+      },
+      "support": [
+        {
+          "path": "scripts/liquidGL.js",
+          "blob": "b76e6872bf1c93ecacff646d09a77f5ce5f24ddb",
+          "lines": [
+            3063,
+            3067
+          ]
+        },
+        {
+          "path": "scripts/liquidGL.js",
+          "blob": "b76e6872bf1c93ecacff646d09a77f5ce5f24ddb",
+          "lines": [
+            3037,
+            3041
+          ]
+        }
+      ]
     },
     {
       "repository": "tomacco/amazing-glass",
@@ -326,7 +386,33 @@
       "stage": "optical-field",
       "scope": "Native-inspired npm path, circular cornerPower=2; other profiles unscored.",
       "normal": false,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "superellipse-snell-component",
+        "lines": [
+          70,
+          85
+        ],
+        "scope": "isolated Snell bend component with explicit bevel power 4 and IOR 1.5; excludes coverage, axis and dome fades and legacy rest-source branch"
+      },
+      "support": [
+        {
+          "path": "ports/npm/optics.mjs",
+          "blob": "cbb380a40173690bcdd588129c8bed3ee0ca3279",
+          "lines": [
+            70,
+            85
+          ]
+        },
+        {
+          "path": "ports/npm/optics.mjs",
+          "blob": "cbb380a40173690bcdd588129c8bed3ee0ca3279",
+          "lines": [
+            160,
+            167
+          ]
+        }
+      ]
     },
     {
       "repository": "martin65536/liquid-glass-webgl",
@@ -389,7 +475,33 @@
       "stage": "optical-field",
       "scope": "Shader helper in common logical aspect-normalized units.",
       "normal": false,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "center-coordinate-contraction",
+        "lines": [
+          89,
+          95
+        ],
+        "scope": "isolated green-channel coordinate contraction factor 1-sin(bend) on unit position; not normal-direction displacement or chromatic effect"
+      },
+      "support": [
+        {
+          "path": "src/glassPassShader.ts",
+          "blob": "3a574df132bddde08284c5131173ecb2d31b305d",
+          "lines": [
+            89,
+            95
+          ]
+        },
+        {
+          "path": "src/glassPassShader.ts",
+          "blob": "3a574df132bddde08284c5131173ecb2d31b305d",
+          "lines": [
+            118,
+            126
+          ]
+        }
+      ]
     },
     {
       "repository": "namipsg/liquid-glass-forge",
@@ -404,7 +516,33 @@
       "stage": "optical-field",
       "scope": "CPU geometry and outward normal, before coverage/weight.",
       "normal": true,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "elliptical-ray-v2",
+        "lines": [
+          354,
+          362
+        ],
+        "scope": "optional v2 elliptical refraction displacement coefficient before strength, source scaling and sampling; not v1 default"
+      },
+      "support": [
+        {
+          "path": "packages/cpu/src/kernel.ts",
+          "blob": "d96b46f0ea2f9926b8c423da27386df50518f2fa",
+          "lines": [
+            354,
+            362
+          ]
+        },
+        {
+          "path": "packages/cpu/src/kernel.ts",
+          "blob": "d96b46f0ea2f9926b8c423da27386df50518f2fa",
+          "lines": [
+            163,
+            171
+          ]
+        }
+      ]
     },
     {
       "repository": "AndrewPrifer/liquid-dom",
@@ -562,7 +700,33 @@
       "operator": "squircle-first-order-distance",
       "stage": "optical-field",
       "scope": "Explicit non-round branch; matched effective radius, no CSS inflation",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "rim-nearest-table",
+        "lines": [
+          113,
+          155
+        ],
+        "scope": "optional rim pseudo-height displacement magnitude, nearest lookup at 128 samples, before map channel quantization"
+      },
+      "support": [
+        {
+          "path": "packages/glass/src/LiquiGlass.tsx",
+          "blob": "03062617150bdbee12f42c09d452188e5da03ab3",
+          "lines": [
+            113,
+            155
+          ]
+        },
+        {
+          "path": "packages/glass/src/LiquiGlass.tsx",
+          "blob": "03062617150bdbee12f42c09d452188e5da03ab3",
+          "lines": [
+            327,
+            340
+          ]
+        }
+      ]
     },
     {
       "repository": "iyinchao/liquid-glass-studio",

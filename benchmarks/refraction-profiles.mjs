@@ -25,6 +25,27 @@ export function profile(operator,bezel,thickness,ior=1.5){
   return t=>{const x=clamp(1-t,0,1);return x*x*(3-2*x);};
  }
  if(operator==="shallow-refraction-power")return t=>(1-clamp(t,0,1))**2.2;
+ if(operator==="hyalite-squircle-raw"){
+  return t=>{const x=clamp(t,0,1),l=Math.max(0,x-.001),r=Math.min(1,x+.001),a=Math.atan((squircle(r)-squircle(l))/(r-l)),b=Math.sign(a)*Math.asin(Math.min(1,Math.sin(Math.abs(a))/1.5));return (thickness+bezel*circle(x))*Math.tan(a-b);};
+ }
+ if(operator==="elliptical-ray-v2")return t=>{
+  const u=clamp(1-t,0,1),nz=Math.sqrt(Math.max(0,1-u*u)),eta=2/3,bend=Math.sqrt(1-eta*eta*u*u)-eta*nz;
+  return -u*bend/(eta+bend*nz);
+ };
+ if(operator==="superellipse-snell-component")return t=>{
+  const u=1-clamp(t,.002,.998),slope=u**3/Math.max(1-u**4,1e-4)**.75,inv=1/Math.sqrt(1+slope*slope),si=slope*inv,ci=inv,st=si/Math.max(ior,1.0001),ct=Math.sqrt(Math.max(1-st*st,0));
+  return (si*ct-ci*st)/Math.max(ci*ct+si*st,1e-4);
+ };
+ if(operator==="rim-nearest-table"){
+  const lut=Float32Array.from({length:128},(_,i)=>(1-Math.max(i/127,1/1024))**2);
+  return t=>t>=0&&t<1?lut[Math.min(Math.round(t*127),127)]:0;
+ }
+ if(operator==="center-coordinate-contraction")return t=>1-Math.sin(clamp(t,0,1)**.25*1.57);
+ if(operator==="smoothstep-edge-bevel-component")return t=>{
+  const d=clamp(t,0,1),edge=1-d*d*(3-2*d);
+  // Two explicitly equal amplitudes; no fitting to the AIR reference.
+  return edge+edge**10;
+ };
  if(operator==="circle-snell-ray")return t=>{
   const l=Math.max(0,t-.001),r=Math.min(1,t+.001),d=(circle(r)-circle(l))/Math.max(r-l,.000001),mag=Math.hypot(d,1),nx=-d/mag,ny=-1/mag,eta=1/ior,k=1-eta*eta*(1-ny*ny);
   if(k<0)return 0;const rx=-(eta*ny+Math.sqrt(k))*nx,ry=eta-(eta*ny+Math.sqrt(k))*ny;
