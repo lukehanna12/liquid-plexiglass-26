@@ -2,7 +2,7 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: research release candidate 0.1.0-rc.5; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: research release candidate 0.1.0-rc.6; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+.
@@ -55,6 +55,7 @@ The low-level library includes signed extended-sRGB transfer, standalone ColorSy
 Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled.
 
 ## Evidence and limits
+- [RC6 qualification](docs/QUALIFICATION-RC6.md)
 - [RC5 qualification](docs/QUALIFICATION-RC5.md)
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)
 - [Architecture and coverage](docs/ARCHITECTURE.md)
@@ -69,4 +70,4 @@ The private Oracle is not a universal native renderer. Do not infer global exact
 
 After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
 
-The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, and odd half mip hashes. It is an explicit compatibility path, not the continuous logical optical field.
+The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, odd half mip hashes, and independent fractional-mip native controls. It is an explicit compatibility path, not the continuous logical optical field.
