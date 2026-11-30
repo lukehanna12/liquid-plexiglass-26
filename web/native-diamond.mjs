@@ -15,10 +15,15 @@ export function diamond(scene,x,y,sx=scene.step[0],sy=scene.step[1]){
  return out;
 }
 export function halfDiamond(sample){
- const sums=GROUPS.map(g=>g.map(([a,b])=>half(sample(a,b))).reduce((x,y)=>half(x+y)));
- let v=half(sums[3]*WEIGHTS[3]);
- for(const i of [1,2,0])v=half(v+sums[i]*WEIGHTS[i]);
- return v;
+ // Fixed tap order and binary16 operation boundaries are unchanged.
+ // Avoid allocating temporary arrays for each sampled channel.
+ const outer=half(half(half(half(sample(0,-2))+half(sample(-2,0)))+half(sample(2,0)))+half(sample(0,2)));
+ const diagonal=half(half(half(half(sample(-1,-1))+half(sample(1,-1)))+half(sample(-1,1)))+half(sample(1,1)));
+ const inner=half(half(half(half(sample(0,-1))+half(sample(-1,0)))+half(sample(1,0)))+half(sample(0,1)));
+ let v=half(half(sample(0,0))*WEIGHTS[3]);
+ v=half(v+diagonal*WEIGHTS[1]);
+ v=half(v+inner*WEIGHTS[2]);
+ return half(v+outer*WEIGHTS[0]);
 }
 const toUnorm=unormByte;
 // Finite BGRA8 route, including tested odd dimensions. Source and target dimensions

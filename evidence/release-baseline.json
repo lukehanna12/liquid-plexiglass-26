@@ -700,6 +700,14 @@
       "scope": "Explicit finite 320x64 settled Regular capsule grayscale selector. Exact reconstructed half rows across all 66 controls, not a general native brightness reducer, adaptive timing model, or direct packed matrix capture for every control.",
       "gitBlob": "02b51ed1d492b3e04606f33d02440ab99c1db5ca",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-diamond.mjs",
+      "line": 18,
+      "anchor": "Fixed tap order and binary16 operation boundaries are unchanged.",
+      "scope": "Portable sparse finite CPU half-diamond evaluation. Preserves recovered compatibility arithmetic; no claim of native full GPU implementation or automatic mip selection.",
+      "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -773,6 +781,15 @@
         "evidence/optimization/lattice-selector/native-face-default-apple.json",
         "evidence/optimization/lattice-selector/native-face-default-swiftshader.json"
       ]
+    },
+    {
+      "path": "web/native-diamond.mjs",
+      "baselineGitBlob": "1f55528d5323f36f3d2a580f24e9630828a6e117",
+      "baselineSource": "benchmarks/baselines/pre-half-diamond.mjs",
+      "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "transform": "specializeHalfDiamond",
+      "performanceEvidence": "evidence/optimization/half-diamond/receipt.json",
+      "scope": "Exact ordered finite half-diamond evaluation without temporary arrays. Not a different optical kernel or a change to continuous geometry."
     }
   ],
   "addedRuntime": [

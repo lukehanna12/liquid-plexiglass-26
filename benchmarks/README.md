@@ -159,3 +159,20 @@ The Apple M2 receipt retains twelve interleaved batches per path,
 429,040 calls per batch, and median 217.95 ns versus 15.71 ns for the
 previous and sparse filled constructor, respectively. It does not
 establish a cross-language peer win or full renderer speed.
+
+### Finite binary16 diamond CPU specialization
+
+The fixed 13-tap half-diamond accumulation avoids array allocations
+while retaining the original sampled coordinate sequence, individual
+half conversions, addition order and group accumulation order.
+Regression controls cover 50,000 kernel calls, 35,024 downsample
+output words and complete finite mip chains including odd dimensions
+and both base-copy branches. Run
+`node --test tests/native-half-diamond-specialization.test.mjs`
+and `node scripts/half-diamond-performance.mjs`.
+
+On Apple M2, median kernel latency is 2.2026 to 1.7058 microseconds.
+BGRA8 downsampling at 128x64 and 127x65 improves from 30.0076 to
+25.5731 ms and 30.2514 to 25.8840 ms; half textures improve from
+42.1432 to 39.3794 ms and 43.7687 to 40.9701 ms. These are matched
+finite CPU compatibility-route comparisons, not competitor GPU wins.
