@@ -1,5 +1,12 @@
 # Changelog
 
+
+### Oracle integration
+
+- Integrated native-half mip sampling in the explicit AIR optical pipeline.
+- Added recovered edge-bleed and seven-sample foreground refraction operators with Rust and WebGPU parity.
+- Preserved original baseline and documented the scoped Oracle evidence inventory.
+
 ## 0.1.0-rc.6 private production hardening
 
 - Explicit auto, CPU and GPU backend routing for surface, union,

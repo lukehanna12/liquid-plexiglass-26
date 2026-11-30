@@ -86,11 +86,56 @@ fn distribution(d: f64, u: &Uniforms) -> f64 {
             })
             .sum::<f64>()
 }
+/// Explicit recovered edge-bleed parameters; no private selector or producer.
+#[derive(Clone, Copy, Debug)]
+pub struct Bleed {
+    pub rows: [[f64; 4]; 3],
+    pub darken: Vec2,
+    pub amount: f64,
+    pub height: f64,
+    pub blur_word: f64,
+    pub start: f64,
+    pub end: f64,
+    pub opacity: f64,
+}
+impl Bleed {
+    pub fn validate(&self) -> Result<()> {
+        if self.rows.iter().any(|r| !finite(r))
+            || !finite(&self.darken)
+            || !finite(&[
+                self.amount,
+                self.height,
+                self.blur_word,
+                self.start,
+                self.end,
+                self.opacity,
+            ])
+            || self.height <= 0.
+            || self.blur_word < 0.
+            || !unit(self.opacity)
+            || (self.start == self.end && self.opacity != 0.)
+        {
+            return Err(Error("invalid AIR bleed operands"));
+        }
+        Ok(())
+    }
+}
 pub fn evaluate(
     p: Point,
     u: &Uniforms,
-    mut sampler: impl FnMut(Vec2, f64) -> Result<Color>,
+    sampler: impl FnMut(Vec2, f64) -> Result<Color>,
 ) -> Result<Evaluation> {
+    evaluate_background(p, u, sampler, None)
+}
+pub fn evaluate_background(
+    p: Point,
+    u: &Uniforms,
+    mut sampler: impl FnMut(Vec2, f64) -> Result<Color>,
+    bleed: Option<&Bleed>,
+) -> Result<Evaluation> {
+    if let Some(b) = bleed {
+        b.validate()?;
+    }
     if !finite(&[
         u.composite.holding_opacity,
         u.composite.holding_start,
@@ -244,6 +289,22 @@ pub fn evaluate(
             mix(rgb[2], mapped[2], u.face_opacity),
             1.,
         ];
+        if let Some(b) = bleed.filter(|b| b.opacity != 0.) {
+            let shift = envelope(p.distance, b.amount, b.height)?;
+            let a = read(displaced(shift), continuous_lod(b.blur_word)?)?;
+            let straight = [0, 1, 2].map(|i| snap(a[i] / a[3].max(EPSILON)));
+            let mapped = matrix(b.rows, straight, 1.);
+            let t = sat((p.distance - b.start) / (b.end - b.start));
+            let dark = b.darken[0]
+                * sat(face[0] * 0.2125244140625
+                    + face[1] * 0.71533203125
+                    + face[2] * 0.07208251953125)
+                + b.darken[1];
+            let w = dark * dark * t;
+            for i in 0..3 {
+                face[i] = mix(face[i], mapped[i], w * w * b.opacity);
+            }
+        }
     }
     out.rgba = composite(
         shadow,
@@ -261,6 +322,7 @@ pub fn evaluate(
 #[derive(Clone, Debug)]
 pub struct MipSource {
     levels: Vec<(usize, usize, Vec<Color>)>,
+    native_half: Option<crate::half_sampler::MipTexture>,
 }
 impl MipSource {
     pub fn new(levels: Vec<(usize, usize, Vec<Color>)>) -> Result<Self> {
@@ -286,11 +348,52 @@ impl MipSource {
                 return Err(Error("inconsistent mip dimensions"));
             }
         }
-        Ok(Self { levels })
+        Ok(Self {
+            levels,
+            native_half: None,
+        })
+    }
+    /// Explicit retained finite RGBA16Float sampling; no inferred native mip producer.
+    pub fn from_half_words(levels: Vec<(usize, usize, Vec<u16>)>) -> Result<Self> {
+        let mut count = 0usize;
+        let mut textures = Vec::new();
+        for (w, h, words) in levels {
+            let texels = w.checked_mul(h).ok_or(Error("AIR half source budget"))?;
+            count = count
+                .checked_add(texels)
+                .ok_or(Error("AIR half source budget"))?;
+            if count > 16_777_216
+                || words
+                    .chunks_exact(4)
+                    .any(|c| c[3] > 0x3c00 && c[3] != 0x8000)
+            {
+                return Err(Error("invalid AIR half source alpha or budget"));
+            }
+            textures.push(crate::half_sampler::Texture::new(w, h, words)?);
+        }
+        Ok(Self {
+            levels: Vec::new(),
+            native_half: Some(crate::half_sampler::MipTexture::new(textures)?),
+        })
     }
     pub fn sample(&self, uv: Vec2, lod: f64) -> Result<Color> {
         if !finite(&uv) || !lod.is_finite() {
             return Err(Error("invalid AIR source coordinate"));
+        }
+        if let Some(source) = &self.native_half {
+            let mut out = [0.; 4];
+            for (c, v) in out.iter_mut().enumerate() {
+                let w = source.sample_bits(uv[0], uv[1], lod, c)?;
+                let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+                let e = (w >> 10) & 31;
+                let m = w & 1023;
+                *v = if e == 0 {
+                    sign * f64::from(m) * 2f64.powi(-24)
+                } else {
+                    sign * f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
+                };
+            }
+            return Ok(out);
         }
         let z = lod.clamp(0., (self.levels.len() - 1) as f64);
         let a = z.floor() as usize;
@@ -323,5 +426,20 @@ impl MipSource {
     }
     pub fn evaluate(&self, p: Point, u: &Uniforms) -> Result<Evaluation> {
         evaluate(p, u, |uv, lod| self.sample(uv, lod))
+    }
+    pub fn evaluate_background(
+        &self,
+        p: Point,
+        u: &Uniforms,
+        bleed: Option<&Bleed>,
+    ) -> Result<Evaluation> {
+        evaluate_background(p, u, |uv, lod| self.sample(uv, lod), bleed)
+    }
+    pub fn evaluate_foreground(
+        &self,
+        p: crate::air_foreground::Point,
+        u: &crate::air_foreground::Uniforms,
+    ) -> Result<Color> {
+        crate::air_foreground::evaluate(p, u, |uv, lod| self.sample(uv, lod))
     }
 }

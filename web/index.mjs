@@ -4,6 +4,10 @@ export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
+import {evaluateAirBackground,validateAirBleed} from "./air-optics.mjs";
+export {evaluateAirBackground,validateAirBleed};
+export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
+export {evaluateAirForeground,validateAirForeground,decodeAirForegroundUniforms} from "./air-foreground.mjs";
 export {AirMipSource};
 import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
 export {createAirOpticsEvaluator};
@@ -315,10 +319,10 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
 
 // Explicit host mapping. No inference of native capture coordinates or uniforms.
 // Coverage is final-pixel quadrature, not an emulation of native fwidth.
-export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0]}={}){
+export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null}={}){
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(surface.glass.style==="identity")throw RangeError("AIR frame requires optical geometry");
- validateAirUniforms(uniforms);
+ validateAirUniforms(uniforms);if(bleed!==null)validateAirBleed(bleed);
  const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
  const plan=precisionPlan(surface,{origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},view);
  if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
@@ -331,7 +335,7 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
  const [left,top,w,h]=sourceRect,options={tolerance:plan.budget};
  let batch=[],indices=[];
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
- const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
+ const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
  try{
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=field(surface,px,py,options);
@@ -339,7 +343,7 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
    const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
    const i=y*width+x;
    if(gpu){batch.push(p);indices.push(i);if(batch.length===4096)await flush();}
-   else accumulate(i,evaluateAirNoBleed(p,uniforms,(uv,lod)=>source.sample(uv,lod)).rgba);
+   else accumulate(i,evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba);
   }
   if(gpu)await flush();
   return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};

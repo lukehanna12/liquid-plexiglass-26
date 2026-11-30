@@ -1,12 +1,12 @@
-// Independent f32 continuous counterpart of explicit LPH no-bleed base stages.
+// Independent continuous LPH background, edge bleed and foreground base stages.
 // Mip texels and private parameters supplied by caller; no native ISA claim.
 struct Query { point:vec4<f32>, shape:vec4<f32>, normalMatrix:vec4<f32>,
  face0:vec4<f32>,face1:vec4<f32>,face2:vec4<f32>,shadow0:vec4<f32>,shadow1:vec4<f32>,shadow2:vec4<f32>,
  weights:vec4<f32>,distances:vec4<f32>,lens:vec4<f32>,blurShadow:vec4<f32>,
- opacity:vec4<f32>,outer:vec4<f32>,holding:vec4<f32>,output:vec4<f32>,flags:vec4<f32> }
+ opacity:vec4<f32>,outer:vec4<f32>,holding:vec4<f32>,output:vec4<f32>,flags:vec4<f32>,bleed0:vec4<f32>,bleed1:vec4<f32>,bleed2:vec4<f32>,bleedParameters:vec4<f32>,bleedEdge:vec4<f32> }
 struct Result {rgba:vec4<f32>,diagnostics:vec4<f32>,status:vec4<f32>}
 @group(0) @binding(0) var<storage,read> queries:array<Query>;
-@group(0) @binding(1) var<storage,read> texels:array<vec4<f32>>;
+@group(0) @binding(1) var<storage,read> texels:array<vec4<u32>>;
 @group(0) @binding(2) var<storage,read> levels:array<vec4<u32>>;
 @group(0) @binding(3) var<storage,read_write> results:array<Result>;
 const EPS:f32=1678.0/16777216.0;
@@ -16,13 +16,105 @@ fn lod(x:f32)->f32{let v=select(x,.5*x+1.0,x<2.0);if(v<=0.0){return -2.0;}return
 fn mipAt(uv:vec2<f32>,index:u32)->vec4<f32>{
  let l=levels[index];let dim=vec2<f32>(l.xy);let xy=clamp(uv*dim-.5,vec2<f32>(0.0),dim-1.0);
  let a=vec2<u32>(floor(xy));let b=min(a+vec2<u32>(1u),l.xy-vec2<u32>(1u));let t=fract(xy);
- let v0=mix(texels[l.z+a.y*l.x+a.x],texels[l.z+a.y*l.x+b.x],t.x);
- let v1=mix(texels[l.z+b.y*l.x+a.x],texels[l.z+b.y*l.x+b.x],t.x);
+ let v0=mix(bitcast<vec4<f32>>(texels[l.z+a.y*l.x+a.x]),bitcast<vec4<f32>>(texels[l.z+a.y*l.x+b.x]),t.x);
+ let v1=mix(bitcast<vec4<f32>>(texels[l.z+b.y*l.x+a.x]),bitcast<vec4<f32>>(texels[l.z+b.y*l.x+b.x]),t.x);
  return mix(v0,v1,t.y);
 }
 fn sampleMip(uv:vec2<f32>,z:f32)->vec4<f32>{
  let last=arrayLength(&levels)-1u;let t=clamp(z,0.0,f32(last));let a=u32(floor(t));let b=min(a+1u,last);
  return mix(mipAt(uv,a),mipAt(uv,b),fract(t));
+}
+// Retained RGBA16Float sampler. Shared integer algorithm from half-sampler.wgsl.
+struct HalfQuery { a:vec4<u32>, b:vec4<u32>, weights:vec4<u32>, flags:vec4<u32> }
+struct HalfAligned { sum:i32, exponent:i32 }
+fn halfRoundShift(x:u32,n:i32)->u32{
+ if(n<=0){return x<<u32(-n);}
+ if(n>=32){return 0u;}
+ return (x+(1u<<u32(n-1)))>>u32(n);
+}
+fn halfPack(sum:i32,scale:i32)->u32{
+ if(sum==0){return 0u;}
+ let s=select(0u,32768u,sum<0);
+ let m=u32(abs(sum));var e=i32(firstLeadingBit(m))+scale;
+ if(e< -14){return s|halfRoundShift(m,-(scale+24));}
+ var sig=halfRoundShift(m,e-scale-10);
+ if(sig==2048u){e+=1;sig=1024u;}
+ if(e>15){return 0xffffffffu;}
+ return s|(u32(e+15)<<10u)|(sig-1024u);
+}
+fn halfAlign(taps:vec4<u32>,w:vec4<u32>)->HalfAligned{
+ var products=vec4<u32>(0u);var scales=vec4<i32>(0);var sharedExponent=-128;
+ for(var i=0u;i<4u;i++){
+  let b=taps[i];let e=i32((b>>10u)&31u);
+  if(b>65535u||e==31){return HalfAligned(0,128);}
+  let m=(b&1023u)+select(0u,1024u,e!=0);
+  if(m==0u||w[i]==0u){continue;}
+  let scale=select(-24,e-25,e!=0);
+  products[i]=m*w[i];scales[i]=scale;
+  sharedExponent=max(sharedExponent,scale+i32(firstLeadingBit(m))+i32(firstLeadingBit(w[i]))-16);
+ }
+ if(sharedExponent==-128){return HalfAligned(0,-128);}
+ var sum=0;
+ for(var i=0u;i<4u;i++){
+  if(products[i]==0u){continue;}
+  let shift=scales[i]+1-sharedExponent;var v=0u;
+  if(shift>=0){v=products[i]<<u32(shift);}
+  else if(shift> -32){v=products[i]>>u32(-shift);}
+  sum+=select(i32(v),-i32(v),(taps[i]&32768u)!=0u);
+ }
+ return HalfAligned(sum,sharedExponent);
+}
+fn halfWeighted(kx:u32,ky:u32,r:u32)->vec4<u32>{
+ let a=((256u-kx)*(256u-ky)*r+32u)/64u;
+ let b=(kx*(256u-ky)*r+32u)/64u;
+ return vec4<u32>(a,b,(256u-kx)*r*4u-a,kx*r*4u-b);
+}
+fn halfRebase(a:HalfAligned,e:i32)->i32{
+ let shift=e-a.exponent;
+ if(shift>=32){return 0;}
+ let m=u32(abs(a.sum))>>u32(shift);
+ return select(i32(m),-i32(m),a.sum<0);
+}
+fn halfBlend(q:HalfQuery)->u32{
+ if(any(q.weights>vec4<u32>(256u))||q.flags.x>63u){return 0xffffffffu;}
+ let r=q.flags.x;
+ let a=halfAlign(q.a,halfWeighted(q.weights.x,q.weights.y,64u-r));
+ let b=halfAlign(q.b,halfWeighted(q.weights.z,q.weights.w,r));
+ let e=max(a.exponent,b.exponent);
+ if(e==128){return 0xffffffffu;}
+ return halfPack(halfRebase(a,e)+halfRebase(b,e),e-17);
+}
+struct HalfAxis { lo:u32, hi:u32, weight:u32 }
+fn halfAxis(u:f32,n:u32)->HalfAxis{
+ let xy=clamp(u*f32(n)-.5,0.0,f32(n-1u));
+ let i=u32(floor(xy));
+ return HalfAxis(i,min(i+1u,n-1u),u32(floor((xy-f32(i))*256.0+.5)));
+}
+struct HalfTaps { words:vec4<u32>, weights:vec2<u32> }
+fn halfTaps(uv:vec2<f32>,index:u32,c:u32)->HalfTaps{
+ let l=levels[index];let x=halfAxis(uv.x,l.x);let y=halfAxis(uv.y,l.y);
+ let a=texels[l.z+y.lo*l.x+x.lo][c];let b=texels[l.z+y.lo*l.x+x.hi][c];
+ let d=texels[l.z+y.hi*l.x+x.lo][c];let e=texels[l.z+y.hi*l.x+x.hi][c];
+ // All stored channels are exact finite binary16 words.
+ return HalfTaps(vec4<u32>(a,b,d,e),vec2<u32>(x.weight,y.weight));
+}
+fn nativeHalfMip(uv:vec2<f32>,z:f32)->vec4<f32>{
+ let last=arrayLength(&levels)-1u;
+ let l=clamp(z,0.0,f32(last));
+ let q=u32(floor(unpack2x16float(pack2x16float(vec2<f32>(l,0.0))).x*64.0));
+ let a=q/64u;let b=min(a+1u,last);let r=q%64u;
+ var out=vec4<f32>(0.0);
+ for(var c=0u;c<4u;c++){
+  let ta=halfTaps(uv,a,c);let tb=halfTaps(uv,b,c);
+  let w=halfBlend(HalfQuery(ta.words,tb.words,vec4<u32>(ta.weights,tb.weights),vec4<u32>(r,0u,0u,0u)));
+  if(w>65535u){return vec4<f32>(0.0,0.0,0.0,-1.0);}
+  out[c]=unpack2x16float(w).x;
+ }
+ return out;
+}
+fn sampleAir(uv:vec2<f32>,z:f32,native:f32)->vec4<f32>{
+ if(native==1.0){return nativeHalfMip(uv,z);}
+ return sampleMip(uv,z);
 }
 fn snap(x:vec3<f32>)->vec3<f32>{return select(x,vec3<f32>(0.0),abs(x)<vec3<f32>(EPS));}
 fn distribution(d:f32,q:Query)->f32{
@@ -39,7 +131,7 @@ fn evaluate(q:Query)->Result{
   if(w<EPS&&coverage==0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(1.0,1.0,0.0,0.0));}
   var rgb=vec3<f32>(q.shadow0.w,q.shadow1.w,q.shadow2.w);var alpha=q.outer.y;
   if(q.outer.x>EPS){
-   let z0=lod(q.opacity.y);diag.z=z0;let src=sampleMip(q.point.xy+n*offset,z0);
+   let z0=lod(q.opacity.y);diag.z=z0;let src=sampleAir(q.point.xy+n*offset,z0,q.flags.y);if(src.a<0.0||src.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
    let c=snap(src.rgb/max(src.a,EPS));
    rgb+=q.outer.x*vec3<f32>(dot(q.shadow0.xyz,c),dot(q.shadow1.xyz,c),dot(q.shadow2.xyz,c));
    alpha=mix(q.outer.y,1.0,q.outer.x);
@@ -51,19 +143,30 @@ fn evaluate(q:Query)->Result{
   if(q.holding.y==1.0){
    let offset=envelope(d,q.lens.x,q.lens.y);let z0=lod(q.blurShadow.x*distribution(d+offset,q));
    if(z0<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
-   diag.x=z0;let a=sampleMip(q.point.xy+n*offset,z0);src=vec4<f32>(snap(a.rgb),a.a);
+   diag.x=z0;let a=sampleAir(q.point.xy+n*offset,z0,q.flags.y);if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}src=vec4<f32>(snap(a.rgb),a.a);
    if(q.outer.z>0.0){
     let s=envelope(d,q.lens.z,q.lens.w);let z1=lod(q.blurShadow.x*distribution(d+s,q));
     if(z1<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
-    diag.y=z1;let b=sampleMip(q.point.xy+n*s,z1);let t=q.outer.z*sat((d-q.outer.w)/(q.holding.x-q.outer.w));
+    diag.y=z1;let b=sampleAir(q.point.xy+n*s,z1,q.flags.y);if(b.a<0.0||b.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}let t=q.outer.z*sat((d-q.outer.w)/(q.holding.x-q.outer.w));
     src=mix(src,vec4<f32>(snap(b.rgb),b.a),t);
    }
   }else{
-   let z0=lod(q.blurShadow.x);diag.x=z0;let a=sampleMip(q.point.xy,z0);src=vec4<f32>(snap(a.rgb),a.a);
+   let z0=lod(q.blurShadow.x);diag.x=z0;let a=sampleAir(q.point.xy,z0,q.flags.y);if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}src=vec4<f32>(snap(a.rgb),a.a);
   }
   let rgb=src.rgb/max(src.a,EPS);
   let mapped=vec3<f32>(dot(q.face0.xyz,rgb)+q.face0.w,dot(q.face1.xyz,rgb)+q.face1.w,dot(q.face2.xyz,rgb)+q.face2.w);
   face=vec4<f32>(mix(rgb,mapped,q.opacity.z),1.0);
+  if(q.flags.z==1.0&&q.bleedParameters.w!=0.0){
+   let s=envelope(d,q.bleedParameters.x,q.bleedParameters.y);
+   let b=sampleAir(q.point.xy+n*s,lod(q.bleedParameters.z),q.flags.y);
+   if(b.a<0.0||b.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+   let straight=snap(b.rgb/max(b.a,EPS));
+   let mapped=vec3<f32>(dot(q.bleed0.xyz,straight)+q.bleed0.w,dot(q.bleed1.xyz,straight)+q.bleed1.w,dot(q.bleed2.xyz,straight)+q.bleed2.w);
+   let t=sat((d-q.bleedEdge.x)/(q.bleedEdge.y-q.bleedEdge.x));
+   let dark=q.bleedEdge.z*sat(dot(face.rgb,vec3<f32>(0.2125244140625,0.71533203125,0.07208251953125)))+q.bleedEdge.w;
+   let w=dark*dark*t;
+   face=vec4<f32>(mix(face.rgb,mapped,w*w*q.bleedParameters.w),1.0);
+  }
  }
  var m=mix(shadow,face,coverage);
  if(q.holding.z>0.0){
@@ -79,5 +182,36 @@ fn evaluate(q:Query)->Result{
  }
  return Result(vec4<f32>(m.rgb*q.output.w,m.a),diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }
+// Foreground base AIR lines 21-243: seven samples and edge attenuation.
+fn foregroundShift(d:f32,params:vec4<f32>)->f32{
+ let t=sat((-d-params.z)*params.y);let v=1.0-t;
+ return params.x*v*v/(1.0+sqrt(t*(2.0-t)));
+}
+fn foregroundTransform(n:vec2<f32>,angle:vec2<f32>,m:vec4<f32>)->vec2<f32>{
+ let r=vec2<f32>(n.x*angle.x-n.y*angle.y,n.x*angle.y+n.y*angle.x);
+ return vec2<f32>(dot(r,m.xy),dot(r,m.zw));
+}
+fn foreground(q:Query)->Result{
+ let diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);
+ if(q.shape.z<.001){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0,1.0,0.0,0.0));}
+ let d=q.shape.x;let coverage=sat(.5-d/max(q.shape.y,.0001));
+ let center=q.point.xy+foregroundShift(d,q.face0)*foregroundTransform(q.point.zw,q.face2.xy,q.normalMatrix);
+ let delta=foregroundShift(d,q.face1)*foregroundTransform(q.point.zw,q.face2.zw,q.normalMatrix).yx;
+ var acc=vec4<f32>(0.0);var k=1.0;
+ for(var i=0u;i<3u;i++){
+  let c=sampleAir(center+k*delta,0.0,q.flags.y);
+  if(c.a<0.0||c.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+  acc.r+=k*c.r/max(c.a,EPS);acc.g+=(1.0-k)*c.g/max(c.a,EPS);acc.a+=c.a;k-=1.0/3.0;
+ }
+ k=0.0;
+ for(var i=0u;i<4u;i++){
+  let c=sampleAir(center-k*delta,0.0,q.flags.y);
+  if(c.a<0.0||c.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+  acc.g+=(1.0-k)*c.g/max(c.a,EPS);acc.b+=k*c.b/max(c.a,EPS);acc.a+=c.a;k+=1.0/3.0;
+ }
+ let a=q.shape.z*(1.0/7.0)*coverage*acc.a;let t=sat((d-q.shadow0.x)/(q.shadow0.y-q.shadow0.x));
+ let attenuation=1.0-mix(q.shadow0.z,q.shadow0.w,t);
+ return Result(vec4<f32>(acc.rgb*vec3<f32>(.5,.333251953125,.5)*q.shadow1.x*a,a)*attenuation,diag,vec4<f32>(0.0,1.0,0.0,0.0));
+}
 @compute @workgroup_size(64)
-fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluate(queries[gid.x]);}}
+fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==1.0){results[gid.x]=foreground(q);}else{results[gid.x]=evaluate(q);}}}

@@ -1,0 +1,1677 @@
+//! Public surface descriptors and finite material projection shared with the WebGPU frontend.
+use super::*;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Style {
+    Regular,
+    Clear,
+    Identity,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Scheme {
+    Dark,
+    Light,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum PublicShape {
+    Rectangle,
+    Rounded([f64; 4]),
+    Capsule,
+    Circle,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Glass {
+    pub style: Style,
+    pub scheme: Scheme,
+    pub rgba: Color,
+    /// Distinguishes an explicitly supplied transparent color from no tint.
+    pub has_tint: bool,
+    pub interactive: bool,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BlurContext {
+    pub helper_width: u32,
+    pub helper_height: u32,
+    pub other_radius: f64,
+    pub transform_scale: f64,
+    /// Explicit renderer byte; zero is the observed public offscreen default.
+    pub global_mip_gate: u8,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MipSelection {
+    pub available: u32,
+    pub maximum: u32,
+    pub level: u32,
+    pub log_level: u32,
+    pub alignment: u32,
+    pub product: f32,
+    pub other_product: f32,
+    pub surface_flags: u32,
+}
+pub fn native_mip_selection(
+    width: u32,
+    height: u32,
+    radius: f32,
+    other: f32,
+) -> Result<MipSelection> {
+    if width == 0
+        || height == 0
+        || [radius, other]
+            .iter()
+            .any(|v| !v.is_finite() || *v < 0. || *v > 1e8)
+    {
+        return Err(Error("outside validated helper operand domain"));
+    }
+    let p = other * 1.6f32;
+    let q = radius * 1.6f32;
+    if !(p.is_finite() && q.is_finite() && p >= 0. && q >= 0.) {
+        return Err(Error("invalid f32 helper products"));
+    }
+    let dimension = ((width.max(height) as f64).log2() as f32).floor() as u32 + 1;
+    let scale = (p as f64).log2() as f32;
+    let scale = scale.ceil().max(0.) as u32 + 1;
+    let available = dimension.min(if scale == 1 && p != 0. { 2 } else { scale });
+    let maximum = available.saturating_sub(1);
+    let log_level = ((q as f64).log2() as f32).floor().max(0.) as u32;
+    let level = maximum.min(log_level);
+    let alignment = 1 << available.min(7);
+    Ok(MipSelection {
+        available,
+        maximum,
+        level,
+        log_level,
+        alignment,
+        product: q,
+        other_product: p,
+        surface_flags: native_mip_surface_flags(level, 0),
+    })
+}
+/// The low bit of the explicit global byte disables the Surface mip branch.
+pub fn native_mip_surface_flags(level: u32, global_byte: u8) -> u32 {
+    2 + if level != 0 && global_byte & 1 == 0 {
+        128
+    } else {
+        0
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MipCaptureBounds {
+    pub mip: MipSelection,
+    pub padded_bounds: [i32; 4],
+}
+
+/// Finite native helper capture expansion and power-of-two alignment.
+pub fn native_mip_capture_bounds(
+    width: u32,
+    height: u32,
+    radius: f32,
+    other: f32,
+    bounds: [i32; 4],
+) -> Result<MipCaptureBounds> {
+    if bounds.iter().any(|v| v.unsigned_abs() > 10_000_000) || bounds[2] < 0 || bounds[3] < 0 {
+        return Err(Error("invalid finite capture bounds"));
+    }
+    let mip = native_mip_selection(width, height, radius, other)?;
+    if bounds[2] == 0 || bounds[3] == 0 {
+        return Ok(MipCaptureBounds {
+            mip,
+            padded_bounds: bounds,
+        });
+    }
+    let [x, y, w, h] = bounds.map(f64::from);
+    let other = other as f64;
+    let a = mip.alignment as f64;
+    let ox = x - other * 2.8;
+    let oy = y - other * 2.8;
+    let sw = other.mul_add(5.6, w);
+    let sh = other.mul_add(5.6, h);
+    let sx = (ox / a).floor();
+    let sy = (oy / a).floor();
+    let ex = (ox / a + sw / a).ceil();
+    let ey = (oy / a + sh / a).ceil();
+    Ok(MipCaptureBounds {
+        mip,
+        padded_bounds: [sx * a, sy * a, (ex - sx) * a, (ey - sy) * a].map(|v| v as i32),
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BlurCaller {
+    pub helper_width: u32,
+    pub helper_height: u32,
+    pub radius: f64,
+    pub other_radius: f64,
+    pub capture_scale: f64,
+    pub transform_scale: f64,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BlurCallerResult {
+    pub mip: MipSelection,
+    pub factor: f32,
+    pub radius_operand: f32,
+    pub other_operand: f32,
+    pub selected_surface_scale: f64,
+    pub blur_word: f32,
+}
+pub fn native_blur_caller(c: BlurCaller) -> Result<BlurCallerResult> {
+    native_blur_caller_with_gate(c, 0)
+}
+
+pub fn native_blur_caller_with_gate(
+    c: BlurCaller,
+    global_mip_gate: u8,
+) -> Result<BlurCallerResult> {
+    if !finite(&[c.radius, c.other_radius, c.capture_scale, c.transform_scale])
+        || c.radius < 0.
+        || c.other_radius < 0.
+        || c.capture_scale <= 0.
+        || c.transform_scale <= 0.
+        || c.capture_scale > 1.
+    {
+        return Err(Error("invalid native caller operands"));
+    }
+    let factor = (c.transform_scale * c.capture_scale) as f32;
+    let radius_operand = c.radius as f32 * factor;
+    let other_operand = c.other_radius as f32 * factor;
+    let mut mip = native_mip_selection(
+        c.helper_width,
+        c.helper_height,
+        radius_operand,
+        other_operand,
+    )?;
+    mip.surface_flags = native_mip_surface_flags(mip.level, global_mip_gate);
+    let selected_surface_scale = c.capture_scale
+        * if mip.surface_flags & 128 != 0 {
+            0.5
+        } else {
+            1.
+        };
+    let blur_word =
+        c.radius as f32 * (((c.transform_scale * selected_surface_scale) as f32) * 1.6f32);
+    if !blur_word.is_finite() {
+        return Err(Error("invalid blur word"));
+    }
+    Ok(BlurCallerResult {
+        mip,
+        factor,
+        radius_operand,
+        other_operand,
+        selected_surface_scale,
+        blur_word,
+    })
+}
+pub fn native_blur_context(
+    regular: bool,
+    size: Vec2,
+    c: BlurContext,
+) -> Result<(MipSelection, f64, f32)> {
+    let radius = native_public_blur_radius(regular, size)?;
+    let out = native_blur_caller_with_gate(
+        BlurCaller {
+            helper_width: c.helper_width,
+            helper_height: c.helper_height,
+            radius,
+            other_radius: c.other_radius,
+            capture_scale: if regular { 0.25 } else { 0.5 },
+            transform_scale: c.transform_scale,
+        },
+        c.global_mip_gate,
+    )?;
+    Ok((out.mip, out.selected_surface_scale, out.blur_word))
+}
+/// Sparse target-observed native YCC affine constructor for resolved inputs.
+/// The adaptive parameter selection and fill state are not inferred.
+pub fn native_affine_matrix(white: f32, black: f32, saturation: f32) -> Result<[f32; 20]> {
+    if !(0. ..=1.).contains(&white)
+        || !(0. ..=1.).contains(&black)
+        || !(0. ..=2.).contains(&saturation)
+    {
+        return Err(Error("invalid resolved native face inputs"));
+    }
+    let [lr, lg, lb, cbr, cbg, crg, crb, rr, gb, gr, bb, rbias, gbias, bbias] = [
+        0x3e59b3d0, 0x3f371759, 0x3d93dd98, 0xbdeab368, 0xbec55326, 0xbee88ce7, 0xbd3b98c8,
+        0x3fc9930c, 0xbe3fd1dd, 0xbeefadf3, 0x3fed844d, 0xbf49930c, 0x3ea7cb71, 0xbf6d844d,
+    ]
+    .map(f32::from_bits);
+    let t = white - black;
+    let q = (0.5 - 0.5 * f64::from(saturation)) as f32;
+    let h = saturation.mul_add(0.5, q);
+    let [a, b, c] = [lr, lg, lb].map(|v| t.mul_add(v, 0.));
+    let [u, v, w] = [cbr, cbg, 0.5].map(|v| saturation.mul_add(v, 0.));
+    let [x, y, z] = [w, saturation.mul_add(crg, 0.), saturation.mul_add(crb, 0.)];
+    let one = 1f32;
+    Ok([
+        one.mul_add(a, rr.mul_add(x, 0.)),
+        one.mul_add(b, rr.mul_add(y, 0.)),
+        one.mul_add(c, rr.mul_add(z, 0.)),
+        0.,
+        one.mul_add(black, rr.mul_add(h, rbias)),
+        one.mul_add(a, gb.mul_add(u, gr.mul_add(x, 0.))),
+        one.mul_add(b, gb.mul_add(v, gr.mul_add(y, 0.))),
+        one.mul_add(c, gb.mul_add(w, gr.mul_add(z, 0.))),
+        0.,
+        one.mul_add(black, gb.mul_add(h, gr.mul_add(h, gbias))),
+        one.mul_add(a, bb.mul_add(u, 0.)),
+        one.mul_add(b, bb.mul_add(v, 0.)),
+        one.mul_add(c, bb.mul_add(w, 0.)),
+        0.,
+        bb.mul_add(h, one.mul_add(black, bbias)),
+        0.,
+        0.,
+        0.,
+        1.,
+        0.,
+    ])
+}
+/// Target-observed native YCC affine matrix constructor for explicit resolved
+/// inputs. The caller owns the adaptive parameter selection and fill state.
+pub fn native_face_matrix(
+    white: f32,
+    black: f32,
+    saturation: f32,
+    fill: [f32; 4],
+) -> Result<[f32; 20]> {
+    if ![white, black].into_iter().all(|x| (0. ..=1.).contains(&x))
+        || !(0. ..=2.).contains(&saturation)
+        || !fill.into_iter().all(|x| (0. ..=1.).contains(&x))
+        || fill[..3].iter().any(|x| *x > fill[3])
+    {
+        return Err(Error("invalid resolved native face inputs"));
+    }
+    let mut matrix = native_affine_matrix(white, black, saturation)?.map(|v| v * (1. - fill[3]));
+    for i in 0..3 {
+        matrix[i * 5 + 4] += fill[i];
+    }
+    matrix[18] += fill[3];
+    Ok(matrix)
+}
+/// Native half-row binding from a resolved matrix; not the adaptive producer.
+pub fn native_face_words(
+    white: f32,
+    black: f32,
+    saturation: f32,
+    fill: [f32; 4],
+) -> Result<[[u16; 4]; 3]> {
+    let matrix = native_face_matrix(white, black, saturation, fill)?;
+    Ok(std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            crate::output_color::half_bits(f64::from(matrix[i * 5 + [0, 1, 2, 4][j]]))
+        })
+    }))
+}
+
+/// Bounded settled 320x64 static untinted Regular capsule binding.
+/// Explicit lattice brightness, not automatic native backdrop reduction.
+pub fn native_regular_capsule_lattice_binding(level: u8, scheme: Scheme) -> Result<[[u16; 4]; 3]> {
+    if level > 32 {
+        return Err(Error("expected luminance lattice level 0..32"));
+    }
+    let q = f64::from(level) / 32.;
+    let light = level >= if scheme == Scheme::Dark { 29 } else { 7 };
+    let black = ((q - f64::from(if light { 0.2f32 } else { 0.1f32 })) as f32).clamp(0.1, 0.8);
+    let white = ((q + f64::from(if light { 0.4f32 } else { 0.5f32 })) as f32)
+        .clamp(0.5, if light { 0.97 } else { 0.9 });
+    let alpha = if light {
+        (0.75 - 0.5 * q).clamp(0.25, 0.6)
+    } else {
+        (0.25 + q * 5. / 14.).clamp(0.25, 0.5)
+    } as f32;
+    let rgb = if light { alpha } else { 0. };
+    native_face_words(white, black, 1., [rgb, rgb, rgb, alpha])
+}
+
+/// Native notification quantizer: f32 multiply by 64, FRINTA, multiply by 1/64.
+/// Explicit resolved unit luminance, not a source-pixel or backdrop reducer.
+pub fn native_luma_notification(value: f32) -> Result<f32> {
+    if !(0. ..=1.).contains(&value) {
+        return Err(Error("expected resolved unit luminance"));
+    }
+    Ok((value * 64.).round() * (1. / 64.))
+}
+
+/// Bounded settled Regular capsule handoff from a supplied native 1/64 notification.
+/// The 1/32 material mapping is independently observed, not an unrestricted producer law.
+pub fn native_regular_capsule_notification_binding(
+    notification: f32,
+    scheme: Scheme,
+) -> Result<[[u16; 4]; 3]> {
+    if !(0. ..=1.).contains(&notification) || (notification * 64.).fract() != 0. {
+        return Err(Error(
+            "expected resolved native 1/64 luminance notification",
+        ));
+    }
+    native_regular_capsule_lattice_binding((notification * 32.).round() as u8, scheme)
+}
+
+/// Realized capsule boundary from 25 retained controls. The caller supplies the
+/// notification and realized geometry; the 32..65 point extension is bounded,
+/// not a native layout snapping or backdrop reduction law.
+pub fn native_regular_capsule_resolved_binding(
+    size: Vec2,
+    notification: f32,
+    scheme: Scheme,
+) -> Result<[[u16; 4]; 3]> {
+    if !size.into_iter().all(|x| (32. ..=320.).contains(&x)) {
+        return Err(Error("unqualified realized capsule geometry"));
+    }
+    let d = size[0].min(size[1]);
+    if d > 65. || (d > 64. && d < 64.5) {
+        return Err(Error("unqualified realized capsule boundary"));
+    }
+    let adaptive = native_regular_capsule_notification_binding(notification, scheme)?;
+    if d <= 64. {
+        return Ok(adaptive);
+    }
+    let light = scheme == Scheme::Light;
+    let a = 0.35f32;
+    let rgb = if light { a } else { 0. };
+    native_face_words(
+        if light { 0.95 } else { 0.6 },
+        if light { 0.5 } else { 0.2 },
+        1.,
+        [rgb, rgb, rgb, a],
+    )
+}
+
+impl Glass {
+    pub const REGULAR: Self = Self {
+        style: Style::Regular,
+        scheme: Scheme::Dark,
+        rgba: [0.; 4],
+        has_tint: false,
+        interactive: false,
+    };
+    pub const CLEAR: Self = Self {
+        style: Style::Clear,
+        ..Self::REGULAR
+    };
+    pub const IDENTITY: Self = Self {
+        style: Style::Identity,
+        ..Self::REGULAR
+    };
+    pub fn tint(mut self, rgba: Color) -> Result<Self> {
+        if !rgba.iter().all(|x| (0. ..=1.).contains(x)) {
+            return Err(Error("invalid tint"));
+        }
+        self.rgba = rgba;
+        self.has_tint = true;
+        Ok(self)
+    }
+    /// Native finite value semantics: a nil tint is a no-op, not a reset.
+    pub fn tint_optional(self, rgba: Option<Color>) -> Result<Self> {
+        match rgba {
+            Some(color) => self.tint(color),
+            None => Ok(self),
+        }
+    }
+    pub fn interactive(mut self, active: bool) -> Self {
+        self.interactive = active;
+        self
+    }
+    pub fn appearance(mut self, scheme: Scheme) -> Self {
+        self.scheme = scheme;
+        self
+    }
+    pub fn material(self, size: Vec2) -> Result<Material> {
+        self.material_with_context(size, None)
+    }
+    pub fn material_with_context(
+        self,
+        size: Vec2,
+        context: Option<BlurContext>,
+    ) -> Result<Material> {
+        if !finite(&size)
+            || size.iter().any(|x| *x <= 0.)
+            || !self.rgba.iter().all(|x| (0. ..=1.).contains(x))
+            || (!self.has_tint && self.rgba != [0.; 4])
+        {
+            return Err(Error("invalid public material"));
+        }
+        let d = size[0].min(size[1]);
+        let regular = self.style == Style::Regular;
+        let radius = native_public_blur_radius(regular, size)?;
+        // Finite selected offscreen Surface scale, not the initial backdrop scale.
+        let word = if let Some(c) = context {
+            if self.style != Style::Identity {
+                native_blur_context(regular, size, c)?.2
+            } else {
+                observed_blur_word(radius as f32, 1., 0.25)?
+            }
+        } else {
+            observed_blur_word(radius as f32, 1., 0.25)?
+        };
+        let pitch = (2f64.powf(blur_lod(word, 1.)?) / 4.).max(0.125);
+        let face = match self.style {
+            Style::Identity => Face::Identity,
+            Style::Clear => Face::Regular {
+                rows: match self.scheme {
+                    Scheme::Dark => [
+                        [
+                            0.8994140625,
+                            -0.169921875,
+                            -0.0170745849609375,
+                            0.09747314453125,
+                        ],
+                        [
+                            -0.05047607421875,
+                            0.7802734375,
+                            -0.0171661376953125,
+                            0.09747314453125,
+                        ],
+                        [
+                            -0.050537109375,
+                            -0.1697998046875,
+                            0.9326171875,
+                            0.09747314453125,
+                        ],
+                    ],
+                    Scheme::Light => [
+                        [
+                            0.85205078125,
+                            -0.1610107421875,
+                            -0.01617431640625,
+                            0.280029296875,
+                        ],
+                        [
+                            -0.047821044921875,
+                            0.7392578125,
+                            -0.016265869140625,
+                            0.280029296875,
+                        ],
+                        [
+                            -0.047882080078125,
+                            -0.160888671875,
+                            0.8837890625,
+                            0.280029296875,
+                        ],
+                    ],
+                },
+            },
+            Style::Regular => {
+                let (large, small) = match self.scheme {
+                    Scheme::Dark => (
+                        [
+                            [
+                                0.56689453125,
+                                -0.279052734375,
+                                -0.028106689453125,
+                                0.1300048828125,
+                            ],
+                            [
+                                -0.0828857421875,
+                                0.37109375,
+                                -0.028167724609375,
+                                0.1300048828125,
+                            ],
+                            [
+                                -0.08294677734375,
+                                -0.27880859375,
+                                0.6220703125,
+                                0.1300048828125,
+                            ],
+                        ],
+                        [
+                            [
+                                0.654296875,
+                                -0.32177734375,
+                                -0.032440185546875,
+                                0.07501220703125,
+                            ],
+                            [
+                                -0.09564208984375,
+                                0.42822265625,
+                                -0.032501220703125,
+                                0.07501220703125,
+                            ],
+                            [
+                                -0.095703125,
+                                -0.32177734375,
+                                0.71728515625,
+                                0.07501220703125,
+                            ],
+                        ],
+                    ),
+                    Scheme::Light => (
+                        [
+                            [0.57421875, -0.255615234375, -0.0257568359375, 0.6748046875],
+                            [
+                                -0.07598876953125,
+                                0.394287109375,
+                                -0.0258331298828125,
+                                0.6748046875,
+                            ],
+                            [
+                                -0.0760498046875,
+                                -0.255615234375,
+                                0.6240234375,
+                                0.6748046875,
+                            ],
+                        ],
+                        [
+                            [0.61767578125, -0.4453125, -0.044891357421875, 0.85009765625],
+                            [-0.13232421875, 0.3046875, -0.044952392578125, 0.85009765625],
+                            [-0.13232421875, -0.445068359375, 0.705078125, 0.85009765625],
+                        ],
+                    ),
+                };
+                let t = ((d - 60.) / 5.).clamp(0., 1.);
+                let rows = std::array::from_fn(|i| {
+                    std::array::from_fn(|j| mix(small[i][j], large[i][j], t))
+                });
+                Face::Regular { rows }
+            }
+        };
+        Ok(Material {
+            amount: if regular {
+                (-0.8 * d).max(-60.)
+            } else {
+                (-d).max(-60.)
+            },
+            depth: if regular {
+                (0.25 * d).min(20.)
+            } else {
+                (0.36 * d).min(20.)
+            },
+            face,
+            kernel: Kernel::Diamond { pitch: [pitch; 2] },
+            tint: self.rgba,
+            film: 1.,
+        })
+    }
+    pub fn air_background_surface(self, rect: [f64; 4], shape: PublicShape) -> Result<Surface> {
+        if self.interactive || self.has_tint {
+            return Err(Error("AIR background requires static untinted material"));
+        }
+        let mut s = self.surface(rect, shape, Interaction::default())?;
+        if let Face::Regular { rows } = s.material.face {
+            s.material.face = Face::AirBackground { rows };
+        }
+        Ok(s)
+    }
+    pub fn surface(
+        self,
+        rect: [f64; 4],
+        shape: PublicShape,
+        interaction: Interaction,
+    ) -> Result<Surface> {
+        self.surface_with_context(rect, shape, interaction, None)
+    }
+    /// Explicit host-resolved native half4 face rows for static untinted Regular.
+    /// The caller owns selection, geometry validity and feedback timing.
+    /// This does not infer native adaptation from backdrop pixels.
+    pub fn surface_with_native_face_binding(
+        self,
+        rect: [f64; 4],
+        shape: PublicShape,
+        context: Option<BlurContext>,
+        face_words: [[u16; 4]; 3],
+        air_background: bool,
+    ) -> Result<Surface> {
+        if self.style != Style::Regular || self.interactive || self.has_tint {
+            return Err(Error(
+                "native face binding requires static untinted Regular",
+            ));
+        }
+        let mut rows = [[0.; 4]; 3];
+        for (i, row) in face_words.into_iter().enumerate() {
+            for (j, word) in row.into_iter().enumerate() {
+                let exponent = (word >> 10) & 31;
+                let mantissa = f64::from(word & 1023);
+                if exponent == 31 {
+                    return Err(Error("nonfinite face coefficient"));
+                }
+                let magnitude = if exponent == 0 {
+                    mantissa * 2f64.powi(-24)
+                } else {
+                    (1. + mantissa / 1024.) * 2f64.powi(i32::from(exponent) - 15)
+                };
+                rows[i][j] = if word & 0x8000 != 0 {
+                    -magnitude
+                } else {
+                    magnitude
+                };
+            }
+        }
+        let mut surface =
+            self.surface_with_context(rect, shape, Interaction::default(), context)?;
+        surface.material.face = if air_background {
+            Face::AirBackground { rows }
+        } else {
+            Face::Regular { rows }
+        };
+        Ok(surface)
+    }
+    pub fn surface_with_context(
+        self,
+        rect: [f64; 4],
+        shape: PublicShape,
+        interaction: Interaction,
+        context: Option<BlurContext>,
+    ) -> Result<Surface> {
+        if !finite(&rect) || rect[2] <= 0. || rect[3] <= 0. {
+            return Err(Error("invalid rect"));
+        }
+        let size = if shape == PublicShape::Circle {
+            [rect[2].min(rect[3]); 2]
+        } else {
+            [rect[2], rect[3]]
+        };
+        let shape = shape.resolve(size)?;
+        Ok(Surface {
+            center: [rect[0] + rect[2] / 2., rect[1] + rect[3] / 2.],
+            size,
+            shape,
+            material: self.material_with_context(size, context)?,
+            interaction: if self.interactive {
+                interaction
+            } else {
+                Interaction::default()
+            },
+        })
+    }
+}
+impl PublicShape {
+    pub fn resolve(self, size: Vec2) -> Result<Shape> {
+        if !finite(&size) || size.iter().any(|x| *x <= 0.) {
+            return Err(Error("invalid shape size"));
+        }
+        let [w, h] = size;
+        let d = w.min(h);
+        let r = match self {
+            Self::Rectangle => return Ok(Shape::Rounded { radius: 0. }),
+            Self::Capsule => return Ok(Shape::Rounded { radius: d / 2. }),
+            Self::Circle => {
+                if (w - h).abs() > 1e-5f64.max(d * 1e-5) {
+                    return Err(Error("circle requires equal dimensions"));
+                }
+                return Ok(Shape::Rounded { radius: d / 2. });
+            }
+            Self::Rounded(r) => r,
+        };
+        if !finite(&r) || r.iter().any(|x| *x < 0.) {
+            return Err(Error("invalid radius"));
+        }
+        let sums = [r[0] + r[1], r[2] + r[3], r[0] + r[3], r[1] + r[2]];
+        let mut scale = 1f64;
+        for (limit, sum) in [w, w, h, h].into_iter().zip(sums) {
+            if sum > 0. {
+                scale = scale.min(limit / sum)
+            }
+        }
+        let r = r.map(|x| x * scale);
+        if r.iter().all(|x| *x == r[0]) {
+            return Ok(if r[0] == 0. {
+                Shape::Rounded { radius: 0. }
+            } else {
+                Shape::Mode4 { radius: r[0] }
+            });
+        }
+        Ok(Shape::Mode5 {
+            radii: r.map(|x| -x.max(0.009999999776482582)),
+        })
+    }
+}
+pub fn glass_button_style(prominent: bool) -> Glass {
+    let g = Glass::REGULAR.interactive(true);
+    if prominent {
+        g.tint([0.15, 0.4, 0.9, 0.75]).expect("constant tint")
+    } else {
+        g
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn public_profiles() {
+        let g = Glass::CLEAR
+            .surface(
+                [0., 0., 120., 60.],
+                PublicShape::Capsule,
+                Interaction::default(),
+            )
+            .unwrap();
+        assert_eq!(g.material.amount, -60.);
+        assert_eq!(g.material.depth, 20.);
+        assert_eq!(g.shape, Shape::Rounded { radius: 30. });
+        let circle = Glass::REGULAR
+            .surface(
+                [0., 0., 120., 60.],
+                PublicShape::Circle,
+                Interaction::default(),
+            )
+            .unwrap();
+        assert_eq!(circle.size, [60., 60.]);
+        assert_eq!(circle.center, [60., 30.]);
+        assert!(matches!(
+            Glass::REGULAR.material([220., 95.]).unwrap().face,
+            Face::Regular { .. }
+        ));
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct NamedSurface {
+    pub id: String,
+    pub namespace: String,
+    pub union: Option<String>,
+    pub surface: Surface,
+}
+pub fn union_field(surfaces: &[Surface], p: Vec2, spacing: f64) -> Result<Field> {
+    if surfaces.is_empty() || !spacing.is_finite() || spacing < 0. {
+        return Err(Error("invalid union"));
+    }
+    let field = |s: &Surface| {
+        s.shape
+            .field([p[0] - s.center[0], p[1] - s.center[1]], s.size)
+    };
+    let mut a = field(&surfaces[0])?;
+    for s in &surfaces[1..] {
+        let b = field(s)?;
+        if spacing == 0. {
+            if b.distance < a.distance {
+                a = b
+            }
+            continue;
+        }
+        let h = sat(0.5 + 0.5 * (b.distance - a.distance) / spacing);
+        let n = [
+            mix(b.normal[0], a.normal[0], h),
+            mix(b.normal[1], a.normal[1], h),
+        ];
+        let l = len(n);
+        a = Field {
+            distance: mix(b.distance, a.distance, h) - spacing * h * (1. - h),
+            normal: if l > 0. {
+                [n[0] / l, n[1] / l]
+            } else {
+                [0.; 2]
+            },
+        }
+    }
+    Ok(a)
+}
+pub fn sample_union(surfaces: &[Surface], scene: &Scene, p: Vec2, spacing: f64) -> Result<Color> {
+    let f = union_field(surfaces, p, spacing)?;
+    surfaces[0].evaluate_field(scene, p, f)
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Transition {
+    Matched,
+    Materialize,
+    Identity,
+}
+pub fn transition(
+    from: &NamedSurface,
+    to: &NamedSurface,
+    t: f64,
+    kind: Transition,
+) -> Result<(Surface, f64)> {
+    if !(0. ..=1.).contains(&t) {
+        return Err(Error("invalid transition"));
+    }
+    if kind == Transition::Identity {
+        return Ok((if t < 1. { from.surface } else { to.surface }, 1.));
+    }
+    if kind == Transition::Materialize {
+        return Ok((to.surface, t));
+    }
+    if from.id != to.id || from.namespace != to.namespace {
+        return Err(Error("identity mismatch"));
+    }
+    let mut s = to.surface;
+    s.center = std::array::from_fn(|i| mix(from.surface.center[i], to.surface.center[i], t));
+    s.size = std::array::from_fn(|i| mix(from.surface.size[i], to.surface.size[i], t));
+    s.shape = match (from.surface.shape, to.surface.shape) {
+        (Shape::Mode4 { radius: a }, Shape::Mode4 { radius: b }) => Shape::Mode4 {
+            radius: mix(a, b, t),
+        },
+        (Shape::Rounded { radius: a }, Shape::Rounded { radius: b }) => Shape::Rounded {
+            radius: mix(a, b, t),
+        },
+        (Shape::Mode5 { radii: a }, Shape::Mode5 { radii: b }) => Shape::Mode5 {
+            radii: std::array::from_fn(|i| mix(a[i], b[i], t)),
+        },
+        _ => return Err(Error("mixed shape transition requires host path morph")),
+    };
+    Ok((s, 1.))
+}
+pub fn interaction_step(
+    value: f64,
+    velocity: f64,
+    target: f64,
+    dt: f64,
+    rate: f64,
+) -> Result<Vec2> {
+    if !finite(&[value, velocity, target, dt, rate]) || rate <= 0. {
+        return Err(Error("invalid spring"));
+    }
+    let dt = dt.clamp(0., 0.05);
+    let offset = value - target;
+    let j = velocity + rate * offset;
+    let decay = (-rate * dt).exp();
+    Ok([
+        target + (offset + j * dt) * decay,
+        (velocity - rate * j * dt) * decay,
+    ])
+}
+#[cfg(test)]
+mod public_semantics {
+    use super::*;
+    #[test]
+    fn continuous_union() {
+        let a = Glass::CLEAR
+            .surface(
+                [0., 0., 30., 30.],
+                PublicShape::Capsule,
+                Interaction::default(),
+            )
+            .unwrap();
+        let b = Glass::CLEAR
+            .surface(
+                [35., 0., 30., 30.],
+                PublicShape::Capsule,
+                Interaction::default(),
+            )
+            .unwrap();
+        assert!(union_field(&[a, b], [15., 15.], 10.).unwrap().distance < 0.);
+        assert!(union_field(&[a, b], [90., 90.], 10.).unwrap().distance > 0.);
+    }
+}
+
+/// Immutable high-level descriptor. Transitions recompute the material at each
+/// logical size, rather than interpolating already-resolved optical constants.
+#[derive(Clone, Debug)]
+pub struct Effect {
+    id: String,
+    namespace: String,
+    union: Option<String>,
+    union_namespace: Option<String>,
+    rect: [f64; 4],
+    glass: Glass,
+    shape: PublicShape,
+    path: Option<std::sync::Arc<crate::vector::Path>>,
+    context: Option<BlurContext>,
+    air_background: bool,
+    native_face_binding: Option<[[u16; 4]; 3]>,
+}
+impl Effect {
+    pub fn new(
+        id: impl Into<String>,
+        rect: [f64; 4],
+        glass: Glass,
+        shape: PublicShape,
+    ) -> Result<Self> {
+        let effect = Self {
+            id: id.into(),
+            namespace: "default".into(),
+            union: None,
+            union_namespace: None,
+            rect,
+            glass,
+            shape,
+            path: None,
+            context: None,
+            air_background: false,
+            native_face_binding: None,
+        };
+        if effect.id.is_empty() {
+            return Err(Error("empty identity"));
+        }
+        effect.resolve(Interaction::default())?;
+        Ok(effect)
+    }
+    /// Explicit counterpart to the public SwiftUI default shape on the measured domain.
+    pub fn default_shape(id: impl Into<String>, rect: [f64; 4], glass: Glass) -> Result<Self> {
+        Self::new(id, rect, glass, PublicShape::Capsule)
+    }
+    pub fn with_identity(
+        mut self,
+        id: impl Into<String>,
+        namespace: impl Into<String>,
+    ) -> Result<Self> {
+        self.id = id.into();
+        self.namespace = namespace.into();
+        if self.id.is_empty() || self.namespace.is_empty() {
+            return Err(Error("empty identity"));
+        }
+        Ok(self)
+    }
+    pub fn without_identity(mut self) -> Self {
+        self.id.clear();
+        self
+    }
+    pub fn anonymous(rect: [f64; 4], glass: Glass, shape: PublicShape) -> Result<Self> {
+        Ok(Self::new("anonymous", rect, glass, shape)?.without_identity())
+    }
+    pub fn with_vector(mut self, path: crate::vector::Path) -> Result<Self> {
+        self.shape = PublicShape::Rectangle;
+        self.path = Some(std::sync::Arc::new(path));
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    pub fn with_union_namespace(
+        mut self,
+        union: Option<String>,
+        namespace: impl Into<String>,
+    ) -> Result<Self> {
+        let ns = namespace.into();
+        if ns.is_empty() {
+            return Err(Error("empty namespace"));
+        }
+        self.union_namespace = Some(ns);
+        self.with_union(union)
+    }
+    pub fn with_union(mut self, union: Option<String>) -> Result<Self> {
+        if union.as_ref().is_some_and(|s| s.is_empty()) {
+            return Err(Error("empty union"));
+        }
+        self.union = union;
+        Ok(self)
+    }
+    pub fn with_context(mut self, context: BlurContext) -> Result<Self> {
+        self.context = Some(context);
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    pub fn with_air_background(mut self, enabled: bool) -> Result<Self> {
+        self.air_background = enabled;
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    /// Host-resolved native half rows. Selection and timing are not inferred.
+    pub fn with_native_face_binding(mut self, words: Option<[[u16; 4]; 3]>) -> Result<Self> {
+        self.native_face_binding = words;
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    /// Direct strongest bounded material profile with no authored rim.
+    /// Refresh the resolved notification after geometry or backdrop state changes.
+    pub fn with_resolved_native_luma(self, notification: f32) -> Result<Self> {
+        if self.shape != PublicShape::Capsule
+            || self.path.is_some()
+            || self.glass.style != Style::Regular
+            || self.glass.interactive
+            || self.glass.has_tint
+        {
+            return Err(Error("static untinted Regular capsule required"));
+        }
+        let words = native_regular_capsule_resolved_binding(
+            [self.rect[2], self.rect[3]],
+            notification,
+            self.glass.scheme,
+        )?;
+        self.with_native_face_binding(Some(words))?
+            .with_air_background(true)
+    }
+    pub fn native_face_binding(&self) -> Option<[[u16; 4]; 3]> {
+        self.native_face_binding
+    }
+    pub fn rect(&self) -> [f64; 4] {
+        self.rect
+    }
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+    pub fn resolve(&self, interaction: Interaction) -> Result<Surface> {
+        if let Some(words) = self.native_face_binding {
+            return self.glass.surface_with_native_face_binding(
+                self.rect,
+                self.shape,
+                self.context,
+                words,
+                self.air_background,
+            );
+        }
+        let mut s =
+            self.glass
+                .surface_with_context(self.rect, self.shape, interaction, self.context)?;
+        if self.air_background {
+            if self.glass.interactive || self.glass.has_tint {
+                return Err(Error("AIR background requires static untinted material"));
+            }
+            if let Face::Regular { rows } = s.material.face {
+                s.material.face = Face::AirBackground { rows }
+            }
+        }
+        Ok(s)
+    }
+    pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
+        let s = self.resolve(interaction)?;
+        if matches!(s.material.face, Face::Identity) {
+            return Ok([0.; 4]);
+        }
+        if let Some(path) = &self.path {
+            path.sample(&s, scene, p)
+        } else {
+            s.evaluate(scene, p)
+        }
+    }
+    pub fn render(
+        &self,
+        scene: &Scene,
+        viewport: &Viewport,
+        interaction: Interaction,
+    ) -> Result<Vec<Color>> {
+        let s = self.resolve(interaction)?;
+        if let Some(path) = &self.path {
+            path.render(&s, scene, viewport)
+        } else {
+            viewport.render(&s, scene)
+        }
+    }
+    /// Explicit no-bleed AIR frame counterpart to WebGPU renderAirFrame.
+    /// Uniforms, capture rectangle and shadow offset are host-resolved.
+    /// Binary coverage at final logical subsamples is portable quadrature,
+    /// not native raster derivatives. Output is already premultiplied.
+    pub fn render_air_frame(
+        &self,
+        source: &crate::air_optics::MipSource,
+        uniforms: &crate::air_optics::Uniforms,
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        shadow_offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        if self.glass.style == Style::Identity
+            || !finite(&source_rect)
+            || !finite(&shadow_offset)
+            || source_rect[2] <= 0.
+            || source_rect[3] <= 0.
+        {
+            return Err(Error("invalid explicit AIR frame"));
+        }
+        let surface = self.resolve(Interaction::default())?;
+        // Only the coordinate validation uses this one-texel logical extent.
+        // The real optical source is the immutable supplied mip lattice.
+        let extent = Scene::new(
+            1,
+            1,
+            vec![[0.; 4]],
+            [source_rect[0], source_rect[1]],
+            [source_rect[2], source_rect[3]],
+        )?;
+        viewport.validate_precision(&surface, &extent)?;
+        let shifted = Viewport {
+            origin: [
+                viewport.origin[0] + shadow_offset[0],
+                viewport.origin[1] + shadow_offset[1],
+            ],
+            ..*viewport
+        };
+        shifted.validate_precision(&surface, &extent)?;
+        let rate = viewport.density * viewport.magnification;
+        let budget = 1. / rate / 16.;
+        let count = (viewport.samples * viewport.samples) as f64;
+        let mut out = vec![[0.; 4]; viewport.width * viewport.height];
+        let field = |p: Vec2| -> Result<Field> {
+            let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
+            match &self.path {
+                Some(path) => path.field_with_tolerance(local, budget),
+                None => surface.shape.field(local, surface.size),
+            }
+        };
+        for y in 0..viewport.height {
+            for x in 0..viewport.width {
+                for sy in 0..viewport.samples {
+                    for sx in 0..viewport.samples {
+                        let p = [
+                            viewport.origin[0]
+                                + (x as f64 + (sx as f64 + 0.5) / viewport.samples as f64) / rate,
+                            viewport.origin[1]
+                                + (y as f64 + (sy as f64 + 0.5) / viewport.samples as f64) / rate,
+                        ];
+                        let g = field(p)?;
+                        let sd = if shadow_offset == [0.; 2] {
+                            g.distance
+                        } else {
+                            field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
+                        };
+                        let v = source
+                            .evaluate(
+                                crate::air_optics::Point {
+                                    uv: [
+                                        (p[0] - source_rect[0]) / source_rect[2],
+                                        (p[1] - source_rect[1]) / source_rect[3],
+                                    ],
+                                    normal: g.normal,
+                                    distance: g.distance,
+                                    shadow_distance: sd,
+                                    coverage: if g.distance <= 0. { 1. } else { 0. },
+                                    shadow_shape_opacity: 1.,
+                                },
+                                uniforms,
+                            )?
+                            .rgba;
+                        for k in 0..4 {
+                            out[y * viewport.width + x][k] += v[k] / count;
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+    fn compatible(&self, other: &Self) -> bool {
+        self.glass == other.glass
+            && self.context == other.context
+            && self.air_background == other.air_background
+            && self.native_face_binding == other.native_face_binding
+    }
+}
+fn normalized_radii(r: [f64; 4], w: f64, h: f64) -> [f64; 4] {
+    let sums = [r[0] + r[1], r[2] + r[3], r[0] + r[3], r[1] + r[2]];
+    let mut scale = 1f64;
+    for (limit, sum) in [w, w, h, h].into_iter().zip(sums) {
+        if sum > 0. {
+            scale = scale.min(limit / sum)
+        }
+    }
+    r.map(|x| x * scale)
+}
+/// Authored host transition, not a recovered native animation law.
+pub fn transition_effect(
+    from: &Effect,
+    to: &Effect,
+    t: f64,
+    kind: Transition,
+) -> Result<(Effect, f64)> {
+    if !(0. ..=1.).contains(&t) {
+        return Err(Error("invalid transition"));
+    }
+    if kind == Transition::Identity {
+        return Ok((if t < 1. { from.clone() } else { to.clone() }, 1.));
+    }
+    if kind == Transition::Materialize {
+        return Ok((to.clone(), t));
+    }
+    if from.id.is_empty() || from.id != to.id || from.namespace != to.namespace {
+        return Err(Error("identity mismatch"));
+    }
+    if t == 0. {
+        return Ok((from.clone(), 1.));
+    }
+    if t == 1. {
+        return Ok((to.clone(), 1.));
+    }
+    if !from.compatible(to) || from.union != to.union || from.union_namespace != to.union_namespace
+    {
+        return Err(Error("matched transition requires matching material"));
+    }
+    let mut effect = to.clone();
+    effect.rect = std::array::from_fn(|i| mix(from.rect[i], to.rect[i], t));
+    effect.shape = match (from.shape, to.shape) {
+        (PublicShape::Rounded(a), PublicShape::Rounded(b)) => {
+            let a = normalized_radii(a, from.rect[2], from.rect[3]);
+            let b = normalized_radii(b, to.rect[2], to.rect[3]);
+            PublicShape::Rounded(std::array::from_fn(|i| mix(a[i], b[i], t)))
+        }
+        (a, b) if a == b => a,
+        _ => return Err(Error("matched transition requires matching shape")),
+    };
+    if let (Some(a), Some(b)) = (&from.path, &to.path) {
+        effect.path = Some(std::sync::Arc::new(a.interpolate(b, t)?));
+    } else if from.path.is_some() || to.path.is_some() {
+        return Err(Error(
+            "matched transition requires corresponding vector paths",
+        ));
+    }
+    effect.resolve(Interaction::default())?;
+    Ok((effect, 1.))
+}
+/// Deterministic transitive grouping of compatible effects.
+#[derive(Clone, Debug)]
+pub struct EffectContainer {
+    spacing: f64,
+    effects: Vec<Effect>,
+}
+impl EffectContainer {
+    pub fn new(spacing: f64) -> Result<Self> {
+        if !spacing.is_finite() || spacing < 0. {
+            return Err(Error("invalid spacing"));
+        }
+        Ok(Self {
+            spacing,
+            effects: vec![],
+        })
+    }
+    pub fn add(&mut self, effect: Effect) -> Result<()> {
+        if !effect.id.is_empty()
+            && self
+                .effects
+                .iter()
+                .any(|e| e.id == effect.id && e.namespace == effect.namespace)
+        {
+            return Err(Error("duplicate identity"));
+        }
+        self.effects.push(effect);
+        Ok(())
+    }
+    pub fn groups(&self) -> Vec<Vec<&Effect>> {
+        let mut groups: Vec<Vec<&Effect>> = vec![];
+        for e in self
+            .effects
+            .iter()
+            .filter(|e| e.glass.style != Style::Identity)
+        {
+            let connects = |a: &Effect| {
+                if !a.compatible(e) {
+                    return false;
+                }
+                match (&a.union, &e.union) {
+                    (Some(x), Some(y)) => {
+                        x == y
+                            && a.union_namespace.as_ref().unwrap_or(&a.namespace)
+                                == e.union_namespace.as_ref().unwrap_or(&e.namespace)
+                    }
+                    (None, None) if self.spacing > 0. => {
+                        let a = a.rect;
+                        let b = e.rect;
+                        (a[0] - b[0] - b[2])
+                            .max(b[0] - a[0] - a[2])
+                            .max(0.)
+                            .hypot((a[1] - b[1] - b[3]).max(b[1] - a[1] - a[3]).max(0.))
+                            <= self.spacing
+                    }
+                    _ => false,
+                }
+            };
+            let matched: Vec<_> = groups
+                .iter()
+                .enumerate()
+                .filter(|(_, g)| g.iter().any(|a| connects(a)))
+                .map(|(i, _)| i)
+                .collect();
+            if let Some(&i) = matched.first() {
+                groups[i].push(e);
+                for &j in &matched[1..] {
+                    let members = std::mem::take(&mut groups[j]);
+                    groups[i].extend(members);
+                }
+                for &j in matched[1..].iter().rev() {
+                    groups.remove(j);
+                }
+            } else {
+                groups.push(vec![e])
+            }
+        }
+        groups
+    }
+}
+pub fn sample_effect_group(
+    effects: &[&Effect],
+    scene: &Scene,
+    p: Vec2,
+    spacing: f64,
+    interaction: Interaction,
+) -> Result<Color> {
+    let first = effects.first().ok_or(Error("empty union"))?;
+    if effects
+        .iter()
+        .any(|e| e.glass.style == Style::Identity || !first.compatible(e))
+    {
+        return Err(Error("incompatible union"));
+    }
+    let surfaces: Vec<_> = effects
+        .iter()
+        .map(|e| e.resolve(interaction))
+        .collect::<Result<_>>()?;
+    sample_resolved_group(effects, &surfaces, scene, p, spacing, None)
+}
+fn sample_resolved_group(
+    effects: &[&Effect],
+    surfaces: &[Surface],
+    scene: &Scene,
+    p: Vec2,
+    spacing: f64,
+    tolerance: Option<f64>,
+) -> Result<Color> {
+    let field = |i: usize| -> Result<Field> {
+        let s = &surfaces[i];
+        let local = [p[0] - s.center[0], p[1] - s.center[1]];
+        if let Some(path) = &effects[i].path {
+            if let Some(t) = tolerance {
+                path.field_with_tolerance(local, t)
+            } else {
+                path.field(local)
+            }
+        } else {
+            s.shape.field(local, s.size)
+        }
+    };
+    let mut a = field(0)?;
+    for i in 1..effects.len() {
+        let b = field(i)?;
+        if spacing == 0. {
+            if b.distance < a.distance {
+                a = b;
+            }
+            continue;
+        }
+        let h = sat(0.5 + 0.5 * (b.distance - a.distance) / spacing);
+        let n = [
+            mix(b.normal[0], a.normal[0], h),
+            mix(b.normal[1], a.normal[1], h),
+        ];
+        let l = len(n);
+        a = Field {
+            distance: mix(b.distance, a.distance, h) - spacing * h * (1. - h),
+            normal: if l > 0. {
+                [n[0] / l, n[1] / l]
+            } else {
+                [0.; 2]
+            },
+        };
+    }
+    surfaces[0].evaluate_field(scene, p, a)
+}
+type ResolvedGroup<'a> = (Vec<&'a Effect>, Vec<Surface>);
+
+fn composite_resolved(
+    groups: &[ResolvedGroup<'_>],
+    scene: &Scene,
+    p: Vec2,
+    spacing: f64,
+    tolerance: Option<f64>,
+) -> Result<Color> {
+    let mut out = [0.; 4];
+    for (group, surfaces) in groups {
+        let c = sample_resolved_group(group, surfaces, scene, p, spacing, tolerance)?;
+        for i in 0..3 {
+            out[i] = c[i] * c[3] + out[i] * (1. - c[3]);
+        }
+        out[3] = c[3] + out[3] * (1. - c[3]);
+    }
+    if out[3] > 0. {
+        let a = out[3];
+        for v in &mut out[..3] {
+            *v /= a;
+        }
+    }
+    Ok(out)
+}
+impl EffectContainer {
+    fn resolved_groups(&self, interaction: Interaction) -> Result<Vec<ResolvedGroup<'_>>> {
+        self.groups()
+            .into_iter()
+            .map(|group| {
+                let surfaces = group
+                    .iter()
+                    .map(|e| e.resolve(interaction))
+                    .collect::<Result<_>>()?;
+                Ok((group, surfaces))
+            })
+            .collect()
+    }
+    pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
+        composite_resolved(
+            &self.resolved_groups(interaction)?,
+            scene,
+            p,
+            self.spacing,
+            None,
+        )
+    }
+    pub fn render(
+        &self,
+        scene: &Scene,
+        viewport: &Viewport,
+        interaction: Interaction,
+    ) -> Result<Vec<Color>> {
+        let groups = self.resolved_groups(interaction)?;
+        let first = if let Some((_, surfaces)) = groups.first() {
+            surfaces[0]
+        } else {
+            Glass::IDENTITY.surface(
+                [viewport.origin[0], viewport.origin[1], 1., 1.],
+                PublicShape::Rectangle,
+                Interaction::default(),
+            )?
+        };
+        for (_, surfaces) in &groups {
+            for s in surfaces {
+                viewport.validate_precision(s, scene)?;
+            }
+        }
+        viewport.render_with(&first, scene, |p, budget| {
+            composite_resolved(&groups, scene, p, self.spacing, Some(budget))
+        })
+    }
+    /// Localize every original descriptor and active pointer before evaluating.
+    pub fn render_rebased(
+        &self,
+        scene: &Scene,
+        viewport: &Viewport,
+        mut interaction: Interaction,
+        anchor: Vec2,
+        offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        if !finite(&anchor) || !finite(&offset) {
+            return Err(Error("invalid frame anchor"));
+        }
+        let relative = |v: Vec2| [v[0] - anchor[0], v[1] - anchor[1]];
+        let mut local = self.clone();
+        for effect in &mut local.effects {
+            let p = relative([effect.rect[0], effect.rect[1]]);
+            effect.rect[..2].copy_from_slice(&p);
+        }
+        interaction.pointer = relative(interaction.pointer);
+        let source = scene.with_origin(relative(scene.origin))?;
+        let p = relative(viewport.origin);
+        let view = Viewport {
+            origin: [p[0] + offset[0], p[1] + offset[1]],
+            ..*viewport
+        };
+        local.render(&source, &view, interaction)
+    }
+}
+/// Default SwiftUI shape layout counterpart. No native view runtime is required.
+pub fn default_glass_shape_size(proposal: [Option<f64>; 2]) -> Result<Vec2> {
+    if proposal.iter().flatten().any(|v| !v.is_finite() || *v < 0.) {
+        return Err(Error("invalid layout proposal"));
+    }
+    Ok(proposal.map(|v| v.unwrap_or(10.)))
+}
+/// AppKit-style portable descriptor. The host retains responsibility for its content view.
+pub fn glass_effect_view(
+    rect: [f64; 4],
+    style: Style,
+    corner_radius: f64,
+    tint: Option<Color>,
+) -> Result<Effect> {
+    if style == Style::Identity {
+        return Err(Error("AppKit glass supports regular and clear"));
+    }
+    let glass = if style == Style::Regular {
+        Glass::REGULAR
+    } else {
+        Glass::CLEAR
+    };
+    Effect::anonymous(
+        rect,
+        glass.tint_optional(tint)?,
+        PublicShape::Rounded([corner_radius; 4]),
+    )
+}
+pub fn glass_prominent_button_style() -> Glass {
+    glass_button_style(true)
+}
+
+#[cfg(test)]
+mod effect_tests {
+    use super::*;
+    #[test]
+    fn transition_recomputes_optics() {
+        let a = Effect::new(
+            "x",
+            [0., 0., 40., 30.],
+            Glass::CLEAR,
+            PublicShape::Rounded([8.; 4]),
+        )
+        .unwrap();
+        let b = Effect::new(
+            "x",
+            [10., 20., 200., 100.],
+            Glass::CLEAR,
+            PublicShape::Rounded([18.; 4]),
+        )
+        .unwrap();
+        let (mid, _) = transition_effect(&a, &b, 0.5, Transition::Matched).unwrap();
+        let s = mid.resolve(Interaction::default()).unwrap();
+        assert_eq!(mid.rect(), [5., 10., 120., 65.]);
+        assert_eq!(s.material.amount, -60.);
+        assert_eq!(s.shape, Shape::Mode4 { radius: 13. });
+    }
+    #[test]
+    fn groups_bridge_transitively() {
+        let mut c = EffectContainer::new(10.).unwrap();
+        for (id, x) in [("a", 0.), ("b", 60.), ("bridge", 30.)] {
+            c.add(Effect::new(id, [x, 0., 25., 25.], Glass::CLEAR, PublicShape::Capsule).unwrap())
+                .unwrap();
+        }
+        assert_eq!(c.groups().len(), 1);
+        assert_eq!(c.groups()[0].len(), 3);
+    }
+}
+
+/// Explicit material counterpart to SwiftUI's glass button style overload.
+pub fn glass_button_style_for(glass: Glass) -> Glass {
+    glass.interactive(true)
+}
+#[cfg(test)]
+mod public_value_tests {
+    use super::*;
+    #[test]
+    fn native_value_controls() {
+        let r = Glass::REGULAR;
+        let red = r.tint([1., 0., 0., 1.]).unwrap();
+        let blue = r.tint([0., 0., 1., 1.]).unwrap();
+        assert_eq!(r.tint_optional(None).unwrap(), r);
+        assert_eq!(red.tint_optional(None).unwrap(), red);
+        assert_ne!(red, r);
+        let clear = r.tint([0.; 4]).unwrap();
+        let red_zero = r.tint([1., 0., 0., 0.]).unwrap();
+        let blue_zero = r.tint([0., 0., 1., 0.]).unwrap();
+        assert_ne!(clear, r);
+        assert_ne!(red_zero, r);
+        assert_ne!(red_zero, blue_zero);
+        assert_ne!(clear, red_zero);
+        assert_eq!(clear.tint_optional(None).unwrap(), clear);
+        assert_eq!(clear.interactive(false), clear);
+        assert_ne!(Glass::IDENTITY.tint([0.; 4]).unwrap(), Glass::IDENTITY);
+        assert!(clear.has_tint);
+        assert!(!r.has_tint);
+        assert!(clear
+            .air_background_surface([0., 0., 120., 40.], PublicShape::Capsule)
+            .is_err());
+        assert_eq!(red.tint(blue.rgba).unwrap(), blue);
+        assert_eq!(r.interactive(true).interactive(false), r);
+        assert_eq!(
+            Effect::default_shape("native-default", [0., 0., 120., 40.], r)
+                .unwrap()
+                .resolve(Interaction::default())
+                .unwrap()
+                .shape,
+            Shape::Rounded { radius: 20. }
+        );
+        assert_eq!(
+            glass_button_style_for(Glass::CLEAR),
+            Glass::CLEAR.interactive(true)
+        );
+    }
+}
+
+#[cfg(test)]
+mod extended_public_tests {
+    use super::*;
+    fn square(r: f64) -> crate::vector::Path {
+        crate::vector::Path::new(
+            vec![vec![
+                vec![[-r, -r], [r, -r]],
+                vec![[r, -r], [r, r]],
+                vec![[r, r], [-r, r]],
+                vec![[-r, r], [-r, -r]],
+            ]],
+            1e-5,
+        )
+        .unwrap()
+    }
+    #[test]
+    fn public_vector_and_optional_identity() {
+        let a = Effect::new(
+            "a",
+            [0., 0., 40., 40.],
+            Glass::CLEAR,
+            PublicShape::Rectangle,
+        )
+        .unwrap()
+        .with_vector(square(6.))
+        .unwrap();
+        let b = a.clone().with_vector(square(10.)).unwrap();
+        let (mid, _) = transition_effect(&a, &b, 0.5, Transition::Matched).unwrap();
+        let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
+        assert_eq!(
+            mid.sample(&scene, [27., 20.], Interaction::default())
+                .unwrap()[3],
+            1.
+        );
+        assert_eq!(
+            mid.sample(&scene, [29., 20.], Interaction::default())
+                .unwrap()[3],
+            0.
+        );
+        let mut c = EffectContainer::new(0.).unwrap();
+        c.add(a.clone().without_identity()).unwrap();
+        c.add(a.clone().without_identity()).unwrap();
+        assert_eq!(c.groups().len(), 2);
+        assert!(
+            transition_effect(&a.clone().without_identity(), &a, 0.5, Transition::Matched).is_err()
+        );
+        assert_eq!(
+            default_glass_shape_size([Some(100.), None]).unwrap(),
+            [100., 10.]
+        );
+    }
+    #[test]
+    fn container_namespace_and_deep_rebase() {
+        let a = glass_effect_view([0., 0., 40., 30.], Style::Clear, 8., None)
+            .unwrap()
+            .with_identity("a", "first")
+            .unwrap()
+            .with_union_namespace(Some("u".into()), "shared")
+            .unwrap();
+        let b = a.clone().with_identity("b", "second").unwrap();
+        let mut c = EffectContainer::new(0.).unwrap();
+        c.add(a).unwrap();
+        c.add(b).unwrap();
+        assert_eq!(c.groups().len(), 1);
+        let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
+        let view = Viewport {
+            width: 1,
+            height: 1,
+            origin: [20., 15.],
+            density: 1.,
+            magnification: 1e6,
+            samples: 2,
+        };
+        let expected = c.render(&scene, &view, Interaction::default()).unwrap();
+        let anchor = [1e14; 2];
+        for effect in &mut c.effects {
+            effect.rect[0] += anchor[0];
+            effect.rect[1] += anchor[1];
+        }
+        let shifted = Viewport {
+            origin: [anchor[0] + 20., anchor[1] + 15.],
+            ..view
+        };
+        let actual = c
+            .render_rebased(
+                &scene.with_origin(anchor).unwrap(),
+                &shifted,
+                Interaction::default(),
+                anchor,
+                [0.; 2],
+            )
+            .unwrap();
+        assert_eq!(actual, expected);
+    }
+}

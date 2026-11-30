@@ -133,6 +133,7 @@ pub fn axis(u: f64, n: usize) -> Result<(usize, usize, u32)> {
     ))
 }
 
+#[derive(Clone, Debug)]
 pub struct Texture {
     width: usize,
     height: usize,
@@ -185,6 +186,7 @@ mod tests {
 }
 
 /// Explicit half mip texture with the recovered per-level alignment rule.
+#[derive(Clone, Debug)]
 pub struct MipTexture {
     levels: Vec<Texture>,
 }

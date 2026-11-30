@@ -1072,6 +1072,28 @@ impl Effect {
         source_rect: [f64; 4],
         shadow_offset: Vec2,
     ) -> Result<Vec<Color>> {
+        self.render_air_background_frame(
+            source,
+            uniforms,
+            viewport,
+            source_rect,
+            shadow_offset,
+            None,
+        )
+    }
+    /// Continuous explicit background AIR frame with optional recovered edge bleed.
+    pub fn render_air_background_frame(
+        &self,
+        source: &crate::air_optics::MipSource,
+        uniforms: &crate::air_optics::Uniforms,
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        shadow_offset: Vec2,
+        bleed: Option<&crate::air_optics::Bleed>,
+    ) -> Result<Vec<Color>> {
+        if let Some(b) = bleed {
+            b.validate()?;
+        }
         if self.glass.style == Style::Identity
             || !finite(&source_rect)
             || !finite(&shadow_offset)
@@ -1127,7 +1149,7 @@ impl Effect {
                             field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
                         };
                         let v = source
-                            .evaluate(
+                            .evaluate_background(
                                 crate::air_optics::Point {
                                     uv: [
                                         (p[0] - source_rect[0]) / source_rect[2],
@@ -1140,6 +1162,7 @@ impl Effect {
                                     shadow_shape_opacity: 1.,
                                 },
                                 uniforms,
+                                bleed,
                             )?
                             .rgba;
                         for k in 0..4 {

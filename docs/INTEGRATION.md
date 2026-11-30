@@ -39,3 +39,12 @@ For optional identity, separate union namespaces, AppKit-style descriptors and c
 ## Explicit AIR frame parity
 
 Rust `Effect::render_air_frame(&source, &uniforms, &viewport, source_rect, shadow_offset)` and JavaScript `renderAirFrame` evaluate the same recovered no-bleed operator on original geometry at every final subsample. The supplied uniforms are authoritative (including the face rows), not inferred from public descriptor tint, interaction or face-binding metadata. The host supplies capture coordinates and shadow translation. Output is already premultiplied, including exterior shadow, and must not be multiplied by alpha again. This portable integration is not native derivative or compositor recovery.
+
+
+## Explicit Oracle-derived optical stages
+
+Use AirMipSource.fromHalfWords(levels) for retained finite RGBA16Float sampling. Each level contains width, height and words (interleaved RGBA binary16); the mip lattice is supplied by the host, not reconstructed from screen density. Rust exposes air_optics::MipSource::from_half_words. Ordinary continuous source behavior is unchanged.
+
+decodeAirBackgroundUniforms(bytes, {layout, edr}) returns uniforms and bleed. Supply bleed to evaluateAirBackground, the optional third argument of the WebGPU evaluator's evaluate method, or renderAirFrame's options. Rust exposes evaluate_background and Effect::render_air_background_frame. The prior no-bleed APIs remain available.
+
+decodeAirForegroundUniforms accepts base80 or sdf128 and an explicit EDR value. evaluateAirForeground and the GPU evaluator's evaluateForeground consume logical point, normal, signed distance, derivative width and field opacity. Rust exposes air_foreground::evaluate and MipSource::evaluate_foreground. The SDF prefix is not automatically interpreted as a public shape or field producer. Compose the returned premultiplied working-space result using explicit host layer ordering. Do not infer a native final-display chain from these operations.

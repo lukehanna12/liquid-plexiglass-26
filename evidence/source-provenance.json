@@ -67,6 +67,14 @@
       "scope": "ESM distribution, script wiring and package boundaries are portable host conventions."
     },
     {
+      "path": "rust/air_foreground.rs",
+      "gitBlob": "daa47c1ef29995823d0cc3537da30f3ffeebd235",
+      "line": 1,
+      "anchor": "//! Continuous counterpart of the retained glass_foreground_lph base AIR.",
+      "classification": "bounded-native",
+      "scope": "Independent continuous foreground base algebra; explicit native uniform operands, no recovered private producer or native half execution claim."
+    },
+    {
       "path": "rust/air_material.rs",
       "gitBlob": "b4447becd4a3217f79f0798e1d609c43ab19ce54",
       "line": 1,
@@ -76,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "b52b165feacc00a722cd17beb48c6d9be7d9a10b",
+      "gitBlob": "6e82243fb9f78eecd49f4fafc4cfbf35a3c5e1dd",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred."
     },
     {
       "path": "rust/compositor.rs",
@@ -92,27 +100,27 @@
     },
     {
       "path": "rust/half_sampler.rs",
-      "gitBlob": "dea491143ca36010116ab755d85d4e95d34dd8c1",
+      "gitBlob": "ec88f1b4e0f7c650fc9dfc6b1e6247bccb1d13db",
       "line": 1,
       "anchor": "//! Finite M2/G14G half texture sampler arithmetic; not a native shader proof.",
       "classification": "bounded-native",
-      "scope": "Finite signed-half interpolation, alignment, truncation, coordinate quantization and mip blends; bounded integer transport, not general G14G execution or logical optical geometry."
+      "scope": "Finite signed-half interpolation, alignment, truncation, coordinate quantization and mip blends; bounded integer transport, not general G14G execution or logical optical geometry. Adds Clone and Debug only for explicit source ownership; recovered finite numerical kernel unchanged."
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "d5f976fff8547cff27e96d4a8a37d8820c978bfd",
+      "gitBlob": "2eff52ce3212c70ec813c30afed9b7a20e489eed",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only."
     },
     {
       "path": "rust/main.rs",
-      "gitBlob": "2e231b08a8fb8c032286047c3b8b3752dedb40c7",
+      "gitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
       "line": 1,
       "anchor": "use liquid_plexiglass_26::{envelope, Shape};",
       "classification": "diagnostic",
-      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer. Extend independent parity harness to exercise the recovered appearance operators with explicit inputs."
+      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer. Extend independent parity harness to exercise the recovered appearance operators with explicit inputs. Authored analytic parity fixtures and CLI transport, not native evidence."
     },
     {
       "path": "rust/native_appearance.rs",
@@ -148,11 +156,11 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "2afc2ae6646bcb6a61f02ed6fd637dd50bdca621",
+      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
       "line": 1,
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "classification": "mixed",
-      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping."
+      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable."
     },
     {
       "path": "rust/vector.rs",
@@ -164,11 +172,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "b3f16a91467b63a4821d4f431e777a42ca05286e",
+      "gitBlob": "5a222c913e4d01c94097fcfa9abf6d11fd3ea402",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -195,6 +203,14 @@
       "scope": "Typed portable WebGPU dispatch and numerical evaluation interface."
     },
     {
+      "path": "web/air-foreground.mjs",
+      "gitBlob": "01e78412b36a3f6de55bca8b9f07c0277f149159",
+      "line": 1,
+      "anchor": "// Continuous counterpart of glass_foreground_lph and glass_foreground_sdf_lph.",
+      "classification": "bounded-native",
+      "scope": "Continuous foreground base algebra from retained AIR lines 21-243; field and derivative supplied, float accumulation and half conversion execution not proven."
+    },
+    {
       "path": "web/air-material.mjs",
       "gitBlob": "3ec24c5f33b60d12c102c2e9ee9eb474bbeea71e",
       "line": 1,
@@ -204,43 +220,43 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "gitBlob": "6d9aae9ab887a175b92c5f9afc938b20023bd777",
+      "gitBlob": "860dda4e327f6cbefe28fd13c2238aca6d0dcaec",
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "classification": "portable",
-      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer."
+      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices."
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "a1b10bf9e344177c41862048d68fe537f5b4d459",
+      "gitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law."
+      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred."
     },
     {
       "path": "web/air-optics.mjs",
-      "gitBlob": "6f9378e617237815e07b274000261c094531370b",
+      "gitBlob": "3a7f41e9673ce8d30c399a2fb6913ae0764c114d",
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "classification": "bounded-native",
-      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic."
+      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic. Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation."
     },
     {
       "path": "web/air-optics.wgsl",
-      "gitBlob": "ad94284206043f44e045e6d9ea57f365e7f6681e",
+      "gitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
       "line": 1,
-      "anchor": "// Independent f32 continuous counterpart of explicit LPH no-bleed base stages.",
+      "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "classification": "bounded-native",
-      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection."
+      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof."
     },
     {
       "path": "web/air-uniforms.mjs",
-      "gitBlob": "19df9a3e21b1d759dce7e5f9c6a4ac097dbcd397",
+      "gitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
       "line": 1,
       "anchor": "// Explicit little-endian LPH ABI decode from pinned uniform_field_layouts.jsonl.",
       "classification": "bounded-native",
-      "scope": "Finite little-endian binding offsets and decoded rows; layout, EDR and no-bleed mode supplied by host."
+      "scope": "Finite little-endian binding offsets and decoded rows; layout, EDR and no-bleed mode supplied by host. Exact retained little-endian LPH uniform field offsets. Caller chooses explicit layout and EDR; inverse-height conversion and inactive branch normalization are continuous model policies."
     },
     {
       "path": "web/bgra8-sampler.mjs",
@@ -364,11 +380,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "313a3cce6eddc72333841a7f6bb20a939aea513e",
+      "gitBlob": "8df6061e0224a6a27268f821b8551d8a23f66b88",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors."
     },
     {
       "path": "web/native-affine.mjs",
@@ -518,7 +534,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },

@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {startServer} from "./serve.mjs";
 import {mkdir,writeFile} from "node:fs/promises";
+import {bleedCases,foregroundControls} from "./air-recovered-fixtures.mjs";
+import {makeHalfLevels} from "./air-half-fixtures.mjs";
 const native=process.env.LP_NATIVE==="1";if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async()=>{
+ const result=await page.evaluate(async ({halfLevels,bleedCases,foreground})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {evaluateAirNoBleed,createAirOpticsEvaluator,renderAirFrame,glassEffect}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,glassEffect}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -28,9 +30,50 @@ try{
    const cpu=await renderAirFrame(surface,source,uniforms[0],view,{...options,backend:"cpu"});
    const frame=await renderAirFrame(surface,source,uniforms[0],view,{...options,backend:"gpu"});
    let maxFrame=0;for(let i=0;i<cpu.rgba.length;i++){maxFrame=Math.max(maxFrame,Math.abs(cpu.rgba[i]-frame.rgba[i]));}if(maxFrame>2e-4)throw Error("Frame mismatch "+maxFrame);
-   return {adapter:gpu.adapter,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,scope:"explicit no-bleed AIR continuous sampler and compositing parity, not executed native Glass"};
+   const half=AirMipSource.fromHalfWords(halfLevels),halfGPU=await createAirOpticsEvaluator(half);
+   let halfCases=0,maxHalfColor=0,maxHalfFrame=0,bleedCount=0,foregroundCount=0,maxBleed=0,maxForeground=0,maxBleedFrame=0;
+   try{
+    for(const u of uniforms){
+     const values=await halfGPU.evaluate(points,u);
+     values.forEach((v,i)=>{
+      const b=evaluateAirNoBleed(points[i],u,(uv,lod)=>half.sample(uv,lod));
+      if(v.discarded!==b.discarded)throw Error("Half discard mismatch");
+      for(let c=0;c<4;c++){const e=Math.abs(v.rgba[c]-b.rgba[c]);maxHalfColor=Math.max(maxHalfColor,e);if(e>2e-4)throw Error("Half color mismatch "+JSON.stringify({i,c,e,v,b}));}
+      halfCases++;
+     });
+    }
+    const reference=await renderAirFrame(surface,half,uniforms[0],view,{...options,backend:"cpu"});
+    const actual=await renderAirFrame(surface,half,uniforms[0],view,{...options,backend:"gpu"});
+    for(let i=0;i<actual.rgba.length;i++)maxHalfFrame=Math.max(maxHalfFrame,Math.abs(actual.rgba[i]-reference.rgba[i]));
+    if(maxHalfFrame>2e-4)throw Error("Half frame mismatch "+maxHalfFrame);
+    for(const [src,device] of [[source,gpu],[half,halfGPU]]){
+     for(const b of bleedCases)for(const u of uniforms){
+      const values=await device.evaluate(points,u,b);
+      values.forEach((v,i)=>{
+       const r=evaluateAirBackground(points[i],u,(uv,lod)=>src.sample(uv,lod),b);
+       if(v.discarded!==r.discarded)throw Error("Bleed discard mismatch");
+       for(let c=0;c<4;c++){const e=Math.abs(v.rgba[c]-r.rgba[c]);maxBleed=Math.max(maxBleed,e);if(e>2e-4)throw Error("Bleed mismatch "+JSON.stringify({i,c,e,v,r}));}
+       bleedCount++;
+      });
+     }
+     for(const u of foreground.uniforms){
+      const values=await device.evaluateForeground(foreground.points,u);
+      values.forEach((v,i)=>{
+       const r=evaluateAirForeground(foreground.points[i],u,(uv,lod)=>src.sample(uv,lod));
+       for(let c=0;c<4;c++){const e=Math.abs(v[c]-r[c]);maxForeground=Math.max(maxForeground,e);if(e>2e-4)throw Error("Foreground mismatch "+JSON.stringify({i,c,e,v,r}));}
+       foregroundCount++;
+      });
+     }
+     const b=bleedCases[0];
+     const reference=await renderAirFrame(surface,src,uniforms[0],view,{...options,backend:"cpu",bleed:b});
+     const actual=await renderAirFrame(surface,src,uniforms[0],view,{...options,backend:"gpu",bleed:b});
+     for(let i=0;i<actual.rgba.length;i++)maxBleedFrame=Math.max(maxBleedFrame,Math.abs(actual.rgba[i]-reference.rgba[i]));
+     if(maxBleedFrame>2e-4)throw Error("Bleed frame mismatch "+maxBleedFrame);
+    }
+   }finally{halfGPU.dispose();}
+   return {adapter:gpu.adapter,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half sampling; not executed native Glass"};
   }finally{gpu.dispose();}
- });
+ },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls()});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"air-optics-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}

@@ -1,0 +1,651 @@
+{
+  "oracleCommit": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+  "scope": "All STATUS capability identifiers classified by applicability; grouped evidence intake, not a claim that every binary or test has been independently reviewed or universally reproduced. Retained AIR graphs are actual source for the new explicit stages.",
+  "graphs": [
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_background_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_background_lph.ssa.json.gz",
+      "sha256": "582d463a16fc9973091d447c52955e985115cf3c6b1cd713ca0ed5b1a30fe333",
+      "gitBlob": "16fa7bb4bcd2c17bad3bbe465ead68618cdedb12"
+    },
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_background_no_bleed_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_background_no_bleed_lph.ssa.json.gz",
+      "sha256": "6cafca124752f30925dacb38b0511b3e4b0334ee8bd693853ced5730eca5b64f",
+      "gitBlob": "fca881a798e08b54f0aa07870b748d9338707ef9"
+    },
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_background_sdf_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_background_sdf_lph.ssa.json.gz",
+      "sha256": "6df3693ee0773726ff622b602acaeb2be5d04a7e0ce19403a14f3fd54eda3af2",
+      "gitBlob": "21994ff630e6d3fa4240dc18058bbccc2087686f"
+    },
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_background_sdf_no_bleed_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_background_sdf_no_bleed_lph.ssa.json.gz",
+      "sha256": "1c038958ce291c58caef6e7d43d7518d92bccf840cd61639e8ebff1e989aba4d",
+      "gitBlob": "0401b90ce7fe505a86f6dd00d5fbf39f6f4ac967"
+    },
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_foreground_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_foreground_lph.ssa.json.gz",
+      "sha256": "3d185e1a32f808e74d3d9cc78a566cf9947015d49899e83dea91fb4d8f7d6226",
+      "gitBlob": "9dd5f785746cad79a1c6fde67e2d1625361bfb99"
+    },
+    {
+      "path": "evidence/oracle/model/foundation/canonical_evidence/records/glass_foreground_sdf_lph.ssa.json.gz",
+      "oraclePath": "model/foundation/canonical_evidence/records/glass_foreground_sdf_lph.ssa.json.gz",
+      "sha256": "90494cf1d9feccb9035c7c298a92167e494a85069bdacf7d9a6be31e2f417135",
+      "gitBlob": "b00d22115612295530fb2308f7b1034539714526"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "C-PUBLIC-252",
+      "evidence": "E-PUBLIC-FINITE",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-ENV-32",
+      "evidence": "E-PUBLIC-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-GEOMETRY-10",
+      "evidence": "E-PUBLIC-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-AIR-12",
+      "evidence": "E-CANONICAL-STAGES",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-PRIVATE-ROUTE-6",
+      "evidence": "E-CANONICAL-STAGES",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-CLASSES",
+      "evidence": "E-CANONICAL-STAGES",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-CA-FILTER",
+      "evidence": "E-CANONICAL-STAGES",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-TARGET-GPU-FINITE",
+      "evidence": "E-TARGET-GPU",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-AIR-FNEG",
+      "evidence": "E-TARGET-GPU",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-DISPLAY-TOPOLOGY",
+      "evidence": "E-TARGET-GPU",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-SRGB-TRC",
+      "evidence": "E-TARGET-GPU",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-V12-NEGATIVE",
+      "evidence": "E-V12-BOUNDED",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-STATIC-2",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-PAIRING-NEG-4",
+      "evidence": "E-TARGET-GPU",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-OUTPUT-COLOR-CONTROL-8",
+      "evidence": "E-OUTPUT-COLOR-CONTROL",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-RESOLVER-UNIVERSE-59",
+      "evidence": "E-RESOLVER-CURRENT",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SCALAR-LIVE-V5-9-OF-10",
+      "evidence": "E-V5-RECONCILIATION",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-SDF-MODE4-JOIN-100",
+      "evidence": "E-SDF-BRIDGE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-DIRECT-GLASS-190",
+      "evidence": "E-TARGET-GPU",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-BRIDGE-11-OF-11",
+      "evidence": "E-TARGET-GPU",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-COMPOSITOR-REPLAY-2",
+      "evidence": "E-COMPOSITOR-FINITE",
+      "group": "compositor",
+      "disposition": "Exact explicit C stage and appearance operators; no inferred display ordering",
+      "reference": "docs/COMPOSITOR.md"
+    },
+    {
+      "id": "C-COMPOSITOR-SUCCESSOR-M2-12",
+      "evidence": "E-COMPOSITOR-FINITE",
+      "group": "compositor",
+      "disposition": "Exact explicit C stage and appearance operators; no inferred display ordering",
+      "reference": "docs/COMPOSITOR.md"
+    },
+    {
+      "id": "C-COMPOSITOR-C-STAGE-M2-12",
+      "evidence": "E-COMPOSITOR-FINITE",
+      "group": "compositor",
+      "disposition": "Exact explicit C stage and appearance operators; no inferred display ordering",
+      "reference": "docs/COMPOSITOR.md"
+    },
+    {
+      "id": "C-OUTPUT-FIXED-150",
+      "evidence": "E-OUTPUT-CHAIN",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-AIR-INT-37",
+      "evidence": "E-SDF-BRIDGE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-RESOLVER-LOCAL-SWITCH-59",
+      "evidence": "E-RESOLVER-CURRENT",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-BIT4-SLICE",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SDF-MODE5-CONTROL-FLOW",
+      "evidence": "E-SDF-BRIDGE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-NATIVE-SEMANTIC-PROGRESS-11",
+      "evidence": "E-TARGET-GPU",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-PRIMARY-TYPE-INDEX",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-PIPELINE-CALLS",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-TYPE-INFO-POINTER-DOMAIN",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-DECODE-SCOPE-6",
+      "evidence": "E-TARGET-GPU",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-TEXTURE-FUNCTION-INFO-IDENTITY",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-CANDIDATE-PARTITION-11",
+      "evidence": "E-TARGET-GPU",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-SELECTOR-LPH-UNIVERSAL",
+      "evidence": "E-SELECTOR-STATIC",
+      "group": "selector",
+      "disposition": "Target-locked LPH route; LPF not selected on target",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-NATIVE-PAIR-V5-24",
+      "evidence": "E-V5-RECONCILIATION",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-CQ-V5-TRACE-NEG-2",
+      "evidence": "E-V5-RECONCILIATION",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-SDF-REACHABLE-MODE-BRIDGE",
+      "evidence": "E-SDF-BRIDGE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-LIVE-BLUR-DATAFLOW-48",
+      "evidence": "E-LIVE-BLUR-DATAFLOW",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-LIVE-SURFACE-SCALE-JOINS-64",
+      "evidence": "E-LIVE-SURFACE-SCALE-JOINS",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-LIVE-CACHE-SCALE-JOINS-32",
+      "evidence": "E-LIVE-CACHE-SCALE-JOINS",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-DESIGNLIBRARY-SDF-BOUNDED",
+      "evidence": "E-P-DESIGNLIBRARY-SDF-BOUNDED",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-P-PUBLIC-STYLE-TO-METAL-20",
+      "evidence": "E-P-PUBLIC-NATIVE-ENCODER-BOUNDED",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-PUBLIC-AFFINE-SCALE-32",
+      "evidence": "E-P-PUBLIC-AFFINE-MIPMAP-BOUNDED",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-PUBLIC-MIPMAP-TRANSITION-80",
+      "evidence": "E-P-PUBLIC-AFFINE-MIPMAP-BOUNDED",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-N-CANDIDATE-G14G-ISA-CENSUS-11",
+      "evidence": "E-N-G14G-CANDIDATE-OPCODE-CENSUS",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-LINEAR-SAMPLER-FINITE",
+      "evidence": "E-R-G14G-LINEAR-SAMPLER-FINITE",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "R-G14G-EXPLICIT-LOD-FINITE",
+      "evidence": "E-R-G14G-EXPLICIT-LOD-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-FORMAT-BILINEAR-FINITE",
+      "evidence": "E-R-G14G-FORMAT-BILINEAR-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "P-SWIFTUI-CLEAR-INTERACTIVE-VALUE-FINITE",
+      "evidence": "E-P-INTERACTIVE-CLEAR-PUBLIC-VALUE-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "P-SWIFTUI-CLEAR-CA-FILTER-FINITE",
+      "evidence": "E-P-SWIFTUI-CLEAR-CA-FILTER-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
+      "evidence": "E-R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-HALF-MIXED-TAP-FINITE",
+      "evidence": "E-R-G14G-HALF-MIXED-TAP-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "P-SWIFTUI-EDGE-GEOMETRY-SCALAR-FINITE",
+      "evidence": "E-P-SWIFTUI-EDGE-GEOMETRY-SCALAR-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "P-SWIFTUI-TINT-SCHEME-NATIVE-FINITE",
+      "evidence": "E-P-SWIFTUI-TINT-SCHEME-NATIVE-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
+      "evidence": "E-R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-HALF-AXIS-WEIGHT-FINITE",
+      "evidence": "E-R-G14G-HALF-AXIS-WEIGHT-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
+      "evidence": "E-R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
+      "evidence": "E-R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
+      "evidence": "E-R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "P-SWIFTUI-THIN-CLEAR-RECT-FINITE",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-RECT-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-P-SWIFTUI-THIN-CLEAR-SAME-EVENT-METAL-8",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-SAME-EVENT-METAL-8",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-P-SWIFTUI-THIN-CLEAR-NATIVE-AGX-DRAW-8",
+      "evidence": "E-P-SWIFTUI-THIN-CLEAR-AGX-DRAW-8",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-P-PUBLIC-RECIPROCAL-54",
+      "evidence": "E-P-PUBLIC-RECIPROCAL-54",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-LAYERNODE-GUARDED-CACHE-54",
+      "evidence": "E-P-LAYERNODE-GUARDED-CACHE-54",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-SURFACE-FLAG-MIPMAP-54",
+      "evidence": "E-P-SURFACE-FLAG-MIPMAP-54",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "C-P-VARIABLE-BLUR-LEVEL-100",
+      "evidence": "E-P-VARIABLE-BLUR-LEVEL-100",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "C-P-BLUR-CALLER-INPUT-80",
+      "evidence": "E-P-BLUR-CALLER-INPUT-80",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-P-BACKDROP-GROUP-TWO-WRITERS-54",
+      "evidence": "E-P-BACKDROP-GROUP-TWO-WRITERS-54",
+      "group": "scalar",
+      "disposition": "Explicit public scalar and blur caller helpers, finite controls; selected scale producer not universal",
+      "reference": "docs/BLUR_HELPER.md"
+    },
+    {
+      "id": "C-SWIFTUI-SHAPE-GEOMETRY-40",
+      "evidence": "E-P-SWIFTUI-SHAPE-GEOMETRY-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "P-SWIFTUI-REGULAR-FACE-GEOMETRY-FINITE",
+      "evidence": "E-P-SWIFTUI-REGULAR-FACE-GEOMETRY-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "P-SWIFTUI-REGULAR-FACE-BINDING-FINITE",
+      "evidence": "E-P-SWIFTUI-REGULAR-FACE-BINDING-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "P-APPKIT-POPUP-MENU-FILTER-FINITE",
+      "evidence": "E-P-APPKIT-POPUP-MENU-FILTER-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "P-APPKIT-POPUP-MENU-SELECTION-FINITE",
+      "evidence": "E-P-APPKIT-POPUP-MENU-SELECTION-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "P-LOGINUIKIT-CLOCK-TEXT-FINITE",
+      "evidence": "E-P-LOGINUIKIT-CLOCK-TEXT-FINITE",
+      "group": "appearance",
+      "disposition": "Static measured tint, button and native appearance operators; dynamic producer remains unknown",
+      "reference": "docs/NATIVE_APPEARANCE.md"
+    },
+    {
+      "id": "R-CLOCK-TEXT-EFFECT-OPERATORS-STATIC",
+      "evidence": "E-R-CLOCK-TEXT-EFFECT-OPERATORS-STATIC",
+      "group": "compositor",
+      "disposition": "Exact explicit C stage and appearance operators; no inferred display ordering",
+      "reference": "docs/COMPOSITOR.md"
+    },
+    {
+      "id": "C-P-SWIFTUI-LARGE-SHAPE-GEOMETRY-12",
+      "evidence": "E-P-SWIFTUI-LARGE-SHAPE-GEOMETRY-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-R-SUPERCIRCLE-HALF-CAST-ORDER-8",
+      "evidence": "E-R-SUPERCIRCLE-HALF-CAST-ORDER-FINITE",
+      "group": "geometry",
+      "disposition": "Continuous mode 4/5 and public shapes, native boundaries and explicit operands; arbitrary public producer not proved",
+      "reference": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "C-R-G14G-PUBLIC-BLIT-MIPMAP-9",
+      "evidence": "E-R-G14G-PUBLIC-BLIT-MIPMAP-FINITE",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "C-Q-APPKIT-OFFSCREEN-STRIPE-PHASE-23",
+      "evidence": "E-Q-APPKIT-OFFSCREEN-STRIPE-PHASE-FINITE",
+      "group": "output",
+      "disposition": "Standalone output conversion and fixed encoding only; runtime Q unresolved",
+      "reference": "docs/OUTPUT_COLOR.md"
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-DYADIC-4864",
+      "evidence": "E-R-G14G-LIVE-VARIABLE-BLUR-REPLAY",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-COPY-11128",
+      "evidence": "E-R-G14G-VARIABLE-BLUR-COPY-STYLE-HELDOUTS",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "C-R-G14G-VARIABLE-BLUR-ODD-SAMPLER-4136",
+      "evidence": "E-R-G14G-VARIABLE-BLUR-ODD-SAMPLER",
+      "group": "sampler",
+      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "reference": "docs/HALF_SAMPLER.md"
+    },
+    {
+      "id": "C-R-G14G-BGRA8-LINEAR-24576",
+      "evidence": "E-R-G14G-BGRA8-LINEAR-SAMPLER-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    },
+    {
+      "id": "C-R-G14G-BGRA8-TRILINEAR-98304",
+      "evidence": "E-R-G14G-BGRA8-TRILINEAR-FINITE",
+      "group": "other",
+      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
+      "reference": "docs/NATIVE_GATE.md"
+    }
+  ],
+  "unresolvedProofIds": [
+    "LG-P-SCALARS",
+    "LG-Q-NUMERICAL",
+    "LG-SR-NATIVE"
+  ]
+}

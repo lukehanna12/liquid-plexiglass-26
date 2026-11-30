@@ -1,7 +1,17 @@
 // Explicit little-endian LPH ABI decode from pinned uniform_field_layouts.jsonl.
-// No native producer inference; caller declares no-bleed route and EDR word.
+// No native producer inference; caller declares layout and EDR word.
 import {decodeBinary16} from "./binary16.mjs";
-import {validateAirUniforms} from "./air-optics.mjs";
+import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
+export function decodeAirBackgroundUniforms(bytes,{layout,edr}={}){
+ if(!(bytes instanceof Uint8Array)||!["base224","sdf272","sdf264"].includes(layout)||bytes.byteLength!=={base224:224,sdf272:272,sdf264:264}[layout])throw RangeError("Invalid explicit LPH layout");
+ const offset=layout==="base224"?0:48,d=new DataView(bytes.buffer,bytes.byteOffset+offset,bytes.byteLength-offset);
+ const f=i=>d.getFloat32(i,true),h=i=>decodeBinary16(d.getUint16(i,true));
+ const amount=f(48),inv=f(52),opacity=h(180);
+ const bleed=Object.freeze({rows:Object.freeze(Array.from({length:12},(_,i)=>h(104+2*i))),darken:Object.freeze([h(184),h(186)]),amount,height:opacity===0&&!(inv>0)?1:1/inv,blurWord:f(44),start:h(176),end:h(178),opacity});
+ validateAirBleed(bleed);
+ const noBleed=Uint8Array.from(bytes);new DataView(noBleed.buffer).setUint16(offset+180,0,true);
+ return Object.freeze({uniforms:decodeAirNoBleedUniforms(noBleed,{layout,edr}),bleed});
+}
 export function decodeAirNoBleedUniforms(bytes,{layout,edr}={}){
  if(!(bytes instanceof Uint8Array)||!["base224","sdf272","sdf264"].includes(layout)||!Number.isFinite(edr)||edr<0)throw RangeError("Explicit LPH layout and EDR required");
  const size={base224:224,sdf272:272,sdf264:264}[layout];

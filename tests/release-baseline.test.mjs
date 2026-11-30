@@ -22,6 +22,16 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  }
  actual.push("Cargo.toml","Cargo.lock");
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
+ const intake=new Map((record.oracleIntegrationChanges??[]).map(r=>[r.path,r]));
+ assert.equal(intake.size,(record.oracleIntegrationChanges??[]).length);
+ const previous=async(path,current)=>{
+  const r=intake.get(path);if(!r)return current;
+  const old=await read(r.baselineSource);
+  assert.equal(blob(old),r.priorGitBlob,path);
+  assert.equal(blob(current),r.gitBlob,path);
+  assert.deepEqual(current,await read(r.reviewedSource),path);
+  return old;
+ };
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
  const finalization=new Map((record.publicParityChanges??[]).map(r=>[r.path,r]));
@@ -29,7 +39,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const production=new Map(record.productionChanges.map(r=>[r.path,r]));
  assert.equal(production.size,record.productionChanges.length);
  for(const r of record.runtime){
-  const current=await read(r.path),change=approved.get(r.path),hardening=production.get(r.path),extension=finalization.get(r.path);
+  const current=await previous(r.path,await read(r.path)),change=approved.get(r.path),hardening=production.get(r.path),extension=finalization.get(r.path);
   let final=current;
   if(extension){
    final=await read(extension.baselineSource);
@@ -150,7 +160,8 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   assert.equal(perf.rows.length,2);
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
- for(const r of record.addedRuntime??[]){const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of intake.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
  for(const path of finalization.keys())assert.ok(record.runtime.some(r=>r.path===path));
  for(const path of production.keys())assert.ok(record.runtime.some(r=>r.path===path));

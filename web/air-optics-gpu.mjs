@@ -1,6 +1,7 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
-import {validateAirUniforms} from "./air-optics.mjs";
+import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
+import {foregroundQueryLanes} from "./air-foreground.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 export const AIR_QUERY_LANES=72;
 export function airQueryLanes(p,u){
@@ -35,12 +36,11 @@ export async function createAirOpticsEvaluator(source){
   const module=device.createShaderModule({code:await response.text()});
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
-  const {texels,meta}=source.transport(),values=buffer(texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
+  const {texels,meta,words}=source.transport(),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
   check();
-  return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
-   async evaluate(points,u){
+  const dispatch=async(points,makeQuery)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
-    const packed=new Float32Array(points.length*AIR_QUERY_LANES);points.forEach((p,i)=>packed.set(packAirQuery(p,u),i*AIR_QUERY_LANES));
+    const packed=new Float32Array(points.length*92);points.forEach((p,i)=>{const q=makeQuery(p);q[69]=Number(source.sampling==="native-half");packed.set(q,i*92);});
     let input,out,read;const size=points.length*12*4;
     try{
      input=buffer(packed,GPUBufferUsage.STORAGE,false);
@@ -53,6 +53,12 @@ export async function createAirOpticsEvaluator(source){
      const nullable=v=>v<0?null:v;
      return Array.from({length:points.length},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.slice(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
     }finally{input?.destroy();out?.destroy();read?.destroy();}
-   },dispose});
+  };
+  return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+   evaluate(points,u,bleed=null){
+    if(bleed!==null)validateAirBleed(bleed);
+    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}return a;});
+   },
+   async evaluateForeground(points,u){return (await dispatch(points,p=>foregroundQueryLanes(p,u))).map(r=>r.rgba);},dispose});
  }catch(e){dispose();throw e;}
 }

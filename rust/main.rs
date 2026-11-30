@@ -222,6 +222,26 @@ fn air_optics_contract() {
         })
         .collect();
     let source = MipSource::new(levels).unwrap();
+    let half_levels = [(8, 6), (4, 3), (2, 1), (1, 1)]
+        .into_iter()
+        .enumerate()
+        .map(|(l, (w, h))| {
+            let words = (0..w * h)
+                .flat_map(|i| {
+                    let a = ((i * 13 + l * 7) % 15 + 1) as f64 / 16.;
+                    [
+                        a * (((i * 29 + l * 11) % 31) as f64 / 32.),
+                        a * (((i * 31 + l * 13) % 29) as f64 / 32.),
+                        a * (((i * 37 + l * 17) % 23) as f64 / 32.),
+                        a,
+                    ]
+                    .map(|x| liquid_plexiglass_26::output_color::half_toward_zero_bits(x).unwrap())
+                })
+                .collect();
+            (w, h, words)
+        })
+        .collect();
+    let half_source = MipSource::from_half_words(half_levels).unwrap();
     for line in io::stdin().lock().lines() {
         let line = line.unwrap();
         if line.trim().is_empty() {
@@ -232,7 +252,12 @@ fn air_optics_contract() {
             .map(|s| s.parse().unwrap())
             .collect();
         match v[0] as usize {
-            0 | 3 => {
+            0 | 3 | 4 | 5 | 6 | 7 | 10 | 11 => {
+                let source = if [4., 5., 7., 11.].contains(&v[0]) {
+                    &half_source
+                } else {
+                    &source
+                };
                 let a = &v[1..73];
                 assert_eq!(a.len(), 72);
                 let p = Point {
@@ -282,8 +307,23 @@ fn air_optics_contract() {
                         preserve_hue: a[68] != 0.,
                     },
                 };
-                if v[0] == 3. {
-                    let b = &v[73..];
+                let bleed = if [6., 7., 10., 11.].contains(&v[0]) {
+                    let b = &v[v.len() - 20..];
+                    Some(liquid_plexiglass_26::air_optics::Bleed {
+                        rows: std::array::from_fn(|i| b[i * 4..i * 4 + 4].try_into().unwrap()),
+                        amount: b[12],
+                        height: b[13],
+                        blur_word: b[14],
+                        opacity: b[15],
+                        start: b[16],
+                        end: b[17],
+                        darken: [b[18], b[19]],
+                    })
+                } else {
+                    None
+                };
+                if [3., 5., 10., 11.].contains(&v[0]) {
+                    let b = &v[73..87];
                     assert_eq!(b.len(), 14);
                     let shape = match b[0] as usize {
                         0 => PublicShape::Capsule,
@@ -302,12 +342,13 @@ fn air_optics_contract() {
                         samples: b[7] as usize,
                     };
                     let frame = effect
-                        .render_air_frame(
-                            &source,
+                        .render_air_background_frame(
+                            source,
                             &u,
                             &view,
                             b[8..12].try_into().unwrap(),
                             [b[12], b[13]],
+                            bleed.as_ref(),
                         )
                         .unwrap();
                     let output = frame
@@ -319,7 +360,7 @@ fn air_optics_contract() {
                     println!("{output}");
                     continue;
                 }
-                let o = source.evaluate(p, &u).unwrap();
+                let o = source.evaluate_background(p, &u, bleed.as_ref()).unwrap();
                 println!(
                     "{:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {}",
                     o.rgba[0],
@@ -332,6 +373,37 @@ fn air_optics_contract() {
                     o.shadow_weight,
                     u8::from(o.discarded)
                 );
+            }
+            8 | 9 => {
+                use liquid_plexiglass_26::air_foreground::{Point, Uniforms};
+                let source = if v[0] == 9. { &half_source } else { &source };
+                let a = &v[1..];
+                assert_eq!(a.len(), 29);
+                let p = Point {
+                    uv: [a[0], a[1]],
+                    normal: [a[2], a[3]],
+                    distance: a[4],
+                    fwidth: a[5],
+                    field_opacity: a[6],
+                };
+                let u = Uniforms {
+                    displacement_matrix: a[8..12].try_into().unwrap(),
+                    refraction_amount: a[12],
+                    refraction_inv_height: a[13],
+                    refraction_offset: a[14],
+                    aberration_amount: a[16],
+                    aberration_inv_height: a[17],
+                    aberration_offset: a[18],
+                    refraction_angle: [a[20], a[21]],
+                    aberration_angle: [a[22], a[23]],
+                    edge_start: a[24],
+                    edge_end: a[25],
+                    edge_opacity_start: a[26],
+                    edge_opacity_end: a[27],
+                    edr: a[28],
+                };
+                let c = source.evaluate_foreground(p, &u).unwrap();
+                println!("{:.17} {:.17} {:.17} {:.17}", c[0], c[1], c[2], c[3]);
             }
             1 => {
                 let o = native_blur_caller(BlurCaller {

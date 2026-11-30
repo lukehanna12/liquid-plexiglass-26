@@ -160,15 +160,25 @@ export interface AirPoint {uv:Vec2;normal:Vec2;distance:number;shadowDistance:nu
 export interface AirResult {rgba:RGBA;discarded:boolean;innerLOD:number|null;outerLOD:number|null;shadowLOD:number|null;shadowWeight:number}
 export interface MipLevel {width:number;height:number;values:ArrayLike<number>}
 export class AirMipSource {
- constructor(levels:readonly MipLevel[]);readonly count:number;readonly texels:number;
+ constructor(levels:readonly MipLevel[],options?:{sampling?:"continuous"|"native-half"});readonly count:number;readonly texels:number;readonly sampling:"continuous"|"native-half";
+ static fromHalfWords(levels:readonly {width:number;height:number;words:ArrayLike<number>}[]):AirMipSource;
  static fromFixedMipScenes(entries:readonly FixedMipEntry[]):AirMipSource;
- sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array};
+ sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array;words:Uint32Array|null};
 }
 export function decodeAirNoBleedUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number}):AirUniforms;
 export function validateAirUniforms<T extends AirUniforms>(uniforms:T):T;
 export function evaluateAirNoBleed(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA):AirResult;
-export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms):Promise<AirResult[]>;dispose():void}>;
-export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export interface AirBleed { rows:readonly number[];darken:Vec2;amount:number;height:number;blurWord:number;start:number;end:number;opacity:number }
+export interface AirForegroundUniforms {displacementMatrix:Vec4;refractionAngle:Vec2;aberrationAngle:Vec2;refractionAmount:number;refractionInvHeight:number;refractionOffset:number;aberrationAmount:number;aberrationInvHeight:number;aberrationOffset:number;edgeStart:number;edgeEnd:number;edgeOpacityStart:number;edgeOpacityEnd:number;edr:number}
+export interface AirForegroundPoint {uv:Vec2;normal:Vec2;distance:number;fwidth:number;fieldOpacity:number}
+export function validateAirBleed<T extends AirBleed>(bleed:T):T;
+export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null):AirResult;
+export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number}):Readonly<{uniforms:AirUniforms;bleed:AirBleed}>;
+export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
+export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
+export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
+export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;dispose():void}>;
+export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
 export function airCoverage(distance:number,fwidth:number,opacity?:number):number;

@@ -794,6 +794,7 @@ pub mod native_appearance;
 pub mod native_interaction;
 pub mod native_tint;
 
+pub mod air_foreground;
 pub mod air_optics;
 pub mod half_sampler;
 

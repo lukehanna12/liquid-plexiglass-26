@@ -33,7 +33,15 @@ function matrix(rows,rgb,scale=1){return [0,1,2].map(i=>scale*dot(rows.slice(4*i
 function distribution(d,u){
  return u.blurWeights[0]-u.blurDistances.slice(0,3).reduce((s,v,i)=>s+(u.blurWeights[i+1]===0?0:u.blurWeights[i+1]*sat((d-v)/(u.blurDistances[i+1]-v))),0);
 }
-export function evaluateAirNoBleed(p,u,sample){
+// glass_background_lph AIR lines 513-628; host-resolved bleed operands.
+export function validateAirBleed(b){
+ if(!b||!valid(b.rows,12)||!valid(b.darken,2)||![b.amount,b.height,b.blurWord,b.start,b.end,b.opacity].every(Number.isFinite)||b.height<=0||b.blurWord<0||!unit(b.opacity)||b.start===b.end&&b.opacity!==0)throw RangeError("Invalid AIR bleed operands");
+ return b;
+}
+const BLEED_LUMA=[0x32cd,0x39b9,0x2c9d].map(decodeBinary16);
+export function evaluateAirNoBleed(p,u,sample){return evaluateAirBackground(p,u,sample,null);}
+export function evaluateAirBackground(p,u,sample,bleed=null){
+ if(bleed!==null)validateAirBleed(bleed);
  validateAirUniforms(u);
  if(!p||!valid(p.uv,2)||!valid(p.normal,2)||!Number.isFinite(p.distance)||!Number.isFinite(p.shadowDistance)||!unit(p.coverage)||!unit(p.shadowShapeOpacity)||typeof sample!=="function")throw RangeError("Invalid explicit AIR point");
  const n=[dot(u.displacementMatrix.slice(0,2),p.normal),dot(u.displacementMatrix.slice(2),p.normal)];
@@ -78,6 +86,15 @@ export function evaluateAirNoBleed(p,u,sample){
   }
   const rgb=src.slice(0,3).map(v=>v/Math.max(src[3],AIR_LPH_EPSILON)),mapped=matrix(u.faceRows,rgb);
   face=[...rgb.map((v,i)=>mix(v,mapped[i],u.faceOpacity)),1];
+  if(bleed&&bleed.opacity!==0){
+   const shift=refractionEnvelope(p.distance,bleed.amount,bleed.height).displacement;
+   const a=read(displaced(shift),continuousAirLOD(bleed.blurWord));
+   const mapped=matrix(bleed.rows,a.slice(0,3).map(v=>snap(v/Math.max(a[3],AIR_LPH_EPSILON))));
+   const t=sat((p.distance-bleed.start)/(bleed.end-bleed.start));
+   const dark=bleed.darken[0]*sat(dot(face.slice(0,3),BLEED_LUMA))+bleed.darken[1];
+   const w=(dark*dark*t)**2*bleed.opacity;
+   face=[...face.slice(0,3).map((v,i)=>mix(v,mapped[i],w)),1];
+  }
  }
  const rgba=airLPHComposite(shadow,face,p.coverage,{distance:p.distance,holdingOpacity:u.holdingOpacity,holdingStart:u.holdingStart,holdingEnd:u.holdingEnd,holdingWhite:u.holdingWhite,clampLimit:u.clampLimit,preserveHue:u.preserveHue,edr:u.edr});
  return {rgba,discarded:false,innerLOD,outerLOD,shadowLOD,shadowWeight};

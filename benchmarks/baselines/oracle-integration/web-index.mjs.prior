@@ -1,0 +1,422 @@
+import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
+export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
+export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
+export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
+import {AirMipSource} from "./air-mip-source.mjs";
+export {AirMipSource};
+import {createAirOpticsEvaluator} from "./air-optics-gpu.mjs";
+export {createAirOpticsEvaluator};
+import {evaluateAirNoBleed,validateAirUniforms} from "./air-optics.mjs";
+export {evaluateAirNoBleed,validateAirUniforms};
+export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
+export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
+export {nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
+export {nativeHalfDownsample} from "./native-diamond.mjs";
+export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags} from "./public-scalars.mjs";
+export {nativeStaticTintGraph} from "./native-tint.mjs";
+export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
+export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
+export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
+import {ContinuousScene} from "./sampling.mjs";
+import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
+import {resolveRegularMaterial,resolveClearFace,decodeFaceHalfRows} from "./dashboard-glass-material.js";
+import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction} from "./public-scalars.mjs";
+import {mode4Field,mode5Field} from "./native-field.mjs";
+import {roundedBoxField} from "./reference.mjs";
+import {prepareVectorPath,contourField} from "./vector-field.mjs";
+export {airLPHFace,airLPHComposite,airLPHBackground,AIR_LPH_EPSILON} from "./air-material.mjs";
+export {ContinuousScene,createEvaluator,renderTile,WebGPUUnavailableError,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};
+import {nativeAffineMatrix} from "./native-affine.mjs";
+export {nativeAffineMatrix};
+// Target-observed QuartzCore affine YCC constructor. The caller supplies the
+// resolved scalar parameters and premultiplied fill, not an automatic recipe.
+const faceF32=Math.fround;
+const faceBits=new DataView(new ArrayBuffer(4));
+function faceWord(x){faceBits.setFloat32(0,x,true);return faceBits.getUint32(0,true);}
+function faceHalfWord(x){
+ const bits=faceWord(x),sign=(bits>>>16)&0x8000,e=((bits>>>23)&255)-127,m=bits&0x7fffff;
+ if(e>15)return sign|0x7c00;
+ if(e< -25)return sign;
+ const shift=e< -14?-e-1:13,n=e< -14?m+0x800000:m,step=2**shift;
+ let k=Math.floor(n/step);const rest=n-k*step;
+ if(rest>step/2||(rest===step/2&&(k&1)))k++;
+ return sign|((e< -14?0:(e+15)<<10)+k);
+}
+export function nativeFaceMatrix({white,black,saturation,premultipliedFill}){
+ if(![white,black,saturation].every(Number.isFinite)||white<0||white>1||black<0||black>1||saturation<0||saturation>2||
+ !Array.isArray(premultipliedFill)||premultipliedFill.length!==4||!premultipliedFill.every(x=>Number.isFinite(x)&&x>=0&&x<=1)||
+ premultipliedFill.slice(0,3).some(x=>x>premultipliedFill[3]))throw RangeError("Finite unit endpoints and premultiplied fill; saturation in [0,2] required");
+ [white,black,saturation]=[white,black,saturation].map(faceF32);
+ const fill=premultipliedFill.map(faceF32),scale=faceF32(1-fill[3]);
+ const matrix=nativeAffineMatrix(white,black,saturation).map(x=>faceF32(x*scale));
+ for(let i=0;i<3;i++)matrix[5*i+4]=faceF32(matrix[5*i+4]+fill[i]);
+ matrix[18]=faceF32(matrix[18]+fill[3]);
+ const hex=[];
+ for(let i=0;i<3;i++)for(const j of [0,1,2,4]){
+  const w=faceHalfWord(matrix[5*i+j]);hex.push((w&255).toString(16).padStart(2,"0"),(w>>>8).toString(16).padStart(2,"0"));
+ }
+ return Object.freeze({matrix:Object.freeze(matrix),nativeFaceBinding:hex.join(""),scope:"Native CPU constructor transcription; explicit resolved input, finite target evidence, no automatic selection claim"});
+}
+
+// Bounded settled 320x64 static untinted Regular capsule selector.
+// Explicit lattice brightness, not automatic native backdrop reduction.
+export function nativeRegularCapsuleLatticeBinding(level,scheme){
+ if(!Number.isInteger(level)||level<0||level>32||!["dark","light"].includes(scheme))throw RangeError("Expected integer luminance level 0..32 and explicit appearance");
+ const q=level/32,light=level>=(scheme==="dark"?29:7);
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const black=clamp(faceF32(q-faceF32(light?.2:.1)),faceF32(.1),faceF32(.8));
+ const white=clamp(faceF32(q+faceF32(light?.4:.5)),faceF32(.5),faceF32(light?.97:.9));
+ const alpha=faceF32(clamp(light?.75-.5*q:.25+q*5/14,.25,light?.6:.5));
+ return nativeFaceMatrix({white,black,saturation:1,premultipliedFill:[light?alpha:0,light?alpha:0,light?alpha:0,alpha]}).nativeFaceBinding;
+}
+
+// Native notification quantizer: f32 multiply by 64, FRINTA, multiply by 1/64.
+// Explicit resolved unit luminance, not a source-pixel or backdrop reducer.
+export function nativeLumaNotification(value){
+ if(typeof value!=="number"||!Number.isFinite(value)||value<0||value>1)throw RangeError("Expected resolved unit luminance");
+ return faceF32(Math.round(faceF32(faceF32(value)*64))/64);
+}
+// Bounded settled Regular capsule handoff from a supplied native 1/64 notification.
+// The 1/32 material mapping is independently observed, not an unrestricted producer law.
+export function nativeRegularCapsuleNotificationBinding(notification,scheme){
+ if(!Number.isFinite(notification)||notification<0||notification>1||!Number.isInteger(notification*64))throw RangeError("Expected resolved native 1/64 luminance notification");
+ return nativeRegularCapsuleLatticeBinding(Math.round(notification*32),scheme);
+}
+
+// Measured realized capsule boundary, not a native layout snapping or luma reduction law.
+// The 32..65 point geometry extension uses 25 retained controls and the resolved notification.
+export function nativeRegularCapsuleResolvedBinding(size,notification,scheme){
+ if(!Array.isArray(size)||size.length!==2||!size.every(x=>Number.isFinite(x)&&x>=32&&x<=320)||!["light","dark"].includes(scheme))throw RangeError("Unqualified realized capsule geometry");
+ const d=Math.min(...size);
+ if(d>65||d>64&&d<64.5)throw RangeError("Unqualified realized capsule boundary");
+ const adaptive=nativeRegularCapsuleNotificationBinding(notification,scheme);
+ if(d<=64)return adaptive;
+ const light=scheme==="light",a=Math.fround(.35),rgb=light?a:0;
+ return nativeFaceMatrix({white:light?.95:.6,black:light?.5:.2,saturation:1,premultipliedFill:[rgb,rgb,rgb,a]}).nativeFaceBinding;
+}
+// Directly render the strongest bounded material profile without the authored rim.
+export function nativeRegularCapsuleEffect(options,notification){
+ if(!options||options.glass?.style!=="regular"||options.glass.isInteractive||options.glass.hasTint||!Array.isArray(options.rect)||options.rect.length!==4)throw RangeError("Static untinted Regular capsule required");
+ return glassEffect({...options,shape:"capsule",projection:"air-background",nativeFaceBinding:nativeRegularCapsuleResolvedBinding(options.rect.slice(2),notification,options.glass.scheme)});
+}
+
+export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
+export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
+const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
+const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+const key=v=>typeof v==="string"&&v.length>0||typeof v==="number"&&Number.isFinite(v)||typeof v==="bigint"||typeof v==="boolean"||typeof v==="symbol";
+const optionalKey=v=>v===null||key(v);
+const materials=new WeakMap();
+const freezeData=value=>{
+ if(value&&typeof value==="object"&&!Object.isFrozen(value)&&!ArrayBuffer.isView(value)){
+  for(const child of Object.values(value))freezeData(child);
+  Object.freeze(value);
+ }
+ return value;
+};
+const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
+ a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
+ a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
+export class Glass {
+ constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
+  if(!["regular","clear","identity"].includes(style)||tint!==null&&(!finite(tint)||tint.length!==4||!tint.every(unit))||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
+  this.style=style;this.hasTint=tint!==null;this.rgba=Object.freeze(tint===null?[0,0,0,0]:tint.slice());this.isInteractive=interactive;this.scheme=scheme;Object.freeze(this);
+ }
+ static get regular(){return new Glass();}
+ static get clear(){return new Glass({style:"clear"});}
+ static get identity(){return new Glass({style:"identity"});}
+ tint(rgba){if(rgba===null)return this;return new Glass({style:this.style,tint:rgba,interactive:this.isInteractive,scheme:this.scheme});}
+ equals(other){return other instanceof Glass&&this.style===other.style&&this.scheme===other.scheme&&this.isInteractive===other.isInteractive&&this.hasTint===other.hasTint&&this.rgba.every((v,i)=>v===other.rgba[i]);}
+ interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
+ appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
+}
+export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null}){
+ if(!optionalKey(id)||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||!key(namespace)||!optionalKey(union)||!optionalKey(unionNamespace))throw RangeError("Invalid surface");
+ // SwiftUI Circle is centered in its rectangular layout proposal.
+ if(shape==="circle"){const [x,y,w,h]=rect,d=Math.min(w,h);rect=[x+(w-d)/2,y+(h-d)/2,d,d];}
+ if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
+ const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
+ if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
+ if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
+ // Explicit host-supplied half rows, not a recovered automatic adaptive producer.
+ if(nativeFaceBinding!==null){
+  if(glass.style!=="regular"||glass.isInteractive||glass.hasTint)throw RangeError("Native face binding requires static untinted Regular");
+  decodeFaceHalfRows(nativeFaceBinding);
+ }
+ const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});
+}
+// Explicit native-default shape counterpart; keep the existing browser constructor stable.
+export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
+export const DefaultGlassEffectShape=Object.freeze({
+ role:"fill",layoutDirectionBehavior:"fixed",
+ sizeThatFits(proposal=[null,null]){
+  if(!Array.isArray(proposal)||proposal.length!==2||!proposal.every(v=>v===null||Number.isFinite(v)&&v>=0))throw RangeError("Invalid layout proposal");
+  return Object.freeze(proposal.map(v=>v??10));
+ },
+ path(rect){return defaultGlassEffect({rect,glass:Glass.identity});}
+});
+export const GlassEffectTransition=Object.freeze({matchedGeometry:"matchedGeometry",materialize:"materialize",identity:"identity"});
+// AppKit-shaped host descriptors. Content is deliberately opaque to the renderer.
+export function glassEffectView({rect,style="regular",cornerRadius=0,tintColor=null,contentView=null,id=null,namespace="default"}){
+ if(!["regular","clear"].includes(style)||!Number.isFinite(cornerRadius)||cornerRadius<0)throw RangeError("Invalid AppKit glass view");
+ const glass=new Glass({style,tint:tintColor});
+ return Object.freeze({contentView,style,cornerRadius,tintColor:glass.hasTint?glass.rgba:null,surface:glassEffect({id,namespace,rect,glass,radii:Array(4).fill(cornerRadius)})});
+}
+export function material(surface){
+ if(materials.has(surface))return materials.get(surface);
+ const {glass,rect}=surface;const [, ,w,h]=rect;
+ if(glass.style==="identity")return null;
+ const m=glass.style==="regular"?resolveRegularMaterial({width:w,height:h,scheme:glass.scheme}):projectFiniteNativeClearGlass(w,h);
+ const selected=surface.blurContext?nativeBlurContext(glass.style,w,h,surface.blurContext):null;
+ const filter=publicFilterScalars(glass.style,w,h,selected??{});
+ // Continuous footprint extension of the retained diamond weights. The
+ // selected Surface operand, unlike initial backdrop scale, is .25 on the
+ // finite public offscreen route. The general producer remains open.
+ const pitch=Math.max(.125,2**airTextureMipLOD(filter.blurWord,1)/4);
+ const rows=surface.nativeFaceBinding===undefined?m.faceRows??resolveClearFace(glass.scheme):decodeFaceHalfRows(surface.nativeFaceBinding);
+ const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
+  faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
+  scope:SCOPE});
+ if(Object.isFrozen(surface))materials.set(surface,resolved);
+ return resolved;
+}
+export function field(surface,x,y,{tolerance=surface.path?.tolerance}={}){
+ const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
+ if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?q.nearestOffset.map(v=>-v/d*sign):[0,0]};}
+ if(g.renderMode===6||g.radius===0&&g.nativeMode===4)return roundedBoxField(px,py,w,h,g.radius);
+ return g.nativeMode===4?mode4Field(px,py,w,h,g.radius):mode5Field(px,py,w,h,g.cornerLanes);
+}
+export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
+ const m=material(surface);if(!m)throw RangeError("Identity has no optical query");
+ if(!finite(pointer)||pointer.length!==4||!unit(hover)||!unit(press))throw RangeError("Invalid interaction");
+ const [left,top,w,h]=surface.rect,g=surface.geometry,px=x-left-w/2,py=y-top-h/2;
+ return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.rows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
+}
+export function sample(surface,scene,x,y,state){
+ if(!(scene instanceof ContinuousScene)||![x,y].every(Number.isFinite))throw RangeError("Finite logical point and fixed source required");
+ if(surface.glass.style==="identity")return [0,0,0,0];
+ const q=makeQuery(surface,x,y,state);
+ const g=field(surface,x,y,{tolerance:state?.fieldTolerance});
+ if(g.distance>0)return [0,0,0,0];
+ const a=pointReference(q,scene,{kernel:"diamond",field:g,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+}
+// Remove a common world anchor before generating final samples.
+export function rebaseFrame(surface,scene,viewport,state={}, {anchor=viewport?.origin??[0,0],originOffset=[0,0]}={}){
+ if(!(scene instanceof ContinuousScene)||!finite(anchor)||anchor.length!==2||!finite(originOffset)||originOffset.length!==2)throw RangeError("Invalid frame anchor");
+ const view=validateViewport(viewport),relative=p=>p.map((v,i)=>v-anchor[i]);
+ const rect=[...relative(surface.rect.slice(0,2)),...surface.rect.slice(2)];
+ const origin=relative(view.origin).map((v,i)=>v+originOffset[i]),sourceOrigin=relative(scene.origin);
+ const p=state.pointer??[0,0,0,0];
+ if(!finite(p)||p.length!==4)throw RangeError("Invalid interaction pointer");
+ const active=surface.glass.isInteractive&&((state.hover??0)!==0||(state.press??0)!==0);
+ const pointer=active?[...relative(p.slice(0,2)),...p.slice(2)]:[...origin,...p.slice(2)];
+ if(![...rect,...origin,...sourceOrigin,...pointer].every(Number.isFinite))throw RangeError("Local coordinates overflow");
+ const localized=glassEffect({...surface,rect,radii:surface.geometry.radii});
+ const source=scene.withOrigin(sourceOrigin);
+ const localView={width:view.width,height:view.height,origin:Object.freeze(origin),density:view.density,magnification:view.magnification,samples:view.samples};
+ return Object.freeze({surface:localized,scene:source,viewport:Object.freeze(localView),state:Object.freeze({...state,pointer:Object.freeze(pointer)})});
+}
+export function renderRebasedReference(surface,scene,viewport,state,options){
+ const frame=rebaseFrame(surface,scene,{samples:4,...viewport},state,options);
+ return renderReference(frame.surface,frame.scene,frame.viewport,frame.state);
+}
+export async function renderRebased(surface,scene,viewport,state,options){
+ const frame=rebaseFrame(surface,scene,{samples:4,...viewport},state,options);
+ return render(frame.surface,frame.scene,frame.viewport,frame.state,{backend:options?.backend??"auto"});
+}
+export function renderReference(surface,scene,viewport,state){
+ if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ const options={samples:4,...viewport},plan=precisionPlan(surface,scene,options);
+ return renderCPU(surface,scene,options,state,sample,{...plan,route:plan.route==="unsupported"?"unsupported":"cpu"});
+}
+// Host backend routing; never mask shader, validation or device-loss errors.
+function requireBackend(backend){if(!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid rendering backend");}
+export async function render(surface,scene,viewport,state,{backend="auto"}={}){
+ requireBackend(backend);
+ if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
+ if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
+ if(surface.glass.style==="identity")return new Float32Array(options.width*options.height*4);
+ const cpu=()=>renderCPU(surface,scene,options,state,sample,{...plan,route:"cpu"});
+ if(backend==="cpu"||backend==="auto"&&(plan.route==="cpu"||!globalThis.navigator?.gpu))return cpu();
+ if(plan.route!=="gpu")throw RangeError("GPU coordinate precision exhausted");
+ let gpu;
+ try{gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
+ catch(e){if(backend==="auto"&&(e instanceof WebGPUUnavailableError||surface.path&&String(e.message).includes("Unresolved vector path sample")))return cpu();throw e;}
+ finally{gpu?.dispose();}
+}
+// Public semantic counterparts. Union planning and transition interpolation are
+// portable authored behavior, not native morph/merge equations.
+export class GlassEffectContainer {
+ constructor({spacing=0}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
+ add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(surface.id!==null&&this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
+ groups(){
+  const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
+  const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
+  for(const s of active){const same=g=>g.some(t=>sameMaterial(t,s)&&((s.union!==null&&s.union===t.union&&(s.unionNamespace??s.namespace)===(t.unionNamespace??t.namespace))||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
+ }
+}
+export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
+export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.geometry.radii});}
+export function glassEffectTransition(from,to,t,style="matchedGeometry"){
+ if(!unit(t)||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid transition");
+ if(style==="identity")return {surface:t<1?from:to,opacity:1};
+ if(style==="materialize")return {surface:to,opacity:t};
+ if(from.id===null||from.id!==to.id||from.namespace!==to.namespace)throw Error("Matched geometry requires matching identity");
+ if(t===0)return {surface:from,opacity:1};
+ if(t===1)return {surface:to,opacity:1};
+ if(from.shape!==to.shape||!sameMaterial(from,to)||(from.union!==to.union||from.unionNamespace!==to.unionNamespace))throw Error("Matched geometry requires matching shape and material; use a host crossfade or materialize transition");
+ const mix=(a,b)=>a+(b-a)*t;
+ let path=to.path;
+ if(from.path||to.path){
+  const a=from.path,b=to.path;
+  if(!a||!b||a.fillRule!==b.fillRule||a.contours.length!==b.contours.length||a.contours.some((c,i)=>c.length!==b.contours[i].length||c.some((s,j)=>s.length!==b.contours[i][j].length)))throw Error("Vector transition requires corresponding Bezier controls");
+  if(a!==b)path=prepareVectorPath(a.contours.map((c,i)=>c.map((s,j)=>s.map((p,k)=>p.map((v,l)=>mix(v,b.contours[i][j][k][l]))))),{fillRule:a.fillRule,tolerance:Math.min(a.tolerance,b.tolerance)});
+ }
+ return {surface:glassEffect({...to,path,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
+}
+export function glassButtonStyle(prominent=false,tint=null){if(prominent instanceof Glass)return prominent.interactive();if(typeof prominent!=="boolean")throw TypeError("Prominent flag or Glass required");return Glass.regular.tint(prominent&&tint===null?[.15,.4,.9,.75]:tint).interactive();}
+export const glassProminentButtonStyle=(tint=null)=>glassButtonStyle(true,tint);
+export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,velocity,target,dt,rate].every(Number.isFinite)||rate<=0)throw RangeError("Invalid spring");return glassSpring(value,velocity,target,dt,rate);}
+
+export {createCanvasRenderer} from "./canvas.mjs";
+
+// Smooth minimum is a portable container behavior, NOT an identified native merger.
+// At spacing=0 this is the pointwise union field (not exact Euclidean distance in overlap).
+export function unionField(group,x,y,spacing=0,tolerance){
+ if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid union");
+ let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};
+ for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
+}
+function groupQuery(group,x,y,spacing,state,computed){
+ if(!Array.isArray(group)||!group.length||group.some(s=>!sameMaterial(s,group[0])||s.glass.style==="identity"))throw Error("Union requires nonidentity matching materials");
+ const q=makeQuery(group[0],x,y,state),f=computed??unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
+}
+export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
+ const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+}
+export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend="auto"}={}){
+ requireBackend(backend);
+ if(!Array.isArray(group)||!group.length||group.some(s=>!(s?.glass instanceof Glass)))throw RangeError("Invalid union");
+ if(!(scene instanceof ContinuousScene))throw TypeError("Fixed source required");
+ const options={samples:4,...viewport};
+ const plans=group.map(s=>precisionPlan(s,scene,options));
+ if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+ const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+ if(backend==="cpu"||backend==="auto"&&(plans.some(p=>p.route==="cpu")||!globalThis.navigator?.gpu))return cpu();
+ if(plans.some(p=>p.route!=="gpu"))throw RangeError("Union GPU precision exhausted");
+ let gpu;
+ try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}
+ catch(e){if(backend==="auto"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}
+ finally{gpu?.dispose();}
+}
+
+// Explicit host mapping. No inference of native capture coordinates or uniforms.
+// Coverage is final-pixel quadrature, not an emulation of native fwidth.
+export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0]}={}){
+ if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
+ if(surface.glass.style==="identity")throw RangeError("AIR frame requires optical geometry");
+ validateAirUniforms(uniforms);
+ const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
+ const plan=precisionPlan(surface,{origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},view);
+ if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
+ const useGPU=backend!=="cpu"&&plan.route==="gpu"&&Boolean(globalThis.navigator?.gpu);
+ if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
+ const out=new Float32Array(width*height*4),count=samples*samples;
+ let gpu=null;
+ if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+
+ const [left,top,w,h]=sourceRect,options={tolerance:plan.budget};
+ let batch=[],indices=[];
+ const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
+ const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
+ try{
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
+   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=field(surface,px,py,options);
+   const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:field(surface,px+shadowOffset[0],py+shadowOffset[1],options).distance;
+   const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
+   const i=y*width+x;
+   if(gpu){batch.push(p);indices.push(i);if(batch.length===4096)await flush();}
+   else accumulate(i,evaluateAirNoBleed(p,uniforms,(uv,lod)=>source.sample(uv,lod)).rgba);
+  }
+  if(gpu)await flush();
+  return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
+ }finally{gpu?.dispose();}
+}
+
+/** Portable source-over composition at each final subsample, not native z-order inference. */
+function compositeGroups(groups,scene,x,y,spacing,state){
+ let rgb=[0,0,0],alpha=0;
+ for(const group of groups){
+  const c=group.length===1?sample(group[0],scene,x,y,state):sampleUnion(group,scene,x,y,{spacing,state});
+  rgb=rgb.map((v,i)=>c[i]*c[3]+v*(1-c[3]));alpha=c[3]+alpha*(1-c[3]);
+ }
+ return alpha?[...rgb.map(v=>v/alpha),alpha]:[0,0,0,0];
+}
+export function sampleContainer(container,scene,x,y,state={}){
+ if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
+ return compositeGroups(container.groups(),scene,x,y,container.spacing,state);
+}
+export function renderContainerReference(container,scene,viewport,state={}){
+ if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene))throw TypeError("Glass container and scene required");
+ const groups=container.groups(),options={samples:4,...viewport},view=validateViewport(options);
+ if(!groups.length)return new Float32Array(view.width*view.height*4);
+ const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
+ if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+ return renderCPU(groups[0][0],scene,options,state,(_s,b,x,y,o)=>compositeGroups(groups,b,x,y,container.spacing,o),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+}
+// GPU evaluates each group's original field at each final subsample. Composite
+// before downsampling; averaging layers separately would corrupt overlap coverage.
+export async function renderContainer(container,scene,viewport,state={}, {backend="auto"}={}){
+ if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene)||!["auto","cpu","gpu"].includes(backend))throw TypeError("Invalid container frame");
+ const options={samples:4,...viewport},view=validateViewport(options),groups=container.groups();
+ if(!groups.length)return new Float32Array(view.width*view.height*4);
+ const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
+ if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+ const subPlans=groups.flat().map(s=>precisionPlan(s,scene,{...options,width:1,height:1,density:view.density*view.samples,samples:1}));
+ if(backend==="cpu"||backend==="auto"&&(!globalThis.navigator?.gpu||plans.some(p=>p.route!=="gpu")||subPlans.some(p=>p.route!=="gpu")))return renderContainerReference(container,scene,options,state);
+ if(plans.some(p=>p.route!=="gpu")||subPlans.some(p=>p.route!=="gpu"))throw RangeError("Container GPU precision exhausted");
+ const n=view.samples,sw=view.width*n,sh=view.height*n;
+ // Bounded strips of actual final samples, never an optical field cache.
+ const output=new Float32Array(view.width*view.height*4),strip=Math.max(n,Math.floor(262144/sw/n)*n);
+ try{for(let y=0;y<sh;y+=strip){
+  const h=Math.min(strip,sh-y),sub={width:sw,height:h,origin:[view.origin[0],view.origin[1]+y/(view.rate*n)],density:view.density*n,magnification:view.magnification,samples:1};
+  const stripPlans=groups.flat().map(s=>precisionPlan(s,scene,sub));
+  if(stripPlans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+  if(stripPlans.some(p=>p.route!=="gpu")){
+   if(backend==="auto")return renderContainerReference(container,scene,options,state);
+   throw RangeError("Container GPU precision exhausted");
+  }
+  const accum=new Float32Array(sw*h*4);
+  for(const group of groups){
+   const v=group.length===1?await render(group[0],scene,sub,state,{backend:"gpu"}):await renderUnion(group,scene,sub,{spacing:container.spacing,state,backend:"gpu"});
+   for(let k=0;k<v.length;k+=4){const inv=1-v[k+3];for(let c=0;c<4;c++)accum[k+c]=v[k+c]+accum[k+c]*inv;}
+  }
+  for(let j=0;j<h;j++)for(let i=0;i<sw;i++){
+   const a=(j*sw+i)*4,b=(Math.floor((j+y)/n)*view.width+Math.floor(i/n))*4;
+   for(let c=0;c<4;c++)output[b+c]+=accum[a+c]/(n*n);
+  }
+ }
+ }catch(e){if(backend==="auto"&&(e instanceof WebGPUUnavailableError||String(e.message).includes("Unresolved vector path sample")))return renderContainerReference(container,scene,options,state);throw e;}
+ return output;
+}
+export class GlassEffectContainerView extends GlassEffectContainer {
+ constructor({spacing=0,contentView=null}={}){super({spacing});this.contentView=contentView;}
+ addView(view){if(!view?.surface)throw TypeError("Glass view descriptor required");return this.add(view.surface);}
+}
+export function rebaseContainer(container,scene,viewport,state={},options={}){
+ if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
+ const local=new GlassEffectContainer({spacing:container.spacing});let frame=null,activeState=null;
+ for(const surface of container.surfaces){frame=rebaseFrame(surface,scene,viewport,state,options);local.add(frame.surface);if(surface.glass.isInteractive)activeState=frame.state;}
+ if(!frame){const anchor=options.anchor??viewport.origin??[0,0],offset=options.originOffset??[0,0];const relative=(p)=>p.map((v,i)=>v-anchor[i]);return {container:local,scene:scene.withOrigin(relative(scene.origin)),viewport:{...viewport,origin:relative(viewport.origin??[0,0]).map((v,i)=>v+offset[i])},state};}
+ return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:activeState??frame.state});
+}
+
+export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";
+
+export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs";
+export {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from "./native-appearance.mjs";
+export {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";
+export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";
