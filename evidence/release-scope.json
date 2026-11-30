@@ -16,7 +16,8 @@
         "tests/oracle.test.mjs",
         "tests/release-baseline.test.mjs",
         "tests/native-button-presentation.test.mjs",
-        "tests/native-luma-notification.test.mjs"
+        "tests/native-luma-notification.test.mjs",
+        "docs/FINAL-QUALIFICATION.md"
       ]
     },
     {
@@ -40,7 +41,8 @@
       "checks": [
         ".github/workflows/quality.yml",
         "tests/production-contract.test.mjs",
-        "tests/production-backend.test.mjs"
+        "tests/production-backend.test.mjs",
+        "scripts/air-optics-parity.mjs"
       ]
     },
     {
@@ -49,7 +51,8 @@
         "scripts/check-types.mjs",
         "scripts/package-check.mjs",
         "scripts/check-rust-package.py",
-        "scripts/private-distribution.py"
+        "scripts/private-distribution.py",
+        "scripts/verify-private-release.py"
       ]
     }
   ]

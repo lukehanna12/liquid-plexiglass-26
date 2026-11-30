@@ -1011,6 +1011,97 @@ impl Effect {
             viewport.render(&s, scene)
         }
     }
+    /// Explicit no-bleed AIR frame counterpart to WebGPU renderAirFrame.
+    /// Uniforms, capture rectangle and shadow offset are host-resolved.
+    /// Binary coverage at final logical subsamples is portable quadrature,
+    /// not native raster derivatives. Output is already premultiplied.
+    pub fn render_air_frame(
+        &self,
+        source: &crate::air_optics::MipSource,
+        uniforms: &crate::air_optics::Uniforms,
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        shadow_offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        if self.glass.style == Style::Identity
+            || !finite(&source_rect)
+            || !finite(&shadow_offset)
+            || source_rect[2] <= 0.
+            || source_rect[3] <= 0.
+        {
+            return Err(Error("invalid explicit AIR frame"));
+        }
+        let surface = self.resolve(Interaction::default())?;
+        // Only the coordinate validation uses this one-texel logical extent.
+        // The real optical source is the immutable supplied mip lattice.
+        let extent = Scene::new(
+            1,
+            1,
+            vec![[0.; 4]],
+            [source_rect[0], source_rect[1]],
+            [source_rect[2], source_rect[3]],
+        )?;
+        viewport.validate_precision(&surface, &extent)?;
+        let shifted = Viewport {
+            origin: [
+                viewport.origin[0] + shadow_offset[0],
+                viewport.origin[1] + shadow_offset[1],
+            ],
+            ..*viewport
+        };
+        shifted.validate_precision(&surface, &extent)?;
+        let rate = viewport.density * viewport.magnification;
+        let budget = 1. / rate / 16.;
+        let count = (viewport.samples * viewport.samples) as f64;
+        let mut out = vec![[0.; 4]; viewport.width * viewport.height];
+        let field = |p: Vec2| -> Result<Field> {
+            let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
+            match &self.path {
+                Some(path) => path.field_with_tolerance(local, budget),
+                None => surface.shape.field(local, surface.size),
+            }
+        };
+        for y in 0..viewport.height {
+            for x in 0..viewport.width {
+                for sy in 0..viewport.samples {
+                    for sx in 0..viewport.samples {
+                        let p = [
+                            viewport.origin[0]
+                                + (x as f64 + (sx as f64 + 0.5) / viewport.samples as f64) / rate,
+                            viewport.origin[1]
+                                + (y as f64 + (sy as f64 + 0.5) / viewport.samples as f64) / rate,
+                        ];
+                        let g = field(p)?;
+                        let sd = if shadow_offset == [0.; 2] {
+                            g.distance
+                        } else {
+                            field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
+                        };
+                        let v = source
+                            .evaluate(
+                                crate::air_optics::Point {
+                                    uv: [
+                                        (p[0] - source_rect[0]) / source_rect[2],
+                                        (p[1] - source_rect[1]) / source_rect[3],
+                                    ],
+                                    normal: g.normal,
+                                    distance: g.distance,
+                                    shadow_distance: sd,
+                                    coverage: if g.distance <= 0. { 1. } else { 0. },
+                                    shadow_shape_opacity: 1.,
+                                },
+                                uniforms,
+                            )?
+                            .rgba;
+                        for k in 0..4 {
+                            out[y * viewport.width + x][k] += v[k] / count;
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
     fn compatible(&self, other: &Self) -> bool {
         self.glass == other.glass
             && self.context == other.context

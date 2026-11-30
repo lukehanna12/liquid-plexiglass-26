@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
     (consumer / "src/lib.rs").write_text("""
 #[test]
 fn standalone_consumer() {
-    use liquid_plexiglass_26::{Scene, Interaction, Viewport, public::{Glass, PublicShape, Scheme, native_luma_notification, native_regular_capsule_notification_binding}};
+    use liquid_plexiglass_26::{Scene, Interaction, Viewport, public::{Glass, PublicShape, Scheme, native_luma_notification, native_regular_capsule_notification_binding, Effect}};
     let scene = Scene::new(1,1,vec![[0.2,0.4,0.6,1.]],[0.,0.],[1.,1.]).unwrap();
     let surface = Glass::REGULAR.surface([0.,0.,320.,64.],PublicShape::Capsule,Interaction::default()).unwrap();
     let view = Viewport{width:2,height:2,origin:[159.,31.],density:1.,magnification:1.,samples:2};
@@ -50,6 +50,9 @@ fn standalone_consumer() {
     let rows = native_regular_capsule_notification_binding(n,Scheme::Light).unwrap();
     let bound = Glass::REGULAR.appearance(Scheme::Light).surface_with_native_face_binding([0.,0.,320.,64.],PublicShape::Capsule,None,rows,false).unwrap();
     assert_eq!(view.render(&bound,&scene).unwrap().len(),4);
+    let effect = Effect::new("consumer", [0.,0.,320.,64.], Glass::REGULAR, PublicShape::Capsule).unwrap();
+    assert!(effect.native_face_binding().is_none());
+    let _ = Effect::render_air_frame;
 }
 """)
     run(["cargo", "test", "--offline", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)

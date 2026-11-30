@@ -2,7 +2,7 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: private release candidate 0.1.0-rc.6; qualification under the six-gate standalone release contract remains in progress.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: 0.1.0-rc.6 private standalone release.** Qualification is governed solely by the six-gate contract and the source-bound verification workflow. Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+. Install pinned development dependencies with `npm ci --ignore-scripts`.
@@ -44,7 +44,7 @@ The no-bleed AIR route is separate from the authored presentation profile. Suppl
       {width:320, height:64, origin:[0,0], samples:2},
       {sourceRect:[0,0,640,480]});
 
-The output is premultiplied working-space RGBA, not display-space pixels. This route uses analytic geometry with final-pixel quadrature, not native fragment derivative emulation. It does not infer missing private uniform producers. The original browser presentation remains unchanged. See [RC4 qualification](docs/QUALIFICATION-RC4.md).
+The output is premultiplied working-space RGBA, not display-space pixels. This route uses analytic geometry with final-pixel quadrature, not native fragment derivative emulation. It does not infer missing private uniform producers. Rust exposes the same full frame route via `Effect::render_air_frame`; both use supplied uniform rows and host capture geometry. The original browser presentation remains unchanged. See [RC4 qualification](docs/QUALIFICATION-RC4.md) and [final release qualification](docs/FINAL-QUALIFICATION.md).
 
 ## Explicit output and vector tools
 

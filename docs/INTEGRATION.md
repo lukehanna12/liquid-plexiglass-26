@@ -18,7 +18,7 @@ prepareVectorPath accepts simple, closed, mutually disjoint or nested line/quadr
 2. Run npm run serve. Open the localhost studio and vary material, appearance, shape and magnification independently.
 3. Compare geometry and material at the same logical point using precisionPlan and sample. Demonstrate the direct f64 final-frame path at deep zoom.
 4. On the target Mac, run native/qualify.py with the pinned Oracle checkout and isolated Playwright browser. Inspect the machine-readable report and the native source witness identities.
-5. Review the competitor report by mathematical operator class, not stars or unsupported-stage penalties.
+5. Review the source-bound provenance and native witness scope; the independent competitor study is not a release requirement.
 
 The most important interview distinction is that continuous geometry and optical evaluation preserve their mathematical model under magnification. That does not increase the information in a fixed raster backdrop, establish arbitrary-precision arithmetic or prove the full proprietary native compositor.
 
@@ -35,3 +35,7 @@ The target-specific `nativeMipCaptureBounds` computes the explicit helper's scal
 Rust exposes the corresponding `native_mip_capture_bounds` and `native_blur_caller_with_gate`; `BlurContext::global_mip_gate` must be zero for the observed public offscreen branch, or supplied from measured renderer state for another branch.
 
 For optional identity, separate union namespaces, AppKit-style descriptors and container frames, see [public interface](PUBLIC_INTERFACE.md). Use `renderContainer` for GPU-capable final-subsample composition and `renderContainerReference` for the independent CPU implementation.
+
+## Explicit AIR frame parity
+
+Rust `Effect::render_air_frame(&source, &uniforms, &viewport, source_rect, shadow_offset)` and JavaScript `renderAirFrame` evaluate the same recovered no-bleed operator on original geometry at every final subsample. The supplied uniforms are authoritative (including the face rows), not inferred from public descriptor tint, interaction or face-binding metadata. The host supplies capture coordinates and shadow translation. Output is already premultiplied, including exterior shadow, and must not be multiplied by alpha again. This portable integration is not native derivative or compositor recovery.

@@ -91,3 +91,7 @@ reduce arbitrary backdrop pixels or assert native adaptive timing.
 ## Rust effect descriptor binding parity
 
 `Effect::with_native_face_binding(Some(words))` now carries explicit resolved native half rows through the same high-level descriptor lifecycle as JavaScript `nativeFaceBinding`. Pass `None` to clear the binding. The setter validates the existing static untinted Regular domain. Equal bindings can group and participate in matched transitions; differing bindings cannot merge or interpolate. Rebased containers retain the binding. This uses the existing measured material operands without guessing a native automatic selector.
+
+## Recovered optical frame access
+
+Both implementations expose the explicit no-bleed AIR frame route: JavaScript `renderAirFrame` and Rust `Effect::render_air_frame`. The latter uses `air_optics::MipSource` and `Uniforms`, original descriptor geometry (including prepared vector paths), a logical capture rectangle and a supplied shadow offset. It does not silently replace supplied native operands with presentation approximations. All final samples are evaluated directly; exterior shadow and premultiplied working-space output are preserved.

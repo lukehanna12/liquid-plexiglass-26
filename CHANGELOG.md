@@ -18,3 +18,9 @@
 The native-equivalence gate remains separate from functional and private distribution validation.
 
 Competitor qualification is maintained independently on the `comparison-matrix` branch and is no longer required for the library release.
+
+## Standalone release finalization
+
+- Added Rust high-level explicit AIR frame rendering, with frame-level Rust/JS parity over material, shape, shadow and magnification controls.
+- Preserved native evidence bounds and all previous baseline transformations. No new native producer or private compositor claims.
+- Added final source-bound release qualification and private artifact verification.

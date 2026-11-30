@@ -200,7 +200,8 @@ fn air_optics_contract() {
         air_material::Composite,
         air_optics::{MipSource, Point, Uniforms},
         native_tint::static_tint_graph,
-        public::{native_blur_caller, BlurCaller, Scheme, Style},
+        public::{native_blur_caller, BlurCaller, Effect, Glass, PublicShape, Scheme, Style},
+        Viewport,
     };
     let levels = [(8, 6), (4, 3), (2, 1), (1, 1)]
         .into_iter()
@@ -231,8 +232,8 @@ fn air_optics_contract() {
             .map(|s| s.parse().unwrap())
             .collect();
         match v[0] as usize {
-            0 => {
-                let a = &v[1..];
+            0 | 3 => {
+                let a = &v[1..73];
                 assert_eq!(a.len(), 72);
                 let p = Point {
                     uv: [a[0], a[1]],
@@ -281,6 +282,43 @@ fn air_optics_contract() {
                         preserve_hue: a[68] != 0.,
                     },
                 };
+                if v[0] == 3. {
+                    let b = &v[73..];
+                    assert_eq!(b.len(), 14);
+                    let shape = match b[0] as usize {
+                        0 => PublicShape::Capsule,
+                        1 => PublicShape::Rectangle,
+                        2 => PublicShape::Circle,
+                        _ => panic!("AIR frame shape"),
+                    };
+                    let effect = Effect::new("air", [0., 0., 32., 24.], Glass::REGULAR, shape)
+                        .unwrap();
+                    let view = Viewport {
+                        width: b[1] as usize,
+                        height: b[2] as usize,
+                        origin: [b[3], b[4]],
+                        density: b[5],
+                        magnification: b[6],
+                        samples: b[7] as usize,
+                    };
+                    let frame = effect
+                        .render_air_frame(
+                            &source,
+                            &u,
+                            &view,
+                            b[8..12].try_into().unwrap(),
+                            [b[12], b[13]],
+                        )
+                        .unwrap();
+                    let output = frame
+                        .iter()
+                        .flatten()
+                        .map(|x| format!("{x:.17}"))
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    println!("{output}");
+                    continue;
+                }
                 let o = source.evaluate(p, &u).unwrap();
                 println!(
                     "{:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {:.17} {}",

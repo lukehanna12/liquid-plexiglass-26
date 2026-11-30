@@ -410,7 +410,7 @@
       "line": 386,
       "anchor": "material_with_context",
       "scope": "Finite material projection and fallback parameter selection.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -418,15 +418,15 @@
       "line": 730,
       "anchor": "union_field",
       "scope": "Portable smooth union, not native merger.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 1031,
+      "line": 1122,
       "anchor": "Authored host transition",
       "scope": "Portable transition interpolation, not recovered native animation.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -434,15 +434,15 @@
       "line": 809,
       "anchor": "interaction_step",
       "scope": "Portable optical spring, not native dynamics.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 1178,
+      "line": 1269,
       "anchor": "sample_resolved_group",
       "scope": "Portable group rendering and compositing; native order and coverage unresolved.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -650,7 +650,7 @@
       "line": 571,
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -666,7 +666,7 @@
       "line": 266,
       "anchor": "Target-observed native YCC affine matrix constructor",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -682,7 +682,7 @@
       "line": 222,
       "anchor": "Sparse target-observed native YCC affine constructor",
       "scope": "Sparse CPU evaluation of resolved native affine parameters, preserving the original fused lane order; not a native parameter selector or GPU compositor.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -698,7 +698,7 @@
       "line": 303,
       "anchor": "Bounded settled 320x64 static untinted Regular capsule binding.",
       "scope": "Explicit finite 320x64 settled Regular capsule grayscale selector. Exact reconstructed half rows across all 66 controls, not a general native brightness reducer, adaptive timing model, or direct packed matrix capture for every control.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -746,7 +746,7 @@
       "line": 323,
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "scope": "Native ARM quantizer instruction sequence on the resolved unit input domain. GPU reduction and scale producer not inferred.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -754,7 +754,7 @@
       "line": 332,
       "anchor": "Bounded settled Regular capsule handoff",
       "scope": "Conditional 1/64 notification to 1/32 material binding, with 8 native same-process settled controls; no unrestricted selector, timing or arbitrary backdrop claim.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -802,7 +802,7 @@
       "line": 953,
       "anchor": "pub fn with_native_face_binding",
       "scope": "Explicit resolved half rows are preserved in the portable descriptor, not inferred from backdrop or native timing. Host owns validity across geometry changes.",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -931,6 +931,22 @@
       "anchor": "export const GLASS_INTERACTION",
       "scope": "Authored interaction constants, response rates and optical presentation; not recovered native input dynamics.",
       "gitBlob": "c7d655ff9862f13b1d548c2fc8ca775fcac21218",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 1018,
+      "anchor": "pub fn render_air_frame(",
+      "scope": "Host capture mapping and binary coverage at each final logical subsample, explicit uniforms are authoritative; premultiplied output integration, not native raster derivatives, automatic parameter selection or native compositor.",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/main.rs",
+      "line": 285,
+      "anchor": "if v[0] == 3.",
+      "scope": "Portable parity CLI frame input transport and authored test scenes; not a recovered native operation.",
+      "gitBlob": "3087e5fa53eab77e2cf19fce51c952bb927e543f",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -1100,7 +1116,7 @@
       "path": "rust/public.rs",
       "baselineSource": "benchmarks/baselines/finalization/rust-public.rs",
       "priorGitBlob": "3ec3ea78f25da28df52e78063aad1508967d092e",
-      "gitBlob": "3754480e021af2c691630c573f8d9a46f3cf1a5e",
+      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
       "scope": "Preserve host-resolved native face rows in high-level descriptors, transitions, group compatibility and rebase; original material operations unchanged."
     },
     {
@@ -1116,6 +1132,13 @@
       "priorGitBlob": "658da0e38da7173d20dca26856e7574fb2c1e8ee",
       "gitBlob": "658d6ba7b25c960d23b3989de3f2924dfe5c4497",
       "scope": "Correct universal backdrop invariance claim to unknown; observed text/overlay matrix words and state transitions unchanged."
+    },
+    {
+      "path": "rust/main.rs",
+      "baselineSource": "benchmarks/baselines/finalization/rust-main.rs",
+      "priorGitBlob": "02df00bc3221dd694a2465a849906cd8522ce599",
+      "gitBlob": "3087e5fa53eab77e2cf19fce51c952bb927e543f",
+      "scope": "Parity harness exposes the existing independent AIR operator as a complete Rust frame for cross-language verification. No native arithmetic claim."
     }
   ]
 }

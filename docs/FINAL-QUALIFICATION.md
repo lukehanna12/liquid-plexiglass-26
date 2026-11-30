@@ -1,0 +1,26 @@
+# Final standalone release qualification | 0.1.0-rc.6
+
+The release scope is exactly the six requirements in RELEASE-GATE.md. This map records evidence applicability and the executable verification for the private standalone library; only the actual source-bound passing quality workflow verifies a particular build.
+
+| Component | Strongest retained applicable evidence | Production route / boundary |
+|---|---|---|
+| Geometry and optical normal | Retained AIR mode 4/5 algebra and finite native geometric controls | Continuous logical fields in Rust, JS and WGSL; Euclidean and vector extension for other shapes, bounded topology |
+| Refraction and blur | Native public scalar controls, recovered helper ABI, diamond weights and explicit no-bleed AIR graph | Explicit native operands in both full-frame backends; continuous reconstruction for logical display sampling; automatic private operand producers are not inferred |
+| Clear and Regular faces | Finite measured half rows; exact resolved YCC constructor, lattice and notification controls | Explicit binding and frame uniforms preserve observed words; default static presentation projection remains a labelled extrapolation outside the measured domain |
+| Tint and buttons | Retained mounted static tint/vibrancy matrices, stable press/text matrices and finite tracking controls | Explicit measured graph/state APIs in both backends; unknown hue rendering, adaptive backdrop response and timing are not inferred; presentation tint and spring are labelled portable |
+| Compositor and output | Retained half successor arithmetic and fixed output controls | Explicit successor and output-stage APIs; portable source-over and sRGB presentation are separate, not an inferred native display chain |
+| Samplers | Retained finite half and BGRA8 compatibility controls, independently reproduced Rust/JS/WGSL half sampler | Finite compatibility operators are distinct from continuous optical field; immutable explicit source lattice |
+| Public interface | Included SDK declaration inventory and measured value/layout controls | Portable counterpart inventory in PUBLIC_INTERFACE.md; host layout, input, accessibility and generic Shape resolution are not the library |
+
+The retained evidence does not establish an automatic native backdrop producer, an unrestricted native tint compositor, native interaction timing, or final display lineage. These are documented assumptions and research limits, not new release requirements. The default presentation path remains intentionally separate from the explicit recovered optical path; a host possessing resolved native operands should use the latter. No visual fitting or invented native constants are used to fill these gaps.
+
+## Six gate verification
+
+1. Resolution independence: logical source/geometry, original Bezier controls, explicit native operands, final quadrature, zoom/precision tests, finite-domain fail-closed behavior.
+2. Evidence-consistent fidelity: retained witness tests, source transformation verification, explicit native matrix/blur/AIR/compositor/sampler routes and finite scope annotations.
+3. Entire public interface: included SDK-specific inventory, value, identity, transition, container, button and AppKit descriptor tests; Rust/WebGPU native-binding and explicit-frame parity.
+4. Provenance: source module coverage and exact decision anchors in the two evidence registers, including prior immutable baselines.
+5. Parity and production: portable and WebGPU quality jobs, installed consumer tests and source-bound distribution integrity.
+6. Maintenance: formatting, type checks, fixtures, offline builds, documentation, internal performance controls and manifest verification.
+
+No registry publication or site promotion is authorized. The historical target-native receipts remain pinned and are not represented as fresh measurements of this commit. The optional target-native runner is a reproduction facility; the ignored hardware CPU benchmark is an opt-in performance diagnostic, not an additional release gate.

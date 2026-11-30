@@ -90,3 +90,5 @@ The original optical baseline and all exact approved transformations
 remain pinned. The independent native suite is not a substitute for consumer tests.
 
 Release scope is limited to the six gates in RELEASE-GATE.md. The native target reproducer and research receipts establish bounded evidence; they do not require discovering additional private operations before release.
+
+The recovered explicit AIR frame is available in Rust and WebGPU. Both use host-supplied uniforms and capture bounds, evaluate original geometry at each output subsample and return premultiplied working-space values. The private artifact verification and source-bound six-gate qualification are described in FINAL-QUALIFICATION.md.

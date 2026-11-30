@@ -16,3 +16,5 @@ The six gates below are the entire release contract for the standalone library. 
 The evidence floor is the strongest applicable retained evidence, not the strongest claim that can be made for an unrelated component. Native research limitations remain recorded in NATIVE_GATE.md and the original Oracle evidence. A portable approximation may be retained only when the included evidence does not identify a stronger applicable operation; it must be specifically annotated. Native target reproduction is an evidence-validation tool, not a requirement to recover new private operators. A successful portable CI run does not itself prove uniform native fidelity or authorize public publication.
 
 See the machine-readable scope in evidence/release-scope.json and source annotations in evidence/release-baseline.json and evidence/source-provenance.json. The competitor study remains on the comparison-matrix branch and is not part of this contract.
+
+The final qualification map is [FINAL-QUALIFICATION.md](FINAL-QUALIFICATION.md). The quality workflow is the source-bound executable record; the descriptive map is not a substitute for a passing run.
