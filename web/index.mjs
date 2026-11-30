@@ -572,4 +572,4 @@ export {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResiz
 export {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest} from "./shell-notifications.mjs";
 export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mjs";
 
-export {nativeShellMaterial,nativeShellBinding,shellSourceFromScene} from "./shell-native-material.mjs";
+export {nativeShellMaterial,nativeShellBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "./shell-native-material.mjs";

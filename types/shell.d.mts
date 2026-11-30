@@ -1,4 +1,4 @@
-import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs, AirUniforms, AirBleed } from "./index.mjs";
+import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs, AirUniforms, AirBleed, VibrantQuery } from "./index.mjs";
 export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2];ring?:readonly [number,number,number];nativeProfile?:ShellMaterialKind}>;
 export interface ShellLayout<T=Record<string,unknown>> {readonly kind:string;readonly rect:Rect;readonly layers:readonly ShellLayer[];readonly regions:Readonly<T>}
 export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;appsControls:Readonly<{leading:"Back";search:"Search";trailing:"More";placeholder:"Applications"}>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
@@ -49,3 +49,9 @@ export function nativeShellMaterial(kind:ShellMaterialKind,scheme:Scheme):ShellM
 export function nativeShellBinding(kind:ShellMaterialKind,scheme:Scheme,sourceRect:Rect,edr?:number):Readonly<{capture:ShellMaterialCapture;uniforms:AirUniforms;bleed:AirBleed}>;
 export function shellSourceFromScene(scene:ContinuousScene):Readonly<ShellNativeSource>;
 export function shellNativeLayer(id:string,rect:Rect,radius:number,scheme:Scheme,profile:ShellMaterialKind,opacity?:number):ShellLayer;
+
+export interface ShellVibrancyCapture {readonly kind:ShellMaterialKind;readonly scheme:Scheme;readonly clampLimit:1;readonly backdropAware:null;readonly preserveHue:null;readonly matrix:readonly number[];readonly bytes:Uint8Array}
+export interface ShellVibrancyOperands {sourceAlpha:number;sampled:Vec4;destination:Vec4;preserveHue:boolean}
+export function nativeShellVibrancy(kind:ShellMaterialKind,scheme:Scheme):ShellVibrancyCapture;
+export function nativeShellVibrancyQuery(kind:ShellMaterialKind,scheme:Scheme,operands:ShellVibrancyOperands):Readonly<VibrantQuery>;
+export function nativeShellVibrantLayer(kind:ShellMaterialKind,scheme:Scheme,operands:ShellVibrancyOperands):RGBA;

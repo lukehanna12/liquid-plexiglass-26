@@ -19,3 +19,9 @@ lldb --batch -o 'breakpoint set -n "$s5graph6markeryyF"' \
 ```
 
 The probe source is the capture code with the exploratory enum-dump path removed and argument/build guards added. Binding payloads are immutable in the receipt. The portable runtime decodes exact native words, normalizes only inactive infinite lanes, and substitutes the host logical source extent for the native capture map. The fixed-source pyramid is an explicit portable source adapter; no native private backdrop producer or adaptive feedback law is inferred. Captured widget material variants are real; focus-to-variant routing is portable. Native foreground SDF masks and timing curves are not established by these background bindings.
+
+## Vibrancy graph replay
+
+The same twelve graph captures each contain one CASDFLayer vibrantColorMatrix filter with an exact 80-byte color matrix, clamp 1 and null backdrop-aware and preserve-hue flags. The words in `vibrancy.txt` are a direct extraction from the existing receipt. Six distinct matrices occur across the twelve profiles. The explicit host API requires coverage, sampled premultiplied color, destination and preserve-hue policy. The original graph bytes and null flags are retained; the portable evaluator does not invent a private mask or layer order.
+
+An owned AppKit symbol-to-PDF control produced embedded raster images for chevron.left, magnifyingglass and ellipsis. No raster, font or extracted icon artwork was integrated. Native symbol geometry therefore remains unresolved. The target-native GPU qualification covers the captured matrices via the continuous algebra, not the native compositor's output.

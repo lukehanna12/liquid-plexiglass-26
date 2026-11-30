@@ -2,6 +2,7 @@
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {ContinuousScene} from "./sampling.mjs";
+import {vibrantColorMatrix} from "./native-appearance.mjs";
 const CAPTURED=Object.freeze({
  "notification-light": "00002c430000e44100000000000000000000803f00000000000000000000803f000000005ccb483e0000a041000000000000003b0000000000000000000000bb9a9919c2abaaaa3d000000000000807f000080bf000000bf0000803f00000000000000000000807f0000f0415555553d00000000000000c1000000000000807fd13a27b124a47b341faaea392aa47b3421aa26b1123b7b34bb3b4bba14ad333b7cb39d3616ad333b7cb34bba7b3c333bbd3d07b87eaa0000cab0523c83aa0000cbb007b8223e0000000000008fc2f53d003c0000000000000000000000000000003c00000000003c003c000000000000cd34000000000000003c0000003c0000003c000000000000",
  "notification-dark": "00002c430000e44100000000000000000000803f00000000000000000000803f000000005ccb483e0000a041000000000000003b0000000000000000000000bb9a9919c2abaaaa3d000000000000807f000080bf000000bf0000803f00000000000000000000807f0000f0415555553d00000000000000c1000000000000807f323b70b15fa43d2e76aa3e3a65a43d2e78aa6fb1763b3d2e263bb9b59ca80000ceae2439a0a80000ceaeb9b5b63b0000263bb9b59ca80000ceae2439a0a80000ceaeb9b5b63b00000000000000000000003c0000000000000000000000000000003c00000000003c00bc003c00000000cd34000000000000003c0000003c0000003c000000000000",
@@ -63,4 +64,39 @@ export function shellSourceFromScene(scene){
  }
  const result=Object.freeze({source:new AirMipSource(levels),sourceRect:Object.freeze(rect),edr:1});
  scenes.set(scene,result);return result;
+}
+
+// Exact CAColorMatrix words from the observed CASDFLayer vibrancy filters.
+const VIBRANCY=Object.freeze({
+ "notification-light": "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+ "notification-dark": "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+ "notification-subdued-light": "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+ "notification-subdued-dark": "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+ "dock-light": "6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000",
+ "dock-dark": "1e859b3fce8892befaedebbc000000009999993e7b14aebd79c7813fb1bfecbc000000009999993ee848aebd976e92be67b3a23f000000009999993e0000000000000000000000000000803f00000000",
+ "apps-light": "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+ "apps-dark": "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+ "widget-light": "d781733fe02d00bf16d94ebd000000009999193f075f18be4772193ff2414fbd000000009999193f3e7918be522700bf0456863f000000009999193f0000000000000000000000000000803f00000000",
+ "widget-dark": "151d813f13d024bf4aea84bd000000003333333f25e443bead690e3fb81e85bd000000003333333f5cfe43bef8c224bfae47913f000000003333333f0000000000000000000000000000803f00000000",
+ "widget-subdued-light": "d781733fe02d00bf16d94ebd000000009999193f075f18be4772193ff2414fbd000000009999193f3e7918be522700bf0456863f000000009999193f0000000000000000000000000000803f00000000",
+ "widget-subdued-dark": "151d813f13d024bf4aea84bd000000003333333f25e443bead690e3fb81e85bd000000003333333f5cfe43bef8c224bfae47913f000000003333333f0000000000000000000000000000803f00000000"
+});
+
+/** Retain the graph operands without inferring mask or native layer order. */
+export function nativeShellVibrancy(kind,scheme){
+ const key=kind+"-"+scheme;
+ if(!Object.hasOwn(VIBRANCY,key))throw RangeError("Unknown native shell profile");
+ const hex=VIBRANCY[key],bytes=Uint8Array.from(hex.match(/../g),x=>parseInt(x,16)),d=new DataView(bytes.buffer);
+ return Object.freeze({kind,scheme,clampLimit:1,backdropAware:null,preserveHue:null,matrix:Object.freeze(Array.from({length:20},(_,i)=>d.getFloat32(i*4,true))),get bytes(){return bytes.slice();}});
+}
+/** Host-resolved coverage, sample and destination. Null graph flags are not guessed. */
+export function nativeShellVibrancyQuery(kind,scheme,{sourceAlpha,sampled,destination,preserveHue}={}){
+ if(!Array.isArray(destination)||typeof preserveHue!=="boolean")throw RangeError("Explicit shell destination and hue policy required");
+ const c=nativeShellVibrancy(kind,scheme);
+ const q={kind:"vibrant",sourceAlpha,sampled:Array.isArray(sampled)?[...sampled]:sampled,destination:[...destination],matrix:c.matrix,clampLimit:c.clampLimit,preserveHue};
+ vibrantColorMatrix(q);
+ Object.freeze(q.sampled);Object.freeze(q.destination);return Object.freeze(q);
+}
+export function nativeShellVibrantLayer(kind,scheme,operands){
+ return vibrantColorMatrix(nativeShellVibrancyQuery(kind,scheme,operands));
 }

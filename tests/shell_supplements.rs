@@ -476,3 +476,47 @@ fn exact_native_shell_capture_words() {
     }
     assert_eq!(text.lines().count(), 12);
 }
+
+#[test]
+fn native_shell_vibrancy_graph_words() {
+    let kinds = [
+        ShellMaterial::Notification,
+        ShellMaterial::NotificationSubdued,
+        ShellMaterial::Dock,
+        ShellMaterial::Apps,
+        ShellMaterial::Widget,
+        ShellMaterial::WidgetSubdued,
+    ];
+    let text = include_str!("../evidence/qualification/shell-materials/vibrancy.txt");
+    for (i, line) in text.lines().enumerate() {
+        let (_, hex) = line.split_once('|').unwrap();
+        let expected: Vec<u8> = hex
+            .as_bytes()
+            .chunks_exact(2)
+            .map(|p| u8::from_str_radix(std::str::from_utf8(p).unwrap(), 16).unwrap())
+            .collect();
+        let scheme = if i % 2 == 0 {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let kind = kinds[i / 2];
+        let v = kind.vibrancy(scheme);
+        assert_eq!(v.bytes.as_slice(), expected);
+        assert_eq!(v.clamp_limit, 1.);
+        assert_eq!(v.backdrop_aware, None);
+        assert_eq!(v.preserve_hue, None);
+        let sampled = [0.1, 0.2, 0.3, 0.5];
+        let dst = [0.2, 0.3, 0.4, 0.6];
+        assert_eq!(
+            kind.vibrant_layer(scheme, 0., sampled, dst, false).unwrap(),
+            dst
+        );
+        assert!(kind
+            .vibrant_layer(scheme, 0.5, sampled, dst, true)
+            .unwrap()
+            .iter()
+            .all(|x| x.is_finite()));
+    }
+    assert_eq!(text.lines().count(), 12);
+}

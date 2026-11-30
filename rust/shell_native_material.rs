@@ -155,3 +155,76 @@ pub fn source_from_scene(scene: &Scene) -> Result<(MipSource, [f64; 4])> {
     }
     Ok((MipSource::new(levels)?, r))
 }
+
+const VIBRANCY: [&str; 12] = [
+    "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+    "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+    "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+    "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+    "6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000",
+    "1e859b3fce8892befaedebbc000000009999993e7b14aebd79c7813fb1bfecbc000000009999993ee848aebd976e92be67b3a23f000000009999993e0000000000000000000000000000803f00000000",
+    "3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",
+    "7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",
+    "d781733fe02d00bf16d94ebd000000009999193f075f18be4772193ff2414fbd000000009999193f3e7918be522700bf0456863f000000009999193f0000000000000000000000000000803f00000000",
+    "151d813f13d024bf4aea84bd000000003333333f25e443bead690e3fb81e85bd000000003333333f5cfe43bef8c224bfae47913f000000003333333f0000000000000000000000000000803f00000000",
+    "d781733fe02d00bf16d94ebd000000009999193f075f18be4772193ff2414fbd000000009999193f3e7918be522700bf0456863f000000009999193f0000000000000000000000000000803f00000000",
+    "151d813f13d024bf4aea84bd000000003333333f25e443bead690e3fb81e85bd000000003333333f5cfe43bef8c224bfae47913f000000003333333f0000000000000000000000000000803f00000000",
+];
+
+/// Graph-level vibrancy operands, not an automatic native mask or layer selection.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShellVibrancy {
+    pub bytes: [u8; 80],
+    pub matrix: [[f64; 5]; 4],
+    pub clamp_limit: f64,
+    pub backdrop_aware: Option<bool>,
+    pub preserve_hue: Option<bool>,
+}
+impl ShellMaterial {
+    pub fn vibrancy(self, scheme: crate::public::Scheme) -> ShellVibrancy {
+        use crate::public::Scheme;
+        let i = match self {
+            Self::Notification => 0,
+            Self::NotificationSubdued => 2,
+            Self::Dock => 4,
+            Self::Apps => 6,
+            Self::Widget => 8,
+            Self::WidgetSubdued => 10,
+        } + usize::from(scheme == Scheme::Dark);
+        let hex = VIBRANCY[i].as_bytes();
+        let c = |x: u8| if x <= b'9' { x - b'0' } else { x - b'a' + 10 };
+        let bytes = std::array::from_fn(|i| c(hex[i * 2]) * 16 + c(hex[i * 2 + 1]));
+        let matrix = std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                let at = (i * 5 + j) * 4;
+                f64::from(f32::from_le_bytes(bytes[at..at + 4].try_into().unwrap()))
+            })
+        });
+        ShellVibrancy {
+            bytes,
+            matrix,
+            clamp_limit: 1.,
+            backdrop_aware: None,
+            preserve_hue: None,
+        }
+    }
+    /// Explicit coverage, sampled premultiplied color, destination and hue policy.
+    pub fn vibrant_layer(
+        self,
+        scheme: crate::public::Scheme,
+        source_alpha: f64,
+        sampled: Color,
+        destination: Color,
+        preserve_hue: bool,
+    ) -> Result<Color> {
+        let c = self.vibrancy(scheme);
+        crate::native_appearance::vibrant_color_matrix(crate::native_appearance::Vibrant {
+            source_alpha,
+            sampled,
+            destination,
+            matrix: c.matrix,
+            clamp_limit: c.clamp_limit,
+            preserve_hue,
+        })
+    }
+}

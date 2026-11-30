@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {shellFixtureText} from "../scripts/shell-fixtures.mjs";
-import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample,nativeShellMaterial,nativeShellBinding,shellSourceFromScene} from "../web/index.mjs";
+import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample,nativeShellMaterial,nativeShellBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "../web/index.mjs";
 const eq=(a,b,t=1e-9)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>assert.ok(Math.abs(v-b[i])<=t,JSON.stringify({i,v,expected:b[i]})));};
 test("shell observations remain tied to the finite owned target geometry",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/target.json",import.meta.url)));
@@ -147,4 +147,35 @@ test("fixed input mip adapter is immutable and independent of final density",asy
  const frames=await Promise.all(views.map(view=>renderShellFrame(q,scene,view,{backend:"cpu"})));
  for(const frame of frames)eq(frame,frames[0],1e-6);
  eq(await renderShellFrame(q,scene,views[0],{backend:"cpu",nativeSource:native}),frames[0],1e-6);
+});
+
+test("shell vibrancy uses the exact observed graph words and explicit host operands",()=>{
+ const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-materials/receipt.json",import.meta.url)));
+ const unique=new Set();
+ for(const [key,p] of Object.entries(receipt.profiles)){
+  const scheme=key.endsWith("-light")?"light":"dark",kind=key.slice(0,-scheme.length-1);
+  const g=p.graph,i=g.indexOf("FILTER type=vibrantColorMatrix"),hex=g[i+2].split("hex=")[1];
+  const c=nativeShellVibrancy(kind,scheme);
+  assert.equal(Buffer.from(c.bytes).toString("hex"),hex);unique.add(hex);
+  assert.equal(c.clampLimit,1);assert.equal(c.backdropAware,null);assert.equal(c.preserveHue,null);
+  const b=c.bytes;b.fill(0);assert.equal(Buffer.from(c.bytes).toString("hex"),hex);
+  const sampled=[.1,.2,.3,.5],destination=[.2,.3,.4,.6];
+  eq(nativeShellVibrantLayer(kind,scheme,{sourceAlpha:0,sampled,destination,preserveHue:false}),destination);
+  const q=nativeShellVibrancyQuery(kind,scheme,{sourceAlpha:.5,sampled,destination,preserveHue:true});
+  assert.equal(q.kind,"vibrant");assert.deepEqual(q.matrix,c.matrix);assert.ok(Object.isFrozen(q.sampled));
+  assert.throws(()=>nativeShellVibrancyQuery(kind,scheme,{sourceAlpha:.5,sampled,destination}));
+ }
+ assert.equal(unique.size,6);
+});
+
+test("vibrancy qualification is bound to the measured operator source",()=>{
+ const r=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-materials/vibrancy-qualification.json",import.meta.url)));
+ assert.equal(r.profiles,12);assert.equal(r.uniqueMatrices,6);assert.equal(r.addedAppearanceCases,72);
+ assert.equal(r.portableParity.cases,7452);assert.equal(r.webgpu.cases,7452);
+ assert.equal(r.webgpu.adapter.vendor,"apple");assert.equal(r.webgpu.adapter.isFallbackAdapter,false);
+ assert.ok(r.webgpu.maxAbsoluteError<2e-4);
+ for(const [path,sha] of Object.entries(r.sourceOverlay)){
+  const b=readFileSync(new URL("../"+path,import.meta.url));
+  assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
+ }
 });

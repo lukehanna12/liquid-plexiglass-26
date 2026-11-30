@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2"
+  },
+  "graphSource": "receipt.json",
+  "profiles": 12,
+  "uniqueMatrices": 6,
+  "addedAppearanceCases": 72,
+  "portableParity": {
+    "cases": 7452,
+    "maxAbsoluteError": 5.551115123125783e-17
+  },
+  "webgpu": {
+    "native": true,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "cases": 7452,
+    "channels": 29808,
+    "discarded": 477,
+    "maxAbsoluteError": 2.5928020441767785e-07,
+    "scope": "independent WGSL continuous appearance AIR algebra; not native half execution"
+  },
+  "sourceOverlay": {
+    "web/index.mjs": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
+    "web/shell-native-material.mjs": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d",
+    "rust/shell_native_material.rs": "7ccc8bf31568197a36654b6628595eb50cbd6584",
+    "types/shell.d.mts": "200f4db010c815680c009860788da15d228da338",
+    "scripts/native-appearance-cases.mjs": "4fad1b71642474f4c3257f81321eebdc4dba93df",
+    "scripts/native-appearance-gpu-check.mjs": "c6aef67e79a720a571e4ab1ac39d8a5ef37759dd",
+    "tests/shell_supplements.rs": "dc01b054f0274eb77d222e728ec0522ae9c72b8f",
+    "tests/shell-supplements.test.mjs": "49c3a976971fb50201a4d7b491949becfac4c120"
+  },
+  "scope": "Exact graph CAColorMatrix bytes and clamp 1. Explicit host-resolved coverage, sampled color, destination and hue policy. Graph flags null; no native compositor join, foreground mask, symbol geometry or event selection inferred."
+}

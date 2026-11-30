@@ -388,11 +388,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "10ab0a823dbf2934c3b42d18dc999d8922e8fd37",
+      "gitBlob": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged. Optional analytic annulus export; existing core unchanged."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged. Optional analytic annulus export; existing core unchanged. Additional exact shell graph vibrancy API exports; no change to core or default shell rendering."
     },
     {
       "path": "web/native-affine.mjs",
@@ -604,27 +604,27 @@
     },
     {
       "path": "types/shell.d.mts",
-      "gitBlob": "1c480166312d6f8a88d132e72b986c9eab8bde20",
+      "gitBlob": "200f4db010c815680c009860788da15d228da338",
       "line": 2,
       "anchor": "export type ShellLayer",
       "classification": "host",
-      "scope": "Typed captured background and explicit native source contracts; no private shell ABI claim."
+      "scope": "Typed captured background and explicit native source contracts; no private shell ABI claim. Typed exact shell vibrancy graph capture and explicit coverage, sample, destination and hue policy; no inferred native graph routing."
     },
     {
       "path": "web/shell-native-material.mjs",
-      "line": 22,
+      "line": 23,
       "anchor": "export function nativeShellMaterial",
-      "scope": "Exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent and SDR convention, immutable input-source box-integrated mip adapter; no private capture producer inferred.",
+      "scope": "Exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent and SDR convention, immutable input-source box-integrated mip adapter; no private capture producer inferred. Twelve observed shell CAColorMatrix graph bindings, six unique matrices. Exact float32 bytes; explicit sampled color, coverage, destination and hue policy for the existing continuous appearance operator. No inferred foreground mask or native composition order.",
       "classification": "mixed",
-      "gitBlob": "36c857700dc8cc4dd613ec1ab601bc80cfc46ee0"
+      "gitBlob": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d"
     },
     {
       "path": "rust/shell_native_material.rs",
       "line": 23,
       "anchor": "pub enum ShellMaterial",
-      "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred.",
+      "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred. Independent typed exact shell graph vibrancy word decoding and explicit host-resolved appearance evaluation; no inferred native foreground topology or private ordering.",
       "classification": "mixed",
-      "gitBlob": "ebf420ac863fa192ec52beab81d7d656d3aec399"
+      "gitBlob": "7ccc8bf31568197a36654b6628595eb50cbd6584"
     }
   ]
 }
