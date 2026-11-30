@@ -80,6 +80,9 @@ mod tests {
         let a = appearance(Scheme::Dark, true);
         assert_eq!(a.text_matrix[18].to_bits(), 0x3f733333);
         assert_eq!(a.overlay_matrix.unwrap()[18].to_bits(), 0x3da3d70a);
-        assert_eq!(appearance(Scheme::Light, false).text_matrix[18].to_bits(), 0x3e99999a);
+        assert_eq!(
+            appearance(Scheme::Light, false).text_matrix[18].to_bits(),
+            0x3e99999a
+        );
     }
 }
