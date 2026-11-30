@@ -72,6 +72,28 @@ try{
      if(maxBleedFrame>2e-4)throw Error("Bleed frame mismatch "+maxBleedFrame);
     }
    }finally{halfGPU.dispose();}
+   // A uniform non-gray BGRA8 source isolates production format dispatch and
+   // optical composition from coordinate-boundary quantization. The separate
+   // native hash replay covers nonuniform mip/coordinate sampler arithmetic.
+   const bgra=AirMipSource.fromBGRA8Bytes([{width:1,height:1,values:[24,68,123,240]}]);
+   const bgraGPU=await createAirOpticsEvaluator(bgra);
+   let bgraCases=0,maxBGRA=0,bgraFrames=0;
+   const compare=(a,b)=>{for(let c=0;c<a.length;c++){const e=Math.abs(a[c]-b[c]);maxBGRA=Math.max(maxBGRA,e);if(e>2e-4)throw Error("BGRA8 optical route mismatch "+JSON.stringify({c,e,a,b}));}};
+   try{
+    for(const u of uniforms)for(const b of [undefined,...bleedCases]){
+     const actual=await bgraGPU.evaluate(points,u,b);
+     actual.forEach((v,i)=>{const expected=b?evaluateAirBackground(points[i],u,(uv,lod)=>bgra.sample(uv,lod),b):evaluateAirNoBleed(points[i],u,(uv,lod)=>bgra.sample(uv,lod));if(v.discarded!==expected.discarded)throw Error("BGRA8 discard mismatch");compare(v.rgba,expected.rgba);bgraCases++;});
+    }
+    for(const u of foreground.uniforms){
+     const actual=await bgraGPU.evaluateForeground(foreground.points,u);
+     actual.forEach((v,i)=>{compare(v,evaluateAirForeground(foreground.points[i],u,(uv,lod)=>bgra.sample(uv,lod)));bgraCases++;});
+    }
+    for(const bleed of [undefined,bleedCases[0]]){
+     const a=await renderAirFrame(surface,bgra,uniforms[0],view,{...options,backend:"cpu",bleed});
+     const b=await renderAirFrame(surface,bgra,uniforms[0],view,{...options,backend:"gpu",bleed});
+     compare(a.rgba,b.rgba);bgraFrames++;
+    }
+   }finally{bgraGPU.dispose();}
    let resolvedFrames=0,maxResolved=0;
    for(const q of resolvedInputs){
     const [width,height]=q.sourceDimensions;
@@ -81,9 +103,13 @@ try{
     const b=await renderResolvedFilterFrame(target,src,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
     for(let i=0;i<a.rgba.length;i++)maxResolved=Math.max(maxResolved,Math.abs(a.rgba[i]-b.rgba[i]));
     resolvedFrames++;
+    const encoded=AirMipSource.fromBGRA8Bytes([{width,height,values:Array.from({length:width*height},()=>[24,68,123,240]).flat()}]);
+    const c=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"cpu"});
+    const d=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
+    compare(c.rgba,d.rgba);bgraFrames++;
    }
    if(maxResolved>2e-4)throw Error("Resolved filter frame mismatch "+maxResolved);
-   return {adapter:gpu.adapter,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half sampling; not executed native Glass"};
+   return {adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
  },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs)});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));

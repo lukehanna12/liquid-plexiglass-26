@@ -34,7 +34,8 @@ nonfinite half coefficients are rejected for this extension.
 The host owns the matrix's validity for the geometry and backdrop state,
 including selection and timing. This is an explicit portable extension,
 not an implementation of Apple's unrestricted adaptive feedback law.
-Default material selection is unchanged. Rebased and identity/union
+The explicit binding itself does not infer selection. The separate finite
+automatic selector is documented in AUTOMATIC_MATERIAL.md. Rebased and identity/union
 descriptors retain the supplied binding; unequal bindings cannot merge
 or participate in a matched-geometry transition. The actual native
 matrix joins are retained in evidence/qualification/adaptive-face-binding.
@@ -76,8 +77,8 @@ untinted Regular capsule with a uniform grayscale lattice backdrop.
 The caller explicitly supplies an integer level 0..32 and appearance.
 Use the returned binding with the existing explicit binding surface
 API. All 66 lattice controls reproduce their native filter-derived
-packed half rows. This is not a general adaptive producer, and the
-default material selection is unchanged.
+packed half rows. This is not a general adaptive producer. The finite automatic selection
+of measured lattice and off-grid controls is described in AUTOMATIC_MATERIAL.md.
 
 `nativeLumaNotification(value)` and Rust `public::native_luma_notification`
 reproduce the recovered native notification quantizer for a supplied

@@ -70,7 +70,8 @@ fn automatic_lattice_matches_all_retained_words_and_logical_frames() {
 
 #[test]
 fn automatic_offgrid_matches_retained_source_states() {
-    for row in include_str!("../evidence/qualification/adaptive-offgrid/settled-levels.txt").lines() {
+    for row in include_str!("../evidence/qualification/adaptive-offgrid/settled-levels.txt").lines()
+    {
         let parts: Vec<_> = row.split_whitespace().collect();
         let scheme = if parts[0] == "light" {
             Scheme::Light
@@ -96,8 +97,12 @@ fn automatic_offgrid_matches_retained_source_states() {
             let selected = effect.resolve_scene_material(&scene).unwrap().unwrap();
             assert_eq!(selected.native_face_binding(), direct.native_face_binding());
             assert_eq!(
-                effect.sample(&scene, [160., 32.], Interaction::default()).unwrap(),
-                direct.sample(&scene, [160., 32.], Interaction::default()).unwrap()
+                effect
+                    .sample(&scene, [160., 32.], Interaction::default())
+                    .unwrap(),
+                direct
+                    .sample(&scene, [160., 32.], Interaction::default())
+                    .unwrap()
             );
         }
     }

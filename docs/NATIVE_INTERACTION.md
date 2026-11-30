@@ -48,8 +48,10 @@ evidence/qualification/adaptive-offgrid and adaptive-geometry.
 The 79 off-grid controls reject simple nearest-1/32 rounding and
 also reject unrestricted double rounding through 1/64. The 25
 geometry controls constrain the activation boundary at realized
-short dimensions 64 and 64.5 points. The default runtime and the
-explicit finite lattice selector are unchanged by these observations.
+short dimensions 64 and 64.5 points. The ordinary static renderer now selects the observed lattice state for
+all 79 retained off-grid controls on the exact 320 x 64 geometry. See
+AUTOMATIC_MATERIAL.md. These observations still establish no unrestricted
+adaptive producer or dynamic timing law.
 
 ## Backdrop scalar uncertainty
 
