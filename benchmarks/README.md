@@ -55,3 +55,22 @@ The candidate specializes the zero-footprint diamond point sampler by retaining 
 ### Compact browser distribution
 
 Run LP_BUNDLE=1 node scripts/point-specialization-check.mjs after installing pinned esbuild and Playwright. Set LP_NATIVE=1 on the exact Apple M2 target. The source and generated package expose the same entry-point export sets and use byte-identical WGSL files. The A/B harness validates adapter identity, positive exact control counts and equal output lengths. Report resource bytes and request count separately from completed draw times; neither establishes comparable cold startup against peers.
+
+### Exact-target hardware fixture pilot
+
+The optional native capture mode requires the pinned Apple M2 / macOS build
+25F80 target and an explicit peer filter. Fixture-minified mode applies the
+same bundler minification policy to the selected LP26 and peer entry points.
+The full API compact distribution is a separate measurement. The retained
+receipt at `evidence/comparisons/apple-m2-regular-pill-fixture.json` records
+two regular-pill scenes, GPU identities, harness blob IDs, resource byte
+counts, frame hashes, and 12 post-warmup readback samples per scene.
+LP26 compact and fixture-minified browser frames matched exactly.
+
+The pilot is not a competitive qualification: draw-plus-readback includes
+CPU transfer, peer optical work differs, and adapter-ready timings are not
+equivalent cold starts. The peer is faster on the observed readback control.
+Native-window capture remained blocked by the screen-capture permission
+boundary. No native fidelity result is inferred from these browser frames.
+The preceding isolated browser cohort run captured 15 of the 30 required
+peers, with 21 attempted. Capture success is not component-level qualification.
