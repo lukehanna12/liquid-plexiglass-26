@@ -620,6 +620,2200 @@
         }
       ],
       "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    },
+    {
+      "repository": "PallavAg/liquid-glass-web-react",
+      "revision": "8c615458a0496a007a0fd1d3aa7a9716698f8f03",
+      "stage": "container",
+      "reason": "One engine per component owns one filtered source and a single lens center and displacement map. No published multi-effect optical container or union field. DOM wrappers and independent engine instances do not implement the shared stage.",
+      "tree": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "654ed75c521f0c2c871b8ea2ddf2be72fcbc25d7"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a3c62b59b29b791048b7ce0648bc0850cca5a5f9"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a86b2cbdedfbd343eeffaac9e1f8f439b574f55b"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "184ebe03211b2c8b6724f50af2126f9cd218477c"
+        },
+        {
+          "path": "demo/index.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "33e3dd704501f06f720a45b28b114d0f28cd284e"
+        },
+        {
+          "path": "demo/src/App.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "45e5708aecbb3a24fba91e591719dd426fe9f71f"
+        },
+        {
+          "path": "demo/src/main.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bbc4d240b382e7c50ad6e41070c6f304f886c7ef"
+        },
+        {
+          "path": "demo/src/styles.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "04ef49f52f0bb845c3dbc05ade71d76d15f19a4f"
+        },
+        {
+          "path": "demo/vite.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "082623b5a933930359919749d7fcf647347fde32"
+        },
+        {
+          "path": "package-lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "39c96950faaa197395793c24e86908c681e1b741"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "03ce10f7033c2742f62263e3a64c795f989e09ac"
+        },
+        {
+          "path": "src/core/displacementMap.test.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d228170daf9d1939dad8601929b7178d797f26db"
+        },
+        {
+          "path": "src/core/displacementMap.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8982fabebc040678080c6810735dc46254a9b364"
+        },
+        {
+          "path": "src/core/engine.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "093fb0b18b46580efc6401bc166269d3daf3d57d"
+        },
+        {
+          "path": "src/core/math.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4f30d2ba4326cecdbfd3cfc129fdc2fab32fc105"
+        },
+        {
+          "path": "src/core/types.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8046ee8c5c3bf5bfcb9747d62cfbe296f4899c75"
+        },
+        {
+          "path": "src/index.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d9ee8847e26ec157cc3ebccb797241902bbd4303"
+        },
+        {
+          "path": "src/react/LiquidGlass.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a6c0fa35f6770b2f6262c4929d09d1a91d81c522"
+        },
+        {
+          "path": "tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4309bbebf5373357c318203fdd1159dc0a4006ab"
+        },
+        {
+          "path": "tsup.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7fe73c41c44396595e117202278b165ad95af8a2"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "src/index.ts",
+          "anchor": "export { LiquidGlassEngine }",
+          "line": 4,
+          "blob": "d9ee8847e26ec157cc3ebccb797241902bbd4303"
+        },
+        {
+          "path": "src/react/LiquidGlass.tsx",
+          "anchor": "const engine = new LiquidGlassEngine(",
+          "line": 145,
+          "blob": "a6c0fa35f6770b2f6262c4929d09d1a91d81c522"
+        },
+        {
+          "path": "src/core/engine.ts",
+          "anchor": "private x = 0.5;",
+          "line": 68,
+          "blob": "093fb0b18b46580efc6401bc166269d3daf3d57d"
+        },
+        {
+          "path": "src/core/engine.ts",
+          "anchor": "private y = 0.5;",
+          "line": 69,
+          "blob": "093fb0b18b46580efc6401bc166269d3daf3d57d"
+        },
+        {
+          "path": "src/core/engine.ts",
+          "anchor": "private mapCanvas: HTMLCanvasElement | null = null;",
+          "line": 71,
+          "blob": "093fb0b18b46580efc6401bc166269d3daf3d57d"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    },
+    {
+      "repository": "leefanv/liqui-design",
+      "revision": "27fea1b66069fcb8dcce133486c6fe5f49744db9",
+      "stage": "container",
+      "reason": "Published LiquiGlass uses separate surface filters. LiquiBackdrop aligns each surface with a backdrop copy, and explicitly falls back to frost for nested surfaces rather than composing their optical fields. No shared lens geometry or optical union compositor.",
+      "tree": [
+        {
+          "path": ".changeset/config.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "05a831a927b01e0b335c2ba80db9a1201151acb1"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dfe0770424b2a19faf507a501ebfc23be8f54e7b"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "806836ef7232014571cf92b1f9353ea9b3f3b500"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/component_request.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d4935e7a75cacbac009705b717ba288a6edce357"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cbc9beb95aba6d930e2e8817e5a363c4d6b60046"
+        },
+        {
+          "path": ".github/PULL_REQUEST_TEMPLATE.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c20c9d1f2d9af616e55d72d13065967f69321d0e"
+        },
+        {
+          "path": ".github/workflows/branch-policy.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fedc179d503a82bb95d58391afe3754fa8336e17"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5c73405e0d1a3f59836cfa9ce23532c9372b100d"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "187b6f85bd261d62949273aed650e67224b19731"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d05ace0e30cb64eb416bff855c04e46408d1c76f"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7064f09b26ff0e893b0294d19d0420a4ec10a435"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5d1026775dfa34d8023a1227b767e4bb99bc3bec"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "80719a31c89f033eec0fa42678a5fc24e3714fb9"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2ac89df810fe6a5aefb14e79ae5949972cfb6ce9"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2398b24df8fcb0862d9219b10d5d8f117cb9f08e"
+        },
+        {
+          "path": "README.zh-CN.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8d77c41c6323d48dbf39af24717b64553edde514"
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b438f8d8f6b2de885568748764312aae0fdbc0b7"
+        },
+        {
+          "path": "apps/playground/index.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "43719eebf012124b66f802c0fe29cafe9003a01b"
+        },
+        {
+          "path": "apps/playground/lens.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1c724c5bf1d58a2331b61441ad4210ed71fb34a8"
+        },
+        {
+          "path": "apps/playground/package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "91d61e936c1bf6661e528e7810f3d437c536183e"
+        },
+        {
+          "path": "apps/playground/public/os/dock-dark.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c336f5796485e7862eacd6df5c7adfd27a5c075b"
+        },
+        {
+          "path": "apps/playground/public/os/dock-light.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e326d84cca768f8194fda0b6b5c7b6d73a21c8f4"
+        },
+        {
+          "path": "apps/playground/public/os/menu-bar-left.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "967046ab6261d2085bc3901383431960316721bd"
+        },
+        {
+          "path": "apps/playground/public/os/menu-bar-right.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e2736ead2149fa8f34d911902aa48e2be292b585"
+        },
+        {
+          "path": "apps/playground/public/os/wallpaper-dark.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "da859e69881969a1281b2048d693f112066dafb6"
+        },
+        {
+          "path": "apps/playground/public/os/wallpaper-light.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c12b3823a6af3a1c576599b59fa19f622037e25a"
+        },
+        {
+          "path": "apps/playground/src/App.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b329910188dd4058c7fba3833fcac604d89b7b0e"
+        },
+        {
+          "path": "apps/playground/src/demo/app.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d03a4b6869e118176702f68e51b35374e6f34be0"
+        },
+        {
+          "path": "apps/playground/src/lens/LensLab.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dcd85c3630bcb0fc72b534b0104ced2e3d54c0c4"
+        },
+        {
+          "path": "apps/playground/src/lens/lab.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c9f0c0b9fd7e730d899453446e2ba68013d0f38c"
+        },
+        {
+          "path": "apps/playground/src/lens/main.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c90c363467428beb2be20183ede71e98eaddd10f"
+        },
+        {
+          "path": "apps/playground/src/main.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "93d57387266aeaf5ce9596dcdfa5bef064f0ed5f"
+        },
+        {
+          "path": "apps/playground/tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bee69352f3c39bf32b39fa3142bde5a82ea7630f"
+        },
+        {
+          "path": "apps/playground/vite.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d9d176975b45c42a18b8dbdd002a901fe99e6f10"
+        },
+        {
+          "path": "apps/www/app/(home)/layout.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4207f41798340b1a284218557e838821f61d09be"
+        },
+        {
+          "path": "apps/www/app/(home)/page.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "395885466e70c7785d9eb0cda0500f228a908618"
+        },
+        {
+          "path": "apps/www/app/(home)/theme/page.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0553b5071f3be04ed9258c11800f8fd640150267"
+        },
+        {
+          "path": "apps/www/app/api/search/route.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "90bd0763c9e722aae0faaacff2b99c708187dc35"
+        },
+        {
+          "path": "apps/www/app/docs/[[...slug]]/page.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b5bc5d6ea6d80ff6f3e51dee4f1fbebeb9194f0d"
+        },
+        {
+          "path": "apps/www/app/docs/layout.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "102d25462a0c5ff73228ecf4acf5784db4d6cff1"
+        },
+        {
+          "path": "apps/www/app/global.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "083b2ea77d40dcfdbe64c21dca786d9580b833d8"
+        },
+        {
+          "path": "apps/www/app/icon.svg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1593f14cd4bcb3c9017f6dc089afcbee7b0792ac"
+        },
+        {
+          "path": "apps/www/app/layout.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7bc6528386b56a217d8fe2acb560bd819f26236f"
+        },
+        {
+          "path": "apps/www/app/llms-full.txt/route.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d494d2cbb683c3937f1cd37f3cb27afd801924a0"
+        },
+        {
+          "path": "apps/www/app/llms.mdx/docs/[[...slug]]/route.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bb3a61026a6a752d6f9d38b2cc6f18146273079a"
+        },
+        {
+          "path": "apps/www/app/llms.txt/route.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fc80cb652c8a1a7a12d0391562cb36b6fb8c2f44"
+        },
+        {
+          "path": "apps/www/app/logo.svg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1593f14cd4bcb3c9017f6dc089afcbee7b0792ac"
+        },
+        {
+          "path": "apps/www/app/og/docs/[...slug]/route.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9f30a795e68859bf6a77603475971d39351aae29"
+        },
+        {
+          "path": "apps/www/app/templates/(index)/layout.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e61a523f98c8af35bdf1109ce3f43ebe3db51bbf"
+        },
+        {
+          "path": "apps/www/app/templates/(index)/page.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "59130ca4b0bb85a54ee8b794dec8aefb9411835d"
+        },
+        {
+          "path": "apps/www/app/templates/[slug]/page.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b2bb1ee934dddafac148eb61f4662cc3de0ec6df"
+        },
+        {
+          "path": "apps/www/components/brand.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4c6d581a15de8a8712e13f96b0b9c96dcb6993cd"
+        },
+        {
+          "path": "apps/www/components/code-block.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d2aa7ad1df91c76b30a1701b912001413fed8987"
+        },
+        {
+          "path": "apps/www/components/component-directory.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0821269afdf0328138789b14a9f5bf66ab0008ed"
+        },
+        {
+          "path": "apps/www/components/component-preview.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c67f27053a78f997197df3cc2c29b42b6ed0fe99"
+        },
+        {
+          "path": "apps/www/components/docs-shell.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "aa156f1253ce4e0a22346d469a7d954249cf4f46"
+        },
+        {
+          "path": "apps/www/components/github-stars.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6d77290fb0ba5218e070502379e86671e538a6d6"
+        },
+        {
+          "path": "apps/www/components/glass-controls.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9802d26797cfe4c59a1583ad16fd3066a546f8c5"
+        },
+        {
+          "path": "apps/www/components/home/backdrops.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c6f93ee1aa158034e1fcb3029de559b8b6e8be3d"
+        },
+        {
+          "path": "apps/www/components/home/control-center-glyphs.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1aa1cd020b0f6680f8b8ce36a4c9bf1aa490ea8d"
+        },
+        {
+          "path": "apps/www/components/home/control-center.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1dd41b8e2975ee66cc58edf7753725feb7efb328"
+        },
+        {
+          "path": "apps/www/components/home/examples.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7b69097294181bb882f9b88db2ec428f7bc767ec"
+        },
+        {
+          "path": "apps/www/components/home/glass-stage.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "40aa8b06fd3d2be89a42ea9de5372c3ed205e4e6"
+        },
+        {
+          "path": "apps/www/components/home/mount-in-view.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "631ac66943aa183a752755b9ea0089c338102e06"
+        },
+        {
+          "path": "apps/www/components/mdx.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "34bfcaccd8bec5ffcde7da92ae66ea6888adade2"
+        },
+        {
+          "path": "apps/www/components/preview-backdrop.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "52aa76e6ff2c5e2d9a84d99578efab9d1209a20c"
+        },
+        {
+          "path": "apps/www/components/search.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "950aeac4c89fae721207d8c9ff28f19784f42ad7"
+        },
+        {
+          "path": "apps/www/components/site-footer.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "510ec52667e8bb33606203a832c52b413b4474c7"
+        },
+        {
+          "path": "apps/www/components/site-header.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f706f8fd9869f85feb3e026e0a0711a59a86ff24"
+        },
+        {
+          "path": "apps/www/components/template-chrome.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4e243b723ed7f2dddcdb98402b17a3f39cf660c0"
+        },
+        {
+          "path": "apps/www/components/theme-editor/controls.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "543046bb9eb252494f66e061cc6f4f4762587fdd"
+        },
+        {
+          "path": "apps/www/components/theme-editor/editor.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "825d2cf101f6cb006b716eb9bccb2c1139e8ea92"
+        },
+        {
+          "path": "apps/www/components/theme-editor/panel.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bb3d9f7034b8de6ea3c155316fadefffecf8ebf1"
+        },
+        {
+          "path": "apps/www/components/theme-editor/preview.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "67a93d7a2218c4c4ce1b7ed628748c691183de75"
+        },
+        {
+          "path": "apps/www/components/theme-panel.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f890bc2573ceba1583345f401fc1088e3bcfa55c"
+        },
+        {
+          "path": "apps/www/components/theme-provider.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "25d52b4adca0ab8d1f480cf0b7be581eafaf95d7"
+        },
+        {
+          "path": "apps/www/components/toc-sponsor.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0e6708ea11c32cff623ef1d9c536490d73fd2b7b"
+        },
+        {
+          "path": "apps/www/components/wallpaper.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4318eaf2d326dcaa18823adcfbe13dda80144e00"
+        },
+        {
+          "path": "apps/www/content/docs/components/accordion.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d8ca2ef11e70e971d9fd2eb4bb827051f4d93de1"
+        },
+        {
+          "path": "apps/www/content/docs/components/alert-dialog.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "44e212d46791f91547334be4eaa6c84772f5bcca"
+        },
+        {
+          "path": "apps/www/content/docs/components/autocomplete.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "99e8e4292a02e29250d5229e60f7bd3bde95c2e0"
+        },
+        {
+          "path": "apps/www/content/docs/components/avatar.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2b804d564dfa2f8acd482bbd8c4b001e44f2e400"
+        },
+        {
+          "path": "apps/www/content/docs/components/button.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "336499e9716b13dffc921afb33655e7373dc9c1e"
+        },
+        {
+          "path": "apps/www/content/docs/components/checkbox-group.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ee3f77fba0905273a456d03bb5e806c80dc3eeaa"
+        },
+        {
+          "path": "apps/www/content/docs/components/checkbox.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7e2de3f5e3a53848769e2c05b96558c6e043e841"
+        },
+        {
+          "path": "apps/www/content/docs/components/collapsible.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "25294bc432475c631d1637b0f199c2e6fa5eb0a4"
+        },
+        {
+          "path": "apps/www/content/docs/components/combobox.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "731b2ad0e7c99ba18af9c8199e1db30230d297b6"
+        },
+        {
+          "path": "apps/www/content/docs/components/context-menu.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "af3052b3cd60d119d5727c61911540596f1dda85"
+        },
+        {
+          "path": "apps/www/content/docs/components/dialog.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7120e4f0f8b985b197ab7b966dfb5c9f9b039d28"
+        },
+        {
+          "path": "apps/www/content/docs/components/drawer.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6c2c866f0b850cb219a37b9d18bb4b07e28fe338"
+        },
+        {
+          "path": "apps/www/content/docs/components/field.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "53f85c0d619377d0f2bc2c4a81681977213b3abc"
+        },
+        {
+          "path": "apps/www/content/docs/components/fieldset.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f1067e528a02e1ff153fb5ea7c3a484881e252bf"
+        },
+        {
+          "path": "apps/www/content/docs/components/form.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "54629ed64fe07be1507a9162a61190adf7dbeb76"
+        },
+        {
+          "path": "apps/www/content/docs/components/index.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f3552518cca9d9963efea5d2367eb6d045864e06"
+        },
+        {
+          "path": "apps/www/content/docs/components/input.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d9a25f89a344cd959f03200a8d3de1a55ea083cd"
+        },
+        {
+          "path": "apps/www/content/docs/components/menu.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4a49adcee9b5f6f3ecc0de98ec0bfa304ef93275"
+        },
+        {
+          "path": "apps/www/content/docs/components/menubar.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f0f378240e5d54a01bf7b8876920bcde7e01f14c"
+        },
+        {
+          "path": "apps/www/content/docs/components/meta.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "89811b4de9caf42474c3c2e3f88b3ada15153629"
+        },
+        {
+          "path": "apps/www/content/docs/components/meter.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "19208a587e44a29fd3710872a16025c6ff8c797d"
+        },
+        {
+          "path": "apps/www/content/docs/components/navigation-menu.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8c5017d3b26b19138348b3002b4e40a3c7681c81"
+        },
+        {
+          "path": "apps/www/content/docs/components/number-field.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "803db8b1e1afa1d37ce53265acf7af6092a5d3e9"
+        },
+        {
+          "path": "apps/www/content/docs/components/otp-field.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "29821407ceadbf3b190701d00cb55231a9230ce0"
+        },
+        {
+          "path": "apps/www/content/docs/components/popover.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "246ee764e230f020864dff2b6f3810e0b2f03a7b"
+        },
+        {
+          "path": "apps/www/content/docs/components/preview-card.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "75a5fe3aaba77ee349f1665aa64887af73c6eb09"
+        },
+        {
+          "path": "apps/www/content/docs/components/progress.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6b4248e468742c47d81b74d870c3a08bc2d2b4c7"
+        },
+        {
+          "path": "apps/www/content/docs/components/radio-group.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d247d525d06bc71097e0d0606d8cfbf11dbf66a1"
+        },
+        {
+          "path": "apps/www/content/docs/components/scroll-area.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b74edd4d6220dbbbe214226ef0d2aa8e2b0320a0"
+        },
+        {
+          "path": "apps/www/content/docs/components/select.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "292584f6df230b087bd3ef9a486cf3abd02b158b"
+        },
+        {
+          "path": "apps/www/content/docs/components/separator.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ba78944acc1633b22c6957a24ac189071cd5885e"
+        },
+        {
+          "path": "apps/www/content/docs/components/slider.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6c8e4b538994286badaf3ff805bc005c01a90ae6"
+        },
+        {
+          "path": "apps/www/content/docs/components/switch.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "97056ee4ace46527086b41e3a0ea8e9ea453f49d"
+        },
+        {
+          "path": "apps/www/content/docs/components/tab-bar.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "672e494a5003a41333f90f026d2c72a8b8b683e8"
+        },
+        {
+          "path": "apps/www/content/docs/components/tabs.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "60d76143e01c01e72d54562b351b4909cca29252"
+        },
+        {
+          "path": "apps/www/content/docs/components/toast.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d01b551657faae6ae20f134442b628f4d6e3ce6f"
+        },
+        {
+          "path": "apps/www/content/docs/components/toggle-group.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "450405f5790f4f88a0d39fad615d81068d146a47"
+        },
+        {
+          "path": "apps/www/content/docs/components/toggle.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7f0f103df57a1f34e140f01da685270a5f07c248"
+        },
+        {
+          "path": "apps/www/content/docs/components/toolbar.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "465b8301c104c36bcc1d19be83de85709d3783cf"
+        },
+        {
+          "path": "apps/www/content/docs/components/tooltip.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7c41b9b1c64f4a68989c12704112d8abe2950b2c"
+        },
+        {
+          "path": "apps/www/content/docs/handbook/glass.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "845fcf05ec4ed8aee77eea7d34f4553f8d57cdb5"
+        },
+        {
+          "path": "apps/www/content/docs/handbook/meta.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7ec840c9d07ad14b4d327649b7e628a52bcfa09a"
+        },
+        {
+          "path": "apps/www/content/docs/handbook/theming.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "68e14fb97d86745bec6d771f7ff97d52db83815e"
+        },
+        {
+          "path": "apps/www/content/docs/index.mdx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5ea55a404a68ff8c057902d5921e775dcdebc856"
+        },
+        {
+          "path": "apps/www/content/docs/meta.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "aa1c8ca385196840d93423c4a60dc02eff68dbb1"
+        },
+        {
+          "path": "apps/www/e2e/checks.spec.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f838fe05a20aa190cbf96c8d37ae8e7024b6c1fa"
+        },
+        {
+          "path": "apps/www/e2e/glass.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a4968a11c3f9fa4dd000748e481e1a671643f206"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "44b607c393ec6026aa2f4ca34d6cece4ded9d342"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/accordion-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3e872da07a00acb85b4d0790791ad67bf5b74281"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/alert-dialog-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "54af5877dff50974763b5b7af21cdd7838cf6610"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/autocomplete-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d46bb9805abb24bc11295586061591f555058514"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/avatar-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d4e7ae1ad08675171ae0c56e2a4095ad5986ad94"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/button-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3bb26001888eaf824c436469de1243aa2237c592"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/checkbox-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "810134a78c01cf7c6ea7fff7b30f271fbccb4ca7"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/checkbox-group-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8d17fd8985adc66f48bbc42071d8bc99b7167461"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/collapsible-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0774f418755ad1e84ee144f11fa2132c2c91811d"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/combobox-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "771b5c40e0ceffa4b60d499f39d84cb43c6f6eda"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/context-menu-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c0fc8495b2c547401716496bbb1ba1595441e981"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/dialog-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "22bf17ed25525a7b218f1103c5b05e757d242d25"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/dialog-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "26e5ae53c1698151aa854949e2fb9fa52e478b88"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/drawer-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "516486b86d9af190ea2bfc33ec605892bf103916"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/field-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "aece625b7a0da6352ea37c9de5b894fc0b9159be"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/fieldset-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0dc64ffd543ee89a8460652d25bacad83b4451a7"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/form-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b6130d3a9b093327a52e127e818146ec22223a60"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/handbook-flat-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d6436824c8ab370094791b6f004c944ded24ca05"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/home-aurora-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a2ba344638779dec7b751b20edd419774b379e3b"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/home-dragged-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7a2bc7c39aa26f2600cc748395891f1e40dd48fe"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/home-grid-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "94d8958997dcdc628370201ba20679719b52846a"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/input-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4622d5d90eb4f60af767e59db7cbe72d94e206fc"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/menu-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "79990c2ea9cdccbab9cc8c6e470f18478d725ad6"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/menu-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3743138b6a2456448db14da4d6ba832e7de5241b"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/menubar-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "56f871d948b0b94ed6218a485b1927e55f9c2eb2"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/menubar-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2e4061d110860b6c16a48127eeb84f1543855ca3"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/meter-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7eb3b9a29d86fd7bb15218522f67ccab0b3563dd"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/navigation-menu-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "25689834e79511f832e2176c751f4c5132a4cae2"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/number-field-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4b28df3a53b86a73e31d6d04e3dbaf9764ec78a8"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/otp-field-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "16db7e4bae1436bcb06d0029467e94dffd0863d2"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/popover-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5d6a5c4cdc48a87ff93a5a9d2f0691dc3042f56f"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/popover-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8fd54ef56193b6e386a912a73fb444096da2be55"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/preview-card-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8774e45b59a2e56302bba5c9ba64ea3f61fbfda1"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/progress-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0da26d98352cc1ec75e7bd6c57b88d70504213ce"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/radio-group-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "410d9c3c70433b8b657880234952c0063c3e0c3e"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/scroll-area-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cd375b1fde8378b5e07f1087a0a929990ed3f45b"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/scroll-area-hover-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d865bc35b6332913fee1054cb3e8d97bb7c2cf50"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/select-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ec3945290e0a7c17f97c34ff165be70d69fe04ac"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/select-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a2ab8b87b10452c4e5429ff974d7533479eb16d3"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/separator-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "77fbb0dd080037f77a1b79cabb9948e02127a369"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/slider-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2cf109bd7278c09e9849a50ac23ec1d256fd3a75"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/switch-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b324f8b7ccf91f66b94f54762daaf58ee3c39564"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/tab-bar-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0a1afa8cb6f3785e10701eaccfa90eabf433ed83"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/tabs-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "354a5fee455f21fc8278daf8692a7ff924decac8"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/tabs-moved-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3f8fb7677cf40d0007695c0882fe2885c8c33d2e"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/toast-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fe57ff1a146bcee49cdb5c0aa0846ec94763899f"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/toast-column-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "981079446e9eb15d69024a9e58a084a324299ecc"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/toggle-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6d55e0c3cf9662f70c9e69536c8247d2e00f6314"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/toggle-group-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2f40d0c03809020912511415717ae95f78a53ca2"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/toolbar-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0a69a656b6ccf0dc48e18b79e39e49f023fbdcfe"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/tooltip-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "baa75dada1ed815a3af91c6ba33a611729dbbd09"
+        },
+        {
+          "path": "apps/www/e2e/visual.spec.ts-snapshots/tooltip-open-chromium-darwin.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "22fe2d76a2531e03d768b60ce08d8d0861b553ae"
+        },
+        {
+          "path": "apps/www/lib/analytics.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "95779a40f1d2755d4a1341dd339f5c979481cabf"
+        },
+        {
+          "path": "apps/www/lib/cn.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "88907127f2a4698e9b574ca2393da60660610b60"
+        },
+        {
+          "path": "apps/www/lib/color.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "55acbb52b2510b3a13f0eca722472699576aad23"
+        },
+        {
+          "path": "apps/www/lib/github.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5878101c4e76c5d67437873875d6a20d1d93e878"
+        },
+        {
+          "path": "apps/www/lib/layout.shared.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bf6e131fcc6c708a96ab9ca9e5b8561265a092ab"
+        },
+        {
+          "path": "apps/www/lib/lens.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5bdffa9671499241d53d4c95f84fa52e4dbbf3fa"
+        },
+        {
+          "path": "apps/www/lib/partners.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c9b93e65a00ddcaebf92847a973088503525890e"
+        },
+        {
+          "path": "apps/www/lib/shared.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "115e8fd7f550cbffb57d9c5d3ffd1ac7fc5ceffa"
+        },
+        {
+          "path": "apps/www/lib/source.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "943e19b932efb855d04d3b403f9d9de42b0b60ce"
+        },
+        {
+          "path": "apps/www/lib/templates.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7ef49718867d43e95e5c0defcc0fd4b24727ca23"
+        },
+        {
+          "path": "apps/www/lib/theme.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c14de26c0e29e60b073d5fe4a803b4b1c21b3165"
+        },
+        {
+          "path": "apps/www/lib/utils.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "65b80835876f8311025d3471721c0030cb718ea7"
+        },
+        {
+          "path": "apps/www/lib/whats-new.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "39883d7450055c315c168e3124df4f7551b39626"
+        },
+        {
+          "path": "apps/www/next-env.d.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a419cbe4e3a5e8d4b481b851dbf4ac767de069e6"
+        },
+        {
+          "path": "apps/www/next.config.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "457dcf29d20b23969c6b6daac0100b66a2d7fde2"
+        },
+        {
+          "path": "apps/www/package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5a82d1bea2223e91b2b80132e3e8d7795e502010"
+        },
+        {
+          "path": "apps/www/playwright.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "96f463bc90a4007561ed25103cda1931d3badad7"
+        },
+        {
+          "path": "apps/www/postcss.config.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "297374d80baa3b6081a566876859cf746a8b3669"
+        },
+        {
+          "path": "apps/www/proxy.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ad2a47d16c90e3536205be9179b77b90ca89eb39"
+        },
+        {
+          "path": "apps/www/public/backdrops/dark.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "72e557c830bb485055f953405f19678c1d80a6c2"
+        },
+        {
+          "path": "apps/www/public/backdrops/light.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fb4036ddfb98012239188ae17f518ba4c0ed4213"
+        },
+        {
+          "path": "apps/www/public/home/are-you-experienced.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d9da758a52fc34a471de321b56ed42816ab869b5"
+        },
+        {
+          "path": "apps/www/public/partners/mobbin/loop-dark.mp4",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c281b71d624ec37824769cc2e28402f73e75c895"
+        },
+        {
+          "path": "apps/www/public/partners/mobbin/loop-dark.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "21f69a594d3f5974836eccb042ca2b9a37931a11"
+        },
+        {
+          "path": "apps/www/public/partners/mobbin/loop-light.mp4",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2c071ea83f127a59f35160fa17a785bce01ac295"
+        },
+        {
+          "path": "apps/www/public/partners/mobbin/loop-light.webp",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8a7c4b8d6aaccb237dc2ba445b7dcbfe1859bf6d"
+        },
+        {
+          "path": "apps/www/registry.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c86075f3b590b51a61cb3e3ea9c36eb90fc4cda8"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/library-panel.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "60747774da1917b0b267a5c75b42db57ac52531d"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/media-player.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5a6a84d2e3a3844dfefe07c8c83a508e90fbcb45"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/now-playing.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9d3d3d7fdcdf1ee0e513950ce5be98c32369cd9c"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/on-panel.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f4475dfa23601417d8484db2de194b3a107816ef"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/player-backdrop.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "475bbcb8ab13d23aeb5a2767b4f0a7a90dd5639b"
+        },
+        {
+          "path": "apps/www/registry/liqui/components/media-player/transport-bar.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6608980360dae16871bac3e101565dbf4f210938"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/accordion-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ff2d0a9403110d5977e9991325ec4b99b5357a20"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/alert-dialog-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6c0744948570b47c14eaaf50340d981139bfdf65"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/autocomplete-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7a5260eec7cf3b8a4398955c69fb614541a71744"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/avatar-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2ce29f81fc9f00bc451213f37bd3a53e05036cd8"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/avatar-sizes.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "66f6a53e68675a5724845a89ed151def86bfade7"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/button-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "23fe76bc61b17cf731cc6a0151771e3d47631e5d"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/button-disabled.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8edaf1930904d8f688172c5261ae849d7b8f50db"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/button-glass-dial.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "beebfcb284156c2b4d3c4f4d90a6c04c3ae9c249"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/button-variants.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bc56ac76c4a988327a393fd7cc85ebf561568dda"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/checkbox-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "49eb7e5bc28556a10e6d62021562e320a7b830ec"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/checkbox-group-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "299776c34174fca82105188ecd64bca301be9b00"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/checkbox-group-parent.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8568e0f4b2c6070cfb0eb3db19815d14cd8ad99b"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/collapsible-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "52cfcb8bbd666516ec1b4cca8ab27c7f4d44c471"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/collapsible-search.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b4451d7897a646a6012d776041823d8188a74651"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/combobox-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ba3c687eab95dde083a0c4fc3b8f4c467e55d820"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/combobox-multiple.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2698e0c8468a27792e268cbb75a44405c2d58c02"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/context-menu-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a29ff8bdef15ea07bcde9e42a25a7c24b3e32b3e"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/dialog-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b103f73358cdeaa1f170192fb8dc7bce1ab0c9ce"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/drawer-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e884f4c0e1c6ba42d7579526bcf8e60dc2d35dc6"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/drawer-side.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5de6bb4bf05ffc1719c2595e0e808dfec1c527d0"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/field-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4b4e30a9636103332eaae7fccdd78b78be4591b0"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/field-validation.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "12179147c2e72c48a0891b093aedda581118c011"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/fieldset-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "df878a8002e44fd058a50475691e6a70e8985f00"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/form-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "70fca769bf85eed8ba7240b924df02a903c1d7c5"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/input-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "abd269a456de358e0b5bb18ca8456e2de3cfeeee"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/input-slots.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "785625ec9c4656996b6cc1b9f4269edcff2ade97"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/menu-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c359d008e8bb59ec1d8e917b6beb9b043847c5f0"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/menu-filter.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "444fa65c172ded16679d583b1f178ec691413819"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/menubar-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "efa2b2d4d249db7dc65f04a2136140f098b7012b"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/meter-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bae8a261bb7baf618abf86c623a22191ed01b0eb"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/meter-thresholds.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "babb7220bea236d953234fe29cd68e1247bd2897"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/navigation-menu-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8af5b82e6fdcf9d09ae1fe51310f837c92b8c22a"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/number-field-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4c98c3c26ed9e9bb72b0dfeb91eaf2a8a4b46bb5"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/number-field-format.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0cd0a5cb05ee1c3b8c958ff4b3f265a4f820c0ff"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/otp-field-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6e215b64a001e5a5da14382cbe6fbbdf65434567"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/otp-field-grouped.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0218a4a8d6913b18c27eef46c9d4cabce022a6cb"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/popover-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4465ffe9bb7b3233b7743d7fa852ccd02abc4282"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/preview-card-delay.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a5638a90bf43401ef8a3b68266eb53ee28a9e49c"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/preview-card-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "642780b9d83421f19a381bf7d5aafd516ca58c41"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/progress-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b06def6cbe332c1ac0202305136dcf62d4ca04a5"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/progress-indeterminate.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3d8b64f03971bc44d36c0c0aa85c2d82a9893ee7"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/radio-group-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1b43ddc630a8d38a9dbba06bcd00de188cedf1e9"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/scroll-area-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "952d7fca1dcc8963cb8213dec5950d314dd0a621"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/scroll-area-on-panel.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "60962db766a7cecda79651ae5bb48eec2848071f"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/select-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e57dedd7d7cc05a1d13655966d5b1bd4f189674d"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/separator-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "926ebb764258493f4c663a864d7a3a47aec337cf"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/separator-vertical.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bb9bf27196c565044564cce860db681ec61acca8"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/slider-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "860cb9ad3ff18dd72a5e67229fae98cea8dbf0e5"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/slider-range.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c1723f1645dcf71d60a964d5d5bb5b93a73a8c2c"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/switch-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f8bfd7c2ce1d1bd9fccf543b70e54e26dca1ae7b"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/tab-bar-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "73681088aae7a01219fbab48abf585b6d0699efe"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/tabs-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "180cee1ea4763401e2a47a6edaef59915ba3a484"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/tabs-vertical.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "86c100f58ca00003678d9d018486c3463a531aef"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toast-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f37276f3321107c034fb7d0a38a488dcfe9db853"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toggle-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fa39be1b1953526d3d4402d5084c9a84a968c62e"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toggle-group-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b9fd8e6650a7b9b53a45656ed5c94a50970d9015"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toggle-group-multiple.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e49d0b896325ae457ffb4bf223646dc335cced43"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toolbar-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "bb8af3716f8899c11484e1c88072084c9e3f551b"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/toolbar-vertical.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5e1042367248d7751246de0a45b74bd014aea300"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/tooltip-demo.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "722c14e6641373bfa2880bb4e2cfc0417c984054"
+        },
+        {
+          "path": "apps/www/registry/liqui/examples/tooltip-sides.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "08176e5df55f0d7c5d009aeb619b586a6c7fd044"
+        },
+        {
+          "path": "apps/www/registry/liqui/lib/lens.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a7ca98a94df340915f90c66d6e434c0a4b82bf9a"
+        },
+        {
+          "path": "apps/www/registry/liqui/lib/media-player-data.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ce5f7be64110fde95ef50786a944738fc2a1d72f"
+        },
+        {
+          "path": "apps/www/registry/liqui/lib/utils.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2819a830d242f11fda91c4e8951794ab815cec77"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/accordion.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "16009e48f5a9b90e0ab4370c40233eb9f815635d"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/alert-dialog.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "aefca20e342df77ae1d48c75c60bd4ce9bfe30db"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/autocomplete.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a66864dca047784417e494040d82683a50dd84b7"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/avatar.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2481f9fed5ee6b672736d78a3ad2a7fd18966c46"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/button.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d13cccc6e8925c9d96935f09c6d54c0fd4e32602"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/checkbox-group.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "10e6dde38e796d26c16782074fb8de7ea32a805c"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/checkbox.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2c2ce35ea010b764cd4db5315e9df9a54ef85806"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/collapsible.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7631d60190075e451b28d7756289f7cc16f723b6"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/combobox.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fe89eea0a3aec8f0fa015a455ada5968a88e30a0"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/context-menu.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1cf92a6b2207b5848ff312d6401f596c494a16fe"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/dialog.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "79b1164d2bf54a0eacc81cee6c9c2fc9667a06da"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/drawer.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7abc2d69227729cfd686d5f297954d1536d1e2ac"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/field.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8f8cc39b573b4967536dbc624abccc28feb127ae"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/fieldset.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8c42e652d499b353e1a94ac3acbcf5f093a751a0"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/form.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b5fd15a55301b04c2dcfa8f1d4c665940d71c13b"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/input.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9b2321488cf081aa6ce926a6a243e92797376be8"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/menu.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a83013cb505e48b864c6c828224d586923ac5906"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/menubar.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fd0fd6da55fb4e1945e7e5fa73413268522f3784"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/meter.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d463f7db0cbcd25ecf7f42da1c9ebaf57baa0f41"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/navigation-menu.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "17e6efd0ced4e4ce2c8fd60d25407515594cf1dd"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/number-field.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7c327a3275dc3f1063d71a482da4cbb7802509e5"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/otp-field.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4d6ad7a71366803d0795444fc0646fe29c9707c7"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/popover.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "caac9e555e3c3964ca20b217762f7ce8e48aacec"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/preview-card.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6b64963febfb69348fcf02ab7a3c8696d3ff803c"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/progress.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9d3eb2402782c696587630eb0cd8a77c177ec277"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/radio-group.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "79e0985653c203c5767459bb3235be0d16b87f6d"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/scroll-area.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ad20f41154bd9894aec0e8c024c5fdf50c46db51"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/select.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ee9d615b00aaa64e3717631efb495b73440f713a"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/separator.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e76b641b84eca64257ce7583ca75f675cba4f16d"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/slider.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "368e3118c18e41faf3af1d38f73e2c91f39327c3"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/switch.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "07663fb9fa7b3ccd384e993ed9a23a78d0c8aec0"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/tab-bar.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "7581d2d98c304747039acbd8ccca726129f2823a"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/tabs.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "343a9df054ebfacc45bc59ad39bcbd6aebd99bcb"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/toast.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5853c4c625f223679a504ceabc02765cbb83c644"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/toggle-group.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "eaa117fd9228c25a33b23772b2099fd567ee2ca0"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/toggle.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8f5da597f7ac0de8459c05ad839b027a93d14696"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/toolbar.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a0c700d26f1b656b15e8f17832400ddf776e6bd1"
+        },
+        {
+          "path": "apps/www/registry/liqui/ui/tooltip.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d6d5966ddf56c52aa9bc73bdc20d34da641f963c"
+        },
+        {
+          "path": "apps/www/scripts/build-registry.mts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c01f54a4ae8329955539096bcee0ace7acc09e8e"
+        },
+        {
+          "path": "apps/www/tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "67086f3f12e8ac929d5d76e085404efe6b826d82"
+        },
+        {
+          "path": "apps/www/vercel.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5dbb1efa3d0e5307018fee0053410356fbb06379"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d9c6e891e4e376ae881c7635c11d2f077ea653c7"
+        },
+        {
+          "path": "packages/glass/CHANGELOG.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0396805df5675138a2dfa8ff4620894ec07a697e"
+        },
+        {
+          "path": "packages/glass/LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2ac89df810fe6a5aefb14e79ae5949972cfb6ce9"
+        },
+        {
+          "path": "packages/glass/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c322e4341981f0577592a71ecbd55fd571974abd"
+        },
+        {
+          "path": "packages/glass/package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d08e2b3ab1667477629c8222d8b5dfa3d327c4d9"
+        },
+        {
+          "path": "packages/glass/src/LiquiGlass.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "03062617150bdbee12f42c09d452188e5da03ab3"
+        },
+        {
+          "path": "packages/glass/src/backdrop.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e0fa399ec7f4c25f93b35b7c107f66d71217f6cc"
+        },
+        {
+          "path": "packages/glass/src/filterRegistry.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "67f69ec7de21ab10cbbcdcd9a82e2812a6eabd9a"
+        },
+        {
+          "path": "packages/glass/src/glass.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "605ca08038b5eef74a25e184b2371d5bf57a8b80"
+        },
+        {
+          "path": "packages/glass/src/index.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "09b22f2984a25e0ee29181f185a5d6f9d51edd10"
+        },
+        {
+          "path": "packages/glass/src/theme.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "491bfc4aef6f4c99e2a920a6879497dea8bed44b"
+        },
+        {
+          "path": "packages/glass/src/tokens.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "818e93e6d408c2ceaffd1895d1d5a0dc07148c93"
+        },
+        {
+          "path": "packages/glass/tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3f64d29d6e9cba46912478fdee552c599927acfc"
+        },
+        {
+          "path": "packages/glass/tsdown.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b559fb59cac10a16d57957a12374be80a67eb864"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "53411c9066873e58232fe80f6457c6e28568f667"
+        },
+        {
+          "path": "pnpm-workspace.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "32c2173a62a3479a0ebf426e352a97d336ca3228"
+        },
+        {
+          "path": "tsconfig.base.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ed8fe171cf4e1d64d9953467e63ba47a9add1e26"
+        },
+        {
+          "path": "turbo.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "06f1c53685bd96b0f5294b21214b86a93d1b9a9a"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "packages/glass/src/index.ts",
+          "anchor": "export { LiquiBackdrop",
+          "line": 11,
+          "blob": "09b22f2984a25e0ee29181f185a5d6f9d51edd10"
+        },
+        {
+          "path": "packages/glass/src/backdrop.tsx",
+          "anchor": "Two surfaces are left on frost",
+          "line": 19,
+          "blob": "e0fa399ec7f4c25f93b35b7c107f66d71217f6cc"
+        },
+        {
+          "path": "packages/glass/src/backdrop.tsx",
+          "anchor": "export const NestedGlassContext",
+          "line": 48,
+          "blob": "e0fa399ec7f4c25f93b35b7c107f66d71217f6cc"
+        },
+        {
+          "path": "packages/glass/src/LiquiGlass.tsx",
+          "anchor": "Nested glass in a backdrop would copy the backdrop",
+          "line": 976,
+          "blob": "03062617150bdbee12f42c09d452188e5da03ab3"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
     }
   ]
 }

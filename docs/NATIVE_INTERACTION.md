@@ -42,3 +42,11 @@ The unmodified strict verifier also passes all seven cases and 36
 observations on this retest. Prior intermittent face scalar changes
 remain valid negative evidence; they are not waived. See
 evidence/qualification/button-presentation for the full receipt.
+
+Additional static Regular capsule material probes are retained in
+evidence/qualification/adaptive-offgrid and adaptive-geometry.
+The 79 off-grid controls reject simple nearest-1/32 rounding and
+also reject unrestricted double rounding through 1/64. The 25
+geometry controls constrain the activation boundary at realized
+short dimensions 64 and 64.5 points. The default runtime and the
+explicit finite lattice selector are unchanged by these observations.
