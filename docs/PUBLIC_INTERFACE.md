@@ -53,3 +53,11 @@ constructors reproduce 2,400 native CPU words across four process traces.
 All 27 retained adaptive half-row bindings match. Native scalar
 selection and the backdrop feedback mechanism are still not established
 for the entire public state space.
+
+The independently importable `./native-affine` entry point exports
+`nativeAffineMatrix(white, black, saturation)`, returning the unfilled
+20-lane resolved affine matrix. The main constructor uses the same
+sparse operator before premultiplied fill composition. Its bounded
+input contract is unchanged. This is a CPU subcomponent, not a native
+automatic material selector. The exact generic-constructor comparison
+is retained in the automated sparse-affine test.

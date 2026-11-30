@@ -9,9 +9,9 @@ export async function buildBrowser(output=resolve(root,"dist")){
  output=resolve(output);await mkdir(output,{recursive:true});
  const assets=(await readdir(join(root,"web"))).filter(f=>f.endsWith(".wgsl"));
  const existing=await readdir(output);
- const generatedName=f=>["index.mjs","reference.mjs","webgpu.mjs","distribution-report.json",...assets].includes(f)||/^chunk-[A-Z0-9]+\.mjs$/.test(f);
+ const generatedName=f=>["index.mjs","reference.mjs","webgpu.mjs","native-affine.mjs","distribution-report.json",...assets].includes(f)||/^chunk-[A-Z0-9]+\.mjs$/.test(f);
  if(existing.some(f=>!generatedName(f)))throw Error("Output contains non-distribution files; choose a clean directory");
- const entryPoints={index:join(root,"web/index.mjs"),reference:join(root,"web/reference.mjs"),webgpu:join(root,"web/gpu-evaluator.mjs")};
+ const entryPoints={index:join(root,"web/index.mjs"),reference:join(root,"web/reference.mjs"),webgpu:join(root,"web/gpu-evaluator.mjs"),"native-affine":join(root,"web/native-affine.mjs")};
  const result=await build({entryPoints,outdir:output,bundle:true,splitting:true,format:"esm",platform:"browser",target:"es2022",minify:true,legalComments:"inline",outExtension:{".js":".mjs"},entryNames:"[name]",chunkNames:"chunk-[hash]",metafile:true,logLevel:"silent"});
  for(const f of assets){await copyFile(join(root,"web",f),join(output,f));assert.deepEqual(await readFile(join(root,"web",f)),await readFile(join(output,f)),f);}
  const live=new Set([...Object.keys(result.metafile.outputs).map(f=>f.split("/").at(-1)),...assets,"distribution-report.json"]);

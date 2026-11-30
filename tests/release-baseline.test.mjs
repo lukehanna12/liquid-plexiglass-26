@@ -16,7 +16,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   if(!e.name.endsWith(".test.mjs"))actual.push(dir+"/"+e.name);
  }
  actual.push("Cargo.toml","Cargo.lock");
- assert.deepEqual(actual.sort(),record.runtime.map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
  for(const r of record.runtime){
@@ -74,6 +74,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   assert.equal(perf.rows.length,2);
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
+ for(const r of record.addedRuntime??[]){const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
 });
 test("known non-native decisions are bound to pinned source and named anchors",async()=>{

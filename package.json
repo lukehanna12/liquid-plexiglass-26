@@ -6,7 +6,8 @@
   "exports": {
     ".": "./web/index.mjs",
     "./reference": "./web/reference.mjs",
-    "./webgpu": "./web/gpu-evaluator.mjs"
+    "./webgpu": "./web/gpu-evaluator.mjs",
+    "./native-affine": "./web/native-affine.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -14,7 +14,7 @@ try{
  const pack=Array.isArray(packed)?packed[0]:(packed.filename?packed:packed["@dofinances/liquid-plexiglass-26"]);
  assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
- for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/index.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/index.mjs","web/native-affine.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
  const consumer=join(temp,"consumer");mkdirSync(consumer);
  writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
@@ -27,6 +27,8 @@ import assert from "node:assert/strict";
 import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference} from "@dofinances/liquid-plexiglass-26";
 import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
 import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
+import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine";
+assert.equal(nativeAffineMatrix(.75,.25,1).length,20);
 import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
 const source=new ContinuousScene(1,1,[.2,.4,.6,1]);
 const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,shape:"capsule"});
@@ -44,5 +46,5 @@ try{
 }finally{await server.close();}
 `;
  writeFileSync(join(consumer,"smoke.mjs"),smoke);exec(process.execPath,["smoke.mjs"],consumer);
- console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:3,installedConsumer:"passed",shaderServing:"passed"}));
+ console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:4,installedConsumer:"passed",shaderServing:"passed"}));
 }finally{rmSync(temp,{recursive:true,force:true});}

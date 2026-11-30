@@ -17,7 +17,12 @@ export function extendWeb(source){
  source=replace(source,'blurContext:context,projection});','blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});');
  source=replace(source,' const rows=m.faceRows??resolveClearFace(glass.scheme);',' const rows=surface.nativeFaceBinding===undefined?m.faceRows??resolveClearFace(glass.scheme):decodeFaceHalfRows(surface.nativeFaceBinding);');
  source=replace(source,'  faceScope:m.faceScope??','  faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??');
- return replace(source,"export const TARGET=",readFileSync(new URL("native-face-matrix-web.txt",import.meta.url),"utf8")+"\nexport const TARGET=");
+ const constructor=readFileSync(new URL("native-face-matrix-web.txt",import.meta.url),"utf8");
+ const sparse=replace(constructor,constructor.slice(constructor.indexOf("function faceFloat("),constructor.indexOf("function faceHalfWord(")),"");
+ const optimized=replace(sparse,sparse.slice(sparse.indexOf(" const fill=premultipliedFill.map"),sparse.indexOf(" for(let i=0;i<3;i++)matrix")),` const fill=premultipliedFill.map(faceF32),scale=faceF32(1-fill[3]);
+ const matrix=nativeAffineMatrix(white,black,saturation).map(x=>faceF32(x*scale));
+`);
+ return replace(source,"export const TARGET=",'import {nativeAffineMatrix} from "./native-affine.mjs";\nexport {nativeAffineMatrix};\n'+optimized+"\nexport const TARGET=");
 }
 export function extendRust(source){
  source=replace(source,"impl Glass {",readFileSync(new URL("native-face-matrix-rust.txt",import.meta.url),"utf8")+"\nimpl Glass {");

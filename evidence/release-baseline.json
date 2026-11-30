@@ -247,10 +247,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 117,
+      "line": 92,
       "anchor": "export function glassEffect",
       "scope": "Ordinary rounded-rectangle default, browser keys and host-resolved paths are portable APIs; native-default counterpart is separate.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -271,10 +271,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 150,
+      "line": 125,
       "anchor": "export function material",
       "scope": "Continuous diamond pitch, default blur operands, face interpolation and presentation selection are not identified native producers.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -343,34 +343,34 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 285,
+      "line": 260,
       "anchor": "Explicit host mapping",
       "scope": "Supplied native operands and host capture mapping; final coverage quadrature is not native fwidth emulation.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 237,
+      "line": 212,
       "anchor": "glassEffectID",
       "scope": "Portable namespace, identity and grouping keys are not a native view lifecycle.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 239,
+      "line": 214,
       "anchor": "glassEffectTransition",
       "scope": "Matched control interpolation and materialize/identity transitions are portable; native timing and topology not established.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 256,
+      "line": 231,
       "anchor": "glassButtonStyle",
       "scope": "Portable prominent tint and optical interaction; measured native settled button state is separate.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -383,26 +383,26 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 262,
+      "line": 237,
       "anchor": "Smooth minimum",
       "scope": "Smooth minimum and grouping policy are not native merger laws.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 315,
+      "line": 290,
       "anchor": "Portable source-over",
       "scope": "Group order, source-over composition and final subsample integration are portable.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 145,
+      "line": 120,
       "anchor": "glassEffectView",
       "scope": "Host descriptor, not AppKit lifecycle, content layout, accessibility or event dispatch.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -639,10 +639,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 125,
+      "line": 100,
       "anchor": "Explicit host-supplied half rows, not a recovered automatic adaptive producer.",
       "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -655,10 +655,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 30,
+      "line": 32,
       "anchor": "Target-observed QuartzCore affine YCC constructor.",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -667,6 +667,14 @@
       "anchor": "Target-observed native YCC affine matrix constructor",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
       "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-affine.mjs",
+      "line": 2,
+      "anchor": "Resolved inputs only; adaptive selection is not inferred.",
+      "scope": "Portable sparse evaluation and binary32 FMA emulation; no claim of unrestricted native selection, timing or final compositor fidelity.",
+      "gitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -699,17 +707,18 @@
       "path": "web/index.mjs",
       "baselineGitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
       "baselineSource": "benchmarks/baselines/pre-native-face-index.mjs",
-      "gitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3",
+      "gitBlob": "7d935a2363240e22dd8a5d28e2dec8dcc4b21b02",
       "transform": "extendWeb",
-      "scope": "Additive explicit native face binding and resolved-parameter CPU constructor. Original default optical route preserved. Automatic selection and feedback not inferred.",
-      "appleEvidence": "evidence/optimization/native-face-constructor/native-face-default-apple.json",
-      "softwareEvidence": "evidence/optimization/native-face-constructor/native-face-default-swiftshader.json",
+      "scope": "Additive explicit constructor with exact sparse affine specialization. Default optical equations unchanged.",
+      "appleEvidence": "evidence/optimization/sparse-affine/native-face-default-apple.json",
+      "softwareEvidence": "evidence/optimization/sparse-affine/native-face-default-swiftshader.json",
       "bindingEvidence": [
-        "evidence/optimization/native-face-binding/native-face-binding-apple.json",
-        "evidence/optimization/native-face-binding/native-face-binding-swiftshader.json"
+        "evidence/optimization/sparse-affine/native-face-binding-apple.json",
+        "evidence/optimization/sparse-affine/native-face-binding-swiftshader.json"
       ],
       "priorExtensionGitBlob": "a57001643ee56d8274613358f636457cb53338c1",
-      "matrixEvidence": "evidence/qualification/native-matrix/receipt.json"
+      "matrixEvidence": "evidence/qualification/native-matrix/receipt.json",
+      "priorConstructorGitBlob": "dc775a24174e858502bbd680bcb2928b96c79ed3"
     },
     {
       "path": "rust/public.rs",
@@ -726,6 +735,14 @@
       ],
       "priorExtensionGitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "matrixEvidence": "evidence/qualification/native-matrix/receipt.json"
+    }
+  ],
+  "addedRuntime": [
+    {
+      "path": "web/native-affine.mjs",
+      "gitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
+      "reviewedSource": "benchmarks/native-affine-reviewed.mjs",
+      "scope": "Sparse resolved affine constructor, separately importable; 2,145,200 exact previous-constructor lane comparisons and 107,260 identical bindings."
     }
   ]
 }

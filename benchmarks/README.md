@@ -129,3 +129,23 @@ control are retained in evidence/comparisons/apple-m2-native-matrix-peer.json.
 LP26 also validates operands and encodes half rows; the measured API
 path is slower and larger and the cold import-plus-call latency is
 higher. No full material or release superiority is inferred.
+
+### Matched unfilled affine operator
+
+The separate native-affine entry avoids loading the renderer and avoids
+the unrelated fill and half-packing work when only the unfilled matrix
+is requested. The sparse arithmetic preserves the original per-lane
+FMA order, including row-specific bias order. The deterministic
+regression covers 107,260 input sets, 2,145,200 float32 lanes and every
+packed binding, with signed zeros and subnormals included.
+
+The matched pinned-peer control is reproduced using
+`LP_AFFINE=1 node scripts/native-matrix-peer.mjs /path/to/pinned/peer`.
+The retained receipt has 60 independent native calls (two distinct
+input triples), 1,200 words, 12 interleaved warmed timing batches and
+12 cold module import-plus-call samples per implementation. LP26
+matches all native words, compared with 240 mismatches for the peer;
+median operator latency is 0.2822 versus 4.2352 microseconds, median
+import-plus-call is 0.4579 versus 0.5037 milliseconds, and isolated
+minified bytes are 1,154 versus 1,260. The narrow result is not a
+complete material-stage, browser startup or full distribution ranking.
