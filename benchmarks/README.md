@@ -189,3 +189,17 @@ to 127.99 ns and 297.17 to 271.81 ns, respectively. Run
 `node --test tests/native-half-align-specialization.test.mjs`
 and `node scripts/half-align-performance.mjs`. No peer GPU
 performance or full sampling-stage qualification is inferred.
+
+### Standard binary16 rounding fast path
+
+Feature detection selects Math.f16round where available and retains
+the original arithmetic on older engines. Every finite positive half
+value, every adjacent rounding midpoint and its immediately adjacent
+binary64 inputs, with both signs, match the original (253,952 controls
+per path). The full finite texture controls reproduce 32,512 output
+words exactly. On Node 24.20 / Apple M2 the isolated rounding median
+is 60.74 to 23.87 ns. BGRA8 downsampling at 128x64 and 127x65 improves
+from 24.05 to 9.22 ms and 25.95 to 9.84 ms. Half-texture downsampling
+improves from 37.12 to 25.43 ms and 38.71 to 26.23 ms. Run
+`node scripts/half-round-performance.mjs` on a supporting platform.
+These are CPU compatibility-path results, not full GPU frame timings.

@@ -716,6 +716,14 @@
       "scope": "Portable finite CPU sampler arithmetic, exact sparse transformation; no new general G14G semantics, automatic source selection or display equivalence claim.",
       "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-field.mjs",
+      "line": 87,
+      "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
+      "scope": "Portable standards-based CPU half rounding, exhaustive boundary controls and original fallback. Not a claim about native GPU execution or full optical equivalence.",
+      "gitBlob": "c354bab85cfbb100f06ccf2d4a2c00f3af1dba4a",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -807,6 +815,15 @@
       "transform": "specializeHalfAlign",
       "performanceEvidence": "evidence/optimization/half-align/receipt.json",
       "scope": "Exact scalar alignment and ordered truncation of finite half sampler words without temporary lane arrays."
+    },
+    {
+      "path": "web/native-field.mjs",
+      "baselineGitBlob": "dd5b96f4ba6ead85dfebc9ac8b35198af93829b5",
+      "baselineSource": "benchmarks/baselines/pre-half-round.mjs",
+      "gitBlob": "c354bab85cfbb100f06ccf2d4a2c00f3af1dba4a",
+      "transform": "specializeHalfRound",
+      "performanceEvidence": "evidence/optimization/half-round/receipt.json",
+      "scope": "Feature-detected standard binary16 rounding with unchanged portable fallback; no optical equation changes."
     }
   ],
   "addedRuntime": [

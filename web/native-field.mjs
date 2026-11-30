@@ -84,8 +84,11 @@ export function mode5Field(x,y,width,height,radii,{normalBlend=0,normalMatrix=[1
  return {...best,gradient:ties===1?best.gradient:null,ties,opticalNormal:postNormal(best.opticalNormal,x,y,width,height,normalBlend,normalMatrix)};
 }
 // IEEE binary16 round-to-nearest-even for finite JS numbers; no claim about native fast-math/FTZ.
+// Standard binary16 rounding when available; original arithmetic fallback.
+const platformHalf=typeof Math.f16round==="function"?Math.f16round:null;
 export function half(x){
  if(!Number.isFinite(x)||x===0)return x;
+ if(platformHalf)return platformHalf(x);
  const s=Math.sign(x),a=Math.abs(x);if(a>=65520)return s*Infinity;
  const step=2**(Math.max(-14,Math.floor(Math.log2(a)))-10),q=a/step,k=Math.floor(q),f=q-k;
  return s*(k+(f>.5||(f===.5&&k%2===1)?1:0))*step;
