@@ -46,6 +46,11 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
     assert.equal(e.originalNs.length,12);assert.equal(e.sparseNs.length,12);
     assert.ok(e.sparseMedianNs<e.originalMedianNs);
    }
+   const notification=JSON.parse(await read(change.notificationEvidence));assert.equal(notification.runs.length,8);
+   assert.equal(notification.runs.reduce((n,r)=>n+r.rows.filter(x=>x.site==="delegate").length,0),23);
+   const notificationDefaults=await Promise.all(change.notificationDefaultEvidence.map(async p=>JSON.parse(await read(p))));
+   assert.deepEqual(notificationDefaults.map(e=>e.native),[true,false]);
+   for(const e of notificationDefaults){assert.equal(e.float32Words,23232);assert.equal(e.rgba8Bytes,884736);assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);}
    const lattice=JSON.parse(await read(change.latticeEvidence));assert.equal(lattice.observations.length,156);
    const latticeDefaults=await Promise.all(change.latticeDefaultEvidence.map(async p=>JSON.parse(await read(p))));
    assert.deepEqual(latticeDefaults.map(e=>e.native),[true,false]);

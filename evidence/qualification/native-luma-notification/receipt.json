@@ -1,0 +1,1211 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned-window delegate notifications and native descriptor observations. QuartzCore quantizer instruction bytes and callback constants read from mapped target. No in-process GPU reduction execution observed. No timing inference from debugger stops.",
+  "sourceSHA256": {
+    "trace.py": "ee3aa41be5eb568ea3f2c748a22cd49b97823cba8ff6aa712f876b1a8b6afa6e",
+    "disasm.py": "5e2a0adf325d39dda491ae8f1938ce288d031f8e8c9416c1422d6f49f35c5d15",
+    "Probe.swift": "e6f6a0f062f5d4e11d585dc650cd2301f5cf78af5526f29ac05883262cda07d7",
+    "join.py": "4a6b42d883df2cffa80cbc8f609a6aed551ed5f1fcdaf0b4483ae26ca6916755"
+  },
+  "runs": [
+    {
+      "case": "gray1",
+      "scheme": "light",
+      "rgb": [
+        0.3203125,
+        0.3203125,
+        0.3203125
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000a03e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc4ab483fec51783f0000803f0000803f0000803f0000803f0921843e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f97bc413fec51783f0000803f0000803f0000803f0000803f36108b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f65ce333fec51783f0000803f0000803f0000803f0000803f68fe983e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9586133fec51783f0000803f0000803f0000803f0000803f3846b93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f769bfd3eec51783f0000803f0000803f0000803f0000803f12ffcd3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb03bd03eec51783f0000803f0000803f0000803f0000803ff6aee43e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0bad7b3edc84583f0000803f0000803f0000803f0000803fc6f0063f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5e44fc3d2522393f0000803f0000803f0000803f0000803f21a2163f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd663f03d14a6373f0000803f0000803f0000803f0000803f2a60173f00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000a03e"
+        },
+        {
+          "site": "delegate",
+          "word": "0000a03e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7efaeb3de918373f0000803f0000803f0000803f0000803fbfa6173f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f66f0ea3da6f7363f0000803f0000803f0000803f0000803f60b7173f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f069ee93d5acd363f0000803f0000803f0000803f0000803f86cc173f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803feeade83d57af363f0000803f0000803f0000803f0000803f88db173f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6666e63d6666363f0000803f0000803f0000803f0000803f0000183f00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "gray2",
+      "scheme": "light",
+      "rgb": [
+        0.8828125,
+        0.8828125,
+        0.8828125
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000603f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd8794b3fec51783f0000803f0000803f0000803f0000803ff552813e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fbac9473fec51783f0000803f0000803f0000803f0000803f1303853e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9ce0423fec51783f0000803f0000803f0000803f0000803f31ec893e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8a2c3e3fec51783f0000803f0000803f0000803f0000803f43a08e3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f731f3a3fec51783f0000803f0000803f0000803f0000803f5aad923e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc0d4363fec51783f0000803f0000803f0000803f0000803f0df8953e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000603f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7a40343fec51783f0000803f0000803f0000803f0000803f538c983e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb247323fec51783f0000803f0000803f0000803f0000803f1b859a3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f79cc303fec51783f0000803f0000803f0000803f0000803f54009c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f37b32f3fec51783f0000803f0000803f0000803f0000803f96199d3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f81f62e3fec51783f0000803f0000803f0000803f0000803f4cd69d3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f02f42d3fec51783f0000803f0000803f0000803f0000803fcbd89e3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd7d72d3fec51783f0000803f0000803f0000803f0000803ff6f49e3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f35922d3fec51783f0000803f0000803f0000803f0000803f983a9f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa4592d3fec51783f0000803f0000803f0000803f0000803f29739f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1d312d3fec51783f0000803f0000803f0000803f0000803fb09b9f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f26142d3fec51783f0000803f0000803f0000803f0000803fa7b89f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc2c3fec51783f0000803f0000803f0000803f0000803f0000a03e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "gray3",
+      "scheme": "light",
+      "rgb": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000503e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5286443fec51783f0000803f0000803f0000803f0000803f7b46883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9049c83eec51783f0000803f0000803f0000803f0000803f06a8e83e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff297ab3e92656f3f0000803f0000803f0000803f0000803fd400f73e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000503e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dd4e9233f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d7e001f3f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000503e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3de9cf1e3f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d31bc1e3f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d26a31e3f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d67911e3f0000803f0000803f0000803f0000803f9a99193f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d66661e3f0000803f0000803f0000803f0000803f9a99193f00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "gray4",
+      "scheme": "dark",
+      "rgb": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d0000003f0000803f0000000000000000000000000000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000743f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3de563003f0000803fdd089e33db089e33da089e33ec9f803e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcccccc3d8e19073f0000803fdf5bb739e05bb739de5bb739fd318b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d974a163f0000803f1642e13b1642e13b1642e13bdcefa13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d5fd5223f0000803f9cdd9d3c9add9d3c9add9d3c7c77b33e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9077dd3d304d303f0000803f40061f3d42061f3d42061f3d3c09c53e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f961e243e5288413f0000803f8d63933d8e63933d8e63933daa9ed93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fee19563e15204f3f0000803fbe91c83dbe91c83dbd91c83d064ae43e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f06eb913e6a615e3f0000803f74d00a3e75d00a3e74d00a3e2175ec3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f14deaf3ec0af653f0000803fb2a02b3eb0a02b3eaea02b3ea752ee3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9869d03ed52c703f0000803ff130543eee30543eee30543eb6faeb3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8e1eed3e0804723f0000803fc0967e3ebf967e3ebd967e3e4122e63e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fdcf3043feb2c733f0000803f3879993e3779993e3679993e46b7dc3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc3c90d3f2de3733f0000803fd371b03ed271b03ed271b03e60dad33e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803faef3163f31a0743f0000803f5baecd3e5caecd3e5baecd3efe52c93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803faab61e3f4c40753f0000803f16fdea3e15fdea3e15fdea3e63bfbf3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff33c243f41b2753f0000803f3390013f3390013f3090013f3090b83e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000743f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe11d2d3f6669763f0000803f95bc183f95bc183f94bc183f3760ac3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f03a5303f2bb2763f0000803f0d97233f0d97233f0c97233f5650a73e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe4aa333f87f0763f0000803f0ad12d3f07d12d3f06d12d3f81e0a23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6e9e373f0842773f0000803fcab23c3fcab23c3fcab23c3f7bf09c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4d573a3f2e7a773f0000803f0e1e483f0e1e483f0e1e483ffdc1983e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8d3b3c3f33a1773f0000803fc6b2503fc5b2503fc2b2503fe8ce953e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe38c3d3f61bc773f0000803fb805573fb805573fb705573f7bbb933e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f50ab3e3f76d3773f0000803f16a25c3f12a25c3f13a25c3fc1f4913e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f479e3f3f09e7773f0000803fb493613fb493613fb493613f8370903e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6c91403fa0fa773f0000803f36b4663f39b4663f37b4663fa9e98e3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9158413fac0a783f0000803f260b6b3f260b6b3f250b6b3fd0a78d3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fccc8413fb813783f0000803f1d8c6d3f1e8c6d3f1b8c6d3fbff18c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4a57423f331f783f0000803fcac9703fc8c9703fcac9703fe2098c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb9cb423f9428783f0000803f5f7d733f637d733f617d733fd54b8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f380d433fdb2d783f0000803ff107753ff107753ff207753fafe08a3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd70e443f9d42783f0000803fc83f7b3fcb3f7b3fc93f7b3f9f39893e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000743f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8c3c443f4c46783f0000803f10617c3f0e617c3f0d617c3f4aee883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1c4f443fcb47783f0000803f22d77c3f25d77c3f25d77c3fabcf883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7b57443f7848783f0000803f8b0c7d3f880c7d3f880c7d3fddc1883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0363443f6549783f0000803f1a567d3f1f567d3f1c567d3fd6ae883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f696d443f3c4a783f0000803f9d987d3f99987d3f98987d3fac9d883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f867c443f744b783f0000803f79f97d3f7ef97d3f7af97d3fb584883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe286443f4a4c783f0000803ffa3b7e3ffe3b7e3ffe3b7e3f9b73883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff791443f2e4d783f0000803f5a837e3f59837e3f59837e3f4a61883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ffa9c443f124e783f0000803f5cca7e3f5eca7e3f5cca7e3f164f883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f92a4443faf4e783f0000803f5dfb7e3f5ffb7e3f5cfb7e3f8842883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1dac443f4a4f783f0000803f1a2c7f3f162c7f3f152c7f3f1236883e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc443fec51783f0000803f0000803f0000803f0000803f0000883e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "red",
+      "scheme": "light",
+      "rgb": [
+        1,
+        0,
+        0
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000b03e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd0db483fec51783f0000803f0000803f0000803f0000803ffdf0833e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f12f63b3fec51783f0000803f0000803f0000803f0000803fbbd6903e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd31c233fec51783f0000803f0000803f0000803f0000803ffaafa93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f688e093fec51783f0000803f0000803f0000803f0000803f663ec33e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3a8fe53eec51783f0000803f0000803f0000803f0000803f3005da3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f06cebf3eec51783f0000803f0000803f0000803f0000803fcae5ec3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff6d7a13e94856a3f0000803f0000803f0000803f0000803fd3e0fb3e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000b03e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f86c1883e5cfa5d3f0000803f0000803f0000803f0000803f0636043f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4f88723ead3b563f0000803f0000803f0000803f0000803f5d15083f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1f7f583e61b94f3f0000803f0000803f0000803f0000803f83560b3f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f234e453e22ed4a3f0000803f0000803f0000803f0000803fa2bc0d3f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb746373e476b473f0000803f0000803f0000803f0000803f907d0f3f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5b162d3e30df443f0000803f0000803f0000803f0000803f9cc3103f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9fb9253e0108433f0000803f0000803f0000803f0000803f33af113f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4b6d203eecb4413f0000803f0000803f0000803f0000803fbe58123f00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000b03e"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7ba01c3eb8c1403f0000803f0000803f0000803f0000803f58d2123f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd3f7173e8e973f3f0000803f0000803f0000803f0000803f6c67133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3b15173ee85e3f3f0000803f0000803f0000803f0000803fc083133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa778163ec3373f3f0000803f0000803f0000803f0000803f5297133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0b9a153e1c003f3f0000803f0000803f0000803f0000803f26b3133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f13e7143e5ed33e3f0000803f0000803f0000803f0000803f84c9133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0768143e9bb33e3f0000803f0000803f0000803f0000803f66d9133f00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3333133e66663e3f0000803f0000803f0000803f0000803f0000143f00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "green",
+      "scheme": "light",
+      "rgb": [
+        0,
+        1,
+        0
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000543f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f91dc4b3fec51783f0000803f0000803f0000803f0000803f3cf0803e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f23b1473fec51783f0000803f0000803f0000803f0000803faa1b853e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f00a2413fec51783f0000803f0000803f0000803f0000803fcd2a8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f49a33b3fec51783f0000803f0000803f0000803f0000803f8429913e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1164363fec51783f0000803f0000803f0000803f0000803fbc68963e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4916323fec51783f0000803f0000803f0000803f0000803f84b69a3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb9b12e3fec51783f0000803f0000803f0000803f0000803f141b9e3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe2162c3fec51783f0000803f0000803f0000803f0000803febb5a03e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5f202a3fec51783f0000803f0000803f0000803f0000803f6eaca23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd2aa283fec51783f0000803f0000803f0000803f0000803ffb21a43e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ffb97273fec51783f0000803f0000803f0000803f0000803fd234a53e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000543f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f99be263fec51783f0000803f0000803f0000803f0000803f340ea63e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd03d263fec51783f0000803f0000803f0000803f0000803ffd8ea63e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8966253fec51783f0000803f0000803f0000803f0000803f4466a73e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0453253fec51783f0000803f0000803f0000803f0000803fc979a73e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000543f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4a2c253fec51783f0000803f0000803f0000803f0000803f83a0a73e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa710253fec51783f0000803f0000803f0000803f0000803f26bca73e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff8fc243fec51783f0000803f0000803f0000803f0000803fd5cfa73e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc243fec51783f0000803f0000803f0000803f0000803f0000a83e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "blue",
+      "scheme": "light",
+      "rgb": [
+        0,
+        0,
+        1
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000803d"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb86b313f1608763f0000803f3580073f3680073f3680073f9114ab3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcc87213f15b4743f0000803f5d7dc83e5e7dc83e5a7dc83e507ec03e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa1f1103f2e51733f0000803f842a953e842a953e842a953e4108d43e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5a85003fc6f1713f0000803f9556653e9356653e9456653e9c5de23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1c9fe13ea0a1703f0000803f6903383e6903383e6703383e96b0e93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4cb3be3e5015693f0000803f787e0e3e787e0e3e787e0e3e64a5ec3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7b539f3e055f613f0000803fe865dc3dee65dc3deb65dc3ddca5ea3e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000803d"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9c6e663e4035533f0000803f8e1d8c3d8f1d8c3d8e1d8c3d6363e03e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f78a4413eb8024a3f0000803f82625b3d84625b3d82625b3d7a89d93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f924a213eac6f403f0000803fa4ac193da6ac193da6ac193d4a4fcf3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4e4d0f3ed6dc3a3f0000803f57d3eb3c59d3eb3c57d3eb3cb863c83e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb038fc3d81e0353f0000803f5257b33c5257b33c5057b33cc200c23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc2cadb3dbe6d313f0000803ff427873cf127873cf227873cf425bc3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d646a2e3f0000803fc457593cc057593cc157593c4419b83e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d72f3293f0000803fdc6a153cdb6a153cdb6a153c49f9b13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dffb41c3f0000803fc110c53ac310c53ac010c53a17ee9e3e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000803d"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d7320193f0000803f5ce8213a5de8213a5de8213aaa8e993e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3de4b9173f0000803fa3d6cc399ed6cc39a0d6cc39ec6d973e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d43c2163f0000803f1b3a8d391c3a8d391a3a8d3986f3953e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcecccc3d0de9153f0000803f76e1413976e1413975e1413923a6943e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3da22a153f0000803f8e8c04398a8c04398a8c0439bf80933e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dcd83143f0000803f1394b4381294b4381294b438d37e923e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3db4f1133f0000803faa337538ae337538ac3375384d9c913e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d7054133f0000803f607d1638637d1638627d1638c2a7903e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d63cf123f0000803f70f8b7376cf8b7376bf8b7374cd88f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcccccc3da089123f0000803ff9ae8837faae8837f9ae8837556b8f3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d2e02113f0000803ff0689035ee689035ee68903534058d3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d76d9103f0000803f7d832d357c832d357c832d3512c58c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d29c4103f0000803f8f71ff349471ff349071ff3482a38c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d2fa5103f0000803f262399342523993426239934a7728c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcecccc3dfb94103f0000803f5e3061345f3061345b30613418598c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d5c86103f0000803f7b8225347d8225347c82253406428c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d1175103f0000803f2c72db332f72db332c72db33ba268c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcecccc3d9269103f0000803fdf2aa133e02aa133de2aa13392148c3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3df85b103f0000803f5b7e55335c7e5533577e553317ff8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcecccc3d1d50103f0000803f1c570d331e570d331d570d335eec8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dc945103f0000803f9011bb329011bb329011bb320cdc8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcecccc3dc83c103f0000803f358077323280773231807732d2cd8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d2433103f0000803f32971332339713323297133295be8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dc726103f0000803f17f6803114f6803115f680310cab8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcccccc3d3024103f0000803fc8a85131c8a85131c8a85131f2a68b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d821f103f0000803f60830a315e830a315d830a318d9f8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d661c103f0000803fd8f9ca30d6f9ca30d6f9ca30a39a8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dba18103f0000803f260d8630250d8630240d8630d4948b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d8815103f0000803f380831303708313036083130c68f8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d1b12103f0000803f93b4d22f95b4d22f93b4d22f5c8a8b3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d0000103f0000803f000000000000000000000000b76d8b3e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "case": "dark",
+      "scheme": "dark",
+      "rgb": [
+        0.625,
+        0.625,
+        0.625
+      ],
+      "modules": {
+        "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+      },
+      "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d0000003f0000803f0000000000000000000000000000803e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000203f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3df1c0033f0000803f00000000000000000000000063ae823e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d6df30d3f0000803f00000000000000000000000005f7893e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dbd38253f0000803f0000000000000000000000003e969a3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3561103ee7b13d3f0000803f0000000000000000000000005c11ac3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1180683e9eb9533f0000803f000000000000000000000000bacdbb3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe4f8983e0c16663f0000803f0000000000000000000000002eebc83e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8837b63e6666663f0000803f000000000000000000000000fa5cd33e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6cd3cc3e6666663f0000803f0000000000000000000000001470db3e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000203f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc0f2dd3e6666663f0000803f0000000000000000000000008e8de13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f28b9ea3e6666663f0000803f0000000000000000000000008f1de63e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1c26f43e6666663f0000803f000000000000000000000000547be93e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4c0bfb3e6666663f0000803f000000000000000000000000c0f1eb3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0a07003f6666663f0000803f000000000000000000000000e3bbed3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb2d6013f6666663f0000803f0000000000000000000000001207ef3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7c24033f6666663f0000803f0000000000000000000000007ef5ef3e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff613043f6666663f0000803f0000000000000000000000008ca0f03e00"
+        },
+        {
+          "site": "delegate",
+          "word": "0000203f"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f52bf043f6666663f0000803f000000000000000000000000f21af13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa839053f6666663f0000803f0000000000000000000000005472f13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd890053f6666663f0000803f0000000000000000000000009ab0f13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f52f3053f6666663f0000803f000000000000000000000000f2f6f13e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8605063f6666663f0000803f000000000000000000000000f203f23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4a1a063f6666663f0000803f000000000000000000000000c812f23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7e30063f6666663f0000803f000000000000000000000000a422f23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3c40063f6666663f0000803f000000000000000000000000e22df23e00"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6666063f6666663f0000803f0000000000000000000000002449f23e00"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "callbackInspection": [
+    {
+      "case": "gray",
+      "moduleUUID": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "constants": {
+        "computeRB": "bc96900f7a36cb3f5d6dc5feb27bb23f",
+        "computeG": "a52c431cebe2e63f",
+        "tileR": "d0b3593e",
+        "tileG": "5917373f",
+        "tileB": "98dd933d"
+      },
+      "sites": {
+        "0x18a818ab0": "computeInput",
+        "0x18a818b0c": "computeOutput",
+        "0x18a818788": "tileInput",
+        "0x18a8187e8": "tileOutput",
+        "0x18a8f1d58": "quantizerInput",
+        "0x18a8f1da0": "quantizerOutput",
+        "0x18a8fb198": "delegate"
+      },
+      "rows": [
+        {
+          "site": "delegate",
+          "thread": "65163157",
+          "value": "0000c03e"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163157",
+          "value": "0000c03e"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163157",
+          "value": "0000c03e"
+        }
+      ],
+      "errors": [],
+      "codeHashes": {
+        "0x18a818a8c": "dd422ffb73837e2c7383873b8af1f84e4410e03edf5733cb9362adad394b5bfa",
+        "0x18a81871c": "9bda902b385020077cd1b84721c746eaeb5e339f7cae091069e0e91ebc9cabf9",
+        "0x18a8f1d58": "f80fa34eef6da14f212fc12109c073cd654de0894208d80feef6425b50384cae"
+      }
+    },
+    {
+      "case": "red",
+      "moduleUUID": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "constants": {
+        "computeRB": "bc96900f7a36cb3f5d6dc5feb27bb23f",
+        "computeG": "a52c431cebe2e63f",
+        "tileR": "d0b3593e",
+        "tileG": "5917373f",
+        "tileB": "98dd933d"
+      },
+      "sites": {
+        "0x18a818ab0": "computeInput",
+        "0x18a818b0c": "computeOutput",
+        "0x18a818788": "tileInput",
+        "0x18a8187e8": "tileOutput",
+        "0x18a8f1d58": "quantizerInput",
+        "0x18a8f1da0": "quantizerOutput",
+        "0x18a8fb198": "delegate"
+      },
+      "rows": [
+        {
+          "site": "delegate",
+          "thread": "65163388",
+          "value": "0000b03e"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163388",
+          "value": "0000b03e"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163388",
+          "value": "0000b03e"
+        }
+      ],
+      "errors": [],
+      "codeHashes": {
+        "0x18a818a8c": "dd422ffb73837e2c7383873b8af1f84e4410e03edf5733cb9362adad394b5bfa",
+        "0x18a81871c": "9bda902b385020077cd1b84721c746eaeb5e339f7cae091069e0e91ebc9cabf9",
+        "0x18a8f1d58": "f80fa34eef6da14f212fc12109c073cd654de0894208d80feef6425b50384cae"
+      }
+    },
+    {
+      "case": "dark",
+      "moduleUUID": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "constants": {
+        "computeRB": "bc96900f7a36cb3f5d6dc5feb27bb23f",
+        "computeG": "a52c431cebe2e63f",
+        "tileR": "d0b3593e",
+        "tileG": "5917373f",
+        "tileB": "98dd933d"
+      },
+      "sites": {
+        "0x18a818ab0": "computeInput",
+        "0x18a818b0c": "computeOutput",
+        "0x18a818788": "tileInput",
+        "0x18a8187e8": "tileOutput",
+        "0x18a8f1d58": "quantizerInput",
+        "0x18a8f1da0": "quantizerOutput",
+        "0x18a8fb198": "delegate"
+      },
+      "rows": [
+        {
+          "site": "delegate",
+          "thread": "65163733",
+          "value": "0000203f"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163733",
+          "value": "0000203f"
+        },
+        {
+          "site": "delegate",
+          "thread": "65163733",
+          "value": "0000203f"
+        }
+      ],
+      "errors": [],
+      "codeHashes": {
+        "0x18a818a8c": "dd422ffb73837e2c7383873b8af1f84e4410e03edf5733cb9362adad394b5bfa",
+        "0x18a81871c": "9bda902b385020077cd1b84721c746eaeb5e339f7cae091069e0e91ebc9cabf9",
+        "0x18a8f1d58": "f80fa34eef6da14f212fc12109c073cd654de0894208d80feef6425b50384cae"
+      }
+    }
+  ]
+}

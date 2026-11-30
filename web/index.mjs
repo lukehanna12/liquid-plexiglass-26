@@ -71,6 +71,19 @@ export function nativeRegularCapsuleLatticeBinding(level,scheme){
  return nativeFaceMatrix({white,black,saturation:1,premultipliedFill:[light?alpha:0,light?alpha:0,light?alpha:0,alpha]}).nativeFaceBinding;
 }
 
+// Native notification quantizer: f32 multiply by 64, FRINTA, multiply by 1/64.
+// Explicit resolved unit luminance, not a source-pixel or backdrop reducer.
+export function nativeLumaNotification(value){
+ if(typeof value!=="number"||!Number.isFinite(value)||value<0||value>1)throw RangeError("Expected resolved unit luminance");
+ return faceF32(Math.round(faceF32(faceF32(value)*64))/64);
+}
+// Bounded settled Regular capsule handoff from a supplied native 1/64 notification.
+// The 1/32 material mapping is independently observed, not an unrestricted producer law.
+export function nativeRegularCapsuleNotificationBinding(notification,scheme){
+ if(!Number.isFinite(notification)||notification<0||notification>1||!Number.isInteger(notification*64))throw RangeError("Expected resolved native 1/64 luminance notification");
+ return nativeRegularCapsuleLatticeBinding(Math.round(notification*32),scheme);
+}
+
 export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);

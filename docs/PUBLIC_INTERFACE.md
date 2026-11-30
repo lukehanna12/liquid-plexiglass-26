@@ -78,3 +78,12 @@ Use the returned binding with the existing explicit binding surface
 API. All 66 lattice controls reproduce their native filter-derived
 packed half rows. This is not a general adaptive producer, and the
 default material selection is unchanged.
+
+`nativeLumaNotification(value)` and Rust `public::native_luma_notification`
+reproduce the recovered native notification quantizer for a supplied
+unit luminance scalar. `nativeRegularCapsuleNotificationBinding`
+and Rust `public::native_regular_capsule_notification_binding`
+accept a supplied 1/64 notification and appearance, returning the
+bounded settled Regular capsule binding. Eight native joined controls
+include off-grid grayscale and primary colors. These helpers do not
+reduce arbitrary backdrop pixels or assert native adaptive timing.

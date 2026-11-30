@@ -98,3 +98,26 @@ pub fn native_regular_capsule_lattice_binding(level: u8, scheme: Scheme) -> Resu
     let rgb = if light { alpha } else { 0. };
     native_face_words(white, black, 1., [rgb, rgb, rgb, alpha])
 }
+
+/// Native notification quantizer: f32 multiply by 64, FRINTA, multiply by 1/64.
+/// Explicit resolved unit luminance, not a source-pixel or backdrop reducer.
+pub fn native_luma_notification(value: f32) -> Result<f32> {
+    if !(0. ..=1.).contains(&value) {
+        return Err(Error("expected resolved unit luminance"));
+    }
+    Ok((value * 64.).round() * (1. / 64.))
+}
+
+/// Bounded settled Regular capsule handoff from a supplied native 1/64 notification.
+/// The 1/32 material mapping is independently observed, not an unrestricted producer law.
+pub fn native_regular_capsule_notification_binding(
+    notification: f32,
+    scheme: Scheme,
+) -> Result<[[u16; 4]; 3]> {
+    if !(0. ..=1.).contains(&notification) || (notification * 64.).fract() != 0. {
+        return Err(Error(
+            "expected resolved native 1/64 luminance notification",
+        ));
+    }
+    native_regular_capsule_lattice_binding((notification * 32.).round() as u8, scheme)
+}
