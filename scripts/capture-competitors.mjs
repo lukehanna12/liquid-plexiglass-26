@@ -98,7 +98,7 @@ for(let i=0;i<straight.length;i+=4){const a=straight[i+3];if(a>0&&a<255)for(let 
 canvas.getContext("2d").putImageData(new ImageData(straight,canvas.width,canvas.height),0,0);
 window.fixtureReady=true;
 window.measureCompletedDraws=async()=>{const values=[];for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,route:renderer.lastRoute,scope:"queue completion after draw; complete logical lens scene"};};
-window.measureReadbackDraws=async()=>{const values=[];const draw=async()=>{const t=performance.now();renderer.draw(surface,{origin:[r.x,r.y],density:d,samples:2});await renderer.idle();const pixels=await renderer.readPixels();if(pixels.length!==canvas.width*canvas.height*4)throw Error("Unexpected readback length");return performance.now()-t;};for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,bytes:canvas.width*canvas.height*4,scope:"forced draw and complete logical lens RGBA8 readback"};};
+window.measureReadbackDraws=async()=>{const values=[];const draw=async()=>{const t=performance.now();renderer.draw(surface,{origin:[r.x,r.y],density:d,samples:2});const pixels=await renderer.readPixels();if(pixels.length!==canvas.width*canvas.height*4)throw Error("Unexpected readback length");return performance.now()-t;};for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,bytes:canvas.width*canvas.height*4,scope:"forced draw and complete logical lens RGBA8 readback; mapAsync is the completion fence"};};
 window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
 `;
  if(fixture){
