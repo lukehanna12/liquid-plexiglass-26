@@ -66,7 +66,9 @@ func emit(_ o: [String:Any]) {
         guard let e=NSEvent.mouseEvent(with:type,location:NSPoint(x:x,y:y),modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:win.windowNumber,context:nil,eventNumber:1,clickCount:1,pressure:type == .leftMouseDown ? 1:0) else {fatalError("event")}
         win.sendEvent(e)
     }
-    settle(1.5)
+    // Appearance-dependent backdrop scalars may still be settling at 1.5s.
+    // Establish the settled baseline before delivering the first owned event.
+    settle(3.0)
     guard let l=host.layer else {fatalError("host layer")}
     let old=layers(l)
     let back=old.filter { NSStringFromClass(type(of:$0))=="CABackdropLayer" }
