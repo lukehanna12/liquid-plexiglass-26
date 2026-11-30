@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/private/tmp/lp26-completion.NmhOGT/lp26/native/verify_interaction.py", line 40, in <module>
+    assert row["unchangedBackdropScalars"] is True, (style, scheme, sequence, row["stage"], [(k,x.get(k),y.get(k)) for x,y in zip(row["beforeScalars"],row["currentScalars"]) for k in sorted(x.keys()|y.keys()) if x.get(k)!=y.get(k)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('regular', 'dark', 'inside', 'drag', [('inputFaceColorMatrixBlack', '3fb99999a0000000', '3fc4e15820000000'), ('inputFaceColorMatrixWhite', '3fe0000000000000', '3fe86b8940000000')])

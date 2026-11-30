@@ -1,0 +1,138 @@
+{
+  "target": "25F80 / M2",
+  "budgetSeconds": 3000,
+  "checks": [
+    {
+      "name": "portable",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.66
+    },
+    {
+      "name": "rust",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.59
+    },
+    {
+      "name": "field-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.49
+    },
+    {
+      "name": "optical-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "air-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.23
+    },
+    {
+      "name": "mip-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.25
+    },
+    {
+      "name": "vector-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.92
+    },
+    {
+      "name": "public-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "output-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    {
+      "name": "compositor-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.36
+    },
+    {
+      "name": "native-compositor-witness",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.42
+    },
+    {
+      "name": "native-compositor-metal",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.64
+    },
+    {
+      "name": "air-optics-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "half-sampler-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.38
+    },
+    {
+      "name": "blur-helper-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.45
+    },
+    {
+      "name": "native-blur-helper",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.87
+    },
+    {
+      "name": "native-caller-integrity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.05
+    },
+    {
+      "name": "output-witness-integrity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.03
+    },
+    {
+      "name": "native-public-surface",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.87
+    },
+    {
+      "name": "native-button-appearance",
+      "status": "failed",
+      "exitCode": 1,
+      "seconds": 8.38
+    }
+  ],
+  "releaseQualified": false,
+  "remainingReleaseGates": [
+    "30 comparable competitor operator suites",
+    "complete native public behavior and interaction coverage",
+    "unproved native scalar and color stages"
+  ],
+  "sdk": "26.5",
+  "sourceCommit": "80b1df76200b19500280e8fabad0d986f5527735",
+  "oracleCommit": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+  "elapsedSeconds": 27.29,
+  "targetChecksPassed": false,
+  "error": "native-button-appearance failed"
+}

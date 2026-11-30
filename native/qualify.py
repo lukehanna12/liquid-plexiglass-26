@@ -28,9 +28,9 @@ def main():
             (out/(name+".log")).write_text(result.stdout)
             row["exitCode"]=result.returncode
             row["status"]="passed" if result.returncode==0 else "failed"
-            if result.returncode: raise RuntimeError(name+" failed")
-        except BaseException:
-            row["status"]="failed";raise
+            if result.returncode: row["error"]=name+" failed"
+        except (OSError,subprocess.TimeoutExpired) as e:
+            row["status"]="failed";row["error"]=str(e)
         finally:
             row["seconds"]=round(time.monotonic()-t,2);save()
     try:
@@ -80,9 +80,13 @@ def main():
         run("apple-air-optics",["node","scripts/air-optics-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-webgpu",["node","scripts/gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-point-specialization",["node","scripts/point-specialization-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
+        run("apple-interior-specialization",["node","scripts/point-specialization-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1","LP_INTERIOR":"1"})
+        run("apple-interior-edge",["node","scripts/interior-point-edge-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-vector-webgpu",["node","scripts/vector-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("browser-tab-zoom",["node","scripts/browser-zoom-check.mjs"],limit=180)
-        report["targetChecksPassed"]=True
+        failures=[row["name"] for row in report["checks"] if row["status"]!="passed"]
+        report["targetChecksPassed"]=not failures
+        if failures:raise RuntimeError("Failed native checks: "+", ".join(failures))
     except BaseException as e:
         report["targetChecksPassed"]=False;report["error"]=str(e);raise
     finally:save()
