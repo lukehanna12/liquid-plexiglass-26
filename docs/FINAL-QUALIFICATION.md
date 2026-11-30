@@ -45,3 +45,5 @@ The selected-input scalar adapter now executes the v5 held-out relations and all
 The finite automatic Regular capsule material selector now uses the retained 66 lattice bindings and 25 geometry controls in ordinary rendering. See [AUTOMATIC_MATERIAL.md](AUTOMATIC_MATERIAL.md). All other automatic native feedback producers remain outside the established domain.
 
 The retained encoded BGRA8Unorm sampler now participates in explicit AIR rendering across Rust, JavaScript and WGSL, with direct replay against all eight retained native trilinear witness hashes. See [BGRA8_SOURCE.md](BGRA8_SOURCE.md). This is a host-selected source format, not an inferred private capture or format-selection producer.
+
+The default finite Regular capsule selector now additionally consumes all 79 retained settled off-grid observations (76 unique source/appearance controls). Their observed lattice indices select the existing analytical native-derived matrix constructor, not sampled optical fields. The unobserved brightness and geometry domains remain explicitly portable.

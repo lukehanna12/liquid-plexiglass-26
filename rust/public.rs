@@ -1058,11 +1058,123 @@ impl Effect {
         let d = crate::output_color::decode_srgb(f64::from(k) / 32.)?;
         // Allow two f64 ulps for cross-platform libm evaluation of the same
         // sRGB decode, or the exact f32 representation.
-        if v != d && v != f64::from(d as f32) && v.to_bits().abs_diff(d.to_bits()) > 2 {
-            return Ok(None);
-        }
+        let matches = |decoded: f64| {
+            v == decoded
+                || v == f64::from(decoded as f32)
+                || v.to_bits().abs_diff(decoded.to_bits()) <= 2
+        };
         let [_, _, w, h] = self.rect;
         let light = self.glass.scheme == Scheme::Light;
+        // Finite native observations of source-state selection, not an optical
+        // field table or an inferred brightness quantizer for arbitrary sources.
+        const LIGHT: &[(f64, u8)] = &[
+            (0.00390625, 0),
+            (0.0078125, 1),
+            (0.01171875, 1),
+            (0.015625, 1),
+            (0.046875, 2),
+            (0.06640625, 2),
+            (0.0703125, 3),
+            (0.07421875, 3),
+            (0.1, 3),
+            (0.109375, 4),
+            (0.171875, 6),
+            (0.19140625, 6),
+            (0.1953125, 7),
+            (0.19921875, 7),
+            (0.2, 7),
+            (0.203125, 7),
+            (0.234375, 8),
+            (0.265625, 9),
+            (0.3, 10),
+            (0.31640625, 10),
+            (0.3203125, 10),
+            (0.32421875, 11),
+            (0.359375, 12),
+            (0.4, 13),
+            (0.47265625, 15),
+            (0.4765625, 16),
+            (0.48046875, 16),
+            (0.484375, 16),
+            (0.515625, 17),
+            (0.6, 19),
+            (0.640625, 21),
+            (0.69140625, 22),
+            (0.6953125, 23),
+            (0.69921875, 23),
+            (0.734375, 24),
+            (0.8, 26),
+            (0.859375, 28),
+            (0.87890625, 28),
+            (0.8828125, 28),
+            (0.88671875, 29),
+            (0.890625, 29),
+            (0.9, 29),
+            (0.921875, 30),
+            (0.94140625, 30),
+            (0.9453125, 31),
+            (0.94921875, 31),
+            (0.95, 31),
+            (0.97265625, 31),
+            (0.9765625, 32),
+            (0.98046875, 32),
+            (0.984375, 32),
+        ];
+        const DARK: &[(f64, u8)] = &[
+            (0.015625, 1),
+            (0.046875, 2),
+            (0.1, 3),
+            (0.109375, 4),
+            (0.171875, 6),
+            (0.2, 7),
+            (0.203125, 7),
+            (0.234375, 8),
+            (0.265625, 9),
+            (0.3, 10),
+            (0.359375, 12),
+            (0.4, 13),
+            (0.484375, 16),
+            (0.515625, 17),
+            (0.6, 19),
+            (0.640625, 21),
+            (0.734375, 24),
+            (0.8, 26),
+            (0.859375, 28),
+            (0.890625, 29),
+            (0.9, 29),
+            (0.90625, 29),
+            (0.921875, 30),
+            (0.95, 31),
+            (0.984375, 32),
+        ];
+        let k = if matches(d) {
+            k
+        } else if w == 320. && h == 64. {
+            let rows = if light { LIGHT } else { DARK };
+            let mut lo = 0;
+            let mut hi = rows.len();
+            let mut selected = None;
+            while lo < hi {
+                let mid = (lo + hi) / 2;
+                let (encoded, level) = rows[mid];
+                let decoded = crate::output_color::decode_srgb(encoded)?;
+                if matches(decoded) {
+                    selected = Some(level);
+                    break;
+                }
+                if v < decoded {
+                    hi = mid;
+                } else {
+                    lo = mid + 1;
+                }
+            }
+            let Some(level) = selected else {
+                return Ok(None);
+            };
+            level
+        } else {
+            return Ok(None);
+        };
         let observed = w == 320. && h == 64.
             || k == (if light { 12 } else { 20 })
                 && (w == 128. && (h == 64. || h == 32. && light)

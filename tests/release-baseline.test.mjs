@@ -30,8 +30,10 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(automatic.size,(record.automaticMaterialChanges??[]).length);
  const bgra=new Map((record.bgra8SourceChanges??[]).map(r=>[r.path,r]));
  assert.equal(bgra.size,(record.bgra8SourceChanges??[]).length);
+ const offgrid=new Map((record.offgridMaterialChanges??[]).map(r=>[r.path,r]));
+ assert.equal(offgrid.size,(record.offgridMaterialChanges??[]).length);
  const previous=async(path,current)=>{
-  for(const layer of [bgra,automatic,resolved,intake]){
+  for(const layer of [offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -171,6 +173,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of offgrid.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of bgra.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of automatic.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of resolved.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));

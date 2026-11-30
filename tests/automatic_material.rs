@@ -67,3 +67,38 @@ fn automatic_lattice_matches_all_retained_words_and_logical_frames() {
         }
     }
 }
+
+#[test]
+fn automatic_offgrid_matches_retained_source_states() {
+    for row in include_str!("../evidence/qualification/adaptive-offgrid/settled-levels.txt").lines() {
+        let parts: Vec<_> = row.split_whitespace().collect();
+        let scheme = if parts[0] == "light" {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let gray = parts[1].parse::<f64>().unwrap();
+        let level = parts[2].parse::<u8>().unwrap();
+        let effect = Effect::new(
+            "offgrid",
+            [0., 0., 320., 64.],
+            Glass::REGULAR.appearance(scheme),
+            PublicShape::Capsule,
+        )
+        .unwrap();
+        let direct = effect
+            .clone()
+            .with_resolved_native_luma(f32::from(level) / 32.)
+            .unwrap();
+        let value = decode_srgb(gray).unwrap();
+        for v in [value, f64::from(value as f32)] {
+            let scene = Scene::new(2, 2, vec![[v, v, v, 1.]; 4], [0., 0.], [1., 1.]).unwrap();
+            let selected = effect.resolve_scene_material(&scene).unwrap().unwrap();
+            assert_eq!(selected.native_face_binding(), direct.native_face_binding());
+            assert_eq!(
+                effect.sample(&scene, [160., 32.], Interaction::default()).unwrap(),
+                direct.sample(&scene, [160., 32.], Interaction::default()).unwrap()
+            );
+        }
+    }
+}

@@ -110,14 +110,111 @@ export function nativeRegularCapsuleEffect(options,notification){
 
 // Exact finite native uniform-grayscale source domain. ContinuousScene uses
 // linear RGB, as in the canvas output transfer. Accept only exact decoded
-// lattice values or their f32 storage projection; never round an off-grid input.
+// lattice values or their f32 storage projection; never round an unobserved input.
+// Observed source-state selectors only; the optical field is never sampled or cached.
+const observedOffgridLevels={
+ light:[
+  [0.00390625,0],
+  [0.0078125,1],
+  [0.01171875,1],
+  [0.015625,1],
+  [0.046875,2],
+  [0.06640625,2],
+  [0.0703125,3],
+  [0.07421875,3],
+  [0.1,3],
+  [0.109375,4],
+  [0.171875,6],
+  [0.19140625,6],
+  [0.1953125,7],
+  [0.19921875,7],
+  [0.2,7],
+  [0.203125,7],
+  [0.234375,8],
+  [0.265625,9],
+  [0.3,10],
+  [0.31640625,10],
+  [0.3203125,10],
+  [0.32421875,11],
+  [0.359375,12],
+  [0.4,13],
+  [0.47265625,15],
+  [0.4765625,16],
+  [0.48046875,16],
+  [0.484375,16],
+  [0.515625,17],
+  [0.6,19],
+  [0.640625,21],
+  [0.69140625,22],
+  [0.6953125,23],
+  [0.69921875,23],
+  [0.734375,24],
+  [0.8,26],
+  [0.859375,28],
+  [0.87890625,28],
+  [0.8828125,28],
+  [0.88671875,29],
+  [0.890625,29],
+  [0.9,29],
+  [0.921875,30],
+  [0.94140625,30],
+  [0.9453125,31],
+  [0.94921875,31],
+  [0.95,31],
+  [0.97265625,31],
+  [0.9765625,32],
+  [0.98046875,32],
+  [0.984375,32]
+ ],
+ dark:[
+  [0.015625,1],
+  [0.046875,2],
+  [0.1,3],
+  [0.109375,4],
+  [0.171875,6],
+  [0.2,7],
+  [0.203125,7],
+  [0.234375,8],
+  [0.265625,9],
+  [0.3,10],
+  [0.359375,12],
+  [0.4,13],
+  [0.484375,16],
+  [0.515625,17],
+  [0.6,19],
+  [0.640625,21],
+  [0.734375,24],
+  [0.8,26],
+  [0.859375,28],
+  [0.890625,29],
+  [0.9,29],
+  [0.90625,29],
+  [0.921875,30],
+  [0.95,31],
+  [0.984375,32]
+ ]
+};
+function decodedGrayMatches(v,d){
+ const bits=new DataView(new ArrayBuffer(8));
+ bits.setFloat64(0,v);const a=bits.getBigUint64(0);bits.setFloat64(0,d);const b=bits.getBigUint64(0);
+ return v===d||v===Math.fround(d)||(a>b?a-b:b-a)<=2n;
+}
+function observedOffgridLevel(v,scheme){
+ if(v===null)return null;
+ const rows=observedOffgridLevels[scheme];
+ let lo=0,hi=rows.length;
+ while(lo<hi){
+  const mid=(lo+hi)>>1,[encoded,k]=rows[mid],decoded=decodeSRGB(encoded);
+  if(decodedGrayMatches(v,decoded))return k;
+  if(v<decoded)hi=mid;else lo=mid+1;
+ }
+ return null;
+}
 function uniformLatticeLevel(scene){
  const v=scene.uniformGray;
  if(v===null)return null;
  const k=Math.round(32*encodeSRGB(v)),d=decodeSRGB(k/32);
- const bits=new DataView(new ArrayBuffer(8));
- bits.setFloat64(0,v);const a=bits.getBigUint64(0);bits.setFloat64(0,d);const b=bits.getBigUint64(0);
- return v===d||v===Math.fround(d)||(a>b?a-b:b-a)<=2n?k:null;
+ return decodedGrayMatches(v,d)?k:null;
 }
 function observedCapsuleGeometry(w,h,k,scheme){
  if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
@@ -133,7 +230,8 @@ export function resolveSceneMaterial(surface,scene){
  if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style!=="regular"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="capsule"||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
- const k=uniformLatticeLevel(scene),[, ,w,h]=surface.rect;
+ const [, ,w,h]=surface.rect;
+ const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme):null);
  const result=k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme)?nativeRegularCapsuleEffect(surface,k/32):surface;
  cache.set(surface,result);return result;
 }
