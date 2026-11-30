@@ -407,42 +407,42 @@
     },
     {
       "path": "rust/public.rs",
-      "line": 336,
+      "line": 343,
       "anchor": "material_with_context",
       "scope": "Finite material projection and fallback parameter selection.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 680,
+      "line": 687,
       "anchor": "union_field",
       "scope": "Portable smooth union, not native merger.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 960,
+      "line": 967,
       "anchor": "Authored host transition",
       "scope": "Portable transition interpolation, not recovered native animation.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 759,
+      "line": 766,
       "anchor": "interaction_step",
       "scope": "Portable optical spring, not native dynamics.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 1107,
+      "line": 1114,
       "anchor": "sample_resolved_group",
       "scope": "Portable group rendering and compositing; native order and coverage unresolved.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -647,10 +647,10 @@
     },
     {
       "path": "rust/public.rs",
-      "line": 521,
+      "line": 528,
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -663,10 +663,10 @@
     },
     {
       "path": "rust/public.rs",
-      "line": 222,
+      "line": 266,
       "anchor": "Target-observed native YCC affine matrix constructor",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -675,6 +675,14 @@
       "anchor": "Resolved inputs only; adaptive selection is not inferred.",
       "scope": "Portable sparse evaluation and binary32 FMA emulation; no claim of unrestricted native selection, timing or final compositor fidelity.",
       "gitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 222,
+      "anchor": "Sparse target-observed native YCC affine constructor",
+      "scope": "Sparse CPU evaluation of resolved native affine parameters, preserving the original fused lane order; not a native parameter selector or GPU compositor.",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -724,9 +732,9 @@
       "path": "rust/public.rs",
       "baselineGitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
       "baselineSource": "benchmarks/baselines/pre-native-face-public.rs",
-      "gitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "gitBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
       "transform": "extendRust",
-      "scope": "Additive explicit native face binding and resolved-parameter CPU constructor. Original default optical route preserved. Automatic selection and feedback not inferred.",
+      "scope": "Sparse affine Rust constructor, equivalent to the previous full matrix composition, with explicit native input contract and no automatic selector changes.",
       "appleEvidence": "evidence/optimization/native-face-constructor/native-face-default-apple.json",
       "softwareEvidence": "evidence/optimization/native-face-constructor/native-face-default-swiftshader.json",
       "bindingEvidence": [
@@ -734,7 +742,9 @@
         "evidence/optimization/native-face-binding/native-face-binding-swiftshader.json"
       ],
       "priorExtensionGitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
-      "matrixEvidence": "evidence/qualification/native-matrix/receipt.json"
+      "matrixEvidence": "evidence/qualification/native-matrix/receipt.json",
+      "priorConstructorGitBlob": "bb7118fde1c062b18b0d1b95df9ff162070f28c9",
+      "sparseEvidence": "evidence/optimization/rust-affine/receipt.json"
     }
   ],
   "addedRuntime": [

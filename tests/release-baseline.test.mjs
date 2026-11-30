@@ -36,6 +36,13 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
     assert.match(e.scope,/default-route regression/);
     if(path===change.appleEvidence)assert.ok(e.native&&e.adapter.vendor==="apple"&&!e.adapter.isFallbackAdapter);
    }
+   if(change.transform==="extendRust"){
+    const e=JSON.parse(await read(change.sparseEvidence));
+    assert.equal(e.sourceBlob,change.gitBlob);assert.equal(e.matrixWords,2145200);assert.equal(e.mismatches,0);
+    assert.equal(e.referenceSHA256,createHash("sha256").update(await read("benchmarks/native-face-matrix-rust-general.txt")).digest("hex"));
+    assert.equal(e.originalNs.length,12);assert.equal(e.sparseNs.length,12);
+    assert.ok(e.sparseMedianNs<e.originalMedianNs);
+   }
    const nativeMatrix=JSON.parse(await read(change.matrixEvidence));
    assert.equal(nativeMatrix.runs.length,4);
    assert.ok(nativeMatrix.runs.every(r=>r.rows.length===30&&r.pending===0&&r.errors.length===0));

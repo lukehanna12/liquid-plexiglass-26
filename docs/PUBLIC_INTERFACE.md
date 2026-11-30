@@ -61,3 +61,10 @@ sparse operator before premultiplied fill composition. Its bounded
 input contract is unchanged. This is a CPU subcomponent, not a native
 automatic material selector. The exact generic-constructor comparison
 is retained in the automated sparse-affine test.
+
+Rust also exposes `public::native_affine_matrix(white, black, saturation)`.
+The filled constructor uses the same sparse fused lane order as the
+independent JavaScript implementation. The prior generic Rust matrix
+composition remains an exact regression reference, with 107,260
+deterministic controls and 2,145,200 identical binary32 words. The
+explicit constructor does not infer any adaptive material parameters.

@@ -149,3 +149,13 @@ median operator latency is 0.2822 versus 4.2352 microseconds, median
 import-plus-call is 0.4579 versus 0.5037 milliseconds, and isolated
 minified bytes are 1,154 versus 1,260. The narrow result is not a
 complete material-stage, browser startup or full distribution ranking.
+
+The Rust filled-matrix path uses the corresponding sparse arithmetic
+with actual f32 fused multiply-add operations. Reproduce the exact
+comparison and optional timing with
+`cargo test --test native_affine_sparse` and
+`cargo test --release --test native_affine_sparse -- --ignored --nocapture`.
+The Apple M2 receipt retains twelve interleaved batches per path,
+429,040 calls per batch, and median 217.95 ns versus 15.71 ns for the
+previous and sparse filled constructor, respectively. It does not
+establish a cross-language peer win or full renderer speed.

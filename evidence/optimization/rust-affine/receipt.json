@@ -1,0 +1,41 @@
+{
+  "controls": 107260,
+  "callsPerBatch": 429040,
+  "originalNs": [
+    217.62665951892598,
+    217.8960586425508,
+    218.13370082043633,
+    216.30860059668098,
+    222.56267947044566,
+    214.53574724967368,
+    218.06688653738578,
+    217.99754335260116,
+    218.33006945739325,
+    216.03288737646838,
+    227.16831064702592,
+    216.11864161849712
+  ],
+  "sparseNs": [
+    15.53876095468954,
+    15.746102927465971,
+    15.576151407794145,
+    15.920620454969233,
+    15.682784821928026,
+    15.76581670706694,
+    15.811462800671267,
+    15.740665206041395,
+    15.587707439865747,
+    15.756008763751632,
+    15.664429889986948,
+    15.677829573000187
+  ],
+  "originalMedianNs": 217.94680099757596,
+  "sparseMedianNs": 15.711725013984712,
+  "target": "25F80 / Apple M2",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "matrixWords": 2145200,
+  "mismatches": 0,
+  "sourceBlob": "e68f5f1558fb6414c9ed982228ebf9912bf11d89",
+  "referenceSHA256": "4f0e2d157b125ca82fb6e97f9b18cdc831c72aef7f1f0003a97271e0d1a3fda4",
+  "scope": "Matched complete filled-matrix function on identical deterministic inputs, optimized Rust test build, interleaved AB/BA batches; not peer rendering latency or complete material-stage qualification."
+}

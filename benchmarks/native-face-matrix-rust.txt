@@ -1,3 +1,47 @@
+/// Sparse target-observed native YCC affine constructor for resolved inputs.
+/// The adaptive parameter selection and fill state are not inferred.
+pub fn native_affine_matrix(white: f32, black: f32, saturation: f32) -> Result<[f32; 20]> {
+    if !(0. ..=1.).contains(&white)
+        || !(0. ..=1.).contains(&black)
+        || !(0. ..=2.).contains(&saturation)
+    {
+        return Err(Error("invalid resolved native face inputs"));
+    }
+    let [lr, lg, lb, cbr, cbg, crg, crb, rr, gb, gr, bb, rbias, gbias, bbias] = [
+        0x3e59b3d0, 0x3f371759, 0x3d93dd98, 0xbdeab368, 0xbec55326, 0xbee88ce7, 0xbd3b98c8,
+        0x3fc9930c, 0xbe3fd1dd, 0xbeefadf3, 0x3fed844d, 0xbf49930c, 0x3ea7cb71, 0xbf6d844d,
+    ]
+    .map(f32::from_bits);
+    let t = white - black;
+    let q = (0.5 - 0.5 * f64::from(saturation)) as f32;
+    let h = saturation.mul_add(0.5, q);
+    let [a, b, c] = [lr, lg, lb].map(|v| t.mul_add(v, 0.));
+    let [u, v, w] = [cbr, cbg, 0.5].map(|v| saturation.mul_add(v, 0.));
+    let [x, y, z] = [w, saturation.mul_add(crg, 0.), saturation.mul_add(crb, 0.)];
+    let one = 1f32;
+    Ok([
+        one.mul_add(a, rr.mul_add(x, 0.)),
+        one.mul_add(b, rr.mul_add(y, 0.)),
+        one.mul_add(c, rr.mul_add(z, 0.)),
+        0.,
+        one.mul_add(black, rr.mul_add(h, rbias)),
+        one.mul_add(a, gb.mul_add(u, gr.mul_add(x, 0.))),
+        one.mul_add(b, gb.mul_add(v, gr.mul_add(y, 0.))),
+        one.mul_add(c, gb.mul_add(w, gr.mul_add(z, 0.))),
+        0.,
+        one.mul_add(black, gb.mul_add(h, gr.mul_add(h, gbias))),
+        one.mul_add(a, bb.mul_add(u, 0.)),
+        one.mul_add(b, bb.mul_add(v, 0.)),
+        one.mul_add(c, bb.mul_add(w, 0.)),
+        0.,
+        bb.mul_add(h, one.mul_add(black, bbias)),
+        0.,
+        0.,
+        0.,
+        1.,
+        0.,
+    ])
+}
 /// Target-observed native YCC affine matrix constructor for explicit resolved
 /// inputs. The caller owns the adaptive parameter selection and fill state.
 pub fn native_face_matrix(
@@ -13,44 +57,7 @@ pub fn native_face_matrix(
     {
         return Err(Error("invalid resolved native face inputs"));
     }
-    let to_ycc = [
-        0x3e59b3d0, 0x3f371759, 0x3d93dd98, 0, 0, 0xbdeab368, 0xbec55326, 0x3f000000, 0,
-        0x3f000000, 0x3f000000, 0xbee88ce7, 0xbd3b98c8, 0, 0x3f000000, 0, 0, 0, 0x3f800000, 0,
-    ]
-    .map(f32::from_bits);
-    let to_rgb = [
-        0x3f800000, 0, 0x3fc9930c, 0, 0xbf49930c, 0x3f800000, 0xbe3fd1dd, 0xbeefadf3, 0,
-        0x3ea7cb71, 0x3f800000, 0x3fed844d, 0, 0, 0xbf6d844d, 0, 0, 0, 0x3f800000, 0,
-    ]
-    .map(f32::from_bits);
-    let identity = [
-        1., 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0., 1., 0.,
-    ];
-    fn concat(a: [f32; 20], b: [f32; 20]) -> [f32; 20] {
-        let orders = [[3, 2, 1, 0], [2, 1, 3, 0], [2, 0, 3, 1], [0, 1, 3, 2]];
-        std::array::from_fn(|n| {
-            let (i, j) = (n / 5, n % 5);
-            let (mut sum, order): (f32, &[usize]) = if j == 4 {
-                (a[i * 5 + 4], &orders[i])
-            } else {
-                (a[i * 5 + 3] * b[15 + j], &[2, 1, 0])
-            };
-            for &k in order {
-                sum = a[i * 5 + k].mul_add(b[k * 5 + j], sum);
-            }
-            sum
-        })
-    }
-    let mut luma = identity;
-    luma[0] = white - black;
-    luma[4] = black;
-    let mut chroma = identity;
-    chroma[6] = saturation;
-    chroma[12] = saturation;
-    chroma[9] = (0.5 - 0.5 * f64::from(saturation)) as f32;
-    chroma[14] = chroma[9];
-    let mut matrix =
-        concat(to_rgb, concat(chroma, concat(luma, to_ycc))).map(|v| v * (1. - fill[3]));
+    let mut matrix = native_affine_matrix(white, black, saturation)?.map(|v| v * (1. - fill[3]));
     for i in 0..3 {
         matrix[i * 5 + 4] += fill[i];
     }
