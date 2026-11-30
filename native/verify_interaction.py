@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-interaction-") as tmp:
             if stage=="baseline":
                 assert row["backdrops"]==1 and row["layers"]==17
             else:
-                assert row["unchangedBackdropScalars"] is True
+                assert row["unchangedBackdropScalars"] is True, (style, scheme, sequence, row["stage"], [(k,x.get(k),y.get(k)) for x,y in zip(row["beforeScalars"],row["currentScalars"]) for k in sorted(x.keys()|y.keys()) if x.get(k)!=y.get(k)])
                 assert row["added"]==int(pressed) and row["layers"]==17+int(pressed)
                 assert row["overlayMatrices"]==([{"matrix":m["overlay"],"opacity":1,"rgba":[1,1,1,1]}] if pressed else []),row
             count+=1

@@ -87,7 +87,7 @@ func emit(_ o: [String:Any]) {
             return ["matrix":m,"opacity":q.opacity,"rgba":q.backgroundColor?.components ?? []]
         }
         let current=now.filter { NSStringFromClass(type(of:$0))=="CABackdropLayer" }.map(scalarWords)
-        emit(["stage":label,"style":style,"scheme":dark ? "dark":"light","layers":now.count,"added":added.count,"overlayMatrices":matrices,"unchangedBackdropScalars":before==current,"textMatrices":now.filter {NSStringFromClass(type(of:$0)).contains("CGDrawingLayer")}.compactMap(matrix)])
+        emit(["stage":label,"style":style,"scheme":dark ? "dark":"light","layers":now.count,"added":added.count,"overlayMatrices":matrices,"unchangedBackdropScalars":before==current,"beforeScalars":before,"currentScalars":current,"textMatrices":now.filter {NSStringFromClass(type(of:$0)).contains("CGDrawingLayer")}.compactMap(matrix)])
     }
 }
 MainActor.assumeIsolated { run() }
