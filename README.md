@@ -2,13 +2,13 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: research release candidate 0.1.0-rc.6; comparative native ranking not yet established.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: private release candidate 0.1.0-rc.6; native and comparative release qualification remain separate.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start from the private source checkout
-- Node 22+; Rust stable; Python 3.11+.
-- `npm test`, `cargo test`, `npm run check:parity`, `npm run check:package`, `cargo build --release`
+- Node 22+; Rust stable; Python 3.11+. Install pinned development dependencies with `npm ci --ignore-scripts`.
+- `npm test`, `cargo test`, `npm run check:parity`, `npm run check:types`, `npm run check:package`, `npm run check:rust-package`, `cargo build --release`
 - `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
-- Browser CI: `npm install --no-save --package-lock=false playwright@1.56.1`, `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
+- Browser CI: `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
 - Source census: `python3 scripts/audit-competitors.py`; matched operator report: `node scripts/operator-bench.mjs`; portable timing: `npm run bench`.
 
 ## Browser API
@@ -52,7 +52,7 @@ The low-level library includes signed extended-sRGB transfer, standalone ColorSy
 
 ## Private package distribution
 
-Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled.
+Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled. TypeScript declarations cover all four package entrypoints. See [private production integration](docs/PRODUCTION.md) for backend policies, installation checks and source-bound artifact assembly.
 
 ## Evidence and limits
 - [Scoped release gate](docs/RELEASE-GATE.md)

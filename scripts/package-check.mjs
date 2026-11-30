@@ -14,7 +14,7 @@ try{
  const pack=Array.isArray(packed)?packed[0]:(packed.filename?packed:packed["@dofinances/liquid-plexiglass-26"]);
  assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
- for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/index.mjs","web/native-affine.mjs","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/index.mjs","web/native-affine.mjs","types/index.d.mts","types/reference.d.mts","types/webgpu.d.mts","types/native-affine.d.mts","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
  const consumer=join(temp,"consumer");mkdirSync(consumer);
  writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
@@ -22,6 +22,11 @@ try{
  const installed=join(consumer,"node_modules","@dofinances","liquid-plexiglass-26");
  const metadata=JSON.parse(readFileSync(join(installed,"package.json")));
  assert.equal(metadata.private,true);assert.equal(metadata.version,pack.version);
+ for(const [key,entry] of Object.entries(metadata.exports)){
+  assert.ok(entry.types&&entry.import,key);assert.ok(readFileSync(join(installed,entry.types)).length>0,key);
+ }
+ assert.equal(Object.keys(metadata.dependencies??{}).length,0);
+
  const smoke=`
 import assert from "node:assert/strict";
 import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference} from "@dofinances/liquid-plexiglass-26";
@@ -46,5 +51,27 @@ try{
 }finally{await server.close();}
 `;
  writeFileSync(join(consumer,"smoke.mjs"),smoke);exec(process.execPath,["smoke.mjs"],consumer);
- console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:4,installedConsumer:"passed",shaderServing:"passed"}));
+ const typed=`import { Glass, glassEffect, ContinuousScene, render, renderUnion, createCanvasRenderer, nativeFaceMatrix, type Surface, type Viewport } from "@dofinances/liquid-plexiglass-26";
+import { roundedBoxField } from "@dofinances/liquid-plexiglass-26/reference";
+import { query, createEvaluator } from "@dofinances/liquid-plexiglass-26/webgpu";
+import { nativeAffineMatrix } from "@dofinances/liquid-plexiglass-26/native-affine";
+const scene = new ContinuousScene(1,1,[.2,.4,.6,1]);
+const surface: Surface = glassEffect({rect:[0,0,20,20],glass:Glass.regular});
+const view: Viewport = {width:2,height:2,samples:1};
+const frame: Float32Array = await render(surface,scene,view,{}, {backend:"cpu"});
+await renderUnion([surface],scene,view,{backend:"cpu"});
+const offscreen = await createCanvasRenderer({width:2,height:2},scene,{offscreen:true});
+offscreen.draw(surface); offscreen.dispose();
+nativeFaceMatrix({white:.8,black:.2,saturation:1,premultipliedFill:[0,0,0,0]});
+roundedBoxField(0,0,20,20,4); query({x:0,y:0,w:20,h:20,r:4}); nativeAffineMatrix(.8,.2,1); void createEvaluator; void frame;
+// @ts-expect-error unknown material
+glassEffect({rect:[0,0,20,20],glass:new Glass({style:"incorrect"})});
+// @ts-expect-error invalid backend
+await render(surface,scene,view,{}, {backend:"metal"});
+// @ts-expect-error plain dimensions require explicit offscreen mode
+await createCanvasRenderer({width:2,height:2},scene);
+`;
+ writeFileSync(join(consumer,"consumer.mts"),typed);
+ exec(process.execPath,[join(root,"node_modules/typescript/bin/tsc"),"--strict","--noEmit","--module","nodenext","--target","es2022","consumer.mts"],consumer);
+ console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:4,installedConsumer:"passed",typedConsumer:"passed",shaderServing:"passed"}));
 }finally{rmSync(temp,{recursive:true,force:true});}

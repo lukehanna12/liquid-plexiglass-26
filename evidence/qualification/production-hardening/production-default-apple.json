@@ -1,0 +1,49 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 0,
+  "mismatchBytes": 0,
+  "original": [
+    9.09999942779541,
+    7.600000381469727,
+    10.399999618530273,
+    6.100000381469727,
+    5,
+    10.700000762939453,
+    10.699999809265137,
+    4.899999618530273,
+    7,
+    9.699999809265137,
+    7.600000381469727,
+    5.09999942779541
+  ],
+  "optimized": [
+    8.5,
+    8.199999809265137,
+    8.300000190734863,
+    8.300000190734863,
+    3.8999996185302734,
+    4.199999809265137,
+    7.800000190734863,
+    9,
+    8.300000190734863,
+    9.5,
+    7.799999237060547,
+    7.800000190734863
+  ],
+  "originalMedianMs": 7.600000381469727,
+  "optimizedMedianMs": 8.25,
+  "sourceRuntimeBytes": 191395,
+  "candidateRuntimeBytes": 193702,
+  "sourceRuntimeRequests": 32,
+  "candidateRuntimeRequests": 32,
+  "scope": "Production host-routing and resource-lifecycle hardening; exact finite default-route A/B versus immediate prior runtime"
+}

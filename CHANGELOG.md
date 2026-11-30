@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.1.0-rc.6 private production hardening
+
+- Explicit auto, CPU and GPU backend routing for surface, union,
+  container and AIR frame APIs; absent adapters fall back only in auto mode.
+- Observable WebGPU availability errors, reliable initialization cleanup,
+  and preserved device, validation and shader failures.
+- Strict ESM TypeScript declarations for all four package entry points.
+- Pinned development dependencies and installed package consumer tests.
+- Private npm, Rust and browser artifact assembly with source commit
+  and per-file SHA-256 manifest; no registry or public site publication.
+- Native-derived resolved face constructor, finite grayscale selector
+  and luminance notification quantizer. These are bounded native
+  compatibility APIs, not general backdrop feedback inference.
+- Exact CPU sampling, half rounding and affine optimizations.
+
+The native-equivalence and 30-peer comparative release gates remain
+separate from the functional and private distribution validation.

@@ -1,3 +1,4 @@
+import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {validateAirUniforms} from "./air-optics.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
@@ -17,7 +18,7 @@ export function packAirQuery(p,u){
 export async function createAirOpticsEvaluator(source){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw Error("WebGPU unavailable");
+ if(!adapter)throw new WebGPUUnavailableError();
  const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
@@ -27,7 +28,7 @@ export async function createAirOpticsEvaluator(source){
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
   const b=device.createBuffer({size:a.byteLength,usage,mappedAtCreation:true});
-  if(track)owned.push(b);new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();return b;
+  try{new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();}catch(e){b.destroy();throw e;}if(track)owned.push(b);return b;
  }
  try{
   const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");

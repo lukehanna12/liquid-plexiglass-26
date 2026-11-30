@@ -1,0 +1,281 @@
+{
+  "web/index.mjs": [
+    {
+      "start": 0,
+      "before": [
+        "import {query,pointReference,createEvaluator,renderTile} from \"./gpu-evaluator.mjs\";\n"
+      ],
+      "after": [
+        "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";\n"
+      ]
+    },
+    {
+      "start": 28,
+      "before": [
+        "export {ContinuousScene,createEvaluator,renderTile,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};\n"
+      ],
+      "after": [
+        "export {ContinuousScene,createEvaluator,renderTile,WebGPUUnavailableError,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};\n"
+      ]
+    },
+    {
+      "start": 209,
+      "before": [
+        " return render(frame.surface,frame.scene,frame.viewport,frame.state);\n"
+      ],
+      "after": [
+        " return render(frame.surface,frame.scene,frame.viewport,frame.state,{backend:options?.backend??\"auto\"});\n"
+      ]
+    },
+    {
+      "start": 212,
+      "before": [],
+      "after": [
+        " if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError(\"Glass surface and fixed source required\");\n"
+      ]
+    },
+    {
+      "start": 215,
+      "before": [
+        "export async function render(surface,scene,viewport,state){\n"
+      ],
+      "after": [
+        "// Host backend routing; never mask shader, validation or device-loss errors.\n",
+        "function requireBackend(backend){if(![\"auto\",\"cpu\",\"gpu\"].includes(backend))throw RangeError(\"Invalid rendering backend\");}\n",
+        "export async function render(surface,scene,viewport,state,{backend=\"auto\"}={}){\n",
+        " requireBackend(backend);\n",
+        " if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError(\"Glass surface and fixed source required\");\n"
+      ]
+    },
+    {
+      "start": 219,
+      "before": [
+        " if(plan.route===\"cpu\")return renderCPU(surface,scene,options,state,sample,plan);\n",
+        " const gpu=await createEvaluator(scene,{path:surface.path,kernel:\"diamond\",integrator:\"direct\"});\n",
+        " try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}\n",
+        " catch(e){if(surface.path&&String(e.message).includes(\"Unresolved vector path sample\"))return renderCPU(surface,scene,options,state,sample,{...plan,route:\"cpu\"});throw e;}\n",
+        " finally{gpu.dispose();}\n"
+      ],
+      "after": [
+        " const cpu=()=>renderCPU(surface,scene,options,state,sample,{...plan,route:\"cpu\"});\n",
+        " if(backend===\"cpu\"||backend===\"auto\"&&(plan.route===\"cpu\"||!globalThis.navigator?.gpu))return cpu();\n",
+        " if(plan.route!==\"gpu\")throw RangeError(\"GPU coordinate precision exhausted\");\n",
+        " let gpu;\n",
+        " try{gpu=await createEvaluator(scene,{path:surface.path,kernel:\"diamond\",integrator:\"direct\"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}\n",
+        " catch(e){if(backend===\"auto\"&&(e instanceof WebGPUUnavailableError||surface.path&&String(e.message).includes(\"Unresolved vector path sample\")))return cpu();throw e;}\n",
+        " finally{gpu?.dispose();}\n"
+      ]
+    },
+    {
+      "start": 275,
+      "before": [
+        "export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){\n",
+        " if(!Array.isArray(group)||!group.length)throw RangeError(\"Invalid union\");\n"
+      ],
+      "after": [
+        "export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend=\"auto\"}={}){\n",
+        " requireBackend(backend);\n",
+        " if(!Array.isArray(group)||!group.length||group.some(s=>!(s?.glass instanceof Glass)))throw RangeError(\"Invalid union\");\n",
+        " if(!(scene instanceof ContinuousScene))throw TypeError(\"Fixed source required\");\n"
+      ]
+    },
+    {
+      "start": 280,
+      "before": [
+        " if(plans.some(p=>p.route===\"cpu\"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:\"cpu\",budget:Math.min(...plans.map(p=>p.budget))});\n",
+        " const gpu=await createEvaluator(scene,{kernel:\"diamond\",integrator:\"direct\"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}\n"
+      ],
+      "after": [
+        " const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:\"cpu\",budget:Math.min(...plans.map(p=>p.budget))});\n",
+        " if(backend===\"cpu\"||backend===\"auto\"&&(plans.some(p=>p.route===\"cpu\")||!globalThis.navigator?.gpu))return cpu();\n",
+        " if(plans.some(p=>p.route!==\"gpu\"))throw RangeError(\"Union GPU precision exhausted\");\n",
+        " let gpu;\n",
+        " try{gpu=await createEvaluator(scene,{kernel:\"diamond\",integrator:\"direct\"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}\n",
+        " catch(e){if(backend===\"auto\"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}\n",
+        " finally{gpu?.dispose();}\n"
+      ]
+    },
+    {
+      "start": 294,
+      "before": [
+        " if(backend===\"gpu\"&&!useGPU)throw Error(\"WebGPU unavailable\");\n",
+        " const gpu=useGPU?await createAirOpticsEvaluator(source):null,out=new Float32Array(width*height*4),count=samples*samples;\n"
+      ],
+      "after": [
+        " if(backend===\"gpu\"&&!useGPU)throw new WebGPUUnavailableError();\n",
+        " const out=new Float32Array(width*height*4),count=samples*samples;\n",
+        " let gpu=null;\n",
+        " if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!==\"auto\"||!(e instanceof WebGPUUnavailableError))throw e;}\n",
+        "\n"
+      ]
+    },
+    {
+      "start": 349,
+      "before": [
+        " for(let y=0;y<sh;y+=strip){\n"
+      ],
+      "after": [
+        " try{for(let y=0;y<sh;y+=strip){\n"
+      ]
+    },
+    {
+      "start": 351,
+      "before": [],
+      "after": [
+        "  const stripPlans=groups.flat().map(s=>precisionPlan(s,scene,sub));\n",
+        "  if(stripPlans.some(p=>p.route===\"unsupported\"))throw RangeError(\"Coordinate precision exhausted\");\n",
+        "  if(stripPlans.some(p=>p.route!==\"gpu\")){\n",
+        "   if(backend===\"auto\")return renderContainerReference(container,scene,options,state);\n",
+        "   throw RangeError(\"Container GPU precision exhausted\");\n",
+        "  }\n"
+      ]
+    },
+    {
+      "start": 353,
+      "before": [
+        "   const v=group.length===1?await render(group[0],scene,sub,state):await renderUnion(group,scene,sub,{spacing:container.spacing,state});\n"
+      ],
+      "after": [
+        "   const v=group.length===1?await render(group[0],scene,sub,state,{backend:\"gpu\"}):await renderUnion(group,scene,sub,{spacing:container.spacing,state,backend:\"gpu\"});\n"
+      ]
+    },
+    {
+      "start": 361,
+      "before": [],
+      "after": [
+        " }catch(e){if(backend===\"auto\"&&(e instanceof WebGPUUnavailableError||String(e.message).includes(\"Unresolved vector path sample\")))return renderContainerReference(container,scene,options,state);throw e;}\n"
+      ]
+    }
+  ],
+  "web/gpu-evaluator.mjs": [
+    {
+      "start": 7,
+      "before": [],
+      "after": [
+        "// Host availability is distinct from shader, device and validation failures.\n",
+        "export class WebGPUUnavailableError extends Error {\n",
+        " constructor(message=\"WebGPU unavailable\"){super(message);this.name=\"WebGPUUnavailableError\";}\n",
+        "}\n"
+      ]
+    },
+    {
+      "start": 52,
+      "before": [
+        " if(!adapter)throw new Error(\"No WebGPU adapter\");\n"
+      ],
+      "after": [
+        " if(!adapter)throw new WebGPUUnavailableError(\"No WebGPU adapter\");\n"
+      ]
+    },
+    {
+      "start": 66,
+      "before": [
+        " const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError(\"GPU buffer limit\");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});if(track)owned.push(buffer);new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();return buffer;};\n"
+      ],
+      "after": [
+        " const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError(\"GPU buffer limit\");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});try{new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();}catch(e){buffer.destroy();throw e;}if(track)owned.push(buffer);return buffer;};\n"
+      ]
+    }
+  ],
+  "web/canvas.mjs": [
+    {
+      "start": 0,
+      "before": [
+        "import {packPrefix} from \"./gpu-evaluator.mjs\";\n"
+      ],
+      "after": [
+        "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";\n"
+      ]
+    },
+    {
+      "start": 15,
+      "before": [],
+      "after": [
+        " if(!canvas||typeof canvas!==\"object\"||!Number.isSafeInteger(canvas.width)||!Number.isSafeInteger(canvas.height)||(!offscreen&&typeof canvas.getContext!==\"function\"))throw TypeError(\"Canvas or offscreen dimensions required\");\n"
+      ]
+    },
+    {
+      "start": 16,
+      "before": [
+        " if(!adapter)throw Error(\"WebGPU unavailable\");\n"
+      ],
+      "after": [
+        " if(!adapter)throw new WebGPUUnavailableError();\n"
+      ]
+    },
+    {
+      "start": 18,
+      "before": [
+        " const context=offscreen?null:canvas.getContext(\"webgpu\");\n",
+        " if(!offscreen&&!context){device.destroy();throw Error(\"WebGPU canvas unavailable\");}\n"
+      ],
+      "after": [
+        " let context=null;\n"
+      ]
+    },
+    {
+      "start": 43,
+      "before": [
+        "  context?.unconfigure();target?.destroy();target=null;\n",
+        "  for(const b of buffers)b.destroy();\n",
+        "  device.destroy();\n"
+      ],
+      "after": [
+        "  try{context?.unconfigure();}finally{try{target?.destroy();target=null;for(const b of buffers)b.destroy();}finally{device.destroy();}}\n"
+      ]
+    },
+    {
+      "start": 48,
+      "before": [],
+      "after": [
+        "  context=offscreen?null:canvas.getContext(\"webgpu\");\n",
+        "  if(!offscreen&&!context)throw new WebGPUUnavailableError(\"WebGPU canvas unavailable\");\n"
+      ]
+    }
+  ],
+  "web/air-optics-gpu.mjs": [
+    {
+      "start": 0,
+      "before": [],
+      "after": [
+        "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";\n"
+      ]
+    },
+    {
+      "start": 19,
+      "before": [
+        " if(!adapter)throw Error(\"WebGPU unavailable\");\n"
+      ],
+      "after": [
+        " if(!adapter)throw new WebGPUUnavailableError();\n"
+      ]
+    },
+    {
+      "start": 29,
+      "before": [
+        "  if(track)owned.push(b);new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();return b;\n"
+      ],
+      "after": [
+        "  try{new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();}catch(e){b.destroy();throw e;}if(track)owned.push(b);return b;\n"
+      ]
+    }
+  ],
+  "web/half-sampler-gpu.mjs": [
+    {
+      "start": 1,
+      "before": [],
+      "after": [
+        "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";\n"
+      ]
+    },
+    {
+      "start": 3,
+      "before": [
+        " if(!adapter)throw Error(\"No WebGPU adapter\");\n"
+      ],
+      "after": [
+        " if(!adapter)throw new WebGPUUnavailableError(\"No WebGPU adapter\");\n"
+      ]
+    }
+  ]
+}

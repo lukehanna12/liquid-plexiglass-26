@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Verify an independently installed private crate, with no registry access."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+import tempfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def run(args, cwd=ROOT):
+    subprocess.run(args, cwd=cwd, check=True, timeout=120)
+
+with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
+    d = Path(temp)
+    package = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]
+    assert package["publish"] is False
+    name, version = package["name"], package["version"]
+    run(["cargo", "package", "--offline", "--allow-dirty", "--target-dir", str(d / "target")])
+    archive = d / "target/package" / f"{name}-{version}.crate"
+    extracted = d / "extracted"
+    with tarfile.open(archive, "r:gz") as t:
+        files = t.getmembers()
+        prefix = f"{name}-{version}/"
+        assert all(f.isfile() and f.name.startswith(prefix) and ".." not in Path(f.name).parts for f in files)
+        names = {f.name.removeprefix(prefix) for f in files}
+        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "README.md"} <= names
+        assert not any(n.startswith(("evidence/", "native/", "tests/", "benchmark-output/", ".github/")) for n in names)
+        t.extractall(extracted, filter="data")
+    crate = extracted / f"{name}-{version}"
+    consumer = d / "consumer"
+    (consumer / "src").mkdir(parents=True)
+    (consumer / "Cargo.toml").write_text(
+        '[package]\nname = "lp26-consumer"\nversion = "0.0.0"\nedition = "2021"\npublish = false\n'
+        f'[dependencies]\n{name} = {{ path = {json.dumps(str(crate))} }}\n'
+    )
+    (consumer / "src/lib.rs").write_text("""
+#[test]
+fn standalone_consumer() {
+    use liquid_plexiglass_26::{Scene, Interaction, Viewport, public::{Glass, PublicShape, Scheme, native_luma_notification, native_regular_capsule_notification_binding}};
+    let scene = Scene::new(1,1,vec![[0.2,0.4,0.6,1.]],[0.,0.],[1.,1.]).unwrap();
+    let surface = Glass::REGULAR.surface([0.,0.,320.,64.],PublicShape::Capsule,Interaction::default()).unwrap();
+    let view = Viewport{width:2,height:2,origin:[159.,31.],density:1.,magnification:1.,samples:2};
+    let frame = view.render(&surface,&scene).unwrap();
+    assert_eq!(frame.len(),4);
+    assert!(frame.iter().flatten().all(|v| v.is_finite()));
+    let n = native_luma_notification(0.3125).unwrap();
+    let rows = native_regular_capsule_notification_binding(n,Scheme::Light).unwrap();
+    let bound = Glass::REGULAR.appearance(Scheme::Light).surface_with_native_face_binding([0.,0.,320.,64.],PublicShape::Capsule,None,rows,false).unwrap();
+    assert_eq!(view.render(&bound,&scene).unwrap().len(),4);
+}
+""")
+    run(["cargo", "test", "--offline", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)
+    print(json.dumps({"version":version,"private":True,"files":len(names),"archiveBytes":archive.stat().st_size,"sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"packagedBuild":"passed","externalConsumer":"passed"}))

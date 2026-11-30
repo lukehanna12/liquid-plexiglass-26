@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {hardenProduction} from "../benchmarks/production-hardening.mjs";
 import {extendWeb,extendRust} from "../benchmarks/native-face-binding-extension.mjs";
 import {specializeHalfRound} from "../benchmarks/half-round-specialization.mjs";
 import {specializeHalfAlign} from "../benchmarks/half-align-specialization.mjs";
@@ -22,8 +23,17 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
+ const production=new Map(record.productionChanges.map(r=>[r.path,r]));
+ assert.equal(production.size,record.productionChanges.length);
  for(const r of record.runtime){
-  const raw=await read(r.path),change=approved.get(r.path);
+  const final=await read(r.path),change=approved.get(r.path),hardening=production.get(r.path);
+  let raw=final;
+  if(hardening){
+   raw=await read(hardening.baselineSource);
+   assert.equal(blob(raw),hardening.priorGitBlob);
+   assert.equal(final.toString("utf8"),hardenProduction(r.path,raw.toString("utf8")));
+   assert.equal(blob(final),hardening.gitBlob);
+  }
   if(!change){assert.equal(blob(raw),r.gitBlob,r.path);continue;}
   assert.equal(change.baselineGitBlob,r.gitBlob);
   const original=await read(change.baselineSource);
@@ -132,6 +142,14 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  }
  for(const r of record.addedRuntime??[]){const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
+ for(const path of production.keys())assert.ok(record.runtime.some(r=>r.path===path));
+ const defaults=await Promise.all(record.productionEvidence.map(async p=>JSON.parse(await read(p))));
+ assert.deepEqual(defaults.map(e=>e.native),[true,false]);
+ for(const e of defaults){
+  assert.equal(e.float32Words,23232);assert.equal(e.rgba8Bytes,884736);assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);
+  assert.match(e.scope,/Production host-routing/);
+ }
+ assert.equal(defaults[0].adapter.vendor,"apple");assert.equal(defaults[0].adapter.isFallbackAdapter,false);
 });
 test("known non-native decisions are bound to pinned source and named anchors",async()=>{
  for(const r of record.annotations){

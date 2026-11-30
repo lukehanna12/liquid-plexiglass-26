@@ -4,10 +4,26 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./web/index.mjs",
-    "./reference": "./web/reference.mjs",
-    "./webgpu": "./web/gpu-evaluator.mjs",
-    "./native-affine": "./web/native-affine.mjs"
+    ".": {
+      "types": "./types/index.d.mts",
+      "import": "./web/index.mjs",
+      "default": "./web/index.mjs"
+    },
+    "./reference": {
+      "types": "./types/reference.d.mts",
+      "import": "./web/reference.mjs",
+      "default": "./web/reference.mjs"
+    },
+    "./webgpu": {
+      "types": "./types/webgpu.d.mts",
+      "import": "./web/gpu-evaluator.mjs",
+      "default": "./web/gpu-evaluator.mjs"
+    },
+    "./native-affine": {
+      "types": "./types/native-affine.d.mts",
+      "import": "./web/native-affine.mjs",
+      "default": "./web/native-affine.mjs"
+    }
   },
   "engines": {
     "node": ">=22"
@@ -18,7 +34,10 @@
     "bench": "node scripts/bench.mjs",
     "check:package": "node scripts/package-check.mjs",
     "check:parity": "node scripts/parity.mjs && node scripts/optical-parity.mjs && node scripts/air-parity.mjs && node scripts/mip-parity.mjs && node scripts/vector-parity.mjs && node scripts/public-parity.mjs && node scripts/output-parity.mjs && node scripts/air-optics-parity.mjs && node scripts/half-sampler-parity.mjs && node scripts/blur-helper-parity.mjs",
-    "build:browser": "node scripts/build-browser.mjs"
+    "build:browser": "node scripts/build-browser.mjs",
+    "check:types": "node scripts/check-types.mjs",
+    "check:rust-package": "python3 scripts/check-rust-package.py",
+    "build:private-release": "python3 scripts/private-distribution.py"
   },
   "description": "Native-evidence continuous optical field with independent Rust and WebGPU implementations",
   "files": [
@@ -28,9 +47,14 @@
     "README.md",
     "docs",
     "scripts/serve.mjs",
-    "scripts/build-browser.mjs"
+    "scripts/build-browser.mjs",
+    "types",
+    "CHANGELOG.md"
   ],
   "devDependencies": {
-    "esbuild": "0.25.12"
-  }
+    "esbuild": "0.25.12",
+    "typescript": "6.0.3",
+    "playwright": "1.56.1"
+  },
+  "types": "./types/index.d.mts"
 }

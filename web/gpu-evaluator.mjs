@@ -5,6 +5,10 @@ import {validateViewport} from "./precision.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {diamond} from "./native-diamond.mjs";
 import {airLPHBackground} from "./air-material.mjs";
+// Host availability is distinct from shader, device and validation failures.
+export class WebGPUUnavailableError extends Error {
+ constructor(message="WebGPU unavailable"){super(message);this.name="WebGPUUnavailableError";}
+}
 export const LANES=56,OUTPUT=16;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dot=(a,b)=>a.reduce((z,x,i)=>z+x*b[i],0);
 export function pointReference(a,scene,{kernel="box",lod=null,field=null,precision="transport"}={}){
@@ -50,7 +54,7 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
  if(!["box","diamond"].includes(kernel)||!["prefix","direct"].includes(integrator))throw new RangeError("Invalid kernel");
  if(!(scene instanceof ContinuousScene))throw new TypeError("Fixed source required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw new Error("No WebGPU adapter");
+ if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const device=await adapter.requestDevice();
  const owned=[],errors=[];let disposed=false,lost=false;
  const onError=e=>errors.push(e.error?.message??"Uncaptured GPU error");
@@ -64,7 +68,7 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
  const info=await shader.getCompilationInfo();const compilationErrors=info.messages.filter(x=>x.type==="error");
  if(compilationErrors.length)throw new Error(compilationErrors.map(e=>e.lineNum+":"+e.linePos+" "+e.message).join("\n"));
  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module:shader,entryPoint:"main"}});
- const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError("GPU buffer limit");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});if(track)owned.push(buffer);new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();return buffer;};
+ const make=(data,usage,track=true)=>{if(data.byteLength>device.limits.maxBufferSize)throw RangeError("GPU buffer limit");const buffer=device.createBuffer({size:data.byteLength,usage,mappedAtCreation:true});try{new Uint8Array(buffer.getMappedRange()).set(new Uint8Array(data.buffer,data.byteOffset,data.byteLength));buffer.unmap();}catch(e){buffer.destroy();throw e;}if(track)owned.push(buffer);return buffer;};
  if(!["prefix","direct"].includes(integrator))throw new RangeError("Invalid integrator");
  const source=scene.toFloat32(),prefixBytes=(scene.width+1)*(scene.height+1)*32;
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);

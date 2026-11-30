@@ -1,4 +1,4 @@
-import {query,pointReference,createEvaluator,renderTile} from "./gpu-evaluator.mjs";
+import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
@@ -26,7 +26,7 @@ import {mode4Field,mode5Field} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
 export {airLPHFace,airLPHComposite,airLPHBackground,AIR_LPH_EPSILON} from "./air-material.mjs";
-export {ContinuousScene,createEvaluator,renderTile,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};
+export {ContinuousScene,createEvaluator,renderTile,WebGPUUnavailableError,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};
 import {nativeAffineMatrix} from "./native-affine.mjs";
 export {nativeAffineMatrix};
 // Target-observed QuartzCore affine YCC constructor. The caller supplies the
@@ -207,21 +207,28 @@ export function renderRebasedReference(surface,scene,viewport,state,options){
 }
 export async function renderRebased(surface,scene,viewport,state,options){
  const frame=rebaseFrame(surface,scene,{samples:4,...viewport},state,options);
- return render(frame.surface,frame.scene,frame.viewport,frame.state);
+ return render(frame.surface,frame.scene,frame.viewport,frame.state,{backend:options?.backend??"auto"});
 }
 export function renderReference(surface,scene,viewport,state){
+ if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
  const options={samples:4,...viewport},plan=precisionPlan(surface,scene,options);
  return renderCPU(surface,scene,options,state,sample,{...plan,route:plan.route==="unsupported"?"unsupported":"cpu"});
 }
-export async function render(surface,scene,viewport,state){
+// Host backend routing; never mask shader, validation or device-loss errors.
+function requireBackend(backend){if(!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid rendering backend");}
+export async function render(surface,scene,viewport,state,{backend="auto"}={}){
+ requireBackend(backend);
+ if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
  const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
  if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
  if(surface.glass.style==="identity")return new Float32Array(options.width*options.height*4);
- if(plan.route==="cpu")return renderCPU(surface,scene,options,state,sample,plan);
- const gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond",integrator:"direct"});
- try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
- catch(e){if(surface.path&&String(e.message).includes("Unresolved vector path sample"))return renderCPU(surface,scene,options,state,sample,{...plan,route:"cpu"});throw e;}
- finally{gpu.dispose();}
+ const cpu=()=>renderCPU(surface,scene,options,state,sample,{...plan,route:"cpu"});
+ if(backend==="cpu"||backend==="auto"&&(plan.route==="cpu"||!globalThis.navigator?.gpu))return cpu();
+ if(plan.route!=="gpu")throw RangeError("GPU coordinate precision exhausted");
+ let gpu;
+ try{gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
+ catch(e){if(backend==="auto"&&(e instanceof WebGPUUnavailableError||surface.path&&String(e.message).includes("Unresolved vector path sample")))return cpu();throw e;}
+ finally{gpu?.dispose();}
 }
 // Public semantic counterparts. Union planning and transition interpolation are
 // portable authored behavior, not native morph/merge equations.
@@ -273,13 +280,20 @@ function groupQuery(group,x,y,spacing,state,computed){
 export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
  const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
-export async function renderUnion(group,scene,viewport,{spacing=0,state={}}={}){
- if(!Array.isArray(group)||!group.length)throw RangeError("Invalid union");
+export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend="auto"}={}){
+ requireBackend(backend);
+ if(!Array.isArray(group)||!group.length||group.some(s=>!(s?.glass instanceof Glass)))throw RangeError("Invalid union");
+ if(!(scene instanceof ContinuousScene))throw TypeError("Fixed source required");
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- if(plans.some(p=>p.route==="cpu"))return renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
- const gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});try{return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}finally{gpu.dispose();}
+ const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+ if(backend==="cpu"||backend==="auto"&&(plans.some(p=>p.route==="cpu")||!globalThis.navigator?.gpu))return cpu();
+ if(plans.some(p=>p.route!=="gpu"))throw RangeError("Union GPU precision exhausted");
+ let gpu;
+ try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}
+ catch(e){if(backend==="auto"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}
+ finally{gpu?.dispose();}
 }
 
 // Explicit host mapping. No inference of native capture coordinates or uniforms.
@@ -292,8 +306,11 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
  const plan=precisionPlan(surface,{origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},view);
  if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
  const useGPU=backend!=="cpu"&&plan.route==="gpu"&&Boolean(globalThis.navigator?.gpu);
- if(backend==="gpu"&&!useGPU)throw Error("WebGPU unavailable");
- const gpu=useGPU?await createAirOpticsEvaluator(source):null,out=new Float32Array(width*height*4),count=samples*samples;
+ if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
+ const out=new Float32Array(width*height*4),count=samples*samples;
+ let gpu=null;
+ if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+
  const [left,top,w,h]=sourceRect,options={tolerance:plan.budget};
  let batch=[],indices=[];
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
@@ -347,11 +364,17 @@ export async function renderContainer(container,scene,viewport,state={}, {backen
  const n=view.samples,sw=view.width*n,sh=view.height*n;
  // Bounded strips of actual final samples, never an optical field cache.
  const output=new Float32Array(view.width*view.height*4),strip=Math.max(n,Math.floor(262144/sw/n)*n);
- for(let y=0;y<sh;y+=strip){
+ try{for(let y=0;y<sh;y+=strip){
   const h=Math.min(strip,sh-y),sub={width:sw,height:h,origin:[view.origin[0],view.origin[1]+y/(view.rate*n)],density:view.density*n,magnification:view.magnification,samples:1};
+  const stripPlans=groups.flat().map(s=>precisionPlan(s,scene,sub));
+  if(stripPlans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+  if(stripPlans.some(p=>p.route!=="gpu")){
+   if(backend==="auto")return renderContainerReference(container,scene,options,state);
+   throw RangeError("Container GPU precision exhausted");
+  }
   const accum=new Float32Array(sw*h*4);
   for(const group of groups){
-   const v=group.length===1?await render(group[0],scene,sub,state):await renderUnion(group,scene,sub,{spacing:container.spacing,state});
+   const v=group.length===1?await render(group[0],scene,sub,state,{backend:"gpu"}):await renderUnion(group,scene,sub,{spacing:container.spacing,state,backend:"gpu"});
    for(let k=0;k<v.length;k+=4){const inv=1-v[k+3];for(let c=0;c<4;c++)accum[k+c]=v[k+c]+accum[k+c]*inv;}
   }
   for(let j=0;j<h;j++)for(let i=0;i<sw;i++){
@@ -359,6 +382,7 @@ export async function renderContainer(container,scene,viewport,state={}, {backen
    for(let c=0;c<4;c++)output[b+c]+=accum[a+c]/(n*n);
   }
  }
+ }catch(e){if(backend==="auto"&&(e instanceof WebGPUUnavailableError||String(e.message).includes("Unresolved vector path sample")))return renderContainerReference(container,scene,options,state);throw e;}
  return output;
 }
 export class GlassEffectContainerView extends GlassEffectContainer {

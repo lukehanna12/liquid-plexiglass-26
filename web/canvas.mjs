@@ -1,4 +1,4 @@
-import {packPrefix} from "./gpu-evaluator.mjs";
+import {packPrefix,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {makeQuery,sample} from "./index.mjs";
 import {precisionPlan,renderCPU} from "./precision.mjs";
@@ -13,11 +13,11 @@ function transport(scene,integrator){
 }
 export async function createCanvasRenderer(canvas,scene,{path=null,integrator="direct",offscreen=false}={}){
  if(!(scene instanceof ContinuousScene)||!["prefix","direct"].includes(integrator)||typeof offscreen!=="boolean")throw TypeError("Fixed source and valid integrator required");
+ if(!canvas||typeof canvas!=="object"||!Number.isSafeInteger(canvas.width)||!Number.isSafeInteger(canvas.height)||(!offscreen&&typeof canvas.getContext!=="function"))throw TypeError("Canvas or offscreen dimensions required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter();
- if(!adapter)throw Error("WebGPU unavailable");
+ if(!adapter)throw new WebGPUUnavailableError();
  const device=await adapter.requestDevice();
- const context=offscreen?null:canvas.getContext("webgpu");
- if(!offscreen&&!context){device.destroy();throw Error("WebGPU canvas unavailable");}
+ let context=null;
  const buffers=[],errors=[];
  let disposed=false,lost=false,target=null,lastFrame=null,reading=false;
  const onError=e=>errors.push(e.error?.message??"Uncaptured WebGPU error");
@@ -41,11 +41,11 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
  function dispose(){
   if(disposed)return;
   disposed=true;lastFrame=null;device.removeEventListener("uncapturederror",onError);
-  context?.unconfigure();target?.destroy();target=null;
-  for(const b of buffers)b.destroy();
-  device.destroy();
+  try{context?.unconfigure();}finally{try{target?.destroy();target=null;for(const b of buffers)b.destroy();}finally{device.destroy();}}
  }
  try{
+  context=offscreen?null:canvas.getContext("webgpu");
+  if(!offscreen&&!context)throw new WebGPUUnavailableError("WebGPU canvas unavailable");
   const code=await Promise.all(["vector-path.wgsl","continuous.wgsl","canvas.wgsl"].map(async name=>{
    const response=await fetch(new URL(name,import.meta.url));
    if(!response.ok)throw Error("Shader unavailable: "+name);

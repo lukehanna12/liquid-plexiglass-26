@@ -1,0 +1,239 @@
+/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */
+export type Vec2 = readonly [number, number];
+export type Vec4 = readonly [number, number, number, number];
+export type RGBA = [number, number, number, number];
+export type Rect = Vec4;
+export type Scheme = "light" | "dark";
+export type GlassStyle = "regular" | "clear" | "identity";
+export type OpticalStyle = Exclude<GlassStyle, "identity">;
+export type Shape = "auto" | "rectangle" | "rounded-rectangle" | "square" | "circle" | "capsule" | "path";
+export type Key = string | number | bigint | boolean | symbol;
+export type Backend = "auto" | "cpu" | "gpu";
+export type BackendOptions = { backend?: Backend };
+export interface Viewport {
+  width: number;
+  height: number;
+  origin?: Vec2;
+  density?: number;
+  magnification?: number;
+  samples?: number;
+}
+export interface ValidatedViewport extends Required<Viewport> { rate: number; pixel: number; span: Vec2 }
+export interface Interaction { pointer?: Vec4; hover?: number; press?: number; fieldTolerance?: number }
+export interface PrecisionPlan { readonly route: "gpu" | "cpu" | "unsupported"; readonly rate: number; readonly pixel: number; readonly budget: number; readonly gpuEstimate: number; readonly cpuEstimate: number; readonly pathTolerance: number; readonly gpuGrid: boolean }
+export const TARGET: string;
+export const SCOPE: string;
+export const MAX_OUTPUT_PIXELS: number;
+export const MAX_FINAL_SAMPLES: number;
+export function validateViewport(viewport: Viewport): ValidatedViewport;
+export function precisionPlan(surface: Surface, scene: Pick<ContinuousScene,"origin"|"step">, viewport: Viewport): PrecisionPlan;
+
+export class Glass {
+  constructor(options?: { style?: GlassStyle; tint?: Vec4 | null; interactive?: boolean; scheme?: Scheme });
+  static readonly regular: Glass;
+  static readonly clear: Glass;
+  static readonly identity: Glass;
+  readonly style: GlassStyle;
+  readonly hasTint: boolean;
+  readonly rgba: Vec4;
+  readonly isInteractive: boolean;
+  readonly scheme: Scheme;
+  tint(rgba: Vec4 | null): Glass;
+  equals(other: unknown): boolean;
+  interactive(enabled?: boolean): Glass;
+  appearance(scheme: Scheme): Glass;
+}
+export type Curve = readonly [Vec2, Vec2] | readonly [Vec2, Vec2, Vec2] | readonly [Vec2, Vec2, Vec2, Vec2];
+export type Contours = readonly (readonly Curve[])[];
+export interface PreparedPath {
+  readonly origin: Vec2;
+  readonly scale: number;
+  readonly tolerance: number;
+  readonly normalizedTolerance: number;
+  readonly gpuEligible: boolean;
+  readonly curves: Float32Array;
+  readonly contours: Contours;
+  readonly fillRule: "nonzero" | "evenodd";
+}
+export interface BlurContext { helperWidth: number; helperHeight: number; otherRadius: number; transformScale?: number; globalMipGate?: number }
+export interface SurfaceOptions {
+  rect: Rect;
+  id?: Key | null;
+  glass?: Glass;
+  shape?: Shape;
+  radii?: Vec4;
+  path?: PreparedPath | null;
+  union?: Key | null;
+  namespace?: Key;
+  unionNamespace?: Key | null;
+  blurContext?: BlurContext | null;
+  projection?: "presentation" | "air-background";
+  nativeFaceBinding?: string | null;
+}
+export interface Surface extends Readonly<Required<Omit<SurfaceOptions,"nativeFaceBinding">>> {
+  readonly nativeFaceBinding?: string;
+  readonly geometry: Readonly<{ shape:Exclude<Shape,"path"|"auto">;minDimension:number;layer:number;backdrop:string;content:string;material:OpticalStyle;source:string;geometryScope:string;radius: number; radii: Vec4; cornerLanes: Vec4; renderMode: number; nativeMode: number; width: number; height: number }>;
+}
+export function glassEffect(options: SurfaceOptions): Surface;
+export function defaultGlassEffect(options: SurfaceOptions): Surface;
+export const DefaultGlassEffectShape: Readonly<{ role: "fill"; layoutDirectionBehavior: "fixed"; sizeThatFits(proposal?: readonly [number|null,number|null]): Vec2; path(rect: Rect): Surface }>;
+export function glassEffectID(surface: Surface,id: Key|null,namespace?: Key): Surface;
+export function glassEffectUnion(surface: Surface,union: Key|null,namespace?: Key): Surface;
+export type Transition = "matchedGeometry"|"materialize"|"identity";
+export const GlassEffectTransition: Readonly<Record<Transition,Transition>>;
+export function glassEffectTransition(from: Surface,to: Surface,t: number,style?: Transition): {surface: Surface; opacity: number};
+export function glassButtonStyle(prominent?: boolean|Glass,tint?: Vec4|null): Glass;
+export function glassProminentButtonStyle(tint?: Vec4|null): Glass;
+export function stepInteraction(value: number,velocity: number,target: number,dt: number,rate?: number): [number,number];
+
+export class ContinuousScene {
+  constructor(width: number,height: number,rgba: ArrayLike<number>,options?: {origin?: Vec2; step?: Vec2});
+  readonly width: number; readonly height: number; readonly origin: Vec2; readonly step: Vec2; readonly rgba: Float64Array;
+  withOrigin(origin: Vec2): ContinuousScene;
+  toFloat32(): Float32Array;
+  rect(a:number,b:number,c:number,d:number,channel:number): number;
+  box(x:number,y:number,rx?:number,ry?:number): RGBA;
+}
+export interface Field { distance: number; gradient?: Vec2|null; opticalNormal?: Vec2; levelCurvature?: number|null }
+export interface ContourResult { distance: number|null; signedInterval: Vec2|null; inside: boolean|null; converged: boolean; nearestOffset: Vec2; [key:string]: unknown }
+export function prepareVectorPath(contours: Contours,options?: {fillRule?: PreparedPath["fillRule"]; tolerance?: number}): PreparedPath;
+export function contourField(contours: Contours,p: Vec2,options?: {fillRule?: PreparedPath["fillRule"]; tolerance?: number; maxNodes?: number}): ContourResult;
+export function field(surface: Surface,x:number,y:number,options?: {tolerance?:number}): Field;
+export interface Material { readonly amount:number; readonly depth:number; readonly regular:boolean; readonly useFaceMatrix:boolean; readonly airBackground:boolean; readonly rows:readonly number[]; readonly face:Vec2; readonly film:number; readonly pitch:number; readonly filter:PublicFilterScalars; readonly faceScope:string; readonly scope:string }
+export function material(surface:Surface): Material|null;
+export interface OpticalQuery extends Float32Array { readonly logical?: {geometry:readonly number[];source:Vec2;diamondStep:Vec2|null;lanes:Float64Array} }
+export function makeQuery(surface:Surface,x:number,y:number,state?:Interaction): OpticalQuery;
+export function sample(surface:Surface,scene:ContinuousScene,x:number,y:number,state?:Interaction): RGBA;
+export function renderReference(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction): Float32Array;
+export function render(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:BackendOptions): Promise<Float32Array>;
+export interface RebaseOptions {anchor?:Vec2;originOffset?:Vec2}
+export interface RebasedFrame {readonly surface:Surface;readonly scene:ContinuousScene;readonly viewport:Viewport;readonly state:Interaction}
+export function rebaseFrame(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions): RebasedFrame;
+export function renderRebasedReference(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions): Float32Array;
+export function renderRebased(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions&BackendOptions): Promise<Float32Array>;
+
+export interface GlassView<T=unknown> {readonly contentView:T;readonly style:OpticalStyle;readonly cornerRadius:number;readonly tintColor:Vec4|null;readonly surface:Surface}
+export function glassEffectView<T=unknown>(options:{rect:Rect;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;contentView?:T;id?:Key|null;namespace?:Key}):GlassView<T|null>;
+export class GlassEffectContainer {
+  constructor(options?:{spacing?:number});
+  spacing:number; surfaces:Surface[];
+  add(surface:Surface):this;
+  groups():Surface[][];
+}
+export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
+  constructor(options?:{spacing?:number;contentView?:T});
+  contentView:T|null;
+  addView(view:GlassView):this;
+}
+export interface UnionOptions extends BackendOptions {spacing?:number;state?:Interaction}
+export function unionField(group:readonly Surface[],x:number,y:number,spacing?:number,tolerance?:number): {distance:number;opticalNormal:Vec2};
+export function sampleUnion(group:readonly Surface[],scene:ContinuousScene,x:number,y:number,options?:Omit<UnionOptions,"backend">):RGBA;
+export function renderUnion(group:readonly Surface[],scene:ContinuousScene,viewport:Viewport,options?:UnionOptions):Promise<Float32Array>;
+export function sampleContainer(container:GlassEffectContainer,scene:ContinuousScene,x:number,y:number,state?:Interaction):RGBA;
+export function renderContainerReference(container:GlassEffectContainer,scene:ContinuousScene,viewport:Viewport,state?:Interaction):Float32Array;
+export function renderContainer(container:GlassEffectContainer,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:BackendOptions):Promise<Float32Array>;
+export function rebaseContainer(container:GlassEffectContainer,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions):{container:GlassEffectContainer;scene:ContinuousScene;viewport:Viewport;state:Interaction};
+
+export class WebGPUUnavailableError extends Error {constructor(message?:string)}
+export interface AdapterInfo {vendor:string;architecture:string;device?:string;description?:string;isFallbackAdapter:boolean}
+export interface CanvasRenderer {
+ readonly adapter:AdapterInfo; readonly lastRoute:"gpu"|"cpu"|"identity"|null;readonly status:"ready"|"failed"|"disposed";
+ readonly deviceLost:Promise<Readonly<{reason:string;message:string;disposed:boolean}>>;
+ updateScene(next:ContinuousScene):void;
+ draw(surface:Surface,viewport?:Omit<Viewport,"width"|"height">,state?:Interaction):void;
+ idle():Promise<void>;readPixels():Promise<Uint8Array>;dispose():void;
+}
+export interface CanvasOptions {path?:PreparedPath|null;integrator?:"direct"|"prefix";offscreen?:boolean}
+export function createCanvasRenderer(canvas:HTMLCanvasElement|OffscreenCanvas,scene:ContinuousScene,options?:CanvasOptions):Promise<CanvasRenderer>;
+export function createCanvasRenderer(canvas:{width:number;height:number},scene:ContinuousScene,options:CanvasOptions&{offscreen:true}):Promise<CanvasRenderer>;
+export interface Evaluator {adapter:AdapterInfo;evaluate(rows:readonly OpticalQuery[]):Promise<Float32Array>;dispose():void}
+export function createEvaluator(scene:ContinuousScene,options?:{path?:PreparedPath|null;integrator?:"direct"|"prefix";kernel?:"box"|"diamond"}):Promise<Evaluator>;
+export function renderTile(evaluator:Evaluator,viewport:Viewport&{makeQuery:(x:number,y:number)=>OpticalQuery}):Promise<Float32Array>;
+
+export interface AirUniforms {
+ readonly displacementMatrix:readonly number[];readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly outerStart:number;readonly outerEnd:number;readonly blurWord:number;
+ readonly shadowAmount:number;readonly shadowHeight:number;readonly shadowOffset?:Vec2;readonly shadowBlurWord:number;readonly shadowCoverageScale:number;readonly faceRows:readonly number[];readonly shadowRows:readonly number[];
+ readonly shadowFaceOpacity:number;readonly shadowBaseAlpha:number;readonly blurWeights:Vec4;readonly blurDistances:Vec4;readonly faceOpacity:number;readonly shadowDistanceOffset:number;readonly shadowOpacity:number;readonly outerOpacity:number;
+ readonly holdingOpacity:number;readonly holdingStart:number;readonly holdingEnd:number;readonly clampLimit:number;readonly preserveHue:boolean;readonly holdingWhite:number;readonly complex:boolean;readonly edr:number;
+}
+export interface AirPoint {uv:Vec2;normal:Vec2;distance:number;shadowDistance:number;coverage:number;shadowShapeOpacity:number}
+export interface AirResult {rgba:RGBA;discarded:boolean;innerLOD:number|null;outerLOD:number|null;shadowLOD:number|null;shadowWeight:number}
+export interface MipLevel {width:number;height:number;values:ArrayLike<number>}
+export class AirMipSource {
+ constructor(levels:readonly MipLevel[]);readonly count:number;readonly texels:number;
+ static fromFixedMipScenes(entries:readonly FixedMipEntry[]):AirMipSource;
+ sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array};
+}
+export function decodeAirNoBleedUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number}):AirUniforms;
+export function validateAirUniforms<T extends AirUniforms>(uniforms:T):T;
+export function evaluateAirNoBleed(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA):AirResult;
+export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms):Promise<AirResult[]>;dispose():void}>;
+export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export const AIR_LPH_EPSILON:number;
+export function continuousAirLOD(x:number):number;
+export function airCoverage(distance:number,fwidth:number,opacity?:number):number;
+export function airLPHFace(sample:Vec4,rows:readonly number[],opacity?:number):RGBA;
+export function airLPHBackground(sample:Vec4,rows:readonly number[]):RGBA;
+export function airLPHComposite(shadow:Vec4,face:Vec4,coverage:number,options?:Partial<Pick<AirUniforms,"holdingOpacity"|"holdingStart"|"holdingEnd"|"holdingWhite"|"clampLimit"|"preserveHue"|"edr">>&{distance?:number}):RGBA;
+
+export function nativeAffineMatrix(white:number,black:number,saturation:number):number[];
+export function nativeFaceMatrix(options:{white:number;black:number;saturation:number;premultipliedFill:Vec4}):Readonly<{matrix:readonly number[];nativeFaceBinding:string;scope:string}>;
+export function nativeRegularCapsuleLatticeBinding(level:number,scheme:Scheme):string;
+export function nativeLumaNotification(value:number):number;
+export function nativeRegularCapsuleNotificationBinding(notification:number,scheme:Scheme):string;
+export function nativeHalfBlendBits(taps:ArrayLike<number>,kx:number,ky:number):number;
+export function nativeHalfTrilinearBits(tapsA:ArrayLike<number>&Iterable<number>,tapsB:ArrayLike<number>&Iterable<number>,kx:number,ky:number,bx:number,by:number,r:number):number;
+export function nativeHalfMipWeights(kx:number,ky:number,r:number):RGBA;
+export function nativeHalfAxis(u:number,n:number):[number,number,number];
+export class NativeHalfTexture {
+ constructor(width:number,height:number,words:ArrayLike<number>);readonly width:number;readonly height:number;
+ static fromValues(width:number,height:number,values:ArrayLike<number>):NativeHalfTexture;
+ taps(u:number,v:number,c:number):{words:RGBA;kx:number;ky:number};sampleBits(u:number,v:number,c:number):number;sample(u:number,v:number,c:number):number;
+}
+export class NativeHalfMipTexture {
+ constructor(levels:readonly NativeHalfTexture[]);readonly count:number;
+ sampleBits(u:number,v:number,lod:number,c:number):number;sample(u:number,v:number,lod:number,c:number):number;
+}
+export interface HalfQuery {taps:ArrayLike<number>&Iterable<number>;kx:number;ky:number;tapsB?:ArrayLike<number>&Iterable<number>;bx?:number;by?:number;r?:number}
+export function createHalfSamplerEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly HalfQuery[]):Promise<Uint16Array>;dispose():void}>;
+export function nativeHalfDownsample(src:ArrayLike<number>,w:number,h:number):{width:number;height:number;values:Float64Array};
+
+export interface PublicFilterScalars {readonly minDimension:number;readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly backdropScale:number;readonly radius:number;readonly selectedSurfaceScale:number;readonly transformScale:number;readonly blurWord:number;readonly scope:string}
+export interface MipSelection {readonly available:number;readonly maximum:number;readonly level:number;readonly logLevel:number;readonly alignment:number;readonly product:number;readonly otherProduct:number;readonly surfaceFlags:number}
+export interface BlurCallerResult extends MipSelection {readonly globalMipGate:number;readonly factor:number;readonly radiusOperand:number;readonly otherOperand:number;readonly captureScale:number;readonly selectedSurfaceScale:number;readonly transformScale:number;readonly blurWord:number}
+export function nativePublicBlurRadius(style:OpticalStyle,width:number,height:number):number;
+export function observedBlurWord(radius:number,transformScale?:number,surfaceScale?:number):number;
+export function airTextureMipLOD(blurWord:number,distribution:number):number;
+export function publicFilterScalars(style:OpticalStyle,width:number,height:number,options?:{selectedSurfaceScale?:number;transformScale?:number}):PublicFilterScalars;
+export function nativeMipSelection(width:number,height:number,radiusOperand:number,otherOperand:number):MipSelection;
+export function nativeMipSurfaceFlags(level:number,globalByte?:number):number;
+export function nativeMipCaptureBounds(width:number,height:number,radiusOperand:number,otherOperand:number,bounds:Rect):MipSelection&{readonly paddedBounds:Rect};
+export function nativeBlurCaller(options:BlurContext&{radius:number;captureScale:number;transformScale:number}):BlurCallerResult;
+export function nativeBlurContext(style:OpticalStyle,width:number,height:number,options:BlurContext):BlurCallerResult;
+export function nativeBlurAlpha(alpha:Vec4):RGBA;
+export function nativeComplexRefraction(inner:number,outer:number,alpha:Vec4):number;
+export interface FixedMipOptions {origin?:Vec2;step?:Vec2;base:Vec2;limits:Vec4;baseSize:Vec2;mipSize:Vec2;unorm?:boolean;noBaseMip?:boolean;levelCount?:number}
+export interface FixedMipEntry {readonly level:MipLevel&{readonly sourceOrigin:Vec2;readonly sourcePitch:number|null;readonly sourcePitchXY?:Vec2};readonly encoding:"bgra8-unorm-normalized-rgba"|"rgba16float";readonly scene:ContinuousScene}
+export function fixedMipScenes(src:ArrayLike<number>,w:number,h:number,options:FixedMipOptions):FixedMipEntry[];
+export function fixedMipField(entries:readonly FixedMipEntry[]):Readonly<{encoding:FixedMipEntry["encoding"];uv(x:number,y:number):Vec2;continuous(x:number,y:number,lod:number,rx?:number,ry?:number):RGBA;native(x:number,y:number,lod:number):RGBA}>;
+export function nativeStaticTintGraph(options:{style:OpticalStyle;scheme:Scheme;opacity?:number|null;interactive?:boolean}):Readonly<{layerCount:number;filterCount:number;baseScale:number;tintMatrix:readonly number[]|null;vibrancy:readonly number[];backdropAware:boolean;scope:string}>;
+export function nativeButtonAppearance(scheme:Scheme,pressed:boolean):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:boolean}>;
+export function nativeButtonState(state:{tracking:boolean;pressed:boolean}|undefined,event:"down"|"move"|"up"|"cancel",inside:boolean):Readonly<{tracking:boolean;pressed:boolean;activate:boolean}>;
+export function nativeFirstSuccessor(source:ArrayLike<number>,destination:ArrayLike<number>):RGBA;
+export function nativeSecondSuccessor(source:ArrayLike<number>,dest0:ArrayLike<number>,dest1:ArrayLike<number>,maskWord:number,options?:{covered?:boolean}):{color0:RGBA;color1:RGBA};
+
+export type OutputFormat = "rgba16Float"|"bgra8Unorm"|"bgra8Unorm_sRGB"|"bgra10XR"|"bgra10XR_sRGB";
+export const OUTPUT_FORMATS:readonly OutputFormat[];
+export function decodeSRGB(x:number):number;
+export function encodeSRGB(x:number):number;
+export function standaloneDisplayConversion(rgba:Vec4):RGBA;
+export function encodeFixedOutput(rgba:Vec4,format:OutputFormat):Uint8Array;
+export interface Subpath {start:Vec2;segments:Curve[];closed:boolean}
+export interface SVGOperation {subpaths:Subpath[];fill:boolean;stroke:boolean;width:number;cap:"round"|"butt"|"square";join:"round"|"bevel"|"miter";miter:number;rule:"nonzero"|"evenodd"}
+export interface IconSVG {viewBox:Rect;ops:SVGOperation[];arcTolerance:number}
+export function parsePath(d:string,options?:{arcTolerance?:number}):Subpath[];
+export function parseIconSVG(xml:string,options?:{arcTolerance?:number}):IconSVG;
+export interface StrokeUnion {entries:{curve:Curve;r:number;box:Rect}[];error:number;extent:Rect}
+export function prepareStrokeUnion(svg:IconSVG):StrokeUnion;
+export function strokeImplicit(model:StrokeUnion,p:Vec2,options?:{tolerance?:number}):{lower:number;upper:number;inside:boolean|null;nodes:number};
+export function strokeDistance(model:StrokeUnion,p:Vec2,options?:{tolerance?:number;maxCells?:number}):{signedInterval:Vec2|null;converged:boolean;cells:number;inside:boolean|null};

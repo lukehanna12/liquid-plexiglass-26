@@ -1,7 +1,8 @@
 // Standalone integer half compatibility compute; continuous optical rendering is separate.
+import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 export async function createHalfSamplerEvaluator(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw Error("No WebGPU adapter");
+ if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false;
  const onError=e=>errors.push(e.error?.message??"GPU error");
  device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
