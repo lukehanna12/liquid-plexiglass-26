@@ -310,3 +310,5 @@ export function rebaseContainer(container,scene,viewport,state={},options={}){
  if(!frame){const anchor=options.anchor??viewport.origin??[0,0],offset=options.originOffset??[0,0];const relative=(p)=>p.map((v,i)=>v-anchor[i]);return {container:local,scene:scene.withOrigin(relative(scene.origin)),viewport:{...viewport,origin:relative(viewport.origin??[0,0]).map((v,i)=>v+offset[i])},state};}
  return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:activeState??frame.state});
 }
+
+export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";

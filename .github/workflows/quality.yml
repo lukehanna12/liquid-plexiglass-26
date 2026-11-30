@@ -27,6 +27,7 @@ jobs:
       - run: node scripts/vector-parity.mjs
       - run: node scripts/public-parity.mjs
       - run: node scripts/output-parity.mjs
+      - run: node scripts/compositor-parity.mjs
       - run: node scripts/air-optics-parity.mjs
       - run: node scripts/half-sampler-parity.mjs
       - run: node scripts/blur-helper-parity.mjs

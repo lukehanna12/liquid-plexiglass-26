@@ -41,7 +41,7 @@ fn even(x: f64) -> f64 {
         0.
     }
 }
-fn half_bits(x: f64) -> u16 {
+pub(crate) fn half_bits(x: f64) -> u16 {
     let sign = if x.is_sign_negative() { 0x8000 } else { 0 };
     let a = x.abs();
     if a >= 65520. {
