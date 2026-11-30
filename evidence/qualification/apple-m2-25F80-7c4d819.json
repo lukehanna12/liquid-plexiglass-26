@@ -1,0 +1,278 @@
+{
+  "target": "25F80 / M2",
+  "budgetSeconds": 3000,
+  "checks": [
+    {
+      "name": "portable",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.7
+    },
+    {
+      "name": "rust",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.55
+    },
+    {
+      "name": "field-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.29
+    },
+    {
+      "name": "optical-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "air-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.24
+    },
+    {
+      "name": "mip-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.25
+    },
+    {
+      "name": "vector-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.89
+    },
+    {
+      "name": "public-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "output-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.29
+    },
+    {
+      "name": "compositor-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.35
+    },
+    {
+      "name": "native-compositor-witness",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.42
+    },
+    {
+      "name": "native-compositor-metal",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.67
+    },
+    {
+      "name": "air-optics-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.29
+    },
+    {
+      "name": "half-sampler-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.39
+    },
+    {
+      "name": "blur-helper-parity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.44
+    },
+    {
+      "name": "native-blur-helper",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.96
+    },
+    {
+      "name": "native-caller-integrity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.05
+    },
+    {
+      "name": "output-witness-integrity",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.03
+    },
+    {
+      "name": "native-public-surface",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.83
+    },
+    {
+      "name": "native-button-appearance",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 32.18
+    },
+    {
+      "name": "native-public-paths",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 4.59
+    },
+    {
+      "name": "native-half-sampler",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.06
+    },
+    {
+      "name": "oracle-half-sampler",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.36
+    },
+    {
+      "name": "native-xr-encoding",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.32
+    },
+    {
+      "name": "native-public-radius",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.47
+    },
+    {
+      "name": "native-container-factors",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 27.15
+    },
+    {
+      "name": "native-tint-graph",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 33.23
+    },
+    {
+      "name": "apple-container",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 3.72
+    },
+    {
+      "name": "apple-half-sampler",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.55
+    },
+    {
+      "name": "apple-air-optics",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.13
+    },
+    {
+      "name": "apple-webgpu",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.3
+    },
+    {
+      "name": "apple-point-specialization",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 7.53
+    },
+    {
+      "name": "apple-vector-webgpu",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.04
+    },
+    {
+      "name": "browser-tab-zoom",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 1.5
+    }
+  ],
+  "releaseQualified": false,
+  "remainingReleaseGates": [
+    "30 comparable competitor operator suites",
+    "complete native public behavior and interaction coverage",
+    "unproved native scalar and color stages"
+  ],
+  "sdk": "26.5",
+  "sourceCommit": "7c4d81926130cdc36d326a49f19d7c17b01e2136",
+  "oracleCommit": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+  "elapsedSeconds": 164.08,
+  "targetChecksPassed": true,
+  "scope": "Complete bounded native regression suite on the exact target, not full comparative release qualification.",
+  "logSha256": {
+    "portable": "618446a2011f6b3328b5cce8806bafe38e0bf9af3c90528dfa712a085405da1a",
+    "rust": "7a56187ab8a9b33eccc66ad8c58ff192b6cc53d54d35f5905d2e645c5f36e5d3",
+    "field-parity": "7eccbe85be91aca8bfbf6ee8872e64a4c45dc08eb7b70e55000edec9c0e68d89",
+    "optical-parity": "6cc67ce3a3db1ec3f7b677a2edd2f2f49ff374571d268886943ec696f00548b0",
+    "air-parity": "5832e55c715b4e5a738d0e575521e72543281331eead9605d73a4fa2d0724b74",
+    "mip-parity": "d61d79d0e67cb547917c9ab4c7e098a86adcd05174299ec7bdec47f8c25b13cb",
+    "vector-parity": "69038af2aa1205c5206cc3d3988d6a1206e0b3172979070a01464b12a28f0dd3",
+    "public-parity": "e704aef0fb1b45d2310d0adb8d43c3e7c4ddd47e3be03cda4d169a62c4c54edd",
+    "output-parity": "dcf8785965ee82ce76aceea2fef735804bc6b8aa401224517163589be10e65ab",
+    "compositor-parity": "5b39e6df1d6566521cdb3a77d279aecf9ca831fb8367da9770c2cdd660f7254f",
+    "native-compositor-witness": "f33e34952946c81e958ff9365914b99a976ec0fd47aa7a6eef23a9ce29b89560",
+    "native-compositor-metal": "d8742ee4f218e0ac940898ee525831726cf86939f98b2c3b781d49b11198f924",
+    "air-optics-parity": "463bdb0265a1189d4ca4f9489e28f45ab05802eb4892490b047c46e8f041b553",
+    "half-sampler-parity": "defdd79aec2a422332db7c72af64e4a8658f8b91ec7b8521d1afcc3ab0ca8dae",
+    "blur-helper-parity": "463faf5887ab35b1aa0738820b7d61a85b56784904739ec51b11796c4ee3c4ed",
+    "native-blur-helper": "55bf338f935d409c638ef89a5a1485a894b7218cf51d8616f5baec8f0616b79d",
+    "native-caller-integrity": "e354b79d0bba32d668f7658c408b1cddac01f9417820c140973ba7182dd46df8",
+    "output-witness-integrity": "0600792e336ec5922c597e62ab5581a27b5e4b201e5ccf6458c31c134443d0ff",
+    "native-public-surface": "9845635f06cdc1e068b24b1d6a3d2892b64fd950032a3dfb39d560309af29257",
+    "native-button-appearance": "bffb81084552bb5719276e2b150dcd386929d54d324f10cd91cb00874acd0054",
+    "native-public-paths": "010910aa5a0e47420683787d177506f9c553bab5286d9b0f1a2ed4b7dccfa9b9",
+    "native-half-sampler": "9b69366a8abf23c8ec8b6624bb5a910c24fce4f8ede77010fa232d3c9e560659",
+    "oracle-half-sampler": "5e36348a409f15e33c6ac002f6cfbaad6084a1db1947f2b3ddb28cebd362dbc7",
+    "native-xr-encoding": "4ac8f44bb4a3992a7dec93502604d82b69b05c9510484576bd97777b3eab36d5",
+    "native-public-radius": "62adb5d4a63b407f4938e91b951f42efa7d1bbacdccd338a2d9fc9aeced5b038",
+    "native-container-factors": "3d69b5c260b381e2da8e4dd940898c47ed880a67387d5da01fe80a9dd9b82487",
+    "native-tint-graph": "34d171c378076cf24cf7428cf349e844aae4ca03a0ec9b27c7b81b9bdd2b3012",
+    "apple-container": "443ff7f837e80f7955b4501a5f662287ba5135be71e2f227ab2f71586aed5faf",
+    "apple-half-sampler": "79e7178cdd73afe1c6ccfb1874822b8aa678c4b097e7e4c9810462d9807639fa",
+    "apple-air-optics": "ea66db54b399b000ba7a1b22f6158b0bbff4fabe0472451d543a5c6226311725",
+    "apple-webgpu": "67cba6bbbbfdb52e8f02fdb2b9d92230bd0167bc71a9fe48676d89c11e688a0e",
+    "apple-point-specialization": "8f9d65f2dc0166687067eb82ac58fe0ae951e585f6ac837099ce8e174ac0f618",
+    "apple-vector-webgpu": "361832e1cab6546f44e5e8f59ca96c971a55a14bff143033cca4224d5529299a",
+    "browser-tab-zoom": "480ff405a2887bf4fb6e05ecc05f87d78f3f628c0b5aa32d849a77a02670d94d"
+  },
+  "interactionDiagnostic": {
+    "initialFailure": {
+      "style": "regular",
+      "scheme": "dark",
+      "stage": "down",
+      "scalar": "inputFaceColorMatrixWhite",
+      "baselineHex": "3fe0000000000000",
+      "observedHex": "3fe2f9d360000000"
+    },
+    "adjustment": "3-second settled baseline before events; unchanged scalar, matrix, layer and click assertions",
+    "fullRetest": "passed",
+    "scope": "intermittent appearance scalar; timing or external state dependency not conclusively identified"
+  },
+  "captureDiagnostic": {
+    "status": "blocked",
+    "command": "native/capture.sh",
+    "error": "could not create image from window; Screen capture failed; check permission",
+    "nativeFrames": 0,
+    "scope": "owned native window capture not qualified; no permission changes attempted"
+  }
+}
