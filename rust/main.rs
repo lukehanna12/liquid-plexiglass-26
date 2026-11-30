@@ -291,8 +291,8 @@ fn air_optics_contract() {
                         2 => PublicShape::Circle,
                         _ => panic!("AIR frame shape"),
                     };
-                    let effect = Effect::new("air", [0., 0., 32., 24.], Glass::REGULAR, shape)
-                        .unwrap();
+                    let effect =
+                        Effect::new("air", [0., 0., 32., 24.], Glass::REGULAR, shape).unwrap();
                     let view = Viewport {
                         width: b[1] as usize,
                         height: b[2] as usize,

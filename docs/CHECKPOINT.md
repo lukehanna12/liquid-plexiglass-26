@@ -11,7 +11,7 @@
 - Native public radius: 52 exact cases. Apple hardware Chromium WebGPU: 270 field and 60 AIR queries; max field error 9.919079069220516e-6, color error 5.686362103407561e-7, AIR error 7.96981538653263e-7 against continuous reference. Headed canvas resize and 1e6 magnification direct f64 fallback passed; offscreen scene update, stale-frame rejection and disposal passed.
 - Initial local CPU timing: median 110919 to 166452 logical queries/second, unchanged checksums, before additional public API changes; not a final throughput claim.
 
-## Resume
+## Historical resume notes (superseded by current RELEASE-GATE.md)
 - Reproduce native container factors. No completed fresh result was obtained before stopping.
 - Browser tab zoom test timed out at initial studio readiness; corrected the root demo module path, but this correction and zoom test have not been rerun.
 - Close native public behavior and dynamic event coverage, final blur selection, GPU arithmetic and color pipeline obligations. No claim of universal native equivalence or unbounded precision.

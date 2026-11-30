@@ -1,6 +1,6 @@
 # RC6 qualification checkpoint
 
-Target: macOS 26.5.1, build 25F80, Apple M2/G14G. Private source release candidate. This record does not authorize registry publication or change the native completion gate.
+Target: macOS 26.5.1, build 25F80, Apple M2/G14G. Private source release candidate. This record does not authorize registry publication or supersede the current six-gate standalone release policy.
 
 ## Reproduced measurements
 

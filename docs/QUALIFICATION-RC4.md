@@ -12,6 +12,6 @@ Target: macOS 26.5.1 (25F80), M2 / G14G. Oracle revision: 9ba14d6e18442cd2b833a6
 
 The native qualification runner includes the fresh tint reproduction, expanded AIR parity, caller-fixture integrity, and Apple GPU frame checks. Portable CI includes the new parity, fixture and WebGPU tests. Exact run artifacts are generated in benchmark-output, not bundled with distribution.
 
-## Remaining original release gates
+## Historical native research limits (superseded release policy)
 
 The Oracle's unrestricted scalar producer, native G14G arithmetic, and runtime display pipeline proofs remain open. The explicit optical path requires supplied native operands; it is not a universal SwiftUI/AppKit renderer. The static tint graph is not native hue or dynamic event recovery. The numerical field is continuous but uses bounded floating-point arithmetic; arbitrary-precision magnification is not claimed. Release qualification remains false. No production website changes or public package publication are authorized by this candidate.

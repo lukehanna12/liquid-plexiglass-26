@@ -61,7 +61,7 @@ Run `npm pack` from the source checkout and install the resulting local tarball 
 - [RC5 qualification](docs/QUALIFICATION-RC5.md)
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)
 - [Architecture and coverage](docs/ARCHITECTURE.md)
-- [Native completion gate](docs/NATIVE_GATE.md)
+- [Native target evidence reproduction](docs/NATIVE_GATE.md)
 - [Internal numerical and performance controls](benchmarks/README.md)
 - [Oracle witness manifest](evidence/oracle/manifest.json)
 - [Site provenance](evidence/provenance.json)
