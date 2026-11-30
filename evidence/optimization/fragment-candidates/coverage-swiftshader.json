@@ -1,0 +1,49 @@
+{
+  "native": false,
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": true
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 0,
+  "mismatchBytes": 0,
+  "original": [
+    8.699999809265137,
+    10.100000381469727,
+    8.899999618530273,
+    11,
+    10.5,
+    11.399999618530273,
+    12.100000381469727,
+    12.800000190734863,
+    10,
+    9.600000381469727,
+    12.899999618530273,
+    9
+  ],
+  "optimized": [
+    9.90000057220459,
+    10.399999618530273,
+    12.300000190734863,
+    12.09999942779541,
+    10.100000381469727,
+    10.59999942779541,
+    8.699999809265137,
+    11.600000381469727,
+    11,
+    10.100000381469727,
+    8.299999237060547,
+    8.300000190734863
+  ],
+  "originalMedianMs": 10.300000190734863,
+  "optimizedMedianMs": 10.25,
+  "sourceRuntimeBytes": 183663,
+  "candidateRuntimeBytes": 183875,
+  "sourceRuntimeRequests": 31,
+  "candidateRuntimeRequests": 31,
+  "scope": "same shader operations; finite A/B software or hardware controls, not universal proof"
+}

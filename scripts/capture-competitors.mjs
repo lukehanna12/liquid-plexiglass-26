@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm, readdir } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { resolve, join, relative, isAbsolute } from "node:path";
+import { resolve, join, relative, isAbsolute, dirname } from "node:path";
 import { createHash } from "node:crypto";
 const native=process.env.LP_NATIVE==="1",compact=process.env.LP_DISTRIBUTION==="compact",fixture=process.env.LP_DISTRIBUTION==="fixture";
 const filter=new Set((process.env.LP_RUNTIME_FILTER??"").split(",").filter(Boolean));
@@ -28,6 +28,21 @@ delete env.GITHUB_TOKEN;delete env.GH_TOKEN;
 function git(dir,...args){const p=spawnSync("git",["-c","core.hooksPath=/dev/null","-c","protocol.file.allow=never",...args],{cwd:dir,env,encoding:"utf8",timeout:45000,maxBuffer:1024*1024});if(p.status!==0)throw Error(p.stderr?.slice(-800)||"git failed");return p.stdout.trim();}
 const pinned=JSON.parse(await readFile("benchmarks/operator-mappings.json","utf8")).mappings;
 const report={kind:"exploratory default-API browser captures and resource timings; NOT native fidelity rankings",density,cases:cases.map(c=>c.case),environment:{platform:process.platform,arch:process.arch,node:process.version,backend:native?"Chrome Apple M2 hardware":"Chromium SwiftShader",distribution:compact?"compact":fixture?"fixture-minified":"source"},metricScope:{startup:"Navigation start to adapter-defined fixtureReady; actual first paint and equivalent readiness not independently established",storage:"Encoded body bytes of locally requested executable and stylesheet resources, excluding scene source and fixture HTML; not package or installed storage",renderSpeed:"Completed GPU draw via queue or explicit gl.finish, forced redraw; logical lens controls only; native and software environments separate; not equivalent native fidelity or fully qualified timing"},results:[]};
+// Emulate Vite's inline worker import without running upstream build scripts.
+// Workers use a blob containing a separately bundled, pinned source module.
+const shaderLoaders={".svg":"dataurl",".png":"dataurl",".wgsl":"text",".glsl":"text",".vert":"text",".frag":"text"};
+const inlineWorkerPlugin=folder=>({name:"pinned-inline-worker",setup(ctx){
+ ctx.onResolve({filter:/\?worker&inline$/},args=>{
+  const path=resolve(args.resolveDir,args.path.slice(0,-"?worker&inline".length)),rel=relative(folder,path);
+  if(rel.startsWith("..")||isAbsolute(rel))throw Error("Worker outside pinned checkout");
+  return {path,namespace:"pinned-worker"};
+ });
+ ctx.onLoad({filter:/.*/,namespace:"pinned-worker"},async args=>{
+  const r=await build({entryPoints:[args.path],bundle:true,format:"iife",platform:"browser",write:false,minify:fixture,loader:shaderLoaders,logLevel:"silent"});
+  const source=r.outputFiles[0].text;
+  return {loader:"js",contents:"export default class InlineWorker extends Worker { constructor(options={}){ const url=URL.createObjectURL(new Blob(["+JSON.stringify(source)+"],{type:'text/javascript'})); super(url,options); URL.revokeObjectURL(url); } }",resolveDir:dirname(args.path)};
+ });
+}});
 const allowed=new Map();
 const server=createServer((req,res)=>{const f=allowed.get(req.url);if(!f){res.writeHead(404);res.end();return;}res.writeHead(200,{"Content-Type":f.type,"Cache-Control":"no-store"});res.end(f.body);});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+server.address().port;
@@ -77,7 +92,7 @@ window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
   put("/app.js",built.outputFiles[0].contents,"text/javascript");
   for(const f of await readdir("web"))if(f.endsWith(".wgsl"))put("/"+f,await readFile(join("web",f)),"text/plain");
  }else put("/app.js",ownApp,"text/javascript");tags+='<script type="module" src="/app.js"></script>';
-}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),loader:{".svg":"dataurl",".png":"dataurl",".wgsl":"text",".glsl":"text",".vert":"text",".frag":"text"},logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
+}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),plugins:[inlineWorkerPlugin(folder)],loader:shaderLoaders,logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
 else{put("/app.js",(a.module?'import "/module.js";\n':'')+"const lens=document.getElementById('lens');\n"+a.code+"\nwindow.fixtureReady=true;","text/javascript");tags+='<script type="module" src="/app.js"></script>';}
 const out=join(dest,candidate.repository.replace("/","__"));await mkdir(out,{recursive:true});
 for(const c of cases){put("/source.png",await readFile(join(root,c.source)),"image/png");const [l,t,w,h]=c.rect;

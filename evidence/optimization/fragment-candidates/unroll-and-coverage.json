@@ -1,0 +1,49 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 4003,
+  "mismatchBytes": 0,
+  "original": [
+    10.299999237060547,
+    6.5,
+    4.90000057220459,
+    8.399999618530273,
+    3.8999996185302734,
+    5.100000381469727,
+    2.6999998092651367,
+    9.800000190734863,
+    7.59999942779541,
+    6.300000190734863,
+    5.199999809265137,
+    7.800000190734863
+  ],
+  "optimized": [
+    5.09999942779541,
+    10.40000057220459,
+    8,
+    3.3000001907348633,
+    10.59999942779541,
+    6,
+    5.200000762939453,
+    5.09999942779541,
+    4.09999942779541,
+    10.600000381469727,
+    10.800000190734863,
+    11
+  ],
+  "originalMedianMs": 6.400000095367432,
+  "optimizedMedianMs": 7,
+  "sourceRuntimeBytes": 183663,
+  "candidateRuntimeBytes": 184478,
+  "sourceRuntimeRequests": 31,
+  "candidateRuntimeRequests": 31,
+  "scope": "same shader operations; finite A/B software or hardware controls, not universal proof"
+}

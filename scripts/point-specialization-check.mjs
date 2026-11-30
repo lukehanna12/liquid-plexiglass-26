@@ -3,11 +3,14 @@ import {chromium} from "playwright";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {startServer} from "./serve.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
-const native=process.env.LP_NATIVE==="1",bundle=process.env.LP_BUNDLE==="1";
+const native=process.env.LP_NATIVE==="1",bundle=process.env.LP_BUNDLE==="1",fragment=process.env.LP_FRAGMENT==="1";
+if(bundle&&fragment)throw Error("Choose one candidate");
 if(bundle){const {buildBrowser}=await import("./build-browser.mjs");await buildBrowser("benchmark-output/capture/bundle");}
 if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Native requires Apple silicon");
-const source=await readFile(new URL("../benchmarks/baseline-continuous.wgsl",import.meta.url),"utf8");
-const candidate=specializePointSampling(source);
+const source=await readFile(new URL(fragment?"../web/continuous.wgsl":"../benchmarks/baseline-continuous.wgsl",import.meta.url),"utf8");
+const canvasSource=await readFile(new URL("../web/canvas.wgsl",import.meta.url),"utf8");
+const frag=fragment?(await import("../benchmarks/fragment-specialization.mjs")).specializeFragment(source,canvasSource):null;
+const candidate=fragment?frag.shader:specializePointSampling(source);
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
@@ -15,6 +18,7 @@ try{
   const page=await browser.newPage();
   try{
    if(!bundle)await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?candidate:source}));
+   if(fragment)await page.route("**/web/canvas.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?frag.canvas:canvasSource}));
    await page.goto(server.url+"/demo/test.html");
    return await page.evaluate(async entry=>{
     const {ContinuousScene,createCanvasRenderer,createEvaluator,Glass,glassEffect,makeQuery}=await import(entry);
@@ -73,7 +77,7 @@ try{
  const median=v=>{v=v.slice().sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2;};
  const original=a.controls.flatMap(c=>c.times),optimized=b.controls.flatMap(c=>c.times);
  assert.equal(floats,23232);assert.equal(bytes,884736);
- const report={native,adapter:a.adapter,float32Words:floats,rgba8Bytes:bytes,mismatchFloats,mismatchBytes,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized),sourceRuntimeBytes:a.encodedRuntimeBytes,candidateRuntimeBytes:b.encodedRuntimeBytes,sourceRuntimeRequests:a.runtimeRequests,candidateRuntimeRequests:b.runtimeRequests,scope:bundle?"Full API minified bundle versus source modules; unchanged shader assets; finite exact A/B controls":"same shader operations; finite A/B software or hardware controls, not universal proof"};
- await mkdir("benchmark-output",{recursive:true});await writeFile(bundle?"benchmark-output/browser-bundle.json":"benchmark-output/point-specialization.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
+ const report={native,adapter:a.adapter,float32Words:floats,rgba8Bytes:bytes,mismatchFloats,mismatchBytes,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized),sourceRuntimeBytes:a.encodedRuntimeBytes,candidateRuntimeBytes:b.encodedRuntimeBytes,sourceRuntimeRequests:a.runtimeRequests,candidateRuntimeRequests:b.runtimeRequests,scope:bundle?"Full API minified bundle versus source modules; unchanged shader assets; finite exact A/B controls":fragment?"Zero-coverage fragment candidate; finite exact A/B controls, not unrestricted source-value proof":"same shader operations; finite A/B software or hardware controls, not universal proof"};
+ await mkdir("benchmark-output",{recursive:true});await writeFile(bundle?"benchmark-output/browser-bundle.json":fragment?"benchmark-output/fragment-specialization.json":"benchmark-output/point-specialization.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
  if(mismatchFloats||mismatchBytes)throw Error("A/B candidate changes pinned results");
 }finally{await browser?.close();await server.close();}

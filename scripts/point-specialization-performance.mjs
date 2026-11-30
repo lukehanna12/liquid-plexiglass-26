@@ -2,8 +2,11 @@ import {chromium} from "playwright";
 import {readFile,writeFile} from "node:fs/promises";
 import {startServer} from "./serve.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
-const source=await readFile("benchmarks/baseline-continuous.wgsl","utf8");
-const candidate=specializePointSampling(source);
+const fragment=process.env.LP_FRAGMENT==="1";
+const source=await readFile(fragment?"web/continuous.wgsl":"benchmarks/baseline-continuous.wgsl","utf8");
+const canvas=await readFile("web/canvas.wgsl","utf8");
+const frag=fragment?(await import("../benchmarks/fragment-specialization.mjs")).specializeFragment(source,canvas):null;
+const candidate=fragment?frag.shader:specializePointSampling(source);
 const server=await startServer();let browser;
 try {
  browser=await chromium.launch({channel:"chromium",headless:false});
@@ -11,6 +14,7 @@ try {
  for(const optimized of [false,true]){
   const page=await browser.newPage();
   await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?candidate:source}));
+  if(fragment)await page.route("**/web/canvas.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?frag.canvas:canvas}));
   await page.goto(server.url+"/demo/test.html");
   const adapter=await page.evaluate(async()=>{
    const {ContinuousScene,Glass,glassEffect,createCanvasRenderer}=await import("/web/index.mjs");
@@ -36,5 +40,5 @@ try {
   rows.push({width:w,height:h,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized)});
  }
  const report={native:true,method:"interleaved AB/BA; four queue submissions per batch; eight batches per route; two realistic viewports; equal optical work",rows};
- await writeFile("benchmark-output/point-specialization-performance.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
+ await writeFile(fragment?"benchmark-output/fragment-performance.json":"benchmark-output/point-specialization-performance.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}
