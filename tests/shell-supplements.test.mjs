@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {shellFixtureText} from "../scripts/shell-fixtures.mjs";
-import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample} from "../web/index.mjs";
+import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample,nativeShellMaterial,nativeShellBinding,shellSourceFromScene} from "../web/index.mjs";
 const eq=(a,b,t=1e-9)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>assert.ok(Math.abs(v-b[i])<=t,JSON.stringify({i,v,expected:b[i]})));};
 test("shell observations remain tied to the finite owned target geometry",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/target.json",import.meta.url)));
@@ -16,15 +16,19 @@ test("shell observations remain tied to the finite owned target geometry",()=>{
  assert.equal(receipt.font.samples.find(x=>x.size===63).opticalSize,63);
  assert.deepEqual(receipt.font.samples.map(x=>x.opticalSize),[17,28,51.75,63,69.75,96,96]);
 });
-test("small blank widgets preserve observed host geometry and four distinct appearances",()=>{
- const colors=new Set();
+test("small blank widgets preserve observed host geometry and four distinct appearances",async()=>{
+ const colors=new Set(),scene=new ContinuousScene(1,1,[.2,.4,.6,1]);
  for(const scheme of ["light","dark"])for(const active of [false,true]){
   const w=desktopWidget({origin:[10,20],scheme,active});
   assert.deepEqual(w.rect,[10,20,164,164]);assert.deepEqual(w.regions.host,[2,12,180,180]);
   assert.equal(w.style,active?"full-color":"monochrome");assert.equal(w.layers.length,1);
-  colors.add(JSON.stringify(w.layers[0].color));
-  assert.equal(shellSolidSample(w.layers[0],10,20)[3],0);
-  assert.ok(shellSolidSample(w.layers[0],92,102)[3]>.5);
+  const profile=active?"widget":"widget-subdued";
+  assert.equal(w.layers[0].nativeProfile,profile);
+  colors.add(JSON.stringify(nativeShellBinding(profile,scheme,[0,0,1,1]).uniforms.faceRows));
+  const view={width:1,height:1,samples:1};
+  const inside=await renderShellFrame(w,scene,{...view,origin:[91.5,101.5]},{backend:"cpu"});
+  const outside=await renderShellFrame(w,scene,{...view,origin:[9.5,19.5]},{backend:"cpu"});
+  assert.ok(inside[3]>.5);assert.equal(outside[3],0);
  }
  assert.equal(colors.size,4);
  assert.equal(desktopWidget({active:true,style:"monochrome"}).style,"monochrome");
@@ -105,16 +109,42 @@ test("shell parity fixture is deterministic and Oracle clock bytes remain pinned
  assert.equal(createHash("sha256").update(raw).digest("hex"),"227718476d867a94f217106205b4d2d2b314c7985d679aea4a48b62733e9bf52");
  const oracle=JSON.parse(raw);assert.equal(oracle.target.build,"25F80");
  assert.equal(oracle.cases.filter(c=>c.parameters[2]===".SFNS"&&c.parameters[3]===0).length,5);
- const fixture=readFileSync(new URL("parity.txt",root),"utf8");assert.equal(fixture.trim().split("\n").length,151);assert.equal(await shellFixtureText(),fixture);
+ const fixture=readFileSync(new URL("parity.txt",root),"utf8");assert.equal(fixture.trim().split("\n").length,163);assert.equal(await shellFixtureText(),fixture);
 });
 
 test("target hardware receipt is bound to the tested supplemental source overlay",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/apple-m2.json",import.meta.url)));
- assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,18);
+ assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,22);
  assert.equal(receipt.webgpu.adapter.vendor,"apple");assert.equal(receipt.webgpu.adapter.isFallbackAdapter,false);
- assert.equal(receipt.portableParity.cases,151);
+ assert.equal(receipt.portableParity.cases,163);
  for(const [path,sha] of Object.entries(receipt.sourceOverlay)){
   const b=readFileSync(new URL("../"+path,import.meta.url));
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
  }
+});
+
+
+test("all twelve native shell background captures are exact and independently usable",()=>{
+ const evidence=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-materials/receipt.json",import.meta.url)));
+ assert.equal(evidence.target.build,"25F80");assert.equal(Object.keys(evidence.profiles).length,12);
+ for(const [name,v] of Object.entries(evidence.profiles)){
+  const scheme=name.endsWith("-light")?"light":"dark",kind=name.slice(0,-scheme.length-1);
+  const m=nativeShellMaterial(kind,scheme),bytes=m.bytes;
+  assert.equal(bytes.length,264);assert.equal(Buffer.from(bytes).toString("hex"),v.binding.hex);
+  assert.ok(v.joins>=8);assert.equal(createHash("sha256").update(bytes).digest("hex"),v.binding.sha256);
+  bytes.fill(0);assert.equal(Buffer.from(m.bytes).toString("hex"),v.binding.hex);
+  const b=nativeShellBinding(kind,scheme,[10,20,256,128]);eq(b.uniforms.displacementMatrix,[1/256,0,0,-1/128]);
+  assert.equal(b.uniforms.innerAmount,new DataView(m.bytes.buffer).getFloat32(64,true));
+ }
+ assert.equal(evidence.dockGeometry.length,10);
+ for(const g of evidence.dockGeometry)for(const key of ["inputInnerRefractionAmount","inputInnerRefractionHeight","inputBlurRadius"])assert.equal(g.values[key],evidence.dockGeometry[0].values[key]);
+});
+test("fixed input mip adapter is immutable and independent of final density",async()=>{
+ const scene=new ContinuousScene(5,3,Array.from({length:60},(_,i)=>i%4===3?1:(i%17)/16),{origin:[0,0],step:[50,50]});
+ const native=shellSourceFromScene(scene);assert.equal(native,shellSourceFromScene(scene));
+ const q=desktopWidget({scheme:"light",active:true});
+ const views=[1,2,125000].map(m=>({width:1,height:1,origin:[82-.5/m,82-.5/m],density:1,magnification:m,samples:1}));
+ const frames=await Promise.all(views.map(view=>renderShellFrame(q,scene,view,{backend:"cpu"})));
+ for(const frame of frames)eq(frame,frames[0],1e-6);
+ eq(await renderShellFrame(q,scene,views[0],{backend:"cpu",nativeSource:native}),frames[0],1e-6);
 });

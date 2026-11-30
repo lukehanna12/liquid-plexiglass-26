@@ -108,7 +108,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "35dcea75075fcdb8b5893b234dc450a9e9087d57",
+      "gitBlob": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
@@ -388,7 +388,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2",
+      "gitBlob": "10ab0a823dbf2934c3b42d18dc999d8922e8fd37",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
@@ -550,7 +550,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },
@@ -564,19 +564,19 @@
     },
     {
       "path": "web/shell-layout.mjs",
-      "gitBlob": "98efc71a942bf39540642017d18035d19cdffe25",
-      "line": 11,
+      "gitBlob": "293878d0111719d59b12b3c33c75b351d4fee08e",
+      "line": 12,
       "anchor": "export const SHELL_EVIDENCE",
       "classification": "mixed",
-      "scope": "Native AX finite widget, Apps and Dock geometry; portable material profiles, point-space reflow, foreground colors, corners, focus and resize; explicit host filter and layer overrides; logical final integration. Observed Apps control roles and bounds; authored Back, Search and More vector marks, text region and finite shell work budget; not native symbol or material equivalence."
+      "scope": "Captured native shell background profile selection and explicit host source mapping, fixed input mip adapter, analytic portable geometry and foreground; no private live shell compositing claim."
     },
     {
       "path": "web/shell-notifications.mjs",
-      "gitBlob": "0846bca91d04522e482a54ad08806e4f22d61510",
+      "gitBlob": "c186b336ff723acb6e222def27009888d3bdf83a",
       "line": 11,
       "anchor": "export function notificationState",
       "classification": "mixed",
-      "scope": "Public endpoint semantics and measured compact bounds; portable notification state machine, hit testing, stack, X glyph, drag, curves and timings; actual native feedback and timing remain unobserved."
+      "scope": "Captured native normal/subdued background selection, preserved across portable notification pose; native motion and state producer remain unresolved."
     },
     {
       "path": "web/clock-font.mjs",
@@ -588,11 +588,11 @@
     },
     {
       "path": "rust/shell.rs",
-      "gitBlob": "35ea1588e7a7de74f0e7387a0d08617673e56906",
-      "line": 30,
+      "gitBlob": "723c5566ec6ec6035257b84fa123ebbbf88784a8",
+      "line": 31,
       "anchor": "pub const WIDGET_CONTENT_SIZE",
       "classification": "mixed",
-      "scope": "Independent portable shell geometry, state and final-sample composition. Finite native AX bounds; all unmeasured colors, curves, material and reflow are portable; host resolved optical callback. Independent portable Apps control marks, annulus, matching logical composition and finite work budget."
+      "scope": "Independent native shell background binding selection, explicit source and portable geometry/composition; private state and timing laws remain unresolved."
     },
     {
       "path": "rust/clock_font.rs",
@@ -604,11 +604,27 @@
     },
     {
       "path": "types/shell.d.mts",
-      "gitBlob": "db4ad72a847955debd9b8d4a9480ea3668f8d5fe",
+      "gitBlob": "1c480166312d6f8a88d132e72b986c9eab8bde20",
       "line": 2,
       "anchor": "export type ShellLayer",
       "classification": "host",
-      "scope": "Typed host shell, font and resolved-filter contracts; no native SDK ABI or private shell material selection asserted. Typed annulus and observed control roles, not private SDK ABI."
+      "scope": "Typed captured background and explicit native source contracts; no private shell ABI claim."
+    },
+    {
+      "path": "web/shell-native-material.mjs",
+      "line": 22,
+      "anchor": "export function nativeShellMaterial",
+      "scope": "Exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent and SDR convention, immutable input-source box-integrated mip adapter; no private capture producer inferred.",
+      "classification": "mixed",
+      "gitBlob": "36c857700dc8cc4dd613ec1ab601bc80cfc46ee0"
+    },
+    {
+      "path": "rust/shell_native_material.rs",
+      "line": 23,
+      "anchor": "pub enum ShellMaterial",
+      "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred.",
+      "classification": "mixed",
+      "gitBlob": "ebf420ac863fa192ec52beab81d7d656d3aec399"
     }
   ]
 }

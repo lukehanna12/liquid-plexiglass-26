@@ -1,7 +1,8 @@
 import {desktopWidget,appsGallery,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationPose,applyNotificationPose,notificationDragPose,clockFontPaths,renderShellFrame,ContinuousScene} from "../web/index.mjs";
 import {pathToFileURL} from "node:url";
 const schemes=["light","dark"],orientations=["bottom","left","right"];
-const flatten=layers=>[layers.length,...layers.flatMap(l=>[...l.rect,l.radius,l.opacity,Number(l.kind==="solid"),...(l.color??[0,0,0,0]),Number(Boolean(l.segment)),...(l.segment?.flat()??[0,0,0,0]),Number(Boolean(l.ring)),...(l.ring??[0,0,0])])];
+const profiles=["notification","notification-subdued","dock","apps","widget","widget-subdued"];
+const flatten=layers=>[layers.length,...layers.flatMap(l=>[...l.rect,l.radius,l.opacity,Number(l.kind==="solid"),...(l.color??[0,0,0,0]),Number(Boolean(l.segment)),...(l.segment?.flat()??[0,0,0,0]),Number(Boolean(l.ring)),...(l.ring??[0,0,0]),profiles.indexOf(l.nativeProfile)+1])];
 const pose=p=>[...p.translation,...p.scale,p.opacity];
 const makeState=(phase,hover,expanded,reason)=>{
  let s=notificationState("banner",3);if(phase===0)return s;s=advanceNotification(s,"show");if(phase===1)return s;
@@ -38,6 +39,12 @@ export async function shellFixtureRows(){
   const scheme=schemes[s],q=kind<2?desktopWidget({scheme,active:kind===1}):kind===2?appsGallery({scheme}):kind===3?dockLayout({scheme,length:200,separatorFractions:[.5]}):notificationLayout(makeState(2,1,0,0),{scheme});
   const [x,y,w,h]=q.rect,origin=kind===2?[59,11]:kind===3?[99.5,29]:[x+w/2-.5,y+h/2-.5];
   const f=await renderShellFrame(q,scene,{width:2,height:2,origin,samples:2},{backend:"cpu"});add("render",[s,kind],Array.from(f));
+ }
+ const varied=new ContinuousScene(5,3,Array.from({length:60},(_,i)=>i%4===3?1:(i%17)/16),{origin:[0,0],step:[50,50]});
+ for(let s=0;s<2;s++)for(let k=0;k<6;k++){
+  const scheme=schemes[s],q=k<2?desktopWidget({scheme,active:k===1}):k===2?appsGallery({scheme}):k===3?dockLayout({scheme,length:200}):notificationLayout(makeState(2,0,0,0),{scheme,subdued:k===5,screen:[0,0,400,300]});
+  const [x,y,w,h]=q.rect,origin=[x+w/2-.5,y+h/2-.5];
+  const f=await renderShellFrame(q,varied,{width:2,height:2,origin,samples:2},{backend:"cpu"});add("varied",[s,k],Array.from(f));
  }
  const run={schema:1,font:".SFNS-Regular",size:63,metrics:[10,60,12],glyphs:[{font:".SFNS-Regular",position:[5,0],contours:[[[[0,0],[1,2],[2,0]],[[2,0],[3,1],[4,1],[5,0]],[[5,0],[0,0]]]]}]};
  for(const origin of [[0,0],[10,20],[10000,-10000]])add("clock",origin,clockFontPaths(run,origin)[0].contours.flat(2).flat());

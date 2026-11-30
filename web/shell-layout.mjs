@@ -1,6 +1,7 @@
 // Logical macOS shell geometry. Native AX observations establish bounds only;
 // default optical roles, corner radii, colors and reflow are portable profiles.
-import {Glass,glassEffect,render,renderResolvedFilterFrame,validateViewport} from "./index.mjs";
+import {Glass,glassEffect,render,renderResolvedFilterFrame,renderAirFrame,validateViewport} from "./index.mjs";
+import {nativeShellBinding,nativeShellMaterial,shellSourceFromScene} from "./shell-native-material.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 const positive=x=>Number.isFinite(x)&&x>0;
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
@@ -21,14 +22,17 @@ function layer(id,rect,radius,scheme,kind="glass",color=null,opacity=1){
  if(typeof id!=="string"||!id||!rectOK(rect)||!schemeOK(scheme)||!Number.isFinite(radius)||radius<0||radius>Math.min(rect[2],rect[3])/2||!unit(opacity)||!["glass","solid"].includes(kind)||kind==="solid"&&(!finite(color,4)||!color.every(unit)))throw RangeError("Invalid shell layer");
  return freeze({id,rect:[...rect],radius,scheme,kind,color:color&&[...color],opacity});
 }
+export function shellNativeLayer(id,rect,radius,scheme,profile,opacity=1){
+ nativeShellMaterial(profile,scheme);
+ return freeze({...layer(id,rect,radius,scheme,"glass",null,opacity),nativeProfile:profile});
+}
 function frame(rect,local){return [rect[0]+local[0],rect[1]+local[1],local[2],local[3]];}
 function layout(kind,rect,layers,regions,extra={}){if(typeof kind!=="string"||!kind||!rectOK(rect)||!Array.isArray(layers)||!regions||typeof regions!=="object"||!extra||typeof extra!=="object")throw RangeError("Invalid shell layout");return freeze({...extra,kind,rect:[...rect],layers:[...layers],regions:{...regions}});}
 export function desktopWidget({origin=[0,0],size=164,scheme="dark",active=false,style="automatic",radius=size*24/164}={}){
  if(!finite(origin,2)||!positive(size)||!schemeOK(scheme)||typeof active!=="boolean"||!["automatic","full-color","monochrome"].includes(style))throw RangeError("Invalid desktop widget");
  const rect=[...origin,size,size],resolved=style==="automatic"?(active?"full-color":"monochrome"):style;
- // Authored neutral blank backgrounds. Widget content and private desaturation are not inferred.
- const color=resolved==="full-color"?rgba(scheme,[.96,.96,.97,.92],[.11,.11,.12,.92]):rgba(scheme,[.92,.92,.93,.66],[.19,.19,.20,.66]);
- const layers=[layer("widget-background",rect,radius,scheme,"solid",color)];
+ // Actual native widgets / forceSubdued profiles; automatic focus-to-variant routing remains portable.
+ const layers=[shellNativeLayer("widget-background",rect,radius,scheme,resolved==="full-color"?"widget":"widget-subdued")];
  const inset=size*8/164;
  return layout("widget",rect,layers,{host:[origin[0]-inset,origin[1]-inset,size+2*inset,size+2*inset],content:rect},{active,style:resolved});
 }
@@ -38,7 +42,7 @@ export function appsGallery({rect=[0,0,844,577],scheme="dark",selectedCategory=0
  // Reference uses measured AX point offsets. Resize/reflow policy is portable.
  const search=frame(rect,[59,11,w-115,34]),searchButton=frame(rect,[61,17,25,22]),leading=frame(rect,[15,10.5,34,34]),trailing=frame(rect,[w-44,10.5,27,34]),divider=frame(rect,[20,56,w-40,1]),categories=frame(rect,[20,67,w-40,24]),gallery=frame(rect,[0,102,w,h-102]);
  const track=frame(rect,[w-18,101,19,h-100]),trackHeight=track[3]-8,thumbH=Math.min(trackHeight,Math.max(6,trackHeight*scrollFraction)),thumb=[rect[0]+w-9,track[1]+4+(trackHeight-thumbH)*scroll,6,thumbH];
- const layers=[layer("apps-panel",rect,radius,scheme),layer("apps-search",search,17,scheme,"solid",fg),layer("apps-leading",leading,17,scheme,"solid",fg),layer("apps-trailing",trailing,13.5,scheme,"solid",fg),layer("apps-divider",divider,.5,scheme,"solid",fg)];
+ const layers=[shellNativeLayer("apps-panel",rect,radius,scheme,"apps"),layer("apps-search",search,17,scheme,"solid",fg),layer("apps-leading",leading,17,scheme,"solid",fg),layer("apps-trailing",trailing,13.5,scheme,"solid",fg),layer("apps-divider",divider,.5,scheme,"solid",fg)];
  // The native AX control roles and search button bounds are observed. Glyph
  // construction is a portable analytic counterpart, not a native symbol trace.
  const mark=rgba(scheme,[0,0,0,.72],[1,1,1,.84]),bc=[leading[0]+17,leading[1]+17],sc=[searchButton[0]+11,searchButton[1]+10],mc=[trailing[0]+13.5,trailing[1]+17];
@@ -72,7 +76,7 @@ export function dockLayout({origin=[0,0],orientation="bottom",tileSize=46,length
  if(!finite(origin,2)||!["bottom","left","right"].includes(orientation)||!positive(tileSize)||!positive(length)||!schemeOK(scheme)||!Array.isArray(separatorFractions)||separatorFractions.length>128||!separatorFractions.every(x=>unit(x)&&x>0&&x<1)||new Set(separatorFractions).size!==separatorFractions.length)throw RangeError("Invalid Dock layout");
  const scale=tileSize/46,t=59*scale,hit=21*scale,vertical=orientation!=="bottom",rect=[...origin,...(vertical?[t,length]:[length,t])];
  const transform=r=>frame(rect,vertical?[r[1],r[0],r[3],r[2]]:r);
- const layers=[layer("dock-glass",rect,radius,scheme)],separators=[];
+ const layers=[shellNativeLayer("dock-glass",rect,radius,scheme,"dock")],separators=[];
  for(const [i,f] of [...separatorFractions].sort((a,b)=>a-b).entries()){
   const at=f*length,half=Math.min(hit/2,at,length-at),inset=t*.18,thickness=scale;
   const zone=transform([at-half,0,2*half,t]),line=transform([at-thickness/2,inset,thickness,t-2*inset]);
@@ -122,11 +126,12 @@ export function shellSolidSample(l,x,y){
 // Composes layers at individual final logical samples, before integration.
 // Resolved native template/source inputs are opt-in per glass layer; absent
 // native inputs never masquerade as measured shell-specific coefficients.
-export async function renderShellFrame(shell,scene,viewport,{backend="auto",resolved={},surfaces={}}={}){
+export async function renderShellFrame(shell,scene,viewport,{backend="auto",resolved={},surfaces={},nativeSource=null}={}){
  if(!shell||!Array.isArray(shell.layers)||shell.layers.length>512||!["cpu","gpu","auto"].includes(backend))throw RangeError("Invalid shell frame");
  const v=validateViewport(viewport),{width,height,origin,rate,samples}=v;
  if(width*height*samples*samples>16_777_216||width*height*samples*samples*Math.max(1,shell.layers.length)>134_217_728)throw RangeError("Shell sample budget exceeded");
  const output=new Float32Array(width*height*4),count=samples*samples;
+ let native=null;
  for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
   const ox=origin[0]+((sx+.5)/samples-.5)/rate,oy=origin[1]+((sy+.5)/samples-.5)/rate,view={width,height,origin:[ox,oy],density:v.density,magnification:v.magnification,samples:1};
   const plane=new Float64Array(output.length);
@@ -136,7 +141,12 @@ export async function renderShellFrame(shell,scene,viewport,{backend="auto",reso
    let values=null;
    if(l.kind==="glass"){
     const surface=shellGlassSurface(l,Object.hasOwn(surfaces,l.id)?surfaces[l.id]:{}),r=Object.hasOwn(resolved,l.id)?resolved[l.id]:null;
-    values=r?(await renderResolvedFilterFrame(surface,r.source,r.template,r.inputs,view,{...r.options,backend})).rgba:await render(surface,scene,view,{}, {backend});
+    if(r)values=(await renderResolvedFilterFrame(surface,r.source,r.template,r.inputs,view,{...r.options,backend})).rgba;
+    else if(l.nativeProfile){
+     native??=nativeSource??shellSourceFromScene(scene);
+     const b=nativeShellBinding(l.nativeProfile,l.scheme,native.sourceRect,native.edr??1);
+     values=(await renderAirFrame(surface,native.source,b.uniforms,view,{sourceRect:native.sourceRect,backend,bleed:b.bleed})).rgba;
+    }else values=await render(surface,scene,view,{}, {backend});
    }
    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const i=(y*width+x)*4,c=values?null:shellSolidSample(l,ox+(x+.5)/rate,oy+(y+.5)/rate),a=values?values[i+3]*l.opacity:c[3];

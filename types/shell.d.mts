@@ -1,5 +1,5 @@
-import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs } from "./index.mjs";
-export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2];ring?:readonly [number,number,number]}>;
+import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs, AirUniforms, AirBleed } from "./index.mjs";
+export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2];ring?:readonly [number,number,number];nativeProfile?:ShellMaterialKind}>;
 export interface ShellLayout<T=Record<string,unknown>> {readonly kind:string;readonly rect:Rect;readonly layers:readonly ShellLayer[];readonly regions:Readonly<T>}
 export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;appsControls:Readonly<{leading:"Back";search:"Search";trailing:"More";placeholder:"Applications"}>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
 export function shellLayer(id:string,rect:Rect,radius:number,scheme:Scheme,kind?:"glass"|"solid",color?:Vec4|null,opacity?:number):ShellLayer;
@@ -16,7 +16,7 @@ export function dockMagnification(tileSize:number,peak:number,distance:number,re
 export function shellGlassSurface(layer:ShellLayer,options?:Partial<SurfaceOptions>):Surface;
 export function shellSolidSample(layer:ShellLayer,x:number,y:number):RGBA;
 export interface ShellResolvedLayer {source:AirMipSource;template:Uint8Array;inputs:ResolvedFilterInputs;options:{sourceRect:Rect}}
-export function renderShellFrame(shell:ShellLayout<object>,scene:ContinuousScene,viewport:Viewport,options?:{backend?:Backend;resolved?:Record<string,ShellResolvedLayer>;surfaces?:Record<string,Partial<SurfaceOptions>>}):Promise<Float32Array>;
+export function renderShellFrame(shell:ShellLayout<object>,scene:ContinuousScene,viewport:Viewport,options?:{backend?:Backend;resolved?:Record<string,ShellResolvedLayer>;surfaces?:Record<string,Partial<SurfaceOptions>>;nativeSource?:ShellNativeSource|null}):Promise<Float32Array>;
 export type NotificationStyle="banner"|"alert";
 export type NotificationPhase="hidden"|"entering"|"visible"|"exiting"|"dismissed";
 export type NotificationCause="close"|"timeout"|"swipe"|"action"|"clear";
@@ -26,7 +26,7 @@ export interface NotificationPose {readonly translation:Vec2;readonly scale:Vec2
 export type NotificationLayout=ShellLayout<{cards:readonly Rect[];close:Rect;action:Rect}>&Readonly<{state:NotificationState}>;
 export function notificationState(style?:NotificationStyle,groupCount?:number):NotificationState;
 export function advanceNotification(state:NotificationState,event:NotificationEvent,options?:{inside?:boolean}):NotificationState;
-export function notificationLayout(state:NotificationState,options?:{screen?:Rect;width?:number;height?:number;margin?:number;top?:number;gap?:number;scheme?:Scheme;radius?:number}):NotificationLayout;
+export function notificationLayout(state:NotificationState,options?:{screen?:Rect;width?:number;height?:number;margin?:number;top?:number;gap?:number;scheme?:Scheme;radius?:number;subdued?:boolean}):NotificationLayout;
 export function notificationDuration(reason:NotificationCause|null):number;
 export function notificationPose(state:NotificationState,progress:number,width:number,height:number):NotificationPose;
 export function applyNotificationPose(shell:NotificationLayout,pose:NotificationPose):NotificationLayout;
@@ -41,3 +41,11 @@ export function notificationDragPose(offset:number,width:number,threshold:number
 export function notificationHitTest(shell:NotificationLayout,x:number,y:number):"close"|"card"|null;
 
 export function shellRing(id:string,center:Vec2,radius:number,width:number,scheme:Scheme,color:Vec4,opacity?:number):ShellLayer;
+
+export type ShellMaterialKind="notification"|"notification-subdued"|"dock"|"apps"|"widget"|"widget-subdued";
+export interface ShellNativeSource {source:AirMipSource;sourceRect:Rect;edr?:number}
+export interface ShellMaterialCapture {readonly kind:ShellMaterialKind;readonly scheme:Scheme;readonly layout:"sdf264";readonly bytes:Uint8Array}
+export function nativeShellMaterial(kind:ShellMaterialKind,scheme:Scheme):ShellMaterialCapture;
+export function nativeShellBinding(kind:ShellMaterialKind,scheme:Scheme,sourceRect:Rect,edr?:number):Readonly<{capture:ShellMaterialCapture;uniforms:AirUniforms;bleed:AirBleed}>;
+export function shellSourceFromScene(scene:ContinuousScene):Readonly<ShellNativeSource>;
+export function shellNativeLayer(id:string,rect:Rect,radius:number,scheme:Scheme,profile:ShellMaterialKind,opacity?:number):ShellLayer;

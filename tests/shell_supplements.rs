@@ -2,6 +2,7 @@ use liquid_plexiglass_26::{
     clock_font::{clock_font_paths, ClockGlyph, ClockRun},
     public::Scheme,
     shell::*,
+    shell_native_material::ShellMaterial,
     Scene, Viewport,
 };
 fn flatten(layers: &[Layer]) -> Vec<f64> {
@@ -29,6 +30,15 @@ fn flatten(layers: &[Layer]) -> Vec<f64> {
         } else {
             r.extend([0.; 4]);
         }
+        r.push(match l.native_profile {
+            None => 0.,
+            Some(ShellMaterial::Notification) => 1.,
+            Some(ShellMaterial::NotificationSubdued) => 2.,
+            Some(ShellMaterial::Dock) => 3.,
+            Some(ShellMaterial::Apps) => 4.,
+            Some(ShellMaterial::Widget) => 5.,
+            Some(ShellMaterial::WidgetSubdued) => 6.,
+        });
     }
     r
 }
@@ -260,6 +270,89 @@ fn independent_rust_shell_layout_and_frame_parity() {
                     .flatten()
                     .collect()
             }
+            "varied" => {
+                let k = i[1] as usize;
+                let (rect, layers) = match k {
+                    0 | 1 => {
+                        let q = desktop_widget(
+                            [0., 0.],
+                            164.,
+                            scheme,
+                            k == 1,
+                            WidgetStyle::Automatic,
+                            None,
+                        )
+                        .unwrap();
+                        (q.content, q.layers)
+                    }
+                    2 => {
+                        let q = apps_gallery(&AppsOptions {
+                            scheme,
+                            ..AppsOptions::default()
+                        })
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                    3 => {
+                        let q = dock_layout(
+                            [0., 0.],
+                            DockOrientation::Bottom,
+                            46.,
+                            200.,
+                            scheme,
+                            &[],
+                            None,
+                        )
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                    _ => {
+                        let q = notification_layout(
+                            state(2, false, false, 0),
+                            NotificationOptions {
+                                scheme,
+                                subdued: k == 5,
+                                screen: [0., 0., 400., 300.],
+                                ..NotificationOptions::default()
+                            },
+                        )
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                };
+                let [x, y, w, h] = rect;
+                let scene = Scene::new(
+                    5,
+                    3,
+                    (0..15)
+                        .map(|i| {
+                            std::array::from_fn(|c| {
+                                if c == 3 {
+                                    1.
+                                } else {
+                                    ((i * 4 + c) % 17) as f64 / 16.
+                                }
+                            })
+                        })
+                        .collect(),
+                    [0., 0.],
+                    [50., 50.],
+                )
+                .unwrap();
+                let view = Viewport {
+                    width: 2,
+                    height: 2,
+                    origin: [x + w / 2. - 0.5, y + h / 2. - 0.5],
+                    density: 1.,
+                    magnification: 1.,
+                    samples: 2,
+                };
+                render_layers(&layers, &scene, &view)
+                    .unwrap()
+                    .into_iter()
+                    .flatten()
+                    .collect()
+            }
             "clock" => {
                 let run = ClockRun {
                     schema: 1,
@@ -288,7 +381,11 @@ fn independent_rust_shell_layout_and_frame_parity() {
             _ => panic!("unknown fixture"),
         };
         assert_eq!(actual.len(), expected.len(), "{line}");
-        let tolerance = if fields[0] == "render" { 2e-5 } else { 1e-9 };
+        let tolerance = if matches!(fields[0], "render" | "varied") {
+            2e-5
+        } else {
+            1e-9
+        };
         for (n, (a, b)) in actual.iter().zip(&expected).enumerate() {
             assert!(
                 (a - b).abs() <= tolerance,
@@ -302,7 +399,7 @@ fn independent_rust_shell_layout_and_frame_parity() {
         }
         count += 1;
     }
-    assert_eq!(count, 151);
+    assert_eq!(count, 163);
 }
 #[test]
 fn observed_geometry_and_native_event_boundaries() {
@@ -344,4 +441,38 @@ fn observed_geometry_and_native_event_boundaries() {
         s.advance(E::Close, true).unwrap().reason,
         Some(NotificationCause::Close)
     );
+}
+
+#[test]
+fn exact_native_shell_capture_words() {
+    let kinds = [
+        ShellMaterial::Notification,
+        ShellMaterial::NotificationSubdued,
+        ShellMaterial::Dock,
+        ShellMaterial::Apps,
+        ShellMaterial::Widget,
+        ShellMaterial::WidgetSubdued,
+    ];
+    let text = include_str!("../evidence/qualification/shell-materials/profiles.txt");
+    for (i, line) in text.lines().enumerate() {
+        let (_, hex) = line.split_once('|').unwrap();
+        let expected: Vec<u8> = hex
+            .as_bytes()
+            .chunks_exact(2)
+            .map(|p| u8::from_str_radix(std::str::from_utf8(p).unwrap(), 16).unwrap())
+            .collect();
+        let scheme = if i % 2 == 0 {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let kind = kinds[i / 2];
+        assert_eq!(kind.bytes(scheme), expected);
+        let b = kind.binding(scheme, [10., 20., 256., 128.], 1.).unwrap();
+        assert_eq!(
+            b.uniforms.displacement_matrix,
+            [1. / 256., 0., 0., -1. / 128.]
+        );
+    }
+    assert_eq!(text.lines().count(), 12);
 }

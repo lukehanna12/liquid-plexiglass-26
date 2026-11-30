@@ -1,5 +1,6 @@
 //! Logical macOS shell components. AX bounds are finite observations; all
 //! non-measured materials, reflow, state timing and resize curves are portable.
+use crate::shell_native_material::{source_from_scene, ShellMaterial};
 use crate::{
     public::{Effect, Glass, PublicShape, Scheme},
     Color, Error, Interaction, Result, Scene, Vec2, Viewport,
@@ -49,6 +50,7 @@ pub struct Layer {
     pub opacity: f64,
     pub segment: Option<[Vec2; 2]>,
     pub ring: Option<[f64; 3]>,
+    pub native_profile: Option<ShellMaterial>,
 }
 impl Layer {
     pub fn new(
@@ -79,7 +81,20 @@ impl Layer {
             opacity,
             segment: None,
             ring: None,
+            native_profile: None,
         })
+    }
+    pub fn native_glass(
+        id: impl Into<String>,
+        rect: Rect,
+        radius: f64,
+        scheme: Scheme,
+        profile: ShellMaterial,
+        opacity: f64,
+    ) -> Result<Self> {
+        let mut l = Self::new(id, rect, radius, scheme, LayerKind::Glass, opacity)?;
+        l.native_profile = Some(profile);
+        Ok(l)
     }
     pub fn stroke(
         id: impl Into<String>,
@@ -174,9 +189,6 @@ impl Layer {
         Ok([c[0] * a, c[1] * a, c[2] * a, a])
     }
 }
-fn glass(id: impl Into<String>, r: Rect, radius: f64, s: Scheme) -> Result<Layer> {
-    Layer::new(id, r, radius, s, LayerKind::Glass, 1.)
-}
 fn solid(id: impl Into<String>, r: Rect, radius: f64, s: Scheme, c: Color) -> Result<Layer> {
     Layer::new(id, r, radius, s, LayerKind::Solid(c), 1.)
 }
@@ -216,11 +228,6 @@ pub fn desktop_widget(
     };
     let content = [origin[0], origin[1], size, size];
     let inset = size * 8. / 164.;
-    let color = if style == WidgetStyle::FullColor {
-        tone(scheme, [0.96, 0.96, 0.97, 0.92], [0.11, 0.11, 0.12, 0.92])
-    } else {
-        tone(scheme, [0.92, 0.92, 0.93, 0.66], [0.19, 0.19, 0.20, 0.66])
-    };
     Ok(WidgetLayout {
         content,
         host: [
@@ -231,12 +238,17 @@ pub fn desktop_widget(
         ],
         active,
         style,
-        layers: vec![solid(
+        layers: vec![Layer::native_glass(
             "widget-background",
             content,
             radius.unwrap_or(size * 24. / 164.),
             scheme,
-            color,
+            if style == WidgetStyle::FullColor {
+                ShellMaterial::Widget
+            } else {
+                ShellMaterial::WidgetSubdued
+            },
+            1.,
         )?],
     })
 }
@@ -322,7 +334,7 @@ pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
         th,
     ];
     let mut layers = vec![
-        glass("apps-panel", rect, o.radius, s)?,
+        Layer::native_glass("apps-panel", rect, o.radius, s, ShellMaterial::Apps, 1.)?,
         solid("apps-search", search, 17., s, fg)?,
         solid("apps-leading", leading, 17., s, fg)?,
         solid("apps-trailing", trailing, 13.5, s, fg)?,
@@ -526,7 +538,14 @@ pub fn dock_layout(
         )
     };
     let radius = radius.unwrap_or(if length < t { length / 2. } else { t * 0.42 });
-    let mut layers = vec![glass("dock-glass", rect, radius, scheme)?];
+    let mut layers = vec![Layer::native_glass(
+        "dock-glass",
+        rect,
+        radius,
+        scheme,
+        ShellMaterial::Dock,
+        1.,
+    )?];
     let mut separators = vec![];
     for (i, f) in fractions.iter().enumerate() {
         let at = f * length;
@@ -723,6 +742,7 @@ pub struct NotificationOptions {
     pub gap: f64,
     pub scheme: Scheme,
     pub radius: f64,
+    pub subdued: bool,
 }
 impl Default for NotificationOptions {
     fn default() -> Self {
@@ -735,6 +755,7 @@ impl Default for NotificationOptions {
             gap: 8.,
             scheme: Scheme::Dark,
             radius: 20.,
+            subdued: false,
         }
     }
 }
@@ -796,11 +817,17 @@ pub fn notification_layout(
                 return Err(Error("invalid stack width"));
             }
             cards.insert(0, r);
-            layers.push(glass(
+            layers.push(Layer::native_glass(
                 format!("notification-{i}"),
                 r,
                 o.radius.min(r[2] / 2.).min(h / 2.),
                 o.scheme,
+                if o.subdued {
+                    ShellMaterial::NotificationSubdued
+                } else {
+                    ShellMaterial::Notification
+                },
+                1.,
             )?);
         }
         if state.hover {
@@ -923,6 +950,15 @@ pub fn apply_notification_pose(
                     *c,
                     l.opacity * pose.opacity,
                 )
+            } else if let Some(profile) = l.native_profile {
+                Layer::native_glass(
+                    &l.id,
+                    transform(l.rect),
+                    l.radius * pose.scale[0].min(pose.scale[1]),
+                    l.scheme,
+                    profile,
+                    l.opacity * pose.opacity,
+                )
             } else {
                 Layer::new(
                     &l.id,
@@ -1038,8 +1074,49 @@ pub fn render_layers_with(
     Ok(output)
 }
 pub fn render_layers(layers: &[Layer], scene: &Scene, view: &Viewport) -> Result<Vec<Color>> {
-    render_layers_with(layers, view, |_, effect, v| {
-        effect.render(scene, v, Interaction::default())
+    let native = if layers.iter().any(|l| l.native_profile.is_some()) {
+        Some(source_from_scene(scene)?)
+    } else {
+        None
+    };
+    render_layers_with(layers, view, |l, effect, v| {
+        if let (Some(profile), Some((source, rect))) = (l.native_profile, &native) {
+            let b = profile.binding(l.scheme, *rect, 1.)?;
+            effect.render_air_background_frame(
+                source,
+                &b.uniforms,
+                v,
+                *rect,
+                b.shadow_offset,
+                Some(&b.bleed),
+            )
+        } else {
+            effect.render(scene, v, Interaction::default())
+        }
+    })
+}
+/// Explicit immutable native source and host mapping, without inferring the
+/// WindowServer capture dimensions or the shell's adaptive control state.
+pub fn render_layers_native(
+    layers: &[Layer],
+    source: &crate::air_optics::MipSource,
+    rect: Rect,
+    edr: f64,
+    view: &Viewport,
+) -> Result<Vec<Color>> {
+    render_layers_with(layers, view, |l, effect, v| {
+        let profile = l
+            .native_profile
+            .ok_or(Error("native shell material required"))?;
+        let b = profile.binding(l.scheme, rect, edr)?;
+        effect.render_air_background_frame(
+            source,
+            &b.uniforms,
+            v,
+            rect,
+            b.shadow_offset,
+            Some(&b.bleed),
+        )
     })
 }
 
