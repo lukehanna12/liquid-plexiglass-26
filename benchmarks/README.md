@@ -50,3 +50,8 @@ Two source-pinned Gaussian blur implementations now have an explicit common-supp
 ## Fidelity-preserving shader optimization probe
 
 The candidate specializes the zero-footprint diamond point sampler by retaining the original source-cell rebasing, index clamping, hat weights, accumulation order and tap positions, eliminating only the general integration/prefix branch. A WebGPU A/B probe injects the candidate shader in a separate browser page, compares complete float32 compute outputs and RGBA8 frame bytes with the pinned production shader, and times queue completion. The production shader now adopts this specialization after exact A/B agreement on both Apple M2 and SwiftShader; original source and receipts are retained. Two interleaved Apple M2 viewport tests show lower median completed draw time. The initial small-viewport hardware timing was noisy and is retained as well. CI timing is software GPU only, not Apple hardware qualification.
+
+
+### Compact browser distribution
+
+Run LP_BUNDLE=1 node scripts/point-specialization-check.mjs after installing pinned esbuild and Playwright. Set LP_NATIVE=1 on the exact Apple M2 target. The source and generated package expose the same entry-point export sets and use byte-identical WGSL files. The A/B harness validates adapter identity, positive exact control counts and equal output lengths. Report resource bytes and request count separately from completed draw times; neither establishes comparable cold startup against peers.

@@ -1,0 +1,49 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 0,
+  "mismatchBytes": 0,
+  "original": [
+    18.5,
+    17.100000381469727,
+    17.300000190734863,
+    15.5,
+    16.59999942779541,
+    16.600000381469727,
+    17.199999809265137,
+    11.600000381469727,
+    16.5,
+    16.800000190734863,
+    16.699999809265137,
+    18.59999942779541
+  ],
+  "optimized": [
+    16.600000381469727,
+    16.899999618530273,
+    16.5,
+    16.600000381469727,
+    16.600000381469727,
+    17,
+    16.399999618530273,
+    16.699999809265137,
+    16.300000190734863,
+    16.59999942779541,
+    17,
+    16.5
+  ],
+  "originalMedianMs": 16.75,
+  "optimizedMedianMs": 16.600000381469727,
+  "sourceRuntimeBytes": 183663,
+  "candidateRuntimeBytes": 120939,
+  "sourceRuntimeRequests": 31,
+  "candidateRuntimeRequests": 6,
+  "scope": "Full API minified bundle versus source modules; unchanged shader assets; finite exact A/B controls"
+}

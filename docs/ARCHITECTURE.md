@@ -43,3 +43,10 @@ The explicit blur-caller ABI now reproduces 160 retained helper joins and matche
 The [explicit native blur helper](BLUR_HELPER.md) now has a direct, identity-checked target probe reproducing 18,621 cases, including high mip counts, zero secondary inputs and native capture bounds. The user-facing public scalar producer is still not unrestricted. Both Rust and JavaScript carry the explicit global gate through the host blur context.
 
 See [SDK public interface coverage](PUBLIC_INTERFACE.md) for the current cross-backend descriptor, vector and container APIs and their host responsibilities.
+
+
+## Optional compact browser distribution
+
+Run npm install --ignore-scripts followed by npm run build:browser in the private source checkout (esbuild 0.25.12). The output in dist/ contains the complete index, reference and WebGPU entry points, shared ES modules, and byte-identical WGSL assets. Serve the whole output directory from the same origin. The source package exports are unchanged. The build verifies the exported names and copied shader bytes, removes only recognized stale generated chunks, and refuses unrelated files in the output directory.
+
+The native Apple M2 A/B receipt in evidence/optimization/browser-bundle-apple-m2.json compares 23,232 float32 words and 884,736 RGBA8 bytes exactly against the source modules. The distribution reduces resource bytes and requests on that control set. Minification, bundling and resource compression are portable packaging choices, not native optical operations. The isolated draw timing is not a cold startup measurement or a superiority claim against another library.

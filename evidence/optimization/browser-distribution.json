@@ -1,0 +1,319 @@
+{
+  "source": {
+    "bytes": 196792,
+    "gzip": 77813,
+    "brotli": 69272,
+    "files": [
+      {
+        "file": "air-material.mjs",
+        "bytes": 2606,
+        "gzip": 1181,
+        "brotli": 1030
+      },
+      {
+        "file": "air-mip-source.mjs",
+        "bytes": 2478,
+        "gzip": 1143,
+        "brotli": 1012
+      },
+      {
+        "file": "air-optics-gpu.mjs",
+        "bytes": 5316,
+        "gzip": 2220,
+        "brotli": 1989
+      },
+      {
+        "file": "air-optics.mjs",
+        "bytes": 5536,
+        "gzip": 1980,
+        "brotli": 1791
+      },
+      {
+        "file": "air-optics.wgsl",
+        "bytes": 4745,
+        "gzip": 1857,
+        "brotli": 1678
+      },
+      {
+        "file": "air-uniforms.mjs",
+        "bytes": 2364,
+        "gzip": 1130,
+        "brotli": 999
+      },
+      {
+        "file": "bgra8-sampler.mjs",
+        "bytes": 2643,
+        "gzip": 1176,
+        "brotli": 1082
+      },
+      {
+        "file": "bgra8-sampler.wgsl",
+        "bytes": 3373,
+        "gzip": 1387,
+        "brotli": 1254
+      },
+      {
+        "file": "bgra8-trilinear-fixtures.mjs",
+        "bytes": 733,
+        "gzip": 473,
+        "brotli": 436
+      },
+      {
+        "file": "bgra8-trilinear.wgsl",
+        "bytes": 1849,
+        "gzip": 874,
+        "brotli": 815
+      },
+      {
+        "file": "binary16.mjs",
+        "bytes": 962,
+        "gzip": 588,
+        "brotli": 516
+      },
+      {
+        "file": "canvas.mjs",
+        "bytes": 9500,
+        "gzip": 3584,
+        "brotli": 3186
+      },
+      {
+        "file": "canvas.wgsl",
+        "bytes": 1764,
+        "gzip": 879,
+        "brotli": 788
+      },
+      {
+        "file": "compositor.mjs",
+        "bytes": 2202,
+        "gzip": 1153,
+        "brotli": 1014
+      },
+      {
+        "file": "continuous.wgsl",
+        "bytes": 11029,
+        "gzip": 4075,
+        "brotli": 3607
+      },
+      {
+        "file": "dashboard-glass-material.js",
+        "bytes": 5338,
+        "gzip": 2308,
+        "brotli": 1955
+      },
+      {
+        "file": "dashboard-glass-model.js",
+        "bytes": 12404,
+        "gzip": 4732,
+        "brotli": 4114
+      },
+      {
+        "file": "gpu-evaluator.mjs",
+        "bytes": 10662,
+        "gzip": 4291,
+        "brotli": 3848
+      },
+      {
+        "file": "half-sampler-gpu.mjs",
+        "bytes": 3355,
+        "gzip": 1536,
+        "brotli": 1329
+      },
+      {
+        "file": "half-sampler.mjs",
+        "bytes": 4939,
+        "gzip": 1843,
+        "brotli": 1699
+      },
+      {
+        "file": "half-sampler.wgsl",
+        "bytes": 2429,
+        "gzip": 1096,
+        "brotli": 1000
+      },
+      {
+        "file": "index.mjs",
+        "bytes": 27924,
+        "gzip": 8501,
+        "brotli": 7661
+      },
+      {
+        "file": "native-diamond.mjs",
+        "bytes": 5920,
+        "gzip": 2282,
+        "brotli": 2018
+      },
+      {
+        "file": "native-field.mjs",
+        "bytes": 6595,
+        "gzip": 2853,
+        "brotli": 2547
+      },
+      {
+        "file": "native-interaction.mjs",
+        "bytes": 1501,
+        "gzip": 697,
+        "brotli": 592
+      },
+      {
+        "file": "native-mip-scenes.mjs",
+        "bytes": 3900,
+        "gzip": 1587,
+        "brotli": 1445
+      },
+      {
+        "file": "native-tint.mjs",
+        "bytes": 1815,
+        "gzip": 917,
+        "brotli": 793
+      },
+      {
+        "file": "output-color.mjs",
+        "bytes": 3698,
+        "gzip": 1724,
+        "brotli": 1498
+      },
+      {
+        "file": "precision.mjs",
+        "bytes": 3202,
+        "gzip": 1401,
+        "brotli": 1236
+      },
+      {
+        "file": "public-scalars.mjs",
+        "bytes": 7305,
+        "gzip": 2619,
+        "brotli": 2252
+      },
+      {
+        "file": "reference.mjs",
+        "bytes": 4906,
+        "gzip": 1955,
+        "brotli": 1741
+      },
+      {
+        "file": "sampling.mjs",
+        "bytes": 7357,
+        "gzip": 3056,
+        "brotli": 2709
+      },
+      {
+        "file": "stroke-union.mjs",
+        "bytes": 4374,
+        "gzip": 1871,
+        "brotli": 1665
+      },
+      {
+        "file": "svg-ingestion.mjs",
+        "bytes": 8730,
+        "gzip": 3554,
+        "brotli": 3242
+      },
+      {
+        "file": "vector-field.mjs",
+        "bytes": 10155,
+        "gzip": 3868,
+        "brotli": 3454
+      },
+      {
+        "file": "vector-path.wgsl",
+        "bytes": 3183,
+        "gzip": 1422,
+        "brotli": 1277
+      }
+    ]
+  },
+  "distribution": {
+    "bytes": 133780,
+    "gzip": 51309,
+    "brotli": 45469,
+    "files": [
+      {
+        "file": "index.mjs",
+        "bytes": 75692,
+        "gzip": 27351,
+        "brotli": 23971
+      },
+      {
+        "file": "reference.mjs",
+        "bytes": 217,
+        "gzip": 192,
+        "brotli": 162
+      },
+      {
+        "file": "webgpu.mjs",
+        "bytes": 228,
+        "gzip": 187,
+        "brotli": 153
+      },
+      {
+        "file": "chunk-XWCXCBDU.mjs",
+        "bytes": 26396,
+        "gzip": 10770,
+        "brotli": 9669
+      },
+      {
+        "file": "chunk-YTZICYK6.mjs",
+        "bytes": 2875,
+        "gzip": 1219,
+        "brotli": 1095
+      },
+      {
+        "file": "air-optics.wgsl",
+        "bytes": 4745,
+        "gzip": 1857,
+        "brotli": 1678
+      },
+      {
+        "file": "bgra8-sampler.wgsl",
+        "bytes": 3373,
+        "gzip": 1387,
+        "brotli": 1254
+      },
+      {
+        "file": "bgra8-trilinear.wgsl",
+        "bytes": 1849,
+        "gzip": 874,
+        "brotli": 815
+      },
+      {
+        "file": "canvas.wgsl",
+        "bytes": 1764,
+        "gzip": 879,
+        "brotli": 788
+      },
+      {
+        "file": "continuous.wgsl",
+        "bytes": 11029,
+        "gzip": 4075,
+        "brotli": 3607
+      },
+      {
+        "file": "half-sampler.wgsl",
+        "bytes": 2429,
+        "gzip": 1096,
+        "brotli": 1000
+      },
+      {
+        "file": "vector-path.wgsl",
+        "bytes": 3183,
+        "gzip": 1422,
+        "brotli": 1277
+      }
+    ]
+  },
+  "exports": [
+    "index",
+    "reference",
+    "webgpu"
+  ],
+  "shaderAssets": [
+    "air-optics.wgsl",
+    "bgra8-sampler.wgsl",
+    "bgra8-trilinear.wgsl",
+    "canvas.wgsl",
+    "continuous.wgsl",
+    "half-sampler.wgsl",
+    "vector-path.wgsl"
+  ],
+  "scope": "full portable browser API distribution; uncompressed, per-file gzip and Brotli estimates, not measured transfer latency"
+}

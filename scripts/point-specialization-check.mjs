@@ -1,8 +1,10 @@
+import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {startServer} from "./serve.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
-const native=process.env.LP_NATIVE==="1";
+const native=process.env.LP_NATIVE==="1",bundle=process.env.LP_BUNDLE==="1";
+if(bundle){const {buildBrowser}=await import("./build-browser.mjs");await buildBrowser("benchmark-output/capture/bundle");}
 if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Native requires Apple silicon");
 const source=await readFile(new URL("../benchmarks/baseline-continuous.wgsl",import.meta.url),"utf8");
 const candidate=specializePointSampling(source);
@@ -12,10 +14,10 @@ try{
  async function run(optimized){
   const page=await browser.newPage();
   try{
-   await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?candidate:source}));
+   if(!bundle)await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?candidate:source}));
    await page.goto(server.url+"/demo/test.html");
-   return await page.evaluate(async()=>{
-    const {ContinuousScene,createCanvasRenderer,createEvaluator,Glass,glassEffect,makeQuery}=await import("/web/index.mjs");
+   return await page.evaluate(async entry=>{
+    const {ContinuousScene,createCanvasRenderer,createEvaluator,Glass,glassEffect,makeQuery}=await import(entry);
     const scenes=[
      new ContinuousScene(40,32,Float32Array.from({length:40*32*4},(_,i)=>i%4===3?1:(i*23%257)/256),{step:[2,2]}),
      new ContinuousScene(1,32,Float32Array.from({length:32*4},(_,i)=>i%4===3?1:(i*37%251)/250),{origin:[-3,4],step:[1,3]}),
@@ -52,22 +54,26 @@ try{
       }finally{renderer.dispose();}
      }finally{compute.dispose();}
     }
-    return {adapter,controls};
-   });
+    const resources=new Map();for(const e of performance.getEntriesByType("resource")){const u=new URL(e.name);if(u.origin===location.origin&&/\.(mjs|js|wgsl)$/.test(u.pathname))resources.set(u.pathname,e.encodedBodySize);}
+    return {adapter,controls,encodedRuntimeBytes:[...resources.values()].reduce((a,b)=>a+b,0),runtimeRequests:resources.size};
+   },bundle&&optimized?"/benchmark-output/capture/bundle/index.mjs":"/web/index.mjs");
   }finally{await page.close();}
  }
  const a=await run(false),b=await run(true);
  if(native&&(a.adapter.isFallbackAdapter||!/apple/i.test(JSON.stringify(a.adapter))))throw Error("Apple hardware not identified");
- const equal=(x,y)=>x.length===y.length&&x.every((v,i)=>v===y[i]);
+ assert.deepEqual(a.adapter,b.adapter,"Matched adapter");
+ assert.equal(a.controls.length,3);assert.equal(b.controls.length,3);
  let floats=0,bytes=0,mismatchFloats=0,mismatchBytes=0;
  for(let i=0;i<a.controls.length;i++){
   const x=a.controls[i],y=b.controls[i];
+  assert.equal(x.bits.length,7744);assert.equal(y.bits.length,x.bits.length);assert.equal(x.frames.length,12);assert.equal(y.frames.length,x.frames.length);
   floats+=x.bits.length;mismatchFloats+=x.bits.filter((v,j)=>v!==y.bits[j]).length;
-  for(let j=0;j<x.frames.length;j++){bytes+=x.frames[j].length;mismatchBytes+=x.frames[j].filter((v,k)=>v!==y.frames[j][k]).length;}
+  for(let j=0;j<x.frames.length;j++){assert.equal(x.frames[j].length,96*64*4);assert.equal(y.frames[j].length,x.frames[j].length);bytes+=x.frames[j].length;mismatchBytes+=x.frames[j].filter((v,k)=>v!==y.frames[j][k]).length;}
  }
  const median=v=>{v=v.slice().sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2;};
  const original=a.controls.flatMap(c=>c.times),optimized=b.controls.flatMap(c=>c.times);
- const report={native,adapter:a.adapter,float32Words:floats,rgba8Bytes:bytes,mismatchFloats,mismatchBytes,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized),scope:"same shader operations; finite A/B software or hardware controls, not universal proof"};
- await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/point-specialization.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
- if(mismatchFloats||mismatchBytes)throw Error("Point specialization changes pinned results");
+ assert.equal(floats,23232);assert.equal(bytes,884736);
+ const report={native,adapter:a.adapter,float32Words:floats,rgba8Bytes:bytes,mismatchFloats,mismatchBytes,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized),sourceRuntimeBytes:a.encodedRuntimeBytes,candidateRuntimeBytes:b.encodedRuntimeBytes,sourceRuntimeRequests:a.runtimeRequests,candidateRuntimeRequests:b.runtimeRequests,scope:bundle?"Full API minified bundle versus source modules; unchanged shader assets; finite exact A/B controls":"same shader operations; finite A/B software or hardware controls, not universal proof"};
+ await mkdir("benchmark-output",{recursive:true});await writeFile(bundle?"benchmark-output/browser-bundle.json":"benchmark-output/point-specialization.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
+ if(mismatchFloats||mismatchBytes)throw Error("A/B candidate changes pinned results");
 }finally{await browser?.close();await server.close();}
