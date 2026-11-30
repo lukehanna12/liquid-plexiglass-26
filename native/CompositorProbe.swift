@@ -35,7 +35,7 @@ guard let device=MTLCreateSystemDefaultDevice(), device.name=="Apple M2",
 let data=FileHandle.standardInput.readDataToEndOfFile()
 precondition(data.count>0 && data.count%30==0)
 let count=data.count/30
-let options=MTLCompileOptions();options.fastMathEnabled=false
+let options=MTLCompileOptions();options.mathMode = .safe
 let library=try device.makeLibrary(source:source,options:options)
 let pipeline=try device.makeComputePipelineState(function:library.makeFunction(name:"successor")!)
 let input=data.withUnsafeBytes { device.makeBuffer(bytes:$0.baseAddress!,length:data.count,options:.storageModeShared)! }

@@ -23,7 +23,10 @@ func layers(_ l: CALayer) -> [CALayer] { [l]+(l.sublayers ?? []).flatMap(layers)
 func matrix(_ l: CALayer) -> String? {
     for f in l.filters ?? [] {
         guard let o=f as? NSObject, (o.value(forKey:"type") as? String)=="vibrantColorMatrix",
-              let d=o.value(forKey:"inputColorMatrix") as? Data, d.count==80 else { continue }
+              let v=o.value(forKey:"inputColorMatrix") as? NSValue,
+              String(cString:v.objCType)=="{CAColorMatrix=ffffffffffffffffffff}" else { continue }
+        var d=[UInt8](repeating:0,count:80)
+        d.withUnsafeMutableBytes { v.getValue($0.baseAddress!,size:80) }
         return d.map { String(format:"%02x",$0) }.joined()
     }
     return nil
@@ -71,8 +74,8 @@ func emit(_ o: [String:Any]) {
     let text=old.filter { NSStringFromClass(type(of:$0)).contains("CGDrawingLayer") }
     let previous=text.compactMap(matrix)
     emit(["stage":"baseline","style":style,"scheme":dark ? "dark":"light","layers":old.count,"backdrops":back.count,"textMatrices":previous])
-    for (label,type,x,y) in [("hover",NSEvent.EventType.mouseMoved,150.0,100.0),("down",.leftMouseDown,150,100),("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)] {
-        ev(type,x,y)
+    for (label,eventType,x,y) in [("hover",NSEvent.EventType.mouseMoved,150.0,100.0),("down",.leftMouseDown,150,100),("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)] {
+        ev(eventType,x,y)
         settle(0.12)
         let now=layers(l)
         let added=now.filter { q in !old.contains(where:{$0===q}) }
