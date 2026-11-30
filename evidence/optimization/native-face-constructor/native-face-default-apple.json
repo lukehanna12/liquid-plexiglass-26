@@ -1,0 +1,49 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 0,
+  "mismatchBytes": 0,
+  "original": [
+    16.600000381469727,
+    16.699999809265137,
+    16.699999809265137,
+    16.600000381469727,
+    17.199999809265137,
+    16.100000381469727,
+    16.59999942779541,
+    17.199999809265137,
+    17.299999237060547,
+    16.800000190734863,
+    16,
+    17.199999809265137
+  ],
+  "optimized": [
+    17.800000190734863,
+    17.699999809265137,
+    16.699999809265137,
+    14.5,
+    16.399999618530273,
+    16.600000381469727,
+    16.199999809265137,
+    17.300000190734863,
+    15.90000057220459,
+    16.59999942779541,
+    17.300000190734863,
+    16.300000190734863
+  ],
+  "originalMedianMs": 16.699999809265137,
+  "optimizedMedianMs": 16.59999990463257,
+  "sourceRuntimeBytes": 184299,
+  "candidateRuntimeBytes": 188415,
+  "sourceRuntimeRequests": 31,
+  "candidateRuntimeRequests": 31,
+  "scope": "Additive explicit native face binding default-route regression versus pinned previous public index"
+}

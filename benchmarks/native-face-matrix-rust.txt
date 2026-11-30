@@ -1,0 +1,73 @@
+/// Target-observed native YCC affine matrix constructor for explicit resolved
+/// inputs. The caller owns the adaptive parameter selection and fill state.
+pub fn native_face_matrix(
+    white: f32,
+    black: f32,
+    saturation: f32,
+    fill: [f32; 4],
+) -> Result<[f32; 20]> {
+    if ![white, black].into_iter().all(|x| (0. ..=1.).contains(&x))
+        || !(0. ..=2.).contains(&saturation)
+        || !fill.into_iter().all(|x| (0. ..=1.).contains(&x))
+        || fill[..3].iter().any(|x| *x > fill[3])
+    {
+        return Err(Error("invalid resolved native face inputs"));
+    }
+    let to_ycc = [
+        0x3e59b3d0, 0x3f371759, 0x3d93dd98, 0, 0, 0xbdeab368, 0xbec55326, 0x3f000000, 0,
+        0x3f000000, 0x3f000000, 0xbee88ce7, 0xbd3b98c8, 0, 0x3f000000, 0, 0, 0, 0x3f800000, 0,
+    ]
+    .map(f32::from_bits);
+    let to_rgb = [
+        0x3f800000, 0, 0x3fc9930c, 0, 0xbf49930c, 0x3f800000, 0xbe3fd1dd, 0xbeefadf3, 0,
+        0x3ea7cb71, 0x3f800000, 0x3fed844d, 0, 0, 0xbf6d844d, 0, 0, 0, 0x3f800000, 0,
+    ]
+    .map(f32::from_bits);
+    let identity = [
+        1., 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0., 1., 0.,
+    ];
+    fn concat(a: [f32; 20], b: [f32; 20]) -> [f32; 20] {
+        let orders = [[3, 2, 1, 0], [2, 1, 3, 0], [2, 0, 3, 1], [0, 1, 3, 2]];
+        std::array::from_fn(|n| {
+            let (i, j) = (n / 5, n % 5);
+            let (mut sum, order): (f32, &[usize]) = if j == 4 {
+                (a[i * 5 + 4], &orders[i])
+            } else {
+                (a[i * 5 + 3] * b[15 + j], &[2, 1, 0])
+            };
+            for &k in order {
+                sum = a[i * 5 + k].mul_add(b[k * 5 + j], sum);
+            }
+            sum
+        })
+    }
+    let mut luma = identity;
+    luma[0] = white - black;
+    luma[4] = black;
+    let mut chroma = identity;
+    chroma[6] = saturation;
+    chroma[12] = saturation;
+    chroma[9] = (0.5 - 0.5 * f64::from(saturation)) as f32;
+    chroma[14] = chroma[9];
+    let mut matrix =
+        concat(to_rgb, concat(chroma, concat(luma, to_ycc))).map(|v| v * (1. - fill[3]));
+    for i in 0..3 {
+        matrix[i * 5 + 4] += fill[i];
+    }
+    matrix[18] += fill[3];
+    Ok(matrix)
+}
+/// Native half-row binding from a resolved matrix; not the adaptive producer.
+pub fn native_face_words(
+    white: f32,
+    black: f32,
+    saturation: f32,
+    fill: [f32; 4],
+) -> Result<[[u16; 4]; 3]> {
+    let matrix = native_face_matrix(white, black, saturation, fill)?;
+    Ok(std::array::from_fn(|i| {
+        std::array::from_fn(|j| {
+            crate::output_color::half_bits(f64::from(matrix[i * 5 + [0, 1, 2, 4][j]]))
+        })
+    }))
+}

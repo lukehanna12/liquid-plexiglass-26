@@ -41,3 +41,15 @@ matrix joins are retained in evidence/qualification/adaptive-face-binding.
 The finite A/B controls in evidence/optimization/native-face-binding
 verify exact default-route output and explicit row transport, not
 native compositor equivalence.
+
+The explicit constructor `nativeFaceMatrix({white,black,saturation,premultipliedFill})`
+returns the 20 float32 affine matrix lanes and a 48-character
+`nativeFaceBinding` suitable for `glassEffect`. Rust provides
+`public::native_face_matrix` and `public::native_face_words`. Endpoints
+and premultiplied fill are finite unit values, and saturation is in
+[0,2]. The constructor uses target-observed YCC transforms and
+row-specific fused arithmetic. The two independently implemented
+constructors reproduce 2,400 native CPU words across four process traces.
+All 27 retained adaptive half-row bindings match. Native scalar
+selection and the backdrop feedback mechanism are still not established
+for the entire public state space.

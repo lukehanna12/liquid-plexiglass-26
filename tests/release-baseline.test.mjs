@@ -36,6 +36,9 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
     assert.match(e.scope,/default-route regression/);
     if(path===change.appleEvidence)assert.ok(e.native&&e.adapter.vendor==="apple"&&!e.adapter.isFallbackAdapter);
    }
+   const nativeMatrix=JSON.parse(await read(change.matrixEvidence));
+   assert.equal(nativeMatrix.runs.length,4);
+   assert.ok(nativeMatrix.runs.every(r=>r.rows.length===30&&r.pending===0&&r.errors.length===0));
    const receipts=await Promise.all(change.bindingEvidence.map(async path=>JSON.parse(await read(path))));
    assert.deepEqual(receipts.map(e=>e.native),[true,false]);
    for(const e of receipts){assert.equal(e.words,11616);assert.equal(e.mismatches,0);assert.equal(e.canvasBytes,6144);assert.equal(e.maxCanvasCodeError,0);assert.ok(e.changedDefaultBytes>0);}

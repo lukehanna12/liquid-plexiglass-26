@@ -1,6 +1,6 @@
 # Scoped private release qualification
 
-Baseline: 780801ed2d0d19419457b8c9f1d29e4339f90bd1. The original runtime baseline is immutable. The two point-sampling specializations are the only reviewed runtime transformations; both Apple M2 and SwiftShader independently matched all finite before/after results exactly, with hardware speed improvements on two realistic viewports. The baseline register verifies its exact source transformation and receipts. Future changes require matched regression evidence; changing a hash alone is not proof.
+Baseline: 780801ed2d0d19419457b8c9f1d29e4339f90bd1. The original runtime baseline is immutable. Two point-sampling specializations and the additive explicit face-binding/constructor extension are reviewed runtime transformations. Both Apple M2 and SwiftShader matched finite default before/after results exactly. The point-sampling transforms improved hardware latency on two realistic viewports; the explicit material extension does not claim a speed advantage or unrestricted native selection. The baseline register verifies its exact source transformation and receipts. Future changes require matched regression evidence; changing a hash alone is not proof.
 
 ## Mandatory gates
 

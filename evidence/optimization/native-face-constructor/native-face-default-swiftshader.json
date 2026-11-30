@@ -1,0 +1,49 @@
+{
+  "native": false,
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": true
+  },
+  "float32Words": 23232,
+  "rgba8Bytes": 884736,
+  "mismatchFloats": 0,
+  "mismatchBytes": 0,
+  "original": [
+    16.800000190734863,
+    17.199999809265137,
+    8.90000057220459,
+    9.59999942779541,
+    16.100000381469727,
+    16.699999809265137,
+    17.100000381469727,
+    16.199999809265137,
+    17.40000057220459,
+    15,
+    12.09999942779541,
+    18.200000762939453
+  ],
+  "optimized": [
+    17.200000762939453,
+    16.09999942779541,
+    16.699999809265137,
+    16.700000762939453,
+    16.799999237060547,
+    17.300000190734863,
+    16,
+    16.600000381469727,
+    16.699999809265137,
+    16.5,
+    16.800000190734863,
+    16.59999942779541
+  ],
+  "originalMedianMs": 16.449999809265137,
+  "optimizedMedianMs": 16.699999809265137,
+  "sourceRuntimeBytes": 184299,
+  "candidateRuntimeBytes": 188415,
+  "sourceRuntimeRequests": 31,
+  "candidateRuntimeRequests": 31,
+  "scope": "Additive explicit native face binding default-route regression versus pinned previous public index"
+}

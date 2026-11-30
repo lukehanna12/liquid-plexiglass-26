@@ -27,6 +27,63 @@ import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
 export {airLPHFace,airLPHComposite,airLPHBackground,AIR_LPH_EPSILON} from "./air-material.mjs";
 export {ContinuousScene,createEvaluator,renderTile,prepareVectorPath,contourField,nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction};
+// Target-observed QuartzCore affine YCC constructor. The caller supplies the
+// resolved scalar parameters and premultiplied fill, not an automatic recipe.
+const faceF32=Math.fround;
+const faceBits=new DataView(new ArrayBuffer(4));
+function faceWord(x){faceBits.setFloat32(0,x,true);return faceBits.getUint32(0,true);}
+function faceFloat(w){faceBits.setUint32(0,w,true);return faceBits.getFloat32(0,true);}
+function faceFma(a,b,c){
+ const product=a*b,sum=product+c,q=faceF32(sum);
+ // A binary64 product of two binary32 inputs is exact. Recover the addition
+ // residual and correct the rare binary64 midpoint before rounding to f32.
+ if(sum===q)return q;
+ const z=sum-product,err=(product-(sum-z))+(c-z),direction=Math.sign(sum-q);
+ if(err*direction<=0)return q;
+ const neighbor=q===0?direction*2**-149:faceFloat(faceWord(q)+(q>0?direction:-direction));
+ return sum===(q+neighbor)/2?neighbor:q;
+}
+const faceToYcc=Object.freeze([0x3e59b3d0,0x3f371759,0x3d93dd98,0,0,0xbdeab368,0xbec55326,0x3f000000,0,0x3f000000,0x3f000000,0xbee88ce7,0xbd3b98c8,0,0x3f000000,0,0,0,0x3f800000,0].map(faceFloat));
+const faceToRgb=Object.freeze([0x3f800000,0,0x3fc9930c,0,0xbf49930c,0x3f800000,0xbe3fd1dd,0xbeefadf3,0,0x3ea7cb71,0x3f800000,0x3fed844d,0,0,0xbf6d844d,0,0,0,0x3f800000,0].map(faceFloat));
+const faceBiasOrders=[[3,2,1,0],[2,1,3,0],[2,0,3,1],[0,1,3,2]];
+const faceIdentity=()=>[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0];
+function faceConcat(a,b){
+ const out=new Array(20);
+ for(let i=0;i<4;i++)for(let j=0;j<5;j++){
+  let sum=j===4?a[5*i+4]:faceF32(a[5*i+3]*b[15+j]);
+  for(const k of j===4?faceBiasOrders[i]:[2,1,0])sum=faceFma(a[5*i+k],b[5*k+j],sum);
+  out[5*i+j]=sum;
+ }
+ return out;
+}
+function faceHalfWord(x){
+ const bits=faceWord(x),sign=(bits>>>16)&0x8000,e=((bits>>>23)&255)-127,m=bits&0x7fffff;
+ if(e>15)return sign|0x7c00;
+ if(e< -25)return sign;
+ const shift=e< -14?-e-1:13,n=e< -14?m+0x800000:m,step=2**shift;
+ let k=Math.floor(n/step);const rest=n-k*step;
+ if(rest>step/2||(rest===step/2&&(k&1)))k++;
+ return sign|((e< -14?0:(e+15)<<10)+k);
+}
+export function nativeFaceMatrix({white,black,saturation,premultipliedFill}){
+ if(![white,black,saturation].every(Number.isFinite)||white<0||white>1||black<0||black>1||saturation<0||saturation>2||
+ !Array.isArray(premultipliedFill)||premultipliedFill.length!==4||!premultipliedFill.every(x=>Number.isFinite(x)&&x>=0&&x<=1)||
+ premultipliedFill.slice(0,3).some(x=>x>premultipliedFill[3]))throw RangeError("Finite unit endpoints and premultiplied fill; saturation in [0,2] required");
+ [white,black,saturation]=[white,black,saturation].map(faceF32);
+ const fill=premultipliedFill.map(faceF32),luma=faceIdentity(),chroma=faceIdentity();
+ luma[0]=faceF32(white-black);luma[4]=black;
+ chroma[6]=chroma[12]=saturation;chroma[9]=chroma[14]=faceF32(.5-.5*saturation);
+ const scale=faceF32(1-fill[3]);
+ const matrix=faceConcat(faceToRgb,faceConcat(chroma,faceConcat(luma,faceToYcc))).map(x=>faceF32(x*scale));
+ for(let i=0;i<3;i++)matrix[5*i+4]=faceF32(matrix[5*i+4]+fill[i]);
+ matrix[18]=faceF32(matrix[18]+fill[3]);
+ const hex=[];
+ for(let i=0;i<3;i++)for(const j of [0,1,2,4]){
+  const w=faceHalfWord(matrix[5*i+j]);hex.push((w&255).toString(16).padStart(2,"0"),(w>>>8).toString(16).padStart(2,"0"));
+ }
+ return Object.freeze({matrix:Object.freeze(matrix),nativeFaceBinding:hex.join(""),scope:"Native CPU constructor transcription; explicit resolved input, finite target evidence, no automatic selection claim"});
+}
+
 export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);

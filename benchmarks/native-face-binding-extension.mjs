@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 // Additive explicit native binding extension, no automatic producer inference.
 function replace(source,from,to){
  if(source.split(from).length!==2)throw Error("Pinned extension anchor mismatch: "+from.slice(0,70));
@@ -16,9 +17,10 @@ export function extendWeb(source){
  source=replace(source,'blurContext:context,projection});','blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});');
  source=replace(source,' const rows=m.faceRows??resolveClearFace(glass.scheme);',' const rows=surface.nativeFaceBinding===undefined?m.faceRows??resolveClearFace(glass.scheme):decodeFaceHalfRows(surface.nativeFaceBinding);');
  source=replace(source,'  faceScope:m.faceScope??','  faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??');
- return source;
+ return replace(source,"export const TARGET=",readFileSync(new URL("native-face-matrix-web.txt",import.meta.url),"utf8")+"\nexport const TARGET=");
 }
 export function extendRust(source){
+ source=replace(source,"impl Glass {",readFileSync(new URL("native-face-matrix-rust.txt",import.meta.url),"utf8")+"\nimpl Glass {");
  return replace(source,'    pub fn surface_with_context(\n',`    /// Explicit host-resolved native half4 face rows for static untinted Regular.
     /// The caller owns selection, geometry validity and feedback timing.
     /// This does not infer native adaptation from backdrop pixels.
