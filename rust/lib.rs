@@ -790,6 +790,7 @@ pub mod air_material;
 pub mod compositor;
 pub mod output_color;
 
+pub mod native_interaction;
 pub mod native_tint;
 
 pub mod air_optics;

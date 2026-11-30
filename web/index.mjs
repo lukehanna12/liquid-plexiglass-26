@@ -312,3 +312,5 @@ export function rebaseContainer(container,scene,viewport,state={},options={}){
 }
 
 export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";
+
+export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs";

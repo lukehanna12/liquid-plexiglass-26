@@ -107,8 +107,24 @@
             176,
             180
           ]
+        },
+        {
+          "path": "packages/quick-liquid/src/math/sdf.ts",
+          "blob": "2e2ae7c8471d0a277dbe76a35806f368aa24aa15",
+          "lines": [
+            98,
+            110
+          ]
         }
-      ]
+      ],
+      "normalProfile": {
+        "operator": "circular-central-0.5",
+        "lines": [
+          98,
+          110
+        ],
+        "scope": "central-difference SDF gradient helper, explicit default 0.5 logical step"
+      }
     },
     {
       "repository": "VII-Cae/hyalite--liquid-glass",
@@ -233,8 +249,24 @@
             225,
             291
           ]
+        },
+        {
+          "path": "src/glass/shaders/glass.wgsl",
+          "blob": "2e5133860ce3117bc32399ec782c9f6613351727",
+          "lines": [
+            697,
+            709
+          ]
         }
-      ]
+      ],
+      "normalProfile": {
+        "operator": "circular-central-1",
+        "lines": [
+          697,
+          709
+        ],
+        "scope": "rounded rectangle shape-normal helper, unit scale_x and scale_y"
+      }
     },
     {
       "repository": "samasante/liquid-glass",
@@ -618,8 +650,32 @@
             1,
             13
           ]
+        },
+        {
+          "path": "packages/core/src/shaders.ts",
+          "blob": "c751dd2b29a2e691ebb268e06753bf0dbaccf30b",
+          "lines": [
+            260,
+            267
+          ]
+        },
+        {
+          "path": "packages/core/src/shaders.ts",
+          "blob": "c751dd2b29a2e691ebb268e06753bf0dbaccf30b",
+          "lines": [
+            165,
+            166
+          ]
         }
-      ]
+      ],
+      "normalProfile": {
+        "operator": "pnorm-central-1",
+        "lines": [
+          260,
+          267
+        ],
+        "scope": "p-norm SDF central difference in identity transform, explicit default smoothing"
+      }
     },
     {
       "repository": "robinWongM/liquid-glass",
@@ -696,7 +752,25 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Centered logical coordinates; shape and mask distance",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "normalProfile": {
+        "operator": "normalized-center-radial",
+        "lines": [
+          332,
+          337
+        ],
+        "scope": "rounded rectangle normal in normalized UV space, not capsule/circle branch"
+      },
+      "support": [
+        {
+          "path": "button.js",
+          "blob": "d30d5734b78d79949b42eae3e56d3c031f14864e",
+          "lines": [
+            332,
+            337
+          ]
+        }
+      ]
     },
     {
       "repository": "archisvaze/liquid-glass",
@@ -735,8 +809,24 @@
             233,
             236
           ]
+        },
+        {
+          "path": "webgl.html",
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132",
+          "lines": [
+            307,
+            313
+          ]
         }
-      ]
+      ],
+      "normalProfile": {
+        "operator": "circular-forward-0.5",
+        "lines": [
+          307,
+          313
+        ],
+        "scope": "forward difference normal before refraction; same logical coordinates"
+      }
     },
     {
       "repository": "CruxGarden/plasma-ui",

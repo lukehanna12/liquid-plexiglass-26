@@ -74,7 +74,10 @@ func emit(_ o: [String:Any]) {
     let text=old.filter { NSStringFromClass(type(of:$0)).contains("CGDrawingLayer") }
     let previous=text.compactMap(matrix)
     emit(["stage":"baseline","style":style,"scheme":dark ? "dark":"light","layers":old.count,"backdrops":back.count,"textMatrices":previous])
-    for (label,eventType,x,y) in [("hover",NSEvent.EventType.mouseMoved,150.0,100.0),("down",.leftMouseDown,150,100),("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)] {
+    let outside=CommandLine.arguments.count>3 && CommandLine.arguments[3]=="outside"
+    let common: [(String,NSEvent.EventType,Double,Double)]=[("hover",.mouseMoved,150,100),("down",.leftMouseDown,150,100)]
+    let sequence=common+(outside ? [("dragOutside",.leftMouseDragged,10,10),("dragInside",.leftMouseDragged,170,100),("releaseOutside",.leftMouseUp,10,10)] : [("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)])
+    for (label,eventType,x,y) in sequence {
         ev(eventType,x,y)
         settle(0.12)
         let now=layers(l)

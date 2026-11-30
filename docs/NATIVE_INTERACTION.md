@@ -1,0 +1,9 @@
+# Native button appearance controls
+
+The native probe uses an owned SwiftUI window and direct NSWindow event delivery, without global pointer manipulation, screenshots, or system process attachment. The tested Regular, Clear, and Prominent button styles in dark and light appearance all produce the same scheme-specific matrix endpoints at the 120ms settled observation. Native button down inserts one white vibrantColorMatrix layer (opacity 1), with signed RGB offsets +/-1 and alpha coefficient 0.08. The text layer's matrix changes from alpha coefficient 0.28 to 0.95 in dark appearance and from 0.30 to 1 in light appearance. Exact matrix bytes are retained in evidence/button-appearance.json. The observed scalar inputs on the glass backdrop remain unchanged.
+
+The Regular dark inside/outside drag case removes the overlay on exit while tracking, restores it on reentry, and removes it on release outside without activating the button. The inside release activates the button once. The explicit portable state machine consumes host hit tests and reproduces these observed endpoints. The cancel event is a host safety policy, not a native measurement.
+
+The API exposes matrices and the state rather than treating vibrantColorMatrix as an ordinary RGBA overlay. Its actual backdrop-aware compositor semantics, continuous timing law, true WindowServer pointer hover, gesture dynamics, focus, accessibility, and general interactive Glass are not identified. Synthetic mouseMoved did not demonstrate an actual hover transition; no native hover curve is claimed. The existing authored optical spring is retained separately.
+
+Run `python3 native/verify_interaction.py` to reproduce six inside and one outside process. The portable tests compare exact 80-byte matrix controls.

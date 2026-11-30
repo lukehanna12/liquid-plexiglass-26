@@ -67,6 +67,7 @@ def main():
         run("native-caller-integrity",[sys.executable,"scripts/check-native-caller-fixtures.py"])
         run("output-witness-integrity",[sys.executable,"scripts/check-output-fixtures.py"])
         run("native-public-surface",[sys.executable,"native/verify_public_surface.py"],limit=150)
+        run("native-button-appearance",[sys.executable,"native/verify_interaction.py"],limit=180)
         run("native-public-paths",[sys.executable,"native/verify_public_paths.py"],limit=150)
         run("native-half-sampler",["node","native/verify-half-sampler.mjs"],limit=180)
         run("oracle-half-sampler",["node","native/verify-half-oracle.mjs",str(oracle)],limit=300)
