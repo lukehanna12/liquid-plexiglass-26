@@ -195,6 +195,44 @@ fn output_contract() {
         }
     }
 }
+// Reproduce the independently generated Oracle texture inputs, then consume
+// the same production MipSource used by the Rust optical renderer.
+fn bgra8_sampler_contract() {
+    use liquid_plexiglass_26::air_optics::MipSource;
+    fn mix32(mut n: u32) -> u32 {
+        n ^= n >> 16;
+        n = n.wrapping_mul(0x7feb352d);
+        n ^= n >> 15;
+        n = n.wrapping_mul(0x846ca68b);
+        n ^ (n >> 16)
+    }
+    let mut source = None;
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();
+        if v.len() == 4 {
+            let (mut w, mut h, k) = (v[1] as usize, v[2] as usize, v[3] as u32);
+            let mut levels = Vec::new();
+            let mut l = 0u32;
+            loop {
+                let bytes = (0..w * h * 4)
+                    .map(|j| mix32(j as u32 + 10007 * k + 5011 * l) as u8)
+                    .collect();
+                levels.push((w, h, bytes));
+                if w == 1 && h == 1 {
+                    break;
+                }
+                w = (w / 2).max(1);
+                h = (h / 2).max(1);
+                l += 1;
+            }
+            source = Some(MipSource::from_bgra8_bytes(levels).unwrap());
+        } else {
+            let c = source.as_ref().unwrap().sample([v[0], v[1]], v[2]).unwrap();
+            println!("{} {} {} {}", c[0], c[1], c[2], c[3]);
+        }
+    }
+}
 fn air_optics_contract() {
     use liquid_plexiglass_26::{
         air_material::Composite,
@@ -625,6 +663,10 @@ fn main() {
     }
     if std::env::args().any(|x| x == "--half-sampler") {
         half_sampler_contract();
+        return;
+    }
+    if std::env::args().any(|x| x == "--bgra8-sampler") {
+        bgra8_sampler_contract();
         return;
     }
     if std::env::args().any(|x| x == "--air-optics-contract") {

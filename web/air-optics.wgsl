@@ -112,7 +112,36 @@ fn nativeHalfMip(uv:vec2<f32>,z:f32)->vec4<f32>{
  }
  return out;
 }
+// Finite G14G encoded BGRA8Unorm sampler: Q8 spatial, Q6 LOD,
+// conserved Q16 weights, Q4 intensity and ties-even half return.
+fn bgraWeighted(uv:vec2<f32>,index:u32,r:u32)->vec4<u32>{
+ let l=levels[index];let x=halfAxis(uv.x,l.x);let y=halfAxis(uv.y,l.y);
+ let w=halfWeighted(x.weight,y.weight,r);
+ return texels[l.z+y.lo*l.x+x.lo]*w.x+texels[l.z+y.lo*l.x+x.hi]*w.y+
+  texels[l.z+y.hi*l.x+x.lo]*w.z+texels[l.z+y.hi*l.x+x.hi]*w.w;
+}
+fn bgraHalfWord(code:u32)->u32{
+ let a=code*65536u;let b=(a%4080u)*256u;
+ let q=(a/4080u)*256u+b/4080u;let r=b%4080u;
+ let s=max(10u,31u-countLeadingZeros(max(q,1u)))-10u;
+ let step=1u<<s;let base=q>>s;
+ let twice=2u*((q&(step-1u))*4080u+r);let mid=step*4080u;
+ let v=(base+select(0u,1u,twice>mid||(twice==mid&&(base&1u)==1u)))<<s;
+ if(v<1024u){return v;}
+ let msb=31u-countLeadingZeros(v);
+ return ((msb-9u)<<10u)|((v>>(msb-10u))&1023u);
+}
+fn nativeBGRA8Mip(uv:vec2<f32>,z:f32)->vec4<f32>{
+ let last=arrayLength(&levels)-1u;
+ let l=clamp(z,0.0,f32(last));
+ let q=u32(floor(unpack2x16float(pack2x16float(vec2<f32>(l,0.0))).x*64.0));
+ let a=q/64u;let b=min(a+1u,last);let r=q%64u;
+ let v=(bgraWeighted(uv,a,64u-r)+bgraWeighted(uv,b,r)+vec4<u32>(2048u))/vec4<u32>(4096u);
+ return vec4<f32>(unpack2x16float(bgraHalfWord(v.z)).x,unpack2x16float(bgraHalfWord(v.y)).x,
+  unpack2x16float(bgraHalfWord(v.x)).x,unpack2x16float(bgraHalfWord(v.w)).x);
+}
 fn sampleAir(uv:vec2<f32>,z:f32,native:f32)->vec4<f32>{
+ if(native==2.0){return nativeBGRA8Mip(uv,z);}
  if(native==1.0){return nativeHalfMip(uv,z);}
  return sampleMip(uv,z);
 }
@@ -215,3 +244,11 @@ fn foreground(q:Query)->Result{
 }
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==1.0){results[gid.x]=foreground(q);}else{results[gid.x]=evaluate(q);}}}
+
+// Replays retained native sampler controls through the same optical kernel.
+@compute @workgroup_size(64)
+fn bgra8Witness(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x<arrayLength(&queries)){
+  let p=queries[gid.x].point;results[gid.x]=Result(sampleAir(p.xy,p.z,2.0),vec4<f32>(0.0),vec4<f32>(0.0));
+ }
+}

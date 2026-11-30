@@ -26,7 +26,10 @@
         "docs/RESOLVED_FILTER.md",
         "tests/automatic-material.test.mjs",
         "tests/automatic_material.rs",
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "scripts/bgra8-native-parity.mjs",
+        "scripts/bgra8-native-gpu-check.mjs",
+        "docs/BGRA8_SOURCE.md"
       ]
     },
     {
@@ -57,7 +60,9 @@
         "scripts/native-compositor-gpu-check.mjs",
         "scripts/air-optics-gpu-check.mjs",
         "tests/resolved_filter.rs",
-        "tests/automatic_material.rs"
+        "tests/automatic_material.rs",
+        "tests/bgra8-source.test.mjs",
+        "scripts/bgra8-native-gpu-check.mjs"
       ]
     },
     {

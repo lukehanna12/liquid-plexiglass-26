@@ -161,8 +161,9 @@ export interface AirPoint {uv:Vec2;normal:Vec2;distance:number;shadowDistance:nu
 export interface AirResult {rgba:RGBA;discarded:boolean;innerLOD:number|null;outerLOD:number|null;shadowLOD:number|null;shadowWeight:number}
 export interface MipLevel {width:number;height:number;values:ArrayLike<number>}
 export class AirMipSource {
- constructor(levels:readonly MipLevel[],options?:{sampling?:"continuous"|"native-half"});readonly count:number;readonly texels:number;readonly width:number;readonly height:number;readonly sampling:"continuous"|"native-half";
+ constructor(levels:readonly MipLevel[],options?:{sampling?:"continuous"|"native-half"|"native-bgra8"});readonly count:number;readonly texels:number;readonly width:number;readonly height:number;readonly sampling:"continuous"|"native-half"|"native-bgra8";
  static fromHalfWords(levels:readonly {width:number;height:number;words:ArrayLike<number>}[]):AirMipSource;
+ static fromBGRA8Bytes(levels:readonly MipLevel[]):AirMipSource;
  static fromFixedMipScenes(entries:readonly FixedMipEntry[]):AirMipSource;
  sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array;words:Uint32Array|null};
 }

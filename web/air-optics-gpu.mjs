@@ -40,7 +40,7 @@ export async function createAirOpticsEvaluator(source){
   check();
   const dispatch=async(points,makeQuery)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
-    const packed=new Float32Array(points.length*92);points.forEach((p,i)=>{const q=makeQuery(p);q[69]=Number(source.sampling==="native-half");packed.set(q,i*92);});
+    const packed=new Float32Array(points.length*92);points.forEach((p,i)=>{const q=makeQuery(p);q[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");packed.set(q,i*92);});
     let input,out,read;const size=points.length*12*4;
     try{
      input=buffer(packed,GPUBufferUsage.STORAGE,false);

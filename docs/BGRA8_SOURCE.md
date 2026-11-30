@@ -1,0 +1,7 @@
+# Native BGRA8 source integration
+
+The finite target witness in `evidence/oracle/model/primary_evidence/target_gpu/bgra8_trilinear.json` identifies encoded BGRA8Unorm normalized clamp-edge sampling, not automatic capture or an unrestricted native Glass texture producer. The production explicit AIR source now accepts these bytes through `AirMipSource.fromBGRA8Bytes` and Rust `MipSource::from_bgra8_bytes`. The same source participates in background, foreground, bleed and resolved-filter rendering. RGBA16Float and continuous logical source modes are unchanged.
+
+The retained Q8 spatial weights, Q6 half-rounded LOD, column-conserving Q16 weights, Q4 encoded intensity and ties-to-even half return are evaluated at the requested source coordinate. Bytes are immutable host-provided source data in BGRA order; returned values are RGBA. No sRGB transfer, gamut conversion, native capture, mip generation, display-density dependence or private format-selection rule is inferred. WebGPU f32 coordinate transport, host buffer packing and bounded source dimensions remain portable decisions. No optical field is baked or scaled.
+
+The release workflow independently replays all eight native texture cases (98,304 returned half lanes) through the production JavaScript, Rust and WGSL source kernels and checks the retained native SHA-256 output identities. These finite controls do not prove unobserved native behavior or native framebuffer equivalence.

@@ -84,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster."
     },
     {
       "path": "rust/compositor.rs",
@@ -116,11 +116,11 @@
     },
     {
       "path": "rust/main.rs",
-      "gitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
+      "gitBlob": "3a18f60778342c7dfed84d94286126f3f2ec4201",
       "line": 1,
       "anchor": "use liquid_plexiglass_26::{envelope, Shape};",
       "classification": "diagnostic",
-      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer. Extend independent parity harness to exercise the recovered appearance operators with explicit inputs. Authored analytic parity fixtures and CLI transport, not native evidence."
+      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer. Extend independent parity harness to exercise the recovered appearance operators with explicit inputs. Authored analytic parity fixtures and CLI transport, not native evidence. Authored deterministic parity CLI input transport and fixture generation; native hashes remain external retained measurements."
     },
     {
       "path": "rust/native_appearance.rs",
@@ -180,11 +180,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
+      "gitBlob": "c381c340b1b33006459367ac11b565475bb5bbaf",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer. Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -228,19 +228,19 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "classification": "portable",
-      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices. Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency."
+      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices. Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency. Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection."
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred."
+      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference."
     },
     {
       "path": "web/air-optics.mjs",
@@ -252,11 +252,11 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "gitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
+      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "classification": "bounded-native",
-      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof."
+      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof. Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection."
     },
     {
       "path": "web/air-uniforms.mjs",
@@ -550,7 +550,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },

@@ -786,7 +786,7 @@
       "line": 22,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -887,18 +887,18 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 123,
+      "line": 152,
       "anchor": "fn evaluate(q:Query)",
       "scope": "Continuous f32 independent optical arithmetic with explicit uniforms and caller-provided mip texels, not recovered native ISA, implicit derivatives or private operand selection.",
-      "gitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
+      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/air-mip-source.mjs",
-      "line": 9,
+      "line": 10,
       "anchor": "export class AirMipSource",
       "scope": "Explicit immutable logical mip lattice and bounded resource policy; capture and native automatic mip production are not inferred.",
-      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -943,10 +943,10 @@
     },
     {
       "path": "rust/main.rs",
-      "line": 325,
+      "line": 363,
       "anchor": "if [3., 5., 10., 11.].contains",
       "scope": "Portable parity CLI frame input transport and authored test scenes; not a recovered native operation.",
-      "gitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
+      "gitBlob": "3a18f60778342c7dfed84d94286126f3f2ec4201",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1122,7 +1122,7 @@
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "scope": "Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices.",
-      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1146,7 +1146,7 @@
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "scope": "Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof.",
-      "gitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
+      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1194,7 +1194,7 @@
       "line": 1,
       "anchor": "use liquid_plexiglass_26::{envelope, Shape};",
       "scope": "Authored analytic parity fixtures and CLI transport, not native evidence.",
-      "gitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
+      "gitBlob": "3a18f60778342c7dfed84d94286126f3f2ec4201",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1210,7 +1210,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Typed explicit source and shader operands, not native UI or private parameter producer.",
-      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
+      "gitBlob": "c381c340b1b33006459367ac11b565475bb5bbaf",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1330,7 +1330,7 @@
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "scope": "Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency.",
-      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1354,7 +1354,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference.",
-      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
+      "gitBlob": "c381c340b1b33006459367ac11b565475bb5bbaf",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1458,7 +1458,55 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Public finite automatic scene-material resolver and immutable uniform source property, not native producer.",
-      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
+      "gitBlob": "c381c340b1b33006459367ac11b565475bb5bbaf",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-mip-source.mjs",
+      "line": 45,
+      "anchor": "static fromBGRA8Bytes",
+      "scope": "Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection.",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "line": 43,
+      "anchor": "q[69]=source.sampling",
+      "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "line": 134,
+      "anchor": "fn nativeBGRA8Mip",
+      "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection.",
+      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "line": 394,
+      "anchor": "pub fn from_bgra8_bytes",
+      "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/main.rs",
+      "line": 200,
+      "anchor": "fn bgra8_sampler_contract",
+      "scope": "Authored deterministic parity CLI input transport and fixture generation; native hashes remain external retained measurements.",
+      "gitBlob": "3a18f60778342c7dfed84d94286126f3f2ec4201",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "types/index.d.mts",
+      "line": 166,
+      "anchor": "static fromBGRA8Bytes",
+      "scope": "Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection.",
+      "gitBlob": "c381c340b1b33006459367ac11b565475bb5bbaf",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -1899,6 +1947,48 @@
       "baselineSource": "benchmarks/baselines/automatic-material/rust-public.rs.prior",
       "reviewedSource": "benchmarks/baselines/automatic-material/rust-public.rs.reviewed",
       "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable."
+    }
+  ],
+  "bgra8SourceChanges": [
+    {
+      "path": "web/air-mip-source.mjs",
+      "priorGitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
+      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.reviewed",
+      "scope": "Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.reviewed",
+      "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference."
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "priorGitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
+      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.prior",
+      "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.reviewed",
+      "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection."
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
+      "gitBlob": "af5fd293471accc08b5810d7f9c9ee96a967ff26",
+      "baselineSource": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.prior",
+      "reviewedSource": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.reviewed",
+      "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster."
+    },
+    {
+      "path": "rust/main.rs",
+      "priorGitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
+      "gitBlob": "3a18f60778342c7dfed84d94286126f3f2ec4201",
+      "baselineSource": "benchmarks/baselines/bgra8-source/rust-main.rs.prior",
+      "reviewedSource": "benchmarks/baselines/bgra8-source/rust-main.rs.reviewed",
+      "scope": "Authored deterministic parity CLI input transport and fixture generation; native hashes remain external retained measurements."
     }
   ]
 }

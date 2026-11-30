@@ -318,11 +318,23 @@ pub fn evaluate_background(
     Ok(out)
 }
 
+// Decode the nonnegative finite half returned by encoded UNORM sampling.
+fn decode_bgra_half(word: u16) -> f64 {
+    let e = (word >> 10) & 31;
+    let m = word & 1023;
+    if e == 0 {
+        f64::from(m) * 2f64.powi(-24)
+    } else {
+        f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
+    }
+}
+
 /// Immutable fixed-source mip lattice with continuous normalized sampling.
 #[derive(Clone, Debug)]
 pub struct MipSource {
     levels: Vec<(usize, usize, Vec<Color>)>,
     native_half: Option<crate::half_sampler::MipTexture>,
+    native_bgra8: Vec<(usize, usize, Vec<u8>)>,
 }
 impl MipSource {
     pub fn new(levels: Vec<(usize, usize, Vec<Color>)>) -> Result<Self> {
@@ -351,6 +363,7 @@ impl MipSource {
         Ok(Self {
             levels,
             native_half: None,
+            native_bgra8: Vec::new(),
         })
     }
     /// Explicit retained finite RGBA16Float sampling; no inferred native mip producer.
@@ -374,9 +387,37 @@ impl MipSource {
         Ok(Self {
             levels: Vec::new(),
             native_half: Some(crate::half_sampler::MipTexture::new(textures)?),
+            native_bgra8: Vec::new(),
+        })
+    }
+    /// Explicit finite encoded BGRA8Unorm levels, not a native capture producer.
+    pub fn from_bgra8_bytes(levels: Vec<(usize, usize, Vec<u8>)>) -> Result<Self> {
+        if levels.is_empty() || levels.len() > 12 {
+            return Err(Error("invalid BGRA8 mip count"));
+        }
+        let mut count = 0usize;
+        for (i, (w, h, values)) in levels.iter().enumerate() {
+            if *w == 0 || *h == 0 || *w > 4096 || *h > 4096 || w * h * 4 != values.len() {
+                return Err(Error("invalid BGRA8 mip level"));
+            }
+            count += w * h;
+            if count > 16_777_216 {
+                return Err(Error("BGRA8 source budget"));
+            }
+            if i > 0 && (*w != (levels[i - 1].0 / 2).max(1) || *h != (levels[i - 1].1 / 2).max(1)) {
+                return Err(Error("inconsistent BGRA8 mip dimensions"));
+            }
+        }
+        Ok(Self {
+            levels: Vec::new(),
+            native_half: None,
+            native_bgra8: levels,
         })
     }
     pub fn dimensions(&self) -> [usize; 2] {
+        if let Some((w, h, _)) = self.native_bgra8.first() {
+            return [*w, *h];
+        }
         self.native_half
             .as_ref()
             .map(|s| s.dimensions())
@@ -385,6 +426,44 @@ impl MipSource {
     pub fn sample(&self, uv: Vec2, lod: f64) -> Result<Color> {
         if !finite(&uv) || !lod.is_finite() {
             return Err(Error("invalid AIR source coordinate"));
+        }
+        if !self.native_bgra8.is_empty() {
+            let last = self.native_bgra8.len() - 1;
+            let z = lod.clamp(0., last as f64);
+            let word = crate::output_color::half_bits(z);
+            let q = (decode_bgra_half(word) * 64.).floor() as usize;
+            let a = q / 64;
+            let b = (a + 1).min(last);
+            let fraction = (q % 64) as u32;
+            let weighted = |index: usize, weight: u32, channel: usize| -> Result<u32> {
+                let (w, h, bytes) = &self.native_bgra8[index];
+                let axis = |u: f64, n: usize| {
+                    let x = ((u as f32 * n as f32) as f64 - 0.5).clamp(0., (n - 1) as f64);
+                    let a = x.floor() as usize;
+                    (
+                        a,
+                        (a + 1).min(n - 1),
+                        ((x - a as f64) * 256. + 0.5).floor() as u32,
+                    )
+                };
+                let (x, x1, p) = axis(uv[0], *w);
+                let (y, y1, q) = axis(uv[1], *h);
+                let weights = crate::half_sampler::mip_weights(p, q, weight)?;
+                let at = |x, y| u32::from(bytes[(y * w + x) * 4 + channel]);
+                Ok(at(x, y) * weights[0]
+                    + at(x1, y) * weights[1]
+                    + at(x, y1) * weights[2]
+                    + at(x1, y1) * weights[3])
+            };
+            let mut out = [0.; 4];
+            for (i, channel) in [2, 1, 0, 3].into_iter().enumerate() {
+                let code = (weighted(a, 64 - fraction, channel)?
+                    + weighted(b, fraction, channel)?
+                    + 2048)
+                    / 4096;
+                out[i] = decode_bgra_half(crate::output_color::half_bits(f64::from(code) / 4080.));
+            }
+            return Ok(out);
         }
         if let Some(source) = &self.native_half {
             let mut out = [0.; 4];
