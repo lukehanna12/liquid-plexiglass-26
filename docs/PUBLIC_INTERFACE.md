@@ -19,3 +19,25 @@ The portable API implements counterparts for the Liquid Glass-specific SwiftUI a
 Native 26.5 SDK controls: Circle in 120x40 is centered with 40x40 bounds; in 40x120, it is centered with 40x40 bounds. DefaultGlassEffectShape has role fill and fixed layout direction, and an unspecified proposed dimension defaults to 10 points. No native merge or transition timing law follows from these public controls. Matched vector transitions interpolate corresponding original controls; arbitrary topology changes, intersecting contours and general SwiftUI Shape implementations need a host-provided resolved path or transition. Rust identities are host-encoded strings; JS keys also support finite numbers, booleans, bigints and symbols.
 
 Container composition evaluates logical fields at actual final subsamples, composites in group order, then integrates the final pixels. The portable grouping and ordering policy is explicit and not a recovered native compositor.
+
+## Explicit host-resolved native face bindings
+
+The portable static untinted Regular surface supports an optional
+`nativeFaceBinding` argument to `glassEffect`: exactly 24 bytes encoded
+as 48 lowercase hexadecimal characters, representing three native
+little-endian half4 face rows. Rust exposes
+`Glass::surface_with_native_face_binding`, taking three arrays of four
+u16 words. Both presentation and static AIR-background projections can
+consume the same decoded rows. Identity, Clear, tint, interaction and
+nonfinite half coefficients are rejected for this extension.
+
+The host owns the matrix's validity for the geometry and backdrop state,
+including selection and timing. This is an explicit portable extension,
+not an implementation of Apple's unrestricted adaptive feedback law.
+Default material selection is unchanged. Rebased and identity/union
+descriptors retain the supplied binding; unequal bindings cannot merge
+or participate in a matched-geometry transition. The actual native
+matrix joins are retained in evidence/qualification/adaptive-face-binding.
+The finite A/B controls in evidence/optimization/native-face-binding
+verify exact default-route output and explicit row transport, not
+native compositor equivalence.

@@ -20,7 +20,7 @@ export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
 export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
-import {resolveRegularMaterial,resolveClearFace} from "./dashboard-glass-material.js";
+import {resolveRegularMaterial,resolveClearFace,decodeFaceHalfRows} from "./dashboard-glass-material.js";
 import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction} from "./public-scalars.mjs";
 import {mode4Field,mode5Field} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
@@ -43,7 +43,7 @@ const freezeData=value=>{
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
  a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
- a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
+ a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
 export class Glass {
  constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
   if(!["regular","clear","identity"].includes(style)||tint!==null&&(!finite(tint)||tint.length!==4||!tint.every(unit))||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
@@ -57,7 +57,7 @@ export class Glass {
  interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
 }
-export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation"}){
+export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null}){
  if(!optionalKey(id)||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||!key(namespace)||!optionalKey(union)||!optionalKey(unionNamespace))throw RangeError("Invalid surface");
  // SwiftUI Circle is centered in its rectangular layout proposal.
  if(shape==="circle"){const [x,y,w,h]=rect,d=Math.min(w,h);rect=[x+(w-d)/2,y+(h-d)/2,d,d];}
@@ -65,8 +65,13 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
+ // Explicit host-supplied half rows, not a recovered automatic adaptive producer.
+ if(nativeFaceBinding!==null){
+  if(glass.style!=="regular"||glass.isInteractive||glass.hasTint)throw RangeError("Native face binding requires static untinted Regular");
+  decodeFaceHalfRows(nativeFaceBinding);
+ }
  const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection});
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
 export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
@@ -96,9 +101,9 @@ export function material(surface){
  // selected Surface operand, unlike initial backdrop scale, is .25 on the
  // finite public offscreen route. The general producer remains open.
  const pitch=Math.max(.125,2**airTextureMipLOD(filter.blurWord,1)/4);
- const rows=m.faceRows??resolveClearFace(glass.scheme);
+ const rows=surface.nativeFaceBinding===undefined?m.faceRows??resolveClearFace(glass.scheme):decodeFaceHalfRows(surface.nativeFaceBinding);
  const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
-  faceScope:m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
+  faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
   scope:SCOPE});
  if(Object.isFrozen(surface))materials.set(surface,resolved);
  return resolved;

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {extendWeb,extendRust} from "../benchmarks/native-face-binding-extension.mjs";
 import {specializeInteriorPoint} from "../benchmarks/interior-point-specialization.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
@@ -24,6 +25,22 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   assert.equal(change.baselineGitBlob,r.gitBlob);
   const original=await read(change.baselineSource);
   assert.equal(blob(original),r.gitBlob);
+  if(["extendWeb","extendRust"].includes(change.transform)){
+   const transform=change.transform==="extendWeb"?extendWeb:extendRust;
+   assert.equal(change.path,change.transform==="extendWeb"?"web/index.mjs":"rust/public.rs");
+   assert.equal(raw.toString("utf8"),transform(original.toString("utf8")));
+   assert.equal(blob(raw),change.gitBlob);
+   for(const path of [change.appleEvidence,change.softwareEvidence]){
+    const e=JSON.parse(await read(path));assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);
+    assert.equal(e.float32Words,23232);assert.equal(e.rgba8Bytes,884736);
+    assert.match(e.scope,/default-route regression/);
+    if(path===change.appleEvidence)assert.ok(e.native&&e.adapter.vendor==="apple"&&!e.adapter.isFallbackAdapter);
+   }
+   const receipts=await Promise.all(change.bindingEvidence.map(async path=>JSON.parse(await read(path))));
+   assert.deepEqual(receipts.map(e=>e.native),[true,false]);
+   for(const e of receipts){assert.equal(e.words,11616);assert.equal(e.mismatches,0);assert.equal(e.canvasBytes,6144);assert.equal(e.maxCanvasCodeError,0);assert.ok(e.changedDefaultBytes>0);}
+   continue;
+  }
   assert.equal(change.transform,"specializePointSampling");
   const first=specializePointSampling(original.toString("utf8"));
   const second=change.interiorPoint;

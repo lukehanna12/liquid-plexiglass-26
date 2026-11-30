@@ -73,6 +73,8 @@ jobs:
       - run: node scripts/point-specialization-check.mjs
       - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
       - run: node scripts/interior-point-edge-check.mjs
+      - run: LP_FACE_BASELINE=1 node scripts/point-specialization-check.mjs
+      - run: node scripts/native-face-gpu-check.mjs
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs

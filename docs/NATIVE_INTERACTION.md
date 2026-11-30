@@ -21,3 +21,13 @@ The two observations are not contradictory: invariance is not universal
 and no cause or timing law is established. See the retained initial
 and repeated interaction-series receipts in evidence/qualification.
 The diagnostic does not waive a failed strict native button check.
+
+The sequential owned-host appearance experiment retained in
+evidence/qualification/face-selection measured 64 scalar observations
+while replacing the root view's solid backdrop. All 16 settled stages
+retained the initial state in each process, with initial transients
+retained in the receipt. This does not establish a hysteresis rule:
+background changes and the adaptive feedback delivery were not
+independently verified. Fresh-host measurements remain evidence of
+adaptive behavior; the retained-host result is a negative control, not
+a universal static law.

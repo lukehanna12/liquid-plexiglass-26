@@ -442,6 +442,51 @@ impl Glass {
     ) -> Result<Surface> {
         self.surface_with_context(rect, shape, interaction, None)
     }
+    /// Explicit host-resolved native half4 face rows for static untinted Regular.
+    /// The caller owns selection, geometry validity and feedback timing.
+    /// This does not infer native adaptation from backdrop pixels.
+    pub fn surface_with_native_face_binding(
+        self,
+        rect: [f64; 4],
+        shape: PublicShape,
+        context: Option<BlurContext>,
+        face_words: [[u16; 4]; 3],
+        air_background: bool,
+    ) -> Result<Surface> {
+        if self.style != Style::Regular || self.interactive || self.has_tint {
+            return Err(Error(
+                "native face binding requires static untinted Regular",
+            ));
+        }
+        let mut rows = [[0.; 4]; 3];
+        for (i, row) in face_words.into_iter().enumerate() {
+            for (j, word) in row.into_iter().enumerate() {
+                let exponent = (word >> 10) & 31;
+                let mantissa = f64::from(word & 1023);
+                if exponent == 31 {
+                    return Err(Error("nonfinite face coefficient"));
+                }
+                let magnitude = if exponent == 0 {
+                    mantissa * 2f64.powi(-24)
+                } else {
+                    (1. + mantissa / 1024.) * 2f64.powi(i32::from(exponent) - 15)
+                };
+                rows[i][j] = if word & 0x8000 != 0 {
+                    -magnitude
+                } else {
+                    magnitude
+                };
+            }
+        }
+        let mut surface =
+            self.surface_with_context(rect, shape, Interaction::default(), context)?;
+        surface.material.face = if air_background {
+            Face::AirBackground { rows }
+        } else {
+            Face::Regular { rows }
+        };
+        Ok(surface)
+    }
     pub fn surface_with_context(
         self,
         rect: [f64; 4],

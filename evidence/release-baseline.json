@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baselineCommit": "780801ed2d0d19419457b8c9f1d29e4339f90bd1",
-  "scope": "Byte-identical runtime and demo baseline. No optical code changes in qualification pass.",
+  "scope": "Pinned runtime baseline with independently checked exact sampling transforms and additive explicit host-resolved face binding. No default optical law changes.",
   "runtime": [
     {
       "path": "Cargo.lock",
@@ -250,7 +250,7 @@
       "line": 60,
       "anchor": "export function glassEffect",
       "scope": "Ordinary rounded-rectangle default, browser keys and host-resolved paths are portable APIs; native-default counterpart is separate.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -271,10 +271,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 88,
+      "line": 93,
       "anchor": "export function material",
       "scope": "Continuous diamond pitch, default blur operands, face interpolation and presentation selection are not identified native producers.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -343,34 +343,34 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 223,
+      "line": 228,
       "anchor": "Explicit host mapping",
       "scope": "Supplied native operands and host capture mapping; final coverage quadrature is not native fwidth emulation.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 175,
+      "line": 180,
       "anchor": "glassEffectID",
       "scope": "Portable namespace, identity and grouping keys are not a native view lifecycle.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 177,
+      "line": 182,
       "anchor": "glassEffectTransition",
       "scope": "Matched control interpolation and materialize/identity transitions are portable; native timing and topology not established.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 194,
+      "line": 199,
       "anchor": "glassButtonStyle",
       "scope": "Portable prominent tint and optical interaction; measured native settled button state is separate.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -383,26 +383,26 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 200,
+      "line": 205,
       "anchor": "Smooth minimum",
       "scope": "Smooth minimum and grouping policy are not native merger laws.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 253,
+      "line": 258,
       "anchor": "Portable source-over",
       "scope": "Group order, source-over composition and final subsample integration are portable.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 83,
+      "line": 88,
       "anchor": "glassEffectView",
       "scope": "Host descriptor, not AppKit lifecycle, content layout, accessibility or event dispatch.",
-      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -410,39 +410,39 @@
       "line": 262,
       "anchor": "material_with_context",
       "scope": "Finite material projection and fallback parameter selection.",
-      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 561,
+      "line": 606,
       "anchor": "union_field",
       "scope": "Portable smooth union, not native merger.",
-      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 841,
+      "line": 886,
       "anchor": "Authored host transition",
       "scope": "Portable transition interpolation, not recovered native animation.",
-      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 640,
+      "line": 685,
       "anchor": "interaction_step",
       "scope": "Portable optical spring, not native dynamics.",
-      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 988,
+      "line": 1033,
       "anchor": "sample_resolved_group",
       "scope": "Portable group rendering and compositing; native order and coverage unresolved.",
-      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -636,6 +636,22 @@
       "scope": "Portable guarded bilinear interior fast path with exact original fallback; not a recovered Apple instruction or native sampler rounding claim. Matched GPU controls retained.",
       "gitBlob": "e0d734686315c6f8af19986c528e501d7d2953d1",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 68,
+      "anchor": "Explicit host-supplied half rows, not a recovered automatic adaptive producer.",
+      "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 447,
+      "anchor": "This does not infer native adaptation from backdrop pixels.",
+      "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -662,6 +678,34 @@
         ],
         "scope": "Interior only; both fractional lanes strictly inside (0,1). Identical source indices, weights, tap order and original fallback. No optical law or sample reduction."
       }
+    },
+    {
+      "path": "web/index.mjs",
+      "baselineGitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "baselineSource": "benchmarks/baselines/pre-native-face-index.mjs",
+      "gitBlob": "a57001643ee56d8274613358f636457cb53338c1",
+      "transform": "extendWeb",
+      "scope": "Additive explicit host-resolved finite native face binding; existing default route preserved. Host must supply correct geometry/state-specific half rows.",
+      "appleEvidence": "evidence/optimization/native-face-binding/native-face-default-apple.json",
+      "softwareEvidence": "evidence/optimization/native-face-binding/native-face-default-swiftshader.json",
+      "bindingEvidence": [
+        "evidence/optimization/native-face-binding/native-face-binding-apple.json",
+        "evidence/optimization/native-face-binding/native-face-binding-swiftshader.json"
+      ]
+    },
+    {
+      "path": "rust/public.rs",
+      "baselineGitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "baselineSource": "benchmarks/baselines/pre-native-face-public.rs",
+      "gitBlob": "2c39d1ec6eda28c38aa89148c3c52fef0db940e6",
+      "transform": "extendRust",
+      "scope": "Additive explicit host-resolved finite native face binding; existing default route preserved. Host must supply correct geometry/state-specific half rows.",
+      "appleEvidence": "evidence/optimization/native-face-binding/native-face-default-apple.json",
+      "softwareEvidence": "evidence/optimization/native-face-binding/native-face-default-swiftshader.json",
+      "bindingEvidence": [
+        "evidence/optimization/native-face-binding/native-face-binding-apple.json",
+        "evidence/optimization/native-face-binding/native-face-binding-swiftshader.json"
+      ]
     }
   ]
 }
