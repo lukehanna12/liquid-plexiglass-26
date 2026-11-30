@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
 const read=p=>readFile(new URL(p,root));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
-test("qualification-only pass preserves all pinned runtime bytes",async()=>{
+test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[];
  for(const dir of ["web","rust","demo"])for(const e of await readdir(new URL(dir+"/",root),{withFileTypes:true})){
   assert.ok(e.isFile(),"New runtime directory requires review");
@@ -14,7 +15,29 @@ test("qualification-only pass preserves all pinned runtime bytes",async()=>{
  }
  actual.push("Cargo.toml","Cargo.lock");
  assert.deepEqual(actual.sort(),record.runtime.map(r=>r.path).sort());
- for(const r of record.runtime)assert.equal(blob(await read(r.path)),r.gitBlob,r.path);
+ const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
+ assert.equal(approved.size,(record.reviewedChanges??[]).length);
+ for(const r of record.runtime){
+  const raw=await read(r.path),change=approved.get(r.path);
+  if(!change){assert.equal(blob(raw),r.gitBlob,r.path);continue;}
+  assert.equal(change.baselineGitBlob,r.gitBlob);
+  const original=await read(change.baselineSource);
+  assert.equal(blob(original),r.gitBlob);
+  assert.equal(change.transform,"specializePointSampling");
+  assert.equal(raw.toString("utf8"),specializePointSampling(original.toString("utf8")));
+  assert.equal(blob(raw),change.gitBlob);
+  for(const path of [change.appleEvidence,change.softwareEvidence]){
+   const e=JSON.parse(await read(path));
+   assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);
+   assert.ok(e.float32Words>=23232&&e.rgba8Bytes>=884736);
+   if(path===change.appleEvidence){assert.equal(e.native,true);assert.equal(e.adapter.vendor,"apple");assert.equal(e.adapter.isFallbackAdapter,false);}
+  }
+  const perf=JSON.parse(await read(change.performanceEvidence));
+  assert.equal(perf.native,true);
+  assert.equal(perf.rows.length,2);
+  for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
+ }
+ for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
 });
 test("known non-native decisions are bound to pinned source and named anchors",async()=>{
  for(const r of record.annotations){

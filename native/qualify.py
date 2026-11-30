@@ -79,6 +79,7 @@ def main():
         run("apple-half-sampler",["node","scripts/half-sampler-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-air-optics",["node","scripts/air-optics-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-webgpu",["node","scripts/gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
+        run("apple-point-specialization",["node","scripts/point-specialization-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-vector-webgpu",["node","scripts/vector-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("browser-tab-zoom",["node","scripts/browser-zoom-check.mjs"],limit=180)
         report["targetChecksPassed"]=True

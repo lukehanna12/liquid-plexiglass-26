@@ -4,7 +4,7 @@ import {startServer} from "./serve.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const native=process.env.LP_NATIVE==="1";
 if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Native requires Apple silicon");
-const source=await readFile(new URL("../web/continuous.wgsl",import.meta.url),"utf8");
+const source=await readFile(new URL("../benchmarks/baseline-continuous.wgsl",import.meta.url),"utf8");
 const candidate=specializePointSampling(source);
 const server=await startServer();let browser;
 try{
@@ -12,7 +12,7 @@ try{
  async function run(optimized){
   const page=await browser.newPage();
   try{
-   if(optimized)await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:candidate}));
+   await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:optimized?candidate:source}));
    await page.goto(server.url+"/demo/test.html");
    return await page.evaluate(async()=>{
     const {ContinuousScene,createCanvasRenderer,createEvaluator,Glass,glassEffect,makeQuery}=await import("/web/index.mjs");

@@ -1,6 +1,6 @@
 # Scoped private release qualification
 
-Baseline: 780801ed2d0d19419457b8c9f1d29e4339f90bd1. This qualification pass leaves runtime and demonstration code byte-identical. Future changes require a reviewed baseline update and matched before/after native regression evidence. Merely updating the baseline is not proof.
+Baseline: 780801ed2d0d19419457b8c9f1d29e4339f90bd1. The original runtime baseline is immutable. The point-sampling specialization is the only reviewed runtime transformation; both Apple M2 and SwiftShader independently matched all finite before/after results exactly, with hardware speed improvements on two realistic viewports. The baseline register verifies its exact source transformation and receipts. Future changes require matched regression evidence; changing a hash alone is not proof.
 
 ## Mandatory gates
 

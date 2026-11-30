@@ -314,7 +314,7 @@
       "line": 2,
       "anchor": "authored interaction",
       "scope": "Authored tint, rim, lighting, hover and press are not recovered native behavior; continuous diamond integration is not native half/FMA arithmetic.",
-      "gitBlob": "b0b454a3abd1e846b7dd857649af7a76f6ac6736",
+      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -532,6 +532,28 @@
       "scope": "Host demonstration, source capture, DPR tracking, pointer state and presentation are not native UI behavior.",
       "gitBlob": "36b1067c8d4ae3fd5d21f8b766ace5530caf5d56",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/continuous.wgsl",
+      "line": 139,
+      "anchor": "Portable optimization of the existing mathematical point reconstruction",
+      "scope": "Portable specialization of the continuous bilinear point source; not a recovered native instruction or native arithmetic precision claim. Exact finite before/after GPU controls are retained.",
+      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+      "classification": "non-native-or-bounded-native"
+    }
+  ],
+  "reviewedChanges": [
+    {
+      "path": "web/continuous.wgsl",
+      "baselineGitBlob": "b0b454a3abd1e846b7dd857649af7a76f6ac6736",
+      "baselineSource": "benchmarks/baseline-continuous.wgsl",
+      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+      "transform": "specializePointSampling",
+      "appleEvidence": "evidence/optimization/apple-m2-ab.json",
+      "softwareEvidence": "evidence/optimization/swiftshader-ab.json",
+      "performanceEvidence": "evidence/optimization/apple-m2-performance.json",
+      "target": "macOS 26.5.1 / 25F80 / Apple M2 / G14G",
+      "scope": "Identical finite compute words and frame bytes on Apple Metal and SwiftShader; eliminates general integration branch only for zero-footprint point sampling. No native coefficient or optical law changed."
     }
   ]
 }
