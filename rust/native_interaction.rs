@@ -5,6 +5,8 @@ use crate::public::Scheme;
 pub struct ButtonAppearance {
     pub text_matrix: [f32; 20],
     pub overlay_matrix: Option<[f32; 20]>,
+    /// Native measurements include both invariant and changing backdrop scalars.
+    pub backdrop_scalars_unchanged: Option<bool>,
 }
 
 fn matrix(scheme: Scheme, a: f32) -> [f32; 20] {
@@ -24,6 +26,7 @@ pub fn appearance(scheme: Scheme, pressed: bool) -> ButtonAppearance {
     ButtonAppearance {
         text_matrix: matrix(scheme, a),
         overlay_matrix: pressed.then(|| matrix(scheme, 0.08)),
+        backdrop_scalars_unchanged: None,
     }
 }
 

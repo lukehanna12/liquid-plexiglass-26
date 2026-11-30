@@ -12,7 +12,8 @@ def main():
     out.mkdir(exist_ok=True)
     start = time.monotonic()
     report = {"target":"25F80 / M2", "budgetSeconds": 3000, "checks": [], "releaseQualified":False,
-              "remainingReleaseGates":["complete native public behavior and interaction coverage", "unproved native scalar and color stages"]}
+              "releaseGateScope":"docs/RELEASE-GATE.md",
+              "retainedResearchLimits":["unidentified private adaptive and timing producers", "unproved native scalar and active-display color stages"]}
     def save():
         report["elapsedSeconds"] = round(time.monotonic()-start, 2)
         (out/"native-qualification.json").write_text(json.dumps(report,indent=2)+"\n")

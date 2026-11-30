@@ -2,7 +2,7 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: private release candidate 0.1.0-rc.6; functional and native release qualification remain in progress.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: private release candidate 0.1.0-rc.6; qualification under the six-gate standalone release contract remains in progress.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+. Install pinned development dependencies with `npm ci --ignore-scripts`.
@@ -70,7 +70,7 @@ The private Oracle is not a universal native renderer. Do not infer global exact
 
 ## Target qualification
 
-After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
+After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it reproduces retained evidence; private research limits are not separate release gates. The six-gate release contract is defined in docs/RELEASE-GATE.md. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
 
 The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, odd half mip hashes, and independent fractional-mip native controls. It is an explicit compatibility path, not the continuous logical optical field.
 

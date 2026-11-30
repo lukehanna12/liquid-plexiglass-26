@@ -7,7 +7,7 @@ function matrix(scheme,a){
 export function nativeButtonAppearance(scheme,pressed){
  if(!validScheme(scheme)||typeof pressed!=="boolean")throw RangeError("Invalid button appearance");
  const text=matrix(scheme,pressed?(scheme==="dark"?.95:1):(scheme==="dark"?.28:.3));
- return Object.freeze({textMatrix:text,overlay:pressed?Object.freeze({rgba:Object.freeze([1,1,1,1]),opacity:1,matrix:matrix(scheme,.08),backdropAware:true,clamp:true}):null,backdropScalarsUnchanged:true});
+ return Object.freeze({textMatrix:text,overlay:pressed?Object.freeze({rgba:Object.freeze([1,1,1,1]),opacity:1,matrix:matrix(scheme,.08),backdropAware:true,clamp:true}):null,backdropScalarsUnchanged:null});
 }
 // Host supplies hit testing. Measured mouse down, drag out/in, and release
 // behavior. Cancel is an explicit host policy, not a recovered native event.

@@ -217,7 +217,7 @@ export interface FixedMipEntry {readonly level:MipLevel&{readonly sourceOrigin:V
 export function fixedMipScenes(src:ArrayLike<number>,w:number,h:number,options:FixedMipOptions):FixedMipEntry[];
 export function fixedMipField(entries:readonly FixedMipEntry[]):Readonly<{encoding:FixedMipEntry["encoding"];uv(x:number,y:number):Vec2;continuous(x:number,y:number,lod:number,rx?:number,ry?:number):RGBA;native(x:number,y:number,lod:number):RGBA}>;
 export function nativeStaticTintGraph(options:{style:OpticalStyle;scheme:Scheme;opacity?:number|null;interactive?:boolean}):Readonly<{layerCount:number;filterCount:number;baseScale:number;tintMatrix:readonly number[]|null;vibrancy:readonly number[];backdropAware:boolean;scope:string}>;
-export function nativeButtonAppearance(scheme:Scheme,pressed:boolean):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:boolean}>;
+export function nativeButtonAppearance(scheme:Scheme,pressed:boolean):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:null}>;
 export function nativeButtonState(state:{tracking:boolean;pressed:boolean}|undefined,event:"down"|"move"|"up"|"cancel",inside:boolean):Readonly<{tracking:boolean;pressed:boolean;activate:boolean}>;
 export function nativeFirstSuccessor(source:ArrayLike<number>,destination:ArrayLike<number>):RGBA;
 export function nativeSecondSuccessor(source:ArrayLike<number>,dest0:ArrayLike<number>,dest1:ArrayLike<number>,maskWord:number,options?:{covered?:boolean}):{color0:RGBA;color1:RGBA};

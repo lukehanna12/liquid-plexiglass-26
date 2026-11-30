@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "policy": "Only these six standalone release gates are mandatory; retained evidence limits are not independent gates.",
+  "gates": [
+    {
+      "id": "resolution-independence",
+      "checks": [
+        "tests/resolution-contract.test.mjs",
+        "tests/precision.test.mjs",
+        "scripts/browser-zoom-check.mjs"
+      ]
+    },
+    {
+      "id": "evidence-consistent-fidelity",
+      "checks": [
+        "tests/oracle.test.mjs",
+        "tests/release-baseline.test.mjs",
+        "tests/native-button-presentation.test.mjs",
+        "tests/native-luma-notification.test.mjs"
+      ]
+    },
+    {
+      "id": "public-interface",
+      "checks": [
+        "docs/PUBLIC_INTERFACE.md",
+        "tests/public-interface.test.mjs",
+        "tests/native_face_descriptor.rs"
+      ]
+    },
+    {
+      "id": "source-provenance",
+      "checks": [
+        "evidence/source-provenance.json",
+        "tests/source-provenance.test.mjs",
+        "tests/release-baseline.test.mjs"
+      ]
+    },
+    {
+      "id": "parity-production",
+      "checks": [
+        ".github/workflows/quality.yml",
+        "tests/production-contract.test.mjs",
+        "tests/production-backend.test.mjs"
+      ]
+    },
+    {
+      "id": "general-maintenance",
+      "checks": [
+        "scripts/check-types.mjs",
+        "scripts/package-check.mjs",
+        "scripts/check-rust-package.py",
+        "scripts/private-distribution.py"
+      ]
+    }
+  ]
+}

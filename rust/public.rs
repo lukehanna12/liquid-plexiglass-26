@@ -863,6 +863,7 @@ pub struct Effect {
     path: Option<std::sync::Arc<crate::vector::Path>>,
     context: Option<BlurContext>,
     air_background: bool,
+    native_face_binding: Option<[[u16; 4]; 3]>,
 }
 impl Effect {
     pub fn new(
@@ -882,6 +883,7 @@ impl Effect {
             path: None,
             context: None,
             air_background: false,
+            native_face_binding: None,
         };
         if effect.id.is_empty() {
             return Err(Error("empty identity"));
@@ -947,6 +949,15 @@ impl Effect {
         self.resolve(Interaction::default())?;
         Ok(self)
     }
+    /// Host-resolved native half rows. Selection and timing are not inferred.
+    pub fn with_native_face_binding(mut self, words: Option<[[u16; 4]; 3]>) -> Result<Self> {
+        self.native_face_binding = words;
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    pub fn native_face_binding(&self) -> Option<[[u16; 4]; 3]> {
+        self.native_face_binding
+    }
     pub fn rect(&self) -> [f64; 4] {
         self.rect
     }
@@ -954,6 +965,15 @@ impl Effect {
         &self.id
     }
     pub fn resolve(&self, interaction: Interaction) -> Result<Surface> {
+        if let Some(words) = self.native_face_binding {
+            return self.glass.surface_with_native_face_binding(
+                self.rect,
+                self.shape,
+                self.context,
+                words,
+                self.air_background,
+            );
+        }
         let mut s =
             self.glass
                 .surface_with_context(self.rect, self.shape, interaction, self.context)?;
@@ -995,6 +1015,7 @@ impl Effect {
         self.glass == other.glass
             && self.context == other.context
             && self.air_background == other.air_background
+            && self.native_face_binding == other.native_face_binding
     }
 }
 fn normalized_radii(r: [f64; 4], w: f64, h: f64) -> [f64; 4] {

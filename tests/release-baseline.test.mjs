@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {finalizePublicParity} from "../benchmarks/public-parity-finalization.mjs";
 import {hardenProduction} from "../benchmarks/production-hardening.mjs";
 import {extendWeb,extendRust} from "../benchmarks/native-face-binding-extension.mjs";
 import {specializeHalfRound} from "../benchmarks/half-round-specialization.mjs";
@@ -23,10 +24,19 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
+ const finalization=new Map((record.publicParityChanges??[]).map(r=>[r.path,r]));
+ assert.equal(finalization.size,(record.publicParityChanges??[]).length);
  const production=new Map(record.productionChanges.map(r=>[r.path,r]));
  assert.equal(production.size,record.productionChanges.length);
  for(const r of record.runtime){
-  const final=await read(r.path),change=approved.get(r.path),hardening=production.get(r.path);
+  const current=await read(r.path),change=approved.get(r.path),hardening=production.get(r.path),extension=finalization.get(r.path);
+  let final=current;
+  if(extension){
+   final=await read(extension.baselineSource);
+   assert.equal(blob(final),extension.priorGitBlob);
+   assert.equal(current.toString("utf8"),finalizePublicParity(r.path,final.toString("utf8")));
+   assert.equal(blob(current),extension.gitBlob);
+  }
   let raw=final;
   if(hardening){
    raw=await read(hardening.baselineSource);
@@ -142,6 +152,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  }
  for(const r of record.addedRuntime??[]){const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
+ for(const path of finalization.keys())assert.ok(record.runtime.some(r=>r.path===path));
  for(const path of production.keys())assert.ok(record.runtime.some(r=>r.path===path));
  const defaults=await Promise.all(record.productionEvidence.map(async p=>JSON.parse(await read(p))));
  assert.deepEqual(defaults.map(e=>e.native),[true,false]);

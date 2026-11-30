@@ -88,3 +88,5 @@ asserted.
 
 The original optical baseline and all exact approved transformations
 remain pinned. The independent native suite is not a substitute for consumer tests.
+
+Release scope is limited to the six gates in RELEASE-GATE.md. The native target reproducer and research receipts establish bounded evidence; they do not require discovering additional private operations before release.

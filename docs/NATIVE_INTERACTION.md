@@ -50,3 +50,7 @@ also reject unrestricted double rounding through 1/64. The 25
 geometry controls constrain the activation boundary at realized
 short dimensions 64 and 64.5 points. The default runtime and the
 explicit finite lattice selector are unchanged by these observations.
+
+## Backdrop scalar uncertainty
+
+The portable `nativeButtonAppearance` descriptor reports `backdropScalarsUnchanged: null` (Rust `backdrop_scalars_unchanged: None`). The exact text/press matrices remain unchanged. Both invariant and changing backdrop observations are retained, so neither a universal static nor a universal changing law is asserted. Hosts may apply the measured layer endpoints, but must not treat the descriptor as a proof of private adaptive behavior.

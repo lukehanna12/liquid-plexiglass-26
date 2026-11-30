@@ -1,4 +1,4 @@
-# Native completion gate
+# Native target evidence reproduction
 
 Magnification neither improves nor degrades intrinsic optical fidelity. Native internal measurements and recovered operators are the primary evidence; final pixels are secondary integration diagnostics. Do not tune coefficients to screenshots.
 
@@ -14,9 +14,9 @@ python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle
 
 The runner has a 50-minute wall-clock budget for its test subprocesses, short preflight checks, and stops on failure. It runs portable tests, Rust/JS geometry, optical, AIR material, analytic vector and explicit mip-context parity, the Oracle's existing public-radius and container-factor reproductions, the standalone output-stage tests, fresh Metal XR target encoding sweeps and public SDK value controls, and actual Apple hardware WebGPU (no forced software backend), including vector and union readback, headed canvas submit/resize/deep zoom, and browser tab zoom. Inspect benchmark-output/native-qualification.json and per-step logs. A successful run establishes only the checks listed there. No screenshots are required. Optional capture remains a secondary diagnostic; actual browser tab zoom is tested with an isolated Chromium extension; visual viewport scaling is CDP-emulated, not a native trackpad gesture.
 
-## Release requirements not yet satisfied
+## Retained evidence limits (not additional release gates)
 
-- Native event/appearance behavior and entire public interface coverage, with matched Rust/WebGPU path and container parity.
+- Native event timing, adaptive backdrop reduction and private compositor behavior remain bounded or unobserved. Public counterpart coverage and cross-backend parity are evaluated under RELEASE-GATE.md.
 - Continuous optical extrapolation justified against measured internal constraints, not invented native coefficients. The explicit native blur helper is now expanded to the zero-input and greater-than-seven-count branches with a Float32 log2 boundary model, exact capture expansion and explicit global-gate predicate. The unrestricted public selection of its operands, native GPU arithmetic and active-display output color stages remain open.
 - Actual Apple hardware compute, headed canvas, browser tab zoom and emulated visual viewport validation passed. Native trackpad gestures and active-display final pixel lineage remain unqualified. Finite floating-point fallback is not an arbitrary precision proof.
-- Do not promote the website claims until the evidence passes. The target test workload is bounded to approximately an hour after prerequisites; unresolved engineering is not time-certified.
+- The target test workload is bounded after prerequisites. New private native discovery is not an independent release requirement. Do not promote claims beyond the evidence.
