@@ -454,7 +454,11 @@ impl Glass {
         if !finite(&rect) || rect[2] <= 0. || rect[3] <= 0. {
             return Err(Error("invalid rect"));
         }
-        let size = [rect[2], rect[3]];
+        let size = if shape == PublicShape::Circle {
+            [rect[2].min(rect[3]); 2]
+        } else {
+            [rect[2], rect[3]]
+        };
         let shape = shape.resolve(size)?;
         Ok(Surface {
             center: [rect[0] + rect[2] / 2., rect[1] + rect[3] / 2.],
@@ -533,13 +537,15 @@ mod tests {
         assert_eq!(g.material.amount, -60.);
         assert_eq!(g.material.depth, 20.);
         assert_eq!(g.shape, Shape::Rounded { radius: 30. });
-        assert!(Glass::REGULAR
+        let circle = Glass::REGULAR
             .surface(
                 [0., 0., 120., 60.],
                 PublicShape::Circle,
-                Interaction::default()
+                Interaction::default(),
             )
-            .is_err());
+            .unwrap();
+        assert_eq!(circle.size, [60., 60.]);
+        assert_eq!(circle.center, [60., 30.]);
         assert!(matches!(
             Glass::REGULAR.material([220., 95.]).unwrap().face,
             Face::Regular { .. }
@@ -683,9 +689,11 @@ pub struct Effect {
     id: String,
     namespace: String,
     union: Option<String>,
+    union_namespace: Option<String>,
     rect: [f64; 4],
     glass: Glass,
     shape: PublicShape,
+    path: Option<std::sync::Arc<crate::vector::Path>>,
     context: Option<BlurContext>,
     air_background: bool,
 }
@@ -700,9 +708,11 @@ impl Effect {
             id: id.into(),
             namespace: "default".into(),
             union: None,
+            union_namespace: None,
             rect,
             glass,
             shape,
+            path: None,
             context: None,
             air_background: false,
         };
@@ -727,6 +737,27 @@ impl Effect {
             return Err(Error("empty identity"));
         }
         Ok(self)
+    }
+    pub fn without_identity(mut self) -> Self {
+        self.id.clear();
+        self
+    }
+    pub fn anonymous(rect: [f64; 4], glass: Glass, shape: PublicShape) -> Result<Self> {
+        Ok(Self::new("anonymous", rect, glass, shape)?.without_identity())
+    }
+    pub fn with_vector(mut self, path: crate::vector::Path) -> Result<Self> {
+        self.shape = PublicShape::Rectangle;
+        self.path = Some(std::sync::Arc::new(path));
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    pub fn with_union_namespace(mut self, union: Option<String>, namespace: impl Into<String>) -> Result<Self> {
+        let ns = namespace.into();
+        if ns.is_empty() {
+            return Err(Error("empty namespace"));
+        }
+        self.union_namespace = Some(ns);
+        self.with_union(union)
     }
     pub fn with_union(mut self, union: Option<String>) -> Result<Self> {
         if union.as_ref().is_some_and(|s| s.is_empty()) {
@@ -766,7 +797,15 @@ impl Effect {
         Ok(s)
     }
     pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
-        self.resolve(interaction)?.evaluate(scene, p)
+        let s = self.resolve(interaction)?;
+        if matches!(s.material.face, Face::Identity) {
+            return Ok([0.; 4]);
+        }
+        if let Some(path) = &self.path {
+            path.sample(&s, scene, p)
+        } else {
+            s.evaluate(scene, p)
+        }
     }
     pub fn render(
         &self,
@@ -774,7 +813,12 @@ impl Effect {
         viewport: &Viewport,
         interaction: Interaction,
     ) -> Result<Vec<Color>> {
-        viewport.render(&self.resolve(interaction)?, scene)
+        let s = self.resolve(interaction)?;
+        if let Some(path) = &self.path {
+            path.render(&s, scene, viewport)
+        } else {
+            viewport.render(&s, scene)
+        }
     }
     fn compatible(&self, other: &Self) -> bool {
         self.glass == other.glass
@@ -808,7 +852,7 @@ pub fn transition_effect(
     if kind == Transition::Materialize {
         return Ok((to.clone(), t));
     }
-    if from.id != to.id || from.namespace != to.namespace {
+    if from.id.is_empty() || from.id != to.id || from.namespace != to.namespace {
         return Err(Error("identity mismatch"));
     }
     if t == 0. {
@@ -817,7 +861,7 @@ pub fn transition_effect(
     if t == 1. {
         return Ok((to.clone(), 1.));
     }
-    if !from.compatible(to) || from.union != to.union {
+    if !from.compatible(to) || from.union != to.union || from.union_namespace != to.union_namespace {
         return Err(Error("matched transition requires matching material"));
     }
     let mut effect = to.clone();
@@ -831,6 +875,11 @@ pub fn transition_effect(
         (a, b) if a == b => a,
         _ => return Err(Error("matched transition requires matching shape")),
     };
+    if let (Some(a), Some(b)) = (&from.path, &to.path) {
+        effect.path = Some(std::sync::Arc::new(a.interpolate(b, t)?));
+    } else if from.path.is_some() || to.path.is_some() {
+        return Err(Error("matched transition requires corresponding vector paths"));
+    }
     effect.resolve(Interaction::default())?;
     Ok((effect, 1.))
 }
@@ -851,10 +900,8 @@ impl EffectContainer {
         })
     }
     pub fn add(&mut self, effect: Effect) -> Result<()> {
-        if self
-            .effects
-            .iter()
-            .any(|e| e.id == effect.id && e.namespace == effect.namespace)
+        if !effect.id.is_empty()
+            && self.effects.iter().any(|e| e.id == effect.id && e.namespace == effect.namespace)
         {
             return Err(Error("duplicate identity"));
         }
@@ -869,11 +916,11 @@ impl EffectContainer {
             .filter(|e| e.glass.style != Style::Identity)
         {
             let connects = |a: &Effect| {
-                if a.namespace != e.namespace || !a.compatible(e) {
+                if !a.compatible(e) {
                     return false;
                 }
                 match (&a.union, &e.union) {
-                    (Some(x), Some(y)) => x == y,
+                    (Some(x), Some(y)) => x == y && a.union_namespace.as_ref().unwrap_or(&a.namespace) == e.union_namespace.as_ref().unwrap_or(&e.namespace),
                     (None, None) if self.spacing > 0. => {
                         let a = a.rect;
                         let b = e.rect;
@@ -926,8 +973,124 @@ pub fn sample_effect_group(
         .iter()
         .map(|e| e.resolve(interaction))
         .collect::<Result<_>>()?;
-    sample_union(&surfaces, scene, p, spacing)
+    sample_resolved_group(effects, &surfaces, scene, p, spacing, None)
 }
+fn sample_resolved_group(
+    effects: &[&Effect],
+    surfaces: &[Surface],
+    scene: &Scene,
+    p: Vec2,
+    spacing: f64,
+    tolerance: Option<f64>,
+) -> Result<Color> {
+    let field = |i: usize| -> Result<Field> {
+        let s = &surfaces[i];
+        let local = [p[0] - s.center[0], p[1] - s.center[1]];
+        if let Some(path) = &effects[i].path {
+            if let Some(t) = tolerance {
+                path.field_with_tolerance(local, t)
+            } else {
+                path.field(local)
+            }
+        } else {
+            s.shape.field(local, s.size)
+        }
+    };
+    let mut a = field(0)?;
+    for i in 1..effects.len() {
+        let b = field(i)?;
+        if spacing == 0. {
+            if b.distance < a.distance {
+                a = b;
+            }
+            continue;
+        }
+        let h = sat(0.5 + 0.5 * (b.distance - a.distance) / spacing);
+        let n = [
+            mix(b.normal[0], a.normal[0], h),
+            mix(b.normal[1], a.normal[1], h),
+        ];
+        let l = len(n);
+        a = Field {
+            distance: mix(b.distance, a.distance, h) - spacing * h * (1. - h),
+            normal: if l > 0. {
+                [n[0] / l, n[1] / l]
+            } else {
+                [0.; 2]
+            },
+        };
+    }
+    surfaces[0].evaluate_field(scene, p, a)
+}
+impl EffectContainer {
+    pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
+        self.sample_with_tolerance(scene, p, interaction, None)
+    }
+    fn sample_with_tolerance(
+        &self,
+        scene: &Scene,
+        p: Vec2,
+        interaction: Interaction,
+        tolerance: Option<f64>,
+    ) -> Result<Color> {
+        let mut out = [0.; 4];
+        for group in self.groups() {
+            let surfaces: Vec<_> = group.iter().map(|e| e.resolve(interaction)).collect::<Result<_>>()?;
+            let c = sample_resolved_group(&group, &surfaces, scene, p, self.spacing, tolerance)?;
+            for i in 0..3 {
+                out[i] = c[i] * c[3] + out[i] * (1. - c[3]);
+            }
+            out[3] = c[3] + out[3] * (1. - c[3]);
+        }
+        if out[3] > 0. {
+            let a = out[3];
+            for v in &mut out[..3] {
+                *v /= a;
+            }
+        }
+        Ok(out)
+    }
+    pub fn render(&self, scene: &Scene, viewport: &Viewport, interaction: Interaction) -> Result<Vec<Color>> {
+        // Each member must satisfy the same final-footprint precision contract.
+        let groups = self.groups();
+        let all: Vec<_> = groups.iter().flatten().map(|e| e.resolve(interaction)).collect::<Result<_>>()?;
+        let first = all.first().copied().unwrap_or(Glass::IDENTITY.surface(
+            [viewport.origin[0], viewport.origin[1], 1., 1.],
+            PublicShape::Rectangle,
+            Interaction::default(),
+        )?);
+        for s in &all {
+            viewport.validate_precision(s, scene)?;
+        }
+        viewport.render_with(&first, scene, |p, budget| {
+            self.sample_with_tolerance(scene, p, interaction, Some(budget))
+        })
+    }
+}
+/// Default SwiftUI shape layout counterpart. No native view runtime is required.
+pub fn default_glass_shape_size(proposal: [Option<f64>; 2]) -> Result<Vec2> {
+    if proposal.iter().flatten().any(|v| !v.is_finite() || *v < 0.) {
+        return Err(Error("invalid layout proposal"));
+    }
+    Ok(proposal.map(|v| v.unwrap_or(10.)))
+}
+/// AppKit-style portable descriptor. The host retains responsibility for its content view.
+pub fn glass_effect_view(
+    rect: [f64; 4],
+    style: Style,
+    corner_radius: f64,
+    tint: Option<Color>,
+) -> Result<Effect> {
+    if style == Style::Identity {
+        return Err(Error("AppKit glass supports regular and clear"));
+    }
+    let glass = if style == Style::Regular { Glass::REGULAR } else { Glass::CLEAR };
+    Effect::anonymous(rect, glass.tint_optional(tint)?, PublicShape::Rounded([corner_radius; 4]))
+}
+pub fn glass_prominent_button_style() -> Glass {
+    glass_button_style(true)
+}
+
 #[cfg(test)]
 mod effect_tests {
     use super::*;

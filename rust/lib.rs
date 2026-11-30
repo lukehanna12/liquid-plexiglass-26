@@ -574,13 +574,7 @@ impl Viewport {
         let (surface, scene, viewport) = self.rebase(surface, scene, anchor, origin_offset)?;
         viewport.render(&surface, &scene)
     }
-    // Shared final-pixel quadrature for independently evaluated logical fields.
-    pub(crate) fn render_with(
-        &self,
-        surface: &Surface,
-        scene: &Scene,
-        mut sample: impl FnMut(Vec2, f64) -> Result<Color>,
-    ) -> Result<Vec<Color>> {
+    pub(crate) fn validate_precision(&self, surface: &Surface, scene: &Scene) -> Result<()> {
         let n = self
             .width
             .checked_mul(self.height)
@@ -635,6 +629,19 @@ impl Viewport {
                 "coordinate precision exhausted; rebase or use higher precision",
             ));
         }
+        Ok(())
+    }
+    // Shared final-pixel quadrature for independently evaluated logical fields.
+    pub(crate) fn render_with(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        mut sample: impl FnMut(Vec2, f64) -> Result<Color>,
+    ) -> Result<Vec<Color>> {
+        self.validate_precision(surface, scene)?;
+        let n = self.width * self.height;
+        let rate = self.density * self.magnification;
+        let pixel = 1. / rate;
         let mut out = vec![[0.; 4]; n];
         let count = (self.samples * self.samples) as f64;
         for y in 0..self.height {

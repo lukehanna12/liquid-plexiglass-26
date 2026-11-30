@@ -31,6 +31,8 @@ export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+const key=v=>typeof v==="string"&&v.length>0||typeof v==="number"&&Number.isFinite(v)||typeof v==="bigint"||typeof v==="boolean"||typeof v==="symbol";
+const optionalKey=v=>v===null||key(v);
 const materials=new WeakMap();
 const freezeData=value=>{
  if(value&&typeof value==="object"&&!Object.isFrozen(value)&&!ArrayBuffer.isView(value)){
@@ -41,7 +43,7 @@ const freezeData=value=>{
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
  a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
- a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
+ a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
 export class Glass {
  constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
   if(!["regular","clear","identity"].includes(style)||tint!==null&&(!finite(tint)||tint.length!==4||!tint.every(unit))||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
@@ -55,17 +57,34 @@ export class Glass {
  interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
 }
-export function glassEffect({id,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",blurContext=null,projection="presentation"}){
- if(typeof id!=="string"||!id||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||typeof namespace!=="string"||!namespace||union!==null&&(typeof union!=="string"||!union))throw RangeError("Invalid surface");
+export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation"}){
+ if(!optionalKey(id)||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||!key(namespace)||!optionalKey(union)||!optionalKey(unionNamespace))throw RangeError("Invalid surface");
+ // SwiftUI Circle is centered in its rectangular layout proposal.
+ if(shape==="circle"){const [x,y,w,h]=rect,d=Math.min(w,h);rect=[x+(w-d)/2,y+(h-d)/2,d,d];}
  if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
  const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,blurContext:context,projection});
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
 export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
+export const DefaultGlassEffectShape=Object.freeze({
+ role:"fill",layoutDirectionBehavior:"fixed",
+ sizeThatFits(proposal=[null,null]){
+  if(!Array.isArray(proposal)||proposal.length!==2||!proposal.every(v=>v===null||Number.isFinite(v)&&v>=0))throw RangeError("Invalid layout proposal");
+  return Object.freeze(proposal.map(v=>v??10));
+ },
+ path(rect){return defaultGlassEffect({rect,glass:Glass.identity});}
+});
+export const GlassEffectTransition=Object.freeze({matchedGeometry:"matchedGeometry",materialize:"materialize",identity:"identity"});
+// AppKit-shaped host descriptors. Content is deliberately opaque to the renderer.
+export function glassEffectView({rect,style="regular",cornerRadius=0,tintColor=null,contentView=null,id=null,namespace="default"}){
+ if(!["regular","clear"].includes(style)||!Number.isFinite(cornerRadius)||cornerRadius<0)throw RangeError("Invalid AppKit glass view");
+ const glass=new Glass({style,tint:tintColor});
+ return Object.freeze({contentView,style,cornerRadius,tintColor:glass.hasTint?glass.rgba:null,surface:glassEffect({id,namespace,rect,glass,radii:Array(4).fill(cornerRadius)})});
+}
 export function material(surface){
  if(materials.has(surface))return materials.get(surface);
  const {glass,rect}=surface;const [, ,w,h]=rect;
@@ -146,28 +165,34 @@ export async function render(surface,scene,viewport,state){
 // portable authored behavior, not native morph/merge equations.
 export class GlassEffectContainer {
  constructor({spacing=0}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
- add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
+ add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(surface.id!==null&&this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
  groups(){
   const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
   const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
-  for(const s of active){const same=g=>g.some(t=>t.namespace===s.namespace&&sameMaterial(t,s)&&((s.union!==null&&s.union===t.union)||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
+  for(const s of active){const same=g=>g.some(t=>sameMaterial(t,s)&&((s.union!==null&&s.union===t.union&&(s.unionNamespace??s.namespace)===(t.unionNamespace??t.namespace))||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
  }
 }
 export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
-export function glassEffectUnion(surface,union){return glassEffect({...surface,union,radii:surface.geometry.radii});}
+export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.geometry.radii});}
 export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  if(!unit(t)||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid transition");
  if(style==="identity")return {surface:t<1?from:to,opacity:1};
  if(style==="materialize")return {surface:to,opacity:t};
- if(from.id!==to.id||from.namespace!==to.namespace)throw Error("Matched geometry requires matching identity");
+ if(from.id===null||from.id!==to.id||from.namespace!==to.namespace)throw Error("Matched geometry requires matching identity");
  if(t===0)return {surface:from,opacity:1};
  if(t===1)return {surface:to,opacity:1};
- if(from.shape!==to.shape||!sameMaterial(from,to)||from.union!==to.union)throw Error("Matched geometry requires matching shape and material; use a host crossfade or materialize transition");
- if(from.path!==to.path||from.path&&from.rect.slice(2).some((v,i)=>v!==to.rect[i+2]))throw Error("Vector morph or resizing requires explicit host geometry");
+ if(from.shape!==to.shape||!sameMaterial(from,to)||(from.union!==to.union||from.unionNamespace!==to.unionNamespace))throw Error("Matched geometry requires matching shape and material; use a host crossfade or materialize transition");
  const mix=(a,b)=>a+(b-a)*t;
- return {surface:glassEffect({...to,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
+ let path=to.path;
+ if(from.path||to.path){
+  const a=from.path,b=to.path;
+  if(!a||!b||a.fillRule!==b.fillRule||a.contours.length!==b.contours.length||a.contours.some((c,i)=>c.length!==b.contours[i].length||c.some((s,j)=>s.length!==b.contours[i][j].length)))throw Error("Vector transition requires corresponding Bezier controls");
+  if(a!==b)path=prepareVectorPath(a.contours.map((c,i)=>c.map((s,j)=>s.map((p,k)=>p.map((v,l)=>mix(v,b.contours[i][j][k][l]))))),{fillRule:a.fillRule,tolerance:Math.min(a.tolerance,b.tolerance)});
+ }
+ return {surface:glassEffect({...to,path,rect:from.rect.map((v,i)=>mix(v,to.rect[i])),radii:from.geometry.radii.map((v,i)=>mix(v,to.geometry.radii[i]))}),opacity:1};
 }
 export function glassButtonStyle(prominent=false,tint=null){if(prominent instanceof Glass)return prominent.interactive();if(typeof prominent!=="boolean")throw TypeError("Prominent flag or Glass required");return Glass.regular.tint(prominent&&tint===null?[.15,.4,.9,.75]:tint).interactive();}
+export const glassProminentButtonStyle=(tint=null)=>glassButtonStyle(true,tint);
 export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,velocity,target,dt,rate].every(Number.isFinite)||rate<=0)throw RangeError("Invalid spring");return glassSpring(value,velocity,target,dt,rate);}
 
 export {createCanvasRenderer} from "./canvas.mjs";
@@ -223,4 +248,64 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
   if(gpu)await flush();
   return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};
  }finally{gpu?.dispose();}
+}
+
+/** Portable source-over composition at each final subsample, not native z-order inference. */
+function compositeGroups(groups,scene,x,y,spacing,state){
+ let rgb=[0,0,0],alpha=0;
+ for(const group of groups){
+  const c=group.length===1?sample(group[0],scene,x,y,state):sampleUnion(group,scene,x,y,{spacing,state});
+  rgb=rgb.map((v,i)=>c[i]*c[3]+v*(1-c[3]));alpha=c[3]+alpha*(1-c[3]);
+ }
+ return alpha?[...rgb.map(v=>v/alpha),alpha]:[0,0,0,0];
+}
+export function sampleContainer(container,scene,x,y,state={}){
+ if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
+ return compositeGroups(container.groups(),scene,x,y,container.spacing,state);
+}
+export function renderContainerReference(container,scene,viewport,state={}){
+ if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene))throw TypeError("Glass container and scene required");
+ const groups=container.groups(),options={samples:4,...viewport},view=validateViewport(options);
+ if(!groups.length)return new Float32Array(view.width*view.height*4);
+ const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
+ if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+ return renderCPU(groups[0][0],scene,options,state,(_s,b,x,y,o)=>compositeGroups(groups,b,x,y,container.spacing,o),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+}
+// GPU evaluates each group's original field at each final subsample. Composite
+// before downsampling; averaging layers separately would corrupt overlap coverage.
+export async function renderContainer(container,scene,viewport,state={}, {backend="auto"}={}){
+ if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene)||!["auto","cpu","gpu"].includes(backend))throw TypeError("Invalid container frame");
+ const options={samples:4,...viewport},view=validateViewport(options),groups=container.groups();
+ if(!groups.length)return new Float32Array(view.width*view.height*4);
+ const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
+ if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
+ if(backend==="cpu"||backend==="auto"&&(!globalThis.navigator?.gpu||plans.some(p=>p.route!=="gpu")))return renderContainerReference(container,scene,options,state);
+ if(plans.some(p=>p.route!=="gpu"))throw RangeError("Container GPU precision exhausted");
+ const n=view.samples,sw=view.width*n,sh=view.height*n;
+ // Bounded strips of actual final samples, never an optical field cache.
+ const output=new Float32Array(view.width*view.height*4),strip=Math.max(n,Math.floor(262144/sw/n)*n);
+ for(let y=0;y<sh;y+=strip){
+  const h=Math.min(strip,sh-y),sub={width:sw,height:h,origin:[view.origin[0],view.origin[1]+y/(view.rate*n)],density:view.density*n,magnification:view.magnification,samples:1};
+  const accum=new Float32Array(sw*h*4);
+  for(const group of groups){
+   const v=group.length===1?await render(group[0],scene,sub,state):await renderUnion(group,scene,sub,{spacing:container.spacing,state});
+   for(let k=0;k<v.length;k+=4){const inv=1-v[k+3];for(let c=0;c<4;c++)accum[k+c]=v[k+c]+accum[k+c]*inv;}
+  }
+  for(let j=0;j<h;j++)for(let i=0;i<sw;i++){
+   const a=(j*sw+i)*4,b=(Math.floor((j+y)/n)*view.width+Math.floor(i/n))*4;
+   for(let c=0;c<4;c++)output[b+c]+=accum[a+c]/(n*n);
+  }
+ }
+ return output;
+}
+export class GlassEffectContainerView extends GlassEffectContainer {
+ constructor({spacing=0,contentView=null}={}){super({spacing});this.contentView=contentView;}
+ addView(view){if(!view?.surface)throw TypeError("Glass view descriptor required");return this.add(view.surface);}
+}
+export function rebaseContainer(container,scene,viewport,state={},options={}){
+ if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
+ const local=new GlassEffectContainer({spacing:container.spacing});let frame=null;
+ for(const surface of container.surfaces){frame=rebaseFrame(surface,scene,viewport,state,options);local.add(frame.surface);}
+ if(!frame){const anchor=options.anchor??viewport.origin??[0,0],offset=options.originOffset??[0,0];const relative=(p)=>p.map((v,i)=>v-anchor[i]);return {container:local,scene:scene.withOrigin(relative(scene.origin)),viewport:{...viewport,origin:relative(viewport.origin??[0,0]).map((v,i)=>v+offset[i])},state};}
+ return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:frame.state});
 }

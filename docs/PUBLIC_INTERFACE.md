@@ -1,0 +1,21 @@
+# macOS 26.5 SDK public interface coverage
+
+The portable API implements counterparts for the Liquid Glass-specific SwiftUI and AppKit declarations, not the entire SwiftUI/AppKit view framework. Host rendering, accessibility, focus, platform color resolution, layout and event dispatch remain the host's responsibility. Native dynamic and compositor equivalence are not claimed.
+
+| SDK interface | JavaScript | Rust |
+|---|---|---|
+| Glass.regular / clear / identity, equality, tint(optional), interactive | Glass | public::Glass |
+| View.glassEffect, default shape and supplied Shape | glassEffect / defaultGlassEffect / prepared Bezier path | Effect / default_shape / with_vector |
+| DefaultGlassEffectShape sizing | DefaultGlassEffectShape.sizeThatFits | default_glass_shape_size |
+| GlassEffectID optional identity | glassEffectID, null, primitive or symbol key | with_identity / without_identity / anonymous |
+| GlassEffectUnion optional key and separate namespace | glassEffectUnion | with_union / with_union_namespace |
+| GlassEffectTransition three values | GlassEffectTransition / glassEffectTransition | Transition / transition_effect |
+| GlassEffectContainer spacing, grouping and compositing | GlassEffectContainer / renderContainer | EffectContainer::render |
+| GlassButtonStyle and explicit Glass overload | glassButtonStyle | glass_button_style / glass_button_style_for |
+| GlassProminentButtonStyle | glassProminentButtonStyle | glass_prominent_button_style |
+| NSGlassEffectView style, corner radius, tint, content | glassEffectView (host content reference) | glass_effect_view (host owns content) |
+| NSGlassEffectContainerView spacing and content | GlassEffectContainerView | EffectContainer (host owns content) |
+
+Native 26.5 SDK controls: Circle in 120x40 is centered with 40x40 bounds; in 40x120, it is centered with 40x40 bounds. DefaultGlassEffectShape has role fill and fixed layout direction, and an unspecified proposed dimension defaults to 10 points. No native merge or transition timing law follows from these public controls. Matched vector transitions interpolate corresponding original controls; arbitrary topology changes, intersecting contours and general SwiftUI Shape implementations need a host-provided resolved path or transition. Rust identities are host-encoded strings; JS keys also support finite numbers, booleans, bigints and symbols.
+
+Container composition evaluates logical fields at actual final subsamples, composites in group order, then integrates the final pixels. The portable grouping and ordering policy is explicit and not a recovered native compositor.

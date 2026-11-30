@@ -41,3 +41,5 @@ The host-supplied frame API computes continuous logical geometry at each final s
 The explicit blur-caller ABI now reproduces 160 retained helper joins and matches the selected scale and blur words in the 80-case independent encoder witness. Static tint graph matrices, counts and scale are exposed independently from the visual tint model. Two fresh mounted SwiftUI runs reproduced all captured static graph values across 208 cases. This does not recover hue composition or actual dynamic event transitions.
 
 The [explicit native blur helper](BLUR_HELPER.md) now has a direct, identity-checked target probe reproducing 18,621 cases, including high mip counts, zero secondary inputs and native capture bounds. The user-facing public scalar producer is still not unrestricted. Both Rust and JavaScript carry the explicit global gate through the host blur context.
+
+See [SDK public interface coverage](PUBLIC_INTERFACE.md) for the current cross-backend descriptor, vector and container APIs and their host responsibilities.

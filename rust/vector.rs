@@ -253,6 +253,27 @@ impl Path {
             fill_rule,
         })
     }
+    /// Interpolate corresponding Bezier controls without rasterization.
+    pub fn interpolate(&self, other: &Self, t: f64) -> Result<Self> {
+        if !(0. ..=1.).contains(&t) || self.fill_rule != other.fill_rule || self.contours.len() != other.contours.len() {
+            return Err(Error("incompatible vector transition"));
+        }
+        let mut result = self.contours.clone();
+        for (a, b) in result.iter_mut().zip(&other.contours) {
+            if a.len() != b.len() {
+                return Err(Error("incompatible vector transition"));
+            }
+            for (a, b) in a.iter_mut().zip(b) {
+                if a.len() != b.len() {
+                    return Err(Error("incompatible vector transition"));
+                }
+                for (a, b) in a.iter_mut().zip(b) {
+                    *a = lerp(*a, *b, t);
+                }
+            }
+        }
+        Self::new_with_fill_rule(result, self.tolerance.min(other.tolerance), self.fill_rule)
+    }
     pub fn field(&self, p: Vec2) -> Result<Field> {
         self.field_with_tolerance(p, self.tolerance)
     }
