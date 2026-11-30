@@ -16,7 +16,6 @@ The runner has a 50-minute wall-clock budget for its test subprocesses, short pr
 
 ## Release requirements not yet satisfied
 
-- At least 30 independently qualifying competitor operator suites on common native witness inputs. The 40-source census and 30 source-bound geometry mappings (all independently reverified in CI run 46178391735) are not this benchmark. Missing/unknown stages cannot be ranked as inferior.
 - Native event/appearance behavior and entire public interface coverage, with matched Rust/WebGPU path and container parity.
 - Continuous optical extrapolation justified against measured internal constraints, not invented native coefficients. The explicit native blur helper is now expanded to the zero-input and greater-than-seven-count branches with a Float32 log2 boundary model, exact capture expansion and explicit global-gate predicate. The unrestricted public selection of its operands, native GPU arithmetic and active-display output color stages remain open.
 - Actual Apple hardware compute, headed canvas, browser tab zoom and emulated visual viewport validation passed. Native trackpad gestures and active-display final pixel lineage remain unqualified. Finite floating-point fallback is not an arbitrary precision proof.

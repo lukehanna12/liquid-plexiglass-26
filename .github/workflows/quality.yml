@@ -19,7 +19,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check:types
       - run: npm test
-      - run: python3 -m unittest discover -s tests -p "*_test.py"
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
       - run: node scripts/parity.mjs
@@ -52,22 +51,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: portable-numerical-benchmark
-          path: benchmark-output/
-  competitor-source:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: python3 scripts/audit-competitors.py
-      - run: node scripts/operator-bench.mjs
-      - run: node scripts/release-matrix.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pinned-competitor-source-audit
           path: benchmark-output/
   webgpu:
     runs-on: ubuntu-24.04

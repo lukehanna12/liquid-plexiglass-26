@@ -1,8 +1,7 @@
 # Private production integration and release
 
 This guide defines the supported functional library and private distribution
-scope. It does not certify unrestricted native equivalence or comparative
-superiority. See RELEASE-GATE.md for those independent gates.
+scope. It does not certify unrestricted native equivalence. See RELEASE-GATE.md for the remaining library gates.
 
 ## Installation and consumers
 
@@ -88,5 +87,4 @@ bit-for-bit identical archives across unrelated toolchains are not
 asserted.
 
 The original optical baseline and all exact approved transformations
-remain pinned. The independent native suite and the comparative matrix
-are separate validation reports, not substitutes for consumer tests.
+remain pinned. The independent native suite is not a substitute for consumer tests.

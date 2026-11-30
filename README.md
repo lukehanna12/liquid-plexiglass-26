@@ -2,14 +2,14 @@
 
 Private, standalone reconstruction of macOS Tahoe Liquid Glass. A continuous logical-space optical field with two independent implementations: Rust (f64 reference and CPU library) and WebGPU (WGSL compute and fragment pipelines). The original Oracle remains authoritative for native evidence.
 
-**Status: private release candidate 0.1.0-rc.6; native and comparative release qualification remain separate.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
+**Status: private release candidate 0.1.0-rc.6; functional and native release qualification remain in progress.** Target: macOS 26.5.1, build 25F80, Apple M2/G14G. No public package or site deployment.
 
 ## Start from the private source checkout
 - Node 22+; Rust stable; Python 3.11+. Install pinned development dependencies with `npm ci --ignore-scripts`.
 - `npm test`, `cargo test`, `npm run check:parity`, `npm run check:types`, `npm run check:package`, `npm run check:rust-package`, `cargo build --release`
 - `npm run serve` then visit http://127.0.0.1:3000 in a WebGPU browser (localhost secure context).
 - Browser CI: `npx playwright install chromium`, `node scripts/gpu-check.mjs`.
-- Source census: `python3 scripts/audit-competitors.py`; matched operator report: `node scripts/operator-bench.mjs`; portable timing: `npm run bench`.
+- Portable internal timing: `npm run bench`.
 
 ## Browser API
 ```js
@@ -62,15 +62,15 @@ Run `npm pack` from the source checkout and install the resulting local tarball 
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)
 - [Architecture and coverage](docs/ARCHITECTURE.md)
 - [Native completion gate](docs/NATIVE_GATE.md)
-- [Pinned competitor benchmark protocol](benchmarks/README.md)
+- [Internal numerical and performance controls](benchmarks/README.md)
 - [Oracle witness manifest](evidence/oracle/manifest.json)
 - [Site provenance](evidence/provenance.json)
 
-The private Oracle is not a universal native renderer. Do not infer global exact pixel equivalence from finite internal witness tests, or infer comparative superiority from repository stars, source scans or CPU/GPU parity. The public site description is a release goal, not a completed proof. All release claims are gated by evidence.
+The private Oracle is not a universal native renderer. Do not infer global exact pixel equivalence from finite internal witness tests, or infer unrestricted native equivalence from CPU/GPU parity. The independent competitor study is preserved on the [comparison-matrix branch](https://github.com/lukehanna12/liquid-plexiglass-26/tree/comparison-matrix) and is not a library release requirement. All release claims are gated by evidence.
 
 ## Target qualification
 
-After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved comparative or native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
+After preparing the pinned Playwright browser and the exact Oracle checkout, run `python3 native/qualify.py --oracle /path/to/liquid-plexiglass-oracle` on 25F80 / M2. The bounded run checks measured native parameters, portable parity and hardware WebGPU, and writes a machine-readable report. Passing it does not establish the unresolved native behavior gates. See [native gate](docs/NATIVE_GATE.md), [rc.3 qualification evidence](docs/QUALIFICATION.md), and the historical [rc.2 checkpoint](docs/CHECKPOINT.md).
 
 The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, odd half mip hashes, and independent fractional-mip native controls. It is an explicit compatibility path, not the continuous logical optical field.
 

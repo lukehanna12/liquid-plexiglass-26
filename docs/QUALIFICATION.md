@@ -13,7 +13,6 @@ The clean target session on macOS 26.5.1, build 25F80, Apple M2/G14G and SDK 26.
 | Target vector and union | 24 resolved vector queries, 2 boundary rejections, 128 union samples |
 | Target display sampling | Headed canvas submit/resize and direct 1e6 magnification; actual tab zoom 100/125/150/100%, CDP visual viewport 1.5 |
 | Standalone output | 297/300 exact repeated fixed-format rows, remaining three one-code residuals |
-| Comparative geometry | 40 pinned sources scanned, 30 source-bound operators verified, six distinct mathematical models |
 | Public SDK values | Five exact default-shape path-element comparisons and 17 equality controls |
 | Packaging | Private npm tarball consumed from an isolated directory; Rust release build |
 
@@ -21,6 +20,6 @@ The 1e6 magnification test evaluates the original logical field with finite f64 
 
 ## Release decision
 
-Keep the research release candidate and the DoFinances project status unchanged. The full comparative suite, native G14G equivalence, unrestricted public scalar producers, and actual output-management lineage are not proved. The geometry comparison is against recovered AIR real arithmetic, not a full native runtime benchmark. No ranking or universal superiority claim is certified. The standalone output controls do not close the actual native Q chain.
+Keep the research release candidate and the DoFinances project status unchanged. Native G14G equivalence, unrestricted public scalar producers, and actual output-management lineage are not proved. The standalone output controls do not close the actual native Q chain.
 
 Reproduce the current source with the [native gate](NATIVE_GATE.md), which now also runs the public surface probe. The source is private; neither npm nor Cargo publication is enabled.

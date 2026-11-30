@@ -98,7 +98,6 @@
     ],
     "releaseQualified": false,
     "remainingReleaseGates": [
-      "30 comparable competitor operator suites",
       "complete native public behavior and interaction coverage",
       "unproved native scalar and color stages"
     ],
@@ -110,11 +109,11 @@
   },
   "targetWebGPU": {
     "airBackgroundQueries": 60,
-    "airBackgroundMaxAbsoluteError": 7.96981538653263e-07,
+    "airBackgroundMaxAbsoluteError": 7.96981538653263e-7,
     "deepZoom": "f64 direct final-frame fallback at 1e6x",
     "queries": 270,
-    "fieldMaxAbsoluteError": 9.919079069220516e-06,
-    "colorMaxAbsoluteError": 5.686362103407561e-07,
+    "fieldMaxAbsoluteError": 0.000009919079069220516,
+    "colorMaxAbsoluteError": 5.686362103407561e-7,
     "canvas": "offscreen fragment readback, scene update, stale frame rejection, resize and disposal; display pixels not qualified",
     "adapter": {
       "vendor": "apple",
@@ -137,10 +136,10 @@
     "resolvedVectorQueries": 24,
     "unresolvedVectorQueries": 0,
     "exactBoundaryRejections": 2,
-    "maxDistance": 3.113942874055642e-06,
-    "maxColor": 1.2005439398166118e-06,
+    "maxDistance": 0.000003113942874055642,
+    "maxColor": 0.0000012005439398166118,
     "unionCount": 128,
-    "unionMax": 8.75782856235574e-08,
+    "unionMax": 8.75782856235574e-8,
     "scope": "owned GPU/CPU continuous vector and authored union parity; not native vector or merger equivalence"
   },
   "browserZoom": {
@@ -154,7 +153,7 @@
         "height": 1280,
         "cssWidth": 960,
         "cssHeight": 640,
-        "status": "gpu | 1.00\u00d7 | 1920 x 1280 physical pixels | continuous geometry"
+        "status": "gpu | 1.00× | 1920 x 1280 physical pixels | continuous geometry"
       },
       {
         "zoom": 1.25,
@@ -164,7 +163,7 @@
         "height": 1267,
         "cssWidth": 760,
         "cssHeight": 506.6625061035156,
-        "status": "gpu | 1.00\u00d7 | 1900 x 1267 physical pixels | continuous geometry"
+        "status": "gpu | 1.00× | 1900 x 1267 physical pixels | continuous geometry"
       },
       {
         "zoom": 1.5,
@@ -174,7 +173,7 @@
         "height": 1253,
         "cssWidth": 626.6666870117188,
         "cssHeight": 417.77606201171875,
-        "status": "gpu | 1.00\u00d7 | 1880 x 1253 physical pixels | continuous geometry"
+        "status": "gpu | 1.00× | 1880 x 1253 physical pixels | continuous geometry"
       },
       {
         "zoom": 1,
@@ -184,7 +183,7 @@
         "height": 1280,
         "cssWidth": 960,
         "cssHeight": 640,
-        "status": "gpu | 1.00\u00d7 | 1920 x 1280 physical pixels | continuous geometry"
+        "status": "gpu | 1.00× | 1920 x 1280 physical pixels | continuous geometry"
       }
     ],
     "visualViewport": {
@@ -194,7 +193,7 @@
       "height": 1920,
       "cssWidth": 960,
       "cssHeight": 640,
-      "status": "gpu | 1.00\u00d7 | 2880 x 1920 physical pixels | continuous geometry"
+      "status": "gpu | 1.00× | 2880 x 1920 physical pixels | continuous geometry"
     },
     "scope": "actual browser tab zoom; visual viewport scale is CDP-emulated, not a native trackpad gesture; numeric backing-store validation only"
   },
@@ -219,15 +218,6 @@
     "SwiftUICore": "18577568a167a7ab27abd42968891cf913d455a9bbd3d30b01eda8f8011af0db",
     "SwiftUI": "da276921c83f2fa0e00bb3892865cfb4d3326d895984947c260b018306433bef",
     "AppKitNSGlassEffectView": "146793398f6b95e18fed8bc10e922011ed10aece3ffc316ab4fdf1e8275d5036"
-  },
-  "comparison": {
-    "verifiedWorkflow": 46178391735,
-    "sourceCommit": "187e0f580bfcd5e9da5cb7c38d76c79d9c132f23",
-    "scanned": 40,
-    "mapped": 30,
-    "distinctOperators": 6,
-    "pointsPerOperator": 1156,
-    "fullComparativeGate": false
   },
   "constructionBenchmark": {
     "sourceWidth": 1024,

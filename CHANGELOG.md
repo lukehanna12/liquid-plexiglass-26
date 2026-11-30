@@ -15,5 +15,6 @@
   compatibility APIs, not general backdrop feedback inference.
 - Exact CPU sampling, half rounding and affine optimizations.
 
-The native-equivalence and 30-peer comparative release gates remain
-separate from the functional and private distribution validation.
+The native-equivalence gate remains separate from functional and private distribution validation.
+
+Competitor qualification is maintained independently on the `comparison-matrix` branch and is no longer required for the library release.

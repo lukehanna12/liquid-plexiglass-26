@@ -14,7 +14,6 @@ Target: macOS 26.5.1 (25F80), Apple M2/G14G. Pinned Oracle remains 9ba14d6e18442
 | XR sRGB alpha sweep | 2,048/2,048 exact rows |
 | Extended alpha sweep, XR sRGB and linear XR | 8,192/8,192 exact alpha rows |
 | Largest residual across XR sweeps | One 10-bit code |
-| Comparative refraction coverage | Six stage-specific source-bound operators, 384 queries per operator |
 
 The standalone Metal output probe was executed on the specified target at source commit 76b410dc83e492878e191c26fc634b3e53c4967e. It generates 16,392 pixels without invoking a native Glass effect. The half/Q13 RGB candidate and half/clamped-alpha candidate are arithmetic models, not sampled rendering tables. Ten grayscale rows retain one-code residuals. Run `node native/verify-xr-encoding.mjs` to regenerate and verify the controls, including the exact residual coordinates. Do not infer active-display or native Glass compositor lineage from this probe.
 
@@ -26,4 +25,4 @@ The quality workflow at source commit 76b410dc83e492878e191c26fc634b3e53c4967e p
 
 ## Open release criteria
 
-The 30-library geometry cohort and six refraction-stage controls do not satisfy 30 complete native-comparable operator suites. The native runtime interaction laws, unrestricted scalar producer, full GPU arithmetic and active-display output chain remain open. Logical geometry and optical mapping are continuous, but finite precision and final output sampling are bounded. Native trackpad gesture coverage is not established. Release qualification remains false. There is no production website change or public package publication.
+The native runtime interaction laws, unrestricted scalar producer, full GPU arithmetic and active-display output chain remain open. Logical geometry and optical mapping are continuous, but finite precision and final output sampling are bounded. Native trackpad gesture coverage is not established. Release qualification remains false. There is no production website change or public package publication.

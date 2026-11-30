@@ -39,8 +39,7 @@ def normalize(p,out):
         return im.size
 def manifest(out,density):
     scenes=json.loads((out/"scenes.json").read_text())
-    registry=json.loads((ROOT/"benchmarks/competitors.json").read_text())["competitors"]
-    names=[("lp26-webgpu","working-tree")]+[(c["repository"],c["revision"]) for c in registry]
+    names=[("lp26-webgpu","working-tree")]
     def entries(folder):
         result=[]
         for c in scenes:
