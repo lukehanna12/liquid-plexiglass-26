@@ -38,3 +38,7 @@ Five additional corresponding normal operators are source-bound and evaluated se
 ## Comparative release matrix
 
 After the source audit and operator benchmark run `node scripts/release-matrix.mjs`. All 30 pinned peers, ten component groups and four metrics are enumerated. Model diagnostics and unresolved cells cannot qualify. A native fidelity tie is not a strict win. See [scoped release gate](../docs/RELEASE-GATE.md).
+
+## Extended resolution and runtime controls
+
+The resolution contract test exercises 1,080 matched logical samples across geometry variants, both appearance schemes, all three materials, tint and interactive state, with independent density/magnification pairs through 1,000,000x. A separate control checks matched transitions and merged containers. This tests the portable reference, not unlimited precision or unrestricted native equivalence. The runtime pilot adds four source-pinned default-API adapters; results are exploratory and failures remain visible. LP26 must complete both pilot scenes or the runtime workflow fails. Resource bytes are local requested asset bytes, not installed package sizes.
