@@ -10,7 +10,7 @@ export function qualifiesCell(metric,c){
  if(c?.status==="not-shared")return typeof c.sourceReceipt==="string"&&!!c.sourceReceipt&&typeof c.reason==="string"&&!!c.reason;
  if(c?.status!=="measured-comparable"||!["evidence","workload","units"].every(k=>typeof c[k]==="string"&&c[k]))return false;
  if(![c.lp26,c.competitor].every(x=>Number.isFinite(x)&&x>=0))return false;
- return metric==="fidelity"?c.lp26<c.competitor:c.lp26<=c.competitor;
+ return metric==="fidelity"?(c.lp26<c.competitor||(c.lp26===0&&c.competitor===0&&typeof c.exactNativeReceipt==="string"&&!!c.exactNativeReceipt)):c.lp26<=c.competitor;
 }
 export function qualifiesMatrix(rows,pinned){
  if(rows.length!==30||pinned.length!==30)return false;
@@ -33,7 +33,7 @@ export function buildMatrix(mappings,report,runtime=null){
   return {repository:m.repository,revision:m.revision,stages,scaleCovariance:c.scaleCovariance,runtimePilot:runtime?.results?.find(r=>r.repository===m.repository&&r.revision===m.revision)??null};
  });
  const summary=Object.fromEntries(STAGES.map(s=>[s,Object.fromEntries(METRICS.map(m=>[m,Object.fromEntries(["diagnostic","unresolved","measured-comparable","not-shared"].map(k=>[k,rows.filter(r=>r.stages[s][m].status===k).length]))]))]));
- return {schema:1,requiredCompetitors:30,criteria:"Strict fidelity win; performance, startup and size win or tie; only evidence-backed non-shared exclusions.",reference:report.reference,rows,summary,fullComparativeGate:qualifiesMatrix(rows,mappings)};
+ return {schema:1,requiredCompetitors:30,criteria:"Strict fidelity win or independently evidenced exact zero-error native tie; performance, startup and size win or tie; only evidence-backed non-shared exclusions.",reference:report.reference,rows,summary,fullComparativeGate:qualifiesMatrix(rows,mappings)};
 }
 export async function run(){
  const {mappings}=await read("benchmarks/operator-mappings.json");

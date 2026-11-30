@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {qualifiesCell,qualifiesMatrix,STAGES,METRICS} from "../scripts/release-matrix.mjs";
 const cell=(lp26,competitor)=>({status:"measured-comparable",lp26,competitor,evidence:"matched receipt",workload:"pinned scene",units:"common unit"});
-test("strict fidelity ties and performance losses fail",()=>{
+test("only independently evidenced exact native ties pass; performance losses fail",()=>{
  assert.equal(qualifiesCell("fidelity",cell(0,0)),false);
+ assert.equal(qualifiesCell("fidelity",{...cell(0,0),exactNativeReceipt:"independent native execution receipt"}),true);
+ assert.equal(qualifiesCell("fidelity",{...cell(1,1),exactNativeReceipt:"not zero error"}),false);
  assert.equal(qualifiesCell("fidelity",cell(0,.1)),true);
  for(const m of METRICS.slice(1)){assert.equal(qualifiesCell(m,cell(1,1)),true);assert.equal(qualifiesCell(m,cell(2,1)),false);}
  assert.equal(qualifiesCell("fidelity",{status:"diagnostic",lp26:0,competitor:1}),false);

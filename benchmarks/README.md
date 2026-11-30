@@ -37,7 +37,7 @@ Five additional corresponding normal operators are source-bound and evaluated se
 
 ## Comparative release matrix
 
-After the source audit and operator benchmark run `node scripts/release-matrix.mjs`. All 30 pinned peers, ten component groups and four metrics are enumerated. Model diagnostics and unresolved cells cannot qualify. A native fidelity tie is not a strict win. See [scoped release gate](../docs/RELEASE-GATE.md).
+After the source audit and operator benchmark run `node scripts/release-matrix.mjs`. All 30 pinned peers, ten component groups and four metrics are enumerated. Model diagnostics and unresolved cells cannot qualify. A native fidelity tie qualifies only with independently evidenced exact zero native error for both implementations. See [scoped release gate](../docs/RELEASE-GATE.md).
 
 ## Extended resolution and runtime controls
 
@@ -46,3 +46,7 @@ The resolution contract test exercises 1,080 matched logical samples across geom
 ## Isolated spatial blur controls
 
 Two source-pinned Gaussian blur implementations now have an explicit common-support impulse diagnostic against the recovered continuous diamond. Normalize mass to isolate shape and retain the original mass in the report. The Glass-HQ frost cell kernel and jeantimex fractional-offset WebGPU Gaussian are not assumed to occupy the same native mip-production stage; the comparison does not establish full blur fidelity or certify an actual runtime. It supplies numerical coverage where no blur diagnostic previously existed. Public-path errors for all thirty mapped peers are also printed separately in CI.
+
+## Fidelity-preserving shader optimization probe
+
+The candidate specializes the zero-footprint diamond point sampler by retaining the original source-cell rebasing, index clamping, hat weights, accumulation order and tap positions, eliminating only the general integration/prefix branch. A WebGPU A/B probe injects the candidate shader in a separate browser page, compares complete float32 compute outputs and RGBA8 frame bytes with the pinned production shader, and times queue completion. The production shader remains unchanged until equality and performance are demonstrated. CI timing is software GPU only, not Apple hardware qualification.
