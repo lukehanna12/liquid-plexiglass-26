@@ -1,0 +1,581 @@
+{
+  "target": "25F80 / Apple M2",
+  "module": "DesignLibrary",
+  "scope": "Owned SwiftUI probe, resolved descriptor to CAFilter writer. No automatic brightness reducer, geometry selector, feedback or timing law.",
+  "sourceSHA256": {
+    "descriptor_trace.py": "2b670cbaa3f6a307a714ef3cfefe31e6bc8c7fde09b372cccea241c1f10fa17e",
+    "disasm.py": "b2d425dc2e72c0ecc8ddb16ffd8ef3ed725e06bec1556294cb31d3adb5b7b52b",
+    "probe.swift": "e300e5bcdd4a16ab4321163f5a16589cbe315d32c4d17e27c5bcacb055c0d77c",
+    "filter_trace.py": "b588b1d359405bee088fef7b589e11cf349bfe9b238b70b76c1396fe023ae256"
+  },
+  "descriptorOffsets": {
+    "faceOpacity": 276,
+    "black": 280,
+    "white": 284,
+    "saturation": 288,
+    "fillRGBA": 292,
+    "fillTag": 308
+  },
+  "runs": [
+    {
+      "scheme": "light",
+      "moduleUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "codeSHA256": "85f7adfd9fdf1269c7311f806ec70feb2e35b9c7948a10dbe7d0cea3875f6bdb",
+      "sites": {
+        "0x23ffbca0c": "descriptor",
+        "0x23ffbca68": "black",
+        "0x23ffbca8c": "white",
+        "0x23ffbcab0": "saturation"
+      },
+      "rows": [
+        {
+          "descriptor": "0000803f3f91353ee9fd463f0000803f0000803f0000803f0000803f3fb40f3f00",
+          "boxed": {
+            "black": "3f91353e",
+            "white": "e9fd463f",
+            "saturation": "0000803f"
+          }
+        },
+        {
+          "descriptor": "0000803f3333333e6666463f0000803f0000803f0000803f0000803f0000103f00",
+          "boxed": {
+            "black": "3333333e",
+            "white": "6666463f",
+            "saturation": "0000803f"
+          }
+        }
+      ],
+      "errors": [],
+      "pending": 0
+    },
+    {
+      "scheme": "dark",
+      "moduleUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "codeSHA256": "85f7adfd9fdf1269c7311f806ec70feb2e35b9c7948a10dbe7d0cea3875f6bdb",
+      "sites": {
+        "0x23ffbca0c": "descriptor",
+        "0x23ffbca68": "black",
+        "0x23ffbca8c": "white",
+        "0x23ffbcab0": "saturation"
+      },
+      "rows": [
+        {
+          "descriptor": "0000803f6666063f6666663f0000803f0000000000000000000000002449f23e00",
+          "boxed": {
+            "black": "6666063f",
+            "white": "6666663f",
+            "saturation": "0000803f"
+          }
+        }
+      ],
+      "errors": [],
+      "pending": 0
+    }
+  ],
+  "setterStack": {
+    "calls": 300,
+    "rows": [
+      {
+        "key": "inputFaceColorMatrixBlack",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca6c"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixWhite",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca90"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixSaturation",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcab4"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixFillColor",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcb14"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixBlack",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca6c"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixWhite",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca90"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixSaturation",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcab4"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixFillColor",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcb14"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixBlack",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca6c"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixWhite",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca90"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixSaturation",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcab4"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixFillColor",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcb14"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixBlack",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca6c"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixWhite",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca90"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixSaturation",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcab4"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixFillColor",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcb14"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixBlack",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca6c"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixWhite",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbca90"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixSaturation",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcab4"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      },
+      {
+        "key": "inputFaceColorMatrixFillColor",
+        "frames": [
+          {
+            "name": "-[CAFilter setValue:forKey:]",
+            "module": "QuartzCore",
+            "fileAddress": "0x18a6408e8"
+          },
+          {
+            "name": "_CAFilterSetInput",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ff15180"
+          },
+          {
+            "name": "___lldb_unnamed_symbol_23ffbc48c",
+            "module": "DesignLibrary",
+            "fileAddress": "0x23ffbcb14"
+          },
+          {
+            "name": "SwiftUI._AnyCAFilterProvider.resolve<\u03c4_0_0 where \u03c4_1_0: SwiftUI.CAFilterContext>(in: \u03c4_1_0) -> __C.CAFilter",
+            "module": "SwiftUICore",
+            "fileAddress": "0x22d856b9c"
+          }
+        ]
+      }
+    ],
+    "scope": "20 native face setter calls from a bounded 300-call scan; not all possible writers."
+  }
+}
