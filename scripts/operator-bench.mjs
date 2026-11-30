@@ -5,6 +5,7 @@ import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {mode4Field} from "../web/native-field.mjs";
 import {measureRefraction} from "../benchmarks/refraction-profiles.mjs";
+import {measurePublicPath} from "../benchmarks/native-public-path.mjs";
 import {OPERATORS,circularField} from "../benchmarks/operators.mjs";
 import {airLPHFace,AIR_LPH_EPSILON} from "../web/air-material.mjs";
 const root=new URL("../",import.meta.url);
@@ -59,12 +60,13 @@ export async function run(){
  const mappings=(await read("benchmarks/operator-mappings.json")).mappings;
  const audit=await read("benchmark-output/source-audit.json");
  const results=[];
+ const nativePaths=await read("benchmarks/native-public-paths.json");
  for(const c of registry){
   const m=mappings.find(x=>x.repository===c.repository),source=audit.rows.find(x=>x.repository===c.repository);
   if(!m||source?.status!=="scanned"||source?.operator_mapping_verified!==true||m.revision!==c.revision){
    results.push({repository:c.repository,revision:c.revision,status:"unmapped",score:null,reason:m?"Pinned mapping could not be verified":"No reviewed corresponding operator"});continue;
   }
-  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),scaleCovariance:measureScaleCovariance((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null});
+  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),scaleCovariance:measureScaleCovariance((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null,publicPathDiagnostic:measurePublicPath((...a)=>OPERATORS[m.operator](...a).distance,cases(),nativePaths.rows)});
  }
  const measured=results.filter(x=>x.status==="measured-model-operator");
  if(measured.length!==mappings.length||mappings.length!==30)throw Error("Not all 30 pinned geometry mappings verified: "+measured.length+"/"+mappings.length);
@@ -78,7 +80,7 @@ export async function run(){
  for(const alpha of [0,1e-7,1e-6,1e-5,AIR_LPH_EPSILON/2,AIR_LPH_EPSILON,2*AIR_LPH_EPSILON,.01,.5,1])for(const v of [-2,-.3,.1,.5,1,2]){const src=[alpha*v,alpha*.7,alpha*.3,alpha],native=airLPHFace(src,rows);for(let i=0;i<3;i++){const got=(Math.abs(src[i])<.000001?0:src[i])/Math.max(alpha,.000001);const e=Math.abs(got-native[i]);sum+=e*e;max=Math.max(max,e);count++;}}
  materialStageComparison={repository:peer.repository,operator:"LPH source snap and unpremultiplication",reference:"pinned AIR source lines 453-470, half epsilon 0x068E",explicitPrecision:"LPH real-arithmetic continuation only",channels:count,rms:Math.sqrt(sum/count),max,scope:"not a full-material or displayed-color score"};}
  const refractionStageComparisons=measured.filter(x=>x.source.refractionProfile).map(x=>({repository:x.repository,source:x.source.refractionProfile,...measureRefraction(x.source.refractionProfile.operator),sourceScope:x.source.refractionProfile.scope}));
- const report={schema:2,referenceScaleCovariance:measureScaleCovariance((...a)=>mode4Field(...a).distance),materialStageComparison,refractionStageComparisons,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
+ const report={schema:3,publicPathDiagnostic:{reference:nativePaths.source,target:nativePaths.target,scope:"Independent public silhouette distance, not native shader optical distance",lp26:measurePublicPath((...a)=>mode4Field(...a).distance,cases(),nativePaths.rows)},referenceScaleCovariance:measureScaleCovariance((...a)=>mode4Field(...a).distance),materialStageComparison,refractionStageComparisons,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
  await mkdir(new URL("benchmark-output/",root),{recursive:true});
  await writeFile(new URL("benchmark-output/operator-comparison.json",root),JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify({mapped:measured.length,corpus:results.length,pointsPerOperator:cases().length,operatorClasses:Object.fromEntries([...new Set(measured.map(x=>x.source.operator))].map(k=>[k,measured.find(x=>x.source.operator===k).score])),fullComparativeGate:false}));

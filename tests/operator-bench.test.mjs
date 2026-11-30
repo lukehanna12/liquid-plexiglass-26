@@ -57,3 +57,12 @@ test("all reviewed scale and optical component functions evaluate finite control
  for(const op of Object.values(OPERATORS))assert.ok(measureScaleCovariance((...a)=>op(...a).distance).every(x=>Number.isFinite(x.normalizedRms)));
  for(const p of ["squircle-forward-snell-tangent-difference","rounded-edge-power-mask","biconvex-straight-edge-component"])assert.equal(measureRefraction(p).points,384);
 });
+
+test("native public path diagnostic has an independent geometric reference",async()=>{
+ const {pathDistance,measurePublicPath}=await import("../benchmarks/native-public-path.mjs");
+ const {readFile}=await import("node:fs/promises");
+ const {rows}=JSON.parse(await readFile(new URL("../benchmarks/native-public-paths.json",import.meta.url),"utf8"));
+ for(const r of rows){assert.ok(Math.abs(pathDistance(r,r.width/2,0))<1e-10);assert.ok(Math.abs(pathDistance(r,0,r.height/2))<1e-10);assert.ok(pathDistance(r,0,0)<0);assert.ok(pathDistance(r,r.width,r.height)>0);}
+ assert.equal(measurePublicPath(circularDistance,cases(),rows).points,1156);
+ const {mode4Field}=await import("../web/native-field.mjs");const m=measurePublicPath((...a)=>mode4Field(...a).distance,cases(),rows);assert.ok(m.normalizedRmse>0&&Number.isFinite(m.normalizedRmse));
+});
