@@ -252,11 +252,11 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "classification": "bounded-native",
-      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof. Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection."
+      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof. Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection. Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation."
     },
     {
       "path": "web/air-uniforms.mjs",

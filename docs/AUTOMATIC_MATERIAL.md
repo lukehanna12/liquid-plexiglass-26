@@ -11,3 +11,5 @@ Explicit bindings, explicit projection, blur context, tint, interactive effects,
 Verification: all 66 native-derived bindings across both Float64 and Float32 source forms, all 25 geometry controls, reference and rebased logical frames at up to 1,000,000 output pixels per logical point, independent Rust checks, six Apple M2 compute/canvas controls. The native-derived half rows are compared with retained native scalar observations, not claims of bit-exact native framebuffer output.
 
 The off-grid source-state regression validates all 79 original observations against their independently reconstructed matrix rows, the 76 unique selector entries in both Float64 and Float32 source forms, logical-frame invariance and Rust equivalence. See evidence/qualification/adaptive-offgrid/settled-levels.txt; its values are verified against the original receipts in the JavaScript test.
+
+The compute/canvas regression additionally exercises four measured off-grid controls, including the two counterexamples to unrestricted double rounding. Each selected binding is checked independently against its retained lattice index.

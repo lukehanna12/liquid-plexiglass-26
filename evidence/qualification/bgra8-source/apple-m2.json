@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "macOS 26.5.1 / 25F80 / Apple M2 / G14G",
+  "testedBaseCommit": "7ba33f30fc676c0c3e515d86bd377b2734d7d16f",
+  "sourceOverlay": {
+    "path": "web/air-optics.wgsl",
+    "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9"
+  },
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "nativeWitness": {
+    "cases": 8,
+    "halfLanes": 98304,
+    "mismatches": 0,
+    "comparison": "Exact SHA-256 identities against retained native Metal outputs"
+  },
+  "optical": {
+    "bgraCases": 882,
+    "bgraFrames": 5,
+    "maxBGRA": 1.2809652716327946e-7,
+    "resolvedFrames": 3,
+    "maxResolved": 5.960464477539063e-8,
+    "cases": 168,
+    "discarded": 7,
+    "maxColor": 1.6123018764524488e-7,
+    "maxDiagnostic": 2.5236794365390836e-7,
+    "framePixels": 192,
+    "maxFrame": 1.7881393432617188e-7,
+    "halfCases": 168,
+    "maxHalfColor": 1.5515996598658433e-7,
+    "maxHalfFrame": 1.1920928955078125e-7,
+    "bleedCount": 1008,
+    "foregroundCount": 420,
+    "maxBleed": 1.925645722877789e-7,
+    "maxForeground": 1.656317643872196e-7,
+    "maxBleedFrame": 1.7881393432617188e-7
+  },
+  "scope": "Fresh actual Apple hardware checks of source overlay on isolated checkout of testedBaseCommit. Retained native witness comparison and independent JS/WebGPU optical parity, not a fresh native Glass output capture."
+}

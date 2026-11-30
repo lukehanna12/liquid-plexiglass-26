@@ -887,10 +887,10 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 152,
+      "line": 162,
       "anchor": "fn evaluate(q:Query)",
       "scope": "Continuous f32 independent optical arithmetic with explicit uniforms and caller-provided mip texels, not recovered native ISA, implicit derivatives or private operand selection.",
-      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1146,7 +1146,7 @@
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "scope": "Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof.",
-      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1479,10 +1479,10 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 134,
+      "line": 144,
       "anchor": "fn nativeBGRA8Mip",
       "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection.",
-      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1523,6 +1523,14 @@
       "anchor": "const LIGHT: &[(f64, u8)]",
       "scope": "Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection.",
       "gitBlob": "e76c933d6ecf01354fb0f9ba573875105f2b239f",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "line": 88,
+      "anchor": "fn halfAxis(",
+      "scope": "Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation.",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -1985,10 +1993,10 @@
     {
       "path": "web/air-optics.wgsl",
       "priorGitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
-      "gitBlob": "2ed6bd66859cdf40916928678f0940359b72d39f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.prior",
       "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.reviewed",
-      "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection."
+      "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection. Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation."
     },
     {
       "path": "rust/air_optics.rs",

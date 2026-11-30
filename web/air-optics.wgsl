@@ -86,9 +86,19 @@ fn halfBlend(q:HalfQuery)->u32{
 }
 struct HalfAxis { lo:u32, hi:u32, weight:u32 }
 fn halfAxis(u:f32,n:u32)->HalfAxis{
- let xy=clamp(u*f32(n)-.5,0.0,f32(n-1u));
- let i=u32(floor(xy));
- return HalfAxis(i,min(i+1u,n-1u),u32(floor((xy-f32(i))*256.0+.5)));
+ // Observe the rounded f32 product's bits before the half-texel shift.
+ // Integer Q8 extraction prevents backend FMA contraction from moving ties.
+ if(u<=0.0){return HalfAxis(0u,min(1u,n-1u),0u);}
+ if(u>=1.0){return HalfAxis(n-1u,n-1u,0u);}
+ let bits=bitcast<u32>(u*f32(n));
+ if(bits<0x3f000000u){return HalfAxis(0u,min(1u,n-1u),0u);}
+ let shift=142u-(bits>>23u);
+ let mantissa=(bits&0x7fffffu)|0x800000u;
+ let limit=(n-1u)*256u;
+ let fixed=min((mantissa>>shift)-128u,limit);
+ let rounded=min(((mantissa+(1u<<(shift-1u)))>>shift)-128u,limit);
+ let i=fixed>>8u;
+ return HalfAxis(i,min(i+1u,n-1u),rounded-i*256u);
 }
 struct HalfTaps { words:vec4<u32>, weights:vec2<u32> }
 fn halfTaps(uv:vec2<f32>,index:u32,c:u32)->HalfTaps{

@@ -373,7 +373,7 @@
       "id": "R-G14G-LINEAR-SAMPLER-FINITE",
       "evidence": "E-R-G14G-LINEAR-SAMPLER-FINITE",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
@@ -513,7 +513,7 @@
       "id": "C-P-VARIABLE-BLUR-LEVEL-100",
       "evidence": "E-P-VARIABLE-BLUR-LEVEL-100",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
@@ -597,7 +597,7 @@
       "id": "C-R-G14G-PUBLIC-BLIT-MIPMAP-9",
       "evidence": "E-R-G14G-PUBLIC-BLIT-MIPMAP-FINITE",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
@@ -611,36 +611,36 @@
       "id": "C-R-G14G-VARIABLE-BLUR-DYADIC-4864",
       "evidence": "E-R-G14G-LIVE-VARIABLE-BLUR-REPLAY",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "C-R-G14G-VARIABLE-BLUR-COPY-11128",
       "evidence": "E-R-G14G-VARIABLE-BLUR-COPY-STYLE-HELDOUTS",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "C-R-G14G-VARIABLE-BLUR-ODD-SAMPLER-4136",
       "evidence": "E-R-G14G-VARIABLE-BLUR-ODD-SAMPLER",
       "group": "sampler",
-      "disposition": "Finite half and BGRA8 operators; integrated half source in AIR; non-half continuous source remains explicit",
+      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "C-R-G14G-BGRA8-LINEAR-24576",
       "evidence": "E-R-G14G-BGRA8-LINEAR-SAMPLER-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Exact retained finite encoded BGRA8 sampler; integrated Rust, JS and WGSL AIR source mode; no native source capture or format selection inferred",
+      "reference": "docs/BGRA8_SOURCE.md"
     },
     {
       "id": "C-R-G14G-BGRA8-TRILINEAR-98304",
       "evidence": "E-R-G14G-BGRA8-TRILINEAR-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Exact retained finite encoded BGRA8 sampler; integrated Rust, JS and WGSL AIR source mode; no native source capture or format selection inferred",
+      "reference": "docs/BGRA8_SOURCE.md"
     }
   ],
   "unresolvedProofIds": [
