@@ -314,7 +314,7 @@
       "line": 2,
       "anchor": "authored interaction",
       "scope": "Authored tint, rim, lighting, hover and press are not recovered native behavior; continuous diamond integration is not native half/FMA arithmetic.",
-      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+      "gitBlob": "e0d734686315c6f8af19986c528e501d7d2953d1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -626,7 +626,15 @@
       "line": 139,
       "anchor": "Portable optimization of the existing mathematical point reconstruction",
       "scope": "Portable specialization of the continuous bilinear point source; not a recovered native instruction or native arithmetic precision claim. Exact finite before/after GPU controls are retained.",
-      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+      "gitBlob": "e0d734686315c6f8af19986c528e501d7d2953d1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/continuous.wgsl",
+      "line": 143,
+      "anchor": "For an interior cell, clamping and integer conversion are identities.",
+      "scope": "Portable guarded bilinear interior fast path with exact original fallback; not a recovered Apple instruction or native sampler rounding claim. Matched GPU controls retained.",
+      "gitBlob": "e0d734686315c6f8af19986c528e501d7d2953d1",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -635,13 +643,25 @@
       "path": "web/continuous.wgsl",
       "baselineGitBlob": "b0b454a3abd1e846b7dd857649af7a76f6ac6736",
       "baselineSource": "benchmarks/baseline-continuous.wgsl",
-      "gitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+      "gitBlob": "e0d734686315c6f8af19986c528e501d7d2953d1",
       "transform": "specializePointSampling",
       "appleEvidence": "evidence/optimization/apple-m2-ab.json",
       "softwareEvidence": "evidence/optimization/swiftshader-ab.json",
       "performanceEvidence": "evidence/optimization/apple-m2-performance.json",
       "target": "macOS 26.5.1 / 25F80 / Apple M2 / G14G",
-      "scope": "Identical finite compute words and frame bytes on Apple Metal and SwiftShader; eliminates general integration branch only for zero-footprint point sampling. No native coefficient or optical law changed."
+      "scope": "Identical finite compute words and frame bytes on Apple Metal and SwiftShader; eliminates general integration branch only for zero-footprint point sampling. No native coefficient or optical law changed.",
+      "interiorPoint": {
+        "previousGitBlob": "6dd5c161f4bc4667ffaec4e6392221ac666e1398",
+        "transform": "specializeInteriorPoint",
+        "appleEvidence": "evidence/optimization/interior-point/interior-apple.json",
+        "softwareEvidence": "evidence/optimization/interior-point/interior-software.json",
+        "performanceEvidence": "evidence/optimization/interior-point/interior-performance.json",
+        "edgeEvidence": [
+          "evidence/optimization/interior-point/interior-edge-apple.json",
+          "evidence/optimization/interior-point/interior-edge-swiftshader.json"
+        ],
+        "scope": "Interior only; both fractional lanes strictly inside (0,1). Identical source indices, weights, tap order and original fallback. No optical law or sample reduction."
+      }
     }
   ]
 }

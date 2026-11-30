@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {specializeInteriorPoint} from "../benchmarks/interior-point-specialization.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
@@ -24,7 +25,23 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   const original=await read(change.baselineSource);
   assert.equal(blob(original),r.gitBlob);
   assert.equal(change.transform,"specializePointSampling");
-  assert.equal(raw.toString("utf8"),specializePointSampling(original.toString("utf8")));
+  const first=specializePointSampling(original.toString("utf8"));
+  const second=change.interiorPoint;
+  assert.ok(second,"Second approved transform required");
+  assert.equal(blob(Buffer.from(first)),second.previousGitBlob);
+  assert.equal(second.transform,"specializeInteriorPoint");
+  assert.equal(raw.toString("utf8"),specializeInteriorPoint(first));
+  for(const path of [second.appleEvidence,second.softwareEvidence]){
+   const e=JSON.parse(await read(path));assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);
+   assert.equal(e.float32Words,23232);assert.equal(e.rgba8Bytes,884736);
+   if(path===second.appleEvidence)assert.ok(e.native&&e.adapter.vendor==="apple"&&!e.adapter.isFallbackAdapter);
+  }
+  const edge=await Promise.all(second.edgeEvidence.map(async path=>JSON.parse(await read(path))));
+  assert.deepEqual(edge.map(e=>e.native),[true,false]);
+  for(const e of edge){assert.equal(e.queries,48600);assert.equal(e.words,194400);assert.equal(e.mismatches,0);}
+  const secondPerf=JSON.parse(await read(second.performanceEvidence));
+  assert.equal(secondPerf.native,true);assert.equal(secondPerf.rows.length,2);
+  for(const row of secondPerf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
   assert.equal(blob(raw),change.gitBlob);
   for(const path of [change.appleEvidence,change.softwareEvidence]){
    const e=JSON.parse(await read(path));

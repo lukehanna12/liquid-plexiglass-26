@@ -71,6 +71,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
       - run: node scripts/point-specialization-check.mjs
+      - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
+      - run: node scripts/interior-point-edge-check.mjs
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs

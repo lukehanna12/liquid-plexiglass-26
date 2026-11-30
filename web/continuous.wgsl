@@ -140,6 +140,19 @@ fn integrateSource(center:vec2<f32>,radius:vec2<f32>,sourceCell:vec2<i32>)->vec4
 fn pointSource(center:vec2<f32>,cell:vec2<i32>)->vec4<f32>{
  let n=vec2<u32>(scene.grid.xy);
  let base=cell+vec2<i32>(floor(center));let p=fract(center);
+ // For an interior cell, clamping and integer conversion are identities.
+ // Use the same weight expressions and accumulation order as the generic route.
+ if(all(base>=vec2<i32>(0))&&all(base<vec2<i32>(n)-vec2<i32>(1))&&all(p>vec2<f32>(0.0))&&all(p<vec2<f32>(1.0))){
+  let x=u32(base.x);let y=u32(base.y);
+  let wx0=max(0.0,1.0-abs(p.x));let wx1=max(0.0,1.0-abs(p.x-1.0));
+  let wy0=max(0.0,1.0-abs(p.y));let wy1=max(0.0,1.0-abs(p.y-1.0));
+  var out=vec4<f32>(0.0);
+  out+=texels[y*n.x+x]*(wx0*wy0);
+  out+=texels[y*n.x+x+1u]*(wx1*wy0);
+  out+=texels[(y+1u)*n.x+x]*(wx0*wy1);
+  out+=texels[(y+1u)*n.x+x+1u]*(wx1*wy1);
+  return out;
+ }
  let start=vec2<u32>(indexFloor(n.x,p.x,base.x),indexFloor(n.y,p.y,base.y));
  let end=vec2<u32>(indexCeil(n.x,p.x,base.x),indexCeil(n.y,p.y,base.y));
  let wx0=axisWeight(n.x,start.x,p.x,p.x,base.x);

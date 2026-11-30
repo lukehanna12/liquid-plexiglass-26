@@ -2,11 +2,12 @@ import {chromium} from "playwright";
 import {readFile,writeFile} from "node:fs/promises";
 import {startServer} from "./serve.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
-const fragment=process.env.LP_FRAGMENT==="1";
-const source=await readFile(fragment?"web/continuous.wgsl":"benchmarks/baseline-continuous.wgsl","utf8");
+const fragment=process.env.LP_FRAGMENT==="1",interior=process.env.LP_INTERIOR==="1";
+const baseline=await readFile("benchmarks/baseline-continuous.wgsl","utf8");
+const source=fragment||interior?specializePointSampling(baseline):baseline;
 const canvas=await readFile("web/canvas.wgsl","utf8");
 const frag=fragment?(await import("../benchmarks/fragment-specialization.mjs")).specializeFragment(source,canvas):null;
-const candidate=fragment?frag.shader:specializePointSampling(source);
+const candidate=interior?(await import("../benchmarks/interior-point-specialization.mjs")).specializeInteriorPoint(source):fragment?frag.shader:specializePointSampling(source);
 const server=await startServer();let browser;
 try {
  browser=await chromium.launch({channel:"chromium",headless:false});
@@ -40,5 +41,5 @@ try {
   rows.push({width:w,height:h,original,optimized,originalMedianMs:median(original),optimizedMedianMs:median(optimized)});
  }
  const report={native:true,method:"interleaved AB/BA; four queue submissions per batch; eight batches per route; two realistic viewports; equal optical work",rows};
- await writeFile(fragment?"benchmark-output/fragment-performance.json":"benchmark-output/point-specialization-performance.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
+ await writeFile(interior?"benchmark-output/interior-performance.json":fragment?"benchmark-output/fragment-performance.json":"benchmark-output/point-specialization-performance.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}

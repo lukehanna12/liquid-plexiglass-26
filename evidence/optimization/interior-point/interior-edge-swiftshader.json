@@ -1,0 +1,44 @@
+{
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "isFallbackAdapter": true
+  },
+  "queries": 48600,
+  "words": 194400,
+  "mismatches": 0,
+  "grids": [
+    {
+      "width": 1,
+      "height": 1,
+      "queries": 8100
+    },
+    {
+      "width": 1,
+      "height": 19,
+      "queries": 8100
+    },
+    {
+      "width": 17,
+      "height": 1,
+      "queries": 8100
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "queries": 8100
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "queries": 8100
+    },
+    {
+      "width": 257,
+      "height": 31,
+      "queries": 8100
+    }
+  ],
+  "native": false,
+  "scope": "Direct signed/HDR point-sampling controls; fractional endpoints, clamped borders, degenerate dimensions and extreme bounded cells."
+}

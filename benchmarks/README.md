@@ -74,3 +74,17 @@ Native-window capture remained blocked by the screen-capture permission
 boundary. No native fidelity result is inferred from these browser frames.
 The preceding isolated browser cohort run captured 15 of the 30 required
 peers, with 21 attempted. Capture success is not component-level qualification.
+
+
+### Guarded interior point specialization
+
+Only cells strictly interior on both axes, with both fractions strictly
+between zero and one, use the shorter path. Original floor/ceil indices
+are base and base+1; clamps are identities and the same four products
+are accumulated in the same order. All other cells retain the original path.
+Both GPU backends matched 23,232 query words and 884,736 rendered bytes,
+plus 194,400 direct point words on 48,600 signed-source and edge controls
+each. Guarded Apple M2 interleaved medians were 2.2875 to 1.875 ms
+(640 x 128) and 7.4875 to 3.8125 ms (1024 x 512). The small software-GPU
+timing was slightly worse. Finite evidence is not a universal GPU compiler
+proof or peer superiority result.
