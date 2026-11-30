@@ -8,6 +8,7 @@ on:
         options: ["1", "2"]
         default: "1"
   push:
+    branches: [comparison-matrix]
     paths:
       - 'benchmarks/runtime-adapters.mjs'
       - 'scripts/capture-competitors.mjs'

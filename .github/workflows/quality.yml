@@ -1,7 +1,7 @@
 name: Liquid Plexiglass 26 | Quality
 on:
   push:
-    branches: [main]
+    branches: [comparison-matrix]
   pull_request:
   workflow_dispatch:
 permissions:
