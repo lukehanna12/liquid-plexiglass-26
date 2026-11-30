@@ -34,7 +34,7 @@ export function publicFilterScalars(style,width,height,{selectedSurfaceScale=.25
 // Inputs are the actual helper dimensions and two Float32 operands, not
 // display pixel dimensions or zoom. The retained positive domain is finite.
 export function nativeMipSelection(width,height,radiusOperand,otherOperand){
- if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>=0&&v<10000))throw RangeError("Outside retained helper input domain");
+ if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=0xffffffff)||![radiusOperand,otherOperand].every(v=>Number.isFinite(v)&&v>=0&&v<=1e8))throw RangeError("Outside validated helper operand domain");
  const f=Math.fround,p=f(f(otherOperand)*f(1.6)),q=f(f(radiusOperand)*f(1.6));
  if(!(p>=0&&q>=0&&Number.isFinite(p)&&Number.isFinite(q)))throw RangeError("Invalid f32 helper products");
  // The native helper calls log2f before floor/ceil. In particular, values

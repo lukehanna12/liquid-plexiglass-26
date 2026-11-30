@@ -19,5 +19,13 @@ export function blurHelperCases(){
   const r=i%31?f(i/7):0,o=value(bits(f((i+1)/2.8))+(i%3)-1);
   rows.push([512,511,r,o,-i,i-512,37,61,i%256]);
  }
+ // Full positive uint32 dimension transport, large finite operands.
+ // The helper is pure scalar/rectangle arithmetic; no texture is allocated.
+ for(const w of [4097,8191,8192,8193,65535,65536,16777215,16777216,16777217,2147483647,2147483648,4294967295])for(const r of [6250,10000,100000,1e7,1e8])rows.push([w,1,r,r,0,0,1,1,0]);
+ for(let i=0;i<4096;i++){
+  const w=1+next()%0xffffffff,h=1+next()%0xffffffff;
+  const r=f((next()%100000001)),o=i%31?f(next()%100000001):0;
+  rows.push([w,h,r,o,(next()%20000001)-10000000,(next()%20000001)-10000000,next()%10000001,next()%10000001,next()%256]);
+ }
  return rows;
 }

@@ -17,3 +17,11 @@ test("native capture expansion uses explicit other radius and aligned bounds",()
  const m=nativeMipSelection(4096,4096,value(0x409fffff),20);
  assert.equal(m.level,3);assert.equal(m.product,value(0x40ffffff));
 });
+
+test("helper dimensions use uint32 ABI rather than texture allocation limits",()=>{
+ const m=nativeMipSelection(0xffffffff,1,1e8,1e8);
+ assert.equal(m.available,29);assert.equal(m.level,27);assert.equal(m.alignment,128);
+ assert.deepEqual(nativeMipCaptureBounds(0xffffffff,1,1e8,1e8,[0,0,1,1]).paddedBounds,[-280000000,-280000000,560000128,560000128]);
+ assert.throws(()=>nativeMipSelection(0x100000000,1,1,1),RangeError);
+ assert.throws(()=>nativeMipSelection(100,100,1e9,1),RangeError);
+});

@@ -787,8 +787,8 @@ pub mod vector;
 
 pub mod air_material;
 
-pub mod output_color;
 pub mod compositor;
+pub mod output_color;
 
 pub mod native_tint;
 

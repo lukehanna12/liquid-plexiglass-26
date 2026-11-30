@@ -430,16 +430,28 @@ fn main() {
             if line.trim().is_empty() {
                 continue;
             }
-            let v: Vec<u16> = line.split_whitespace().map(|x| x.parse().unwrap()).collect();
+            let v: Vec<u16> = line
+                .split_whitespace()
+                .map(|x| x.parse().unwrap())
+                .collect();
             let s = v[1..5].try_into().unwrap();
             let d = v[5..9].try_into().unwrap();
             let result = if v[0] == 0 {
                 first_successor(s, d).unwrap().to_vec()
             } else {
-                let (a, b) = second_successor(s, d, v[9..13].try_into().unwrap(), v[13], v[14] != 0).unwrap();
+                let (a, b) =
+                    second_successor(s, d, v[9..13].try_into().unwrap(), v[13], v[14] != 0)
+                        .unwrap();
                 [a, b].concat()
             };
-            println!("{}", result.iter().map(u16::to_string).collect::<Vec<_>>().join(" "));
+            println!(
+                "{}",
+                result
+                    .iter()
+                    .map(u16::to_string)
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            );
         }
         return;
     }

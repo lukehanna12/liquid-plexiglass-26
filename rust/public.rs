@@ -55,13 +55,11 @@ pub fn native_mip_selection(
 ) -> Result<MipSelection> {
     if width == 0
         || height == 0
-        || width > 4096
-        || height > 4096
         || [radius, other]
             .iter()
-            .any(|v| !v.is_finite() || *v < 0. || *v >= 10000.)
+            .any(|v| !v.is_finite() || *v < 0. || *v > 1e8)
     {
-        return Err(Error("outside retained helper input domain"));
+        return Err(Error("outside validated helper operand domain"));
     }
     let p = other * 1.6f32;
     let q = radius * 1.6f32;

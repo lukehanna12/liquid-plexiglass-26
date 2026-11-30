@@ -11,7 +11,11 @@ fn units(w: u16) -> i128 {
     let e = (w >> 10) & 31;
     let m = (w & 1023) as i128 + if e > 0 { 1024 } else { 0 };
     let a = m << e.saturating_sub(1);
-    if w & 0x8000 != 0 { -a } else { a }
+    if w & 0x8000 != 0 {
+        -a
+    } else {
+        a
+    }
 }
 
 fn nearest(n: u128, shift: u32) -> u128 {
@@ -44,7 +48,11 @@ fn pack48(n: i128) -> u16 {
 
 fn value(w: u16) -> f64 {
     if w & 0x7c00 == 0x7c00 {
-        return if w & 0x8000 == 0 { f64::INFINITY } else { f64::NEG_INFINITY };
+        return if w & 0x8000 == 0 {
+            f64::INFINITY
+        } else {
+            f64::NEG_INFINITY
+        };
     }
     if w == 0x8000 {
         return -0.;
@@ -76,7 +84,12 @@ pub fn second_successor(
     mask: u16,
     covered: bool,
 ) -> Result<(HalfColor, HalfColor)> {
-    if !source.into_iter().chain(dest0).chain(dest1).chain([mask]).all(valid)
+    if !source
+        .into_iter()
+        .chain(dest0)
+        .chain(dest1)
+        .chain([mask])
+        .all(valid)
         || !(0. ..=1.).contains(&value(mask))
     {
         return Err(Error("finite half colors and unit mask required"));
@@ -89,9 +102,8 @@ pub fn second_successor(
     if !src.into_iter().chain([inv]).all(valid) {
         return Err(Error("half source transport overflow"));
     }
-    let mut out = std::array::from_fn(|i| {
-        pack48(units(inv) * units(dest0[i]) + (units(src[i]) << 24))
-    });
+    let mut out =
+        std::array::from_fn(|i| pack48(units(inv) * units(dest0[i]) + (units(src[i]) << 24)));
     out[3] = bits(value(out[3]).clamp(0., 1.));
     Ok((out, dest1))
 }
@@ -104,8 +116,17 @@ mod tests {
         let s = [0x3800, 0x3400, 0, 0x3800];
         let d = [0x3400, 0x3800, 0x3c00, 0x3c00];
         let other = [0x8000, 1, 0x3c00, 0];
-        assert_eq!(first_successor(s, d).unwrap(), [0x3900, 0x3800, 0x3800, 0x3c00]);
-        assert_eq!(second_successor(s, d, other, 0x3c00, true).unwrap(), (first_successor(s, d).unwrap(), other));
-        assert_eq!(second_successor(s, d, other, 0x3800, false).unwrap(), (d, other));
+        assert_eq!(
+            first_successor(s, d).unwrap(),
+            [0x3900, 0x3800, 0x3800, 0x3c00]
+        );
+        assert_eq!(
+            second_successor(s, d, other, 0x3c00, true).unwrap(),
+            (first_successor(s, d).unwrap(), other)
+        );
+        assert_eq!(
+            second_successor(s, d, other, 0x3800, false).unwrap(),
+            (d, other)
+        );
     }
 }
