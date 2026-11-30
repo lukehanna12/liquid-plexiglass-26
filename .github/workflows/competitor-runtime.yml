@@ -1,10 +1,19 @@
 name: Competitor runtime controls
 on:
   workflow_dispatch:
+    inputs:
+      density:
+        description: "Output density (1 aligns retained native offscreen witnesses)"
+        type: choice
+        options: ["1", "2"]
+        default: "1"
   push:
     paths:
       - 'benchmarks/runtime-adapters.mjs'
       - 'scripts/capture-competitors.mjs'
+      - 'scripts/offscreen-fidelity-pilot.mjs'
+      - 'benchmarks/offscreen-fidelity.mjs'
+      - 'evidence/qualification/offscreen-reference/**'
       - '.github/workflows/competitor-runtime.yml'
 permissions:
   contents: read
@@ -23,8 +32,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: python3 scripts/fixtures.py prepare
       - run: node scripts/capture-competitors.mjs
+        env:
+          LP_DENSITY: ${{ inputs.density || '1' }}
+      - if: ${{ inputs.density != '2' }}
+        run: node scripts/offscreen-fidelity-pilot.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: exploratory-competitor-captures
-          path: benchmark-output/capture/exploratory/
+          path: benchmark-output/capture/exploratory*/

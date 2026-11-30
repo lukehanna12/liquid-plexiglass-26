@@ -138,7 +138,7 @@ const resources=await page.evaluate(()=>{
  return [...out.values()];
 });
 const runtime={adapterReadyObservedMs:startup,gpuAdapter:adapter,encodedRuntimeResourceBytes:resources.reduce((sum,r)=>sum+r.encodedBodyBytes,0),resources,firstCompletedFrameMs:await page.evaluate(()=>Number.isFinite(window.firstCompletedFrameMs)?window.firstCompletedFrameMs:null),completedDraw:await page.evaluate(()=>typeof window.measureCompletedDraws==="function"?window.measureCompletedDraws():null),readbackDraw:await page.evaluate(()=>typeof window.measureReadbackDraws==="function"?window.measureReadbackDraws():null)};if(errors.length||delta.changedPixelFraction<0.005)throw Error(errors.join("; ")||"No observable lens effect");
-const filename=c.case+".png";await writeFile(join(out,filename),after);row.frames.push({case:c.case,file:candidate.repository.replace("/","__")+"/"+filename,sha256:createHash("sha256").update(after).digest("hex"),sourceSha256:c.source_sha256,bounds,runtime,...delta});
+const filename=c.case+".png";await writeFile(join(out,filename),after);row.frames.push({case:c.case,file:candidate.repository.replace("/","__")+"/"+filename,sha256:createHash("sha256").update(after).digest("hex"),sourceSha256:c.source_sha256,baselineRGBA256:createHash("sha256").update(PNG.sync.read(before).data).digest("hex"),bounds,runtime,...delta});
 }finally{await page.close();}
 }
 row.status=row.frames.length===cases.length?"captured":"partial";
