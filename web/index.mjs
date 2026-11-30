@@ -84,6 +84,23 @@ export function nativeRegularCapsuleNotificationBinding(notification,scheme){
  return nativeRegularCapsuleLatticeBinding(Math.round(notification*32),scheme);
 }
 
+// Measured realized capsule boundary, not a native layout snapping or luma reduction law.
+// The 32..65 point geometry extension uses 25 retained controls and the resolved notification.
+export function nativeRegularCapsuleResolvedBinding(size,notification,scheme){
+ if(!Array.isArray(size)||size.length!==2||!size.every(x=>Number.isFinite(x)&&x>=32&&x<=320)||!["light","dark"].includes(scheme))throw RangeError("Unqualified realized capsule geometry");
+ const d=Math.min(...size);
+ if(d>65||d>64&&d<64.5)throw RangeError("Unqualified realized capsule boundary");
+ const adaptive=nativeRegularCapsuleNotificationBinding(notification,scheme);
+ if(d<=64)return adaptive;
+ const light=scheme==="light",a=Math.fround(.35),rgb=light?a:0;
+ return nativeFaceMatrix({white:light?.95:.6,black:light?.5:.2,saturation:1,premultipliedFill:[rgb,rgb,rgb,a]}).nativeFaceBinding;
+}
+// Directly render the strongest bounded material profile without the authored rim.
+export function nativeRegularCapsuleEffect(options,notification){
+ if(!options||options.glass?.style!=="regular"||options.glass.isInteractive||options.glass.hasTint||!Array.isArray(options.rect)||options.rect.length!==4)throw RangeError("Static untinted Regular capsule required");
+ return glassEffect({...options,shape:"capsule",projection:"air-background",nativeFaceBinding:nativeRegularCapsuleResolvedBinding(options.rect.slice(2),notification,options.glass.scheme)});
+}
+
 export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
@@ -400,3 +417,5 @@ export function rebaseContainer(container,scene,viewport,state={},options={}){
 export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";
 
 export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs";
+export {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from "./native-appearance.mjs";
+export {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";

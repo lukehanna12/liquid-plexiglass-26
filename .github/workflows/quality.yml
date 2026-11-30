@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/public-parity.mjs
       - run: node scripts/output-parity.mjs
       - run: node scripts/compositor-parity.mjs
+      - run: node scripts/native-appearance-parity.mjs
       - run: node scripts/air-optics-parity.mjs
       - run: node scripts/half-sampler-parity.mjs
       - run: node scripts/blur-helper-parity.mjs
@@ -73,6 +74,7 @@ jobs:
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs
       - run: node scripts/half-sampler-gpu-check.mjs
+      - run: node scripts/native-appearance-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()

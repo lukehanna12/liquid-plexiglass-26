@@ -343,6 +343,36 @@ pub fn native_regular_capsule_notification_binding(
     native_regular_capsule_lattice_binding((notification * 32.).round() as u8, scheme)
 }
 
+/// Realized capsule boundary from 25 retained controls. The caller supplies the
+/// notification and realized geometry; the 32..65 point extension is bounded,
+/// not a native layout snapping or backdrop reduction law.
+pub fn native_regular_capsule_resolved_binding(
+    size: Vec2,
+    notification: f32,
+    scheme: Scheme,
+) -> Result<[[u16; 4]; 3]> {
+    if !size.into_iter().all(|x| (32. ..=320.).contains(&x)) {
+        return Err(Error("unqualified realized capsule geometry"));
+    }
+    let d = size[0].min(size[1]);
+    if d > 65. || (d > 64. && d < 64.5) {
+        return Err(Error("unqualified realized capsule boundary"));
+    }
+    let adaptive = native_regular_capsule_notification_binding(notification, scheme)?;
+    if d <= 64. {
+        return Ok(adaptive);
+    }
+    let light = scheme == Scheme::Light;
+    let a = 0.35f32;
+    let rgb = if light { a } else { 0. };
+    native_face_words(
+        if light { 0.95 } else { 0.6 },
+        if light { 0.5 } else { 0.2 },
+        1.,
+        [rgb, rgb, rgb, a],
+    )
+}
+
 impl Glass {
     pub const REGULAR: Self = Self {
         style: Style::Regular,
@@ -954,6 +984,25 @@ impl Effect {
         self.native_face_binding = words;
         self.resolve(Interaction::default())?;
         Ok(self)
+    }
+    /// Direct strongest bounded material profile with no authored rim.
+    /// Refresh the resolved notification after geometry or backdrop state changes.
+    pub fn with_resolved_native_luma(self, notification: f32) -> Result<Self> {
+        if self.shape != PublicShape::Capsule
+            || self.path.is_some()
+            || self.glass.style != Style::Regular
+            || self.glass.interactive
+            || self.glass.has_tint
+        {
+            return Err(Error("static untinted Regular capsule required"));
+        }
+        let words = native_regular_capsule_resolved_binding(
+            [self.rect[2], self.rect[3]],
+            notification,
+            self.glass.scheme,
+        )?;
+        self.with_native_face_binding(Some(words))?
+            .with_air_background(true)
     }
     pub fn native_face_binding(&self) -> Option<[[u16; 4]; 3]> {
         self.native_face_binding

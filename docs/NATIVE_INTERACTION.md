@@ -54,3 +54,5 @@ explicit finite lattice selector are unchanged by these observations.
 ## Backdrop scalar uncertainty
 
 The portable `nativeButtonAppearance` descriptor reports `backdropScalarsUnchanged: null` (Rust `backdrop_scalars_unchanged: None`). The exact text/press matrices remain unchanged. Both invariant and changing backdrop observations are retained, so neither a universal static nor a universal changing law is asserted. Hosts may apply the measured layer endpoints, but must not treat the descriptor as a proof of private adaptive behavior.
+
+The explicit vibrant and backdrop-aware matrix operators now execute the recovered fixed_frag_lph_cph algebra for the supplied measured button matrices. The existing host spring remains labelled portable. Native graph order, runtime program and uniform packing are not inferred. See NATIVE_APPEARANCE.md.

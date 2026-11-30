@@ -237,3 +237,17 @@ export interface StrokeUnion {entries:{curve:Curve;r:number;box:Rect}[];error:nu
 export function prepareStrokeUnion(svg:IconSVG):StrokeUnion;
 export function strokeImplicit(model:StrokeUnion,p:Vec2,options?:{tolerance?:number}):{lower:number;upper:number;inside:boolean|null;nodes:number};
 export function strokeDistance(model:StrokeUnion,p:Vec2,options?:{tolerance?:number;maxCells?:number}):{signedInterval:Vec2|null;converged:boolean;cells:number;inside:boolean|null};
+
+/** Recovered AIR algebra with explicitly resolved sampled/destination colors and row-major matrix. */
+export interface VibrantOperands { sourceAlpha:number; sampled:Vec4; destination?:Vec4; clampLimit?:number; preserveHue?:boolean }
+export interface VibrantQuery extends VibrantOperands { kind:"vibrant"; matrix:readonly number[] }
+export interface HighlightOperands { field:Vec4; key:Vec4; fill:Vec4; shaping:Vec4; keyColor:Vec4; fillColor:Vec4; fwidth:number }
+export interface HighlightQuery extends HighlightOperands { kind:"highlight" }
+export interface AppearanceResult { rgba:RGBA; discarded:boolean }
+export function vibrantColorMatrix(q:VibrantOperands&{matrix:readonly number[]}):RGBA;
+export function buttonVibrantLayer(q:VibrantOperands&{scheme:Scheme;pressed:boolean;layer:"text"|"overlay"}):RGBA|null;
+export function tintVibrantLayer(q:VibrantOperands&{style:"regular"|"clear";scheme:Scheme;opacity?:number|null;interactive?:boolean;layer:"tint"|"vibrancy"}):RGBA|null;
+export function keyFillHighlight(q:HighlightOperands):AppearanceResult;
+export function createNativeAppearanceEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly (VibrantQuery|HighlightQuery)[]):Promise<AppearanceResult[]>;dispose():void}>;
+export function nativeRegularCapsuleResolvedBinding(size:Vec2,notification:number,scheme:Scheme):string;
+export function nativeRegularCapsuleEffect(options:SurfaceOptions&{glass:Glass},notification:number):Surface;

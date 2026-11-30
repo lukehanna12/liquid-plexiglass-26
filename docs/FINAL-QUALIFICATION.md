@@ -24,3 +24,7 @@ The retained evidence does not establish an automatic native backdrop producer, 
 6. Maintenance: formatting, type checks, fixtures, offline builds, documentation, internal performance controls and manifest verification.
 
 No registry publication or site promotion is authorized. The historical target-native receipts remain pinned and are not represented as fresh measurements of this commit. The optional target-native runner is a reproduction facility; the ignored hardware CPU benchmark is an opt-in performance diagnostic, not an additional release gate.
+
+## Recovered appearance operators
+
+The pinned Oracle's fixed_frag_lph_cph AIR helper bodies (vibrant matrix, backdrop-aware vibrant matrix and SDF key/fill highlight) are now retained locally and executed by independent Rust, JS and WGSL counterparts. The measured tint/vibrancy and button text/press matrix APIs have numerical consumers rather than metadata alone. The explicit highlight operator uses supplied field/normal, key/fill operands and final-sample derivative rather than the authored rim formula. These are continuous algebraic counterparts of recovered static AIR, not an assertion of actual native shader selection, uniform packing, native half execution or private interaction timing. See NATIVE_APPEARANCE.md. The resolved capsule selector uses the measured 64/64.5-point boundary and host native notification; the 32..65 point geometry extension is explicitly bounded. The presentation route remains separate for unobserved inputs.

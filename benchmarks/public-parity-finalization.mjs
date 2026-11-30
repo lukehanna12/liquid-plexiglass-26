@@ -62,6 +62,41 @@ const additional={
   ]
 };
 for(const [path,changes] of Object.entries(additional))replacements[path]=[...(replacements[path]??[]),...changes];
+const appearanceChanges={
+  "web/index.mjs": [
+    [
+      "export {nativeButtonAppearance,nativeButtonState} from \"./native-interaction.mjs\";",
+      "export {nativeButtonAppearance,nativeButtonState} from \"./native-interaction.mjs\";\nexport {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from \"./native-appearance.mjs\";\nexport {createNativeAppearanceEvaluator} from \"./native-appearance-gpu.mjs\";"
+    ],
+    [
+      "export const TARGET=\"macOS 26.5.1 / 25F80 / M2 / G14G\";",
+      "// Measured realized capsule boundary, not a native layout snapping or luma reduction law.\n// The 32..65 point geometry extension uses 25 retained controls and the resolved notification.\nexport function nativeRegularCapsuleResolvedBinding(size,notification,scheme){\n if(!Array.isArray(size)||size.length!==2||!size.every(x=>Number.isFinite(x)&&x>=32&&x<=320)||![\"light\",\"dark\"].includes(scheme))throw RangeError(\"Unqualified realized capsule geometry\");\n const d=Math.min(...size);\n if(d>65||d>64&&d<64.5)throw RangeError(\"Unqualified realized capsule boundary\");\n const adaptive=nativeRegularCapsuleNotificationBinding(notification,scheme);\n if(d<=64)return adaptive;\n const light=scheme===\"light\",a=Math.fround(.35),rgb=light?a:0;\n return nativeFaceMatrix({white:light?.95:.6,black:light?.5:.2,saturation:1,premultipliedFill:[rgb,rgb,rgb,a]}).nativeFaceBinding;\n}\n// Directly render the strongest bounded material profile without the authored rim.\nexport function nativeRegularCapsuleEffect(options,notification){\n if(!options||options.glass?.style!==\"regular\"||options.glass.isInteractive||options.glass.hasTint||!Array.isArray(options.rect)||options.rect.length!==4)throw RangeError(\"Static untinted Regular capsule required\");\n return glassEffect({...options,shape:\"capsule\",projection:\"air-background\",nativeFaceBinding:nativeRegularCapsuleResolvedBinding(options.rect.slice(2),notification,options.glass.scheme)});\n}\n\nexport const TARGET=\"macOS 26.5.1 / 25F80 / M2 / G14G\";"
+    ]
+  ],
+  "rust/lib.rs": [
+    [
+      "pub mod native_tint;",
+      "pub mod native_tint;\npub mod native_appearance;"
+    ]
+  ],
+  "rust/public.rs": [
+    [
+      "impl Glass {\n    pub const REGULAR",
+      "/// Realized capsule boundary from 25 retained controls. The caller supplies the\n/// notification and realized geometry; the 32..65 point extension is bounded,\n/// not a native layout snapping or backdrop reduction law.\npub fn native_regular_capsule_resolved_binding(\n    size: Vec2,\n    notification: f32,\n    scheme: Scheme,\n) -> Result<[[u16; 4]; 3]> {\n    if !size.into_iter().all(|x| (32. ..=320.).contains(&x)) {\n        return Err(Error(\"unqualified realized capsule geometry\"));\n    }\n    let d = size[0].min(size[1]);\n    if d > 65. || (d > 64. && d < 64.5) {\n        return Err(Error(\"unqualified realized capsule boundary\"));\n    }\n    let adaptive = native_regular_capsule_notification_binding(notification, scheme)?;\n    if d <= 64. {\n        return Ok(adaptive);\n    }\n    let light = scheme == Scheme::Light;\n    let a = 0.35f32;\n    let rgb = if light { a } else { 0. };\n    native_face_words(\n        if light { 0.95 } else { 0.6 },\n        if light { 0.5 } else { 0.2 },\n        1.,\n        [rgb, rgb, rgb, a],\n    )\n}\n\nimpl Glass {\n    pub const REGULAR"
+    ],
+    [
+      "    pub fn native_face_binding(&self)",
+      "    /// Direct strongest bounded material profile with no authored rim.\n    /// Refresh the resolved notification after geometry or backdrop state changes.\n    pub fn with_resolved_native_luma(self, notification: f32) -> Result<Self> {\n        if self.shape != PublicShape::Capsule\n            || self.path.is_some()\n            || self.glass.style != Style::Regular\n            || self.glass.interactive\n            || self.glass.has_tint\n        {\n            return Err(Error(\"static untinted Regular capsule required\"));\n        }\n        let words = native_regular_capsule_resolved_binding(\n            [self.rect[2], self.rect[3]],\n            notification,\n            self.glass.scheme,\n        )?;\n        self.with_native_face_binding(Some(words))?\n            .with_air_background(true)\n    }\n    pub fn native_face_binding(&self)"
+    ]
+  ],
+  "rust/main.rs": [
+    [
+      "fn main() {",
+      "fn appearance_contract() {\n    use liquid_plexiglass_26::native_appearance::{\n        key_fill_highlight, vibrant_color_matrix, Highlight, Vibrant,\n    };\n    for line in io::stdin().lock().lines() {\n        let line = line.unwrap();\n        if line.trim().is_empty() {\n            continue;\n        }\n        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();\n        assert_eq!(v.len(), 40);\n        let (rgba, discarded) = if v[0] == 0. {\n            (\n                vibrant_color_matrix(Vibrant {\n                    source_alpha: v[1],\n                    clamp_limit: v[2],\n                    preserve_hue: v[3] != 0.,\n                    sampled: v[4..8].try_into().unwrap(),\n                    destination: v[8..12].try_into().unwrap(),\n                    matrix: std::array::from_fn(|i| v[12 + i * 5..17 + i * 5].try_into().unwrap()),\n                })\n                .unwrap(),\n                false,\n            )\n        } else {\n            let a = key_fill_highlight(Highlight {\n                fwidth: v[1],\n                field: v[4..8].try_into().unwrap(),\n                key: v[8..12].try_into().unwrap(),\n                fill: v[12..16].try_into().unwrap(),\n                shaping: v[16..20].try_into().unwrap(),\n                key_color: v[20..24].try_into().unwrap(),\n                fill_color: v[24..28].try_into().unwrap(),\n            })\n            .unwrap();\n            (a.rgba, a.discarded)\n        };\n        println!(\n            \"{:.17} {:.17} {:.17} {:.17} {}\",\n            rgba[0],\n            rgba[1],\n            rgba[2],\n            rgba[3],\n            u8::from(discarded)\n        );\n    }\n}\nfn main() {\n    if std::env::args().any(|x| x == \"--appearance-contract\") {\n        appearance_contract();\n        return;\n    }"
+    ]
+  ]
+};
+for(const [path,changes] of Object.entries(appearanceChanges))replacements[path]=[...(replacements[path]??[]),...changes];
 export function finalizePublicParity(path,source){
  for(const [before,after] of replacements[path]??[]){
   if(source.split(before).length!==2)throw Error("Nonunique transformation: "+path);

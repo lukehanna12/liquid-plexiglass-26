@@ -460,7 +460,58 @@ fn blur_helper_contract() {
         );
     }
 }
+fn appearance_contract() {
+    use liquid_plexiglass_26::native_appearance::{
+        key_fill_highlight, vibrant_color_matrix, Highlight, Vibrant,
+    };
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap();
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();
+        assert_eq!(v.len(), 40);
+        let (rgba, discarded) = if v[0] == 0. {
+            (
+                vibrant_color_matrix(Vibrant {
+                    source_alpha: v[1],
+                    clamp_limit: v[2],
+                    preserve_hue: v[3] != 0.,
+                    sampled: v[4..8].try_into().unwrap(),
+                    destination: v[8..12].try_into().unwrap(),
+                    matrix: std::array::from_fn(|i| v[12 + i * 5..17 + i * 5].try_into().unwrap()),
+                })
+                .unwrap(),
+                false,
+            )
+        } else {
+            let a = key_fill_highlight(Highlight {
+                fwidth: v[1],
+                field: v[4..8].try_into().unwrap(),
+                key: v[8..12].try_into().unwrap(),
+                fill: v[12..16].try_into().unwrap(),
+                shaping: v[16..20].try_into().unwrap(),
+                key_color: v[20..24].try_into().unwrap(),
+                fill_color: v[24..28].try_into().unwrap(),
+            })
+            .unwrap();
+            (a.rgba, a.discarded)
+        };
+        println!(
+            "{:.17} {:.17} {:.17} {:.17} {}",
+            rgba[0],
+            rgba[1],
+            rgba[2],
+            rgba[3],
+            u8::from(discarded)
+        );
+    }
+}
 fn main() {
+    if std::env::args().any(|x| x == "--appearance-contract") {
+        appearance_contract();
+        return;
+    }
     if std::env::args().any(|x| x == "--compositor") {
         use liquid_plexiglass_26::compositor::{first_successor, second_successor};
         for line in io::stdin().lock().lines() {

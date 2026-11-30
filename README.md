@@ -75,3 +75,7 @@ After preparing the pinned Playwright browser and the exact Oracle checkout, run
 The [finite native RGBA16Float sampler](docs/HALF_SAMPLER.md) now reproduces retained mixed-tap, exhaustive weight-grid and dyadic exponent controls, odd half mip hashes, and independent fractional-mip native controls. It is an explicit compatibility path, not the continuous logical optical field.
 
 The explicit native blur helper now supports the zero-radius/secondary operand branch and distinguishes the alignment cap from the reported mip count. See [native blur helper](docs/BLUR_HELPER.md).
+
+## Recovered appearance and resolved adaptive material
+
+Use `vibrantColorMatrix`, `buttonVibrantLayer`, `tintVibrantLayer` and `keyFillHighlight` (Rust `native_appearance`) for explicit recovered appearance math with host-resolved operands. `createNativeAppearanceEvaluator` evaluates the same operators on WebGPU. `nativeRegularCapsuleEffect(options, notification)` consumes resolved native luminance in the bounded capsule geometry domain, without the authored presentation rim. See [native appearance scope](docs/NATIVE_APPEARANCE.md).

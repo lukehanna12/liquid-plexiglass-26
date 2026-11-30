@@ -24,3 +24,9 @@ Competitor qualification is maintained independently on the `comparison-matrix` 
 - Added Rust high-level explicit AIR frame rendering, with frame-level Rust/JS parity over material, shape, shadow and magnification controls.
 - Preserved native evidence bounds and all previous baseline transformations. No new native producer or private compositor claims.
 - Added final source-bound release qualification and private artifact verification.
+
+## Evidence-consistency appearance pass
+
+- Executable ordinary/backdrop-aware vibrant color matrix and key/fill highlight AIR counterparts in Rust, JavaScript and independent WGSL.
+- Measured tint, vibrancy and button matrix numerical consumers; explicit native notification and realized capsule boundary integration.
+- Source-bound recovered helper IR, cross-backend parity and bounded native applicability checks. No invented native timing, hue producer or display lineage.

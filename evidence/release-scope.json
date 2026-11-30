@@ -17,7 +17,9 @@
         "tests/release-baseline.test.mjs",
         "tests/native-button-presentation.test.mjs",
         "tests/native-luma-notification.test.mjs",
-        "docs/FINAL-QUALIFICATION.md"
+        "docs/FINAL-QUALIFICATION.md",
+        "tests/native-appearance.test.mjs",
+        "docs/NATIVE_APPEARANCE.md"
       ]
     },
     {
@@ -42,7 +44,9 @@
         ".github/workflows/quality.yml",
         "tests/production-contract.test.mjs",
         "tests/production-backend.test.mjs",
-        "scripts/air-optics-parity.mjs"
+        "scripts/air-optics-parity.mjs",
+        "scripts/native-appearance-parity.mjs",
+        "scripts/native-appearance-gpu-check.mjs"
       ]
     },
     {

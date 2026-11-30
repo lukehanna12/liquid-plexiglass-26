@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {appearanceCases,appearanceExpected} from "./native-appearance-cases.mjs";
+import {appearanceQueryLanes} from "../web/native-appearance.mjs";
+const rows=appearanceCases(),expected=rows.map(appearanceExpected);
+const p=spawnSync("cargo",["run","--quiet","--","--appearance-contract"],{input:rows.map(q=>Array.from(appearanceQueryLanes(q)).join(" ")).join("\n")+"\n",encoding:"utf8",maxBuffer:16*1024*1024});
+assert.equal(p.status,0,p.stderr);
+const actual=p.stdout.trim().split("\n").map(l=>l.split(" ").map(Number));
+assert.equal(actual.length,rows.length);let max=0;
+actual.forEach((a,i)=>{const e=expected[i];assert.equal(a[4],Number(e.discarded));for(let k=0;k<4;k++){const d=Math.abs(a[k]-e.rgba[k]);max=Math.max(max,d);assert.ok(d<1e-10,JSON.stringify({i,k,d,a,e}));}});
+console.log(JSON.stringify({cases:rows.length,channels:rows.length*4,maxAbsoluteError:max,scope:"independent continuous appearance AIR algebra; not native half execution"}));

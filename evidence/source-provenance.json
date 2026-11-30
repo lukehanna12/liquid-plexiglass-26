@@ -100,19 +100,27 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "a99348fcbf573413e17efe08d9f50c2ff029a389",
+      "gitBlob": "f1e23e60e6e48ac5e10872cfba87fd9057753317",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math."
     },
     {
       "path": "rust/main.rs",
-      "gitBlob": "777006eb42cf59e61395f3b8f45d32554a84af5d",
+      "gitBlob": "610e76fe53d654990c8057157df7a6ec2ea3fcc0",
       "line": 1,
       "anchor": "use liquid_plexiglass_26::{envelope, Shape};",
       "classification": "diagnostic",
-      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer."
+      "scope": "CLI input parsing and numerical parity harness, not native API or renderer behavior. Frame parity transport and authored fixtures exercise the explicit AIR renderer. Extend independent parity harness to exercise the recovered appearance operators with explicit inputs."
+    },
+    {
+      "path": "rust/native_appearance.rs",
+      "gitBlob": "b5b69d16605c41aba05ce8af685f67d9a2f06b49",
+      "line": 1,
+      "anchor": "//! Continuous counterparts of retained QuartzCore fixed_frag_lph_cph AIR helpers.",
+      "classification": "bounded-native",
+      "scope": "Recovered ordinary and backdrop-aware vibrant matrix and SDF key/fill highlight algebra in continuous f64. CA matrix row interpretation, supplied coverage, explicit ordering and continuous arithmetic are portable, not native half packing, shader selection or active display."
     },
     {
       "path": "rust/native_interaction.rs",
@@ -140,11 +148,11 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "4edc8e473b1327232fab9f1d6a6e18978e08a8d2",
+      "gitBlob": "2afc2ae6646bcb6a61f02ed6fd637dd50bdca621",
       "line": 1,
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "classification": "mixed",
-      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved."
+      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping."
     },
     {
       "path": "rust/vector.rs",
@@ -156,11 +164,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "76869498a1939c5a663ef016ffcd07562ce3f41a",
+      "gitBlob": "d5ca5a4c9a2192573093c1c27f1dd3e3518a0d87",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -356,11 +364,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "496e3cd1a3cb197ad58dad32d1236d2fbf89c6e2",
+      "gitBlob": "824f2ad09ecce139e6b57897a0d8a04a9fc0ef52",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller."
     },
     {
       "path": "web/native-affine.mjs",
@@ -369,6 +377,30 @@
       "anchor": "// Sparse form of the target-observed native affine matrix constructor.",
       "classification": "bounded-native",
       "scope": "Resolved target CPU YCC constructor, sparse FMA emulation; no automatic parameter or backdrop selection."
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "gitBlob": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+      "line": 1,
+      "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
+      "classification": "host",
+      "scope": "Owned WebGPU resource and query transport policy, explicit f32 conversion and rejection. No automatic native appearance selection."
+    },
+    {
+      "path": "web/native-appearance.mjs",
+      "gitBlob": "eec903b6155653379f9912350785ec4fe6d93082",
+      "line": 1,
+      "anchor": "// Continuous counterparts of target QuartzCore fixed_frag_lph_cph AIR helpers.",
+      "classification": "bounded-native",
+      "scope": "Recovered ordinary and backdrop-aware vibrant matrix and SDF key/fill highlight algebra in continuous binary64. Matrix row interpretation, host coverage, layer order, derivative and continuous arithmetic are explicitly bounded."
+    },
+    {
+      "path": "web/native-appearance.wgsl",
+      "gitBlob": "cfdb92e8f44fbe39d759ed260581b8d542bd8bf0",
+      "line": 1,
+      "anchor": "// Independent continuous f32 counterpart of retained QuartzCore AIR helpers.",
+      "classification": "bounded-native",
+      "scope": "Independent f32 transcription of retained AIR vibrant and key/fill helper algebra, not native half fast-math execution or runtime uniform packing."
     },
     {
       "path": "web/native-diamond.mjs",

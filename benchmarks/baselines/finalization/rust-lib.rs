@@ -1,0 +1,847 @@
+//! Continuous, logical-point CPU implementation. No rasterized geometry.
+//! Native algebra is bounded evidence, not a claim of universal equivalence.
+#![forbid(unsafe_code)]
+use std::{fmt, sync::Arc};
+
+pub const TARGET: &str = "macOS 26.5.1 / 25F80 / Apple M2 / G14G";
+pub type Vec2 = [f64; 2];
+pub type Color = [f64; 4];
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Error(pub &'static str);
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.0)
+    }
+}
+impl std::error::Error for Error {}
+type Result<T> = std::result::Result<T, Error>;
+fn finite(v: &[f64]) -> bool {
+    v.iter().all(|x| x.is_finite())
+}
+fn sat(x: f64) -> f64 {
+    x.clamp(0., 1.)
+}
+fn mix(a: f64, b: f64, t: f64) -> f64 {
+    a + (b - a) * t
+}
+fn len(p: Vec2) -> f64 {
+    p[0].hypot(p[1])
+}
+fn sign(x: f64) -> f64 {
+    if x >= 0. {
+        1.
+    } else {
+        -1.
+    }
+}
+const K: f64 = 1.5286649465560913;
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Field {
+    pub distance: f64,
+    pub normal: Vec2,
+}
+fn quadrant(q: Vec2, r: f64, b: Vec2) -> Field {
+    let k = r.abs() * K;
+    let adj = mix(k, r.abs(), b[0].max(b[1]));
+    let xy = [q[0] + adj, q[1] + adj];
+    let n = [((q[0] + k) / k).max(0.), ((q[1] + k) / k).max(0.)];
+    let rad = len(n);
+    let big = n[0].max(n[1]);
+    let u = if big > 0. {
+        sat(n[0].min(n[1]) / big)
+    } else {
+        0.
+    };
+    let poly = (((3.1560099124908447 - u * 0.9260540008544922) * u - 3.6412200927734375) * u
+        + 1.268030047416687)
+        * u
+        + 0.2685309946537018;
+    let rounded = rad + 1. - 1. / (1. - u * u * sat(rad) * poly);
+    let smooth = len([
+        (n[0] * K - 0.5286650061607361).max(0.),
+        (n[1] * K - 0.5286650061607361).max(0.),
+    ]) * 0.6541655659675598
+        + 0.3458344340324402;
+    let axis = if n[1] > n[0] { 1. } else { -1. };
+    let value = mix(
+        mix(rounded, smooth, b[0]),
+        mix(rounded, smooth, b[1]),
+        sat(0.5 - axis + axis * u),
+    );
+    let v = [xy[0].max(0.), xy[1].max(0.)];
+    let l = len(v);
+    Field {
+        distance: xy[0].max(xy[1]).min(0.) + k * (value - 1.),
+        normal: if l > 0. {
+            [v[0] / l, v[1] / l]
+        } else if xy[0] > xy[1] {
+            [1., 0.]
+        } else {
+            [0., 1.]
+        },
+    }
+}
+fn factor(r: f64, h: f64) -> f64 {
+    if r >= 0. {
+        1.
+    } else {
+        sat((-K - h / r) * -1.891557216644287)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Shape {
+    Mode4 { radius: f64 },
+    Mode5 { radii: [f64; 4] },
+    Rounded { radius: f64 },
+}
+impl Shape {
+    pub fn field(self, p: Vec2, size: Vec2) -> Result<Field> {
+        if !finite(&p) || !finite(&size) || size.iter().any(|v| *v <= 0.) {
+            return Err(Error("invalid logical geometry"));
+        }
+        let h = [size[0] / 2., size[1] / 2.];
+        let q = [p[0].abs() - h[0], p[1].abs() - h[1]];
+        let s = [sign(p[0]), sign(p[1])];
+        let v = match self {
+            Self::Mode4 { radius: r } => {
+                if !r.is_finite() || r <= 0. {
+                    return Err(Error("mode4 requires positive radius"));
+                }
+                let mut a = quadrant(q, r, [0., 0.]);
+                a.normal = [a.normal[0] * s[0], a.normal[1] * s[1]];
+                a
+            }
+            Self::Mode5 {
+                radii: [tl, tr, br, bl],
+            } => {
+                if !finite(&[tl, tr, br, bl]) || [tl, tr, br, bl].contains(&0.) {
+                    return Err(Error("mode5 requires four nonzero signed radii"));
+                }
+                let a = factor((tl + tr) / 2., h[0]);
+                let b = factor((tl + bl) / 2., h[1]);
+                let c = factor((bl + br) / 2., h[0]);
+                let d = factor((tr + br) / 2., h[1]);
+                let mut best = Field {
+                    distance: f64::NEG_INFINITY,
+                    normal: [0., 0.],
+                };
+                for (sx, sy, r, bx, by) in [
+                    (1., -1., tr, a, d),
+                    (-1., -1., tl, a, b),
+                    (1., 1., br, c, d),
+                    (-1., 1., bl, c, b),
+                ] {
+                    let mut v = quadrant([sx * p[0] - h[0], sy * p[1] - h[1]], r, [bx, by]);
+                    v.normal = [v.normal[0] * sx, v.normal[1] * sy];
+                    if v.distance > best.distance {
+                        best = v
+                    }
+                }
+                best
+            }
+            Self::Rounded { radius: r } => {
+                if !r.is_finite() || r < 0. || r > h[0].min(h[1]) {
+                    return Err(Error("invalid circular corner radius"));
+                }
+                let a = [q[0] + r, q[1] + r];
+                let b = [a[0].max(0.), a[1].max(0.)];
+                let l = len(b);
+                let normal = if l > 0. {
+                    [
+                        if p[0] == 0. { 0. } else { s[0] * b[0] / l },
+                        if p[1] == 0. { 0. } else { s[1] * b[1] / l },
+                    ]
+                } else if a[0] > a[1] {
+                    [if p[0] == 0. { 0. } else { s[0] }, 0.]
+                } else if a[1] > a[0] {
+                    [0., if p[1] == 0. { 0. } else { s[1] }]
+                } else {
+                    [0., 0.]
+                };
+                Field {
+                    distance: l + a[0].max(a[1]).min(0.) - r,
+                    normal,
+                }
+            }
+        };
+        if !finite(&[v.distance, v.normal[0], v.normal[1]]) {
+            return Err(Error("nonfinite optical field"));
+        }
+        Ok(v)
+    }
+}
+pub fn envelope(distance: f64, amount: f64, height: f64) -> Result<f64> {
+    if !finite(&[distance, amount, height]) || height <= 0. {
+        return Err(Error("invalid envelope"));
+    }
+    let t = sat(-distance / height);
+    let u = 1. - t;
+    Ok(amount * u * u / (1. + (t * (2. - t)).sqrt()))
+}
+pub fn native_public_blur_radius(regular: bool, size: Vec2) -> Result<f64> {
+    if !finite(&size) || size.iter().any(|x| *x < 0.) {
+        return Err(Error("invalid public dimensions"));
+    }
+    let m = size[0].min(size[1]);
+    Ok(if regular {
+        (2. + ((m - 48.) / 112.) * 2.).clamp(2., 4.)
+    } else {
+        (5. + ((m - 48.) / 72.) * 5.).clamp(5., 10.)
+    })
+}
+pub fn observed_blur_word(radius: f32, transform: f32, surface: f32) -> Result<f32> {
+    if [radius, transform, surface]
+        .iter()
+        .any(|v| !v.is_finite() || *v < 0.)
+    {
+        return Err(Error("invalid blur word operands"));
+    }
+    Ok(radius * ((transform * surface) * 1.6))
+}
+pub fn blur_lod(word: f32, distribution: f32) -> Result<f64> {
+    if [word, distribution]
+        .iter()
+        .any(|v| !v.is_finite() || *v < 0.)
+    {
+        return Err(Error("invalid lod operands"));
+    }
+    let t = word * distribution;
+    Ok((if t < 2. { 0.5 * t + 1. } else { t } as f64)
+        .log2()
+        .max(0.))
+}
+/// Analytic integral of the clamped, piecewise-linear basis along one axis.
+/// Fixed source grid is independent of output sample density.
+pub fn axis_weights(n: usize, lo: f64, hi: f64) -> Result<Vec<f64>> {
+    if n == 0 || !finite(&[lo, hi]) || hi < lo {
+        return Err(Error("invalid source footprint"));
+    }
+    let mut w = vec![0.; n];
+    if n == 1 {
+        w[0] = 1.;
+        return Ok(w);
+    }
+    let last = (n - 1) as f64;
+    if hi == lo {
+        let p = lo.clamp(0., last);
+        let i = p.floor() as usize;
+        let t = p - i as f64;
+        w[i] += 1. - t;
+        w[(i + 1).min(n - 1)] += t;
+        return Ok(w);
+    }
+    let width = hi - lo;
+    if !width.is_finite() {
+        return Err(Error("source footprint too large"));
+    }
+    w[0] += (hi.min(0.) - lo).max(0.);
+    w[n - 1] += (hi - lo.max(last)).max(0.);
+    let start = lo.max(0.);
+    let end = hi.min(last);
+    if start < end {
+        for i in (start.floor() as usize)..(end.ceil() as usize) {
+            let a = start.max(i as f64) - i as f64;
+            let b = end.min((i + 1) as f64) - i as f64;
+            let d = b - a;
+            if d > 0. {
+                let m = (a + b) / 2.;
+                w[i] += d * (1. - m);
+                w[i + 1] += d * m
+            }
+        }
+    }
+    for v in &mut w {
+        *v /= width
+    }
+    Ok(w)
+}
+#[derive(Clone, Debug)]
+pub struct Scene {
+    width: usize,
+    height: usize,
+    rgba: Arc<[Color]>,
+    origin: Vec2,
+    step: Vec2,
+}
+impl Scene {
+    pub fn new(
+        width: usize,
+        height: usize,
+        rgba: Vec<Color>,
+        origin: Vec2,
+        step: Vec2,
+    ) -> Result<Self> {
+        if width == 0
+            || height == 0
+            || width.checked_mul(height) != Some(rgba.len())
+            || rgba.len() > 16_777_216
+            || rgba.iter().any(|c| !finite(c))
+            || !finite(&origin)
+            || !finite(&step)
+            || step.iter().any(|v| *v <= 0.)
+        {
+            return Err(Error("invalid fixed source"));
+        }
+        Ok(Self {
+            width,
+            height,
+            rgba: rgba.into(),
+            origin,
+            step,
+        })
+    }
+    /// Share immutable texels while changing the logical lattice origin.
+    pub fn with_origin(&self, origin: Vec2) -> Result<Self> {
+        if !finite(&origin) {
+            return Err(Error("invalid source origin"));
+        }
+        Ok(Self {
+            origin,
+            ..self.clone()
+        })
+    }
+    /// Exact bilinear reconstruction on the fixed source lattice in constant time.
+    pub fn sample(&self, p: Vec2) -> Result<Color> {
+        if !finite(&p) {
+            return Err(Error("invalid point"));
+        }
+        let x = (p[0] - self.origin[0]) / self.step[0];
+        let y = (p[1] - self.origin[1]) / self.step[1];
+        if !finite(&[x, y]) {
+            return Err(Error("source lattice coordinates overflow"));
+        }
+        let u = x.clamp(0., (self.width - 1) as f64);
+        let v = y.clamp(0., (self.height - 1) as f64);
+        let i = u.floor() as usize;
+        let j = (i + 1).min(self.width - 1);
+        let k = v.floor() as usize;
+        let l = (k + 1).min(self.height - 1);
+        let tx = u - i as f64;
+        let ty = v - k as f64;
+        let weights = [
+            (1. - tx) * (1. - ty),
+            (1. - tx) * ty,
+            tx * (1. - ty),
+            tx * ty,
+        ];
+        let nodes = [
+            self.rgba[k * self.width + i],
+            self.rgba[l * self.width + i],
+            self.rgba[k * self.width + j],
+            self.rgba[l * self.width + j],
+        ];
+        Ok(std::array::from_fn(|c| {
+            (0..4).map(|q| weights[q] * nodes[q][c]).sum()
+        }))
+    }
+    pub fn integrate(&self, p: Vec2, r: Vec2) -> Result<Color> {
+        if !finite(&p) || !finite(&r) || r.iter().any(|v| *v < 0.) {
+            return Err(Error("invalid footprint"));
+        }
+        if r == [0., 0.] {
+            return self.sample(p);
+        }
+        let x = (p[0] - self.origin[0]) / self.step[0];
+        let y = (p[1] - self.origin[1]) / self.step[1];
+        let rx = r[0] / self.step[0];
+        let ry = r[1] / self.step[1];
+        let wx = axis_weights(self.width, x - rx, x + rx)?;
+        let wy = axis_weights(self.height, y - ry, y + ry)?;
+        let mut out = [0.; 4];
+        for (j, b) in wy.into_iter().enumerate().filter(|(_, b)| *b != 0.) {
+            for (i, a) in wx.iter().enumerate().filter(|(_, a)| **a != 0.) {
+                for (k, v) in out.iter_mut().enumerate() {
+                    *v += self.rgba[j * self.width + i][k] * a * b
+                }
+            }
+        }
+        Ok(out)
+    }
+    pub fn diamond(&self, p: Vec2, pitch: Vec2) -> Result<Color> {
+        if !finite(&pitch) || pitch.iter().any(|x| *x <= 0.) {
+            return Err(Error("invalid diamond pitch"));
+        }
+        let mut out = [0.; 4];
+        for y in -2i32..=2 {
+            for x in -2i32..=2 {
+                let m = x.abs() + y.abs();
+                if m > 2 {
+                    continue;
+                }
+                let w = match m {
+                    0 => 0.10546875,
+                    1 => 0.0902099609375,
+                    _ => {
+                        if x.abs() == 1 && y.abs() == 1 {
+                            0.07708740234375
+                        } else {
+                            0.05633544921875
+                        }
+                    }
+                };
+                let c = self.sample([
+                    p[0] + 2. * x as f64 * pitch[0],
+                    p[1] + 2. * y as f64 * pitch[1],
+                ])?;
+                for k in 0..4 {
+                    out[k] += c[k] * w
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+#[derive(Clone, Copy, Debug)]
+pub enum Kernel {
+    Box { radius: Vec2 },
+    Diamond { pitch: Vec2 },
+}
+#[derive(Clone, Copy, Debug)]
+pub enum Face {
+    Clear { black: f64, white: f64 },
+    Regular { rows: [[f64; 4]; 3] },
+    AirBackground { rows: [[f64; 4]; 3] },
+    Identity,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Material {
+    pub amount: f64,
+    pub depth: f64,
+    pub face: Face,
+    pub kernel: Kernel,
+    pub tint: Color,
+    pub film: f64,
+}
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Interaction {
+    pub pointer: Vec2,
+    pub velocity: Vec2,
+    pub hover: f64,
+    pub press: f64,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Surface {
+    pub center: Vec2,
+    pub size: Vec2,
+    pub shape: Shape,
+    pub material: Material,
+    pub interaction: Interaction,
+}
+impl Surface {
+    pub fn evaluate(&self, scene: &Scene, p: Vec2) -> Result<Color> {
+        let m = self.material;
+        if matches!(m.face, Face::Identity) {
+            return Ok([0.; 4]);
+        }
+        let local = [p[0] - self.center[0], p[1] - self.center[1]];
+        let f = self.shape.field(local, self.size)?;
+        self.evaluate_field(scene, p, f)
+    }
+    pub fn evaluate_field(&self, scene: &Scene, p: Vec2, f: Field) -> Result<Color> {
+        let m = self.material;
+        if matches!(m.face, Face::Identity) {
+            return Ok([0.; 4]);
+        }
+        if !finite(&[p[0], p[1], f.distance, f.normal[0], f.normal[1]]) {
+            return Err(Error("invalid explicit continuous field"));
+        }
+        if f.distance > 0. {
+            return Ok([0.; 4]);
+        }
+        let disp = envelope(f.distance, m.amount, m.depth)?;
+        let i = self.interaction;
+        if !finite(&[
+            i.pointer[0],
+            i.pointer[1],
+            i.velocity[0],
+            i.velocity[1],
+            i.hover,
+            i.press,
+            m.film,
+        ]) || !(0. ..=1.).contains(&i.hover)
+            || !(0. ..=1.).contains(&i.press)
+            || !(0. ..=1.).contains(&m.film)
+            || !m.tint.iter().all(|v| (0. ..=1.).contains(v))
+        {
+            return Err(Error("invalid material/interaction"));
+        }
+        let d = self.size[0].min(self.size[1]);
+        let reach = self
+            .size
+            .map(|z| 24f64.max(d * 0.8) * (z / d.max(1.)).clamp(1., 2.4));
+        let rel = [
+            (p[0] - i.pointer[0]) / reach[0],
+            (p[1] - i.pointer[1]) / reach[1],
+        ];
+        let prox = (-(rel[0] * rel[0] + rel[1] * rel[1])).exp();
+        let shift = [0, 1].map(|k| {
+            prox * (rel[k] * (i.hover * 0.55 + i.press * 1.1)
+                + i.velocity[k] * (i.hover * 0.42 + i.press * 0.65))
+        });
+        let at = [
+            p[0] + f.normal[0] * disp + shift[0],
+            p[1] + f.normal[1] * disp + shift[1],
+        ];
+        let src = match m.kernel {
+            Kernel::Box { radius } => scene.integrate(at, radius)?,
+            Kernel::Diamond { pitch } => scene.diamond(at, pitch)?,
+        };
+        if let Face::AirBackground { rows } = m.face {
+            return air_material::background(src, rows);
+        }
+        let rim = (-f.distance.abs() * 1.16).exp();
+        let edge = (rim * 0.28).clamp(0., 0.28);
+        let light = prox * (i.hover * 0.075 + i.press * 0.06) + rim * prox * i.press * 0.035;
+        let mut color = [0.; 4];
+        for k in 0..3 {
+            let c = match m.face {
+                Face::Clear { black, white } => {
+                    black + sat(src[k] + edge + light) * (white - black)
+                }
+                Face::Regular { rows } => sat(src[0] * rows[k][0]
+                    + src[1] * rows[k][1]
+                    + src[2] * rows[k][2]
+                    + rows[k][3]
+                    + (edge + light) * 0.75),
+                Face::AirBackground { .. } => unreachable!(),
+                Face::Identity => 0.,
+            };
+            color[k] = mix(c, m.tint[k], m.tint[3] * m.film)
+        }
+        color[3] = 1.;
+        if !finite(&color) {
+            return Err(Error("nonfinite color"));
+        }
+        Ok(color)
+    }
+}
+#[derive(Clone, Copy, Debug)]
+pub struct Viewport {
+    pub width: usize,
+    pub height: usize,
+    pub origin: Vec2,
+    pub density: f64,
+    pub magnification: f64,
+    pub samples: usize,
+}
+impl Viewport {
+    pub fn render(&self, surface: &Surface, scene: &Scene) -> Result<Vec<Color>> {
+        self.render_with(surface, scene, |p, _| surface.evaluate(scene, p))
+    }
+    /// Localize the surface, source, viewport and active pointer together.
+    pub fn rebase(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        anchor: Vec2,
+        origin_offset: Vec2,
+    ) -> Result<(Surface, Scene, Self)> {
+        if !finite(&anchor) || !finite(&origin_offset) || !finite(&surface.interaction.pointer) {
+            return Err(Error("invalid frame anchor"));
+        }
+        let relative = |p: Vec2| [p[0] - anchor[0], p[1] - anchor[1]];
+        let center = relative(surface.center);
+        let mut origin = relative(self.origin);
+        for i in 0..2 {
+            origin[i] += origin_offset[i];
+        }
+        let mut interaction = surface.interaction;
+        interaction.pointer = if interaction.hover != 0. || interaction.press != 0. {
+            relative(interaction.pointer)
+        } else {
+            origin
+        };
+        if !finite(&center) || !finite(&origin) || !finite(&interaction.pointer) {
+            return Err(Error("local coordinates overflow"));
+        }
+        Ok((
+            Surface {
+                center,
+                interaction,
+                ..*surface
+            },
+            scene.with_origin(relative(scene.origin))?,
+            Self { origin, ..*self },
+        ))
+    }
+    pub fn render_rebased(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        anchor: Vec2,
+        origin_offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        let (surface, scene, viewport) = self.rebase(surface, scene, anchor, origin_offset)?;
+        viewport.render(&surface, &scene)
+    }
+    pub(crate) fn validate_precision(&self, surface: &Surface, scene: &Scene) -> Result<()> {
+        let n = self
+            .width
+            .checked_mul(self.height)
+            .ok_or(Error("tile overflow"))?;
+        let rate = self.density * self.magnification;
+        if n == 0
+            || n > 16_777_216
+            || n.checked_mul(self.samples)
+                .and_then(|x| x.checked_mul(self.samples))
+                .map_or(true, |x| x > 67_108_864)
+            || !finite(&[
+                rate,
+                self.density,
+                self.magnification,
+                self.origin[0],
+                self.origin[1],
+            ])
+            || self.density <= 0.
+            || self.magnification <= 0.
+            || rate <= 0.
+            || !(1..=16).contains(&self.samples)
+        {
+            return Err(Error("invalid viewport"));
+        }
+        // Bound coordinate transport relative to the requested output footprint.
+        // This is a dispatch guard, not a formal bound on the entire optical operator.
+        let pixel = 1. / rate;
+        let span = [self.width as f64 / rate, self.height as f64 / rate];
+        if !finite(&[
+            pixel,
+            span[0],
+            span[1],
+            self.origin[0] + span[0],
+            self.origin[1] + span[1],
+        ]) || pixel <= 0.
+        {
+            return Err(Error("viewport footprint overflow"));
+        }
+        let extent = self
+            .origin
+            .into_iter()
+            .chain(surface.center)
+            .chain(surface.size)
+            .chain(scene.origin)
+            .chain(scene.step)
+            .map(f64::abs)
+            .fold(1f64, f64::max)
+            .max(self.width as f64 / rate)
+            .max(self.height as f64 / rate);
+        if extent * f64::EPSILON * 16. > pixel / 16. {
+            return Err(Error(
+                "coordinate precision exhausted; rebase or use higher precision",
+            ));
+        }
+        Ok(())
+    }
+    // Shared final-pixel quadrature for independently evaluated logical fields.
+    pub(crate) fn render_with(
+        &self,
+        surface: &Surface,
+        scene: &Scene,
+        mut sample: impl FnMut(Vec2, f64) -> Result<Color>,
+    ) -> Result<Vec<Color>> {
+        self.validate_precision(surface, scene)?;
+        let n = self.width * self.height;
+        let rate = self.density * self.magnification;
+        let pixel = 1. / rate;
+        let mut out = vec![[0.; 4]; n];
+        let count = (self.samples * self.samples) as f64;
+        for y in 0..self.height {
+            for x in 0..self.width {
+                for sy in 0..self.samples {
+                    for sx in 0..self.samples {
+                        let p = [
+                            self.origin[0]
+                                + (x as f64 + (sx as f64 + 0.5) / self.samples as f64) / rate,
+                            self.origin[1]
+                                + (y as f64 + (sy as f64 + 0.5) / self.samples as f64) / rate,
+                        ];
+                        let c = sample(p, pixel / 16.)?;
+                        if !finite(&c) || !(0. ..=1.).contains(&c[3]) {
+                            return Err(Error("invalid output sample"));
+                        }
+                        for k in 0..4 {
+                            out[y * self.width + x][k] +=
+                                c[k] * if k < 3 { c[3] } else { 1. } / count
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn axes_partition() {
+        for n in [1, 2, 9] {
+            for (lo, hi) in [(-10., -2.), (-3., 4.5), (0.5, 0.5), (3., 40.), (-5., 50.)] {
+                let w = axis_weights(n, lo, hi).unwrap();
+                assert!((w.iter().sum::<f64>() - 1.).abs() < 1e-12);
+                assert!(w.iter().all(|x| *x >= 0.))
+            }
+        }
+    }
+    #[test]
+    fn scaling() {
+        for mode in [
+            Shape::Mode4 { radius: 12. },
+            Shape::Mode5 {
+                radii: [-12., -8., -4., -5.],
+            },
+            Shape::Rounded { radius: 10. },
+        ] {
+            let p = [47., 20.];
+            let a = mode.field(p, [100., 60.]).unwrap();
+            for scale in [0.001, 1000., 1e6] {
+                let shape = match mode {
+                    Shape::Mode4 { radius } => Shape::Mode4 {
+                        radius: radius * scale,
+                    },
+                    Shape::Mode5 { radii } => Shape::Mode5 {
+                        radii: radii.map(|r| r * scale),
+                    },
+                    Shape::Rounded { radius } => Shape::Rounded {
+                        radius: radius * scale,
+                    },
+                };
+                let b = shape
+                    .field(p.map(|v| v * scale), [100. * scale, 60. * scale])
+                    .unwrap();
+                assert!((a.distance - b.distance / scale).abs() < 1e-8);
+                for k in 0..2 {
+                    assert!((a.normal[k] - b.normal[k]).abs() < 1e-8)
+                }
+            }
+        }
+    }
+    #[test]
+    fn clear_and_identity() {
+        let scene =
+            Scene::new(2, 2, vec![[0.25, 0.5, 0.75, 1.]; 4], [0., 0.], [100., 100.]).unwrap();
+        let mut s = Surface {
+            center: [50., 50.],
+            size: [60., 40.],
+            shape: Shape::Rounded { radius: 8. },
+            material: Material {
+                amount: -40.,
+                depth: 10.,
+                face: Face::Clear {
+                    black: 0.,
+                    white: 1.,
+                },
+                kernel: Kernel::Diamond { pitch: [1., 1.] },
+                tint: [0.; 4],
+                film: 1.,
+            },
+            interaction: Interaction::default(),
+        };
+        let a = s.evaluate(&scene, [50., 50.]).unwrap();
+        assert_eq!(a[3], 1.);
+        assert!((a[0] - 0.25).abs() < 0.002);
+        assert_eq!(s.evaluate(&scene, [0., 0.]).unwrap(), [0.; 4]);
+        s.material.face = Face::Identity;
+        assert_eq!(s.evaluate(&scene, [50., 50.]).unwrap(), [0.; 4]);
+    }
+    #[test]
+    fn same_logical_sample() {
+        let p = [4., 5.];
+        let scene = Scene::new(2, 2, vec![[0.3, 0.3, 0.3, 1.]; 4], [0., 0.], [10., 10.]).unwrap();
+        let s = Surface {
+            center: p,
+            size: [20., 20.],
+            shape: Shape::Mode4 { radius: 4. },
+            material: Material {
+                amount: -10.,
+                depth: 5.,
+                face: Face::Clear {
+                    black: 0.,
+                    white: 1.,
+                },
+                kernel: Kernel::Box { radius: [1., 1.] },
+                tint: [0.; 4],
+                film: 1.,
+            },
+            interaction: Interaction::default(),
+        };
+        for density in [1., 2., 16., 1000.] {
+            let v = Viewport {
+                width: 1,
+                height: 1,
+                origin: [p[0] - 0.5 / density, p[1] - 0.5 / density],
+                density,
+                magnification: 1.,
+                samples: 1,
+            };
+            assert_eq!(
+                v.render(&s, &scene).unwrap()[0],
+                s.evaluate(&scene, p).unwrap()
+            );
+        }
+    }
+}
+
+pub mod public;
+
+pub mod vector;
+
+pub mod air_material;
+
+pub mod compositor;
+pub mod output_color;
+
+pub mod native_interaction;
+pub mod native_tint;
+
+pub mod air_optics;
+pub mod half_sampler;
+
+#[cfg(test)]
+mod rebased_frame_tests {
+    use super::*;
+
+    #[test]
+    fn large_world_translation_preserves_subpixel_optics_and_shares_source() {
+        let a = 1e14;
+        let source = Scene::new(2, 2, vec![[0.2, 0.3, 0.4, 1.]; 4], [0.; 2], [128.; 2]).unwrap();
+        let distant = source.with_origin([a; 2]).unwrap();
+        assert!(Arc::ptr_eq(&source.rgba, &distant.rgba));
+        let surface = public::Glass::CLEAR
+            .surface(
+                [0., 0., 120., 60.],
+                public::PublicShape::Capsule,
+                Interaction::default(),
+            )
+            .unwrap();
+        let far = Surface {
+            center: [a + 60., a + 30.],
+            ..surface
+        };
+        let local = Viewport {
+            width: 1,
+            height: 1,
+            origin: [60., -1e-6],
+            density: 1.,
+            magnification: 1e6,
+            samples: 1,
+        };
+        let view = Viewport {
+            origin: [a + 60., a],
+            ..local
+        };
+        assert!(view.render(&far, &distant).is_err());
+        for offset in [-1e-6, 1e-6] {
+            let expected = Viewport {
+                origin: [60., offset],
+                ..local
+            }
+            .render(&surface, &source)
+            .unwrap();
+            let actual = view
+                .render_rebased(&far, &distant, [a; 2], [0., offset])
+                .unwrap();
+            assert_eq!(expected, actual);
+            assert_eq!(actual[0][3], if offset < 0. { 0. } else { 1. });
+        }
+    }
+}
