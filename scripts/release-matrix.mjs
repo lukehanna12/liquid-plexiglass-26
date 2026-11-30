@@ -27,6 +27,8 @@ export function buildMatrix(mappings,report,runtime=null){
   if(c.normalScore?.points)stages.normal.fidelity={status:"diagnostic",reason:"Identified normal operator against recovered model",measurement:c.normalScore};
   const r=report.refractionStageComparisons.find(r=>r.repository===m.repository);
   if(r)stages.refraction.fidelity={status:"diagnostic",reason:"Normalized scalar component, not full displacement",measurement:r};
+  const blur=report.blurStageComparisons?.find(r=>r.repository===m.repository);
+  if(blur)stages.blur.fidelity={status:"diagnostic",reason:"Isolated impulse response, not equivalent full blur pipeline",measurement:blur};
   if(report.materialStageComparison?.repository===m.repository)stages.material.fidelity={status:"diagnostic",reason:"Isolated low-alpha arithmetic",measurement:report.materialStageComparison};
   return {repository:m.repository,revision:m.revision,stages,scaleCovariance:c.scaleCovariance,runtimePilot:runtime?.results?.find(r=>r.repository===m.repository&&r.revision===m.revision)??null};
  });

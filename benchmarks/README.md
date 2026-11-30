@@ -42,3 +42,7 @@ After the source audit and operator benchmark run `node scripts/release-matrix.m
 ## Extended resolution and runtime controls
 
 The resolution contract test exercises 1,080 matched logical samples across geometry variants, both appearance schemes, all three materials, tint and interactive state, with independent density/magnification pairs through 1,000,000x. A separate control checks matched transitions and merged containers. This tests the portable reference, not unlimited precision or unrestricted native equivalence. The runtime pilot adds four source-pinned default-API adapters; results are exploratory and failures remain visible. LP26 must complete both pilot scenes or the runtime workflow fails. Resource bytes are local requested asset bytes, not installed package sizes.
+
+## Isolated spatial blur controls
+
+Two source-pinned Gaussian blur implementations now have an explicit common-support impulse diagnostic against the recovered continuous diamond. Normalize mass to isolate shape and retain the original mass in the report. The Glass-HQ frost cell kernel and jeantimex fractional-offset WebGPU Gaussian are not assumed to occupy the same native mip-production stage; the comparison does not establish full blur fidelity or certify an actual runtime. It supplies numerical coverage where no blur diagnostic previously existed. Public-path errors for all thirty mapped peers are also printed separately in CI.

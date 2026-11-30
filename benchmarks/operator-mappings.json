@@ -257,6 +257,30 @@
             697,
             709
           ]
+        },
+        {
+          "path": "src/webgpu/gaussian-blur.ts",
+          "blob": "fb44236cab90e8b216b7cbb50eb3dffc743906c4",
+          "lines": [
+            45,
+            74
+          ]
+        },
+        {
+          "path": "src/webgpu/gaussian-blur.ts",
+          "blob": "fb44236cab90e8b216b7cbb50eb3dffc743906c4",
+          "lines": [
+            118,
+            123
+          ]
+        },
+        {
+          "path": "src/webgpu/gaussian-blur.ts",
+          "blob": "fb44236cab90e8b216b7cbb50eb3dffc743906c4",
+          "lines": [
+            146,
+            165
+          ]
         }
       ],
       "normalProfile": {
@@ -266,6 +290,17 @@
           709
         ],
         "scope": "rounded rectangle shape-normal helper, unit scale_x and scale_y"
+      },
+      "blurProfile": {
+        "repository": "jeantimex/glass-effect-webgpu",
+        "path": "src/webgpu/gaussian-blur.ts",
+        "blob": "fb44236cab90e8b216b7cbb50eb3dffc743906c4",
+        "lines": [
+          45,
+          74
+        ],
+        "operator": "separable-fractional-gaussian",
+        "scope": "25-tap separable fractional-offset blur; explicit radius, linear sampling; not native mip production or final material"
       }
     },
     {
@@ -723,7 +758,28 @@
       "stage": "optical-field",
       "scope": "Equal corner radii, full smoothing input 1, edge-specific caps; polar Hermite signed normal projection.",
       "normal": false,
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "blurProfile": {
+        "repository": "Glass-HQ/liquid-glass",
+        "path": "packages/liquid-glass/src/render/shaders/frost-blur.frag.glsl",
+        "blob": "ef1f9b97324079da94374f597c25a0e10dfbbfeb",
+        "lines": [
+          13,
+          26
+        ],
+        "operator": "separable-integer-gaussian",
+        "scope": "Frost cell-space separable kernel; explicit sigma/taps, not the native mip producer or final material"
+      },
+      "support": [
+        {
+          "path": "packages/liquid-glass/src/render/shaders/frost-blur.frag.glsl",
+          "blob": "ef1f9b97324079da94374f597c25a0e10dfbbfeb",
+          "lines": [
+            13,
+            26
+          ]
+        }
+      ]
     },
     {
       "repository": "huozhi/vaso",
