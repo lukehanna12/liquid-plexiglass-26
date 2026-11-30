@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { resolve, join, relative, isAbsolute, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import {readFileSync,existsSync} from "node:fs";
 const native=process.env.LP_NATIVE==="1",compact=process.env.LP_DISTRIBUTION==="compact",fixture=process.env.LP_DISTRIBUTION==="fixture";
 const filter=new Set((process.env.LP_RUNTIME_FILTER??"").split(",").filter(Boolean));
 if(native){
@@ -43,6 +44,19 @@ const inlineWorkerPlugin=folder=>({name:"pinned-inline-worker",setup(ctx){
   return {loader:"js",contents:"export default class InlineWorker extends Worker { constructor(options={}){ const url=URL.createObjectURL(new Blob(["+JSON.stringify(source)+"],{type:'text/javascript'})); super(url,options); URL.revokeObjectURL(url); } }",resolveDir:dirname(args.path)};
  });
 }});
+// Compile pinned Vue SFCs in memory; do not run upstream Vite configs.
+const vuePlugin=folder=>({name:"pinned-vue",setup(ctx){
+ ctx.onLoad({filter:/\.vue$/},async args=>{
+  const rel=relative(folder,args.path);
+  if(rel.startsWith("..")||isAbsolute(rel))throw Error("Vue file outside pinned checkout");
+  const {parse,compileScript}=await import("@vue/compiler-sfc");
+  const source=await readFile(args.path,"utf8");
+  const parsed=parse(source,{filename:args.path});
+  if(parsed.errors.length||parsed.descriptor.styles.length)throw Error("Unreviewed Vue SFC features");
+  const code=compileScript(parsed.descriptor,{id:createHash("sha256").update(rel).digest("hex").slice(0,8),inlineTemplate:true,fs:{fileExists:existsSync,readFile:path=>readFileSync(path,"utf8")}});
+  return {contents:code.content,loader:"ts",resolveDir:dirname(args.path)};
+ });
+}});
 const allowed=new Map();
 const server=createServer((req,res)=>{const f=allowed.get(req.url);if(!f){res.writeHead(404);res.end();return;}res.writeHead(200,{"Content-Type":f.type,"Cache-Control":"no-store"});res.end(f.body);});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+server.address().port;
@@ -53,7 +67,7 @@ try{
 browser=await chromium.launch({channel:native?"chrome":"chromium",headless:!native,chromiumSandbox:native,args:native?["--force-color-profile=srgb","--disable-extensions","--disable-background-networking","--disable-sync"]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox","--disable-dev-shm-usage","--force-color-profile=srgb"]});
 report.environment.browserVersion=browser.version();
 const own={repository:"lp26-webgpu",revision:process.env.GITHUB_SHA??git(process.cwd(),"rev-parse","HEAD")};
-for(const candidate of [own,...registry]){const isOwn=candidate===own,a=isOwn?{}:adapters[candidate.repository];if(!a||(!isOwn&&filter.size&&!filter.has(candidate.repository)))continue;const row={repository:candidate.repository,revision:candidate.revision,status:"failed",frames:[]};report.results.push(row);
+for(const candidate of [own,...registry]){const isOwn=candidate===own,a=isOwn?{}:adapters[candidate.repository];if(!a||(!isOwn&&filter.size&&!filter.has(candidate.repository)))continue;const row={repository:candidate.repository,revision:candidate.revision,status:"failed",frames:[],fixtureScope:a.scope??null};report.results.push(row);
 const folder=join(work,candidate.repository.replace("/","__"));await mkdir(folder,{recursive:true});
 try{
 if(!isOwn&&(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(candidate.repository)||!/^[0-9a-f]{40}$/.test(candidate.revision)))throw Error("Invalid registry entry");
@@ -92,7 +106,7 @@ window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
   put("/app.js",built.outputFiles[0].contents,"text/javascript");
   for(const f of await readdir("web"))if(f.endsWith(".wgsl"))put("/"+f,await readFile(join("web",f)),"text/plain");
  }else put("/app.js",ownApp,"text/javascript");tags+='<script type="module" src="/app.js"></script>';
-}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),plugins:[inlineWorkerPlugin(folder)],loader:shaderLoaders,logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
+}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),plugins:[inlineWorkerPlugin(folder),...(a.vue?[vuePlugin(folder)]:[])],loader:shaderLoaders,logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
 else{put("/app.js",(a.module?'import "/module.js";\n':'')+"const lens=document.getElementById('lens');\n"+a.code+"\nwindow.fixtureReady=true;","text/javascript");tags+='<script type="module" src="/app.js"></script>';}
 const out=join(dest,candidate.repository.replace("/","__"));await mkdir(out,{recursive:true});
 for(const c of cases){put("/source.png",await readFile(join(root,c.source)),"image/png");const [l,t,w,h]=c.rect;
@@ -111,6 +125,7 @@ const startup=await page.evaluate(()=>performance.now());
 const adapter=await page.evaluate(()=>window.fixtureGpuAdapter??null);
 if(native&&isOwn&&(!adapter||adapter.vendor!=="apple"||adapter.isFallbackAdapter))throw Error("Apple GPU route unavailable");
 await page.waitForTimeout(1500);
+await page.evaluate(()=>window.freezeFixture?.());
 const bounds=await page.locator("#lens").boundingBox();if(!bounds||[bounds.x-l,bounds.y-t,bounds.width-w,bounds.height-h].some(v=>Math.abs(v)>1))throw Error("Host geometry mismatch");
 const after=await page.screenshot();const delta=change(before,after,c);
 const resources=await page.evaluate(()=>{
