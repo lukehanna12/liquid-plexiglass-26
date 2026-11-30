@@ -457,10 +457,9 @@ impl MipSource {
             };
             let mut out = [0.; 4];
             for (i, channel) in [2, 1, 0, 3].into_iter().enumerate() {
-                let code = (weighted(a, 64 - fraction, channel)?
-                    + weighted(b, fraction, channel)?
-                    + 2048)
-                    / 4096;
+                let code =
+                    (weighted(a, 64 - fraction, channel)? + weighted(b, fraction, channel)? + 2048)
+                        / 4096;
                 out[i] = decode_bgra_half(crate::output_color::half_bits(f64::from(code) / 4080.));
             }
             return Ok(out);

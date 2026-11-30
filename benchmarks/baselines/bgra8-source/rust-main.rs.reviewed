@@ -209,7 +209,10 @@ fn bgra8_sampler_contract() {
     let mut source = None;
     for line in io::stdin().lock().lines() {
         let line = line.unwrap();
-        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|s| s.parse().unwrap())
+            .collect();
         if v.len() == 4 {
             let (mut w, mut h, k) = (v[1] as usize, v[2] as usize, v[3] as u32);
             let mut levels = Vec::new();
