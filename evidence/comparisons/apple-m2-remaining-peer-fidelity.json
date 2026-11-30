@@ -1,0 +1,257 @@
+{
+  "scope": "1x whole-lens RGB code error against two native CARenderer witnesses; not WindowServer, private component equivalence, equivalent workload, or a release gate. Native and browser routes differ; peer default material may differ.",
+  "nativeTarget": "25F80 / Apple M2",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.20.0",
+    "backend": "Chrome Apple M2 hardware",
+    "distribution": "fixture-minified",
+    "browserVersion": "158.0.8127.38",
+    "isolatedBrowserPerPeer": true
+  },
+  "referenceReplicateErrors": [
+    {
+      "case": "regular-pill-light-193",
+      "error": {
+        "rgbChannels": 61440,
+        "maeCodes": 0.18330078125,
+        "rmseCodes": 0.4281364049575789,
+        "maxCodeError": 1
+      }
+    },
+    {
+      "case": "regular-pill-light-197",
+      "error": {
+        "rgbChannels": 61440,
+        "maeCodes": 0.03128255208333333,
+        "rmseCodes": 0.1768687425277099,
+        "maxCodeError": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "repository": "lp26-webgpu",
+      "revision": "e61b10e8a518c4e3e67f95d322f0f7f9d4610c9f",
+      "pinned": false,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 21.648160807291667,
+              "rmseCodes": 24.899734810230242,
+              "maxCodeError": 188
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 21.827913411458333,
+              "rmseCodes": 25.058293041031515,
+              "maxCodeError": 188
+            }
+          ],
+          "rmseRange": [
+            24.899734810230242,
+            25.058293041031515
+          ],
+          "outsideExpandedROIFraction": 0
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 22.18876953125,
+              "rmseCodes": 25.422954737877472,
+              "maxCodeError": 183
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 22.160026041666665,
+              "rmseCodes": 25.399865305786236,
+              "maxCodeError": 183
+            }
+          ],
+          "rmseRange": [
+            25.399865305786236,
+            25.422954737877472
+          ],
+          "outsideExpandedROIFraction": 0
+        }
+      ]
+    },
+    {
+      "repository": "jeantimex/glass-effect-webgpu",
+      "revision": "b237df16b1dba5392a6ec1df9f58e99c91be46d5",
+      "pinned": true,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 74.27664388020834,
+              "rmseCodes": 91.11647559937249,
+              "maxCodeError": 253
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 74.13924153645833,
+              "rmseCodes": 90.9852900091376,
+              "maxCodeError": 253
+            }
+          ],
+          "rmseRange": [
+            90.9852900091376,
+            91.11647559937249
+          ],
+          "outsideExpandedROIFraction": 0.008837612880419064,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 76.63038736979166,
+              "rmseCodes": 94.09826830663405,
+              "maxCodeError": 254
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 76.649853515625,
+              "rmseCodes": 94.11425823707917,
+              "maxCodeError": 254
+            }
+          ],
+          "rmseRange": [
+            94.09826830663405,
+            94.11425823707917
+          ],
+          "outsideExpandedROIFraction": 0.010574889444337628,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        }
+      ]
+    },
+    {
+      "repository": "arya3d/liquid-glass-webgpu",
+      "revision": "90cb73931bbaf38bd54b3263cd3fda1daef1869c",
+      "pinned": true,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 74.221142578125,
+              "rmseCodes": 92.0862241191702,
+              "maxCodeError": 252
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 74.08614908854166,
+              "rmseCodes": 91.9560086987647,
+              "maxCodeError": 252
+            }
+          ],
+          "rmseRange": [
+            91.9560086987647,
+            92.0862241191702
+          ],
+          "outsideExpandedROIFraction": 0,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 75.30711263020834,
+              "rmseCodes": 93.27514558124862,
+              "maxCodeError": 250
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 75.32394205729166,
+              "rmseCodes": 93.28916205627243,
+              "maxCodeError": 250
+            }
+          ],
+          "rmseRange": [
+            93.27514558124862,
+            93.28916205627243
+          ],
+          "outsideExpandedROIFraction": 0,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        }
+      ]
+    },
+    {
+      "repository": "robinWongM/liquid-glass",
+      "revision": "c87b06546329bc25f71a019664d728731d44813b",
+      "pinned": true,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 23.150830078125,
+              "rmseCodes": 26.803211714328658,
+              "maxCodeError": 66
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 23.321728515625,
+              "rmseCodes": 26.966190070179394,
+              "maxCodeError": 66
+            }
+          ],
+          "rmseRange": [
+            26.803211714328658,
+            26.966190070179394
+          ],
+          "outsideExpandedROIFraction": 0,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 2.8417317708333334,
+              "rmseCodes": 5.386062380696124,
+              "maxCodeError": 49
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 2.8374674479166666,
+              "rmseCodes": 5.379252799142584,
+              "maxCodeError": 49
+            }
+          ],
+          "rmseRange": [
+            5.379252799142584,
+            5.386062380696124
+          ],
+          "outsideExpandedROIFraction": 0.0005787356005070826,
+          "relativeDiagnostic": "peer lower for both witnesses"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "scope": "All thirty pinned peers captured across separate native hardware and software-browser runs on two diagnostic 1x Regular light scenes, not matched component qualification. Do not pool timing measurements.",
+  "count": 30,
+  "summary": {
+    "lp26-lower-both-scenes": 22,
+    "peer-lower-both-scenes": 7,
+    "mixed-or-overlapping": 1
+  },
+  "peers": {
+    "rdev/liquid-glass-react": {
+      "revision": "ac48eab18d1f7f444ae30002d240cae29c863a21",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "AndrewPrifer/liquid-dom": {
+      "revision": "dd342ab663d718e8b4edf4cd39983b9a873360a7",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "dashersw/liquid-glass-js": {
+      "revision": "78cb6ccb0b9987bb60a88b14ccbd13a9e6e8ab2a",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "shuding/liquid-glass": {
+      "revision": "a2d2e847f793430e3409a52927af815a23f4d372",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "naughtyduk/liquidGL": {
+      "revision": "88f681ab7035fd55b04f63edff1841e32c4199e9",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "iyinchao/liquid-glass-studio": {
+      "revision": "36e8ef2e512886605c488ad760f1899b909b64ee",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "archisvaze/liquid-glass": {
+      "revision": "dd9e4acdbd614fa4335e51da0540f3b5e5811296",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "samasante/liquid-glass": {
+      "revision": "4e7b769e1df7e5a7d3669fef22417fe3d2f79ade",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "ybouane/liquidglass": {
+      "revision": "59af227103795f06421a96e2c7d3dceb081decd2",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "0kzh/glisse": {
+      "revision": "4922c852a6866ee9991d2f8c715bb1cfbe7aa2b9",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "Glass-HQ/liquid-glass": {
+      "revision": "d59b17c113574983017ca468ea8fb88ab4746353",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "amarnath3003/quickLiquid": {
+      "revision": "01822b77bf0d5daf1fbedac0b591154eca43adbb",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "huozhi/vaso": {
+      "revision": "af5ba08fdc23c5d44eae3ed72150a8f9dc229462",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "bilalgursen/liquid-glass": {
+      "revision": "6b3913ff171ad592a4d8c8b8a9d72fb64647c305",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "CruxGarden/plasma-ui": {
+      "revision": "8a93bee4780eba47eefcb5d9725ffe782d8421f6",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "zakisheriff/Liquid-Glass": {
+      "revision": "3d6fd4ee4f76fa12904e3e0650204f0547aceed3",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "WXperia/liquid-glass-vue": {
+      "revision": "650931807a5ae74c6ddf397f3f5191db4f5756a6",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "VII-Cae/hyalite--liquid-glass": {
+      "revision": "b9f27192a7256bf5295bf027b582b86864f9b59d",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "leefanv/liqui-design": {
+      "revision": "27fea1b66069fcb8dcce133486c6fe5f49744db9",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "Oliverrr2424/webgl-apple-liquid-glass": {
+      "revision": "e8030bd0732bc91652e44b85f84e2ed7aa498679",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "martin65536/liquid-glass-webgl": {
+      "revision": "0b90f9fc1cea8c7e59825f9aff1cbb96674b5b80",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "PallavAg/liquid-glass-web-react": {
+      "revision": "8c615458a0496a007a0fd1d3aa7a9716698f8f03",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "tomacco/amazing-glass": {
+      "revision": "3115241891281a5066f14a6ecfaefa9a2b7603fd",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "lucaperullo/simple-liquid-glass": {
+      "revision": "ea84dc99124d87295553040e1b55eaa9fceab2c7",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "shayann07/liquidglass": {
+      "revision": "9effb52bcb9d36e8048666b935f9d4ac46b99b47",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "9und30/glassy-liquid": {
+      "revision": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "peer lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    },
+    "namipsg/liquid-glass-forge": {
+      "revision": "7b65acbf0c3161a84ad0b373ac3ae9e1550b438e",
+      "receipt": "ci-46369133230-offscreen-fidelity.json",
+      "environment": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5",
+        "backend": "Chromium SwiftShader",
+        "distribution": "source",
+        "browserVersion": "141.0.7390.37",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "jeantimex/glass-effect-webgpu": {
+      "revision": "b237df16b1dba5392a6ec1df9f58e99c91be46d5",
+      "receipt": "apple-m2-remaining-peer-fidelity.json",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v24.20.0",
+        "backend": "Chrome Apple M2 hardware",
+        "distribution": "fixture-minified",
+        "browserVersion": "158.0.8127.38",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "arya3d/liquid-glass-webgpu": {
+      "revision": "90cb73931bbaf38bd54b3263cd3fda1daef1869c",
+      "receipt": "apple-m2-remaining-peer-fidelity.json",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v24.20.0",
+        "backend": "Chrome Apple M2 hardware",
+        "distribution": "fixture-minified",
+        "browserVersion": "158.0.8127.38",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "lp26 lower for both witnesses"
+      ]
+    },
+    "robinWongM/liquid-glass": {
+      "revision": "c87b06546329bc25f71a019664d728731d44813b",
+      "receipt": "apple-m2-remaining-peer-fidelity.json",
+      "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v24.20.0",
+        "backend": "Chrome Apple M2 hardware",
+        "distribution": "fixture-minified",
+        "browserVersion": "158.0.8127.38",
+        "isolatedBrowserPerPeer": true
+      },
+      "comparisons": [
+        "lp26 lower for both witnesses",
+        "peer lower for both witnesses"
+      ]
+    }
+  }
+}
