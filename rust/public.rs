@@ -1075,7 +1075,13 @@ impl EffectContainer {
             .collect()
     }
     pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
-        composite_resolved(&self.resolved_groups(interaction)?, scene, p, self.spacing, None)
+        composite_resolved(
+            &self.resolved_groups(interaction)?,
+            scene,
+            p,
+            self.spacing,
+            None,
+        )
     }
     pub fn render(
         &self,
@@ -1263,21 +1269,39 @@ mod extended_public_tests {
     }
     #[test]
     fn public_vector_and_optional_identity() {
-        let a = Effect::new("a", [0., 0., 40., 40.], Glass::CLEAR, PublicShape::Rectangle)
-            .unwrap()
-            .with_vector(square(6.))
-            .unwrap();
+        let a = Effect::new(
+            "a",
+            [0., 0., 40., 40.],
+            Glass::CLEAR,
+            PublicShape::Rectangle,
+        )
+        .unwrap()
+        .with_vector(square(6.))
+        .unwrap();
         let b = a.clone().with_vector(square(10.)).unwrap();
         let (mid, _) = transition_effect(&a, &b, 0.5, Transition::Matched).unwrap();
         let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
-        assert_eq!(mid.sample(&scene, [27., 20.], Interaction::default()).unwrap()[3], 1.);
-        assert_eq!(mid.sample(&scene, [29., 20.], Interaction::default()).unwrap()[3], 0.);
+        assert_eq!(
+            mid.sample(&scene, [27., 20.], Interaction::default())
+                .unwrap()[3],
+            1.
+        );
+        assert_eq!(
+            mid.sample(&scene, [29., 20.], Interaction::default())
+                .unwrap()[3],
+            0.
+        );
         let mut c = EffectContainer::new(0.).unwrap();
         c.add(a.clone().without_identity()).unwrap();
         c.add(a.clone().without_identity()).unwrap();
         assert_eq!(c.groups().len(), 2);
-        assert!(transition_effect(&a.clone().without_identity(), &a, 0.5, Transition::Matched).is_err());
-        assert_eq!(default_glass_shape_size([Some(100.), None]).unwrap(), [100., 10.]);
+        assert!(
+            transition_effect(&a.clone().without_identity(), &a, 0.5, Transition::Matched).is_err()
+        );
+        assert_eq!(
+            default_glass_shape_size([Some(100.), None]).unwrap(),
+            [100., 10.]
+        );
     }
     #[test]
     fn container_namespace_and_deep_rebase() {
@@ -1293,15 +1317,33 @@ mod extended_public_tests {
         c.add(b).unwrap();
         assert_eq!(c.groups().len(), 1);
         let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
-        let view = Viewport { width: 1, height: 1, origin: [20., 15.], density: 1., magnification: 1e6, samples: 2 };
+        let view = Viewport {
+            width: 1,
+            height: 1,
+            origin: [20., 15.],
+            density: 1.,
+            magnification: 1e6,
+            samples: 2,
+        };
         let expected = c.render(&scene, &view, Interaction::default()).unwrap();
         let anchor = [1e14; 2];
         for effect in &mut c.effects {
             effect.rect[0] += anchor[0];
             effect.rect[1] += anchor[1];
         }
-        let shifted = Viewport { origin: [anchor[0] + 20., anchor[1] + 15.], ..view };
-        let actual = c.render_rebased(&scene.with_origin(anchor).unwrap(), &shifted, Interaction::default(), anchor, [0.;2]).unwrap();
+        let shifted = Viewport {
+            origin: [anchor[0] + 20., anchor[1] + 15.],
+            ..view
+        };
+        let actual = c
+            .render_rebased(
+                &scene.with_origin(anchor).unwrap(),
+                &shifted,
+                Interaction::default(),
+                anchor,
+                [0.; 2],
+            )
+            .unwrap();
         assert_eq!(actual, expected);
     }
 }
