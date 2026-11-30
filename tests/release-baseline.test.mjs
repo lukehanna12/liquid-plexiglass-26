@@ -38,11 +38,15 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
    }
    if(change.transform==="extendRust"){
     const e=JSON.parse(await read(change.sparseEvidence));
-    assert.equal(e.sourceBlob,change.gitBlob);assert.equal(e.matrixWords,2145200);assert.equal(e.mismatches,0);
+    assert.equal(e.sourceBlob,change.priorLatticeGitBlob);assert.equal(e.matrixWords,2145200);assert.equal(e.mismatches,0);
     assert.equal(e.referenceSHA256,createHash("sha256").update(await read("benchmarks/native-face-matrix-rust-general.txt")).digest("hex"));
     assert.equal(e.originalNs.length,12);assert.equal(e.sparseNs.length,12);
     assert.ok(e.sparseMedianNs<e.originalMedianNs);
    }
+   const lattice=JSON.parse(await read(change.latticeEvidence));assert.equal(lattice.observations.length,156);
+   const latticeDefaults=await Promise.all(change.latticeDefaultEvidence.map(async p=>JSON.parse(await read(p))));
+   assert.deepEqual(latticeDefaults.map(e=>e.native),[true,false]);
+   for(const e of latticeDefaults){assert.equal(e.float32Words,23232);assert.equal(e.rgba8Bytes,884736);assert.equal(e.mismatchFloats,0);assert.equal(e.mismatchBytes,0);}
    const nativeMatrix=JSON.parse(await read(change.matrixEvidence));
    assert.equal(nativeMatrix.runs.length,4);
    assert.ok(nativeMatrix.runs.every(r=>r.rows.length===30&&r.pending===0&&r.errors.length===0));

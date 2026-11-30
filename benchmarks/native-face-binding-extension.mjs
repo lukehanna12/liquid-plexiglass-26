@@ -22,7 +22,7 @@ export function extendWeb(source){
  const optimized=replace(sparse,sparse.slice(sparse.indexOf(" const fill=premultipliedFill.map"),sparse.indexOf(" for(let i=0;i<3;i++)matrix")),` const fill=premultipliedFill.map(faceF32),scale=faceF32(1-fill[3]);
  const matrix=nativeAffineMatrix(white,black,saturation).map(x=>faceF32(x*scale));
 `);
- return replace(source,"export const TARGET=",'import {nativeAffineMatrix} from "./native-affine.mjs";\nexport {nativeAffineMatrix};\n'+optimized+"\nexport const TARGET=");
+ return replace(source,"export const TARGET=",'import {nativeAffineMatrix} from "./native-affine.mjs";\nexport {nativeAffineMatrix};\n'+optimized+"\n"+readFileSync(new URL("native-lattice-web.txt",import.meta.url),"utf8")+"\nexport const TARGET=");
 }
 export function extendRust(source){
  source=replace(source,"impl Glass {",readFileSync(new URL("native-face-matrix-rust.txt",import.meta.url),"utf8")+"\nimpl Glass {");

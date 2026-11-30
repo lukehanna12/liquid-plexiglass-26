@@ -274,6 +274,352 @@
         }
       ],
       "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    },
+    {
+      "repository": "VII-Cae/hyalite--liquid-glass",
+      "revision": "b9f27192a7256bf5295bf027b582b86864f9b59d",
+      "stage": "container",
+      "reason": "Published per-element SDF lens and SVG displacement library. The watcher owns individual elements and attaches filters independently; it does not merge lens geometry, create a shared optical field, or perform a multi-effect optical group compositor.",
+      "tree": [
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "646ac519ef2111a8c1f9698fa8331115601809be"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4ffbc8d973c5ed87e9d17a19d034b04f08df225e"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a591ea1403ba084bc57ff600db15018267d28e42"
+        },
+        {
+          "path": "README.zh-CN.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ec5af3fcfc1a1a37e55a83e666bfc69377131b5d"
+        },
+        {
+          "path": "demo/card.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c8bf090caf1564b3b72581e1f9410d552b23d4a5"
+        },
+        {
+          "path": "demo/cases.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "fa754cdd9b227df5762041c96347d41806e85a15"
+        },
+        {
+          "path": "demo/edge-lab.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "dc3f483c1bfa51823cde4a7e77b4ad76fd099261"
+        },
+        {
+          "path": "demo/index.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "20c5cb605612ecac1063e1d30013c5f00e15eb4b"
+        },
+        {
+          "path": "demo/legacy/hyalite-0.1.0.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4dcbb7a491f96caaf1635f0737dab350e7dc13b3"
+        },
+        {
+          "path": "demo/legacy/hyalite-0.2.0.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "adfe2172132e0d67350bc3d0c9bfb46f245bbdac"
+        },
+        {
+          "path": "demo/legacy/hyalite-0.3.1.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f7195b5f7908e80e895e9029d732baf2a1dc87ca"
+        },
+        {
+          "path": "demo/mark.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6314425e07be461b000192336fa881b3d999e281"
+        },
+        {
+          "path": "demo/og.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f7b4e1658ede7da00f763af9340d78d186a02e16"
+        },
+        {
+          "path": "demo/run-cases.mjs",
+          "mode": "100755",
+          "type": "blob",
+          "blob": "1ea2284ff25d09296c518874c6709a3d7a38d431"
+        },
+        {
+          "path": "demo/shots/card.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2316e0687628945841f813c7af50b942155bc42a"
+        },
+        {
+          "path": "demo/shots/circle-fix.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "878e5cdd7d33fc83e48e1c30c77b949ccfb4fa41"
+        },
+        {
+          "path": "demo/shots/og-card.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "757fc84c864d48b9522138068d199da4ac946274"
+        },
+        {
+          "path": "hyalite.d.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e383aae524e5c0cd56f47a4d1c88ce6cf435e3e4"
+        },
+        {
+          "path": "hyalite.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1439ea293d422fb3f6612908a12878ce50480270"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "package.json",
+          "anchor": "\"main\": \"hyalite.js\"",
+          "line": 5,
+          "blob": "1439ea293d422fb3f6612908a12878ce50480270"
+        },
+        {
+          "path": "hyalite.js",
+          "anchor": "function buildMap(W, H, radii, o)",
+          "line": 258,
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a"
+        },
+        {
+          "path": "hyalite.js",
+          "anchor": "function attach(el, opts, watcher)",
+          "line": 673,
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a"
+        },
+        {
+          "path": "hyalite.js",
+          "anchor": "container.querySelectorAll(selector).forEach",
+          "line": 750,
+          "blob": "f0159b111a8d2132463480cdc8adb8f4d347603a"
+        },
+        {
+          "path": "hyalite.d.ts",
+          "anchor": "watch(container: Element, selector: string",
+          "line": 51,
+          "blob": "e383aae524e5c0cd56f47a4d1c88ce6cf435e3e4"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    },
+    {
+      "repository": "archisvaze/liquid-glass",
+      "revision": "dd9e4acdbd614fa4335e51da0540f3b5e5811296",
+      "stage": "container",
+      "reason": "Standalone SVG and WebGL demos for a single draggable glass pane. The WebGL route has one center/size pair, and SVG uses a single pane filter. Shared UI and background picker do not merge multiple glass effects.",
+      "tree": [
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8d266ccd9dff58b17389ba8fa302cdedcdcece8b"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "09c947d95f620c740a7bcd22443bbefa32b428f6"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a0c4764b892b4b72191f044904137ad3f4ff26c9"
+        },
+        {
+          "path": "apple-touch-icon.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f2f0a122d614a3ce542e601259bca3c098664760"
+        },
+        {
+          "path": "backgrounds/default.avif",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c6a22b19701d0fa6194854f1eb3c57e262e89ae4"
+        },
+        {
+          "path": "backgrounds/image1.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "77d397c6a070e4bca1599da361e39576b31c9a6a"
+        },
+        {
+          "path": "backgrounds/image2.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c28e8771f2c6b5fd9239fd42a29005ef2c8aa724"
+        },
+        {
+          "path": "backgrounds/image3.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "6a3070bf6bdf24be70ef245873fffcec80a79df6"
+        },
+        {
+          "path": "backgrounds/image4.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c84dcdc6e6ff205990209c952966addd9050037e"
+        },
+        {
+          "path": "backgrounds/thumbs/default.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b536cb2afcfc49d2a855376a63664a91237245a5"
+        },
+        {
+          "path": "backgrounds/thumbs/image1.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f8686041c28847db31949c41a2d67082095e597c"
+        },
+        {
+          "path": "backgrounds/thumbs/image2.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "440f98f41502bcfb38af5ea2616b4843dc0a368c"
+        },
+        {
+          "path": "backgrounds/thumbs/image3.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b8520a5ec121b74a2016775e4b2c495e0c786514"
+        },
+        {
+          "path": "backgrounds/thumbs/image4.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f395aae910567c3bf726652489fd578d3014a28d"
+        },
+        {
+          "path": "bg-picker.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a659915b1f35ff86d74aff1158c979041dd01560"
+        },
+        {
+          "path": "favicon-32.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "433ea209031eaf22792d553203cbf24ccd87a72e"
+        },
+        {
+          "path": "favicon.svg",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "356efa070bd831e8bb4740cc8cf7b92b69d7b530"
+        },
+        {
+          "path": "index.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f22c95b0cab89afd863781691fae35cc6e7b4d91"
+        },
+        {
+          "path": "index.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "b729d7bc69fbfd0df089316c47499f400bc882e2"
+        },
+        {
+          "path": "robots.txt",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "90e100ac4a6d2fe3b398d57c0b8aa6027df6bcaf"
+        },
+        {
+          "path": "sitemap.xml",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ea46eba2bfe5e08d19174f9dbb0429c5e011a227"
+        },
+        {
+          "path": "ui.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "692dc7a71b303ba788784b02e4597f32285242b4"
+        },
+        {
+          "path": "vercel.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c6fc0f6164d52efc2c9b8efe4db75ee67619faac"
+        },
+        {
+          "path": "webgl.html",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "README.md",
+          "anchor": "Two Rendering Engines",
+          "line": 21,
+          "blob": "a0c4764b892b4b72191f044904137ad3f4ff26c9"
+        },
+        {
+          "path": "README.md",
+          "anchor": "Draggable Glass",
+          "line": 43,
+          "blob": "a0c4764b892b4b72191f044904137ad3f4ff26c9"
+        },
+        {
+          "path": "webgl.html",
+          "anchor": "uniform vec2 uGlassCenter;",
+          "line": 215,
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132"
+        },
+        {
+          "path": "webgl.html",
+          "anchor": "uniform vec2 uGlassSize;",
+          "line": 216,
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132"
+        },
+        {
+          "path": "index.html",
+          "anchor": "feDisplacementMap",
+          "line": 386,
+          "blob": "b729d7bc69fbfd0df089316c47499f400bc882e2"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
     }
   ]
 }

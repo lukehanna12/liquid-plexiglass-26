@@ -68,3 +68,13 @@ independent JavaScript implementation. The prior generic Rust matrix
 composition remains an exact regression reference, with 107,260
 deterministic controls and 2,145,200 identical binary32 words. The
 explicit constructor does not infer any adaptive material parameters.
+
+The optional `nativeRegularCapsuleLatticeBinding(level, scheme)` and
+Rust `public::native_regular_capsule_lattice_binding(level, scheme)`
+produce resolved face bindings for the finite native 320x64 static
+untinted Regular capsule with a uniform grayscale lattice backdrop.
+The caller explicitly supplies an integer level 0..32 and appearance.
+Use the returned binding with the existing explicit binding surface
+API. All 66 lattice controls reproduce their native filter-derived
+packed half rows. This is not a general adaptive producer, and the
+default material selection is unchanged.

@@ -78,3 +78,23 @@ pub fn native_face_words(
         })
     }))
 }
+
+/// Bounded settled 320x64 static untinted Regular capsule binding.
+/// Explicit lattice brightness, not automatic native backdrop reduction.
+pub fn native_regular_capsule_lattice_binding(level: u8, scheme: Scheme) -> Result<[[u16; 4]; 3]> {
+    if level > 32 {
+        return Err(Error("expected luminance lattice level 0..32"));
+    }
+    let q = f64::from(level) / 32.;
+    let light = level >= if scheme == Scheme::Dark { 29 } else { 7 };
+    let black = ((q - f64::from(if light { 0.2f32 } else { 0.1f32 })) as f32).clamp(0.1, 0.8);
+    let white = ((q + f64::from(if light { 0.4f32 } else { 0.5f32 })) as f32)
+        .clamp(0.5, if light { 0.97 } else { 0.9 });
+    let alpha = if light {
+        (0.75 - 0.5 * q).clamp(0.25, 0.6)
+    } else {
+        (0.25 + q * 5. / 14.).clamp(0.25, 0.5)
+    } as f32;
+    let rgb = if light { alpha } else { 0. };
+    native_face_words(white, black, 1., [rgb, rgb, rgb, alpha])
+}
