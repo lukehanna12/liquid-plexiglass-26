@@ -568,6 +568,6 @@ export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs
 export {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from "./native-appearance.mjs";
 export {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";
 export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";
-export {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,shellGlassSurface,shellSolidSample,renderShellFrame,shellLayer,shellLayout,shellStroke} from "./shell-layout.mjs";
+export {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,shellGlassSurface,shellSolidSample,renderShellFrame,shellLayer,shellLayout,shellStroke,shellRing} from "./shell-layout.mjs";
 export {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest} from "./shell-notifications.mjs";
 export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mjs";

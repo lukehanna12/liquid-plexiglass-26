@@ -1,13 +1,13 @@
 import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs } from "./index.mjs";
-export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2]}>;
+export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2];ring?:readonly [number,number,number]}>;
 export interface ShellLayout<T=Record<string,unknown>> {readonly kind:string;readonly rect:Rect;readonly layers:readonly ShellLayer[];readonly regions:Readonly<T>}
-export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
+export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;appsControls:Readonly<{leading:"Back";search:"Search";trailing:"More";placeholder:"Applications"}>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
 export function shellLayer(id:string,rect:Rect,radius:number,scheme:Scheme,kind?:"glass"|"solid",color?:Vec4|null,opacity?:number):ShellLayer;
 export function shellLayout<T extends object>(kind:string,rect:Rect,layers:readonly ShellLayer[],regions:T,extra?:Record<string,unknown>):ShellLayout<T>;
 export type WidgetStyle="automatic"|"full-color"|"monochrome";
 export function desktopWidget(options?:{origin?:Vec2;size?:number;scheme?:Scheme;active?:boolean;style?:WidgetStyle;radius?:number}):ShellLayout<{host:Rect;content:Rect}>&Readonly<{active:boolean;style:Exclude<WidgetStyle,"automatic">}>;
 export interface AppsOptions {rect?:Rect;scheme?:Scheme;selectedCategory?:number;categoryWidths?:readonly number[];scroll?:number;scrollFraction?:number;slots?:readonly {rect:Rect;selected:boolean}[];radius?:number}
-export function appsGallery(options?:AppsOptions):ShellLayout<{search:Rect;leading:Rect;trailing:Rect;divider:Rect;categories:Rect;gallery:Rect;tabs:readonly Rect[];scrollTrack:Rect;scrollThumb:Rect}>;
+export function appsGallery(options?:AppsOptions):ShellLayout<{search:Rect;searchButton:Rect;placeholder:Rect;leading:Rect;trailing:Rect;divider:Rect;categories:Rect;gallery:Rect;tabs:readonly Rect[];scrollTrack:Rect;scrollThumb:Rect}>&Readonly<{controls:typeof SHELL_EVIDENCE.appsControls}>;
 export function searchApps<T extends {name:string;category:string}>(items:readonly T[],query?:string,category?:string|null):T[];
 export type DockOrientation="bottom"|"left"|"right";
 export function dockLayout(options?:{origin?:Vec2;orientation?:DockOrientation;tileSize?:number;length?:number;scheme?:Scheme;separatorFractions?:readonly number[];radius?:number}):ShellLayout<{separators:readonly Readonly<{hit:Rect;line:Rect}>[]}>&Readonly<{orientation:DockOrientation;tileSize:number}>;
@@ -39,3 +39,5 @@ export function clockFontSVGPaths(run:ClockRun,origin?:Vec2):readonly string[];
 export function shellStroke(id:string,from:Vec2,to:Vec2,width:number,scheme:Scheme,color:Vec4,opacity?:number):ShellLayer;
 export function notificationDragPose(offset:number,width:number,threshold:number):NotificationPose&Readonly<{dismiss:boolean}>;
 export function notificationHitTest(shell:NotificationLayout,x:number,y:number):"close"|"card"|null;
+
+export function shellRing(id:string,center:Vec2,radius:number,width:number,scheme:Scheme,color:Vec4,opacity?:number):ShellLayer;

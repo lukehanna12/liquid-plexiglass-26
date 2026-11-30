@@ -388,11 +388,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "d597c05f8dcdaa8ef8ff6f238f5d7afd2a0a7c5e",
+      "gitBlob": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged. Optional analytic annulus export; existing core unchanged."
     },
     {
       "path": "web/native-affine.mjs",
@@ -550,7 +550,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },
@@ -564,11 +564,11 @@
     },
     {
       "path": "web/shell-layout.mjs",
-      "gitBlob": "ad4b12730f13b0b187d80933e7aa609eefc70196",
+      "gitBlob": "98efc71a942bf39540642017d18035d19cdffe25",
       "line": 11,
       "anchor": "export const SHELL_EVIDENCE",
       "classification": "mixed",
-      "scope": "Native AX finite widget, Apps and Dock geometry; portable material profiles, point-space reflow, foreground colors, corners, focus and resize; explicit host filter and layer overrides; logical final integration."
+      "scope": "Native AX finite widget, Apps and Dock geometry; portable material profiles, point-space reflow, foreground colors, corners, focus and resize; explicit host filter and layer overrides; logical final integration. Observed Apps control roles and bounds; authored Back, Search and More vector marks, text region and finite shell work budget; not native symbol or material equivalence."
     },
     {
       "path": "web/shell-notifications.mjs",
@@ -588,11 +588,11 @@
     },
     {
       "path": "rust/shell.rs",
-      "gitBlob": "e25f291ac8e000bf2a0d264461898fb683c01b06",
+      "gitBlob": "35ea1588e7a7de74f0e7387a0d08617673e56906",
       "line": 30,
       "anchor": "pub const WIDGET_CONTENT_SIZE",
       "classification": "mixed",
-      "scope": "Independent portable shell geometry, state and final-sample composition. Finite native AX bounds; all unmeasured colors, curves, material and reflow are portable; host resolved optical callback."
+      "scope": "Independent portable shell geometry, state and final-sample composition. Finite native AX bounds; all unmeasured colors, curves, material and reflow are portable; host resolved optical callback. Independent portable Apps control marks, annulus, matching logical composition and finite work budget."
     },
     {
       "path": "rust/clock_font.rs",
@@ -604,11 +604,11 @@
     },
     {
       "path": "types/shell.d.mts",
-      "gitBlob": "f931f20140274fb76d9092789190c62ba5f01eef",
+      "gitBlob": "db4ad72a847955debd9b8d4a9480ea3668f8d5fe",
       "line": 2,
       "anchor": "export type ShellLayer",
       "classification": "host",
-      "scope": "Typed host shell, font and resolved-filter contracts; no native SDK ABI or private shell material selection asserted."
+      "scope": "Typed host shell, font and resolved-filter contracts; no native SDK ABI or private shell material selection asserted. Typed annulus and observed control roles, not private SDK ABI."
     }
   ]
 }

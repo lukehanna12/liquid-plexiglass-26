@@ -6,7 +6,7 @@
     "device": "Apple M2",
     "gpu": "G14G"
   },
-  "testedBaseCommit": "c0e8006f537ba1a53e96a84390dc931d30794389",
+  "testedBaseCommit": "fc94efa1d79317d34f40b81ba7e483801df05011",
   "font": {
     "requests": 7,
     "glyphs": 35,
@@ -18,8 +18,8 @@
       "architecture": "metal-3",
       "isFallbackAdapter": false
     },
-    "cases": 12,
-    "lanes": 192,
+    "cases": 18,
+    "lanes": 288,
     "maxError": 5.960464477539063e-08
   },
   "portableParity": {
@@ -27,17 +27,17 @@
   },
   "scope": "Fresh target-native CoreText and Apple hardware WebGPU tests on the supplemental source overlay. No native shell framebuffer or material/timing equivalence inferred.",
   "sourceOverlay": {
-    "web/index.mjs": "d597c05f8dcdaa8ef8ff6f238f5d7afd2a0a7c5e",
+    "web/index.mjs": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2",
     "rust/lib.rs": "35dcea75075fcdb8b5893b234dc450a9e9087d57",
     "types/index.d.mts": "afad4a351587c5ab1cd4d121edbf947a34f98858",
-    "web/shell-layout.mjs": "ad4b12730f13b0b187d80933e7aa609eefc70196",
+    "web/shell-layout.mjs": "98efc71a942bf39540642017d18035d19cdffe25",
     "web/shell-notifications.mjs": "0846bca91d04522e482a54ad08806e4f22d61510",
     "web/clock-font.mjs": "9685ddc99d830564b8133a5ea5abea42efef06d9",
-    "rust/shell.rs": "e25f291ac8e000bf2a0d264461898fb683c01b06",
+    "rust/shell.rs": "35ea1588e7a7de74f0e7387a0d08617673e56906",
     "rust/clock_font.rs": "85ff1e56077a9509ae24d494121b91280147b076",
-    "types/shell.d.mts": "f931f20140274fb76d9092789190c62ba5f01eef",
+    "types/shell.d.mts": "db4ad72a847955debd9b8d4a9480ea3668f8d5fe",
     "docs/native/clock-font.swift": "4559b545b60873dc16d18e0a9495f97a73e0a500",
-    "scripts/shell-gpu-check.mjs": "72c5e0faf42a714a17647d87d70e421906f048e9",
+    "scripts/shell-gpu-check.mjs": "0d37f5f87a6a41b3ba77a0fd32da7c50af7b94a4",
     "native/verify-shell-font.mjs": "2f7415c1b9b9afc6d67de974a7dc76affd1ceef0"
   }
 }

@@ -23,6 +23,12 @@ fn flatten(layers: &[Layer]) -> Vec<f64> {
         } else {
             r.extend([0.; 5]);
         }
+        if let Some(ring) = l.ring {
+            r.push(1.);
+            r.extend(ring);
+        } else {
+            r.extend([0.; 4]);
+        }
     }
     r
 }
@@ -138,6 +144,8 @@ fn independent_rust_shell_layout_and_frame_parity() {
                 let mut r = Vec::from(q.rect);
                 for v in [
                     q.search,
+                    q.search_button,
+                    q.placeholder,
                     q.leading,
                     q.trailing,
                     q.divider,
@@ -301,6 +309,8 @@ fn observed_geometry_and_native_event_boundaries() {
     let a = apps_gallery(&AppsOptions::default()).unwrap();
     assert_eq!(a.rect, [0., 0., 844., 577.]);
     assert_eq!(a.search, [59., 11., 729., 34.]);
+    assert_eq!(a.search_button, [61., 17., 25., 22.]);
+    assert_eq!(a.controls, ["Back", "Search", "More", "Applications"]);
     assert_eq!(a.scroll_thumb, [835., 105., 6., 72.5]);
     let d = dock_layout(
         [0., 0.],

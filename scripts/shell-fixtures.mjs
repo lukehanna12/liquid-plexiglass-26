@@ -1,7 +1,7 @@
 import {desktopWidget,appsGallery,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationPose,applyNotificationPose,notificationDragPose,clockFontPaths,renderShellFrame,ContinuousScene} from "../web/index.mjs";
 import {pathToFileURL} from "node:url";
 const schemes=["light","dark"],orientations=["bottom","left","right"];
-const flatten=layers=>[layers.length,...layers.flatMap(l=>[...l.rect,l.radius,l.opacity,Number(l.kind==="solid"),...(l.color??[0,0,0,0]),Number(Boolean(l.segment)),...(l.segment?.flat()??[0,0,0,0])])];
+const flatten=layers=>[layers.length,...layers.flatMap(l=>[...l.rect,l.radius,l.opacity,Number(l.kind==="solid"),...(l.color??[0,0,0,0]),Number(Boolean(l.segment)),...(l.segment?.flat()??[0,0,0,0]),Number(Boolean(l.ring)),...(l.ring??[0,0,0])])];
 const pose=p=>[...p.translation,...p.scale,p.opacity];
 const makeState=(phase,hover,expanded,reason)=>{
  let s=notificationState("banner",3);if(phase===0)return s;s=advanceNotification(s,"show");if(phase===1)return s;
@@ -21,7 +21,7 @@ export async function shellFixtureRows(){
  }
  for(let s=0;s<2;s++)for(const [w,h] of [[844,577],[1000,700]])for(const scroll of [0,.45,1]){
   const q=appsGallery({rect:[10,20,w,h],scheme:schemes[s],selectedCategory:1,scroll,slots:[{rect:[50,130,70,70],selected:true}]});
-  add("apps",[s,w,h,scroll],[...q.rect,...q.regions.search,...q.regions.leading,...q.regions.trailing,...q.regions.divider,...q.regions.categories,...q.regions.gallery,...q.regions.scrollTrack,...q.regions.scrollThumb,...q.regions.tabs.flat(),...flatten(q.layers)]);
+  add("apps",[s,w,h,scroll],[...q.rect,...q.regions.search,...q.regions.searchButton,...q.regions.placeholder,...q.regions.leading,...q.regions.trailing,...q.regions.divider,...q.regions.categories,...q.regions.gallery,...q.regions.scrollTrack,...q.regions.scrollThumb,...q.regions.tabs.flat(),...flatten(q.layers)]);
  }
  for(let s=0;s<2;s++)for(const [phase,hover,expanded,reason] of [[0,0,0,0],[1,0,0,0],[2,1,0,0],[2,1,1,0],[3,0,0,0],[3,0,1,2],[3,0,0,1],[3,0,0,3],[4,0,0,0]]){
   const state=makeState(phase,hover,expanded,reason),q=notificationLayout(state,{scheme:schemes[s]});

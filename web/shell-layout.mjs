@@ -11,7 +11,8 @@ const rgba=(scheme,light,dark)=>scheme==="light"?light:dark;
 export const SHELL_EVIDENCE=freeze({
  target:"macOS 26.5.1 / 25F80 / Apple M2",
  widget:{contentSize:164,hostSize:180,inset:8},
- apps:{size:[844,577],search:[59,11,729,34],leading:[15,10.5,34,34],trailing:[800,10.5,27,34],divider:[20,56,804,1],categoryRegion:[20,67,804,24],gallery:[0,102,844,475],scrollThumb:[835,105,6,72.5]},
+ apps:{size:[844,577],search:[59,11,729,34],searchButton:[61,17,25,22],leading:[15,10.5,34,34],trailing:[800,10.5,27,34],divider:[20,56,804,1],categoryRegion:[20,67,804,24],gallery:[0,102,844,475],scrollThumb:[835,105,6,72.5]},
+ appsControls:{leading:"Back",search:"Search",trailing:"More",placeholder:"Applications"},
  dock:{tileSize:46,thickness:59,separatorHitWidth:21},
  notification:{width:344,height:57,top:50,right:16},
  scope:"AX bounds and system-font identity are observed; shell material, geometry outside observed bounds, interaction timing and layout policies are portable unless explicit native resolved state is supplied."
@@ -35,9 +36,17 @@ export function appsGallery({rect=[0,0,844,577],scheme="dark",selectedCategory=0
  if(!rectOK(rect)||rect[2]<190||rect[3]<130||!schemeOK(scheme)||!Number.isInteger(selectedCategory)||selectedCategory<0||!Array.isArray(categoryWidths)||categoryWidths.length>100||!categoryWidths.every(positive)||!unit(scroll)||!positive(scrollFraction)||scrollFraction>1||!Array.isArray(slots)||slots.length>512)throw RangeError("Invalid Apps gallery");
  const [x,y,w,h]=rect,fg=rgba(scheme,[0,0,0,.09],[1,1,1,.12]),selected=rgba(scheme,[0,0,0,.12],[1,1,1,.18]);
  // Reference uses measured AX point offsets. Resize/reflow policy is portable.
- const search=frame(rect,[59,11,w-115,34]),leading=frame(rect,[15,10.5,34,34]),trailing=frame(rect,[w-44,10.5,27,34]),divider=frame(rect,[20,56,w-40,1]),categories=frame(rect,[20,67,w-40,24]),gallery=frame(rect,[0,102,w,h-102]);
+ const search=frame(rect,[59,11,w-115,34]),searchButton=frame(rect,[61,17,25,22]),leading=frame(rect,[15,10.5,34,34]),trailing=frame(rect,[w-44,10.5,27,34]),divider=frame(rect,[20,56,w-40,1]),categories=frame(rect,[20,67,w-40,24]),gallery=frame(rect,[0,102,w,h-102]);
  const track=frame(rect,[w-18,101,19,h-100]),trackHeight=track[3]-8,thumbH=Math.min(trackHeight,Math.max(6,trackHeight*scrollFraction)),thumb=[rect[0]+w-9,track[1]+4+(trackHeight-thumbH)*scroll,6,thumbH];
  const layers=[layer("apps-panel",rect,radius,scheme),layer("apps-search",search,17,scheme,"solid",fg),layer("apps-leading",leading,17,scheme,"solid",fg),layer("apps-trailing",trailing,13.5,scheme,"solid",fg),layer("apps-divider",divider,.5,scheme,"solid",fg)];
+ // The native AX control roles and search button bounds are observed. Glyph
+ // construction is a portable analytic counterpart, not a native symbol trace.
+ const mark=rgba(scheme,[0,0,0,.72],[1,1,1,.84]),bc=[leading[0]+17,leading[1]+17],sc=[searchButton[0]+11,searchButton[1]+10],mc=[trailing[0]+13.5,trailing[1]+17];
+ layers.push(shellStroke("apps-back-upper",[bc[0]+2,bc[1]-5],[bc[0]-3,bc[1]],1.8,scheme,mark),
+  shellStroke("apps-back-lower",[bc[0]-3,bc[1]],[bc[0]+2,bc[1]+5],1.8,scheme,mark),
+  shellRing("apps-search-ring",sc,5,1.6,scheme,mark),
+  shellStroke("apps-search-handle",[sc[0]+3.6,sc[1]+3.6],[sc[0]+7,sc[1]+7],1.6,scheme,mark));
+ for(let i=-1;i<=1;i++)layers.push(layer("apps-more-"+(i+1),[mc[0]+i*5-1.35,mc[1]-1.35,2.7,2.7],1.35,scheme,"solid",mark));
  let cursor=categories[0];const tabs=[];
  for(let i=0;i<categoryWidths.length;i++){
   const width=Math.min(categoryWidths[i],categories[0]+categories[2]-cursor);
@@ -50,7 +59,7 @@ export function appsGallery({rect=[0,0,844,577],scheme="dark",selectedCategory=0
   if(slot.selected&&r[0]>=gallery[0]&&r[1]>=gallery[1]&&r[0]+r[2]<=gallery[0]+gallery[2]&&r[1]+r[3]<=gallery[1]+gallery[3])layers.push(layer("apps-slot-"+i,r,Math.min(12,r[2]/2,r[3]/2),scheme,"solid",selected));
  }
  if(scrollFraction<1)layers.push(layer("apps-scroll-thumb",thumb,Math.min(3,thumbH/2),scheme,"solid",rgba(scheme,[0,0,0,.28],[1,1,1,.28])));
- return layout("apps",rect,layers,{search,leading,trailing,divider,categories,gallery,tabs,scrollTrack:track,scrollThumb:thumb});
+ return layout("apps",rect,layers,{search,searchButton,leading,trailing,divider,categories,gallery,tabs,scrollTrack:track,scrollThumb:thumb,placeholder:frame(rect,[90,11,w-146,34])},{controls:SHELL_EVIDENCE.appsControls});
 }
 // Portable deterministic search of the host catalog; no Spotlight private index or ranking.
 export function searchApps(items,query="",category=null){
@@ -87,6 +96,12 @@ export function shellStroke(id,from,to,width,scheme,color,opacity=1){
  const r=width/2,rect=[Math.min(from[0],to[0])-r,Math.min(from[1],to[1])-r,Math.abs(from[0]-to[0])+width,Math.abs(from[1]-to[1])+width];
  return freeze({...layer(id,rect,r,scheme,"solid",color,opacity),segment:[[...from],[...to]]});
 }
+// Exact analytic annulus in logical points; no polygon or sampled icon atlas.
+export function shellRing(id,center,radius,width,scheme,color,opacity=1){
+ if(!finite(center,2)||!positive(radius)||!positive(width)||width>=2*radius)throw RangeError("Invalid ring");
+ const outer=radius+width/2,rect=[center[0]-outer,center[1]-outer,2*outer,2*outer];
+ return freeze({...layer(id,rect,width/2,scheme,"solid",color,opacity),ring:[...center,radius]});
+}
 export function shellGlassSurface(l,options={}){
  if(l?.kind!=="glass")throw TypeError("Glass layer required");
  const g=options.glass??Glass.regular.appearance(l.scheme);
@@ -101,6 +116,7 @@ export function shellSolidSample(l,x,y){
   const [a,b]=l.segment,dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy,t=n===0?0:Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/n));
   distance=Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)-l.radius;
  }
+ if(l.ring)distance=Math.abs(Math.hypot(x-l.ring[0],y-l.ring[1])-l.ring[2])-l.radius;
  const alpha=distance<=0?l.color[3]*l.opacity:0;return [l.color[0]*alpha,l.color[1]*alpha,l.color[2]*alpha,alpha];
 }
 // Composes layers at individual final logical samples, before integration.
@@ -109,7 +125,7 @@ export function shellSolidSample(l,x,y){
 export async function renderShellFrame(shell,scene,viewport,{backend="auto",resolved={},surfaces={}}={}){
  if(!shell||!Array.isArray(shell.layers)||shell.layers.length>512||!["cpu","gpu","auto"].includes(backend))throw RangeError("Invalid shell frame");
  const v=validateViewport(viewport),{width,height,origin,rate,samples}=v;
- if(width*height*samples*samples*Math.max(1,shell.layers.length)>16_777_216)throw RangeError("Shell sample budget exceeded");
+ if(width*height*samples*samples>16_777_216||width*height*samples*samples*Math.max(1,shell.layers.length)>134_217_728)throw RangeError("Shell sample budget exceeded");
  const output=new Float32Array(width*height*4),count=samples*samples;
  for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
   const ox=origin[0]+((sx+.5)/samples-.5)/rate,oy=origin[1]+((sy+.5)/samples-.5)/rate,view={width,height,origin:[ox,oy],density:v.density,magnification:v.magnification,samples:1};

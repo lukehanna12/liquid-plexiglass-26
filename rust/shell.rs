@@ -48,6 +48,7 @@ pub struct Layer {
     pub kind: LayerKind,
     pub opacity: f64,
     pub segment: Option<[Vec2; 2]>,
+    pub ring: Option<[f64; 3]>,
 }
 impl Layer {
     pub fn new(
@@ -77,6 +78,7 @@ impl Layer {
             kind,
             opacity,
             segment: None,
+            ring: None,
         })
     }
     pub fn stroke(
@@ -100,6 +102,31 @@ impl Layer {
         ];
         let mut layer = Self::new(id, rect, r, scheme, LayerKind::Solid(color), opacity)?;
         layer.segment = Some([from, to]);
+        Ok(layer)
+    }
+    pub fn ring(
+        id: impl Into<String>,
+        center: Vec2,
+        radius: f64,
+        width: f64,
+        scheme: Scheme,
+        color: Color,
+        opacity: f64,
+    ) -> Result<Self> {
+        if !finite(&center) || !positive(radius) || !positive(width) || width >= 2. * radius {
+            return Err(Error("invalid ring"));
+        }
+        let outer = radius + width / 2.;
+        let rect = [center[0] - outer, center[1] - outer, 2. * outer, 2. * outer];
+        let mut layer = Self::new(
+            id,
+            rect,
+            width / 2.,
+            scheme,
+            LayerKind::Solid(color),
+            opacity,
+        )?;
+        layer.ring = Some([center[0], center[1], radius]);
         Ok(layer)
     }
     pub fn glass_effect(&self) -> Result<Effect> {
@@ -135,6 +162,11 @@ impl Layer {
                 (((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / n).clamp(0., 1.)
             };
             (p[0] - a[0] - t * dx).hypot(p[1] - a[1] - t * dy) - self.radius
+        } else {
+            d
+        };
+        let d = if let Some([x, y, r]) = self.ring {
+            ((p[0] - x).hypot(p[1] - y) - r).abs() - self.radius
         } else {
             d
         };
@@ -217,6 +249,9 @@ pub struct AppSlot {
 pub struct AppsLayout {
     pub rect: Rect,
     pub search: Rect,
+    pub search_button: Rect,
+    pub placeholder: Rect,
+    pub controls: [&'static str; 4],
     pub leading: Rect,
     pub trailing: Rect,
     pub divider: Rect,
@@ -271,6 +306,7 @@ pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
     let fg = tone(s, [0., 0., 0., 0.09], [1., 1., 1., 0.12]);
     let selected = tone(s, [0., 0., 0., 0.12], [1., 1., 1., 0.18]);
     let search = frame(rect, [59., 11., w - 115., 34.]);
+    let search_button = frame(rect, [61., 17., 25., 22.]);
     let leading = frame(rect, [15., 10.5, 34., 34.]);
     let trailing = frame(rect, [w - 44., 10.5, 27., 34.]);
     let divider = frame(rect, [20., 56., w - 40., 1.]);
@@ -292,6 +328,48 @@ pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
         solid("apps-trailing", trailing, 13.5, s, fg)?,
         solid("apps-divider", divider, 0.5, s, fg)?,
     ];
+    // AX roles and button bounds are observed. The glyphs are portable vector counterparts.
+    let mark = tone(s, [0., 0., 0., 0.72], [1., 1., 1., 0.84]);
+    let bc = [leading[0] + 17., leading[1] + 17.];
+    let sc = [search_button[0] + 11., search_button[1] + 10.];
+    let mc = [trailing[0] + 13.5, trailing[1] + 17.];
+    layers.push(Layer::stroke(
+        "apps-back-upper",
+        [bc[0] + 2., bc[1] - 5.],
+        [bc[0] - 3., bc[1]],
+        1.8,
+        s,
+        mark,
+        1.,
+    )?);
+    layers.push(Layer::stroke(
+        "apps-back-lower",
+        [bc[0] - 3., bc[1]],
+        [bc[0] + 2., bc[1] + 5.],
+        1.8,
+        s,
+        mark,
+        1.,
+    )?);
+    layers.push(Layer::ring("apps-search-ring", sc, 5., 1.6, s, mark, 1.)?);
+    layers.push(Layer::stroke(
+        "apps-search-handle",
+        [sc[0] + 3.6, sc[1] + 3.6],
+        [sc[0] + 7., sc[1] + 7.],
+        1.6,
+        s,
+        mark,
+        1.,
+    )?);
+    for i in -1..=1 {
+        layers.push(solid(
+            format!("apps-more-{}", i + 1),
+            [mc[0] + f64::from(i) * 5. - 1.35, mc[1] - 1.35, 2.7, 2.7],
+            1.35,
+            s,
+            mark,
+        )?);
+    }
     let mut cursor = categories[0];
     let mut tabs = vec![];
     for (i, v) in o.category_widths.iter().enumerate() {
@@ -344,6 +422,9 @@ pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
     Ok(AppsLayout {
         rect,
         search,
+        search_button,
+        placeholder: frame(rect, [90., 11., w - 146., 34.]),
+        controls: ["Back", "Search", "More", "Applications"],
         leading,
         trailing,
         divider,
@@ -886,9 +967,10 @@ pub fn render_layers_with(
         || !positive(view.magnification)
         || !positive(rate)
         || !finite(&view.origin)
+        || n.checked_mul(count).is_none_or(|n| n > 16_777_216)
         || n.checked_mul(count)
             .and_then(|n| n.checked_mul(layers.len().max(1)))
-            .is_none_or(|n| n > 16_777_216)
+            .is_none_or(|n| n > 134_217_728)
     {
         return Err(Error("invalid shell frame"));
     }

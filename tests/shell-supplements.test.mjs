@@ -10,6 +10,7 @@ test("shell observations remain tied to the finite owned target geometry",()=>{
  assert.equal(receipt.target.build,"25F80");
  assert.deepEqual(SHELL_EVIDENCE.widget,receipt.widget);
  assert.deepEqual(SHELL_EVIDENCE.apps,receipt.apps);
+ assert.deepEqual(SHELL_EVIDENCE.appsControls,receipt.appsControls);
  assert.deepEqual(SHELL_EVIDENCE.dock,receipt.dock);
  assert.deepEqual(SHELL_EVIDENCE.notification,receipt.notification);
  assert.equal(receipt.font.samples.find(x=>x.size===63).opticalSize,63);
@@ -33,6 +34,9 @@ test("Apps measured layout, logical reflow, scroll, empty slots and stable host 
  const a=appsGallery();
  for(const [name,expected] of Object.entries({search:SHELL_EVIDENCE.apps.search,leading:SHELL_EVIDENCE.apps.leading,trailing:SHELL_EVIDENCE.apps.trailing,divider:SHELL_EVIDENCE.apps.divider,categories:SHELL_EVIDENCE.apps.categoryRegion,gallery:SHELL_EVIDENCE.apps.gallery,scrollThumb:SHELL_EVIDENCE.apps.scrollThumb}))eq(a.regions[name],expected);
  assert.deepEqual(a.regions.tabs,[[20,67,98.5,24],[126.5,67,57.5,24],[192,67,67.5,24]]);
+ assert.deepEqual(a.regions.searchButton,[61,17,25,22]);assert.equal(a.controls.placeholder,"Applications");
+ assert.equal(a.layers.filter(l=>l.id.startsWith("apps-more-")).length,3);
+ const ring=a.layers.find(l=>l.id==="apps-search-ring");assert.equal(shellSolidSample(ring,ring.ring[0],ring.ring[1])[3],0);assert.ok(shellSolidSample(ring,ring.ring[0]+ring.ring[2],ring.ring[1])[3]>0);
  const b=appsGallery({rect:[10,20,1000,700],scroll:1,slots:[{rect:[50,130,70,70],selected:true}]});
  assert.ok(b.layers.some(l=>l.id==="apps-slot-0"));assert.ok(!b.layers.some(l=>l.id.includes("artwork")));
  assert.ok(b.regions.scrollThumb[1]>a.regions.scrollThumb[1]);assert.equal(b.regions.search[2],885);
@@ -106,7 +110,7 @@ test("shell parity fixture is deterministic and Oracle clock bytes remain pinned
 
 test("target hardware receipt is bound to the tested supplemental source overlay",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/apple-m2.json",import.meta.url)));
- assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,12);
+ assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,18);
  assert.equal(receipt.webgpu.adapter.vendor,"apple");assert.equal(receipt.webgpu.adapter.isFallbackAdapter,false);
  assert.equal(receipt.portableParity.cases,151);
  for(const [path,sha] of Object.entries(receipt.sourceOverlay)){
