@@ -31,3 +31,14 @@ background changes and the adaptive feedback delivery were not
 independently verified. Fresh-host measurements remain evidence of
 adaptive behavior; the retained-host result is a negative control, not
 a universal static law.
+
+Fresh model/presentation-layer probes on the exact target reproduce
+the discrete text and press-overlay endpoints in all 208 observations
+across four paired event/no-event Regular button processes. Both
+matrix layers report no animation keys at the sampled times. First
+post-delivery inspections already show the new endpoint; this is not
+a proof of instantaneous native transition or a display timing law.
+The unmodified strict verifier also passes all seven cases and 36
+observations on this retest. Prior intermittent face scalar changes
+remain valid negative evidence; they are not waived. See
+evidence/qualification/button-presentation for the full receipt.
