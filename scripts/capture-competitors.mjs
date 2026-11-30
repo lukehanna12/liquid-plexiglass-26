@@ -48,11 +48,15 @@ const raw=document.createElement("canvas");raw.width=w;raw.height=h;
 const cx=raw.getContext("2d");cx.drawImage(img,0,0);
 const decode=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
 const scene=new ContinuousScene(w,h,Float32Array.from(cx.getImageData(0,0,w,h).data,(v,i)=>i%4===3?v/255:decode(v)));
-const canvas=document.createElement("canvas");canvas.width=w*d;canvas.height=h*d;canvas.style.cssText="position:absolute;left:"+(-r.x)+"px;top:"+(-r.y)+"px;width:"+w+"px;height:"+h+"px;pointer-events:none";lens.append(canvas);
-const renderer=await createCanvasRenderer(canvas,scene);
+const canvas=document.createElement("canvas");canvas.width=r.width*d;canvas.height=r.height*d;canvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none";lens.append(canvas);
+const renderer=await createCanvasRenderer(canvas,scene,{offscreen:true});
 const surface=glassEffect({id:"pilot",rect:[r.x,r.y,r.width,r.height],shape:"capsule",glass:Glass.regular.appearance("light")});
-const draw=async()=>{const t=performance.now();renderer.draw(surface,{density:d,samples:2});await renderer.idle();return performance.now()-t;};
-await draw();window.fixtureReady=true;
+const draw=async()=>{const t=performance.now();renderer.draw(surface,{origin:[r.x,r.y],density:d,samples:2});await renderer.idle();return performance.now()-t;};
+await draw();
+const pixels=await renderer.readPixels(),straight=new Uint8ClampedArray(pixels);
+for(let i=0;i<straight.length;i+=4){const a=straight[i+3];if(a>0&&a<255)for(let k=0;k<3;k++)straight[i+k]=Math.round(straight[i+k]*255/a);}
+canvas.getContext("2d").putImageData(new ImageData(straight,canvas.width,canvas.height),0,0);
+window.fixtureReady=true;
 window.measureOwnDraws=async()=>{const values=[];for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,route:renderer.lastRoute,scope:"queue completion after draw; LP26 only"};};
 window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
 `,"text/javascript");tags+='<script type="module" src="/app.js"></script>';
@@ -67,22 +71,33 @@ try{
 await page.route("**/*",route=>{const u=route.request().url();return u.startsWith(origin+"/")||u.startsWith("data:")||u.startsWith("blob:")?route.continue():route.abort();});
 page.on("pageerror",e=>errors.push(String(e).slice(0,500)));
 await page.goto(origin+"/baseline");await page.locator("#source").evaluate(el=>el.decode());const before=await page.screenshot();
-await page.goto(origin+"/fixture");await page.waitForFunction(()=>window.fixtureReady===true,{},{timeout:15000});await page.locator("#source").evaluate(el=>el.decode());
+await page.goto(origin+"/fixture");
+try{await page.waitForFunction(()=>window.fixtureReady===true,{},{timeout:isOwn?45000:15000});}catch(e){throw Error([String(e),...errors].join("; "));}
+await page.locator("#source").evaluate(el=>el.decode());
 const startup=await page.evaluate(()=>performance.now());
 await page.waitForTimeout(1500);
 const bounds=await page.locator("#lens").boundingBox();if(!bounds||[bounds.x-l,bounds.y-t,bounds.width-w,bounds.height-h].some(v=>Math.abs(v)>1))throw Error("Host geometry mismatch");
 const after=await page.screenshot();const delta=change(before,after,c);
-const resources=await page.evaluate(()=>performance.getEntriesByType("resource").filter(e=>/\.(?:m?js|css|wgsl)$/.test(new URL(e.name).pathname)).map(e=>({path:new URL(e.name).pathname,encodedBodyBytes:e.encodedBodySize})));
+const resources=await page.evaluate(()=>{
+ const out=new Map();
+ for(const e of performance.getEntriesByType("resource")){
+  let url;try{url=new URL(e.name,location.href);}catch{continue;}
+  if(url.origin!==location.origin||![".js",".mjs",".css",".wgsl"].some(s=>url.pathname.endsWith(s)))continue;
+  out.set(url.pathname,{path:url.pathname,encodedBodyBytes:e.encodedBodySize});
+ }
+ return [...out.values()];
+});
 const runtime={adapterReadyObservedMs:startup,encodedRuntimeResourceBytes:resources.reduce((sum,r)=>sum+r.encodedBodyBytes,0),resources,completedDraw:isOwn?await page.evaluate(()=>window.measureOwnDraws()):null};if(errors.length||delta.changedPixelFraction<0.005)throw Error(errors.join("; ")||"No observable lens effect");
 const filename=c.case+".png";await writeFile(join(out,filename),after);row.frames.push({case:c.case,file:candidate.repository.replace("/","__")+"/"+filename,sha256:createHash("sha256").update(after).digest("hex"),sourceSha256:c.source_sha256,bounds,runtime,...delta});
 }finally{await page.close();}
 }
 row.status=row.frames.length===cases.length?"captured":"partial";
 }catch(e){row.error=String(e).slice(0,1500);if(row.frames.length)row.status="partial";}
-console.log(JSON.stringify({repository:row.repository,status:row.status,frames:row.frames.length,error:row.error}));
+console.log(JSON.stringify({repository:row.repository,status:row.status,frames:row.frames.length,error:row.error,metrics:row.frames.map(f=>({case:f.case,startup:f.runtime.adapterReadyObservedMs,bytes:f.runtime.encodedRuntimeResourceBytes,completedDraw:f.runtime.completedDraw}))}));
 await writeFile(join(dest,"report.json"),JSON.stringify(report,null,2)+"\n");
 }
 }finally{await browser?.close();await new Promise(r=>server.close(r));await rm(work,{recursive:true,force:true});}
 report.pinnedCohort=pinned.map(p=>({repository:p.repository,revision:p.revision,runtimeStatus:report.results.find(r=>r.repository===p.repository&&r.revision===p.revision)?.status??"unmapped-runtime",nativeFidelity:"unqualified",renderSpeed:"unqualified",startupLatency:"exploratory or unavailable",storageSize:"exploratory or unavailable"}));
 await writeFile(join(dest,"report.json"),JSON.stringify(report,null,2)+"\n");
+if(report.results.find(r=>r.repository==="lp26-webgpu")?.status!=="captured")process.exitCode=1;
 console.log(JSON.stringify({adapters:report.results.length,captured:report.results.filter(r=>r.status==="captured").length,frames:report.results.reduce((n,r)=>n+r.frames.length,0)}));
