@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, writeFile, copyFile, rm, readdir } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { resolve, join } from "node:path";
+import { resolve, join, relative, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
 const root=resolve("benchmark-output/capture"), dest=join(root,"exploratory");
 const registry=JSON.parse(await readFile("benchmarks/competitors.json","utf8")).competitors;
@@ -19,17 +19,18 @@ const env={...process.env,GIT_CONFIG_GLOBAL:"/dev/null",GIT_CONFIG_NOSYSTEM:"1",
 delete env.GITHUB_TOKEN;delete env.GH_TOKEN;
 function git(dir,...args){const p=spawnSync("git",["-c","core.hooksPath=/dev/null","-c","protocol.file.allow=never",...args],{cwd:dir,env,encoding:"utf8",timeout:45000,maxBuffer:1024*1024});if(p.status!==0)throw Error(p.stderr?.slice(-800)||"git failed");return p.stdout.trim();}
 const pinned=JSON.parse(await readFile("benchmarks/operator-mappings.json","utf8")).mappings;
-const report={kind:"exploratory default-API browser captures and resource timings; NOT native fidelity rankings",density,cases:cases.map(c=>c.case),environment:{platform:process.platform,arch:process.arch,node:process.version,backend:"Chromium SwiftShader"},metricScope:{startup:"Navigation start to adapter-defined fixtureReady; actual first paint and equivalent readiness not independently established",storage:"Encoded body bytes of locally requested executable and stylesheet resources, excluding scene source and fixture HTML; not package or installed storage",renderSpeed:"LP26 completed GPU draw only; competitors without explicit completion hook are unresolved"},results:[]};
+const report={kind:"exploratory default-API browser captures and resource timings; NOT native fidelity rankings",density,cases:cases.map(c=>c.case),environment:{platform:process.platform,arch:process.arch,node:process.version,backend:"Chromium SwiftShader"},metricScope:{startup:"Navigation start to adapter-defined fixtureReady; actual first paint and equivalent readiness not independently established",storage:"Encoded body bytes of locally requested executable and stylesheet resources, excluding scene source and fixture HTML; not package or installed storage",renderSpeed:"Completed GPU draw via queue or explicit gl.finish, forced redraw; software backends and logical lens controls only; not equivalent native fidelity or fully qualified timing"},results:[]};
 const allowed=new Map();
 const server=createServer((req,res)=>{const f=allowed.get(req.url);if(!f){res.writeHead(404);res.end();return;}res.writeHead(200,{"Content-Type":f.type,"Cache-Control":"no-store"});res.end(f.body);});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+server.address().port;
 let browser;
 const put=(path,body,type)=>allowed.set(path,{body,type});
-function change(a,b,c){const x=PNG.sync.read(a),y=PNG.sync.read(b);if(x.width!==y.width||x.height!==y.height)throw Error("Frame dimensions differ");let err=0,n=0,changed=0;const [l,t,w,h]=c.rect.map(v=>v*density);for(let j=t;j<t+h;j++)for(let i=l;i<l+w;i++){const k=(j*x.width+i)*4;let d=0;for(let v=0;v<3;v++){d+=Math.abs(x.data[k+v]-y.data[k+v]);}err+=d;n+=3;if(d>6)changed++;}return {meanAbsoluteRGBChange:err/n,changedPixelFraction:changed/(w*h)};}
+function change(a,b,c){const x=PNG.sync.read(a),y=PNG.sync.read(b);if(x.width!==y.width||x.height!==y.height)throw Error("Frame dimensions differ");let err=0,n=0,changed=0;const [l,t,w,h]=c.rect.map(v=>v*density);for(let j=t;j<t+h;j++)for(let i=l;i<l+w;i++){const k=(j*x.width+i)*4;let d=0;for(let v=0;v<3;v++){d+=Math.abs(x.data[k+v]-y.data[k+v]);}err+=d;n+=3;if(d>6)changed++;}let outside=0,near=0,all=0;const margin=32*density;for(let j=0;j<x.height;j++)for(let i=0;i<x.width;i++){const k=(j*x.width+i)*4;let d=0;for(let v=0;v<3;v++)d+=Math.abs(x.data[k+v]-y.data[k+v]);if(d<=6)continue;all++;if(i>=l-margin&&i<l+w+margin&&j>=t-margin&&j<t+h+margin)near++;else outside++;}return {meanAbsoluteRGBChange:err/n,changedPixelFraction:changed/(w*h),changedPixels:all,changedPixelsWithinExpandedROI:near,outsideExpandedROIFraction:all?outside/all:null};}
 try{
 browser=await chromium.launch({channel:"chromium",headless:true,args:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox","--disable-dev-shm-usage","--force-color-profile=srgb"]});
 const own={repository:"lp26-webgpu",revision:process.env.GITHUB_SHA??git(process.cwd(),"rev-parse","HEAD")};
-for(const candidate of [own,...registry]){const isOwn=candidate===own,a=isOwn?{}:adapters[candidate.repository];if(!a)continue;const row={repository:candidate.repository,revision:candidate.revision,status:"failed",frames:[]};report.results.push(row);
+const filter=new Set((process.env.LP_RUNTIME_FILTER??"").split(",").filter(Boolean));
+for(const candidate of [own,...registry]){const isOwn=candidate===own,a=isOwn?{}:adapters[candidate.repository];if(!a||(!isOwn&&filter.size&&!filter.has(candidate.repository)))continue;const row={repository:candidate.repository,revision:candidate.revision,status:"failed",frames:[]};report.results.push(row);
 const folder=join(work,candidate.repository.replace("/","__"));await mkdir(folder,{recursive:true});
 try{
 if(!isOwn&&(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(candidate.repository)||!/^[0-9a-f]{40}$/.test(candidate.revision)))throw Error("Invalid registry entry");
@@ -53,14 +54,15 @@ const renderer=await createCanvasRenderer(canvas,scene,{offscreen:true});
 const surface=glassEffect({id:"pilot",rect:[r.x,r.y,r.width,r.height],shape:"capsule",glass:Glass.regular.appearance("light")});
 const draw=async()=>{const t=performance.now();renderer.draw(surface,{origin:[r.x,r.y],density:d,samples:2});await renderer.idle();return performance.now()-t;};
 await draw();
+window.firstCompletedFrameMs=performance.now();
 const pixels=await renderer.readPixels(),straight=new Uint8ClampedArray(pixels);
 for(let i=0;i<straight.length;i+=4){const a=straight[i+3];if(a>0&&a<255)for(let k=0;k<3;k++)straight[i+k]=Math.round(straight[i+k]*255/a);}
 canvas.getContext("2d").putImageData(new ImageData(straight,canvas.width,canvas.height),0,0);
 window.fixtureReady=true;
-window.measureOwnDraws=async()=>{const values=[];for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,route:renderer.lastRoute,scope:"queue completion after draw; LP26 only"};};
+window.measureCompletedDraws=async()=>{const values=[];for(let i=0;i<3;i++)await draw();for(let i=0;i<12;i++)values.push(await draw());return {milliseconds:values,route:renderer.lastRoute,scope:"queue completion after draw; complete logical lens scene"};};
 window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
 `,"text/javascript");tags+='<script type="module" src="/app.js"></script>';
-}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",loader:{".svg":"dataurl",".png":"dataurl",".wgsl":"text"},logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
+}else if(a.bundle){const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),loader:{".svg":"dataurl",".png":"dataurl",".wgsl":"text",".glsl":"text",".vert":"text",".frag":"text"},logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
 else{put("/app.js",(a.module?'import "/module.js";\n':'')+"const lens=document.getElementById('lens');\n"+a.code+"\nwindow.fixtureReady=true;","text/javascript");tags+='<script type="module" src="/app.js"></script>';}
 const out=join(dest,candidate.repository.replace("/","__"));await mkdir(out,{recursive:true});
 for(const c of cases){put("/source.png",await readFile(join(root,c.source)),"image/png");const [l,t,w,h]=c.rect;
@@ -87,7 +89,7 @@ const resources=await page.evaluate(()=>{
  }
  return [...out.values()];
 });
-const runtime={adapterReadyObservedMs:startup,encodedRuntimeResourceBytes:resources.reduce((sum,r)=>sum+r.encodedBodyBytes,0),resources,completedDraw:isOwn?await page.evaluate(()=>window.measureOwnDraws()):null};if(errors.length||delta.changedPixelFraction<0.005)throw Error(errors.join("; ")||"No observable lens effect");
+const runtime={adapterReadyObservedMs:startup,encodedRuntimeResourceBytes:resources.reduce((sum,r)=>sum+r.encodedBodyBytes,0),resources,firstCompletedFrameMs:await page.evaluate(()=>Number.isFinite(window.firstCompletedFrameMs)?window.firstCompletedFrameMs:null),completedDraw:await page.evaluate(()=>typeof window.measureCompletedDraws==="function"?window.measureCompletedDraws():null)};if(errors.length||delta.changedPixelFraction<0.005)throw Error(errors.join("; ")||"No observable lens effect");
 const filename=c.case+".png";await writeFile(join(out,filename),after);row.frames.push({case:c.case,file:candidate.repository.replace("/","__")+"/"+filename,sha256:createHash("sha256").update(after).digest("hex"),sourceSha256:c.source_sha256,bounds,runtime,...delta});
 }finally{await page.close();}
 }
