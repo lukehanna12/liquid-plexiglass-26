@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "repository": "shuding/liquid-glass",
+      "revision": "a2d2e847f793430e3409a52927af815a23f4d372",
+      "stage": "container",
+      "reason": "Two standalone SVG demo effects. Each Shader or createShader instance owns one displacement map and one lens; the diamond has faces of a single object. DOM mounting and overlays do not implement an optical container joining independently identified glass effects.",
+      "tree": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "0a5528e9a24a7fe18fd8bcd620d1ffb546943114"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "8edf26581a7cb7cf9f6fc2b2509b8e560b46370b"
+        },
+        {
+          "path": "liquid-diamond.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c1a9f4bbd1a10570ab70fdf5f2190fa535a04f37"
+        },
+        {
+          "path": "liquid-glass.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "876fd61e0ecb4ee812776da66bd3099646ac1e64"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "liquid-glass.js",
+          "anchor": "class Shader {",
+          "line": 39,
+          "blob": "876fd61e0ecb4ee812776da66bd3099646ac1e64"
+        },
+        {
+          "path": "liquid-glass.js",
+          "anchor": "window.liquidGlass = shader;",
+          "line": 287,
+          "blob": "876fd61e0ecb4ee812776da66bd3099646ac1e64"
+        },
+        {
+          "path": "liquid-diamond.js",
+          "anchor": "const shader = createShader(WIDTH, HEIGHT, { debug: opts.debug })",
+          "line": 993,
+          "blob": "c1a9f4bbd1a10570ab70fdf5f2190fa535a04f37"
+        },
+        {
+          "path": "liquid-diamond.js",
+          "anchor": "window.attachLiquidPyramid = attachLiquidPyramid",
+          "line": 1258,
+          "blob": "c1a9f4bbd1a10570ab70fdf5f2190fa535a04f37"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    },
+    {
+      "repository": "rdev/liquid-glass-react",
+      "revision": "ac48eab18d1f7f444ae30002d240cae29c863a21",
+      "stage": "container",
+      "reason": "The published build starts at src/index.tsx, with only React and ReactDOM external. LiquidGlass creates one GlassContainer and one displacement route per instance. Children and mouseContainer are content and event inputs; no optical union, shared shape field, or cross-lens group compositor is supplied by the library.",
+      "tree": [
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "2fff09c60cbe695bedf5d96d7d448d1081878491"
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4088348a7ff1e19436f9c43c31f7cdcc1bf8fc7c"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e8371e32f3266e99fc09c0650f0247c5e344606b"
+        },
+        {
+          "path": "assets/button.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "cacf4521cb24915491673131b16b50fd3699f76e"
+        },
+        {
+          "path": "assets/card.png",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "d40c51d09ab3148e0dd873c1ab24a5312ca6fdc4"
+        },
+        {
+          "path": "assets/project-liquid.gif",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "3e3208eafd32ac530c10e44bc3e9bd90ef3a5f2b"
+        },
+        {
+          "path": "assets/video.mov",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "1181c23595ac223fedbf847cb8c880ee83413a0a"
+        },
+        {
+          "path": "bun.lock",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a4bf182ab1d6db657d17ea2eef17d9dc595f570d"
+        },
+        {
+          "path": "esbuild.config.js",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ab4afe59c6d73db6795d5b9d9c784fdf65c44aec"
+        },
+        {
+          "path": "liquid-glass-example/.gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "5ef6a520780202a1d6addd833d800ccb1ecac0bb"
+        },
+        {
+          "path": "liquid-glass-example/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ef0e47e31fa3d9a98a08c25c494309fe759bc0f7"
+        },
+        {
+          "path": "liquid-glass-example/bun.lock",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f2521c9bbf67f6c65405b3e37a5712a10792c1c2"
+        },
+        {
+          "path": "liquid-glass-example/bun.lockb",
+          "mode": "100755",
+          "type": "blob",
+          "blob": "7d548152f759944186d1f68b3e05613f1b17983d"
+        },
+        {
+          "path": "liquid-glass-example/next.config.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ccc5b45da6ce51b0ce539a74acd7f68bf6147afb"
+        },
+        {
+          "path": "liquid-glass-example/package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "62f8fc6af6ace21e214d7d2e1fc3625250fab654"
+        },
+        {
+          "path": "liquid-glass-example/postcss.config.mjs",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "c7bcb4b1ee14cd5e25078c2c934529afdd2a7df9"
+        },
+        {
+          "path": "liquid-glass-example/public/favicon.ico",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "718d6fea4835ec2d246af9800eddb7ffb276240c"
+        },
+        {
+          "path": "liquid-glass-example/src/pages/_app.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "70739e9b0c4a51e116f293a00f5d8b6a114bcf9f"
+        },
+        {
+          "path": "liquid-glass-example/src/pages/_document.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "32cb812db789b27a96c410c13181ace52b7e9d0e"
+        },
+        {
+          "path": "liquid-glass-example/src/pages/api/hello.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "189ca55ec8e03cc9125522c5a3c825768a5c6411"
+        },
+        {
+          "path": "liquid-glass-example/src/pages/index.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "73def5420c65f76c36422d484f8445e1e4ad8449"
+        },
+        {
+          "path": "liquid-glass-example/src/styles/globals.css",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "9aad11e3ada184462396bb3e5c28988945196c6a"
+        },
+        {
+          "path": "liquid-glass-example/tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "572b7ad3103285d5eda8b02f32f3922a990aebe1"
+        },
+        {
+          "path": "package-lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e37e79074d98a18406222f7ff95b2ea5a8572646"
+        },
+        {
+          "path": "package.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "4161f036d2f09e7dc1356b9393859045010f4e91"
+        },
+        {
+          "path": "src/index.tsx",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "a0e6b7242d2c66c598eecdfbe33815d996621571"
+        },
+        {
+          "path": "src/shader-utils.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "e0957ff52def44d3dc31038fd1a75b6f3f4bcc27"
+        },
+        {
+          "path": "src/utils.ts",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "ce6b8ff0fe65d3772e1d7d675a5aecc703485d07"
+        },
+        {
+          "path": "tsconfig.json",
+          "mode": "100644",
+          "type": "blob",
+          "blob": "f3ed09c643c1c985375d31aba30e271a787865e7"
+        }
+      ],
+      "anchors": [
+        {
+          "path": "package.json",
+          "anchor": "esbuild src/index.tsx --bundle",
+          "line": 12,
+          "blob": "4161f036d2f09e7dc1356b9393859045010f4e91"
+        },
+        {
+          "path": "src/index.tsx",
+          "anchor": "const GlassContainer = forwardRef<",
+          "line": 131,
+          "blob": "a0e6b7242d2c66c598eecdfbe33815d996621571"
+        },
+        {
+          "path": "src/index.tsx",
+          "anchor": "export default function LiquidGlass({",
+          "line": 268,
+          "blob": "a0e6b7242d2c66c598eecdfbe33815d996621571"
+        },
+        {
+          "path": "src/index.tsx",
+          "anchor": "<GlassContainer",
+          "line": 484,
+          "blob": "a0e6b7242d2c66c598eecdfbe33815d996621571"
+        },
+        {
+          "path": "src/shader-utils.ts",
+          "anchor": "export class ShaderDisplacementGenerator",
+          "line": 48,
+          "blob": "e0957ff52def44d3dc31038fd1a75b6f3f4bcc27"
+        }
+      ],
+      "scope": "Published implementation at pinned revision. Optical multi-effect container only; independent instances, DOM grouping, and other stages remain in scope where shared."
+    }
+  ]
+}

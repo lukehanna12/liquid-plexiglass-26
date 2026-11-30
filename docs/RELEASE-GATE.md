@@ -20,3 +20,18 @@ Closure of every private Oracle proof, arbitrary-precision arithmetic, native tr
 Use independent native internal witnesses when available. Keep independently captured public path controls separate from native optical geometry. A model compared against itself is not an independent native ranking. Runtime comparisons require execution of pinned upstream implementations in isolation, predeclared matched work, warmed completion latency, cold startup, and shipped bytes including required dependencies. Screenshot duration, no-op RAF frequency, source-transcription throughput and repository size are not render speed or shipped runtime bytes.
 
 Run scripts/release-matrix.mjs after the existing source and operator checks. It enumerates the thirty peers and four metrics per component without claiming missing evidence. The release is not qualified until all mandatory gates pass. No public package or website promotion.
+
+The complete source trees and audited implementation anchors for
+non-shared optical container stages are recorded in
+`benchmarks/non-shared-components.json`. A pinned source audit must
+verify the entire listed tree and every anchor before the release
+matrix excludes that stage. A DOM wrapper alone is not an optical
+multi-effect container. No other stage is excluded by this receipt.
+
+The matrix includes distinct `subcomponents` and
+`wholeLensDiagnostic` records. A matched CPU affine operator can win all
+four measured operator metrics without qualifying the whole material
+stage. CPU execution and module import time are not GPU render or
+browser startup time. The 30 two-scene diagnostic results also cannot
+qualify an individual optical component. Neither result relaxes the
+mandatory stage-level gate.

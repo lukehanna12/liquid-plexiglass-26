@@ -4,6 +4,7 @@ import concurrent.futures, hashlib, json, pathlib, re, subprocess, tempfile, tim
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANDIDATES = json.loads((ROOT / "benchmarks/competitors.json").read_text())["competitors"]
 MAPPINGS = {m["repository"]:m for m in json.loads((ROOT / "benchmarks/operator-mappings.json").read_text())["mappings"]}
+NON_SHARED = json.loads((ROOT / "benchmarks/non-shared-components.json").read_text())["records"]
 PATTERNS = {
  "webgpu": r"\b(?:navigator\.gpu|GPUDevice|createRenderPipeline|createComputePipeline|@fragment|@compute)\b",
  "webgl": r"\b(?:webgl2?|WebGLRenderingContext|gl_FragColor|sampler2D)\b",
@@ -33,10 +34,12 @@ def audit(c):
             # Read blobs through Git, no checkout, no hooks/submodules/symlinks or dependency execution.
             tree=subprocess.check_output(["git","-C",tmp,"ls-tree","-r","-z","--long",sha],timeout=30).split(b"\0")
             eligible=[]
+            full_tree=[]
             for entry in tree:
                 if not entry:continue
                 info,filename=entry.split(b"\t",1);mode,kind,oid,size=info.decode().split()
                 name=filename.decode("utf-8","replace");fp=pathlib.PurePosixPath(name)
+                full_tree.append({"path":name,"mode":mode,"type":kind,"blob":oid})
                 if kind!="blob" or mode not in {"100644","100755"} or fp.suffix.lower() not in EXT or set(fp.parts)&SKIP or int(size)>500_000:continue
                 eligible.append((name,oid,int(size)))
             mapping=MAPPINGS.get(c["repository"])
@@ -49,6 +52,18 @@ def audit(c):
                     lo,hi=receipt["lines"]
                     if not 1<=lo<=hi<=len(lines):raise RuntimeError("reviewed operator line range invalid")
                 row["operator_mapping_verified"]=True
+            verified_exclusions=[]
+            for receipt in NON_SHARED:
+                if receipt["repository"]!=c["repository"]:continue
+                if receipt["revision"]!=sha or receipt["tree"]!=full_tree:
+                    raise RuntimeError("non-shared component pinned tree mismatch")
+                for a in receipt["anchors"]:
+                    observed=subprocess.check_output(["git","-C",tmp,"rev-parse",sha+":"+a["path"]],text=True,timeout=10).strip()
+                    lines=subprocess.check_output(["git","-C",tmp,"cat-file","blob",observed],timeout=10).decode("utf-8").splitlines()
+                    if observed!=a["blob"] or not 1<=a["line"]<=len(lines) or a["anchor"] not in lines[a["line"]-1]:
+                        raise RuntimeError("non-shared component source anchor mismatch")
+                verified_exclusions.append(receipt["stage"])
+            row["verified_non_shared_stages"]=verified_exclusions
             eligible.sort(key=lambda x:(not any(k in x[0].lower() for k in ("shader","glass","render","src/","lib/")),x[0]))
             evidence={k:[] for k in PATTERNS};count=0;total=0;h=hashlib.sha256()
             for name,oid,size in eligible:

@@ -24,3 +24,19 @@ test("every metric on all thirty pinned peers is required",()=>{
  assert.equal(qualifiesMatrix(rows,pinned),false);
  assert.equal(qualifiesMatrix(rows.slice(0,29),pinned),false);
 });
+
+test("exact matched affine evidence remains a distinct subcomponent, not a full material gate",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const {nativeAffineSubcomponent}=await import("../scripts/release-matrix.mjs");
+ const read=async p=>JSON.parse(await readFile(new URL("../"+p,import.meta.url),"utf8"));
+ const {mappings}=await read("benchmarks/operator-mappings.json");
+ const receipt=await read("evidence/comparisons/apple-m2-native-affine-peer.json");
+ const mapping=mappings.find(x=>x.repository===receipt.peer.repository);
+ const row=nativeAffineSubcomponent(mapping,receipt);
+ assert.equal(row.allMeasuredOperatorMetricsWon,true);
+ assert.equal(row.wholeStageQualified,false);
+ assert.equal(row.metrics.fidelity.lp26,0);
+ assert.ok(row.metrics.operatorExecution.lp26<row.metrics.operatorExecution.competitor);
+ assert.throws(()=>nativeAffineSubcomponent(mapping,{...receipt,distinctInputs:1}));
+ assert.throws(()=>nativeAffineSubcomponent({...mapping,revision:"wrong"},receipt));
+});
