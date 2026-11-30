@@ -76,6 +76,7 @@ jobs:
       - run: node scripts/air-optics-gpu-check.mjs
       - run: node scripts/half-sampler-gpu-check.mjs
       - run: node scripts/bgra8-native-gpu-check.mjs
+      - run: node scripts/shell-gpu-check.mjs
       - run: node scripts/native-appearance-gpu-check.mjs
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs

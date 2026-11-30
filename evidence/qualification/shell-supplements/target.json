@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "target": {
+    "build": "25F80",
+    "os": "macOS 26.5.1",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "scope": "Fresh local read-only CoreText and AX geometry on the installed target. Apps was briefly opened to obtain geometric roles, then previous foreground app restored when applicable. No screenshots, text labels, widget contents, app artwork, notification content or native font files retained. Bounds are not CAFilter or animation evidence.",
+  "font": {
+    "family": ".SFNS-Regular",
+    "selection": "NSFont.systemFont(ofSize:weight:.regular) as CTFont",
+    "ascentPerPoint": 0.966796875,
+    "descentPerPoint": 0.2109375,
+    "samples": [
+      {
+        "size": 8,
+        "opticalSize": 17
+      },
+      {
+        "size": 28,
+        "opticalSize": 28
+      },
+      {
+        "size": 51.75,
+        "opticalSize": 51.75
+      },
+      {
+        "size": 63,
+        "opticalSize": 63
+      },
+      {
+        "size": 69.75,
+        "opticalSize": 69.75
+      },
+      {
+        "size": 120,
+        "opticalSize": 96
+      },
+      {
+        "size": 500,
+        "opticalSize": 96
+      }
+    ],
+    "negative": "CTFontCreateWithName(.SFNS) resolves TimesNewRomanPSMT; use the system UI font API."
+  },
+  "widget": {
+    "contentSize": 164,
+    "hostSize": 180,
+    "inset": 8
+  },
+  "apps": {
+    "size": [
+      844,
+      577
+    ],
+    "search": [
+      59,
+      11,
+      729,
+      34
+    ],
+    "leading": [
+      15,
+      10.5,
+      34,
+      34
+    ],
+    "trailing": [
+      800,
+      10.5,
+      27,
+      34
+    ],
+    "divider": [
+      20,
+      56,
+      804,
+      1
+    ],
+    "categoryRegion": [
+      20,
+      67,
+      804,
+      24
+    ],
+    "gallery": [
+      0,
+      102,
+      844,
+      475
+    ],
+    "scrollThumb": [
+      835,
+      105,
+      6,
+      72.5
+    ]
+  },
+  "dock": {
+    "tileSize": 46,
+    "thickness": 59,
+    "separatorHitWidth": 21
+  },
+  "bundles": {
+    "com.apple.apps.launcher": "79.2.1",
+    "com.apple.dock": "2427.4.7",
+    "com.apple.notificationcenterui": "1553.4.18",
+    "com.apple.Spotlight": "181.4.6",
+    "com.apple.WindowManager": "341.4.4"
+  },
+  "limits": [
+    "AX hit regions do not identify native optical mask geometry, corner radii or separator stroke width.",
+    "NotificationCenter X-close curve and private material coefficients remain unobserved.",
+    "The Apps gallery was observed at one realized window geometry, not universal size reflow.",
+    "Widget host geometry was observed in one desktop state, not native four-state material coefficients.",
+    "The installed Dock had magnification disabled; the scale and orientation extensions are portable point-space policies."
+  ],
+  "notification": {
+    "width": 344,
+    "height": 57,
+    "top": 50,
+    "right": 16
+  },
+  "notificationControls": {
+    "method": "Two owned osascript banners, AX geometry only. Times are IPC-observation times since launching osascript, not native animation timestamps. Screen 1710x1107 points. Last row is first observed absence; there is no exact timeout or curve claim.",
+    "samples": [
+      [
+        0.338106875307858,
+        1385.2029358262037,
+        50,
+        344,
+        57
+      ],
+      [
+        0.5194398751482368,
+        1351.2957118267827,
+        50,
+        344,
+        57
+      ],
+      [
+        0.7027347078546882,
+        1350,
+        50,
+        344,
+        57
+      ],
+      [
+        0.8860777085646987,
+        1350,
+        50,
+        344,
+        57
+      ],
+      [
+        1.0605836249887943,
+        1350,
+        50,
+        344,
+        57
+      ],
+      [
+        5.331274166703224
+      ]
+    ],
+    "settled": [
+      1350,
+      50,
+      344,
+      57
+    ]
+  }
+}

@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
         prefix = f"{name}-{version}/"
         assert all(f.isfile() and f.name.startswith(prefix) and ".." not in Path(f.name).parts for f in files)
         names = {f.name.removeprefix(prefix) for f in files}
-        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "README.md"} <= names
+        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "rust/shell.rs", "rust/clock_font.rs", "docs/native/clock-font.swift", "README.md"} <= names
         assert not any(n.startswith(("evidence/", "native/", "tests/", "benchmark-output/", ".github/")) for n in names)
         t.extractall(extracted, filter="data")
     crate = extracted / f"{name}-{version}"
@@ -53,6 +53,14 @@ fn standalone_consumer() {
     let effect = Effect::new("consumer", [0.,0.,320.,64.], Glass::REGULAR, PublicShape::Capsule).unwrap();
     assert!(effect.native_face_binding().is_none());
     let _ = Effect::render_air_frame;
+    use liquid_plexiglass_26::{shell::{desktop_widget, dock_layout, render_layers, WidgetStyle, DockOrientation}, clock_font::validate_clock_request};
+    let w = desktop_widget([0.,0.],164.,Scheme::Light,true,WidgetStyle::Automatic,None).unwrap();
+    assert_eq!(w.host,[-8.,-8.,180.,180.]);
+    let d = dock_layout([0.,0.],DockOrientation::Left,46.,500.,Scheme::Dark,&[0.5],None).unwrap();
+    assert_eq!(d.rect,[0.,0.,59.,500.]);
+    let view = Viewport {origin:[80.,80.],..view};
+    assert_eq!(render_layers(&w.layers,&scene,&view).unwrap().len(),4);
+    validate_clock_request("12:34",63.).unwrap();
 }
 """)
     run(["cargo", "test", "--offline", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)

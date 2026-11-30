@@ -1,0 +1,337 @@
+use liquid_plexiglass_26::{
+    clock_font::{clock_font_paths, ClockGlyph, ClockRun},
+    public::Scheme,
+    shell::*,
+    Scene, Viewport,
+};
+fn flatten(layers: &[Layer]) -> Vec<f64> {
+    let mut r = vec![layers.len() as f64];
+    for l in layers {
+        r.extend(l.rect);
+        r.extend([l.radius, l.opacity]);
+        match l.kind {
+            LayerKind::Glass => r.extend([0.; 5]),
+            LayerKind::Solid(c) => {
+                r.push(1.);
+                r.extend(c);
+            }
+        }
+        if let Some([a, b]) = l.segment {
+            r.push(1.);
+            r.extend(a);
+            r.extend(b);
+        } else {
+            r.extend([0.; 5]);
+        }
+    }
+    r
+}
+fn pose(p: NotificationPose) -> Vec<f64> {
+    let mut v = Vec::from(p.translation);
+    v.extend(p.scale);
+    v.push(p.opacity);
+    v
+}
+fn state(phase: usize, hover: bool, expanded: bool, reason: usize) -> NotificationState {
+    use NotificationEvent as E;
+    let mut s = NotificationState::new(NotificationStyle::Banner, 3).unwrap();
+    if phase == 0 {
+        return s;
+    }
+    s = s.advance(E::Show, true).unwrap();
+    if phase == 1 {
+        return s;
+    }
+    s = s.advance(E::Arrive, true).unwrap();
+    if hover {
+        s = s.advance(E::Hover, true).unwrap();
+    }
+    if expanded {
+        s = s.advance(E::Expand, true).unwrap();
+    }
+    if phase == 3 || phase == 4 {
+        s = s
+            .advance(
+                [E::Close, E::Timeout, E::Swipe, E::Action, E::Clear][reason],
+                true,
+            )
+            .unwrap();
+    }
+    if phase == 4 {
+        s = s.advance(E::Finish, true).unwrap();
+    }
+    s
+}
+#[test]
+fn independent_rust_shell_layout_and_frame_parity() {
+    let mut count = 0;
+    for line in include_str!("../evidence/qualification/shell-supplements/parity.txt").lines() {
+        let fields: Vec<_> = line.split('|').collect();
+        let i: Vec<f64> = fields[1]
+            .split_whitespace()
+            .map(|x| x.parse().unwrap())
+            .collect();
+        let expected: Vec<f64> = fields[2]
+            .split_whitespace()
+            .map(|x| x.parse().unwrap())
+            .collect();
+        let scheme = if i[0] == 0. {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let actual = match fields[0] {
+            "widget" => {
+                let q = desktop_widget(
+                    [10., 20.],
+                    i[2],
+                    scheme,
+                    i[1] == 1.,
+                    WidgetStyle::Automatic,
+                    None,
+                )
+                .unwrap();
+                let mut r = Vec::from(q.content);
+                r.extend(q.host);
+                r.extend(flatten(&q.layers));
+                r
+            }
+            "dock" => {
+                let o = [
+                    DockOrientation::Bottom,
+                    DockOrientation::Left,
+                    DockOrientation::Right,
+                ][i[1] as usize];
+                let q = dock_layout(
+                    [10., 20.],
+                    o,
+                    i[2],
+                    500. * i[2] / 46.,
+                    scheme,
+                    &[0.25, 0.75],
+                    None,
+                )
+                .unwrap();
+                let mut r = Vec::from(q.rect);
+                for z in q.separators {
+                    r.extend(z.hit);
+                    r.extend(z.line);
+                }
+                r.extend(flatten(&q.layers));
+                r.push(dock_resize(i[2], [5., -7.], o, 16., 128.).unwrap());
+                r.push(dock_magnification(i[2], i[2] * 2., 37., 100.).unwrap());
+                r
+            }
+            "apps" => {
+                let q = apps_gallery(&AppsOptions {
+                    rect: [10., 20., i[1], i[2]],
+                    scheme,
+                    selected_category: 1,
+                    scroll: i[3],
+                    slots: vec![AppSlot {
+                        rect: [50., 130., 70., 70.],
+                        selected: true,
+                    }],
+                    ..AppsOptions::default()
+                })
+                .unwrap();
+                let mut r = Vec::from(q.rect);
+                for v in [
+                    q.search,
+                    q.leading,
+                    q.trailing,
+                    q.divider,
+                    q.categories,
+                    q.gallery,
+                    q.scroll_track,
+                    q.scroll_thumb,
+                ] {
+                    r.extend(v);
+                }
+                for t in q.tabs {
+                    r.extend(t);
+                }
+                r.extend(flatten(&q.layers));
+                r
+            }
+            "notification" => {
+                let s = state(i[1] as usize, i[2] == 1., i[3] == 1., i[4] as usize);
+                let q = notification_layout(
+                    s,
+                    NotificationOptions {
+                        scheme,
+                        ..NotificationOptions::default()
+                    },
+                )
+                .unwrap();
+                let p = notification_pose(s, i[5], 344., 57.).unwrap();
+                let t = apply_notification_pose(&q, p).unwrap();
+                let mut r = Vec::from(q.rect);
+                for c in q.cards {
+                    r.extend(c);
+                }
+                r.extend(flatten(&q.layers));
+                r.extend(pose(p));
+                r.extend(t.rect);
+                r.extend(flatten(&t.layers));
+                r
+            }
+            "drag" => {
+                let (p, d) = notification_drag_pose(i[0], 344., 120.).unwrap();
+                let mut r = pose(p);
+                r.push(if d { 1. } else { 0. });
+                r
+            }
+            "render" => {
+                let kind = i[1] as usize;
+                let (rect, layers) = match kind {
+                    0 | 1 => {
+                        let q = desktop_widget(
+                            [0., 0.],
+                            164.,
+                            scheme,
+                            kind == 1,
+                            WidgetStyle::Automatic,
+                            None,
+                        )
+                        .unwrap();
+                        (q.content, q.layers)
+                    }
+                    2 => {
+                        let q = apps_gallery(&AppsOptions {
+                            scheme,
+                            ..AppsOptions::default()
+                        })
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                    3 => {
+                        let q = dock_layout(
+                            [0., 0.],
+                            DockOrientation::Bottom,
+                            46.,
+                            200.,
+                            scheme,
+                            &[0.5],
+                            None,
+                        )
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                    _ => {
+                        let q = notification_layout(
+                            state(2, true, false, 0),
+                            NotificationOptions {
+                                scheme,
+                                ..NotificationOptions::default()
+                            },
+                        )
+                        .unwrap();
+                        (q.rect, q.layers)
+                    }
+                };
+                let [x, y, w, h] = rect;
+                let origin = match kind {
+                    2 => [59., 11.],
+                    3 => [99.5, 29.],
+                    _ => [x + w / 2. - 0.5, y + h / 2. - 0.5],
+                };
+                let view = Viewport {
+                    width: 2,
+                    height: 2,
+                    origin,
+                    density: 1.,
+                    magnification: 1.,
+                    samples: 2,
+                };
+                let scene =
+                    Scene::new(1, 1, vec![[0.2, 0.4, 0.6, 1.]], [0., 0.], [1., 1.]).unwrap();
+                render_layers(&layers, &scene, &view)
+                    .unwrap()
+                    .into_iter()
+                    .flatten()
+                    .collect()
+            }
+            "clock" => {
+                let run = ClockRun {
+                    schema: 1,
+                    font: ".SFNS-Regular".into(),
+                    size: 63.,
+                    metrics: [10., 60., 12.],
+                    glyphs: vec![ClockGlyph {
+                        font: ".SFNS-Regular".into(),
+                        position: [5., 0.],
+                        contours: vec![vec![
+                            vec![[0., 0.], [1., 2.], [2., 0.]],
+                            vec![[2., 0.], [3., 1.], [4., 1.], [5., 0.]],
+                            vec![[5., 0.], [0., 0.]],
+                        ]],
+                    }],
+                };
+                clock_font_paths(&run, [i[0], i[1]])
+                    .unwrap()
+                    .into_iter()
+                    .flatten()
+                    .flatten()
+                    .flatten()
+                    .flatten()
+                    .collect()
+            }
+            _ => panic!("unknown fixture"),
+        };
+        assert_eq!(actual.len(), expected.len(), "{line}");
+        let tolerance = if fields[0] == "render" { 2e-5 } else { 1e-9 };
+        for (n, (a, b)) in actual.iter().zip(&expected).enumerate() {
+            assert!(
+                (a - b).abs() <= tolerance,
+                "{} input {:?} lane {}: {} != {}",
+                fields[0],
+                i,
+                n,
+                a,
+                b
+            );
+        }
+        count += 1;
+    }
+    assert_eq!(count, 151);
+}
+#[test]
+fn observed_geometry_and_native_event_boundaries() {
+    let a = apps_gallery(&AppsOptions::default()).unwrap();
+    assert_eq!(a.rect, [0., 0., 844., 577.]);
+    assert_eq!(a.search, [59., 11., 729., 34.]);
+    assert_eq!(a.scroll_thumb, [835., 105., 6., 72.5]);
+    let d = dock_layout(
+        [0., 0.],
+        DockOrientation::Bottom,
+        46.,
+        1634.,
+        Scheme::Dark,
+        &[0.5],
+        None,
+    )
+    .unwrap();
+    assert_eq!(d.rect, [0., 0., 1634., 59.]);
+    assert_eq!(d.separators[0].hit[2], 21.);
+    use NotificationEvent as E;
+    use NotificationPhase as P;
+    let s = NotificationState::new(NotificationStyle::Alert, 1)
+        .unwrap()
+        .advance(E::Show, true)
+        .unwrap()
+        .advance(E::Arrive, true)
+        .unwrap();
+    assert_eq!(s.advance(E::Timeout, true).unwrap().phase, P::Visible);
+    let s = s.advance(E::Hover, true).unwrap();
+    let q = notification_layout(s, NotificationOptions::default()).unwrap();
+    assert_eq!(q.rect, [1350., 50., 344., 57.]);
+    assert_eq!(
+        notification_hit_test(&q, [q.close[0] + 11., q.close[1] + 11.]).unwrap(),
+        Some("close")
+    );
+    assert_eq!(
+        s.advance(E::Close, true).unwrap().reason,
+        Some(NotificationCause::Close)
+    );
+}

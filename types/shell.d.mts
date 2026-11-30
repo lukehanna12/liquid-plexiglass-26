@@ -1,0 +1,41 @@
+import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs } from "./index.mjs";
+export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2]}>;
+export interface ShellLayout<T=Record<string,unknown>> {readonly kind:string;readonly rect:Rect;readonly layers:readonly ShellLayer[];readonly regions:Readonly<T>}
+export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
+export function shellLayer(id:string,rect:Rect,radius:number,scheme:Scheme,kind?:"glass"|"solid",color?:Vec4|null,opacity?:number):ShellLayer;
+export function shellLayout<T extends object>(kind:string,rect:Rect,layers:readonly ShellLayer[],regions:T,extra?:Record<string,unknown>):ShellLayout<T>;
+export type WidgetStyle="automatic"|"full-color"|"monochrome";
+export function desktopWidget(options?:{origin?:Vec2;size?:number;scheme?:Scheme;active?:boolean;style?:WidgetStyle;radius?:number}):ShellLayout<{host:Rect;content:Rect}>&Readonly<{active:boolean;style:Exclude<WidgetStyle,"automatic">}>;
+export interface AppsOptions {rect?:Rect;scheme?:Scheme;selectedCategory?:number;categoryWidths?:readonly number[];scroll?:number;scrollFraction?:number;slots?:readonly {rect:Rect;selected:boolean}[];radius?:number}
+export function appsGallery(options?:AppsOptions):ShellLayout<{search:Rect;leading:Rect;trailing:Rect;divider:Rect;categories:Rect;gallery:Rect;tabs:readonly Rect[];scrollTrack:Rect;scrollThumb:Rect}>;
+export function searchApps<T extends {name:string;category:string}>(items:readonly T[],query?:string,category?:string|null):T[];
+export type DockOrientation="bottom"|"left"|"right";
+export function dockLayout(options?:{origin?:Vec2;orientation?:DockOrientation;tileSize?:number;length?:number;scheme?:Scheme;separatorFractions?:readonly number[];radius?:number}):ShellLayout<{separators:readonly Readonly<{hit:Rect;line:Rect}>[]}>&Readonly<{orientation:DockOrientation;tileSize:number}>;
+export function dockResize(tileSize:number,delta:Vec2,orientation:DockOrientation,min:number,max:number):number;
+export function dockMagnification(tileSize:number,peak:number,distance:number,reach:number):number;
+export function shellGlassSurface(layer:ShellLayer,options?:Partial<SurfaceOptions>):Surface;
+export function shellSolidSample(layer:ShellLayer,x:number,y:number):RGBA;
+export interface ShellResolvedLayer {source:AirMipSource;template:Uint8Array;inputs:ResolvedFilterInputs;options:{sourceRect:Rect}}
+export function renderShellFrame(shell:ShellLayout<object>,scene:ContinuousScene,viewport:Viewport,options?:{backend?:Backend;resolved?:Record<string,ShellResolvedLayer>;surfaces?:Record<string,Partial<SurfaceOptions>>}):Promise<Float32Array>;
+export type NotificationStyle="banner"|"alert";
+export type NotificationPhase="hidden"|"entering"|"visible"|"exiting"|"dismissed";
+export type NotificationCause="close"|"timeout"|"swipe"|"action"|"clear";
+export type NotificationEvent=NotificationCause|"show"|"arrive"|"hover"|"leave"|"expand"|"collapse"|"press"|"release"|"finish"|"cancel";
+export interface NotificationState {readonly style:NotificationStyle;readonly groupCount:number;readonly phase:NotificationPhase;readonly hover:boolean;readonly expanded:boolean;readonly pressed:boolean;readonly reason:NotificationCause|null;readonly activate:boolean}
+export interface NotificationPose {readonly translation:Vec2;readonly scale:Vec2;readonly opacity:number}
+export type NotificationLayout=ShellLayout<{cards:readonly Rect[];close:Rect;action:Rect}>&Readonly<{state:NotificationState}>;
+export function notificationState(style?:NotificationStyle,groupCount?:number):NotificationState;
+export function advanceNotification(state:NotificationState,event:NotificationEvent,options?:{inside?:boolean}):NotificationState;
+export function notificationLayout(state:NotificationState,options?:{screen?:Rect;width?:number;height?:number;margin?:number;top?:number;gap?:number;scheme?:Scheme;radius?:number}):NotificationLayout;
+export function notificationDuration(reason:NotificationCause|null):number;
+export function notificationPose(state:NotificationState,progress:number,width:number,height:number):NotificationPose;
+export function applyNotificationPose(shell:NotificationLayout,pose:NotificationPose):NotificationLayout;
+export interface ClockGlyph {readonly font:string;readonly position:Vec2;readonly contours:readonly (readonly (readonly Vec2[])[])[]}
+export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[]}
+export function clockFontRequest(text:string,size:number):Readonly<{text:string;size:number;family:".SFNS";weight:0;host:string}>;
+export function clockFontPaths(run:ClockRun,origin?:Vec2):readonly Readonly<{font:string;contours:ClockGlyph["contours"]}>[];
+export function clockFontSVGPaths(run:ClockRun,origin?:Vec2):readonly string[];
+
+export function shellStroke(id:string,from:Vec2,to:Vec2,width:number,scheme:Scheme,color:Vec4,opacity?:number):ShellLayer;
+export function notificationDragPose(offset:number,width:number,threshold:number):NotificationPose&Readonly<{dismiss:boolean}>;
+export function notificationHitTest(shell:NotificationLayout,x:number,y:number):"close"|"card"|null;

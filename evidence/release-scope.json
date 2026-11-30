@@ -7,7 +7,11 @@
       "checks": [
         "tests/resolution-contract.test.mjs",
         "tests/precision.test.mjs",
-        "scripts/browser-zoom-check.mjs"
+        "scripts/browser-zoom-check.mjs",
+        "tests/shell-supplements.test.mjs",
+        "tests/shell_supplements.rs",
+        "docs/SHELL_SUPPLEMENTS.md",
+        "scripts/shell-gpu-check.mjs"
       ]
     },
     {
@@ -29,7 +33,11 @@
         "docs/AUTOMATIC_MATERIAL.md",
         "scripts/bgra8-native-parity.mjs",
         "scripts/bgra8-native-gpu-check.mjs",
-        "docs/BGRA8_SOURCE.md"
+        "docs/BGRA8_SOURCE.md",
+        "tests/shell-supplements.test.mjs",
+        "tests/shell_supplements.rs",
+        "docs/SHELL_SUPPLEMENTS.md",
+        "scripts/shell-gpu-check.mjs"
       ]
     },
     {
@@ -45,7 +53,11 @@
       "checks": [
         "evidence/source-provenance.json",
         "tests/source-provenance.test.mjs",
-        "tests/release-baseline.test.mjs"
+        "tests/release-baseline.test.mjs",
+        "tests/shell-supplements.test.mjs",
+        "tests/shell_supplements.rs",
+        "docs/SHELL_SUPPLEMENTS.md",
+        "scripts/shell-gpu-check.mjs"
       ]
     },
     {
@@ -62,7 +74,11 @@
         "tests/resolved_filter.rs",
         "tests/automatic_material.rs",
         "tests/bgra8-source.test.mjs",
-        "scripts/bgra8-native-gpu-check.mjs"
+        "scripts/bgra8-native-gpu-check.mjs",
+        "tests/shell-supplements.test.mjs",
+        "tests/shell_supplements.rs",
+        "docs/SHELL_SUPPLEMENTS.md",
+        "scripts/shell-gpu-check.mjs"
       ]
     },
     {

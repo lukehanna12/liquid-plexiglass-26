@@ -83,3 +83,7 @@ Use `vibrantColorMatrix`, `buttonVibrantLayer`, `tintVibrantLayer` and `keyFillH
 The [resolved native filter handoff](docs/RESOLVED_FILTER.md) exposes the retained v5 scalar relations and independent LPH ABI packing/decoding on both backends, including per-frame host-resolved material feedback.
 
 The [automatic material selector](docs/AUTOMATIC_MATERIAL.md) now uses the recovered settled Regular capsule lattice directly for supported uniform grayscale scenes, with no output-density dependence.
+
+## macOS shell supplements
+
+See [macOS shell supplements](docs/SHELL_SUPPLEMENTS.md) for the pure native host clock font, top-right notification states, Apps gallery, blank small widgets and Dock layers. The supplement includes explicit native evidence boundaries and portable fallback profiles.

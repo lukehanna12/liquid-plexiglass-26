@@ -83,6 +83,8 @@ def main():
         run("apple-native-appearance",["node","scripts/native-appearance-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-half-sampler",["node","scripts/half-sampler-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-bgra8-native-sampler",["node","scripts/bgra8-native-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
+        run("shell-font",["node","native/verify-shell-font.mjs"],limit=180)
+        run("apple-shell",["node","scripts/shell-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-air-optics",["node","scripts/air-optics-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-webgpu",["node","scripts/gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-point-specialization",["node","scripts/point-specialization-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})

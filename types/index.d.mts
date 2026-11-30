@@ -277,3 +277,5 @@ export interface ResolvedFilterInputs {
 export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInputs):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;scope:string}>;
 
 export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+
+export * from "./shell.mjs";
