@@ -53,3 +53,5 @@ decodeAirForegroundUniforms accepts base80 or sdf128 and an explicit EDR value. 
 ## Resolved CAFilter state
 
 When native filter controls and the current captured LPH template are available, use resolveNativeFilter or renderResolvedFilterFrame instead of manually constructing the packed scalar and matrix fields. Rust has native_filter::resolve and Binding::render. Supply the actual source lattice dimensions, selected Surface scale, current resolved color matrices and Context gamma; the adapter intentionally rejects unsupported displacement transforms and requires explicit auxiliary blur words outside the retained scale. See RESOLVED_FILTER.md.
+
+For exact uniform opaque linear-sRGB scenes, the renderer automatically selects the retained settled Regular capsule profile in its measured geometry domain. Use resolveSceneMaterial (Rust Effect::resolve_scene_material) to inspect the selected descriptor. Other source/material combinations retain the documented portable default.

@@ -260,6 +260,7 @@ pub struct Scene {
     width: usize,
     height: usize,
     rgba: Arc<[Color]>,
+    uniform_gray: Option<f64>,
     origin: Vec2,
     step: Vec2,
 }
@@ -282,13 +283,21 @@ impl Scene {
         {
             return Err(Error("invalid fixed source"));
         }
+        let v = rgba[0][0];
+        let uniform_gray =
+            ((0. ..=1.).contains(&v) && rgba.iter().all(|c| *c == [v, v, v, 1.])).then_some(v);
         Ok(Self {
             width,
             height,
             rgba: rgba.into(),
+            uniform_gray,
             origin,
             step,
         })
+    }
+    /// Exact uniform opaque linear grayscale source, not a native reducer.
+    pub fn uniform_gray(&self) -> Option<f64> {
+        self.uniform_gray
     }
     /// Share immutable texels while changing the logical lattice origin.
     pub fn with_origin(&self, origin: Vec2) -> Result<Self> {

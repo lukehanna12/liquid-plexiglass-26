@@ -81,3 +81,5 @@ The explicit native blur helper now supports the zero-radius/secondary operand b
 Use `vibrantColorMatrix`, `buttonVibrantLayer`, `tintVibrantLayer` and `keyFillHighlight` (Rust `native_appearance`) for explicit recovered appearance math with host-resolved operands. `createNativeAppearanceEvaluator` evaluates the same operators on WebGPU. `nativeRegularCapsuleEffect(options, notification)` consumes resolved native luminance in the bounded capsule geometry domain, without the authored presentation rim. See [native appearance scope](docs/NATIVE_APPEARANCE.md).
 
 The [resolved native filter handoff](docs/RESOLVED_FILTER.md) exposes the retained v5 scalar relations and independent LPH ABI packing/decoding on both backends, including per-frame host-resolved material feedback.
+
+The [automatic material selector](docs/AUTOMATIC_MATERIAL.md) now uses the recovered settled Regular capsule lattice directly for supported uniform grayscale scenes, with no output-density dependence.

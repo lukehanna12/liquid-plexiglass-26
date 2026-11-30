@@ -1,5 +1,11 @@
 # Changelog
 
+### Automatic material selection
+
+- Apply the verified finite Regular capsule selector directly in ordinary Rust and WebGPU rendering.
+- Share immutable uniform grayscale recognition across rebased sources and select on source changes.
+- Preserve the unresolved presentation path outside the exact measured domain.
+
 
 ### Resolved native filter handoff
 

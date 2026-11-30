@@ -59,12 +59,24 @@ export class ContinuousScene{
  constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={},internal){
   if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>16_777_216||!rgba||rgba.length!==width*height*4||!Array.isArray(origin)||!Array.isArray(step)||origin.length!==2||step.length!==2||!origin.every(Number.isFinite)||!step.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Invalid fixed source");
   this.width=width;this.height=height;this.origin=Object.freeze(origin.slice());this.step=Object.freeze(step.slice());this.#rgba=internal?.key===sharedScene?rgba:Float64Array.from(rgba);
-  this.#integral=internal?.key===sharedScene?internal.integral:{prefix:null};
+  this.#integral=internal?.key===sharedScene?internal.integral:{prefix:null,uniformGray:undefined};
   if(internal?.key!==sharedScene&&!this.#rgba.every(Number.isFinite))throw new RangeError("Nonfinite fixed source");
   Object.freeze(this);
  }
  // Source snapshots are immutable; callers receive defensive copies. No GPU/CPU divergence from mutations.
  get rgba(){return this.#rgba.slice();}
+ // Exact uniform opaque source recognition, cached with immutable storage.
+ // No spatial luminance estimate or output-resolution dependence.
+ get uniformGray(){
+  const cache=this.#integral;
+  if(cache.uniformGray===undefined){
+   const v=this.#rgba[0];
+   let gray=v>=0&&v<=1;
+   for(let i=0;gray&&i<this.#rgba.length;i+=4)gray=this.#rgba[i]===v&&this.#rgba[i+1]===v&&this.#rgba[i+2]===v&&this.#rgba[i+3]===1;
+   cache.uniformGray=gray?v:null;
+  }
+  return cache.uniformGray;
+ }
  // Share immutable texels and the lazily allocated integral across origins.
  withOrigin(origin){return new ContinuousScene(this.width,this.height,this.#rgba,{origin,step:this.step},{key:sharedScene,integral:this.#integral});}
  // Most optical queries are point samples (diamond taps). Defer the exact

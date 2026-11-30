@@ -11,7 +11,7 @@ try{
  const page=await browser.newPage();
  await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async bindings=>{
-  const {Glass,glassEffect,ContinuousScene,createEvaluator,createCanvasRenderer,makeQuery,renderReference}=await import("/web/index.mjs");
+  const {Glass,glassEffect,ContinuousScene,createEvaluator,createCanvasRenderer,makeQuery,renderReference,resolveSceneMaterial,decodeSRGB,render}=await import("/web/index.mjs");
   const {decodeFaceHalfRows}=await import("/web/dashboard-glass-material.js");
   const {pointReference}=await import("/web/gpu-evaluator.mjs");
   const canvas=document.createElement("canvas");canvas.width=16;canvas.height=16;
@@ -53,13 +53,34 @@ try{
     }
    }finally{renderer.dispose();compute.dispose();}
   }
-  return {adapter,controls,words,mismatches,maxReferenceError,canvasBytes,maxCanvasCodeError,changedDefaultBytes};
+  let automaticCases=0,automaticCanvasBytes=0,automaticMaxError=0;
+  const makeSource=k=>{const v=decodeSRGB(k/32);return new ContinuousScene(2,2,Array.from({length:4},()=>[v,v,v,1]).flat());};
+  const autoCanvas=await createCanvasRenderer(canvas,makeSource(0),{offscreen:true});
+  try{
+   for(const scheme of ["light","dark"])for(const k of [0,12,32]){
+    const source=makeSource(k);
+    autoCanvas.updateScene(source);
+    const surface=glassEffect({rect:[0,0,320,64],shape:"capsule",glass:Glass.regular.appearance(scheme)});
+    const explicit=resolveSceneMaterial(surface,source);
+    if(explicit===surface)throw Error("Missing automatic binding");
+    const view={width:16,height:16,origin:[152,24],samples:1};
+    autoCanvas.draw(surface,view);const a=await autoCanvas.readPixels();
+    autoCanvas.draw(explicit,view);const b=await autoCanvas.readPixels();
+    for(let i=0;i<a.length;i++){if(a[i]!==b[i])throw Error("Automatic canvas binding mismatch");automaticCanvasBytes++;}
+    const gpu=await render(surface,source,view,{}, {backend:"gpu"});
+    const ref=renderReference(explicit,source,view);
+    for(let i=0;i<gpu.length;i++)automaticMaxError=Math.max(automaticMaxError,Math.abs(gpu[i]-ref[i]));
+    automaticCases++;
+   }
+  }finally{autoCanvas.dispose();}
+  return {adapter,controls,words,mismatches,maxReferenceError,canvasBytes,maxCanvasCodeError,changedDefaultBytes,automaticCases,automaticCanvasBytes,automaticMaxError};
  },bindings);
  if(native)assert.ok(result.adapter.vendor==="apple"&&!result.adapter.isFallbackAdapter);
  assert.equal(result.controls,6);assert.equal(result.words,11616);assert.equal(result.mismatches,0);
  assert.equal(result.canvasBytes,6144);assert.ok(result.changedDefaultBytes>0);
  assert.ok(result.maxReferenceError<=.001,JSON.stringify(result));assert.ok(result.maxCanvasCodeError<=1,JSON.stringify(result));
- const report={native,...result,scope:"Explicit native half-row transport compared with direct query injection, CPU and offscreen canvas. Not automatic native material selection or whole-native-output equivalence."};
+ assert.equal(result.automaticCases,6);assert.equal(result.automaticCanvasBytes,6144);assert.ok(result.automaticMaxError<=.001,JSON.stringify(result));
+ const report={native,...result,scope:"Explicit native half-row transport compared with direct query injection, CPU and offscreen canvas. Automatic finite grayscale lattice selection also checked. Not unrestricted material selection or whole-native-output equivalence."};
  await mkdir("benchmark-output",{recursive:true});
  await writeFile("benchmark-output/native-face-binding-"+(native?"apple":"swiftshader")+".json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}

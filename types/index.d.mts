@@ -88,7 +88,7 @@ export function stepInteraction(value: number,velocity: number,target: number,dt
 
 export class ContinuousScene {
   constructor(width: number,height: number,rgba: ArrayLike<number>,options?: {origin?: Vec2; step?: Vec2});
-  readonly width: number; readonly height: number; readonly origin: Vec2; readonly step: Vec2; readonly rgba: Float64Array;
+  readonly width: number; readonly height: number; readonly origin: Vec2; readonly step: Vec2; readonly rgba: Float64Array; readonly uniformGray:number|null;
   withOrigin(origin: Vec2): ContinuousScene;
   toFloat32(): Float32Array;
   rect(a:number,b:number,c:number,d:number,channel:number): number;
@@ -101,6 +101,7 @@ export function contourField(contours: Contours,p: Vec2,options?: {fillRule?: Pr
 export function field(surface: Surface,x:number,y:number,options?: {tolerance?:number}): Field;
 export interface Material { readonly amount:number; readonly depth:number; readonly regular:boolean; readonly useFaceMatrix:boolean; readonly airBackground:boolean; readonly rows:readonly number[]; readonly face:Vec2; readonly film:number; readonly pitch:number; readonly filter:PublicFilterScalars; readonly faceScope:string; readonly scope:string }
 export function material(surface:Surface): Material|null;
+export function resolveSceneMaterial(surface:Surface,scene:ContinuousScene):Surface;
 export interface OpticalQuery extends Float32Array { readonly logical?: {geometry:readonly number[];source:Vec2;diamondStep:Vec2|null;lanes:Float64Array} }
 export function makeQuery(surface:Surface,x:number,y:number,state?:Interaction): OpticalQuery;
 export function sample(surface:Surface,scene:ContinuousScene,x:number,y:number,state?:Interaction): RGBA;

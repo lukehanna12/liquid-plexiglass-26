@@ -26,8 +26,10 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(intake.size,(record.oracleIntegrationChanges??[]).length);
  const resolved=new Map((record.resolvedFilterChanges??[]).map(r=>[r.path,r]));
  assert.equal(resolved.size,(record.resolvedFilterChanges??[]).length);
+ const automatic=new Map((record.automaticMaterialChanges??[]).map(r=>[r.path,r]));
+ assert.equal(automatic.size,(record.automaticMaterialChanges??[]).length);
  const previous=async(path,current)=>{
-  for(const layer of [resolved,intake]){
+  for(const layer of [automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -37,7 +39,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   }
   return current;
  };
- /* The two immutable review layers are peeled in reverse chronological order. */
+ /* Immutable review layers are peeled in reverse chronological order. */
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
  const finalization=new Map((record.publicParityChanges??[]).map(r=>[r.path,r]));
@@ -167,6 +169,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of automatic.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of resolved.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of intake.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));

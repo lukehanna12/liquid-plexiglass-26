@@ -247,10 +247,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 140,
+      "line": 171,
       "anchor": "export function glassEffect",
       "scope": "Ordinary rounded-rectangle default, browser keys and host-resolved paths are portable APIs; native-default counterpart is separate.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -271,10 +271,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 173,
+      "line": 204,
       "anchor": "export function material",
       "scope": "Continuous diamond pitch, default blur operands, face interpolation and presentation selection are not identified native producers.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -298,7 +298,7 @@
       "line": 57,
       "anchor": "export class ContinuousScene",
       "scope": "Bilinear reconstruction, hat/box integration, edge extension and prefix storage are portable choices.",
-      "gitBlob": "e5e781f23102f5d7a871029d8094187df2f8bb05",
+      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -335,42 +335,42 @@
     },
     {
       "path": "web/canvas.mjs",
-      "line": 97,
+      "line": 100,
       "anchor": "A fragment cannot return",
       "scope": "Canvas, final quadrature, CPU fallback, sRGB output and device lifetime are portable; active-display color is not recovered.",
-      "gitBlob": "cdc9309ba63756fe1a347bc4b9aba2e03c7321c6",
+      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 330,
+      "line": 366,
       "anchor": "Explicit host mapping",
       "scope": "Supplied native operands and host capture mapping; final coverage quadrature is not native fwidth emulation.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 267,
+      "line": 301,
       "anchor": "glassEffectID",
       "scope": "Portable namespace, identity and grouping keys are not a native view lifecycle.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 269,
+      "line": 303,
       "anchor": "glassEffectTransition",
       "scope": "Matched control interpolation and materialize/identity transitions are portable; native timing and topology not established.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 286,
+      "line": 320,
       "anchor": "glassButtonStyle",
       "scope": "Portable prominent tint and optical interaction; measured native settled button state is separate.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -383,26 +383,26 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 292,
+      "line": 326,
       "anchor": "Smooth minimum",
       "scope": "Smooth minimum and grouping policy are not native merger laws.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 363,
+      "line": 399,
       "anchor": "Portable source-over",
       "scope": "Group order, source-over composition and final subsample integration are portable.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 168,
+      "line": 199,
       "anchor": "glassEffectView",
       "scope": "Host descriptor, not AppKit lifecycle, content layout, accessibility or event dispatch.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -410,7 +410,7 @@
       "line": 416,
       "anchor": "material_with_context",
       "scope": "Finite material projection and fallback parameter selection.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -418,15 +418,15 @@
       "line": 760,
       "anchor": "union_field",
       "scope": "Portable smooth union, not native merger.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 1194,
+      "line": 1242,
       "anchor": "Authored host transition",
       "scope": "Portable transition interpolation, not recovered native animation.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -434,23 +434,23 @@
       "line": 839,
       "anchor": "interaction_step",
       "scope": "Portable optical spring, not native dynamics.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/public.rs",
-      "line": 1341,
+      "line": 1395,
       "anchor": "sample_resolved_group",
       "scope": "Portable group rendering and compositing; native order and coverage unresolved.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/lib.rs",
-      "line": 603,
+      "line": 612,
       "anchor": "dispatch guard",
       "scope": "Finite coordinate guard and final sampling are not formal native optical bounds.",
-      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -639,10 +639,10 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 148,
+      "line": 179,
       "anchor": "Explicit host-supplied half rows, not a recovered automatic adaptive producer.",
       "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -650,15 +650,15 @@
       "line": 601,
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "scope": "Host-managed explicit matrix injection is a portable extension; the native feedback producer, interaction and automatic binding selection remain unresolved.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 38,
+      "line": 39,
       "anchor": "Target-observed QuartzCore affine YCC constructor.",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -666,7 +666,7 @@
       "line": 266,
       "anchor": "Target-observed native YCC affine matrix constructor",
       "scope": "Explicit bounded native constructor arithmetic, verified on exact target. Host supplies scalar and premultiplied fill operands; automatic parameter selection, native timing and native GPU display equivalence remain unresolved.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -682,15 +682,15 @@
       "line": 222,
       "anchor": "Sparse target-observed native YCC affine constructor",
       "scope": "Sparse CPU evaluation of resolved native affine parameters, preserving the original fused lane order; not a native parameter selector or GPU compositor.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 68,
+      "line": 69,
       "anchor": "Bounded settled 320x64 static untinted Regular capsule selector.",
       "scope": "Explicit finite 320x64 settled Regular capsule grayscale selector. Exact reconstructed half rows across all 66 controls, not a general native brightness reducer, adaptive timing model, or direct packed matrix capture for every control.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -698,7 +698,7 @@
       "line": 303,
       "anchor": "Bounded settled 320x64 static untinted Regular capsule binding.",
       "scope": "Explicit finite 320x64 settled Regular capsule grayscale selector. Exact reconstructed half rows across all 66 controls, not a general native brightness reducer, adaptive timing model, or direct packed matrix capture for every control.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -727,18 +727,18 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 80,
+      "line": 81,
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "scope": "Native ARM quantizer instruction sequence on the resolved unit input domain. GPU reduction and scale producer not inferred.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 86,
+      "line": 87,
       "anchor": "Bounded settled Regular capsule handoff",
       "scope": "Conditional 1/64 notification to 1/32 material binding, with 8 native same-process settled controls; no unrestricted selector, timing or arbitrary backdrop claim.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -746,7 +746,7 @@
       "line": 323,
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "scope": "Native ARM quantizer instruction sequence on the resolved unit input domain. GPU reduction and scale producer not inferred.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -754,15 +754,15 @@
       "line": 332,
       "anchor": "Bounded settled Regular capsule handoff",
       "scope": "Conditional 1/64 notification to 1/32 material binding, with 8 native same-process settled controls; no unrestricted selector, timing or arbitrary backdrop claim.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 240,
+      "line": 273,
       "anchor": "Host backend routing; never mask shader, validation or device-loss errors.",
       "scope": "Portable host backend selection, explicit CPU/GPU routing, fail-closed errors and reference fallback. No changes to optical equations.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -775,10 +775,10 @@
     },
     {
       "path": "web/canvas.mjs",
-      "line": 20,
+      "line": 21,
       "anchor": "let context=null;",
       "scope": "Portable context acquisition and resource teardown hardening; not native display composition.",
-      "gitBlob": "cdc9309ba63756fe1a347bc4b9aba2e03c7321c6",
+      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -802,7 +802,7 @@
       "line": 983,
       "anchor": "pub fn with_native_face_binding",
       "scope": "Explicit resolved half rows are preserved in the portable descriptor, not inferred from backdrop or native timing. Host owns validity across geometry changes.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -823,10 +823,10 @@
     },
     {
       "path": "rust/lib.rs",
-      "line": 469,
+      "line": 478,
       "anchor": "let reach = self",
       "scope": "Authored interaction reach, exponential proximity, shift, rim, lighting, tint and film are portable approximations; not recovered native optical feedback.",
-      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -935,10 +935,10 @@
     },
     {
       "path": "rust/public.rs",
-      "line": 1067,
+      "line": 1115,
       "anchor": "pub fn render_air_frame(",
       "scope": "Host capture mapping and binary coverage at each final logical subsample, explicit uniforms are authoritative; premultiplied output integration, not native raster derivatives, automatic parameter selection or native compositor.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -951,18 +951,18 @@
     },
     {
       "path": "web/index.mjs",
-      "line": 95,
+      "line": 96,
       "anchor": "export function nativeRegularCapsuleResolvedBinding",
       "scope": "Explicit resolved notification; measured 64/64.5 realized-point selection, 32..65 geometry extension is extrapolation outside matched cases. No source RGB reducer or layout snapping.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 105,
+      "line": 106,
       "anchor": "export function nativeRegularCapsuleEffect",
       "scope": "Host-provided realized dimensions and native notification; direct AIR background projection removes authored rim. Binding must be refreshed after geometry or feedback changes.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -970,7 +970,7 @@
       "line": 349,
       "anchor": "pub fn native_regular_capsule_resolved_binding",
       "scope": "Geometry-conditioned extension of finite settled notification model; reject unsupported realized gap and sizes, no native feedback producer or pixel-density snapping.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -978,7 +978,7 @@
       "line": 990,
       "anchor": "pub fn with_resolved_native_luma",
       "scope": "Host refresh of explicit settled face words; no inferred timing or continuous native transition selection.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1162,7 +1162,7 @@
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1186,7 +1186,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports independent foreground operator; module routing only.",
-      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1202,7 +1202,7 @@
       "line": 1,
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "scope": "Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable.",
-      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1210,7 +1210,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Typed explicit source and shader operands, not native UI or private parameter producer.",
-      "gitBlob": "c961596df414a016b0688eae33d12f21d6493cea",
+      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1306,15 +1306,15 @@
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/index.mjs",
-      "line": 324,
+      "line": 360,
       "anchor": "export async function renderResolvedFilterFrame",
       "scope": "Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred.",
-      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1322,7 +1322,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports the resolved-filter module; no optical arithmetic change.",
-      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1354,7 +1354,111 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference.",
-      "gitBlob": "c961596df414a016b0688eae33d12f21d6493cea",
+      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/sampling.mjs",
+      "line": 1,
+      "anchor": "// Independent real-arithmetic sampled-scene operator; no framebuffer dependence.",
+      "scope": "Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage.",
+      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/sampling.mjs",
+      "line": 70,
+      "anchor": "get uniformGray",
+      "scope": "Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage.",
+      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 1,
+      "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
+      "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof.",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 114,
+      "anchor": "function uniformLatticeLevel",
+      "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof.",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 122,
+      "anchor": "function observedCapsuleGeometry",
+      "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof.",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 131,
+      "anchor": "export function resolveSceneMaterial",
+      "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof.",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "line": 1,
+      "anchor": "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
+      "scope": "Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing.",
+      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "line": 95,
+      "anchor": "surface=sdk.resolveSceneMaterial",
+      "scope": "Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing.",
+      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/lib.rs",
+      "line": 1,
+      "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
+      "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred.",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 1,
+      "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
+      "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable.",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 1041,
+      "anchor": "pub fn resolve_scene_material",
+      "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable.",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 1080,
+      "anchor": "fn resolve_for_scene",
+      "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable.",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "types/index.d.mts",
+      "line": 1,
+      "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
+      "scope": "Public finite automatic scene-material resolver and immutable uniform source property, not native producer.",
+      "gitBlob": "e64af045f3389ea9c7fa7b71764ea50ce77fbd69",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -1753,6 +1857,48 @@
       "baselineSource": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.prior",
       "reviewedSource": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.reviewed",
       "scope": "Exposes base source dimensions; no finite sampling kernel changes."
+    }
+  ],
+  "automaticMaterialChanges": [
+    {
+      "path": "web/sampling.mjs",
+      "priorGitBlob": "e5e781f23102f5d7a871029d8094187df2f8bb05",
+      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-sampling.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/automatic-material/web-sampling.mjs.reviewed",
+      "scope": "Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage."
+    },
+    {
+      "path": "web/index.mjs",
+      "priorGitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-index.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/automatic-material/web-index.mjs.reviewed",
+      "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof."
+    },
+    {
+      "path": "web/canvas.mjs",
+      "priorGitBlob": "cdc9309ba63756fe1a347bc4b9aba2e03c7321c6",
+      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-canvas.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/automatic-material/web-canvas.mjs.reviewed",
+      "scope": "Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing."
+    },
+    {
+      "path": "rust/lib.rs",
+      "priorGitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
+      "baselineSource": "benchmarks/baselines/automatic-material/rust-lib.rs.prior",
+      "reviewedSource": "benchmarks/baselines/automatic-material/rust-lib.rs.reviewed",
+      "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred."
+    },
+    {
+      "path": "rust/public.rs",
+      "priorGitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
+      "baselineSource": "benchmarks/baselines/automatic-material/rust-public.rs.prior",
+      "reviewedSource": "benchmarks/baselines/automatic-material/rust-public.rs.reviewed",
+      "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable."
     }
   ]
 }

@@ -1,6 +1,7 @@
 import {packPrefix,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {ContinuousScene} from "./sampling.mjs";
-import {makeQuery,sample} from "./index.mjs";
+import * as sdk from "./index.mjs";
+const makeQuery=(...a)=>sdk.makeQuery(...a),sample=(...a)=>sdk.sample(...a);
 import {precisionPlan,renderCPU} from "./precision.mjs";
 
 const srgb=x=>{x=Math.max(0,Math.min(1,x));return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;};
@@ -90,6 +91,8 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
     const width=canvas.width,height=canvas.height;
     if(!Number.isSafeInteger(samples)||samples<1||samples>4||Math.max(width,height)>device.limits.maxTextureDimension2D)throw RangeError("Invalid canvas viewport");
     const viewport={width,height,origin,density,magnification,samples};
+    // Optional for the immutable historical baseline module in regression tests.
+    surface=sdk.resolveSceneMaterial?.(surface,scene)??surface;
     const plan=precisionPlan(surface,scene,viewport);
     if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
     const identity=surface.glass.style==="identity";

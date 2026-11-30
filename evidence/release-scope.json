@@ -23,7 +23,10 @@
         "tests/oracle-integration.test.mjs",
         "tests/resolved-filter.test.mjs",
         "tests/resolved_filter.rs",
-        "docs/RESOLVED_FILTER.md"
+        "docs/RESOLVED_FILTER.md",
+        "tests/automatic-material.test.mjs",
+        "tests/automatic_material.rs",
+        "docs/AUTOMATIC_MATERIAL.md"
       ]
     },
     {
@@ -53,7 +56,8 @@
         "scripts/native-appearance-gpu-check.mjs",
         "scripts/native-compositor-gpu-check.mjs",
         "scripts/air-optics-gpu-check.mjs",
-        "tests/resolved_filter.rs"
+        "tests/resolved_filter.rs",
+        "tests/automatic_material.rs"
       ]
     },
     {

@@ -3,6 +3,7 @@ import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
 import {resolveNativeFilter} from "./native-filter.mjs";
+import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter};
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
@@ -107,6 +108,36 @@ export function nativeRegularCapsuleEffect(options,notification){
  return glassEffect({...options,shape:"capsule",projection:"air-background",nativeFaceBinding:nativeRegularCapsuleResolvedBinding(options.rect.slice(2),notification,options.glass.scheme)});
 }
 
+// Exact finite native uniform-grayscale source domain. ContinuousScene uses
+// linear RGB, as in the canvas output transfer. Accept only exact decoded
+// lattice values or their f32 storage projection; never round an off-grid input.
+function uniformLatticeLevel(scene){
+ const v=scene.uniformGray;
+ if(v===null)return null;
+ const k=Math.round(32*encodeSRGB(v)),d=decodeSRGB(k/32);
+ const bits=new DataView(new ArrayBuffer(8));
+ bits.setFloat64(0,v);const a=bits.getBigUint64(0);bits.setFloat64(0,d);const b=bits.getBigUint64(0);
+ return v===d||v===Math.fround(d)||(a>b?a-b:b-a)<=2n?k:null;
+}
+function observedCapsuleGeometry(w,h,k,scheme){
+ if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
+ if(k!==(scheme==="light"?12:20))return false;
+ return (w===128&&(h===64||h===32&&scheme==="light"))||(w===32&&h===128)||(w===320&&(h===64.5||scheme==="light"&&(h===63.5||h===65)))||(h===320&&(w===64||w===64.5||w===65&&scheme==="light"))||(w===h&&(w===48||w===64&&scheme==="light"));
+}
+const sceneMaterials=new WeakMap();
+// Default single-effect route selects the strongest applicable retained face.
+// Explicit binding, projection, tint, interaction, merged groups, and unknown
+// sources retain the existing portable path. No general native luma producer.
+export function resolveSceneMaterial(surface,scene){
+ if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style!=="regular"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="capsule"||surface.path||surface.blurContext||surface.union!==null)return surface;
+ let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
+ if(cache.has(surface))return cache.get(surface);
+ const k=uniformLatticeLevel(scene),[, ,w,h]=surface.rect;
+ const result=k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme)?nativeRegularCapsuleEffect(surface,k/32):surface;
+ cache.set(surface,result);return result;
+}
+
 export const TARGET="macOS 26.5.1 / 25F80 / M2 / G14G";
 export const SCOPE="finite native geometry and blur evidence; browser optical projection; not native pixel equivalence";
 const finite=(a)=>Array.isArray(a)&&a.every(Number.isFinite);
@@ -203,6 +234,7 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
 export function sample(surface,scene,x,y,state){
  if(!(scene instanceof ContinuousScene)||![x,y].every(Number.isFinite))throw RangeError("Finite logical point and fixed source required");
  if(surface.glass.style==="identity")return [0,0,0,0];
+ surface=resolveSceneMaterial(surface,scene);
  const q=makeQuery(surface,x,y,state);
  const g=field(surface,x,y,{tolerance:state?.fieldTolerance});
  if(g.distance>0)return [0,0,0,0];
@@ -234,6 +266,7 @@ export async function renderRebased(surface,scene,viewport,state,options){
 }
 export function renderReference(surface,scene,viewport,state){
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ surface=resolveSceneMaterial(surface,scene);
  const options={samples:4,...viewport},plan=precisionPlan(surface,scene,options);
  return renderCPU(surface,scene,options,state,sample,{...plan,route:plan.route==="unsupported"?"unsupported":"cpu"});
 }
@@ -242,6 +275,7 @@ function requireBackend(backend){if(!["auto","cpu","gpu"].includes(backend))thro
 export async function render(surface,scene,viewport,state,{backend="auto"}={}){
  requireBackend(backend);
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ surface=resolveSceneMaterial(surface,scene);
  const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
  if(plan.route==="unsupported")throw RangeError("Coordinate precision exhausted; rebase or use higher precision");
  if(surface.glass.style==="identity")return new Float32Array(options.width*options.height*4);
@@ -301,12 +335,14 @@ function groupQuery(group,x,y,spacing,state,computed){
  const q=makeQuery(group[0],x,y,state),f=computed??unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
 }
 export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
+ if(group?.length===1&&group[0]?.glass?.style!=="identity"&&Number.isFinite(spacing)&&spacing>=0){const s=resolveSceneMaterial(group[0],scene);if(s!==group[0])return sample(s,scene,x,y,state);}
  const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
 export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend="auto"}={}){
  requireBackend(backend);
  if(!Array.isArray(group)||!group.length||group.some(s=>!(s?.glass instanceof Glass)))throw RangeError("Invalid union");
  if(!(scene instanceof ContinuousScene))throw TypeError("Fixed source required");
+ if(group.length===1&&group[0].glass.style!=="identity"&&Number.isFinite(spacing)&&spacing>=0){const s=resolveSceneMaterial(group[0],scene);if(s!==group[0])return render(s,scene,viewport,state,{backend});}
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
