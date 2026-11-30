@@ -3,15 +3,16 @@ import {chromium} from "playwright";
 import {startServer} from "./serve.mjs";
 import {mkdir,writeFile} from "node:fs/promises";
 import {bleedCases,foregroundControls} from "./air-recovered-fixtures.mjs";
+import {template,filterInputs} from "./resolved-filter-fixtures.mjs";
 import {makeHalfLevels} from "./air-half-fixtures.mjs";
 const native=process.env.LP_NATIVE==="1";if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async ({halfLevels,bleedCases,foreground})=>{
+ const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,glassEffect}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -71,9 +72,20 @@ try{
      if(maxBleedFrame>2e-4)throw Error("Bleed frame mismatch "+maxBleedFrame);
     }
    }finally{halfGPU.dispose();}
-   return {adapter:gpu.adapter,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half sampling; not executed native Glass"};
+   let resolvedFrames=0,maxResolved=0;
+   for(const q of resolvedInputs){
+    const [width,height]=q.sourceDimensions;
+    const src=AirMipSource.fromHalfWords([{width,height,words:Array.from({length:width*height},(_,i)=>[0x3400+(i%8),0x3800,0x3a00,0x3c00]).flat()}]);
+    const target=glassEffect({rect:[0,0,32,24],shape:"capsule",glass:Glass.regular.interactive().tint([.2,.4,.6,.5])});
+    const a=await renderResolvedFilterFrame(target,src,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"cpu"});
+    const b=await renderResolvedFilterFrame(target,src,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
+    for(let i=0;i<a.rgba.length;i++)maxResolved=Math.max(maxResolved,Math.abs(a.rgba[i]-b.rgba[i]));
+    resolvedFrames++;
+   }
+   if(maxResolved>2e-4)throw Error("Resolved filter frame mismatch "+maxResolved);
+   return {adapter:gpu.adapter,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half sampling; not executed native Glass"};
   }finally{gpu.dispose();}
- },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls()});
+ },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs)});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"air-optics-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}

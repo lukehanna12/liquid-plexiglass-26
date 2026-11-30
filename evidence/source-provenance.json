@@ -84,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "6e82243fb9f78eecd49f4fafc4cfbf35a3c5e1dd",
+      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes."
     },
     {
       "path": "rust/compositor.rs",
@@ -100,19 +100,19 @@
     },
     {
       "path": "rust/half_sampler.rs",
-      "gitBlob": "ec88f1b4e0f7c650fc9dfc6b1e6247bccb1d13db",
+      "gitBlob": "6173d96aef392a22da226a624b94d0b1a19971ae",
       "line": 1,
       "anchor": "//! Finite M2/G14G half texture sampler arithmetic; not a native shader proof.",
       "classification": "bounded-native",
-      "scope": "Finite signed-half interpolation, alignment, truncation, coordinate quantization and mip blends; bounded integer transport, not general G14G execution or logical optical geometry. Adds Clone and Debug only for explicit source ownership; recovered finite numerical kernel unchanged."
+      "scope": "Finite signed-half interpolation, alignment, truncation, coordinate quantization and mip blends; bounded integer transport, not general G14G execution or logical optical geometry. Adds Clone and Debug only for explicit source ownership; recovered finite numerical kernel unchanged. Exposes base source dimensions; no finite sampling kernel changes."
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "2eff52ce3212c70ec813c30afed9b7a20e489eed",
+      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change."
     },
     {
       "path": "rust/main.rs",
@@ -129,6 +129,14 @@
       "anchor": "//! Continuous counterparts of retained QuartzCore fixed_frag_lph_cph AIR helpers.",
       "classification": "bounded-native",
       "scope": "Recovered ordinary and backdrop-aware vibrant matrix and SDF key/fill highlight algebra in continuous f64. CA matrix row interpretation, supplied coverage, explicit ordering and continuous arithmetic are portable, not native half packing, shader selection or active display."
+    },
+    {
+      "path": "rust/native_filter.rs",
+      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "line": 1,
+      "anchor": "//! Resolved CAFilter to LPH ABI handoff. Explicit Context and source operands.",
+      "classification": "bounded-native",
+      "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state."
     },
     {
       "path": "rust/native_interaction.rs",
@@ -172,11 +180,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "5a222c913e4d01c94097fcfa9abf6d11fd3ea402",
+      "gitBlob": "c961596df414a016b0688eae33d12f21d6493cea",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -220,11 +228,11 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "gitBlob": "860dda4e327f6cbefe28fd13c2238aca6d0dcaec",
+      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "classification": "portable",
-      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices."
+      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices. Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency."
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -380,11 +388,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "8df6061e0224a6a27268f821b8551d8a23f66b88",
+      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred."
     },
     {
       "path": "web/native-affine.mjs",
@@ -449,6 +457,14 @@
       "anchor": "// Continuous counterpart of retained AIR supercircle algebra, not native execution.",
       "classification": "mixed",
       "scope": "Recovered AIR mode 4/5 real algebra, native optical normal distinct from gradient; continuous extrapolation, IEEE helper and cast diagnostics are not full native finite arithmetic."
+    },
+    {
+      "path": "web/native-filter.mjs",
+      "gitBlob": "7d30fa99ab4127503e0230c7b55d55d55112f5fa",
+      "line": 1,
+      "anchor": "// Resolved CAFilter -> LPH ABI handoff. Source texture and Context operands",
+      "classification": "bounded-native",
+      "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template."
     },
     {
       "path": "web/native-interaction.mjs",

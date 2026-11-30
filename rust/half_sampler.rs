@@ -202,6 +202,9 @@ impl MipTexture {
         }
         Ok(Self { levels })
     }
+    pub fn dimensions(&self) -> [usize; 2] {
+        [self.levels[0].width, self.levels[0].height]
+    }
     pub fn sample_bits(&self, u: f64, v: f64, lod: f64, c: usize) -> Result<u16> {
         if !lod.is_finite() {
             return Err(Error("finite mip LOD required"));

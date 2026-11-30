@@ -48,3 +48,8 @@ Use AirMipSource.fromHalfWords(levels) for retained finite RGBA16Float sampling.
 decodeAirBackgroundUniforms(bytes, {layout, edr}) returns uniforms and bleed. Supply bleed to evaluateAirBackground, the optional third argument of the WebGPU evaluator's evaluate method, or renderAirFrame's options. Rust exposes evaluate_background and Effect::render_air_background_frame. The prior no-bleed APIs remain available.
 
 decodeAirForegroundUniforms accepts base80 or sdf128 and an explicit EDR value. evaluateAirForeground and the GPU evaluator's evaluateForeground consume logical point, normal, signed distance, derivative width and field opacity. Rust exposes air_foreground::evaluate and MipSource::evaluate_foreground. The SDF prefix is not automatically interpreted as a public shape or field producer. Compose the returned premultiplied working-space result using explicit host layer ordering. Do not infer a native final-display chain from these operations.
+
+
+## Resolved CAFilter state
+
+When native filter controls and the current captured LPH template are available, use resolveNativeFilter or renderResolvedFilterFrame instead of manually constructing the packed scalar and matrix fields. Rust has native_filter::resolve and Binding::render. Supply the actual source lattice dimensions, selected Surface scale, current resolved color matrices and Context gamma; the adapter intentionally rejects unsupported displacement transforms and requires explicit auxiliary blur words outside the retained scale. See RESOLVED_FILTER.md.

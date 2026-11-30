@@ -791,6 +791,7 @@ pub mod compositor;
 pub mod output_color;
 
 pub mod native_appearance;
+pub mod native_filter;
 pub mod native_interaction;
 pub mod native_tint;
 

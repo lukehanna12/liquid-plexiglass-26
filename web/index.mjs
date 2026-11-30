@@ -2,6 +2,8 @@ import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} 
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
+import {resolveNativeFilter} from "./native-filter.mjs";
+export {resolveNativeFilter};
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {evaluateAirBackground,validateAirBleed} from "./air-optics.mjs";
@@ -315,6 +317,14 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
  try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}
  catch(e){if(backend==="auto"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}
  finally{gpu?.dispose();}
+}
+
+// Bind the current resolved filter state on every frame, including during
+// interaction. The supplied native template is authoritative for other lanes.
+export async function renderResolvedFilterFrame(surface,source,template,inputs,viewport,options){
+ const {uniforms,bleed}=resolveNativeFilter(template,inputs);
+ if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
+ return renderAirFrame(surface,source,uniforms,viewport,{...options,bleed,shadowOffset:uniforms.shadowOffset});
 }
 
 // Explicit host mapping. No inference of native capture coordinates or uniforms.

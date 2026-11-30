@@ -376,6 +376,12 @@ impl MipSource {
             native_half: Some(crate::half_sampler::MipTexture::new(textures)?),
         })
     }
+    pub fn dimensions(&self) -> [usize; 2] {
+        self.native_half
+            .as_ref()
+            .map(|s| s.dimensions())
+            .unwrap_or_else(|| [self.levels[0].0, self.levels[0].1])
+    }
     pub fn sample(&self, uv: Vec2, lod: f64) -> Result<Color> {
         if !finite(&uv) || !lod.is_finite() {
             return Err(Error("invalid AIR source coordinate"));

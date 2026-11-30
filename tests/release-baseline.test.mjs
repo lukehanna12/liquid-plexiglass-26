@@ -24,14 +24,20 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
  const intake=new Map((record.oracleIntegrationChanges??[]).map(r=>[r.path,r]));
  assert.equal(intake.size,(record.oracleIntegrationChanges??[]).length);
+ const resolved=new Map((record.resolvedFilterChanges??[]).map(r=>[r.path,r]));
+ assert.equal(resolved.size,(record.resolvedFilterChanges??[]).length);
  const previous=async(path,current)=>{
-  const r=intake.get(path);if(!r)return current;
-  const old=await read(r.baselineSource);
-  assert.equal(blob(old),r.priorGitBlob,path);
-  assert.equal(blob(current),r.gitBlob,path);
-  assert.deepEqual(current,await read(r.reviewedSource),path);
-  return old;
+  for(const layer of [resolved,intake]){
+   const r=layer.get(path);if(!r)continue;
+   const old=await read(r.baselineSource);
+   assert.equal(blob(old),r.priorGitBlob,path);
+   assert.equal(blob(current),r.gitBlob,path);
+   assert.deepEqual(current,await read(r.reviewedSource),path);
+   current=old;
+  }
+  return current;
  };
+ /* The two immutable review layers are peeled in reverse chronological order. */
  const approved=new Map((record.reviewedChanges??[]).map(r=>[r.path,r]));
  assert.equal(approved.size,(record.reviewedChanges??[]).length);
  const finalization=new Map((record.publicParityChanges??[]).map(r=>[r.path,r]));
@@ -161,6 +167,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of resolved.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of intake.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of approved.keys())assert.ok(record.runtime.some(r=>r.path===path));
  for(const path of finalization.keys())assert.ok(record.runtime.some(r=>r.path===path));

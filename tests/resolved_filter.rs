@@ -1,0 +1,134 @@
+use liquid_plexiglass_26::{
+    air_optics::MipSource,
+    native_filter::{decode, resolve, Inputs, Layout, Matrix},
+    public::{Effect, Glass, PublicShape},
+    Viewport,
+};
+const TEMPLATE: &[u8] =
+    include_bytes!("../evidence/qualification/resolved-filter/fixture-template.bin");
+const BINDINGS: &[u8] =
+    include_bytes!("../evidence/qualification/resolved-filter/fixture-bindings.bin");
+fn input(i: usize) -> Inputs {
+    Inputs {
+        source_dimensions: [[64, 64], [128, 64], [128, 128]][i],
+        transform_scale: 1.,
+        selected_surface_scale: 0.25,
+        blur_radius: 4.,
+        bleed_opacity: if i == 2 { 0. } else { 1. },
+        bleed_blur_radius: if i == 1 { 21. } else { 13. },
+        shadow_opacity: [0.65, 0.9, 0.][i],
+        shadow_blur_radius: if i == 1 { 13. } else { 21. },
+        shadow_offset: [[12., 4.], [5., -13.], [-15., 6.]][i],
+        face: Matrix {
+            white: [0.7, 0.8, 0.95][i],
+            black: [0.1, 0.2, 0.5][i],
+            saturation: 1.,
+            premultiplied_fill: [0., 0., 0., 0.35],
+        },
+        bleed: Matrix {
+            white: 0.6,
+            black: 0.2,
+            saturation: 0.8,
+            premultiplied_fill: [0.1, 0.15, 0.05, 0.4],
+        },
+        shadow: Matrix {
+            white: 0.9,
+            black: 0.3,
+            saturation: 0.7,
+            premultiplied_fill: [0., 0., 0., 0.5],
+        },
+        bleed_darken: i == 1,
+        holding_tone_enabled: i == 1,
+        clamp: [1.75, 2.5, 4.][i],
+        gamma: 2.2,
+        debug_clamp_override: 0.,
+        resolved_auxiliary_blur_words: None,
+    }
+}
+#[test]
+fn independent_resolved_binding_matches_js_and_native_heldouts() {
+    for i in 0..3 {
+        let a = resolve(TEMPLATE, Layout::Sdf272, 1., input(i)).unwrap();
+        assert_eq!(&a.bytes, &BINDINGS[i * 272..(i + 1) * 272]);
+        let b = &a.bytes[48..];
+        assert_eq!(&b[200..202], &[[0x29, 0x3d], [0x11, 0x3e], [0x83, 0x3f]][i]);
+        assert_eq!(
+            &b[184..188],
+            if i == 1 {
+                &[0, 0x3c, 0, 0]
+            } else {
+                &[0, 0xbc, 0, 0x3c]
+            }
+        );
+        if i < 2 {
+            assert_eq!(
+                &b[44..48],
+                &[[0x67, 0x66, 0x26, 0x40], [0x67, 0x66, 0x86, 0x40]][i]
+            );
+        }
+        for (layout, template) in [
+            (Layout::Base224, &TEMPLATE[48..]),
+            (Layout::Sdf264, &TEMPLATE[..264]),
+        ] {
+            let a = resolve(template, layout, 1., input(i)).unwrap();
+            let b = decode(&a.bytes, layout, 1.).unwrap();
+            assert_eq!(a.uniforms.face_rows, b.uniforms.face_rows);
+        }
+    }
+}
+#[test]
+fn resolved_filter_renders_live_state_without_authored_interaction() {
+    let a = resolve(TEMPLATE, Layout::Sdf272, 1., input(0)).unwrap();
+    let b = resolve(
+        TEMPLATE,
+        Layout::Sdf272,
+        1.,
+        Inputs {
+            face: input(2).face,
+            ..input(0)
+        },
+    )
+    .unwrap();
+    let effect = Effect::new(
+        "live",
+        [0., 0., 32., 24.],
+        Glass::REGULAR
+            .interactive(true)
+            .tint([0.2, 0.4, 0.6, 0.5])
+            .unwrap(),
+        PublicShape::Capsule,
+    )
+    .unwrap();
+    let source = MipSource::from_half_words(vec![(
+        64,
+        64,
+        [0x3400, 0x3800, 0x3a00, 0x3c00].repeat(4096),
+    )])
+    .unwrap();
+    let view = Viewport {
+        width: 2,
+        height: 2,
+        origin: [14., 10.],
+        density: 1.,
+        magnification: 1.,
+        samples: 1,
+    };
+    let x = a
+        .render(&effect, &source, &view, [0., 0., 32., 24.])
+        .unwrap();
+    let y = b
+        .render(&effect, &source, &view, [0., 0., 32., 24.])
+        .unwrap();
+    assert_ne!(x, y);
+    assert!(y.iter().flatten().all(|v| v.is_finite()));
+    assert!(resolve(
+        TEMPLATE,
+        Layout::Sdf272,
+        1.,
+        Inputs {
+            transform_scale: 2.,
+            ..input(0)
+        }
+    )
+    .is_err());
+}

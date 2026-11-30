@@ -160,7 +160,7 @@ export interface AirPoint {uv:Vec2;normal:Vec2;distance:number;shadowDistance:nu
 export interface AirResult {rgba:RGBA;discarded:boolean;innerLOD:number|null;outerLOD:number|null;shadowLOD:number|null;shadowWeight:number}
 export interface MipLevel {width:number;height:number;values:ArrayLike<number>}
 export class AirMipSource {
- constructor(levels:readonly MipLevel[],options?:{sampling?:"continuous"|"native-half"});readonly count:number;readonly texels:number;readonly sampling:"continuous"|"native-half";
+ constructor(levels:readonly MipLevel[],options?:{sampling?:"continuous"|"native-half"});readonly count:number;readonly texels:number;readonly width:number;readonly height:number;readonly sampling:"continuous"|"native-half";
  static fromHalfWords(levels:readonly {width:number;height:number;words:ArrayLike<number>}[]):AirMipSource;
  static fromFixedMipScenes(entries:readonly FixedMipEntry[]):AirMipSource;
  sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array;words:Uint32Array|null};
@@ -265,3 +265,13 @@ export function nativeRegularCapsuleEffect(options:SurfaceOptions&{glass:Glass},
 /** Exact retained half-word C-stage compatibility, explicit unit alpha and resolved mask. */
 export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean};
 export function createNativeCompositorEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly NativeCompositorQuery[]):Promise<{color0:RGBA;color1:RGBA}[]>;dispose():void}>;
+
+export interface ResolvedFilterMatrix {white:number;black:number;saturation:number;premultipliedFill:Vec4}
+export interface ResolvedFilterInputs {
+ layout:"base224"|"sdf272"|"sdf264";edr:number;sourceDimensions:Vec2;transformScale:number;selectedSurfaceScale:number;blurRadius:number;
+ bleedOpacity:number;bleedBlurRadius:number;shadowOpacity:number;shadowBlurRadius:number;shadowOffset:Vec2;
+ face:ResolvedFilterMatrix;bleed:ResolvedFilterMatrix;shadow:ResolvedFilterMatrix;bleedDarken:boolean;holdingToneEnabled:boolean;clamp:number;gamma:number;debugClampOverride?:number;resolvedAuxiliaryBlurWords?:Vec2|null;
+}
+export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInputs):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;scope:string}>;
+
+export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;

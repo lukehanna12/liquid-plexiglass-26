@@ -23,7 +23,7 @@ export class AirMipSource{
   });
   this.sampling=sampling;
   this.#half=sampling==="native-half"?new NativeHalfMipTexture(this.#levels.map(l=>NativeHalfTexture.fromValues(l.width,l.height,l.values))):null;
-  this.count=this.#levels.length;this.texels=count;Object.freeze(this);
+  this.count=this.#levels.length;this.texels=count;this.width=this.#levels[0].width;this.height=this.#levels[0].height;Object.freeze(this);
  }
  // Explicit native RGBA16Float source words, not generated optical samples.
  static fromHalfWords(levels){

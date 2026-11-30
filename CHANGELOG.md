@@ -1,6 +1,13 @@
 # Changelog
 
 
+### Resolved native filter handoff
+
+- Execute retained v5 scalar relations from resolved filter inputs, preserving captured template fields.
+- Add independent Rust LPH byte decoding and complete resolved-state frame access.
+- Verify exact held-out scalar words and byte-identical packed fixtures, plus Apple M2 frame parity.
+
+
 ### Oracle integration
 
 - Integrated native-half mip sampling in the explicit AIR optical pipeline.

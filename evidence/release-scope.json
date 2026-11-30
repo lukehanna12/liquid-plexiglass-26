@@ -20,7 +20,10 @@
         "docs/FINAL-QUALIFICATION.md",
         "tests/native-appearance.test.mjs",
         "docs/NATIVE_APPEARANCE.md",
-        "tests/oracle-integration.test.mjs"
+        "tests/oracle-integration.test.mjs",
+        "tests/resolved-filter.test.mjs",
+        "tests/resolved_filter.rs",
+        "docs/RESOLVED_FILTER.md"
       ]
     },
     {
@@ -49,7 +52,8 @@
         "scripts/native-appearance-parity.mjs",
         "scripts/native-appearance-gpu-check.mjs",
         "scripts/native-compositor-gpu-check.mjs",
-        "scripts/air-optics-gpu-check.mjs"
+        "scripts/air-optics-gpu-check.mjs",
+        "tests/resolved_filter.rs"
       ]
     },
     {
