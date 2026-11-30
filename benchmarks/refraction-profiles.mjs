@@ -61,10 +61,6 @@ export function profile(operator,bezel,thickness,ior=1.5){
  if(operator==="height-field-bevel-power-component")return t=>{
   const u=clamp((t-.42)/(.97-.42),0,1);return (1-u*u*(3-2*u))**2.2;
  };
- if(operator==="normalized-double-smoothstep-contraction")return t=>{
-  const d=-clamp(t,0,1)*bezel/(bezel*2),u=clamp((d-.15-.8)/(-.8),0,1),a=u*u*(3-2*u);
-  return 1-a*a*(3-2*a);
- };
  if(operator==="circle-snell-ray")return t=>{
   const l=Math.max(0,t-.001),r=Math.min(1,t+.001),d=(circle(r)-circle(l))/Math.max(r-l,.000001),mag=Math.hypot(d,1),nx=-d/mag,ny=-1/mag,eta=1/ior,k=1-eta*eta*(1-ny*ny);
   if(k<0)return 0;const rx=-(eta*ny+Math.sqrt(k))*nx,ry=eta-(eta*ny+Math.sqrt(k))*ny;

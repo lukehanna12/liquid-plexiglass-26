@@ -46,3 +46,14 @@ test("expanded pinned displacement components retain their explicit branch arith
   const q=measureRefraction(name);assert.equal(q.points,384);assert.ok(q.metrics.every(m=>Number.isFinite(m.normalizedRms)&&m.normalizedMax>=m.normalizedRms));
  }
 });
+
+test("all reviewed scale and optical component functions evaluate finite controls",async()=>{
+ const {measureScaleCovariance}=await import("../scripts/operator-bench.mjs");
+ const {OPERATORS}=await import("../benchmarks/operators.mjs");
+ const {mode4Field}=await import("../web/native-field.mjs");
+ const {measureRefraction}=await import("../benchmarks/refraction-profiles.mjs");
+ const m=measureScaleCovariance((...a)=>mode4Field(...a).distance);
+ assert.equal(m.length,6);assert.ok(m.every(x=>x.points===1156&&x.normalizedMax<3e-15));
+ for(const op of Object.values(OPERATORS))assert.ok(measureScaleCovariance((...a)=>op(...a).distance).every(x=>Number.isFinite(x.normalizedRms)));
+ for(const p of ["squircle-forward-snell-tangent-difference","rounded-edge-power-mask","biconvex-straight-edge-component"])assert.equal(measureRefraction(p).points,384);
+});

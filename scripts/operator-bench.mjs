@@ -67,6 +67,7 @@ export async function run(){
   results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),scaleCovariance:measureScaleCovariance((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null});
  }
  const measured=results.filter(x=>x.status==="measured-model-operator");
+ if(measured.length!==mappings.length||mappings.length!==30)throw Error("Not all 30 pinned geometry mappings verified: "+measured.length+"/"+mappings.length);
  const distinct=new Set(measured.map(x=>x.source.operator)).size;
  const peer=measured.find(x=>x.repository==="robinWongM/liquid-glass");
  // Compare a corresponding internal stage under explicit low-alpha controls.

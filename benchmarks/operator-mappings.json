@@ -105,7 +105,7 @@
           "blob": "2e2ae7c8471d0a277dbe76a35806f368aa24aa15",
           "lines": [
             176,
-            181
+            180
           ]
         }
       ]
@@ -751,14 +751,6 @@
       "stage": "optical-field",
       "scope": "Equal-radius specialization; distance only",
       "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
-      "refractionProfile": {
-        "operator": "height-field-bevel-power-component",
-        "lines": [
-          555,
-          561
-        ],
-        "scope": "scalar bevel power versus explicitly supplied normalized height; excludes sampled slope and distance-to-height mapping"
-      },
       "support": [
         {
           "path": "src/shaders.ts",
@@ -768,7 +760,15 @@
             561
           ]
         }
-      ]
+      ],
+      "componentEvidence": {
+        "operator": "height-field-bevel-power-component",
+        "lines": [
+          555,
+          561
+        ],
+        "scope": "height-to-bevel-power component, no established distance-to-height mapping; unranked"
+      }
     },
     {
       "repository": "WXperia/liquid-glass-vue",
