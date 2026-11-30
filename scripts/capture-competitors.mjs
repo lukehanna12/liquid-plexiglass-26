@@ -15,12 +15,12 @@ if(native){
  if(process.platform!=="darwin"||process.arch!=="arm64"||spawnSync("sw_vers",["-buildVersion"],{encoding:"utf8"}).stdout?.trim()!=="25F80"||spawnSync("sysctl",["-n","machdep.cpu.brand_string"],{encoding:"utf8"}).stdout?.trim()!=="Apple M2")throw Error("Exact target Mac required");
  if(!filter.size)throw Error("Native peer execution requires an explicit reviewed fixture filter");
 }
-const root=resolve("benchmark-output/capture"),dest=join(root,native?"exploratory-native"+(compact?"-compact":fixture?"-fixture":""):compact?"exploratory-compact":fixture?"exploratory-fixture":"exploratory");
+const density=Number(process.env.LP_DENSITY??2);
+const root=resolve("benchmark-output/capture"),dest=join(root,(native?"exploratory-native"+(compact?"-compact":fixture?"-fixture":""):compact?"exploratory-compact":fixture?"exploratory-fixture":"exploratory")+(density===2?"":"-"+density+"x"));
 const ownDir=compact?join(root,"bundle-runtime"):resolve("web");
 if(compact){const {buildBrowser}=await import("./build-browser.mjs");await buildBrowser(ownDir);}
 const registry=JSON.parse(await readFile("benchmarks/competitors.json","utf8")).competitors;
 const cases=JSON.parse(await readFile(join(root,"scenes.json"),"utf8")).filter(c=>c.id==="regular-pill-light");
-const density=Number(process.env.LP_DENSITY??2);
 if(!Number.isInteger(density)||density<1||density>4||cases.length!==2)throw Error("Invalid control set");
 await mkdir(dest,{recursive:true});
 const work=await mkdtemp(join(tmpdir(),"lp26-competitors-"));

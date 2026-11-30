@@ -1,0 +1,80 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned SwiftUI/CARenderer Metal target at 1x, sRGB BGRA8 normalized to top-left RGBA8. Not WindowServer, display-compositor or component-level equivalence.",
+  "density": 1,
+  "replicates": 2,
+  "exactGlassReplicates": false,
+  "sourceSHA256": "7834124b87d582b828e8453f7468e40d23c53f985df7eab4d9c7a705bc27ec57",
+  "frames": [
+    {
+      "case": "regular-pill-light-193",
+      "files": [
+        "regular-pill-light-193-a.png",
+        "regular-pill-light-193-b.png"
+      ],
+      "width": 512,
+      "height": 384,
+      "roi": [
+        96,
+        132,
+        320,
+        64
+      ],
+      "sourceSHA256": "64977627c9f107c1808255fcfac6a2dd255b9978642f99a21317e87f48a30673",
+      "identityRGBA256": "d8efe223fae5a04abc1149dec87273278f5fc70c8762fac8bfe40b6e6bf2246a",
+      "glassRGBA256": [
+        "e9b9c7fa1c9d9025222685e6ae0061cc7b2b298ea0bd1882b4894bd4528b92df",
+        "9c1b0411b4743f0a1487234898e38761a536bbd069a38afa633dd61e5e9c4a62"
+      ],
+      "glassPNG256": [
+        "5df087a2443f030e59383fe72a8e6d4f19c1a2202af1c15469ed5d2e0a22f7f3",
+        "85f083657e556a5431832d04ff5c62174344710b4317e5ced5f52acc1fabd240"
+      ],
+      "changedPixels": [
+        19700,
+        19700
+      ],
+      "changedOutsideROI": [
+        0,
+        0
+      ],
+      "replicateMismatch": 11262,
+      "maxReplicateCodeDelta": 1
+    },
+    {
+      "case": "regular-pill-light-197",
+      "files": [
+        "regular-pill-light-197-a.png",
+        "regular-pill-light-197-b.png"
+      ],
+      "width": 512,
+      "height": 384,
+      "roi": [
+        96,
+        132,
+        320,
+        64
+      ],
+      "sourceSHA256": "7543dcee4308af72875ae5ce930a8083e7b54f1e18364b8b503ad279f494d339",
+      "identityRGBA256": "3ab1eb11a5a6a2d00d91bde7153dff0940abc38005010e39b932701303d5c735",
+      "glassRGBA256": [
+        "e0c883946bd543bb82f8bdb1739a684b568a320c9449b4a90a56421ac99d46ee",
+        "613d7f42da9a1c7c940095328ae326ba84480a82ba350c76c53c4762f93605ad"
+      ],
+      "glassPNG256": [
+        "be6eacaf3d8c7c94c2cbec2dc0c1c4ab1e7f11d240100bb2f933ee84a4d8f29f",
+        "dbbfa7585c2a7832f072c1c03313c52c346d0bc489cc6a8a081cde367c870937"
+      ],
+      "changedPixels": [
+        19700,
+        19700
+      ],
+      "changedOutsideROI": [
+        0,
+        0
+      ],
+      "replicateMismatch": 1922,
+      "maxReplicateCodeDelta": 1
+    }
+  ]
+}

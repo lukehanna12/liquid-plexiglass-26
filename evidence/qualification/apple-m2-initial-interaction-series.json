@@ -1,0 +1,384 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Initial exploratory event and no-event series; earlier probe source retained. Different initial scalar states and post-event change are observations, not a causal law.",
+  "sourceSHA256": "1bfefa0105e6c23ce558bee0055209aba8a17bc977fb637a7d11980f5ff3c297",
+  "runs": [
+    {
+      "control": "events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fb99999a0000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fe0000000000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "observations": [
+        {
+          "stage": "hover",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 0.25,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 0.5,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 1,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 0.25,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fd29bde00000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fec812240000000"
+            }
+          }
+        },
+        {
+          "stage": "down",
+          "delay": 0.5,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf81c980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "down",
+          "delay": 1,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "drag",
+          "delay": 0.12,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "drag",
+          "delay": 0.25,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "drag",
+          "delay": 0.5,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "drag",
+          "delay": 1,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "up",
+          "delay": 0.12,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "up",
+          "delay": 0.25,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "up",
+          "delay": 0.5,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        },
+        {
+          "stage": "up",
+          "delay": 1,
+          "changedScalars": {
+            "inputFaceColorMatrixBlack": {
+              "before": "3fb99999a0000000",
+              "after": "3fdf999980000000"
+            },
+            "inputFaceColorMatrixWhite": {
+              "before": "3fe0000000000000",
+              "after": "3fecccccc0000000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "no-events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fdf999980000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fecccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "observations": [
+        {
+          "stage": "hover",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 0.25,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 0.5,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "delay": 1,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 0.25,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 0.5,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "delay": 1,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "delay": 0.25,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "delay": 0.5,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "delay": 1,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "delay": 0.12,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "delay": 0.25,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "delay": 0.5,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "delay": 1,
+          "changedScalars": {}
+        }
+      ]
+    }
+  ]
+}

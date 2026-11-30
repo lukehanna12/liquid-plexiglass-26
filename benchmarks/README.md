@@ -88,3 +88,21 @@ each. Guarded Apple M2 interleaved medians were 2.2875 to 1.875 ms
 (640 x 128) and 7.4875 to 3.8125 ms (1024 x 512). The small software-GPU
 timing was slightly worse. Finite evidence is not a universal GPU compiler
 proof or peer superiority result.
+
+### Owned native offscreen reference
+
+The optional `native/capture-offscreen.sh` uses an owned SwiftUI layer
+tree and public CARenderer Metal target, not system-window capture. At
+1x, the source-only frames match the seeded RGBA8 input exactly after
+vertical orientation normalization. The glass frames change pixels inside
+the intended lens only. Two independent native processes differed by
+at most one output code, so both witnesses are retained and the strict
+exact-repeat check reports failure. The receipts and lossless frames
+are under evidence/qualification/offscreen-reference. The reference is
+not equivalent to active WindowServer display output, and cannot
+independently qualify individual optical components.
+
+The single-fence hardware fixture uses readPixels mapAsync as the
+completion fence; there is no redundant LP26 idle call before readback.
+Both original and revised measurement receipts are retained. This
+is a benchmark correction, not a reduction in optical work.

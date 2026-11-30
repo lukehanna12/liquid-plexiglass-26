@@ -1,0 +1,1271 @@
+{
+  "target": "25F80 / Apple M2",
+  "sourceSHA256": "003201e2cb51aa5800b85f5fde94269962472e67c6751880f36f0f739df8b63c",
+  "scope": "Serial owned-window event/no-event observation; not a causal model, timing law, or qualification pass.",
+  "runs": [
+    {
+      "style": "regular",
+      "scheme": "dark",
+      "control": "no-events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fdf999980000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fecccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 0,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "regular",
+      "scheme": "dark",
+      "control": "events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fdf999980000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fecccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 1,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "regular",
+      "scheme": "dark",
+      "control": "no-events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fdf999980000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fecccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 0,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "regular",
+      "scheme": "dark",
+      "control": "events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "0000000000000000",
+          "inputBleedColorMatrixSaturation": "3ff0000000000000",
+          "inputBleedColorMatrixWhite": "3fe0000000000000",
+          "inputBleedDarkenBlend": "0000000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fdf999980000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fecccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff0000000000000",
+          "inputShadowColorMatrixWhite": "3fe0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 1,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "clear",
+      "scheme": "dark",
+      "control": "no-events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "0000000000000000",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "3fe8000000000000",
+          "inputBleedColorMatrixSaturation": "3ff3333340000000",
+          "inputBleedColorMatrixWhite": "3ff0000000000000",
+          "inputBleedDarkenBlend": "3ff0000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "0000000000000000",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4014000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fa99999a0000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fe99999a0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c043000000000000",
+          "inputInnerRefractionHeight": "402b5c28f5c28f5c",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff3333340000000",
+          "inputShadowColorMatrixWhite": "3ff0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 0,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "clear",
+      "scheme": "dark",
+      "control": "events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "0000000000000000",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "3fe8000000000000",
+          "inputBleedColorMatrixSaturation": "3ff3333340000000",
+          "inputBleedColorMatrixWhite": "3ff0000000000000",
+          "inputBleedDarkenBlend": "3ff0000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "0000000000000000",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4014000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fa99999a0000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3fe99999a0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c043000000000000",
+          "inputInnerRefractionHeight": "402b5c28f5c28f5c",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ff3333340000000",
+          "inputShadowColorMatrixWhite": "3ff0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 1,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "regular",
+      "scheme": "light",
+      "control": "no-events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "3fecccccc0000000",
+          "inputBleedColorMatrixSaturation": "3ff3333340000000",
+          "inputBleedColorMatrixWhite": "3ff0000000000000",
+          "inputBleedDarkenBlend": "3ff0000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fd7333340000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3feeccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ffcccccc0000000",
+          "inputShadowColorMatrixWhite": "3ff0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 0,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    },
+    {
+      "style": "regular",
+      "scheme": "light",
+      "control": "events",
+      "baselineScalars": [
+        {
+          "inputBleedAmount": "402a999999999999",
+          "inputBleedBlurRadius": "0000000000000000",
+          "inputBleedColorMatrixBlack": "3fecccccc0000000",
+          "inputBleedColorMatrixSaturation": "3ff3333340000000",
+          "inputBleedColorMatrixWhite": "3ff0000000000000",
+          "inputBleedDarkenBlend": "3ff0000000000000",
+          "inputBleedDistance0": "3ff0000000000000",
+          "inputBleedDistance1": "0000000000000000",
+          "inputBleedHeight": "402a999999999999",
+          "inputBleedOpacity": "0000000000000000",
+          "inputBlurDistance0": "0000000000000000",
+          "inputBlurDistance1": "0000000000000000",
+          "inputBlurDistance2": "0000000000000000",
+          "inputBlurDistance3": "0000000000000000",
+          "inputBlurDistance4": "0000000000000000",
+          "inputBlurOpacity0": "3ff0000000000000",
+          "inputBlurOpacity1": "3ff0000000000000",
+          "inputBlurOpacity2": "3ff0000000000000",
+          "inputBlurOpacity3": "3ff0000000000000",
+          "inputBlurOpacity4": "3ff0000000000000",
+          "inputBlurRadius": "4000000000000000",
+          "inputClamp": "3ff0000000000000",
+          "inputClampPreserveHue": "0000000000000000",
+          "inputFaceColorMatrixBlack": "3fd7333340000000",
+          "inputFaceColorMatrixSaturation": "3ff0000000000000",
+          "inputFaceColorMatrixWhite": "3feeccccc0000000",
+          "inputFaceOpacity": "3ff0000000000000",
+          "inputInnerRefractionAmount": "c03e666666666667",
+          "inputInnerRefractionHeight": "4023000000000000",
+          "inputMaxHeadroom": "40c3878000000000",
+          "inputOuterRefractionAmount": "0000000000000000",
+          "inputOuterRefractionHeight": "0000000000000000",
+          "inputRefractionDistance0": "bff0000000000000",
+          "inputRefractionDistance1": "bfe0000000000000",
+          "inputRefractionOpacity": "0000000000000000",
+          "inputSDRGradientDistance0": "0000000000000000",
+          "inputSDRGradientDistance1": "0000000000000000",
+          "inputSDRHoldingToneEnabled": "0000000000000000",
+          "inputSDRHoldingToneWhite": "3ff0000000000000",
+          "inputSDRShadowOpacity": "0000000000000000",
+          "inputShadowAmount": "4037c00000000000",
+          "inputShadowBlurRadius": "0000000000000000",
+          "inputShadowColorMatrixBlack": "0000000000000000",
+          "inputShadowColorMatrixSaturation": "3ffcccccc0000000",
+          "inputShadowColorMatrixWhite": "3ff0000000000000",
+          "inputShadowDistanceOffset": "0000000000000000",
+          "inputShadowHeight": "402e666666666667",
+          "inputShadowOpacity": "0000000000000000",
+          "inputShadowRadius": "0000000000000000",
+          "inputShadowVibrancyContribution": "0000000000000000"
+        }
+      ],
+      "clicks": 1,
+      "observations": [
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "hover",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "down",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.12,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.37,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 0.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "drag",
+          "elapsedSinceEvent": 1.87,
+          "pressed": true,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.12,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.37,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 0.87,
+          "pressed": false,
+          "changedScalars": {}
+        },
+        {
+          "stage": "up",
+          "elapsedSinceEvent": 1.87,
+          "pressed": false,
+          "changedScalars": {}
+        }
+      ]
+    }
+  ]
+}

@@ -79,9 +79,15 @@ func emit(_ o: [String:Any]) {
     let outside=CommandLine.arguments.count>3 && CommandLine.arguments[3]=="outside"
     let common: [(String,NSEvent.EventType,Double,Double)]=[("hover",.mouseMoved,150,100),("down",.leftMouseDown,150,100)]
     let sequence=common+(outside ? [("dragOutside",.leftMouseDragged,10,10),("dragInside",.leftMouseDragged,170,100),("releaseOutside",.leftMouseUp,10,10)] : [("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)])
+    let series=CommandLine.arguments.contains("series")
+    let noEvents=CommandLine.arguments.contains("no-events")
+    precondition(!noEvents || series)
     for (label,eventType,x,y) in sequence {
-        ev(eventType,x,y)
-        settle(0.12)
+        if !noEvents {ev(eventType,x,y)}
+        var elapsed=0.0
+        for delay in (series ? [0.12,0.25,0.5,1.0] : [0.12]) {
+        settle(delay)
+        elapsed += delay
         let now=layers(l)
         let added=now.filter { q in !old.contains(where:{$0===q}) }
         let matrices=added.compactMap { q -> [String:Any]? in
@@ -89,7 +95,8 @@ func emit(_ o: [String:Any]) {
             return ["matrix":m,"opacity":q.opacity,"rgba":q.backgroundColor?.components ?? []]
         }
         let current=now.filter { NSStringFromClass(type(of:$0))=="CABackdropLayer" }.map(scalarWords)
-        emit(["stage":label,"style":style,"scheme":dark ? "dark":"light","layers":now.count,"added":added.count,"overlayMatrices":matrices,"unchangedBackdropScalars":before==current,"beforeScalars":before,"currentScalars":current,"textMatrices":now.filter {NSStringFromClass(type(of:$0)).contains("CGDrawingLayer")}.compactMap(matrix)])
+        emit(["stage":label,"delay":delay,"elapsedSinceEvent":elapsed,"style":style,"scheme":dark ? "dark":"light","layers":now.count,"added":added.count,"overlayMatrices":matrices,"unchangedBackdropScalars":before==current,"beforeScalars":before,"currentScalars":current,"textMatrices":now.filter {NSStringFromClass(type(of:$0)).contains("CGDrawingLayer")}.compactMap(matrix)])
+        }
     }
 }
 MainActor.assumeIsolated { run() }
