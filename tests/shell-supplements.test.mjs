@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {shellFixtureText} from "../scripts/shell-fixtures.mjs";
-import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample,nativeShellMaterial,nativeShellBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "../web/index.mjs";
+import {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest,clockFontRequest,clockFontPaths,clockFontSVGPaths,ContinuousScene,renderShellFrame,shellLayer,shellLayout,shellGlassSurface,shellSolidSample,nativeShellMaterial,nativeShellBinding,nativeShellCapturedBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer,prepareVectorPath,AirMipSource} from "../web/index.mjs";
 const eq=(a,b,t=1e-9)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>assert.ok(Math.abs(v-b[i])<=t,JSON.stringify({i,v,expected:b[i]})));};
 test("shell observations remain tied to the finite owned target geometry",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/target.json",import.meta.url)));
@@ -109,14 +109,14 @@ test("shell parity fixture is deterministic and Oracle clock bytes remain pinned
  assert.equal(createHash("sha256").update(raw).digest("hex"),"227718476d867a94f217106205b4d2d2b314c7985d679aea4a48b62733e9bf52");
  const oracle=JSON.parse(raw);assert.equal(oracle.target.build,"25F80");
  assert.equal(oracle.cases.filter(c=>c.parameters[2]===".SFNS"&&c.parameters[3]===0).length,5);
- const fixture=readFileSync(new URL("parity.txt",root),"utf8");assert.equal(fixture.trim().split("\n").length,163);assert.equal(await shellFixtureText(),fixture);
+ const fixture=readFileSync(new URL("parity.txt",root),"utf8");assert.equal(fixture.trim().split("\n").length,199);assert.equal(await shellFixtureText(),fixture);
 });
 
 test("target hardware receipt is bound to the tested supplemental source overlay",()=>{
  const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-supplements/apple-m2.json",import.meta.url)));
- assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,22);
+ assert.equal(receipt.target.build,"25F80");assert.equal(receipt.font.requests,7);assert.equal(receipt.webgpu.cases,42);
  assert.equal(receipt.webgpu.adapter.vendor,"apple");assert.equal(receipt.webgpu.adapter.isFallbackAdapter,false);
- assert.equal(receipt.portableParity.cases,163);
+ assert.equal(receipt.portableParity.cases,199);
  for(const [path,sha] of Object.entries(receipt.sourceOverlay)){
   const b=readFileSync(new URL("../"+path,import.meta.url));
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
@@ -178,4 +178,69 @@ test("vibrancy qualification is bound to the measured operator source",()=>{
   const b=readFileSync(new URL("../"+path,import.meta.url));
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
  }
+});
+
+
+test("resolved shell foreground composes exact matrix before final sample integration",async()=>{
+ const scheme="dark",rect=[0,0,8,8],scene=new ContinuousScene(1,1,[.2,.4,.6,1]);
+ const source=new AirMipSource([{width:1,height:1,values:[.1,.2,.3,.5]}]);
+ const layers=[shellLayer("under",rect,0,scheme,"solid",[.2,.4,.6,.5]),shellLayer("mark",rect,0,scheme,"solid",[1,0,0,1],.8)];
+ const q=shellLayout("test",rect,layers,{}),path=prepareVectorPath([[[[0,0],[8,0]],[[8,0],[8,8]],[[8,8],[0,0]]]]);
+ const binding={profile:"apps",source,sourceRect:rect,lod:0,opacity:.5,preserveHue:false,path};
+ const expected=nativeShellVibrantLayer("apps",scheme,{sourceAlpha:.4,sampled:[.1,.2,.3,.5],destination:[.1,.2,.3,.5],preserveHue:false});
+ const f=async(x,y,m=1,foreground={mark:binding})=>renderShellFrame(q,scene,{width:1,height:1,origin:[x-.5/m,y-.5/m],magnification:m,samples:1},{backend:"cpu",foreground});
+ eq(await f(6,2),expected,1e-6);eq(await f(6,2,125000),expected,1e-6);eq(await f(2,6),[.1,.2,.3,.5],1e-6);
+ eq(await f(6,2,1,{}),[.82,.04,.06,.9],1e-6);
+ await assert.rejects(()=>f(6,2,1,{absent:binding}),/Invalid shell foreground/);
+ await assert.rejects(()=>f(6,2,1,{mark:{...binding,opacity:2}}),/Invalid shell foreground/);
+ const bad=prepareVectorPath([[[[-1,0],[8,0]],[[8,0],[8,8]],[[8,8],[-1,0]]]]);
+ await assert.rejects(()=>f(6,2,1,{mark:{...binding,path:bad}}),/outside layer bounds/);
+});
+
+
+test("captured shell source maps and backdrop scales remain available without host remapping",async()=>{
+ const receipt=JSON.parse(readFileSync(new URL("../evidence/qualification/shell-materials/receipt.json",import.meta.url)));
+ for(const [name,p] of Object.entries(receipt.profiles)){
+  const scheme=name.endsWith("-light")?"light":"dark",kind=name.slice(0,-scheme.length-1),b=nativeShellCapturedBinding(kind,scheme);
+  const raw=b.capture.bytes,d=new DataView(raw.buffer);
+  eq(b.uniforms.displacementMatrix,Array.from({length:4},(_,i)=>d.getFloat32(48+4*i,true)),0);
+  const bounds=p.graph.find(x=>x.startsWith("LAYER 3 CABackdropLayer")).split(" ").slice(-2).map(Number);
+  eq(b.geometry.size,bounds,0);
+  assert.equal(b.geometry.backdropScale,Number(p.graph.find(x=>x.startsWith("SCALE ")).match(/Optional\(([^)]+)\)/)[1]));
+ }
+ const q=desktopWidget({scheme:"dark",active:true}),scene=new ContinuousScene(1,1,[.2,.4,.6,1]),source=shellSourceFromScene(scene);
+ const view={width:1,height:1,origin:[80,80],samples:1};
+ const f=await renderShellFrame(q,scene,view,{backend:"cpu",nativeSource:{...source,mapping:"captured"}});
+ assert.ok(f.every(Number.isFinite));
+ await assert.rejects(()=>renderShellFrame(q,scene,view,{backend:"cpu",nativeSource:{...source,mapping:"invented"}}),/Invalid shell source mapping/);
+});
+
+test("five shell families use the unchanged six-gate evidence standard",()=>{
+ const root=new URL("../",import.meta.url);
+ const dir=new URL("evidence/qualification/shell-supplements/",root);
+ const audit=JSON.parse(readFileSync(new URL("applicability.json",dir)));
+ const capture=JSON.parse(readFileSync(new URL("../shell-materials/receipt.json",dir)));
+ const hardware=JSON.parse(readFileSync(new URL("apple-m2.json",dir)));
+ const appearance=JSON.parse(readFileSync(new URL("../shell-materials/vibrancy-qualification.json",dir)));
+ assert.equal(audit.contract,"docs/RELEASE-GATE.md");
+ assert.deepEqual(audit.families.map(f=>f.id),["clock-font","notifications","apps","widgets","dock"]);
+ assert.equal(audit.target.build,capture.target.build);
+ assert.equal(audit.crossComponent.backgroundProfiles,Object.keys(capture.profiles).length);
+ assert.equal(audit.crossComponent.bindingJoins,Object.values(capture.profiles).reduce((n,p)=>n+p.joins,0));
+ assert.equal(audit.crossComponent.dockGeometryControls,capture.dockGeometry.length);
+ assert.equal(audit.crossComponent.fontSizeControls,hardware.font.requests);
+ assert.equal(audit.crossComponent.rustJsShellControls,hardware.portableParity.cases);
+ assert.equal(audit.crossComponent.appleGpuShellControls,hardware.webgpu.cases);
+ assert.equal(audit.crossComponent.appearanceControls,appearance.webgpu.cases);
+ assert.equal(audit.crossComponent.vibrancyProfiles,appearance.profiles);
+ assert.equal(audit.crossComponent.uniqueVibrancyMatrices,appearance.uniqueMatrices);
+ for(const f of audit.families){
+  assert.ok(f.portableOrHost.length&&f.operations.length>=2);
+  for(const path of f.evidence)assert.ok(readFileSync(new URL(path,dir)).length);
+  for(const operation of f.operations)for(const path of operation.consumer)assert.ok(readFileSync(new URL(path,root)).length);
+ }
+ for(const path of audit.verification)assert.ok(readFileSync(new URL(path,root)).length);
+ const gate=JSON.parse(readFileSync(new URL("evidence/release-scope.json",root)));
+ assert.equal(gate.gates.length,6);
+ assert.ok(gate.gates.find(g=>g.id==="evidence-consistent-fidelity").checks.includes("evidence/qualification/shell-supplements/applicability.json"));
 });

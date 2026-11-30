@@ -24,18 +24,26 @@ export function nativeShellMaterial(kind,scheme){
  const key=kind+"-"+scheme;if(!Object.hasOwn(CAPTURED,key))throw RangeError("Unknown native shell profile");
  const hex=CAPTURED[key];return Object.freeze({kind,scheme,layout:"sdf264",get bytes(){return Uint8Array.from(hex.match(/../g),x=>parseInt(x,16));}});
 }
-export function nativeShellBinding(kind,scheme,sourceRect,edr=1){
- if(!Array.isArray(sourceRect)||sourceRect.length!==4||!sourceRect.every(Number.isFinite)||sourceRect[2]<=0||sourceRect[3]<=0)throw RangeError("Invalid native shell source rectangle");
+// The original displacement map is available for a host holding the matching
+// native capture source; never infer the private source extent or feedback law.
+export function nativeShellCapturedBinding(kind,scheme,edr=1){
  const capture=nativeShellMaterial(kind,scheme),raw=capture.bytes,bytes=raw.slice(),d=new DataView(bytes.buffer,48);
  if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
  if(d.getUint16(190,true)===0&&!Number.isFinite(d.getFloat32(76,true)))d.setFloat32(76,0,true);
  const decoded=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
- // Host logical coordinate map. The captured native diagonal is retained
- // verbatim in capture.bytes; no native capture-rectangle producer is inferred.
+ const header=new DataView(raw.buffer);
+ return Object.freeze({capture,uniforms:decoded.uniforms,bleed:decoded.bleed,
+  // Owned probe's logical bounds and graph scale, not a capture-size formula.
+  geometry:Object.freeze({size:Object.freeze([2*header.getFloat32(0,true),2*header.getFloat32(4,true)]),backdropScale:kind==="dock"?.5:.25})});
+}
+export function nativeShellBinding(kind,scheme,sourceRect,edr=1){
+ if(!Array.isArray(sourceRect)||sourceRect.length!==4||!sourceRect.every(Number.isFinite)||sourceRect[2]<=0||sourceRect[3]<=0)throw RangeError("Invalid native shell source rectangle");
+ const decoded=nativeShellCapturedBinding(kind,scheme,edr);
+ // Host logical coordinate map. Exact captured words remain accessible.
  const matrix=Object.freeze([1/sourceRect[2],0,0,-1/sourceRect[3]]);
  if(!matrix.every(Number.isFinite))throw RangeError("Shell source precision exhausted");
  const uniforms=Object.freeze({...decoded.uniforms,displacementMatrix:matrix});
- return Object.freeze({capture,uniforms,bleed:decoded.bleed});
+ return Object.freeze({...decoded,uniforms});
 }
 // A fixed-source adapter, not an output-dependent optical cache. Build a
 // continuous box-integration pyramid from the immutable input image only.

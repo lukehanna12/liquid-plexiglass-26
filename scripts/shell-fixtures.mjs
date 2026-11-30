@@ -1,4 +1,4 @@
-import {desktopWidget,appsGallery,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationPose,applyNotificationPose,notificationDragPose,clockFontPaths,renderShellFrame,ContinuousScene} from "../web/index.mjs";
+import {desktopWidget,appsGallery,dockLayout,dockResize,dockMagnification,notificationState,advanceNotification,notificationLayout,notificationPose,applyNotificationPose,notificationDragPose,clockFontPaths,renderShellFrame,ContinuousScene,shellLayout,shellLayer,shellNativeLayer,prepareVectorPath,shellSourceFromScene,AirMipSource,nativeShellCapturedBinding} from "../web/index.mjs";
 import {pathToFileURL} from "node:url";
 const schemes=["light","dark"],orientations=["bottom","left","right"];
 const profiles=["notification","notification-subdued","dock","apps","widget","widget-subdued"];
@@ -45,6 +45,24 @@ export async function shellFixtureRows(){
   const scheme=schemes[s],q=k<2?desktopWidget({scheme,active:k===1}):k===2?appsGallery({scheme}):k===3?dockLayout({scheme,length:200}):notificationLayout(makeState(2,0,0,0),{scheme,subdued:k===5,screen:[0,0,400,300]});
   const [x,y,w,h]=q.rect,origin=[x+w/2-.5,y+h/2-.5];
   const f=await renderShellFrame(q,varied,{width:2,height:2,origin,samples:2},{backend:"cpu"});add("varied",[s,k],Array.from(f));
+ }
+ for(let s=0;s<2;s++)for(let k=0;k<profiles.length;k++)for(const vector of [0,1]){
+  const scheme=schemes[s],profile=profiles[k],rect=[0,0,16,16],source=shellSourceFromScene(varied);
+  const layers=[shellNativeLayer("base",rect,3,scheme,profile),shellLayer("mark",[4,4,8,8],1,scheme,"solid",[.9,.1,.2,.7],.8)];
+  const q=shellLayout("foreground-fixture",rect,layers,{});
+  const path=vector?prepareVectorPath([[[[4,4],[12,4]],[[12,4],[12,12]],[[12,12],[4,4]]]]):null;
+  const f=await renderShellFrame(q,varied,{width:4,height:4,origin:[4.125,4],density:.5,samples:2},{backend:"cpu",foreground:{mark:{profile,source:source.source,sourceRect:source.sourceRect,lod:.4,opacity:.6,preserveHue:Boolean(vector),path}}});
+  add("foreground",[s,k,vector],Array.from(f));
+ }
+ for(let s=0;s<2;s++)for(let k=0;k<profiles.length;k++){
+  const scheme=schemes[s],profile=profiles[k],rect=[0,0,16,16],capture=nativeShellCapturedBinding(profile,scheme);
+  const sourceRect=[-8,-8,1/capture.uniforms.displacementMatrix[0],-1/capture.uniforms.displacementMatrix[3]];
+  // Synthetic controls for the explicit captured mapping and source formats,
+  // not claimed to be the actual native capture textures.
+  const source=s?AirMipSource.fromBGRA8Bytes([{width:2,height:2,values:[16,64,128,255,64,128,192,255,192,64,32,255,32,192,64,255]}]):AirMipSource.fromHalfWords([{width:2,height:2,words:[0x3400,0x3800,0x3a00,0x3c00,0x3800,0x3a00,0x3400,0x3c00,0x3a00,0x3400,0x3800,0x3c00,0x3400,0x3a00,0x3800,0x3c00]}]);
+  const q=shellLayout("capture-fixture",rect,[shellNativeLayer("base",rect,3,scheme,profile)],{});
+  const f=await renderShellFrame(q,scene,{width:2,height:2,origin:[4,4],samples:1},{backend:"cpu",nativeSource:{source,sourceRect,mapping:"captured"}});
+  add("captured",[s,k],Array.from(f));
  }
  const run={schema:1,font:".SFNS-Regular",size:63,metrics:[10,60,12],glyphs:[{font:".SFNS-Regular",position:[5,0],contours:[[[[0,0],[1,2],[2,0]],[[2,0],[3,1],[4,1],[5,0]],[[5,0],[0,0]]]]}]};
  for(const origin of [[0,0],[10,20],[10000,-10000]])add("clock",origin,clockFontPaths(run,origin)[0].contours.flat(2).flat());

@@ -2,7 +2,7 @@ use liquid_plexiglass_26::{
     clock_font::{clock_font_paths, ClockGlyph, ClockRun},
     public::Scheme,
     shell::*,
-    shell_native_material::ShellMaterial,
+    shell_native_material::{source_from_scene, ShellMaterial},
     Scene, Viewport,
 };
 fn flatten(layers: &[Layer]) -> Vec<f64> {
@@ -353,6 +353,138 @@ fn independent_rust_shell_layout_and_frame_parity() {
                     .flatten()
                     .collect()
             }
+            "foreground" => {
+                let profiles = [
+                    ShellMaterial::Notification,
+                    ShellMaterial::NotificationSubdued,
+                    ShellMaterial::Dock,
+                    ShellMaterial::Apps,
+                    ShellMaterial::Widget,
+                    ShellMaterial::WidgetSubdued,
+                ];
+                let profile = profiles[i[1] as usize];
+                let scene = Scene::new(
+                    5,
+                    3,
+                    (0..15)
+                        .map(|j| {
+                            std::array::from_fn(|c| {
+                                if c == 3 {
+                                    1.
+                                } else {
+                                    ((j * 4 + c) % 17) as f64 / 16.
+                                }
+                            })
+                        })
+                        .collect(),
+                    [0., 0.],
+                    [50., 50.],
+                )
+                .unwrap();
+                let (source, source_rect) = source_from_scene(&scene).unwrap();
+                let layers = [
+                    Layer::native_glass("base", [0., 0., 16., 16.], 3., scheme, profile, 1.)
+                        .unwrap(),
+                    Layer::new(
+                        "mark",
+                        [4., 4., 8., 8.],
+                        1.,
+                        scheme,
+                        LayerKind::Solid([0.9, 0.1, 0.2, 0.7]),
+                        0.8,
+                    )
+                    .unwrap(),
+                ];
+                let path = liquid_plexiglass_26::vector::Path::new_with_fill_rule(
+                    vec![vec![
+                        vec![[4., 4.], [12., 4.]],
+                        vec![[12., 4.], [12., 12.]],
+                        vec![[12., 12.], [4., 4.]],
+                    ]],
+                    1e-4,
+                    liquid_plexiglass_26::vector::FillRule::NonZero,
+                )
+                .unwrap();
+                let bindings = [ShellForegroundBinding {
+                    id: "mark",
+                    profile,
+                    source: &source,
+                    source_rect,
+                    lod: 0.4,
+                    opacity: 0.6,
+                    preserve_hue: i[2] == 1.,
+                    path: if i[2] == 1. { Some(&path) } else { None },
+                }];
+                let view = Viewport {
+                    width: 4,
+                    height: 4,
+                    origin: [4.125, 4.],
+                    density: 0.5,
+                    magnification: 1.,
+                    samples: 2,
+                };
+                render_layers_foreground(&layers, &scene, &view, &bindings)
+                    .unwrap()
+                    .into_iter()
+                    .flatten()
+                    .collect()
+            }
+            "captured" => {
+                let profiles = [
+                    ShellMaterial::Notification,
+                    ShellMaterial::NotificationSubdued,
+                    ShellMaterial::Dock,
+                    ShellMaterial::Apps,
+                    ShellMaterial::Widget,
+                    ShellMaterial::WidgetSubdued,
+                ];
+                let profile = profiles[i[1] as usize];
+                let b = profile.captured_binding(scheme, 1.).unwrap();
+                let source_rect = [
+                    -8.,
+                    -8.,
+                    1. / b.uniforms.displacement_matrix[0],
+                    -1. / b.uniforms.displacement_matrix[3],
+                ];
+                let source = if scheme == Scheme::Dark {
+                    liquid_plexiglass_26::air_optics::MipSource::from_bgra8_bytes(vec![(
+                        2,
+                        2,
+                        vec![
+                            16, 64, 128, 255, 64, 128, 192, 255, 192, 64, 32, 255, 32, 192, 64, 255,
+                        ],
+                    )])
+                    .unwrap()
+                } else {
+                    liquid_plexiglass_26::air_optics::MipSource::from_half_words(vec![(
+                        2,
+                        2,
+                        vec![
+                            0x3400, 0x3800, 0x3a00, 0x3c00, 0x3800, 0x3a00, 0x3400, 0x3c00, 0x3a00,
+                            0x3400, 0x3800, 0x3c00, 0x3400, 0x3a00, 0x3800, 0x3c00,
+                        ],
+                    )])
+                    .unwrap()
+                };
+                let layers =
+                    [
+                        Layer::native_glass("base", [0., 0., 16., 16.], 3., scheme, profile, 1.)
+                            .unwrap(),
+                    ];
+                let view = Viewport {
+                    width: 2,
+                    height: 2,
+                    origin: [4., 4.],
+                    density: 1.,
+                    magnification: 1.,
+                    samples: 1,
+                };
+                render_layers_captured(&layers, &source, source_rect, 1., &view, &[])
+                    .unwrap()
+                    .into_iter()
+                    .flatten()
+                    .collect()
+            }
             "clock" => {
                 let run = ClockRun {
                     schema: 1,
@@ -381,7 +513,7 @@ fn independent_rust_shell_layout_and_frame_parity() {
             _ => panic!("unknown fixture"),
         };
         assert_eq!(actual.len(), expected.len(), "{line}");
-        let tolerance = if matches!(fields[0], "render" | "varied") {
+        let tolerance = if matches!(fields[0], "render" | "varied" | "foreground" | "captured") {
             2e-5
         } else {
             1e-9
@@ -399,7 +531,7 @@ fn independent_rust_shell_layout_and_frame_parity() {
         }
         count += 1;
     }
-    assert_eq!(count, 163);
+    assert_eq!(count, 199);
 }
 #[test]
 fn observed_geometry_and_native_event_boundaries() {
@@ -468,6 +600,32 @@ fn exact_native_shell_capture_words() {
         };
         let kind = kinds[i / 2];
         assert_eq!(kind.bytes(scheme), expected);
+        let capture = kind.captured_binding(scheme, 1.).unwrap();
+        let raw = kind.bytes(scheme);
+        let expected_matrix = std::array::from_fn(|i| {
+            f64::from(f32::from_le_bytes(
+                raw[48 + i * 4..52 + i * 4].try_into().unwrap(),
+            ))
+        });
+        assert_eq!(capture.uniforms.displacement_matrix, expected_matrix);
+        let (size, scale) = kind.capture_geometry(scheme);
+        assert_eq!(
+            size,
+            match kind {
+                ShellMaterial::Notification | ShellMaterial::NotificationSubdued => [344., 57.],
+                ShellMaterial::Dock => [500., 59.],
+                ShellMaterial::Apps => [844., 577.],
+                _ => [164., 164.],
+            }
+        );
+        assert_eq!(
+            scale,
+            if kind == ShellMaterial::Dock {
+                0.5
+            } else {
+                0.25
+            }
+        );
         let b = kind.binding(scheme, [10., 20., 256., 128.], 1.).unwrap();
         assert_eq!(
             b.uniforms.displacement_matrix,

@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "contract": "docs/RELEASE-GATE.md",
+  "criterion": "Strongest applicable retained evidence, exact native words and observed endpoints; unobserved domains specifically annotated and host-resolved or portable. No unrestricted native-equivalence claim.",
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2"
+  },
+  "families": [
+    {
+      "id": "clock-font",
+      "evidence": [
+        "clock-oracle.json",
+        "target.json"
+      ],
+      "operations": [
+        {
+          "name": "font family and weight",
+          "consumer": [
+            "docs/native/clock-font.swift",
+            "web/clock-font.mjs",
+            "rust/clock_font.rs"
+          ],
+          "domain": "Observed system UI family and weight, native CoreText shaping for arbitrary supported point size."
+        },
+        {
+          "name": "optical size and original curves",
+          "consumer": [
+            "docs/native/clock-font.swift",
+            "native/verify-shell-font.mjs",
+            "web/clock-font.mjs",
+            "rust/clock_font.rs"
+          ],
+          "domain": "Seven native point-size controls, original logical outlines."
+        }
+      ],
+      "portableOrHost": [
+        "Host-native text shaping/fallback, not an embedded font file or unobserved LoginUIKit appearance."
+      ]
+    },
+    {
+      "id": "notifications",
+      "evidence": [
+        "target.json",
+        "../shell-materials/receipt.json",
+        "../shell-materials/vibrancy.txt"
+      ],
+      "operations": [
+        {
+          "name": "realized banner bounds and public state endpoints",
+          "consumer": [
+            "web/shell-notifications.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Observed 344 x 57 compact card, top 50 and right 16; finite observed arrival/expiry only."
+        },
+        {
+          "name": "normal/subdued optics and vibrancy",
+          "consumer": [
+            "web/shell-native-material.mjs",
+            "rust/shell_native_material.rs",
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Exact captured background and graph matrix words; explicit source and coverage."
+        }
+      ],
+      "portableOrHost": [
+        "Notification timing, feedback, close dissipation, swipe threshold, group geometry, hover hit areas, private selector and layer order."
+      ]
+    },
+    {
+      "id": "apps",
+      "evidence": [
+        "target.json",
+        "../shell-materials/receipt.json",
+        "../shell-materials/vibrancy.txt"
+      ],
+      "operations": [
+        {
+          "name": "reference panel and control geometry",
+          "consumer": [
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Observed AX bounds and Back, Search, More roles, Applications placeholder."
+        },
+        {
+          "name": "Spotlight native material construction and foreground operator",
+          "consumer": [
+            "web/shell-native-material.mjs",
+            "rust/shell_native_material.rs",
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Exact captured large nonadaptive Regular background, explicit graph vibrancy, host-supplied original vector mask."
+        }
+      ],
+      "portableOrHost": [
+        "Default analytic marks, colors, corner geometry, label/catalog content, reflow, private indexing and mask selection."
+      ]
+    },
+    {
+      "id": "widgets",
+      "evidence": [
+        "target.json",
+        "../shell-materials/receipt.json",
+        "../shell-materials/vibrancy.txt"
+      ],
+      "operations": [
+        {
+          "name": "small square bounds",
+          "consumer": [
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Observed 164-point content, 180-point host and 8-point inset."
+        },
+        {
+          "name": "light/dark normal/subdued optical variants",
+          "consumer": [
+            "web/shell-native-material.mjs",
+            "rust/shell_native_material.rs",
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Exact four captured variant bindings, host explicit profile or portable activity/style mapping."
+        }
+      ],
+      "portableOrHost": [
+        "Activity-to-private-material selection, transitions, corners and geometric scaling beyond observed size; blank content only."
+      ]
+    },
+    {
+      "id": "dock",
+      "evidence": [
+        "target.json",
+        "../shell-materials/receipt.json",
+        "../shell-materials/vibrancy.txt"
+      ],
+      "operations": [
+        {
+          "name": "tile, floor and separator interaction bounds",
+          "consumer": [
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "46-point tile, 59-point reference thickness, 21-point separator hit width; public bottom/left/right orientation."
+        },
+        {
+          "name": "native medium material, source map and graph vibrancy",
+          "consumer": [
+            "web/shell-native-material.mjs",
+            "rust/shell_native_material.rs",
+            "web/shell-layout.mjs",
+            "rust/shell.rs"
+          ],
+          "domain": "Exact medium binding in both appearances; ten native owned size/orientation controls; explicit host source and coverage."
+        }
+      ],
+      "portableOrHost": [
+        "Magnification/resize law and limits, visual separator width, radius, reflow beyond observed geometry and private state selector."
+      ]
+    }
+  ],
+  "crossComponent": {
+    "backgroundProfiles": 12,
+    "bindingJoins": 111,
+    "vibrancyProfiles": 12,
+    "uniqueVibrancyMatrices": 6,
+    "dockGeometryControls": 10,
+    "fontSizeControls": 7,
+    "rustJsShellControls": 199,
+    "appleGpuShellControls": 42,
+    "appearanceControls": 7452,
+    "resolutionContract": "Logical geometry and original curves; immutable input-source mip lattice; final sample integration; explicit precision and work-budget rejection."
+  },
+  "verification": [
+    "tests/shell-supplements.test.mjs",
+    "tests/shell_supplements.rs",
+    "scripts/shell-fixtures.mjs",
+    "scripts/shell-gpu-check.mjs",
+    "native/verify-shell-font.mjs",
+    "scripts/native-appearance-parity.mjs",
+    "scripts/native-appearance-gpu-check.mjs",
+    "tests/source-provenance.test.mjs",
+    "tests/release-baseline.test.mjs"
+  ]
+}

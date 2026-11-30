@@ -1,4 +1,4 @@
-import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs, AirUniforms, AirBleed, VibrantQuery } from "./index.mjs";
+import type { AirMipSource, Backend, ContinuousScene, Rect, RGBA, Scheme, Surface, SurfaceOptions, Vec2, Vec4, Viewport, ResolvedFilterInputs, AirUniforms, AirBleed, VibrantQuery, PreparedPath } from "./index.mjs";
 export type ShellLayer = Readonly<{id:string;rect:Rect;radius:number;scheme:Scheme;kind:"glass"|"solid";color:Vec4|null;opacity:number;segment?:readonly [Vec2,Vec2];ring?:readonly [number,number,number];nativeProfile?:ShellMaterialKind}>;
 export interface ShellLayout<T=Record<string,unknown>> {readonly kind:string;readonly rect:Rect;readonly layers:readonly ShellLayer[];readonly regions:Readonly<T>}
 export const SHELL_EVIDENCE: Readonly<{target:string;widget:Readonly<{contentSize:number;hostSize:number;inset:number}>;apps:Readonly<Record<string,readonly number[]>>;appsControls:Readonly<{leading:"Back";search:"Search";trailing:"More";placeholder:"Applications"}>;dock:Readonly<{tileSize:number;thickness:number;separatorHitWidth:number}>;notification:Readonly<{width:number;height:number;top:number;right:number}>;scope:string}>;
@@ -16,7 +16,7 @@ export function dockMagnification(tileSize:number,peak:number,distance:number,re
 export function shellGlassSurface(layer:ShellLayer,options?:Partial<SurfaceOptions>):Surface;
 export function shellSolidSample(layer:ShellLayer,x:number,y:number):RGBA;
 export interface ShellResolvedLayer {source:AirMipSource;template:Uint8Array;inputs:ResolvedFilterInputs;options:{sourceRect:Rect}}
-export function renderShellFrame(shell:ShellLayout<object>,scene:ContinuousScene,viewport:Viewport,options?:{backend?:Backend;resolved?:Record<string,ShellResolvedLayer>;surfaces?:Record<string,Partial<SurfaceOptions>>;nativeSource?:ShellNativeSource|null}):Promise<Float32Array>;
+export function renderShellFrame(shell:ShellLayout<object>,scene:ContinuousScene,viewport:Viewport,options?:{backend?:Backend;resolved?:Record<string,ShellResolvedLayer>;surfaces?:Record<string,Partial<SurfaceOptions>>;nativeSource?:ShellNativeSource|null;foreground?:Record<string,ShellForegroundBinding>}):Promise<Float32Array>;
 export type NotificationStyle="banner"|"alert";
 export type NotificationPhase="hidden"|"entering"|"visible"|"exiting"|"dismissed";
 export type NotificationCause="close"|"timeout"|"swipe"|"action"|"clear";
@@ -43,10 +43,12 @@ export function notificationHitTest(shell:NotificationLayout,x:number,y:number):
 export function shellRing(id:string,center:Vec2,radius:number,width:number,scheme:Scheme,color:Vec4,opacity?:number):ShellLayer;
 
 export type ShellMaterialKind="notification"|"notification-subdued"|"dock"|"apps"|"widget"|"widget-subdued";
-export interface ShellNativeSource {source:AirMipSource;sourceRect:Rect;edr?:number}
+export interface ShellNativeSource {source:AirMipSource;sourceRect:Rect;edr?:number;mapping?:"host"|"captured"}
 export interface ShellMaterialCapture {readonly kind:ShellMaterialKind;readonly scheme:Scheme;readonly layout:"sdf264";readonly bytes:Uint8Array}
 export function nativeShellMaterial(kind:ShellMaterialKind,scheme:Scheme):ShellMaterialCapture;
-export function nativeShellBinding(kind:ShellMaterialKind,scheme:Scheme,sourceRect:Rect,edr?:number):Readonly<{capture:ShellMaterialCapture;uniforms:AirUniforms;bleed:AirBleed}>;
+export interface ShellCapturedBinding {readonly capture:ShellMaterialCapture;readonly uniforms:AirUniforms;readonly bleed:AirBleed;readonly geometry:Readonly<{size:Vec2;backdropScale:number}>}
+export function nativeShellCapturedBinding(kind:ShellMaterialKind,scheme:Scheme,edr?:number):ShellCapturedBinding;
+export function nativeShellBinding(kind:ShellMaterialKind,scheme:Scheme,sourceRect:Rect,edr?:number):ShellCapturedBinding;
 export function shellSourceFromScene(scene:ContinuousScene):Readonly<ShellNativeSource>;
 export function shellNativeLayer(id:string,rect:Rect,radius:number,scheme:Scheme,profile:ShellMaterialKind,opacity?:number):ShellLayer;
 
@@ -55,3 +57,5 @@ export interface ShellVibrancyOperands {sourceAlpha:number;sampled:Vec4;destinat
 export function nativeShellVibrancy(kind:ShellMaterialKind,scheme:Scheme):ShellVibrancyCapture;
 export function nativeShellVibrancyQuery(kind:ShellMaterialKind,scheme:Scheme,operands:ShellVibrancyOperands):Readonly<VibrantQuery>;
 export function nativeShellVibrantLayer(kind:ShellMaterialKind,scheme:Scheme,operands:ShellVibrancyOperands):RGBA;
+
+export interface ShellForegroundBinding {profile:ShellMaterialKind;source:AirMipSource;sourceRect:Rect;lod:number;opacity:number;preserveHue:boolean;path?:PreparedPath|null}

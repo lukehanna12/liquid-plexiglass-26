@@ -1,7 +1,9 @@
 // Logical macOS shell geometry. Native AX observations establish bounds only;
-// default optical roles, corner radii, colors and reflow are portable profiles.
-import {Glass,glassEffect,render,renderResolvedFilterFrame,renderAirFrame,validateViewport} from "./index.mjs";
-import {nativeShellBinding,nativeShellMaterial,shellSourceFromScene} from "./shell-native-material.mjs";
+// captured background optics are native; corner radii, foreground colors and reflow are portable.
+import {Glass,glassEffect,render,renderResolvedFilterFrame,renderAirFrame,validateViewport,contourField,createNativeAppearanceEvaluator,WebGPUUnavailableError} from "./index.mjs";
+import {nativeShellBinding,nativeShellCapturedBinding,nativeShellMaterial,shellSourceFromScene,nativeShellVibrancy} from "./shell-native-material.mjs";
+import {AirMipSource} from "./air-mip-source.mjs";
+import {vibrantColorMatrix} from "./native-appearance.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 const positive=x=>Number.isFinite(x)&&x>0;
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
@@ -16,7 +18,7 @@ export const SHELL_EVIDENCE=freeze({
  appsControls:{leading:"Back",search:"Search",trailing:"More",placeholder:"Applications"},
  dock:{tileSize:46,thickness:59,separatorHitWidth:21},
  notification:{width:344,height:57,top:50,right:16},
- scope:"AX bounds and system-font identity are observed; shell material, geometry outside observed bounds, interaction timing and layout policies are portable unless explicit native resolved state is supplied."
+ scope:"AX bounds and system-font identity are observed; captured shell background and vibrancy operands are native; geometry outside observed bounds, interaction timing and layout policies are portable unless explicit native resolved state is supplied."
 });
 function layer(id,rect,radius,scheme,kind="glass",color=null,opacity=1){
  if(typeof id!=="string"||!id||!rectOK(rect)||!schemeOK(scheme)||!Number.isFinite(radius)||radius<0||radius>Math.min(rect[2],rect[3])/2||!unit(opacity)||!["glass","solid"].includes(kind)||kind==="solid"&&(!finite(color,4)||!color.every(unit)))throw RangeError("Invalid shell layer");
@@ -111,7 +113,7 @@ export function shellGlassSurface(l,options={}){
  const g=options.glass??Glass.regular.appearance(l.scheme);
  return glassEffect({...options,id:l.id,rect:l.rect,shape:options.path?"path":"rounded-rectangle",radii:options.radii??Array(4).fill(l.radius),glass:g});
 }
-export function shellSolidSample(l,x,y){
+function solidCoverage(l,x,y){
  if(l?.kind!=="solid"||!Number.isFinite(x)||!Number.isFinite(y))throw TypeError("Solid layer and finite point required");
  const [a,b,w,h]=l.rect,r=l.radius,qx=Math.abs(x-a-w/2)-w/2+r,qy=Math.abs(y-b-h/2)-h/2+r;
  const d=Math.hypot(Math.max(0,qx),Math.max(0,qy))+Math.min(Math.max(qx,qy),0)-r;
@@ -121,30 +123,89 @@ export function shellSolidSample(l,x,y){
   distance=Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)-l.radius;
  }
  if(l.ring)distance=Math.abs(Math.hypot(x-l.ring[0],y-l.ring[1])-l.ring[2])-l.radius;
- const alpha=distance<=0?l.color[3]*l.opacity:0;return [l.color[0]*alpha,l.color[1]*alpha,l.color[2]*alpha,alpha];
+ return Number(distance<=0);
+}
+export function shellSolidSample(l,x,y){
+ const alpha=solidCoverage(l,x,y)*l.color[3]*l.opacity;return [l.color[0]*alpha,l.color[1]*alpha,l.color[2]*alpha,alpha];
+}
+// Explicit host-selected foreground masks and sample sources. The graph
+// matrix is measured; assignment, geometry, sample LOD and hue policy are
+// host operands, not inferred native foreground/compositor decisions.
+function foregroundBindings(shell,bindings){
+ if(!bindings||typeof bindings!=="object"||Array.isArray(bindings))throw RangeError("Invalid shell foreground bindings");
+ const byId=new Map();
+ for(const [id,b] of Object.entries(bindings)){
+  const matches=shell.layers.filter(l=>l.id===id);
+  if(matches.length!==1||matches[0].kind!=="solid"||!b||!(b.source instanceof AirMipSource)||!rectOK(b.sourceRect)||!Number.isFinite(b.lod)||!unit(b.opacity)||typeof b.preserveHue!=="boolean")throw RangeError("Invalid shell foreground binding");
+  const c=nativeShellVibrancy(b.profile,matches[0].scheme);
+  // Original contours in world points, bounded by the host layer rectangle.
+  const path=b.path??null;
+  if(path&&(!Array.isArray(path.contours)||!path.contours.length||path.contours.length>1024||!path.contours.every(c=>Array.isArray(c)&&c.length>0)||path.contours.reduce((n,c)=>n+c.length,0)>1024||!positive(path.tolerance)||!["nonzero","evenodd"].includes(path.fillRule)))throw RangeError("Invalid shell foreground path");
+  if(path){
+   const [x,y,w,h]=matches[0].rect;
+   for(const q of path.contours)for(const seg of q)for(const v of seg)if(!finite(v,2)||v[0]<x||v[0]>x+w||v[1]<y||v[1]>y+h)throw RangeError("Foreground path outside layer bounds");
+  }
+  byId.set(id,{...b,path,matrix:c.matrix,clampLimit:c.clampLimit});
+ }
+ return byId;
+}
+function foregroundQuery(l,b,x,y,destination,rate){
+ const [rx,ry,rw,rh]=l.rect;
+ if(x<rx||x>rx+rw||y<ry||y>ry+rh||l.opacity===0||b.opacity===0)return null;
+ let covered;
+ if(b.path){
+  const p=contourField(b.path.contours,[x,y],{fillRule:b.path.fillRule,tolerance:Math.min(b.path.tolerance,1/(rate*16))});
+  if(p.distance===null||!p.converged)throw RangeError("Unresolved foreground vector boundary");
+  covered=p.distance<=0;
+ }else covered=solidCoverage(l,x,y);
+ if(!covered)return null;
+ const [a,c,w,h]=b.sourceRect;
+ return {kind:"vibrant",sourceAlpha:l.opacity*b.opacity,sampled:b.source.sample([(x-a)/w,(y-c)/h],b.lod),destination,matrix:b.matrix,clampLimit:b.clampLimit,preserveHue:b.preserveHue};
 }
 // Composes layers at individual final logical samples, before integration.
-// Resolved native template/source inputs are opt-in per glass layer; absent
-// native inputs never masquerade as measured shell-specific coefficients.
-export async function renderShellFrame(shell,scene,viewport,{backend="auto",resolved={},surfaces={},nativeSource=null}={}){
+// Resolved background and vibrancy inputs opt in independently; absent host
+// input retains the explicitly portable foreground and native background path.
+export async function renderShellFrame(shell,scene,viewport,{backend="auto",resolved={},surfaces={},nativeSource=null,foreground={}}={}){
  if(!shell||!Array.isArray(shell.layers)||shell.layers.length>512||!["cpu","gpu","auto"].includes(backend))throw RangeError("Invalid shell frame");
  const v=validateViewport(viewport),{width,height,origin,rate,samples}=v;
  if(width*height*samples*samples>16_777_216||width*height*samples*samples*Math.max(1,shell.layers.length)>134_217_728)throw RangeError("Shell sample budget exceeded");
- const output=new Float32Array(width*height*4),count=samples*samples;
- let native=null;
+ if(nativeSource&&(!(nativeSource.source instanceof AirMipSource)||!rectOK(nativeSource.sourceRect)||nativeSource.mapping!==undefined&&!["host","captured"].includes(nativeSource.mapping)))throw RangeError("Invalid shell source mapping");
+ const bindings=foregroundBindings(shell,foreground),output=new Float32Array(width*height*4),count=samples*samples;
+ let native=null,appearance=null;
+ try{
+ if(bindings.size&&backend!=="cpu"&&(backend==="gpu"||globalThis.navigator?.gpu)){
+  try{appearance=await createNativeAppearanceEvaluator();}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+ }
  for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
   const ox=origin[0]+((sx+.5)/samples-.5)/rate,oy=origin[1]+((sy+.5)/samples-.5)/rate,view={width,height,origin:[ox,oy],density:v.density,magnification:v.magnification,samples:1};
   const plane=new Float64Array(output.length);
   for(const l of shell.layers){
    const world=Math.max(1,...l.rect.map(Math.abs),Math.abs(ox),Math.abs(oy));
    if(!rectOK(l.rect)||!unit(l.opacity)||world*Number.EPSILON*16>1/rate/16)throw RangeError("Shell coordinate precision exhausted or invalid layer");
+   const binding=bindings.get(l.id);
+   if(binding){
+    let rows=[],indices=[];
+    const flush=async()=>{
+     if(!rows.length)return;
+     const result=await appearance.evaluate(rows);
+     result.forEach((r,i)=>plane.set(r.rgba,indices[i]));rows=[];indices=[];
+    };
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+     const i=(y*width+x)*4,q=foregroundQuery(l,binding,ox+(x+.5)/rate,oy+(y+.5)/rate,Array.from(plane.subarray(i,i+4)),rate);
+     if(!q)continue;
+     if(appearance){rows.push(q);indices.push(i);if(rows.length===4096)await flush();}
+     else plane.set(vibrantColorMatrix(q),i);
+    }
+    if(appearance)await flush();
+    continue; // The operator has already composed over the explicit destination.
+   }
    let values=null;
    if(l.kind==="glass"){
     const surface=shellGlassSurface(l,Object.hasOwn(surfaces,l.id)?surfaces[l.id]:{}),r=Object.hasOwn(resolved,l.id)?resolved[l.id]:null;
     if(r)values=(await renderResolvedFilterFrame(surface,r.source,r.template,r.inputs,view,{...r.options,backend})).rgba;
     else if(l.nativeProfile){
      native??=nativeSource??shellSourceFromScene(scene);
-     const b=nativeShellBinding(l.nativeProfile,l.scheme,native.sourceRect,native.edr??1);
+     const b=native.mapping==="captured"?nativeShellCapturedBinding(l.nativeProfile,l.scheme,native.edr??1):nativeShellBinding(l.nativeProfile,l.scheme,native.sourceRect,native.edr??1);
      values=(await renderAirFrame(surface,native.source,b.uniforms,view,{sourceRect:native.sourceRect,backend,bleed:b.bleed})).rgba;
     }else values=await render(surface,scene,view,{}, {backend});
    }
@@ -157,5 +218,6 @@ export async function renderShellFrame(shell,scene,viewport,{backend="auto",reso
   for(let i=0;i<output.length;i++)output[i]+=plane[i]/count;
  }
  return output;
+ }finally{appearance?.dispose();}
 }
 export {layer as shellLayer,layout as shellLayout};

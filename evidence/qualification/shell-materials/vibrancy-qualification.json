@@ -26,14 +26,15 @@
     "scope": "independent WGSL continuous appearance AIR algebra; not native half execution"
   },
   "sourceOverlay": {
-    "web/index.mjs": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
-    "web/shell-native-material.mjs": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d",
-    "rust/shell_native_material.rs": "7ccc8bf31568197a36654b6628595eb50cbd6584",
-    "types/shell.d.mts": "200f4db010c815680c009860788da15d228da338",
+    "web/index.mjs": "ca635016a938792823d4404cb712c1d05682c8ca",
+    "web/shell-native-material.mjs": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+    "rust/shell_native_material.rs": "4ad809a5908b1cc33baf2af610694660024efe39",
+    "types/shell.d.mts": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
     "scripts/native-appearance-cases.mjs": "4fad1b71642474f4c3257f81321eebdc4dba93df",
     "scripts/native-appearance-gpu-check.mjs": "c6aef67e79a720a571e4ab1ac39d8a5ef37759dd",
-    "tests/shell_supplements.rs": "dc01b054f0274eb77d222e728ec0522ae9c72b8f",
-    "tests/shell-supplements.test.mjs": "49c3a976971fb50201a4d7b491949becfac4c120"
+    "tests/shell_supplements.rs": "c13cecf36232bab8077a21098b629ffe1d3714cf",
+    "tests/shell-supplements.test.mjs": "5dbe77eb8f2b46219e5642dc654129fd3e378c03"
   },
-  "scope": "Exact graph CAColorMatrix bytes and clamp 1. Explicit host-resolved coverage, sampled color, destination and hue policy. Graph flags null; no native compositor join, foreground mask, symbol geometry or event selection inferred."
+  "scope": "Exact graph CAColorMatrix bytes and clamp 1. Explicit host-resolved coverage, sampled color, destination and hue policy. Graph flags null; no native compositor join, foreground mask, symbol geometry or event selection inferred.",
+  "testedBaseCommit": "a2ca2e4b2b99977f7b1b15f0e5d6495102e396e9"
 }

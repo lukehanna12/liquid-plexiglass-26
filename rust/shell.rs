@@ -1,5 +1,5 @@
 //! Logical macOS shell components. AX bounds are finite observations; all
-//! non-measured materials, reflow, state timing and resize curves are portable.
+//! captured background optics are native; unmeasured reflow, state timing and resize curves are portable.
 use crate::shell_native_material::{source_from_scene, ShellMaterial};
 use crate::{
     public::{Effect, Glass, PublicShape, Scheme},
@@ -155,8 +155,8 @@ impl Layer {
             PublicShape::Rounded([self.radius; 4]),
         )
     }
-    pub fn solid_sample(&self, p: Vec2) -> Result<Color> {
-        let LayerKind::Solid(c) = self.kind else {
+    fn solid_coverage(&self, p: Vec2) -> Result<bool> {
+        let LayerKind::Solid(_) = self.kind else {
             return Err(Error("solid layer required"));
         };
         if !finite(&p) {
@@ -185,7 +185,17 @@ impl Layer {
         } else {
             d
         };
-        let a = if d <= 0. { c[3] * self.opacity } else { 0. };
+        Ok(d <= 0.)
+    }
+    pub fn solid_sample(&self, p: Vec2) -> Result<Color> {
+        let LayerKind::Solid(c) = self.kind else {
+            return Err(Error("solid layer required"));
+        };
+        let a = if self.solid_coverage(p)? {
+            c[3] * self.opacity
+        } else {
+            0.
+        };
         Ok([c[0] * a, c[1] * a, c[2] * a, a])
     }
 }
@@ -982,11 +992,52 @@ pub fn apply_notification_pose(
 }
 // Composition takes place at each final sample. The closure may use a host
 // resolved native_filter::Binding and AirMipSource instead of presentation.
+/// Explicit host-selected native graph foreground. The original vector mask,
+/// sampled source, LOD, opacity and hue policy are supplied, not inferred.
+pub struct ShellForegroundBinding<'a> {
+    pub id: &'a str,
+    pub profile: ShellMaterial,
+    pub source: &'a crate::air_optics::MipSource,
+    pub source_rect: Rect,
+    pub lod: f64,
+    pub opacity: f64,
+    pub preserve_hue: bool,
+    pub path: Option<&'a crate::vector::Path>,
+}
 pub fn render_layers_with(
     layers: &[Layer],
     view: &Viewport,
+    render_glass: impl FnMut(&Layer, &Effect, &Viewport) -> Result<Vec<Color>>,
+) -> Result<Vec<Color>> {
+    render_layers_with_foreground(layers, view, &[], render_glass)
+}
+pub fn render_layers_with_foreground(
+    layers: &[Layer],
+    view: &Viewport,
+    foreground: &[ShellForegroundBinding<'_>],
     mut render_glass: impl FnMut(&Layer, &Effect, &Viewport) -> Result<Vec<Color>>,
 ) -> Result<Vec<Color>> {
+    let mut bindings = std::collections::HashMap::new();
+    for b in foreground {
+        let mut matches = layers.iter().filter(|l| l.id == b.id);
+        if !matches
+            .next()
+            .is_some_and(|l| matches!(l.kind, LayerKind::Solid(_)))
+            || matches.next().is_some()
+            || !rect_ok(b.source_rect)
+            || !b.lod.is_finite()
+            || !unit(b.opacity)
+            || bindings.insert(b.id, b).is_some()
+        {
+            return Err(Error("invalid shell foreground binding"));
+        }
+        if let Some(path) = b.path {
+            let layer = layers.iter().find(|l| l.id == b.id).unwrap();
+            if !path.within_rect(layer.rect) {
+                return Err(Error("foreground path outside layer bounds"));
+            }
+        }
+    }
     let rate = view.density * view.magnification;
     let n = view
         .width
@@ -1036,6 +1087,50 @@ pub fn render_layers_with(
                 if world * f64::EPSILON * 16. > 1. / rate / 16. {
                     return Err(Error("shell coordinate precision exhausted"));
                 }
+                if let Some(b) = bindings.get(l.id.as_str()) {
+                    let [rx, ry, rw, rh] = l.rect;
+                    let [a, c, w, h] = b.source_rect;
+                    let capture = b.profile.vibrancy(l.scheme);
+                    for y in 0..view.height {
+                        for x in 0..view.width {
+                            let p = [
+                                origin[0] + (x as f64 + 0.5) / rate,
+                                origin[1] + (y as f64 + 0.5) / rate,
+                            ];
+                            if p[0] < rx
+                                || p[0] > rx + rw
+                                || p[1] < ry
+                                || p[1] > ry + rh
+                                || l.opacity == 0.
+                                || b.opacity == 0.
+                            {
+                                continue;
+                            }
+                            let covered = if let Some(path) = b.path {
+                                path.field_with_tolerance(p, 1. / (rate * 16.))?.distance <= 0.
+                            } else {
+                                l.solid_coverage(p)?
+                            };
+                            if !covered {
+                                continue;
+                            }
+                            let i = y * view.width + x;
+                            plane[i] = crate::native_appearance::vibrant_color_matrix(
+                                crate::native_appearance::Vibrant {
+                                    source_alpha: l.opacity * b.opacity,
+                                    sampled: b
+                                        .source
+                                        .sample([(p[0] - a) / w, (p[1] - c) / h], b.lod)?,
+                                    destination: plane[i],
+                                    matrix: capture.matrix,
+                                    clamp_limit: capture.clamp_limit,
+                                    preserve_hue: b.preserve_hue,
+                                },
+                            )?;
+                        }
+                    }
+                    continue;
+                }
                 let values = if l.kind == LayerKind::Glass {
                     Some(render_glass(l, &l.glass_effect()?, &sub)?)
                 } else {
@@ -1074,12 +1169,20 @@ pub fn render_layers_with(
     Ok(output)
 }
 pub fn render_layers(layers: &[Layer], scene: &Scene, view: &Viewport) -> Result<Vec<Color>> {
+    render_layers_foreground(layers, scene, view, &[])
+}
+pub fn render_layers_foreground(
+    layers: &[Layer],
+    scene: &Scene,
+    view: &Viewport,
+    foreground: &[ShellForegroundBinding<'_>],
+) -> Result<Vec<Color>> {
     let native = if layers.iter().any(|l| l.native_profile.is_some()) {
         Some(source_from_scene(scene)?)
     } else {
         None
     };
-    render_layers_with(layers, view, |l, effect, v| {
+    render_layers_with_foreground(layers, view, foreground, |l, effect, v| {
         if let (Some(profile), Some((source, rect))) = (l.native_profile, &native) {
             let b = profile.binding(l.scheme, *rect, 1.)?;
             effect.render_air_background_frame(
@@ -1104,11 +1207,47 @@ pub fn render_layers_native(
     edr: f64,
     view: &Viewport,
 ) -> Result<Vec<Color>> {
-    render_layers_with(layers, view, |l, effect, v| {
+    render_layers_native_foreground(layers, source, rect, edr, view, &[])
+}
+pub fn render_layers_native_foreground(
+    layers: &[Layer],
+    source: &crate::air_optics::MipSource,
+    rect: Rect,
+    edr: f64,
+    view: &Viewport,
+    foreground: &[ShellForegroundBinding<'_>],
+) -> Result<Vec<Color>> {
+    render_layers_with_foreground(layers, view, foreground, |l, effect, v| {
         let profile = l
             .native_profile
             .ok_or(Error("native shell material required"))?;
         let b = profile.binding(l.scheme, rect, edr)?;
+        effect.render_air_background_frame(
+            source,
+            &b.uniforms,
+            v,
+            rect,
+            b.shadow_offset,
+            Some(&b.bleed),
+        )
+    })
+}
+
+/// Explicit replay of the captured displacement map. The caller supplies a
+/// matching native source and UV extent; no private extent inference.
+pub fn render_layers_captured(
+    layers: &[Layer],
+    source: &crate::air_optics::MipSource,
+    rect: Rect,
+    edr: f64,
+    view: &Viewport,
+    foreground: &[ShellForegroundBinding<'_>],
+) -> Result<Vec<Color>> {
+    render_layers_with_foreground(layers, view, foreground, |l, effect, v| {
+        let profile = l
+            .native_profile
+            .ok_or(Error("native shell material required"))?;
+        let b = profile.captured_binding(l.scheme, edr)?;
         effect.render_air_background_frame(
             source,
             &b.uniforms,

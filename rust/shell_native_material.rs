@@ -48,8 +48,32 @@ impl ShellMaterial {
             })
             .collect()
     }
-    /// Decode captured original words, normalizing only dead infinite lanes.
-    /// The coordinate map is host-resolved and not a private capture producer.
+    /// Owned capture's measured bounds and CABackdropLayer scale; not a
+    /// formula for the private producer's capture extent.
+    pub fn capture_geometry(self, scheme: crate::public::Scheme) -> ([f64; 2], f64) {
+        let b = self.bytes(scheme);
+        let size = std::array::from_fn(|i| {
+            2. * f64::from(f32::from_le_bytes(b[i * 4..i * 4 + 4].try_into().unwrap()))
+        });
+        (size, if self == Self::Dock { 0.5 } else { 0.25 })
+    }
+    /// Exact original displacement words for an explicitly matched source.
+    /// Normalize only the two inactive singular lanes; no source remapping.
+    pub fn captured_binding(self, scheme: crate::public::Scheme, edr: f64) -> Result<Binding> {
+        let mut b = self.bytes(scheme);
+        let half =
+            |b: &[u8], i: usize| u16::from_le_bytes(b[48 + i..48 + i + 2].try_into().unwrap());
+        let word =
+            |b: &[u8], i: usize| f32::from_le_bytes(b[48 + i..48 + i + 4].try_into().unwrap());
+        if half(&b, 180) == 0 && !word(&b, 52).is_finite() {
+            b[100..104].copy_from_slice(&1f32.to_le_bytes());
+        }
+        if half(&b, 190) == 0 && !word(&b, 76).is_finite() {
+            b[124..128].copy_from_slice(&0f32.to_le_bytes());
+        }
+        decode(&b, Layout::Sdf264, edr)
+    }
+    /// Host logical extent mapping, not an inferred native capture producer.
     pub fn binding(
         self,
         scheme: crate::public::Scheme,
@@ -62,18 +86,7 @@ impl ShellMaterial {
         {
             return Err(Error("invalid native shell source rectangle"));
         }
-        let mut b = self.bytes(scheme);
-        let half =
-            |b: &[u8], i: usize| u16::from_le_bytes(b[48 + i..48 + i + 2].try_into().unwrap());
-        let word =
-            |b: &[u8], i: usize| f32::from_le_bytes(b[48 + i..48 + i + 4].try_into().unwrap());
-        if half(&b, 180) == 0 && !word(&b, 52).is_finite() {
-            b[100..104].copy_from_slice(&1f32.to_le_bytes());
-        }
-        if half(&b, 190) == 0 && !word(&b, 76).is_finite() {
-            b[124..128].copy_from_slice(&0f32.to_le_bytes());
-        }
-        let mut binding = decode(&b, Layout::Sdf264, edr)?;
+        let mut binding = self.captured_binding(scheme, edr)?;
         binding.uniforms.displacement_matrix = [1. / source_rect[2], 0., 0., -1. / source_rect[3]];
         if !binding
             .uniforms

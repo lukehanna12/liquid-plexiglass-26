@@ -277,6 +277,18 @@ impl Path {
         }
         Self::new_with_fill_rule(result, self.tolerance.min(other.tolerance), self.fill_rule)
     }
+    /// Original control hull must be inside the caller's declared logical bounds.
+    pub fn within_rect(&self, rect: [f64; 4]) -> bool {
+        finite(&rect)
+            && rect[2] > 0.
+            && rect[3] > 0.
+            && self.contours.iter().flatten().flatten().all(|p| {
+                p[0] >= rect[0]
+                    && p[0] <= rect[0] + rect[2]
+                    && p[1] >= rect[1]
+                    && p[1] <= rect[1] + rect[3]
+            })
+    }
     pub fn field(&self, p: Vec2) -> Result<Field> {
         self.field_with_tolerance(p, self.tolerance)
     }

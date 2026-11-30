@@ -6,7 +6,7 @@
     "device": "Apple M2",
     "gpu": "G14G"
   },
-  "testedBaseCommit": "79e4993cfd7a1279aced07b11d29a1aac6e617f8",
+  "testedBaseCommit": "a2ca2e4b2b99977f7b1b15f0e5d6495102e396e9",
   "font": {
     "requests": 7,
     "glyphs": 35,
@@ -18,28 +18,35 @@
       "architecture": "metal-3",
       "isFallbackAdapter": false
     },
-    "cases": 22,
-    "lanes": 352,
-    "maxError": 2.9802322387695312e-08
+    "cases": 42,
+    "lanes": 672,
+    "maxError": 5.960464477539063e-08
   },
   "portableParity": {
-    "cases": 163
+    "cases": 199
   },
-  "scope": "Fresh CoreText and Apple M2 WebGPU overlay tests, with exact native background bindings. Not whole-shell framebuffer or timing equivalence.",
+  "scope": "Fresh target-native CoreText, independent Rust/JS and Apple M2 shell-frame overlay tests; exact native background maps and graph matrices, explicit original/host source mapping, analytic/host vector coverage. No whole-shell framebuffer or private timing equivalence inferred.",
   "sourceOverlay": {
-    "web/index.mjs": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
+    "web/index.mjs": "ca635016a938792823d4404cb712c1d05682c8ca",
     "rust/lib.rs": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc",
     "types/index.d.mts": "afad4a351587c5ab1cd4d121edbf947a34f98858",
-    "web/shell-layout.mjs": "293878d0111719d59b12b3c33c75b351d4fee08e",
+    "web/shell-layout.mjs": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
     "web/shell-notifications.mjs": "c186b336ff723acb6e222def27009888d3bdf83a",
     "web/clock-font.mjs": "9685ddc99d830564b8133a5ea5abea42efef06d9",
-    "rust/shell.rs": "723c5566ec6ec6035257b84fa123ebbbf88784a8",
+    "rust/shell.rs": "749f0a867af79e736578a6833594ab27f6707684",
     "rust/clock_font.rs": "85ff1e56077a9509ae24d494121b91280147b076",
-    "types/shell.d.mts": "200f4db010c815680c009860788da15d228da338",
+    "types/shell.d.mts": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
     "docs/native/clock-font.swift": "4559b545b60873dc16d18e0a9495f97a73e0a500",
-    "scripts/shell-gpu-check.mjs": "5024aa8b2bf66cfad6c112fc6d53b85c92d8c94d",
+    "scripts/shell-gpu-check.mjs": "55d1766bd8dde8996b04fefbec0f0e79e5cea3b2",
     "native/verify-shell-font.mjs": "2f7415c1b9b9afc6d67de974a7dc76affd1ceef0",
-    "rust/shell_native_material.rs": "7ccc8bf31568197a36654b6628595eb50cbd6584",
-    "web/shell-native-material.mjs": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d"
+    "rust/shell_native_material.rs": "4ad809a5908b1cc33baf2af610694660024efe39",
+    "web/shell-native-material.mjs": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+    "web/native-appearance-gpu.mjs": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+    "web/native-appearance.mjs": "eec903b6155653379f9912350785ec4fe6d93082",
+    "tests/shell_supplements.rs": "c13cecf36232bab8077a21098b629ffe1d3714cf",
+    "rust/vector.rs": "0a37773bca40d636d5b3d9cc7485f310e1aa8e90",
+    "web/native-appearance.wgsl": "cfdb92e8f44fbe39d759ed260581b8d542bd8bf0",
+    "rust/native_appearance.rs": "03fbc9be477f05f6e96c353be11143ae6db2d720",
+    "scripts/shell-fixtures.mjs": "43793a3628b0bc9c7c0a83d235941af3bbcf4841"
   }
 }
