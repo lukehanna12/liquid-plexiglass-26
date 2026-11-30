@@ -13,3 +13,5 @@ The static Regular capsule path now has a direct bounded resolved-luminance entr
 ## Verification
 
 The source test verifies the retained Oracle record and helper digests, checks mathematical controls for both vibrant variants, signed/hue clamp, measured button/tint matrices, highlight discard and normal invariance, and all 25 retained settled geometry observations. Rust/JS and WebGPU tests execute the same independent inputs, not pixel fitting. The Apple hardware variant is available with LP_NATIVE=1. No complete native framebuffer equivalence follows from backend parity.
+
+The recovered exact C-stage compositor operators additionally have an independent WGSL implementation, not merely a JS/Rust diagnostic. See COMPOSITOR.md.

@@ -419,3 +419,4 @@ export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";
 export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs";
 export {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from "./native-appearance.mjs";
 export {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";
+export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";

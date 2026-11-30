@@ -32,9 +32,11 @@ fn measured_appearance_layers_and_realized_material_are_renderable() {
     assert!(button_vibrant_layer(Scheme::Dark, true, true, q)
         .unwrap()
         .is_some());
-    assert!(tint_vibrant_layer(Style::Clear, Scheme::Light, Some(0.6), true, q)
-        .unwrap()
-        .is_some());
+    assert!(
+        tint_vibrant_layer(Style::Clear, Scheme::Light, Some(0.6), true, q)
+            .unwrap()
+            .is_some()
+    );
     let h = Highlight {
         field: [-1., 1., 0., 0.],
         key: [2., 0., 0., 1.],
@@ -44,10 +46,7 @@ fn measured_appearance_layers_and_realized_material_are_renderable() {
         fill_color: [0.1, 0.2, 0.3, 0.5],
         fwidth: 0.1,
     };
-    assert_eq!(
-        key_fill_highlight(h).unwrap().rgba,
-        [0.3, 0.2, 0.1, 0.4]
-    );
+    assert_eq!(key_fill_highlight(h).unwrap().rgba, [0.3, 0.2, 0.1, 0.4]);
     let g = Glass::REGULAR.appearance(Scheme::Light);
     let effect = |h| {
         Effect::new("capsule", [0., 0., 320., h], g, PublicShape::Capsule)

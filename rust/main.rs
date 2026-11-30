@@ -469,7 +469,10 @@ fn appearance_contract() {
         if line.trim().is_empty() {
             continue;
         }
-        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();
+        let v: Vec<f64> = line
+            .split_whitespace()
+            .map(|s| s.parse().unwrap())
+            .collect();
         assert_eq!(v.len(), 40);
         let (rgba, discarded) = if v[0] == 0. {
             (

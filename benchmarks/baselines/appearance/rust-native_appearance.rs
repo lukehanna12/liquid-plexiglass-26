@@ -44,12 +44,9 @@ pub fn vibrant_color_matrix(q: Vibrant) -> Result<Color> {
         a,
         1.,
     ];
-    let m = q.matrix.map(|row| {
-        row.into_iter()
-            .zip(v)
-            .map(|(x, y)| x * y)
-            .sum::<f64>()
-    });
+    let m = q
+        .matrix
+        .map(|row| row.into_iter().zip(v).map(|(x, y)| x * y).sum::<f64>());
     let alpha = sat(m[3]) * q.source_alpha;
     let mut rgb = [m[0] * alpha, m[1] * alpha, m[2] * alpha];
     if q.clamp_limit > 0. {
@@ -156,8 +153,7 @@ pub fn key_fill_highlight(q: Highlight) -> Result<HighlightResult> {
     let w = q.fwidth.max(f64::from(0.0001f32));
     let weight = |width: f64, threshold: f64, x: f64, y: f64| {
         let t = sat(d / width);
-        let gate = if t < 1. { 1. } else { 0. } * (1. - q.shaping[2])
-            + (1. - t) * q.shaping[2];
+        let gate = if t < 1. { 1. } else { 0. } * (1. - q.shaping[2]) + (1. - t) * q.shaping[2];
         if d < -5. {
             0.
         } else {

@@ -100,7 +100,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "f1e23e60e6e48ac5e10872cfba87fd9057753317",
+      "gitBlob": "d5f976fff8547cff27e96d4a8a37d8820c978bfd",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
@@ -108,7 +108,7 @@
     },
     {
       "path": "rust/main.rs",
-      "gitBlob": "610e76fe53d654990c8057157df7a6ec2ea3fcc0",
+      "gitBlob": "2e231b08a8fb8c032286047c3b8b3752dedb40c7",
       "line": 1,
       "anchor": "use liquid_plexiglass_26::{envelope, Shape};",
       "classification": "diagnostic",
@@ -116,7 +116,7 @@
     },
     {
       "path": "rust/native_appearance.rs",
-      "gitBlob": "b5b69d16605c41aba05ce8af685f67d9a2f06b49",
+      "gitBlob": "03fbc9be477f05f6e96c353be11143ae6db2d720",
       "line": 1,
       "anchor": "//! Continuous counterparts of retained QuartzCore fixed_frag_lph_cph AIR helpers.",
       "classification": "bounded-native",
@@ -164,11 +164,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "d5ca5a4c9a2192573093c1c27f1dd3e3518a0d87",
+      "gitBlob": "b3f16a91467b63a4821d4f431e777a42ca05286e",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -364,11 +364,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "824f2ad09ecce139e6b57897a0d8a04a9fc0ef52",
+      "gitBlob": "313a3cce6eddc72333841a7f6bb20a939aea513e",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands."
     },
     {
       "path": "web/native-affine.mjs",
@@ -401,6 +401,22 @@
       "anchor": "// Independent continuous f32 counterpart of retained QuartzCore AIR helpers.",
       "classification": "bounded-native",
       "scope": "Independent f32 transcription of retained AIR vibrant and key/fill helper algebra, not native half fast-math execution or runtime uniform packing."
+    },
+    {
+      "path": "web/native-compositor-gpu.mjs",
+      "gitBlob": "887a3d9529bad695cf2773d4cf76abd651fcab4c",
+      "line": 1,
+      "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
+      "classification": "host",
+      "scope": "Explicit finite half-word transport and unit-alpha validation, GPU allocation and resource lifetime. Source, destination, secondary attachment, mask and coverage are host-supplied; no native ordering or mask producer inferred."
+    },
+    {
+      "path": "web/native-compositor.wgsl",
+      "gitBlob": "eba204a127c8cdc8e4907e4fba12f167482faa80",
+      "line": 1,
+      "anchor": "// Explicit retained C-stage successor arithmetic. No native raster or display claim.",
+      "classification": "bounded-native",
+      "scope": "Independent explicit retained C-stage half-word arithmetic. Signed 96-bit dyadic accumulation and ties-to-even encoding are exact mathematical transports for the bounded finite RGB/unit-alpha domain; no native rasterization, mask producer or active-display lineage."
     },
     {
       "path": "web/native-diamond.mjs",

@@ -78,6 +78,7 @@ def main():
         run("native-container-factors",[sys.executable,"model/probes/verify_public_container_factors.py"],oracle,420)
         run("native-tint-graph",[sys.executable,"native/verify_tint_graph.py","--oracle",str(oracle)],limit=300)
         run("apple-container",["node","scripts/container-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
+        run("apple-native-compositor",["node","scripts/native-compositor-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-native-appearance",["node","scripts/native-appearance-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-half-sampler",["node","scripts/half-sampler-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-air-optics",["node","scripts/air-optics-gpu-check.mjs"],limit=420,env={**os.environ,"LP_NATIVE":"1"})

@@ -251,3 +251,7 @@ export function keyFillHighlight(q:HighlightOperands):AppearanceResult;
 export function createNativeAppearanceEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly (VibrantQuery|HighlightQuery)[]):Promise<AppearanceResult[]>;dispose():void}>;
 export function nativeRegularCapsuleResolvedBinding(size:Vec2,notification:number,scheme:Scheme):string;
 export function nativeRegularCapsuleEffect(options:SurfaceOptions&{glass:Glass},notification:number):Surface;
+
+/** Exact retained half-word C-stage compatibility, explicit unit alpha and resolved mask. */
+export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean};
+export function createNativeCompositorEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly NativeCompositorQuery[]):Promise<{color0:RGBA;color1:RGBA}[]>;dispose():void}>;

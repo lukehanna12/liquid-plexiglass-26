@@ -97,6 +97,27 @@ const appearanceChanges={
   ]
 };
 for(const [path,changes] of Object.entries(appearanceChanges))replacements[path]=[...(replacements[path]??[]),...changes];
+const compositorChanges={
+  "rust/lib.rs": [
+    [
+      "pub mod native_interaction;\npub mod native_tint;\npub mod native_appearance;",
+      "pub mod native_appearance;\npub mod native_interaction;\npub mod native_tint;"
+    ]
+  ],
+  "rust/main.rs": [
+    [
+      "        let v: Vec<f64> = line.split_whitespace().map(|s| s.parse().unwrap()).collect();",
+      "        let v: Vec<f64> = line\n            .split_whitespace()\n            .map(|s| s.parse().unwrap())\n            .collect();"
+    ]
+  ],
+  "web/index.mjs": [
+    [
+      "export {createNativeAppearanceEvaluator} from \"./native-appearance-gpu.mjs\";",
+      "export {createNativeAppearanceEvaluator} from \"./native-appearance-gpu.mjs\";\nexport {createNativeCompositorEvaluator} from \"./native-compositor-gpu.mjs\";"
+    ]
+  ]
+};
+for(const [path,changes] of Object.entries(compositorChanges))replacements[path]=[...(replacements[path]??[]),...changes];
 export function finalizePublicParity(path,source){
  for(const [before,after] of replacements[path]??[]){
   if(source.split(before).length!==2)throw Error("Nonunique transformation: "+path);
