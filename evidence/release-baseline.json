@@ -479,56 +479,144 @@
     },
     {
       "path": "web/compositor.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 9,
+      "anchor": "export function nativeFirstSuccessor",
+      "scope": "Finite successor arithmetic; mask, raster derivatives and active-display chain are not inferred.",
+      "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/compositor.mjs",
+      "line": 27,
+      "anchor": "export function nativeSecondSuccessor",
       "scope": "Finite successor arithmetic; mask, raster derivatives and active-display chain are not inferred.",
       "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/native-tint.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 13,
+      "anchor": "export function nativeStaticTintGraph",
       "scope": "Finite static graph controls; complete dynamic hue composition and tint selection not recovered.",
       "gitBlob": "0ea83f47dc598221eca514e964048ee945610b9e",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/half-sampler.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 20,
+      "anchor": "export function nativeHalfBlendBits",
+      "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 48,
+      "anchor": "export function nativeHalfTrilinearBits",
+      "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 53,
+      "anchor": "export function nativeHalfAxis",
+      "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 59,
+      "anchor": "export class NativeHalfTexture",
+      "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 79,
+      "anchor": "export class NativeHalfMipTexture",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
       "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/native-mip-scenes.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 7,
+      "anchor": "export function fixedMipScenes",
+      "scope": "Fixed mip compatibility reconstruction and continuous interpolation are separate; arbitrary native source capture not established.",
+      "gitBlob": "0ccf11b4460f0080266e6f5d1b0a7bd21302334d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-mip-scenes.mjs",
+      "line": 17,
+      "anchor": "export function fixedMipField",
       "scope": "Fixed mip compatibility reconstruction and continuous interpolation are separate; arbitrary native source capture not established.",
       "gitBlob": "0ccf11b4460f0080266e6f5d1b0a7bd21302334d",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/stroke-union.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 6,
+      "anchor": "export function prepareStrokeUnion",
+      "scope": "Portable vector stroke union, not native rasterization.",
+      "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/stroke-union.mjs",
+      "line": 22,
+      "anchor": "export function strokeImplicit",
+      "scope": "Portable vector stroke union, not native rasterization.",
+      "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/stroke-union.mjs",
+      "line": 36,
+      "anchor": "export function strokeDistance",
       "scope": "Portable vector stroke union, not native rasterization.",
       "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/svg-ingestion.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 36,
+      "anchor": "export function parsePath",
+      "scope": "Portable SVG path ingestion, not native SwiftUI Shape conversion.",
+      "gitBlob": "604079a64342c96a6edd4a64df7a31ac2c20c1e5",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/svg-ingestion.mjs",
+      "line": 72,
+      "anchor": "function nodes(xml)",
+      "scope": "Portable SVG path ingestion, not native SwiftUI Shape conversion.",
+      "gitBlob": "604079a64342c96a6edd4a64df7a31ac2c20c1e5",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/svg-ingestion.mjs",
+      "line": 90,
+      "anchor": "export function parseIconSVG",
       "scope": "Portable SVG path ingestion, not native SwiftUI Shape conversion.",
       "gitBlob": "604079a64342c96a6edd4a64df7a31ac2c20c1e5",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "demo/studio.mjs",
-      "line": null,
-      "anchor": null,
+      "line": 7,
+      "anchor": "function draw()",
+      "scope": "Host demonstration, source capture, DPR tracking, pointer state and presentation are not native UI behavior.",
+      "gitBlob": "36b1067c8d4ae3fd5d21f8b766ace5530caf5d56",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "demo/studio.mjs",
+      "line": 13,
+      "anchor": "function schedule()",
       "scope": "Host demonstration, source capture, DPR tracking, pointer state and presentation are not native UI behavior.",
       "gitBlob": "36b1067c8d4ae3fd5d21f8b766ace5530caf5d56",
       "classification": "non-native-or-bounded-native"

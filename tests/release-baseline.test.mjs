@@ -43,8 +43,8 @@ test("known non-native decisions are bound to pinned source and named anchors",a
  for(const r of record.annotations){
   const raw=await read(r.path);
   assert.equal(blob(raw),r.gitBlob,r.path);
-  if(r.anchor){const lines=raw.toString("utf8").split("\n");assert.ok(Number.isInteger(r.line)&&r.line>0&&r.line<=lines.length,r.path);assert.ok(lines[r.line-1].includes(r.anchor),r.path+":"+r.line+" "+r.anchor);}
+  assert.ok(typeof r.anchor==="string"&&r.anchor.length>0,r.path);{const lines=raw.toString("utf8").split("\n");assert.ok(Number.isInteger(r.line)&&r.line>0&&r.line<=lines.length,r.path);assert.ok(lines[r.line-1].includes(r.anchor),r.path+":"+r.line+" "+r.anchor);}
   assert.ok(r.scope.length>30);
  }
- assert.ok(record.annotations.length>=35);
+ assert.ok(record.annotations.length>=50);
 });
