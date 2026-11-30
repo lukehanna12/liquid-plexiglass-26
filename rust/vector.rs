@@ -255,7 +255,10 @@ impl Path {
     }
     /// Interpolate corresponding Bezier controls without rasterization.
     pub fn interpolate(&self, other: &Self, t: f64) -> Result<Self> {
-        if !(0. ..=1.).contains(&t) || self.fill_rule != other.fill_rule || self.contours.len() != other.contours.len() {
+        if !(0. ..=1.).contains(&t)
+            || self.fill_rule != other.fill_rule
+            || self.contours.len() != other.contours.len()
+        {
             return Err(Error("incompatible vector transition"));
         }
         let mut result = self.contours.clone();

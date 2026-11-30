@@ -31,10 +31,16 @@ def run():
         "EQUALITY true true true false false false false",
         "TINT true true true false true", "INTERACTIVE true false true true true",
         "ZERO false false false false true true false",
+        "CIRCLE 120.0 40.0 47.0 13.0 40.0 40.0",
+        "CIRCLE 40.0 120.0 7.0 53.0 40.0 40.0",
+        "CIRCLE 60.0 60.0 7.0 13.0 60.0 60.0",
+        "SHAPE_ROLE fill fixed",
+        "SHAPE_FIT 10.0 10.0", "SHAPE_FIT 100.0 10.0",
+        "SHAPE_FIT 10.0 60.0", "SHAPE_FIT 100.0 60.0",
     ]
     if rows != expected:
         raise AssertionError({"expected": expected, "observed": rows})
-    print(json.dumps({"defaultShapeCases": 5, "equalityControls": 24, "target": "25F80 / M2",
+    print(json.dumps({"defaultShapeCases": 5, "equalityControls": 24, "layoutControls": 8, "target": "25F80 / M2",
                       "rows": rows, "scope": "finite public path element equality and Glass value semantics, not rendered native optics"}))
 
 if __name__ == "__main__":

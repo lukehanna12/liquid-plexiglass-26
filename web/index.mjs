@@ -279,8 +279,9 @@ export async function renderContainer(container,scene,viewport,state={}, {backen
  if(!groups.length)return new Float32Array(view.width*view.height*4);
  const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- if(backend==="cpu"||backend==="auto"&&(!globalThis.navigator?.gpu||plans.some(p=>p.route!=="gpu")))return renderContainerReference(container,scene,options,state);
- if(plans.some(p=>p.route!=="gpu"))throw RangeError("Container GPU precision exhausted");
+ const subPlans=groups.flat().map(s=>precisionPlan(s,scene,{...options,width:1,height:1,density:view.density*view.samples,samples:1}));
+ if(backend==="cpu"||backend==="auto"&&(!globalThis.navigator?.gpu||plans.some(p=>p.route!=="gpu")||subPlans.some(p=>p.route!=="gpu")))return renderContainerReference(container,scene,options,state);
+ if(plans.some(p=>p.route!=="gpu")||subPlans.some(p=>p.route!=="gpu"))throw RangeError("Container GPU precision exhausted");
  const n=view.samples,sw=view.width*n,sh=view.height*n;
  // Bounded strips of actual final samples, never an optical field cache.
  const output=new Float32Array(view.width*view.height*4),strip=Math.max(n,Math.floor(262144/sw/n)*n);
@@ -304,8 +305,8 @@ export class GlassEffectContainerView extends GlassEffectContainer {
 }
 export function rebaseContainer(container,scene,viewport,state={},options={}){
  if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
- const local=new GlassEffectContainer({spacing:container.spacing});let frame=null;
- for(const surface of container.surfaces){frame=rebaseFrame(surface,scene,viewport,state,options);local.add(frame.surface);}
+ const local=new GlassEffectContainer({spacing:container.spacing});let frame=null,activeState=null;
+ for(const surface of container.surfaces){frame=rebaseFrame(surface,scene,viewport,state,options);local.add(frame.surface);if(surface.glass.isInteractive)activeState=frame.state;}
  if(!frame){const anchor=options.anchor??viewport.origin??[0,0],offset=options.originOffset??[0,0];const relative=(p)=>p.map((v,i)=>v-anchor[i]);return {container:local,scene:scene.withOrigin(relative(scene.origin)),viewport:{...viewport,origin:relative(viewport.origin??[0,0]).map((v,i)=>v+offset[i])},state};}
- return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:frame.state});
+ return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:activeState??frame.state});
 }

@@ -751,7 +751,11 @@ impl Effect {
         self.resolve(Interaction::default())?;
         Ok(self)
     }
-    pub fn with_union_namespace(mut self, union: Option<String>, namespace: impl Into<String>) -> Result<Self> {
+    pub fn with_union_namespace(
+        mut self,
+        union: Option<String>,
+        namespace: impl Into<String>,
+    ) -> Result<Self> {
         let ns = namespace.into();
         if ns.is_empty() {
             return Err(Error("empty namespace"));
@@ -861,7 +865,8 @@ pub fn transition_effect(
     if t == 1. {
         return Ok((to.clone(), 1.));
     }
-    if !from.compatible(to) || from.union != to.union || from.union_namespace != to.union_namespace {
+    if !from.compatible(to) || from.union != to.union || from.union_namespace != to.union_namespace
+    {
         return Err(Error("matched transition requires matching material"));
     }
     let mut effect = to.clone();
@@ -878,7 +883,9 @@ pub fn transition_effect(
     if let (Some(a), Some(b)) = (&from.path, &to.path) {
         effect.path = Some(std::sync::Arc::new(a.interpolate(b, t)?));
     } else if from.path.is_some() || to.path.is_some() {
-        return Err(Error("matched transition requires corresponding vector paths"));
+        return Err(Error(
+            "matched transition requires corresponding vector paths",
+        ));
     }
     effect.resolve(Interaction::default())?;
     Ok((effect, 1.))
@@ -901,7 +908,10 @@ impl EffectContainer {
     }
     pub fn add(&mut self, effect: Effect) -> Result<()> {
         if !effect.id.is_empty()
-            && self.effects.iter().any(|e| e.id == effect.id && e.namespace == effect.namespace)
+            && self
+                .effects
+                .iter()
+                .any(|e| e.id == effect.id && e.namespace == effect.namespace)
         {
             return Err(Error("duplicate identity"));
         }
@@ -920,7 +930,11 @@ impl EffectContainer {
                     return false;
                 }
                 match (&a.union, &e.union) {
-                    (Some(x), Some(y)) => x == y && a.union_namespace.as_ref().unwrap_or(&a.namespace) == e.union_namespace.as_ref().unwrap_or(&e.namespace),
+                    (Some(x), Some(y)) => {
+                        x == y
+                            && a.union_namespace.as_ref().unwrap_or(&a.namespace)
+                                == e.union_namespace.as_ref().unwrap_or(&e.namespace)
+                    }
                     (None, None) if self.spacing > 0. => {
                         let a = a.rect;
                         let b = e.rect;
@@ -1022,49 +1036,98 @@ fn sample_resolved_group(
     }
     surfaces[0].evaluate_field(scene, p, a)
 }
-impl EffectContainer {
-    pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
-        self.sample_with_tolerance(scene, p, interaction, None)
+type ResolvedGroup<'a> = (Vec<&'a Effect>, Vec<Surface>);
+
+fn composite_resolved(
+    groups: &[ResolvedGroup<'_>],
+    scene: &Scene,
+    p: Vec2,
+    spacing: f64,
+    tolerance: Option<f64>,
+) -> Result<Color> {
+    let mut out = [0.; 4];
+    for (group, surfaces) in groups {
+        let c = sample_resolved_group(group, surfaces, scene, p, spacing, tolerance)?;
+        for i in 0..3 {
+            out[i] = c[i] * c[3] + out[i] * (1. - c[3]);
+        }
+        out[3] = c[3] + out[3] * (1. - c[3]);
     }
-    fn sample_with_tolerance(
+    if out[3] > 0. {
+        let a = out[3];
+        for v in &mut out[..3] {
+            *v /= a;
+        }
+    }
+    Ok(out)
+}
+impl EffectContainer {
+    fn resolved_groups(&self, interaction: Interaction) -> Result<Vec<ResolvedGroup<'_>>> {
+        self.groups()
+            .into_iter()
+            .map(|group| {
+                let surfaces = group
+                    .iter()
+                    .map(|e| e.resolve(interaction))
+                    .collect::<Result<_>>()?;
+                Ok((group, surfaces))
+            })
+            .collect()
+    }
+    pub fn sample(&self, scene: &Scene, p: Vec2, interaction: Interaction) -> Result<Color> {
+        composite_resolved(&self.resolved_groups(interaction)?, scene, p, self.spacing, None)
+    }
+    pub fn render(
         &self,
         scene: &Scene,
-        p: Vec2,
+        viewport: &Viewport,
         interaction: Interaction,
-        tolerance: Option<f64>,
-    ) -> Result<Color> {
-        let mut out = [0.; 4];
-        for group in self.groups() {
-            let surfaces: Vec<_> = group.iter().map(|e| e.resolve(interaction)).collect::<Result<_>>()?;
-            let c = sample_resolved_group(&group, &surfaces, scene, p, self.spacing, tolerance)?;
-            for i in 0..3 {
-                out[i] = c[i] * c[3] + out[i] * (1. - c[3]);
+    ) -> Result<Vec<Color>> {
+        let groups = self.resolved_groups(interaction)?;
+        let first = if let Some((_, surfaces)) = groups.first() {
+            surfaces[0]
+        } else {
+            Glass::IDENTITY.surface(
+                [viewport.origin[0], viewport.origin[1], 1., 1.],
+                PublicShape::Rectangle,
+                Interaction::default(),
+            )?
+        };
+        for (_, surfaces) in &groups {
+            for s in surfaces {
+                viewport.validate_precision(s, scene)?;
             }
-            out[3] = c[3] + out[3] * (1. - c[3]);
-        }
-        if out[3] > 0. {
-            let a = out[3];
-            for v in &mut out[..3] {
-                *v /= a;
-            }
-        }
-        Ok(out)
-    }
-    pub fn render(&self, scene: &Scene, viewport: &Viewport, interaction: Interaction) -> Result<Vec<Color>> {
-        // Each member must satisfy the same final-footprint precision contract.
-        let groups = self.groups();
-        let all: Vec<_> = groups.iter().flatten().map(|e| e.resolve(interaction)).collect::<Result<_>>()?;
-        let first = all.first().copied().unwrap_or(Glass::IDENTITY.surface(
-            [viewport.origin[0], viewport.origin[1], 1., 1.],
-            PublicShape::Rectangle,
-            Interaction::default(),
-        )?);
-        for s in &all {
-            viewport.validate_precision(s, scene)?;
         }
         viewport.render_with(&first, scene, |p, budget| {
-            self.sample_with_tolerance(scene, p, interaction, Some(budget))
+            composite_resolved(&groups, scene, p, self.spacing, Some(budget))
         })
+    }
+    /// Localize every original descriptor and active pointer before evaluating.
+    pub fn render_rebased(
+        &self,
+        scene: &Scene,
+        viewport: &Viewport,
+        mut interaction: Interaction,
+        anchor: Vec2,
+        offset: Vec2,
+    ) -> Result<Vec<Color>> {
+        if !finite(&anchor) || !finite(&offset) {
+            return Err(Error("invalid frame anchor"));
+        }
+        let relative = |v: Vec2| [v[0] - anchor[0], v[1] - anchor[1]];
+        let mut local = self.clone();
+        for effect in &mut local.effects {
+            let p = relative([effect.rect[0], effect.rect[1]]);
+            effect.rect[..2].copy_from_slice(&p);
+        }
+        interaction.pointer = relative(interaction.pointer);
+        let source = scene.with_origin(relative(scene.origin))?;
+        let p = relative(viewport.origin);
+        let view = Viewport {
+            origin: [p[0] + offset[0], p[1] + offset[1]],
+            ..*viewport
+        };
+        local.render(&source, &view, interaction)
     }
 }
 /// Default SwiftUI shape layout counterpart. No native view runtime is required.
@@ -1084,8 +1147,16 @@ pub fn glass_effect_view(
     if style == Style::Identity {
         return Err(Error("AppKit glass supports regular and clear"));
     }
-    let glass = if style == Style::Regular { Glass::REGULAR } else { Glass::CLEAR };
-    Effect::anonymous(rect, glass.tint_optional(tint)?, PublicShape::Rounded([corner_radius; 4]))
+    let glass = if style == Style::Regular {
+        Glass::REGULAR
+    } else {
+        Glass::CLEAR
+    };
+    Effect::anonymous(
+        rect,
+        glass.tint_optional(tint)?,
+        PublicShape::Rounded([corner_radius; 4]),
+    )
 }
 pub fn glass_prominent_button_style() -> Glass {
     glass_button_style(true)
@@ -1172,5 +1243,65 @@ mod public_value_tests {
             glass_button_style_for(Glass::CLEAR),
             Glass::CLEAR.interactive(true)
         );
+    }
+}
+
+#[cfg(test)]
+mod extended_public_tests {
+    use super::*;
+    fn square(r: f64) -> crate::vector::Path {
+        crate::vector::Path::new(
+            vec![vec![
+                vec![[-r, -r], [r, -r]],
+                vec![[r, -r], [r, r]],
+                vec![[r, r], [-r, r]],
+                vec![[-r, r], [-r, -r]],
+            ]],
+            1e-5,
+        )
+        .unwrap()
+    }
+    #[test]
+    fn public_vector_and_optional_identity() {
+        let a = Effect::new("a", [0., 0., 40., 40.], Glass::CLEAR, PublicShape::Rectangle)
+            .unwrap()
+            .with_vector(square(6.))
+            .unwrap();
+        let b = a.clone().with_vector(square(10.)).unwrap();
+        let (mid, _) = transition_effect(&a, &b, 0.5, Transition::Matched).unwrap();
+        let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
+        assert_eq!(mid.sample(&scene, [27., 20.], Interaction::default()).unwrap()[3], 1.);
+        assert_eq!(mid.sample(&scene, [29., 20.], Interaction::default()).unwrap()[3], 0.);
+        let mut c = EffectContainer::new(0.).unwrap();
+        c.add(a.clone().without_identity()).unwrap();
+        c.add(a.clone().without_identity()).unwrap();
+        assert_eq!(c.groups().len(), 2);
+        assert!(transition_effect(&a.clone().without_identity(), &a, 0.5, Transition::Matched).is_err());
+        assert_eq!(default_glass_shape_size([Some(100.), None]).unwrap(), [100., 10.]);
+    }
+    #[test]
+    fn container_namespace_and_deep_rebase() {
+        let a = glass_effect_view([0., 0., 40., 30.], Style::Clear, 8., None)
+            .unwrap()
+            .with_identity("a", "first")
+            .unwrap()
+            .with_union_namespace(Some("u".into()), "shared")
+            .unwrap();
+        let b = a.clone().with_identity("b", "second").unwrap();
+        let mut c = EffectContainer::new(0.).unwrap();
+        c.add(a).unwrap();
+        c.add(b).unwrap();
+        assert_eq!(c.groups().len(), 1);
+        let scene = Scene::new(1, 1, vec![[0.2, 0.3, 0.4, 1.]], [0.; 2], [1.; 2]).unwrap();
+        let view = Viewport { width: 1, height: 1, origin: [20., 15.], density: 1., magnification: 1e6, samples: 2 };
+        let expected = c.render(&scene, &view, Interaction::default()).unwrap();
+        let anchor = [1e14; 2];
+        for effect in &mut c.effects {
+            effect.rect[0] += anchor[0];
+            effect.rect[1] += anchor[1];
+        }
+        let shifted = Viewport { origin: [anchor[0] + 20., anchor[1] + 15.], ..view };
+        let actual = c.render_rebased(&scene.with_origin(anchor).unwrap(), &shifted, Interaction::default(), anchor, [0.;2]).unwrap();
+        assert_eq!(actual, expected);
     }
 }

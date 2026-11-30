@@ -40,6 +40,20 @@ export function measureNormal(evaluate,points=cases()){
  }
  return {points:count,rmsRadians:count?Math.sqrt(sum/count):null,maxRadians:count?max:null};
 }
+export function measureScaleCovariance(evaluate,points=cases(),scales=[.001,.01,1,100,1e4,1e6]){
+ const metrics=[];
+ for(const scale of scales){
+  let max=0,sum=0;
+  for(const p of points){
+   const a=[p.x,p.y,p.w,p.h,p.r],baseline=evaluate(...a),scaled=evaluate(...a.map(v=>v*scale))/scale;
+   const e=Math.abs(scaled-baseline)/p.r;
+   if(!Number.isFinite(e))throw Error("Nonfinite scale comparison");
+   max=Math.max(max,e);sum+=e*e;
+  }
+  metrics.push({scale,points:points.length,normalizedRms:Math.sqrt(sum/points.length),normalizedMax:max});
+ }
+ return metrics;
+}
 export async function run(){
  const registry=(await read("benchmarks/competitors.json")).competitors;
  const mappings=(await read("benchmarks/operator-mappings.json")).mappings;
@@ -50,7 +64,7 @@ export async function run(){
   if(!m||source?.status!=="scanned"||source?.operator_mapping_verified!==true||m.revision!==c.revision){
    results.push({repository:c.repository,revision:c.revision,status:"unmapped",score:null,reason:m?"Pinned mapping could not be verified":"No reviewed corresponding operator"});continue;
   }
-  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null});
+  results.push({repository:c.repository,revision:c.revision,status:"measured-model-operator",source:m,score:measure((...a)=>OPERATORS[m.operator](...a).distance),scaleCovariance:measureScaleCovariance((...a)=>OPERATORS[m.operator](...a).distance),normalScore:m.normal?measureNormal(OPERATORS[m.operator]):null});
  }
  const measured=results.filter(x=>x.status==="measured-model-operator");
  const distinct=new Set(measured.map(x=>x.source.operator)).size;
@@ -63,7 +77,7 @@ export async function run(){
  for(const alpha of [0,1e-7,1e-6,1e-5,AIR_LPH_EPSILON/2,AIR_LPH_EPSILON,2*AIR_LPH_EPSILON,.01,.5,1])for(const v of [-2,-.3,.1,.5,1,2]){const src=[alpha*v,alpha*.7,alpha*.3,alpha],native=airLPHFace(src,rows);for(let i=0;i<3;i++){const got=(Math.abs(src[i])<.000001?0:src[i])/Math.max(alpha,.000001);const e=Math.abs(got-native[i]);sum+=e*e;max=Math.max(max,e);count++;}}
  materialStageComparison={repository:peer.repository,operator:"LPH source snap and unpremultiplication",reference:"pinned AIR source lines 453-470, half epsilon 0x068E",explicitPrecision:"LPH real-arithmetic continuation only",channels:count,rms:Math.sqrt(sum/count),max,scope:"not a full-material or displayed-color score"};}
  const refractionStageComparisons=measured.filter(x=>x.source.refractionProfile).map(x=>({repository:x.repository,source:x.source.refractionProfile,...measureRefraction(x.source.refractionProfile.operator),sourceScope:x.source.refractionProfile.scope}));
- const report={schema:1,materialStageComparison,refractionStageComparisons,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
+ const report={schema:2,referenceScaleCovariance:measureScaleCovariance((...a)=>mode4Field(...a).distance),materialStageComparison,refractionStageComparisons,reference:"Recovered AIR mode4 continuous geometry; not an independently executed native GPU reference",metric:"radius-normalized distance-field error on common explicit valid rounded-rectangle inputs",scope:"matched distance and identified optical normal operators; recovered AIR real-arithmetic reference; helpers and coverage fields separately scoped; not full-library fidelity or performance",sourceMappedRepositories:measured.length,distinctMathematicalOperators:distinct,requiredCompetitors:30,fullComparativeGate:false,results};
  await mkdir(new URL("benchmark-output/",root),{recursive:true});
  await writeFile(new URL("benchmark-output/operator-comparison.json",root),JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify({mapped:measured.length,corpus:results.length,pointsPerOperator:cases().length,operatorClasses:Object.fromEntries([...new Set(measured.map(x=>x.source.operator))].map(k=>[k,measured.find(x=>x.source.operator===k).score])),fullComparativeGate:false}));

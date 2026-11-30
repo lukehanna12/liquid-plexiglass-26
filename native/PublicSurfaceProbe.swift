@@ -37,3 +37,14 @@ let clearTint = r.tint(.clear)
 let redZero = r.tint(.red.opacity(0))
 let blueZero = r.tint(.blue.opacity(0))
 print("ZERO", clearTint == r, redZero == r, redZero == blueZero, clearTint == redZero, clearTint.tint(nil) == clearTint, clearTint.interactive(false) == clearTint, Glass.identity.tint(.clear) == Glass.identity)
+
+for (w,h) in [(120.0,40.0),(40,120),(60,60)] {
+    let r=CGRect(x:7,y:13,width:w,height:h)
+    let c=Circle().path(in:r).cgPath.boundingBoxOfPath
+    print("CIRCLE",w,h,c.origin.x,c.origin.y,c.width,c.height)
+}
+print("SHAPE_ROLE",DefaultGlassEffectShape.role,DefaultGlassEffectShape().layoutDirectionBehavior)
+for (w,h) in [(nil,nil),(100.0,nil),(nil,60.0),(100.0,60.0)] as [(CGFloat?,CGFloat?)] {
+    let p=DefaultGlassEffectShape().sizeThatFits(ProposedViewSize(width:w,height:h))
+    print("SHAPE_FIT",p.width,p.height)
+}

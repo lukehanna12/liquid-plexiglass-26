@@ -46,6 +46,25 @@ export function profile(operator,bezel,thickness,ior=1.5){
   // Two explicitly equal amplitudes; no fitting to the AIR reference.
   return edge+edge**10;
  };
+ if(operator==="squircle-forward-snell-tangent-difference")return t=>{
+  t=clamp(t,0,1);const h=squircle(t),dh=(squircle(Math.min(t+.001,1))-h)/.001,a=Math.atan(dh*thickness/bezel),b=Math.asin(Math.sin(a)/ior);
+  return h*thickness*(Math.tan(a)-Math.tan(b));
+ };
+ if(operator==="rounded-edge-power-mask")return t=>{
+  const d=-clamp(t,0,1)*bezel,ratio=clamp(1-Math.abs(d)/(bezel*2),0,1),u=clamp((d-1.5)/(-.5-1.5),0,1);
+  return ratio**8*u*u*(3-2*u);
+ };
+ if(operator==="biconvex-straight-edge-component")return t=>{
+  const d=clamp(t,0,1)*bezel,height=x=>x<=0?0:x>=bezel?bezel:Math.sqrt(x*(2*bezel-x)),slope=(height(d+2)-height(d-2))/4,thick=2*height(d)/Math.max(2*bezel,1);
+  return slope*(1-1/1.5)*(2+thick*.5)*30;
+ };
+ if(operator==="height-field-bevel-power-component")return t=>{
+  const u=clamp((t-.42)/(.97-.42),0,1);return (1-u*u*(3-2*u))**2.2;
+ };
+ if(operator==="normalized-double-smoothstep-contraction")return t=>{
+  const d=-clamp(t,0,1)*bezel/(bezel*2),u=clamp((d-.15-.8)/(-.8),0,1),a=u*u*(3-2*u);
+  return 1-a*a*(3-2*a);
+ };
  if(operator==="circle-snell-ray")return t=>{
   const l=Math.max(0,t-.001),r=Math.min(1,t+.001),d=(circle(r)-circle(l))/Math.max(r-l,.000001),mag=Math.hypot(d,1),nx=-d/mag,ny=-1/mag,eta=1/ior,k=1-eta*eta*(1-ny*ny);
   if(k<0)return 0;const rx=-(eta*ny+Math.sqrt(k))*nx,ry=eta-(eta*ny+Math.sqrt(k))*ny;

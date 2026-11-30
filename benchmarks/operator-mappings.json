@@ -42,7 +42,33 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "GLSL rounded-rectangle signed distance",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "biconvex-straight-edge-component",
+        "lines": [
+          168,
+          200
+        ],
+        "scope": "biconvex straight-edge normal displacement, explicit two-unit difference; excludes center contraction, noise and color"
+      },
+      "support": [
+        {
+          "path": "src/shaders.ts",
+          "blob": "daa399aa9ae84bfa45df40c4ddf0f0ff1f4d89fc",
+          "lines": [
+            168,
+            200
+          ]
+        },
+        {
+          "path": "src/shaders.ts",
+          "blob": "daa399aa9ae84bfa45df40c4ddf0f0ff1f4d89fc",
+          "lines": [
+            133,
+            136
+          ]
+        }
+      ]
     },
     {
       "repository": "amarnath3003/quickLiquid",
@@ -269,7 +295,33 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Rounded route invokes sdBox with half extents minus radius, then subtracts radius",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "rounded-edge-power-mask",
+        "lines": [
+          64,
+          69
+        ],
+        "scope": "rounded-rectangle ratio and edge-mask component; explicit minHalf=2*bezel; pre-raster encoding"
+      },
+      "support": [
+        {
+          "path": "src/components/liquid-glass/controls/glass/refractionMap.ts",
+          "blob": "535ff29115772a717f32318715741802bdf67caf",
+          "lines": [
+            64,
+            69
+          ]
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/refractionMap.ts",
+          "blob": "535ff29115772a717f32318715741802bdf67caf",
+          "lines": [
+            13,
+            16
+          ]
+        }
+      ]
     },
     {
       "repository": "lucaperullo/simple-liquid-glass",
@@ -658,7 +710,33 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Rounded rectangle field, not finite-difference normal",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "squircle-forward-snell-tangent-difference",
+        "lines": [
+          298,
+          306
+        ],
+        "scope": "scalar displacement with original forward difference and thickness/IOR controls; no normal or final sampling"
+      },
+      "support": [
+        {
+          "path": "webgl.html",
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132",
+          "lines": [
+            298,
+            306
+          ]
+        },
+        {
+          "path": "webgl.html",
+          "blob": "de8ab2a40959c65ff021d7a81cdde05851eec132",
+          "lines": [
+            233,
+            236
+          ]
+        }
+      ]
     },
     {
       "repository": "CruxGarden/plasma-ui",
@@ -672,7 +750,25 @@
       "operator": "circular-rounded-rectangle-distance",
       "stage": "optical-field",
       "scope": "Equal-radius specialization; distance only",
-      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime"
+      "provenance": "reviewed source expression; transcribed algebra, not upstream runtime",
+      "refractionProfile": {
+        "operator": "height-field-bevel-power-component",
+        "lines": [
+          555,
+          561
+        ],
+        "scope": "scalar bevel power versus explicitly supplied normalized height; excludes sampled slope and distance-to-height mapping"
+      },
+      "support": [
+        {
+          "path": "src/shaders.ts",
+          "blob": "3578a9e5c5743265889e924fe4bff9d8bf08366e",
+          "lines": [
+            555,
+            561
+          ]
+        }
+      ]
     },
     {
       "repository": "WXperia/liquid-glass-vue",
