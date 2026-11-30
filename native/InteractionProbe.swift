@@ -1,0 +1,87 @@
+// Owned-window observation only. No system-wide event posting or screenshots.
+import AppKit
+import SwiftUI
+import QuartzCore
+import Metal
+
+struct Probe: View {
+    let style: String
+    let scheme: ColorScheme
+    @ViewBuilder var control: some View {
+        let button=Button(action:{print("CLICK");fflush(stdout)}) {
+            Text("Control").frame(width:100,height:30)
+        }
+        if style=="clear" { button.buttonStyle(.glass(.clear)) }
+        else if style=="prominent" { button.buttonStyle(.glassProminent) }
+        else { button.buttonStyle(.glass) }
+    }
+    var body: some View {
+        ZStack { Color.gray; control }.frame(width:300,height:200).environment(\.colorScheme,scheme)
+    }
+}
+func layers(_ l: CALayer) -> [CALayer] { [l]+(l.sublayers ?? []).flatMap(layers) }
+func matrix(_ l: CALayer) -> String? {
+    for f in l.filters ?? [] {
+        guard let o=f as? NSObject, (o.value(forKey:"type") as? String)=="vibrantColorMatrix",
+              let d=o.value(forKey:"inputColorMatrix") as? Data, d.count==80 else { continue }
+        return d.map { String(format:"%02x",$0) }.joined()
+    }
+    return nil
+}
+func scalarWords(_ layer: CALayer) -> [String:String] {
+    var out: [String:String]=[:]
+    for f in layer.filters ?? [] {
+        guard let o=f as? NSObject else { continue }
+        for k in (o.value(forKey:"inputKeys") as? [String] ?? []).sorted() {
+            if let v=o.value(forKey:k) as? NSNumber {
+                out[k]=String(format:"%016llx",v.doubleValue.bitPattern)
+            }
+        }
+    }
+    return out
+}
+func emit(_ o: [String:Any]) {
+    print(String(data:try! JSONSerialization.data(withJSONObject:o,options:[.sortedKeys]),encoding:.utf8)!)
+    fflush(stdout)
+}
+@MainActor func run() {
+    let style=CommandLine.arguments[1], dark=CommandLine.arguments[2]=="dark"
+    precondition(["regular","clear","prominent"].contains(style))
+    precondition(MTLCreateSystemDefaultDevice()?.name=="Apple M2")
+    let app=NSApplication.shared
+    app.setActivationPolicy(.accessory)
+    let win=NSWindow(contentRect:NSRect(x:0,y:0,width:300,height:200),styleMask:[.titled],backing:.buffered,defer:false)
+    win.isReleasedWhenClosed=false
+    win.center()
+    win.appearance=NSAppearance(named:dark ? .darkAqua:.aqua)
+    let host=NSHostingView(rootView:Probe(style:style,scheme:dark ? .dark:.light))
+    win.contentView=host
+    win.makeKeyAndOrderFront(nil)
+    defer { win.orderOut(nil) }
+    func settle(_ t:Double) { CATransaction.flush();RunLoop.current.run(until:Date().addingTimeInterval(t)) }
+    func ev(_ type:NSEvent.EventType,_ x:Double=150,_ y:Double=100) {
+        guard let e=NSEvent.mouseEvent(with:type,location:NSPoint(x:x,y:y),modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:win.windowNumber,context:nil,eventNumber:1,clickCount:1,pressure:type == .leftMouseDown ? 1:0) else {fatalError("event")}
+        win.sendEvent(e)
+    }
+    settle(1.5)
+    guard let l=host.layer else {fatalError("host layer")}
+    let old=layers(l)
+    let back=old.filter { NSStringFromClass(type(of:$0))=="CABackdropLayer" }
+    let before=back.map(scalarWords)
+    let text=old.filter { NSStringFromClass(type(of:$0)).contains("CGDrawingLayer") }
+    let previous=text.compactMap(matrix)
+    emit(["stage":"baseline","style":style,"scheme":dark ? "dark":"light","layers":old.count,"backdrops":back.count,"textMatrices":previous])
+    for (label,type,x,y) in [("hover",NSEvent.EventType.mouseMoved,150.0,100.0),("down",.leftMouseDown,150,100),("drag",.leftMouseDragged,170,100),("up",.leftMouseUp,170,100)] {
+        ev(type,x,y)
+        settle(0.12)
+        let now=layers(l)
+        let added=now.filter { q in !old.contains(where:{$0===q}) }
+        let matrices=added.compactMap { q -> [String:Any]? in
+            guard let m=matrix(q) else { return nil }
+            return ["matrix":m,"opacity":q.opacity,"rgba":q.backgroundColor?.components ?? []]
+        }
+        let current=now.filter { NSStringFromClass(type(of:$0))=="CABackdropLayer" }.map(scalarWords)
+        emit(["stage":label,"style":style,"scheme":dark ? "dark":"light","layers":now.count,"added":added.count,"overlayMatrices":matrices,"unchangedBackdropScalars":before==current,"textMatrices":now.filter {NSStringFromClass(type(of:$0)).contains("CGDrawingLayer")}.compactMap(matrix)])
+    }
+}
+MainActor.assumeIsolated { run() }

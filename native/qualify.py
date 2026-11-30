@@ -59,6 +59,7 @@ def main():
         run("output-parity",["node","scripts/output-parity.mjs"])
         run("compositor-parity",["node","scripts/compositor-parity.mjs"])
         run("native-compositor-witness",[sys.executable,"native/verify_compositor.py","--oracle",str(oracle)],limit=300)
+        run("native-compositor-metal",["node","native/verify-compositor-metal.mjs"],limit=180)
         run("air-optics-parity",["node","scripts/air-optics-parity.mjs"])
         run("half-sampler-parity",["node","scripts/half-sampler-parity.mjs"])
         run("blur-helper-parity",["node","scripts/blur-helper-parity.mjs"])
