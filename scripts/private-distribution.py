@@ -27,7 +27,7 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(prefix="lp26-release-", dir=OUT.parent) as tmp:
     d = Path(tmp)
     result = json.loads(run("npm", "pack", "--json", "--ignore-scripts", "--pack-destination", str(d)))
-    package = result[0]
+    package = result[0] if isinstance(result, list) else result if "filename" in result else result[js["name"]]
     assert package["version"] == js["version"]
     assert (d / package["filename"]).is_file()
     run("cargo", "package", "--offline", "--locked", "--target-dir", str(d / "cargo-target"))
