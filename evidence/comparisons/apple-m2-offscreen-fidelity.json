@@ -1,0 +1,144 @@
+{
+  "scope": "1x whole-lens RGB code error against two native CARenderer witnesses; not WindowServer, private component equivalence, equivalent workload, or a release gate. Native and browser routes differ; peer default material may differ.",
+  "nativeTarget": "25F80 / Apple M2",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.20.0",
+    "backend": "Chrome Apple M2 hardware",
+    "distribution": "fixture-minified",
+    "browserVersion": "158.0.8127.38"
+  },
+  "referenceReplicateErrors": [
+    {
+      "case": "regular-pill-light-193",
+      "error": {
+        "rgbChannels": 61440,
+        "maeCodes": 0.18330078125,
+        "rmseCodes": 0.4281364049575789,
+        "maxCodeError": 1
+      }
+    },
+    {
+      "case": "regular-pill-light-197",
+      "error": {
+        "rgbChannels": 61440,
+        "maeCodes": 0.03128255208333333,
+        "rmseCodes": 0.1768687425277099,
+        "maxCodeError": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "repository": "lp26-webgpu",
+      "revision": "dbd124241a36fcc6827735c2ac15369882006924",
+      "pinned": false,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 21.648160807291667,
+              "rmseCodes": 24.899734810230242,
+              "maxCodeError": 188
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 21.827913411458333,
+              "rmseCodes": 25.058293041031515,
+              "maxCodeError": 188
+            }
+          ],
+          "rmseRange": [
+            24.899734810230242,
+            25.058293041031515
+          ],
+          "outsideExpandedROIFraction": 0
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 22.18876953125,
+              "rmseCodes": 25.422954737877472,
+              "maxCodeError": 183
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 22.160026041666665,
+              "rmseCodes": 25.399865305786236,
+              "maxCodeError": 183
+            }
+          ],
+          "rmseRange": [
+            25.399865305786236,
+            25.422954737877472
+          ],
+          "outsideExpandedROIFraction": 0
+        }
+      ]
+    },
+    {
+      "repository": "Oliverrr2424/webgl-apple-liquid-glass",
+      "revision": "e8030bd0732bc91652e44b85f84e2ed7aa498679",
+      "pinned": true,
+      "status": "captured",
+      "frames": [
+        {
+          "case": "regular-pill-light-193",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 73.23157552083333,
+              "rmseCodes": 86.61274132386883,
+              "maxCodeError": 238
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 73.06962890625,
+              "rmseCodes": 86.46940598022469,
+              "maxCodeError": 238
+            }
+          ],
+          "rmseRange": [
+            86.46940598022469,
+            86.61274132386883
+          ],
+          "outsideExpandedROIFraction": 0,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        },
+        {
+          "case": "regular-pill-light-197",
+          "status": "diagnostic",
+          "observations": [
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 73.98292643229166,
+              "rmseCodes": 88.05574822191834,
+              "maxCodeError": 242
+            },
+            {
+              "rgbChannels": 61440,
+              "maeCodes": 74.006298828125,
+              "rmseCodes": 88.07238428160598,
+              "maxCodeError": 242
+            }
+          ],
+          "rmseRange": [
+            88.05574822191834,
+            88.07238428160598
+          ],
+          "outsideExpandedROIFraction": 0,
+          "relativeDiagnostic": "lp26 lower for both witnesses"
+        }
+      ]
+    }
+  ]
+}

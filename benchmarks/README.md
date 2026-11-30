@@ -106,3 +106,12 @@ The single-fence hardware fixture uses readPixels mapAsync as the
 completion fence; there is no redundant LP26 idle call before readback.
 Both original and revised measurement receipts are retained. This
 is a benchmark correction, not a reduction in optical work.
+
+The same Apple M2 1x fixed-source pilot compares LP26 and the pinned
+Oliverrr2424 WebGL implementation against both native offscreen witnesses.
+The ROI RGB RMSE ranges are 24.90-25.06 versus 86.47-86.61 for seed 193,
+and 25.40-25.42 versus 88.06-88.07 for seed 197. Native replicate RMSEs
+are 0.4282 and 0.1769 codes. LP26 has lower whole-lens error on these
+controls but remains slower for draw plus readback. These are explicitly
+diagnostic, not component-level comparative qualification. Receipts
+are in evidence/comparisons/apple-m2-offscreen-{runtime,fidelity}.json.
