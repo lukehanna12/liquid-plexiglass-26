@@ -115,3 +115,17 @@ are 0.4282 and 0.1769 codes. LP26 has lower whole-lens error on these
 controls but remains slower for draw plus readback. These are explicitly
 diagnostic, not component-level comparative qualification. Receipts
 are in evidence/comparisons/apple-m2-offscreen-{runtime,fidelity}.json.
+
+### Exact native CPU matrix subcomponent
+
+The resolved YCC constructor is compared directly with the pinned
+robinWongM/liquid-glass yccMatrix function at source blob
+0d97e8d90638bb176c95e07b90efdb4cf15a7cc8. Run
+`node scripts/native-matrix-peer.mjs /path/to/pinned/peer`.
+Sixty unfilled native calls (two distinct resolved inputs) yield
+1,200 independently observed CPU words: LP26 matches all, the peer
+differs in 240 words. The isolated minified Node API bundle and timing
+control are retained in evidence/comparisons/apple-m2-native-matrix-peer.json.
+LP26 also validates operands and encodes half rows; the measured API
+path is slower and larger and the cold import-plus-call latency is
+higher. No full material or release superiority is inferred.
