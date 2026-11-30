@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.56.1 esbuild@0.25.12 react@19.2.0 react-dom@19.2.0 html-to-image@1.11.13 html2canvas@1.4.1 pngjs@7.0.0 vue@3.5.22 @vue/compiler-sfc@3.5.22 three@0.128.0
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.56.1 esbuild@0.25.12 react@19.2.0 react-dom@19.2.0 html-to-image@1.11.13 html2canvas@1.4.1 pngjs@7.0.0 vue@3.5.22 @vue/compiler-sfc@3.5.22 three@0.128.0 @material-symbols/svg-400@0.49.0
       - run: npx playwright install --with-deps chromium
       - run: python3 scripts/fixtures.py prepare
       - run: node scripts/capture-competitors.mjs

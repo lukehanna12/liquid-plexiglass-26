@@ -57,6 +57,32 @@ const vuePlugin=folder=>({name:"pinned-vue",setup(ctx){
   return {contents:code.content,loader:"ts",resolveDir:dirname(args.path)};
  });
 }});
+// Reproduce the pinned studio's Vite GLSL include semantics, without running its build config.
+const shaderIncludePlugin=folder=>({name:"pinned-shader-includes",setup(ctx){
+ async function expand(path,seen,active){
+  const rel=relative(folder,path);
+  if(rel.startsWith("..")||isAbsolute(rel))throw Error("Shader outside pinned checkout");
+  if(active.has(path))throw Error("Cyclic shader include");
+  if(seen.has(path))return "";
+  seen.add(path);active.add(path);
+  const src=await readFile(path,"utf8");
+  let out="",last=0;
+  for(const m of src.matchAll(/^\s*#include[ \t]+['"]([^'"]+)['"][ \t]*;?[ \t]*$/gm)){
+   out+=src.slice(last,m.index)+await expand(resolve(dirname(path),m[1]),seen,active);
+   last=m.index+m[0].length;
+  }
+  active.delete(path);return out+src.slice(last);
+ }
+ ctx.onLoad({filter:/\.(glsl|wgsl|vert|frag)$/},async args=>({contents:await expand(args.path,new Set(),new Set()),loader:"text"}));
+}});
+const rawAssetPlugin=()=>({name:"pinned-raw-svg",setup(ctx){
+ ctx.onResolve({filter:/\.svg\?raw$/},async args=>{
+  const result=await ctx.resolve(args.path.slice(0,-4),{resolveDir:args.resolveDir,kind:"import-statement"});
+  if(result.errors.length)return {errors:result.errors};
+  return {path:result.path,namespace:"raw-svg"};
+ });
+ ctx.onLoad({filter:/./,namespace:"raw-svg"},async args=>({contents:await readFile(args.path,"utf8"),loader:"text"}));
+}});
 const allowed=new Map();
 const server=createServer((req,res)=>{const f=allowed.get(req.url);if(!f){res.writeHead(404);res.end();return;}res.writeHead(200,{"Content-Type":f.type,"Cache-Control":"no-store"});res.end(f.body);});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+server.address().port;
@@ -111,7 +137,7 @@ window.addEventListener("pagehide",()=>renderer.dispose(),{once:true});
  }else put("/app.js",ownApp,"text/javascript");tags+='<script type="module" src="/app.js"></script>';
 }else if(a.bundle){let extracted="";
  if(a.extract){const source=await readFile(join(folder,a.extract.path),"utf8");const start=source.indexOf(a.extract.start),end=source.indexOf(a.extract.end,start);if(start<0||end<0||source.indexOf(a.extract.start,start+1)>=0)throw Error("Pinned demo extraction anchors mismatch");extracted=source.slice(start,end);row.extractedSourceSHA256=createHash("sha256").update(extracted).digest("hex");}
- const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+(a.bundlePrefix??"")+"\n"+extracted+"\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),plugins:[inlineWorkerPlugin(folder),...(a.vue?[vuePlugin(folder)]:[])],loader:shaderLoaders,logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
+ const built=await build({stdin:{contents:"const lens=document.getElementById('lens');\n"+(a.bundlePrefix??"")+"\n"+extracted+"\n"+a.bundle+"\nwindow.fixtureReady=true;",resolveDir:folder,loader:"tsx"},bundle:true,platform:"browser",format:"esm",minify:fixture,write:false,outfile:"app.js",nodePaths:[resolve("node_modules")],jsx:"automatic",alias:Object.fromEntries(Object.entries(a.aliases??{}).map(([name,path])=>{const target=resolve(folder,path),rel=relative(folder,target);if(rel.startsWith("..")||isAbsolute(rel))throw Error("Unsafe pinned alias");return [name,target];})),plugins:[inlineWorkerPlugin(folder),...(a.vue?[vuePlugin(folder)]:[]),...(candidate.repository==="iyinchao/liquid-glass-studio"?[shaderIncludePlugin(folder)]:[]),rawAssetPlugin()],loader:shaderLoaders,logLevel:"silent"});for(const file of built.outputFiles){if(file.path.endsWith(".css")){put("/bundle.css",file.contents,"text/css");tags+='<link rel="stylesheet" href="/bundle.css">';}else put("/app.js",file.contents,"text/javascript");}tags+='<script type="module" src="/app.js"></script>';}
 else{put("/app.js",(a.module?'import "/module.js";\n':'')+"const lens=document.getElementById('lens');\n"+a.code+"\nwindow.fixtureReady=true;","text/javascript");tags+='<script type="module" src="/app.js"></script>';}
 const out=join(dest,candidate.repository.replace("/","__"));await mkdir(out,{recursive:true});
 for(const c of cases){put("/source.png",await readFile(join(root,c.source)),"image/png");const [l,t,w,h]=c.rect;
