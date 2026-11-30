@@ -506,7 +506,7 @@
       "line": 20,
       "anchor": "export function nativeHalfBlendBits",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -514,7 +514,7 @@
       "line": 48,
       "anchor": "export function nativeHalfTrilinearBits",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -522,7 +522,7 @@
       "line": 53,
       "anchor": "export function nativeHalfAxis",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -530,7 +530,7 @@
       "line": 59,
       "anchor": "export class NativeHalfTexture",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -538,7 +538,7 @@
       "line": 79,
       "anchor": "export class NativeHalfMipTexture",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -708,6 +708,14 @@
       "scope": "Portable sparse finite CPU half-diamond evaluation. Preserves recovered compatibility arithmetic; no claim of native full GPU implementation or automatic mip selection.",
       "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 25,
+      "anchor": "Scalar lanes retain the finite G14G alignment and truncation order.",
+      "scope": "Portable finite CPU sampler arithmetic, exact sparse transformation; no new general G14G semantics, automatic source selection or display equivalence claim.",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -790,6 +798,15 @@
       "transform": "specializeHalfDiamond",
       "performanceEvidence": "evidence/optimization/half-diamond/receipt.json",
       "scope": "Exact ordered finite half-diamond evaluation without temporary arrays. Not a different optical kernel or a change to continuous geometry."
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "baselineGitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "baselineSource": "benchmarks/baselines/pre-half-align.mjs",
+      "gitBlob": "160a75831bb69434c8bac610abe4c953bf83fa1d",
+      "transform": "specializeHalfAlign",
+      "performanceEvidence": "evidence/optimization/half-align/receipt.json",
+      "scope": "Exact scalar alignment and ordered truncation of finite half sampler words without temporary lane arrays."
     }
   ],
   "addedRuntime": [

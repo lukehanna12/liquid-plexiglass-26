@@ -22,19 +22,19 @@ export function nativeHalfBlendBits(taps,kx,ky){
  return blend(taps,kx,ky);
 }
 function align(taps,weights){
- const mantissas=[0,0,0,0],exponents=[0,0,0,0];
- let common=-128;
- for(let i=0;i<4;i++){
-  const b=taps[i],e=(b>>10)&31,m=(b&1023)+(e?1024:0),w=weights[i];
-  if(!m||!w)continue;
-  const scale=e?e-25:-24;
-  mantissas[i]=b&0x8000?-m*w:m*w;exponents[i]=scale;
-  common=Math.max(common,scale+log2i(m)+log2i(w)-16);
- }
+ // Scalar lanes retain the finite G14G alignment and truncation order.
+ const b0=taps[0],b1=taps[1],b2=taps[2],b3=taps[3];
+ const e0=(b0>>10)&31,e1=(b1>>10)&31,e2=(b2>>10)&31,e3=(b3>>10)&31;
+ const m0=(b0&1023)+(e0?1024:0),m1=(b1&1023)+(e1?1024:0),m2=(b2&1023)+(e2?1024:0),m3=(b3&1023)+(e3?1024:0);
+ const w0=weights[0],w1=weights[1],w2=weights[2],w3=weights[3];
+ const s0=e0?e0-25:-24,s1=e1?e1-25:-24,s2=e2?e2-25:-24,s3=e3?e3-25:-24;
+ const common=Math.max(m0&&w0?s0+log2i(m0)+log2i(w0)-16:-128,
+  m1&&w1?s1+log2i(m1)+log2i(w1)-16:-128,
+  m2&&w2?s2+log2i(m2)+log2i(w2)-16:-128,
+  m3&&w3?s3+log2i(m3)+log2i(w3)-16:-128);
  if(common===-128)return [0,common];
- let sum=0;
- for(let i=0;i<4;i++)if(mantissas[i])sum+=Math.trunc(mantissas[i]*2**(exponents[i]+1-common));
- return [sum,common];
+ const lane=(b,m,w,s)=>m&&w?Math.trunc((b&0x8000?-m*w:m*w)*2**(s+1-common)):0;
+ return [lane(b0,m0,w0,s0)+lane(b1,m1,w1,s1)+lane(b2,m2,w2,s2)+lane(b3,m3,w3,s3),common];
 }
 function blend(taps,kx,ky){
  const [sum,e]=align(taps,[(256-kx)*(256-ky),kx*(256-ky),(256-kx)*ky,kx*ky]);

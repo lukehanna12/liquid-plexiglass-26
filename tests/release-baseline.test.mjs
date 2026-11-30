@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
 import {extendWeb,extendRust} from "../benchmarks/native-face-binding-extension.mjs";
+import {specializeHalfAlign} from "../benchmarks/half-align-specialization.mjs";
 import {specializeHalfDiamond} from "../benchmarks/half-diamond-specialization.mjs";
 import {specializeInteriorPoint} from "../benchmarks/interior-point-specialization.mjs";
 import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
@@ -54,6 +55,17 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
    const receipts=await Promise.all(change.bindingEvidence.map(async path=>JSON.parse(await read(path))));
    assert.deepEqual(receipts.map(e=>e.native),[true,false]);
    for(const e of receipts){assert.equal(e.words,11616);assert.equal(e.mismatches,0);assert.equal(e.canvasBytes,6144);assert.equal(e.maxCanvasCodeError,0);assert.ok(e.changedDefaultBytes>0);}
+   continue;
+  }
+  if(change.transform==="specializeHalfAlign"){
+   assert.equal(change.path,"web/half-sampler.mjs");
+   assert.equal(raw.toString("utf8"),specializeHalfAlign(original.toString("utf8")));
+   assert.equal(blob(raw),change.gitBlob);
+   const e=JSON.parse(await read(change.performanceEvidence));
+   assert.equal(e.referenceSHA256,createHash("sha256").update(original).digest("hex"));
+   assert.equal(e.optimizedSHA256,createHash("sha256").update(raw).digest("hex"));
+   assert.equal(e.comparisonCount,200000);assert.equal(e.rows.length,2);
+   for(const r of e.rows){assert.equal(r.originalNs.length,12);assert.equal(r.optimizedNs.length,12);assert.ok(r.optimizedMedianNs<r.originalMedianNs);}
    continue;
   }
   if(change.transform==="specializeHalfDiamond"){

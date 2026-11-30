@@ -176,3 +176,16 @@ BGRA8 downsampling at 128x64 and 127x65 improves from 30.0076 to
 25.5731 ms and 30.2514 to 25.8840 ms; half textures improve from
 42.1432 to 39.3794 ms and 43.7687 to 40.9701 ms. These are matched
 finite CPU compatibility-route comparisons, not competitor GPU wins.
+
+### Finite half sampler CPU alignment specialization
+
+The exact scalar-lane alignment removes the two temporary lane arrays
+and keeps the original Q8/Q16 weight, shared exponent, signed
+truncation and ordered accumulation rules. The retained original
+source and 200,000 comparisons include edge words, cancellation,
+subnormal and extreme finite values, and both bilinear and
+trilinear evaluation. Matched M2 CPU timings improve from 136.74
+to 127.99 ns and 297.17 to 271.81 ns, respectively. Run
+`node --test tests/native-half-align-specialization.test.mjs`
+and `node scripts/half-align-performance.mjs`. No peer GPU
+performance or full sampling-stage qualification is inferred.
