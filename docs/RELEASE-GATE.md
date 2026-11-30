@@ -1,0 +1,22 @@
+# Scoped private release qualification
+
+Baseline: 780801ed2d0d19419457b8c9f1d29e4339f90bd1. This qualification pass leaves runtime and demonstration code byte-identical. Future changes require a reviewed baseline update and matched before/after native regression evidence. Merely updating the baseline is not proof.
+
+## Mandatory gates
+
+1. Resolution independence: evaluate original vector controls and optical equations for every accepted logical point. No fixed-resolution optical map, baked displacement or upscaled rendered glass as a substitute. Redraw at output density and zoom; escalate coordinate precision or reject exhausted numeric/resource domains. The raster backdrop and final output pixels are finite. Unlimited arithmetic precision is not claimed.
+2. Zero measured native-fidelity regression from the baseline, for every affected subgroup and held-out control. Preserve observed constants and arithmetic boundaries. No averaging away regressions. Unknown native behavior cannot be certified from screenshots.
+3. Document and test counterparts for every Liquid Glass-specific public SwiftUI/AppKit declaration in Rust and WebGPU-facing API. Host UI framework, accessibility, generic Shape resolution and event dispatch are not the library. Native merge, interaction and timing remain explicitly classified where unobserved.
+4. Compare all thirty pinned peers, independently for each genuinely shared component, across native fidelity, actual render latency, startup latency and shipped runtime bytes. Identical inputs, units, hardware and workloads. Unknown or unmeasured shared stages are unresolved, not losses. Exclude a non-shared component only on a source-backed absence receipt.
+5. Strictly lower native error than each peer per shared component; lower or equal render/startup latency and runtime bytes. Exact native ties are not strict wins. An identical recovered operator can make this requirement mathematically impossible; only the owner may relax it.
+6. Source-specific annotations of known non-native and bounded-native decisions. The pinned register is in evidence/release-baseline.json; unidentified native producers remain unknown.
+
+## Scope reductions
+
+Closure of every private Oracle proof, arbitrary-precision arithmetic, native trackpad gesture emulation, and a full WindowServer/ColorSync implementation are not independent prerequisites for the standalone library. They remain necessary wherever a retained claim or shared fidelity comparison depends on them. Preserve evidence and current fidelity. Do not call an unqualified behavior native.
+
+## Benchmark acceptance
+
+Use independent native internal witnesses when available. Keep independently captured public path controls separate from native optical geometry. A model compared against itself is not an independent native ranking. Runtime comparisons require execution of pinned upstream implementations in isolation, predeclared matched work, warmed completion latency, cold startup, and shipped bytes including required dependencies. Screenshot duration, no-op RAF frequency, source-transcription throughput and repository size are not render speed or shipped runtime bytes.
+
+Run scripts/release-matrix.mjs after the existing source and operator checks. It enumerates the thirty peers and four metrics per component without claiming missing evidence. The release is not qualified until all mandatory gates pass. No public package or website promotion.

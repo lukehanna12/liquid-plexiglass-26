@@ -55,6 +55,8 @@ The low-level library includes signed extended-sRGB transfer, standalone ColorSy
 Run `npm pack` from the source checkout and install the resulting local tarball in your consumer project. Import the public entrypoint as `@dofinances/liquid-plexiglass-26`, or use its `reference` and `webgpu` subpaths. Serve the bundled WGSL files alongside their importing modules; the package is ESM and its GPU entrypoints use runtime asset URLs. The source-only evidence and verification harness are not included in the private npm distribution. No registry publication is enabled.
 
 ## Evidence and limits
+- [Scoped release gate](docs/RELEASE-GATE.md)
+- [Pinned no-regression baseline and non-native register](evidence/release-baseline.json)
 - [RC6 qualification](docs/QUALIFICATION-RC6.md)
 - [RC5 qualification](docs/QUALIFICATION-RC5.md)
 - [Native-first optical and resolution contract](docs/EVIDENCE_POLICY.md)

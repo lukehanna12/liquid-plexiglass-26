@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "baselineCommit": "780801ed2d0d19419457b8c9f1d29e4339f90bd1",
+  "scope": "Byte-identical runtime and demo baseline. No optical code changes in qualification pass.",
+  "runtime": [
+    {
+      "path": "Cargo.lock",
+      "gitBlob": "cc35f282675d2ae839988124757b39fb15d2b675"
+    },
+    {
+      "path": "Cargo.toml",
+      "gitBlob": "a37ef28c6bd115dff275e955dce38ef2899cce17"
+    },
+    {
+      "path": "demo/air-fixtures.mjs",
+      "gitBlob": "7f05d18406c10dea2f8ee858989aa4405430e4dc"
+    },
+    {
+      "path": "demo/fixture.html",
+      "gitBlob": "ea7bb6b037eebc43ab153356a1549d1afa550e78"
+    },
+    {
+      "path": "demo/index.html",
+      "gitBlob": "0c9d1e0625fb72ffe43d2a8df4607e5e8a8642db"
+    },
+    {
+      "path": "demo/studio.mjs",
+      "gitBlob": "36b1067c8d4ae3fd5d21f8b766ace5530caf5d56"
+    },
+    {
+      "path": "demo/test.html",
+      "gitBlob": "73337fa7d39b7320443277651ae0c1be005e4360"
+    },
+    {
+      "path": "rust/air_material.rs",
+      "gitBlob": "b4447becd4a3217f79f0798e1d609c43ab19ce54"
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "gitBlob": "b52b165feacc00a722cd17beb48c6d9be7d9a10b"
+    },
+    {
+      "path": "rust/compositor.rs",
+      "gitBlob": "6f71afdb096019c574bb967728daf03e3f90cd47"
+    },
+    {
+      "path": "rust/half_sampler.rs",
+      "gitBlob": "dea491143ca36010116ab755d85d4e95d34dd8c1"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "a99348fcbf573413e17efe08d9f50c2ff029a389"
+    },
+    {
+      "path": "rust/main.rs",
+      "gitBlob": "02df00bc3221dd694a2465a849906cd8522ce599"
+    },
+    {
+      "path": "rust/native_interaction.rs",
+      "gitBlob": "658da0e38da7173d20dca26856e7574fb2c1e8ee"
+    },
+    {
+      "path": "rust/native_tint.rs",
+      "gitBlob": "60cbb922e0e4a213572d152cd1a8aa6f8607e67b"
+    },
+    {
+      "path": "rust/output_color.rs",
+      "gitBlob": "d2c3a23265d7f06e1ab14262536aae358138d03f"
+    },
+    {
+      "path": "rust/public.rs",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a"
+    },
+    {
+      "path": "rust/vector.rs",
+      "gitBlob": "2f7cc33dc28d53e3a3c49d6ea7482077bbc0aa3c"
+    },
+    {
+      "path": "web/air-material.mjs",
+      "gitBlob": "3ec24c5f33b60d12c102c2e9ee9eb474bbeea71e"
+    },
+    {
+      "path": "web/air-mip-source.mjs",
+      "gitBlob": "6d9aae9ab887a175b92c5f9afc938b20023bd777"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "gitBlob": "95a550ee8b9a3775410e92af886b653a86dee368"
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "gitBlob": "6f9378e617237815e07b274000261c094531370b"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "gitBlob": "ad94284206043f44e045e6d9ea57f365e7f6681e"
+    },
+    {
+      "path": "web/air-uniforms.mjs",
+      "gitBlob": "19df9a3e21b1d759dce7e5f9c6a4ac097dbcd397"
+    },
+    {
+      "path": "web/bgra8-sampler.mjs",
+      "gitBlob": "ab149c2cdb3bc04c66a99b00a41bd43847147f45"
+    },
+    {
+      "path": "web/bgra8-sampler.wgsl",
+      "gitBlob": "41d8bdf6d92be43056dee0144716c86ac3f66798"
+    },
+    {
+      "path": "web/bgra8-trilinear-fixtures.mjs",
+      "gitBlob": "a92a6c688894ba851cd6d86324146c892c32609c"
+    },
+    {
+      "path": "web/bgra8-trilinear.wgsl",
+      "gitBlob": "52af878e96a0e5d15b6971487312d707219320b3"
+    },
+    {
+      "path": "web/binary16.mjs",
+      "gitBlob": "55e3919d200b491ad5eb90bc234949df6922894b"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "gitBlob": "34eb2f7e8efb5004d58a7820da65a51976dea5e1"
+    },
+    {
+      "path": "web/canvas.wgsl",
+      "gitBlob": "553fcc67141db624daabafab5c3315dadb17d363"
+    },
+    {
+      "path": "web/compositor.mjs",
+      "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb"
+    },
+    {
+      "path": "web/continuous.wgsl",
+      "gitBlob": "b0b454a3abd1e846b7dd857649af7a76f6ac6736"
+    },
+    {
+      "path": "web/dashboard-glass-material.js",
+      "gitBlob": "11921f22fc28d5994200771ea7e4fe1df96ee29a"
+    },
+    {
+      "path": "web/dashboard-glass-model.js",
+      "gitBlob": "c7d655ff9862f13b1d548c2fc8ca775fcac21218"
+    },
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "gitBlob": "a5e2764140621200f1c835659d7aeda1348fdba2"
+    },
+    {
+      "path": "web/half-sampler-gpu.mjs",
+      "gitBlob": "24f6910e47f7787e57aebbdf3e2f502623d59ef3"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3"
+    },
+    {
+      "path": "web/half-sampler.wgsl",
+      "gitBlob": "b38f7d1e99e5c602824b6e8e62ab4468fe6388e5"
+    },
+    {
+      "path": "web/index.mjs",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763"
+    },
+    {
+      "path": "web/native-diamond.mjs",
+      "gitBlob": "1f55528d5323f36f3d2a580f24e9630828a6e117"
+    },
+    {
+      "path": "web/native-field.mjs",
+      "gitBlob": "dd5b96f4ba6ead85dfebc9ac8b35198af93829b5"
+    },
+    {
+      "path": "web/native-interaction.mjs",
+      "gitBlob": "8905de1e30cc88cebc6e698e37878d10bab442fe"
+    },
+    {
+      "path": "web/native-mip-scenes.mjs",
+      "gitBlob": "0ccf11b4460f0080266e6f5d1b0a7bd21302334d"
+    },
+    {
+      "path": "web/native-tint.mjs",
+      "gitBlob": "0ea83f47dc598221eca514e964048ee945610b9e"
+    },
+    {
+      "path": "web/output-color.mjs",
+      "gitBlob": "af26b8100893e6e4b83dbb408d6f7c05a00c3f4a"
+    },
+    {
+      "path": "web/precision.mjs",
+      "gitBlob": "eeffaa33ae64a989ec382e4bdae952c2ae6d0f3b"
+    },
+    {
+      "path": "web/public-scalars.mjs",
+      "gitBlob": "1b7f6b59095214755408ea9837a91e375c8fa9c8"
+    },
+    {
+      "path": "web/reference.mjs",
+      "gitBlob": "0338dc50b4c181bbd6586acaf359c072f835ee8d"
+    },
+    {
+      "path": "web/sampling.mjs",
+      "gitBlob": "e5e781f23102f5d7a871029d8094187df2f8bb05"
+    },
+    {
+      "path": "web/stroke-union.mjs",
+      "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a"
+    },
+    {
+      "path": "web/svg-ingestion.mjs",
+      "gitBlob": "604079a64342c96a6edd4a64df7a31ac2c20c1e5"
+    },
+    {
+      "path": "web/vector-field.mjs",
+      "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e"
+    },
+    {
+      "path": "web/vector-path.wgsl",
+      "gitBlob": "3614347ba5a3592cb34481cf326d299f9cd66090"
+    }
+  ],
+  "annotations": [
+    {
+      "path": "web/dashboard-glass-model.js",
+      "line": 76,
+      "anchor": "normalizeGlassCornerRadii",
+      "scope": "CSS radius normalization and shape classification are portable; Euclidean capsule/circle mode is not a recovered native SDF.",
+      "gitBlob": "c7d655ff9862f13b1d548c2fc8ca775fcac21218",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/reference.mjs",
+      "line": 6,
+      "anchor": "roundedBoxField",
+      "scope": "Euclidean distance and curvature are mathematical extensions, not the native supercircle.",
+      "gitBlob": "0338dc50b4c181bbd6586acaf359c072f835ee8d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/vector-field.mjs",
+      "line": 3,
+      "anchor": "floating-point padding",
+      "scope": "Adaptive Bezier solver, simple contour topology and bounded numerical error are portable, not native path rasterization.",
+      "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 60,
+      "anchor": "export function glassEffect",
+      "scope": "Ordinary rounded-rectangle default, browser keys and host-resolved paths are portable APIs; native-default counterpart is separate.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/dashboard-glass-model.js",
+      "line": 162,
+      "anchor": "projectFiniteNativeClearGlass",
+      "scope": "Intermediate height interpolation and out-of-domain projection are not unrestricted native selection.",
+      "gitBlob": "c7d655ff9862f13b1d548c2fc8ca775fcac21218",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/dashboard-glass-material.js",
+      "line": 53,
+      "anchor": "resolveRegularMaterial",
+      "scope": "Measured face endpoints are native evidence; interpolation and unobserved face-row selection are extrapolation.",
+      "gitBlob": "11921f22fc28d5994200771ea7e4fe1df96ee29a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 88,
+      "anchor": "export function material",
+      "scope": "Continuous diamond pitch, default blur operands, face interpolation and presentation selection are not identified native producers.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/public-scalars.mjs",
+      "line": 77,
+      "anchor": "Explicit native caller ABI",
+      "scope": "Explicit finite helper inputs are native evidence; unrestricted operands and global gate selection remain unknown.",
+      "gitBlob": "1b7f6b59095214755408ea9837a91e375c8fa9c8",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/reference.mjs",
+      "line": 26,
+      "anchor": "refractionEnvelope",
+      "scope": "Stable real-arithmetic refraction extension is not full native finite shader rounding.",
+      "gitBlob": "0338dc50b4c181bbd6586acaf359c072f835ee8d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/sampling.mjs",
+      "line": 40,
+      "anchor": "export class ContinuousScene",
+      "scope": "Bilinear reconstruction, hat/box integration, edge extension and prefix storage are portable choices.",
+      "gitBlob": "e5e781f23102f5d7a871029d8094187df2f8bb05",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/reference.mjs",
+      "line": 89,
+      "anchor": "integrateBox",
+      "scope": "Candidate box filter, not an inferred Apple kernel.",
+      "gitBlob": "0338dc50b4c181bbd6586acaf359c072f835ee8d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/continuous.wgsl",
+      "line": 171,
+      "anchor": "authored interaction",
+      "scope": "Authored tint, rim, lighting, hover and press are not recovered native behavior; continuous diamond integration is not native half/FMA arithmetic.",
+      "gitBlob": "b0b454a3abd1e846b7dd857649af7a76f6ac6736",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/precision.mjs",
+      "line": 14,
+      "anchor": "precisionPlan",
+      "scope": "Footprint heuristic, transport bounds, CPU fallback and resource rejection are implementation choices, not native laws.",
+      "gitBlob": "eeffaa33ae64a989ec382e4bdae952c2ae6d0f3b",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "line": 36,
+      "anchor": "Split each f64 sum",
+      "scope": "High/low f32 transport and GPU dispatch are portable implementation choices.",
+      "gitBlob": "a5e2764140621200f1c835659d7aeda1348fdba2",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "line": 97,
+      "anchor": "A fragment cannot return",
+      "scope": "Canvas, final quadrature, CPU fallback, sRGB output and device lifetime are portable; active-display color is not recovered.",
+      "gitBlob": "34eb2f7e8efb5004d58a7820da65a51976dea5e1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 223,
+      "anchor": "Explicit host mapping",
+      "scope": "Supplied native operands and host capture mapping; final coverage quadrature is not native fwidth emulation.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 175,
+      "anchor": "glassEffectID",
+      "scope": "Portable namespace, identity and grouping keys are not a native view lifecycle.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 177,
+      "anchor": "glassEffectTransition",
+      "scope": "Matched control interpolation and materialize/identity transitions are portable; native timing and topology not established.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 194,
+      "anchor": "glassButtonStyle",
+      "scope": "Portable prominent tint and optical interaction; measured native settled button state is separate.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/dashboard-glass-model.js",
+      "line": 191,
+      "anchor": "glassSpring",
+      "scope": "Authored optical spring and rate, not recovered native timing or hover.",
+      "gitBlob": "c7d655ff9862f13b1d548c2fc8ca775fcac21218",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 200,
+      "anchor": "Smooth minimum",
+      "scope": "Smooth minimum and grouping policy are not native merger laws.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 253,
+      "anchor": "Portable source-over",
+      "scope": "Group order, source-over composition and final subsample integration are portable.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/index.mjs",
+      "line": 83,
+      "anchor": "glassEffectView",
+      "scope": "Host descriptor, not AppKit lifecycle, content layout, accessibility or event dispatch.",
+      "gitBlob": "1d99d853a0963f8c54a04fdfbce4abd9fdac0763",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 264,
+      "anchor": "material_with_context",
+      "scope": "Finite material projection and fallback parameter selection.",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 561,
+      "anchor": "union_field",
+      "scope": "Portable smooth union, not native merger.",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 841,
+      "anchor": "Authored host transition",
+      "scope": "Portable transition interpolation, not recovered native animation.",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 640,
+      "anchor": "interaction_step",
+      "scope": "Portable optical spring, not native dynamics.",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/public.rs",
+      "line": 990,
+      "anchor": "sample_resolved_group",
+      "scope": "Portable group rendering and compositing; native order and coverage unresolved.",
+      "gitBlob": "2a5d92905aa989f8f8a37c9110f8ccb5031fa48a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/lib.rs",
+      "line": 603,
+      "anchor": "dispatch guard",
+      "scope": "Finite coordinate guard and final sampling are not formal native optical bounds.",
+      "gitBlob": "a99348fcbf573413e17efe08d9f50c2ff029a389",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/vector.rs",
+      "line": 321,
+      "anchor": "pub fn sample",
+      "scope": "Portable vector evaluation and bounded solver, not native Shape rasterization.",
+      "gitBlob": "2f7cc33dc28d53e3a3c49d6ea7482077bbc0aa3c",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/output-color.mjs",
+      "line": 39,
+      "anchor": "Mathematical encoding candidate",
+      "scope": "Finite encoding model retains residuals; active-display EDR/ColorSync not recovered.",
+      "gitBlob": "af26b8100893e6e4b83dbb408d6f7c05a00c3f4a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-interaction.mjs",
+      "line": 13,
+      "anchor": "Cancel is an explicit host policy",
+      "scope": "Measured settled endpoints separated from host hit test and cancel; timing, hover and compositor remain unqualified.",
+      "gitBlob": "8905de1e30cc88cebc6e698e37878d10bab442fe",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/compositor.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Finite successor arithmetic; mask, raster derivatives and active-display chain are not inferred.",
+      "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-tint.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Finite static graph controls; complete dynamic hue composition and tint selection not recovered.",
+      "gitBlob": "0ea83f47dc598221eca514e964048ee945610b9e",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
+      "gitBlob": "1fe760a9fa50565d4279860c710a06f4ef29b5e3",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-mip-scenes.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Fixed mip compatibility reconstruction and continuous interpolation are separate; arbitrary native source capture not established.",
+      "gitBlob": "0ccf11b4460f0080266e6f5d1b0a7bd21302334d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/stroke-union.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Portable vector stroke union, not native rasterization.",
+      "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/svg-ingestion.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Portable SVG path ingestion, not native SwiftUI Shape conversion.",
+      "gitBlob": "604079a64342c96a6edd4a64df7a31ac2c20c1e5",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "demo/studio.mjs",
+      "line": null,
+      "anchor": null,
+      "scope": "Host demonstration, source capture, DPR tracking, pointer state and presentation are not native UI behavior.",
+      "gitBlob": "36b1067c8d4ae3fd5d21f8b766ace5530caf5d56",
+      "classification": "non-native-or-bounded-native"
+    }
+  ]
+}
