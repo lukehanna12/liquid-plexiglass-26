@@ -163,11 +163,11 @@ pub fn inactive_window_uniforms(
         outer_height: 1.,
         outer_start: 0.,
         outer_end: 0.,
-        blur_word: f64::from(crate::observed_blur_word(
-            p.blur_radius as f32,
-            q.transform_scale as f32,
-            q.selected_surface_scale as f32,
-        )?),
+        // Resolved native Double operands multiply before Float32 transport.
+        // The explicit host operands are not inferred from output density.
+        blur_word: f64::from(
+            p.blur_radius as f32 * ((q.transform_scale * q.selected_surface_scale) as f32 * 1.6f32),
+        ),
         shadow_amount: 0.,
         shadow_height: 1.,
         shadow_blur_word: 0.,

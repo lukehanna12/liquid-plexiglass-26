@@ -222,9 +222,9 @@
       "path": "rust/window_appearance.rs",
       "line": 21,
       "anchor": "pub fn inactive_window_profile(",
-      "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented.",
+      "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented. Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred.",
       "classification": "mixed",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "types/index.d.mts",

@@ -280,3 +280,23 @@ fn zoom_and_budget() {
     )
     .is_err());
 }
+
+#[test]
+fn inactive_window_preserves_resolved_double_product() {
+    let effect = Effect::new(
+        "resolved",
+        [0., 0., 240., 48.],
+        Glass::REGULAR,
+        PublicShape::Capsule,
+    )
+    .unwrap();
+    let mut q = InactiveOptions::new([0., 0., 320., 160.]);
+    q.transform_scale = 1. / 13.;
+    q.selected_surface_scale = f64::from((1. / 101.) as f32);
+    let got = inactive_window_uniforms(&effect, None, q).unwrap();
+    let expected = 2.0f32 * ((q.transform_scale * q.selected_surface_scale) as f32 * 1.6f32);
+    let former = 2.0f32 * ((q.transform_scale as f32 * q.selected_surface_scale as f32) * 1.6f32);
+    assert_ne!(expected.to_bits(), former.to_bits());
+    assert_eq!(got.blur_word, f64::from(expected));
+    assert_eq!(got.blur_word, 0.0024371666368097067);
+}

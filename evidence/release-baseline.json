@@ -2195,7 +2195,7 @@
       "anchor": "pub fn inactive_window_profile(",
       "scope": "Bounded default inactive face profiles from sampled controls; exact host-resolved face overrides defaults.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2203,7 +2203,7 @@
       "anchor": "pub fn inactive_window_uniforms(",
       "scope": "Logical source geometry and scale are host inputs; finite endpoint defaults extend measured controls.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2211,7 +2211,7 @@
       "anchor": "pub struct WindowActivation",
       "scope": "Revisioned host transaction is authored integration behavior, not native timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2219,7 +2219,7 @@
       "anchor": "pub fn window_appearance_weight(",
       "scope": "Optional linear weight is authored, not a measured native timing curve.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2227,7 +2227,7 @@
       "anchor": "pub fn window_glass_foreground(",
       "scope": "Observed vibrancy suppression; tint defaults bounded and host matrices supported.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2235,7 +2235,7 @@
       "anchor": "pub fn render_window_glass_frame(",
       "scope": "Independent endpoint evaluations with authored premultiplied blend; not recovered compositor timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2243,7 +2243,7 @@
       "anchor": "pub fn native_window_captured_binding(",
       "scope": "Finite measured binding; source remapping and inactive singular-lane normalization are documented interpretations.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2251,7 +2251,7 @@
       "anchor": "pub fn window_glass_foreground_query(",
       "scope": "Host-resolved foreground coverage and geometry; native mask not recovered.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06"
     },
     {
       "path": "web/air-optics.mjs",
@@ -2515,6 +2515,14 @@
       "anchor": "Native cache +0x1c is Float32",
       "scope": "Explicit native Float32 cache word widened before Double transform multiplication, followed by Float32 Surface bit7 halving. Positive scales that exhaust native transport are rejected. No unrestricted scale producer inferred.",
       "gitBlob": "60002f9f26c878e04309ec5e41c1802062592407",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/window_appearance.rs",
+      "line": 166,
+      "anchor": "Resolved native Double operands multiply before Float32 transport.",
+      "scope": "Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred.",
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -3531,6 +3539,16 @@
       "gitBlob": "60002f9f26c878e04309ec5e41c1802062592407",
       "reviewedSource": "benchmarks/baselines/oracle-cache-scale/web-public-scalars.mjs.reviewed",
       "scope": "Explicit native Float32 cache word widened before Double transform multiplication, followed by Float32 Surface bit7 halving. Positive scales that exhaust native transport are rejected. No unrestricted scale producer inferred."
+    }
+  ],
+  "oracleWindowScaleChanges": [
+    {
+      "path": "rust/window_appearance.rs",
+      "priorGitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657",
+      "baselineSource": "benchmarks/baselines/oracle-window-scale/rust-window_appearance.rs.prior",
+      "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06",
+      "reviewedSource": "benchmarks/baselines/oracle-window-scale/rust-window_appearance.rs.reviewed",
+      "scope": "Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred."
     }
   ]
 }
