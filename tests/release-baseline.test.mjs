@@ -62,6 +62,8 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(cacheScale.size,(record.oracleCacheScaleChanges??[]).length);
  const windowScale=new Map((record.oracleWindowScaleChanges??[]).map(r=>[r.path,r]));
  assert.equal(windowScale.size,(record.oracleWindowScaleChanges??[]).length);
+ const switchDispatch=new Map((record.nativeSwitchDispatchChanges??[]).map(r=>[r.path,r]));
+ assert.equal(switchDispatch.size,(record.nativeSwitchDispatchChanges??[]).length);
  const interruptedMotion=new Map((record.nativeInterruptedMotionChanges??[]).map(r=>[r.path,r]));
  assert.equal(interruptedMotion.size,(record.nativeInterruptedMotionChanges??[]).length);
  const nativeSwitchMotion=new Map((record.nativeSwitchMotionChanges??[]).map(r=>[r.path,r]));
@@ -69,7 +71,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const bgraLod=new Map((record.oracleBgraLodChanges??[]).map(r=>[r.path,r]));
  assert.equal(bgraLod.size,(record.oracleBgraLodChanges??[]).length);
  const previous=async(path,current)=>{
-  for(const layer of [interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -209,6 +211,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of switchDispatch.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of interruptedMotion.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of nativeSwitchMotion.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of bgraLod.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));

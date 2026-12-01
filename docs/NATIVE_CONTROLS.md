@@ -192,3 +192,28 @@ Normalized RMS error falls from 0.09039 to 0.02040 (dark reversal position),
 0.10574 to 0.02972 (light), 0.15395 to 0.09040 (dark lift material), and
 0.15999 to 0.08804 (light). These finite traces do not certify arbitrary
 native timing, exact pointer dispatch, or native framebuffer equivalence.
+
+
+## Continuous switch tracking and exact track boundaries
+
+The native Solarium switch's continuous target-action route is now available
+as an optional `continuous: true` state-construction option (Rust
+`State::continuous`), for toggle and glass-toggle. The default deferred
+behavior remains unchanged. While continuous tracking is active, each
+changed drag target commits immediately and emits one action; same-value
+moves do not emit duplicate actions or restart the animation. The drag
+decision retains the initial committed state instead of the changing
+current state. An ordinary deferred drag previews without committing until
+release. Native release inside without any changed drag target toggles;
+outside release uses the drag decision. Host cancellation retains the
+last committed value in continuous mode. The cancellation behavior is an
+explicit portable policy, not a direct native event-dispatch claim.
+
+AppKit disassembly and 96 owned native sequences retained 288 observations
+of committed state, presentation state, highlight, and cumulative action
+delivery. An additional 64 exact-edge observations establish the half-open
+track rectangle. Both portable switch kinds independently replay all
+352 observations in each backend (704 checks per backend). This evidence
+is restricted to normal-size Solarium NSSwitch controls, not general
+direct-touch input, system haptics, or arbitrary native sizes. The
+resolution-independent geometry policy is unchanged.

@@ -150,6 +150,8 @@ pub struct State {
     pub focused: bool,
     pub reduce_motion: bool,
     pub rtl: bool,
+    pub continuous: bool,
+    pub switch_initial: Option<f64>,
     pub disabled_items: Vec<usize>,
     pub time: f64,
     pub start: f64,
@@ -525,6 +527,8 @@ impl State {
             focused: false,
             reduce_motion: false,
             rtl: false,
+            continuous: false,
+            switch_initial: None,
             disabled_items: vec![],
             time: 0.,
             start: 0.,
@@ -571,6 +575,10 @@ impl State {
                     || self.thumb_active()
                     || self.thumb_spring
             })
+            || self.continuous && !self.kind.is_toggle()
+            || self
+                .switch_initial
+                .is_some_and(|v| !self.kind.is_toggle() || !self.tracking || (v != 0. && v != 1.))
             || self.steps > 1000000
             || !self.time.is_finite()
             || self.time < 0.
@@ -667,6 +675,7 @@ impl State {
         self.drag_offset = 0.;
         self.drag_travel = None;
         self.drag_position = None;
+        self.switch_initial = None;
         if self.kind.is_segment() {
             self.highlight = None;
         }
@@ -759,6 +768,7 @@ impl State {
     }
     // Native NSSwitch full-track target selection; bounded normalized host operands.
     fn switch_drag_target(&self, pos: f64) -> f64 {
+        let initial = self.switch_initial.unwrap_or(self.value);
         let side = |x: f64| {
             if if self.rtl { x > 0.5 } else { x >= 0.5 } {
                 1.
@@ -766,17 +776,17 @@ impl State {
                 0.
             }
         };
-        if side(self.drag_offset) == self.value {
+        if side(self.drag_offset) == initial {
             side(pos)
-        } else if (if self.value == 0. {
+        } else if (if initial == 0. {
             pos - self.drag_offset
         } else {
             self.drag_offset - pos
         }) > 0.4
         {
-            1. - self.value
+            1. - initial
         } else {
-            self.value
+            initial
         }
     }
     fn move_index(&mut self, dir: isize) {
@@ -1070,18 +1080,24 @@ impl State {
                     n.dragging = false;
                     n.drag_offset = input.position.unwrap_or(n.value);
                     n.drag_position = None;
+                    n.switch_initial = Some(n.value);
                 }
                 Event::Move if n.tracking && input.position.is_some() => {
                     let v = n.switch_drag_target(input.position.unwrap());
                     if v != n.drag_position.unwrap_or(n.value) {
                         n.dragging = true;
-                        n.retarget_toggle(v, p.value)?;
-                        n.drag_position = Some(v);
+                        if n.continuous {
+                            n.set_toggle(v, p.value)?;
+                            n.activate = n.changed;
+                        } else {
+                            n.retarget_toggle(v, p.value)?;
+                            n.drag_position = Some(v);
+                        }
                     }
                 }
                 Event::Up if n.tracking => {
                     let v = if input.inside && !n.dragging {
-                        1. - n.value
+                        1. - n.switch_initial.unwrap_or(n.value)
                     } else if let Some(pos) = input.position {
                         n.switch_drag_target(pos)
                     } else {
@@ -1539,9 +1555,14 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         return Err(Error("invalid slider travel"));
     }
     Ok(Input {
-        inside: hit(l.rect)
-            || l.popup.is_some_and(hit)
-            || (!l.kind.is_toggle() && l.thumb.is_some_and(hit)),
+        inside: if l.kind.is_toggle() {
+            p[0] >= l.rect[0]
+                && p[0] < l.rect[0] + l.rect[2]
+                && p[1] >= l.rect[1]
+                && p[1] < l.rect[1] + l.rect[3]
+        } else {
+            hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit)
+        },
         index: l.items.iter().position(|&b| hit(b)),
         thumb: l.thumb.is_some_and(hit),
         position,
