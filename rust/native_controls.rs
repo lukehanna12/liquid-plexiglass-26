@@ -998,8 +998,6 @@ impl State {
                         0.05
                     };
                     let v = match key {
-                        Key::Home => Some(0.),
-                        Key::End => Some(1.),
                         Key::Left | Key::Right | Key::Up | Key::Down => Some(
                             n.value
                                 + step

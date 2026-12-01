@@ -306,3 +306,23 @@ all 3,600 native observations spanning nine requested increments,
 including adjacent binary64 values around one, ten tick counts and
 both layout directions. Nonfinite portable options are rejected.
 Physical modifier-key dispatch and Home/End remain unqualified.
+
+
+## Focused SwiftUI slider keyboard routing
+
+A subsequent owned-window probe successfully made the hosted
+CustomMarkedSlider first responder and delivered synthetic keyDown through
+the active window, rather than relying on unfocused direct keyDown.
+Across dark and light appearances, 72 continuous-slider command
+observations (default/custom increment, ordinary/Option/Shift) match the
+same arrow behavior. Home and End leave the bound value unchanged,
+including 12 further observations after attempted dynamic tick
+configuration. The slider reducer now leaves Home/End unchanged rather
+than animating to an endpoint; hosts requiring that accessibility
+convention can explicitly set the value. The 24 arrow observations
+after dynamic tick reconfiguration were not qualified: SwiftUI did
+not retain the intended tick constraint, and the first arrow produced
+an inconsistent result. The independent native tick-command evidence
+remains the source for tick-constrained behavior. This narrows the
+previous Home/End and modifier limitations without claiming global
+keyboard routing or physical event equivalence.

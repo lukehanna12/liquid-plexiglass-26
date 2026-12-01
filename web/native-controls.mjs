@@ -147,7 +147,7 @@ export function advanceNativeControl(previous,event,time,options={}){
  if(event==="key"){
   if(key===null)throw RangeError("Key required");
   if(n.kind==="button"){if(key==="enter"||key==="space")n.activate=true;else if(key==="escape")stop();}
-  else if(n.kind==="slider"){const step=n.steps?1/n.steps:n.increment>0&&n.increment<=1?n.increment:.05;if(key==="home")setValue(0,true);else if(key==="end")setValue(1,true);else if(["left","right","up","down"].includes(key)){setValue(n.value+step*((key==="right"&&!n.rtl||key==="left"&&n.rtl||key==="up")?1:-1),false);n.activate=true;}}
+  else if(n.kind==="slider"){const step=n.steps?1/n.steps:n.increment>0&&n.increment<=1?n.increment:.05;if(["left","right","up","down"].includes(key)){setValue(n.value+step*((key==="right"&&!n.rtl||key==="left"&&n.rtl||key==="up")?1:-1),false);n.activate=true;}}
   else if(isToggle(n.kind)){if(key==="space"||key==="enter"){setToggle(1-n.value);n.activate=true;}else if(key==="escape"){setToggle(n.value);stop();}}
   else if(isSegment(n.kind)){if(key==="left"||key==="right")moveIndex((key==="right")!==n.rtl?1:-1);else if(key==="home"||key==="end"){const a=Array.from({length:n.count},(_,i)=>key==="home"?i:n.count-1-i).find(allowed);if(a!==undefined)setSelected(a);}}
   else {if(key==="escape"){if(n.phase==="open")close();}else if(key==="enter"||key==="space"){if(n.phase!=="open")open();else if(allowed(n.highlight)){if(n.reduceMotion){setSelected(n.highlight);n.activate=true;}close(true);}}else if(key==="up"||key==="down"){if(n.phase!=="open")open();moveIndex(key==="down"?1:-1);}}
