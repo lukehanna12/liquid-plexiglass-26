@@ -17,6 +17,27 @@ pub enum Kind {
     Segmented,
     Slider,
     Dropdown,
+    GlassSegmented,
+    ToolbarSegmented,
+    Toggle,
+    GlassToggle,
+}
+impl Kind {
+    fn is_segment(self) -> bool {
+        matches!(
+            self,
+            Self::Segmented | Self::GlassSegmented | Self::ToolbarSegmented
+        )
+    }
+    fn is_toggle(self) -> bool {
+        matches!(self, Self::Toggle | Self::GlassToggle)
+    }
+    fn has_wrapper(self) -> bool {
+        matches!(
+            self,
+            Self::GlassSegmented | Self::GlassToggle | Self::ToolbarSegmented
+        )
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Style {
@@ -25,6 +46,8 @@ pub enum Style {
     Prominent,
     Menu,
     SliderThumb,
+    ControlWrapper,
+    ToolbarWrapper,
 }
 impl Style {
     fn name(self) -> &'static str {
@@ -34,6 +57,8 @@ impl Style {
             Self::Prominent => "prominent",
             Self::Menu => "menu",
             Self::SliderThumb => "slider-thumb",
+            Self::ControlWrapper => "control-wrapper",
+            Self::ToolbarWrapper => "toolbar-wrapper",
         }
     }
 }
@@ -48,6 +73,7 @@ fn scheme_name(s: Scheme) -> &'static str {
 pub enum Motion {
     None,
     SliderTap,
+    ToggleSet,
     MenuCancel,
     MenuChoose,
 }
@@ -134,6 +160,7 @@ pub struct State {
     pub dragging: bool,
     pub drag_offset: f64,
     pub drag_travel: Option<f64>,
+    pub drag_position: Option<f64>,
     pub thumb_from: Vec2,
     pub thumb_material_from: f64,
     pub thumb_start: f64,
@@ -175,6 +202,7 @@ fn snap(x: f64, n: usize) -> f64 {
 fn knots(m: Motion) -> &'static [[f64; 2]] {
     match m {
         Motion::SliderTap => evidence::SLIDER_TAP,
+        Motion::ToggleSet => TOGGLE_POSITION,
         Motion::MenuCancel => evidence::MENU_CANCEL,
         Motion::MenuChoose => evidence::MENU_CHOOSE,
         Motion::None => &[[0., 1.]],
@@ -184,6 +212,9 @@ pub fn timing(m: Motion, t: f64) -> Result<f64> {
     curve(knots(m), t)
 }
 fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
+    curve_geometry(a, t, false)
+}
+fn curve_geometry(a: &[[f64; 2]], t: f64, overshoot: bool) -> Result<f64> {
     if !t.is_finite() || t < 0. {
         return Err(Error("invalid control timing"));
     }
@@ -208,12 +239,11 @@ fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
     let [u, z] = a[i + 1];
     let h = u - v;
     let x = (t - v) / h;
-    Ok(clamp(
-        (2. * x * x * x - 3. * x * x + 1.) * y
-            + (x * x * x - 2. * x * x + x) * h * slope(i)
-            + (-2. * x * x * x + 3. * x * x) * z
-            + (x * x * x - x * x) * h * slope(i + 1),
-    ))
+    let v = (2. * x * x * x - 3. * x * x + 1.) * y
+        + (x * x * x - 2. * x * x + x) * h * slope(i)
+        + (-2. * x * x * x + 3. * x * x) * z
+        + (x * x * x - x * x) * h * slope(i + 1);
+    Ok(if overshoot { v } else { clamp(v) })
 }
 // SwiftUI-hosted AppKit continuous outer geometry and separate native lift
 // material opacity. Nominal phase interpolation is not private spring recovery.
@@ -268,22 +298,80 @@ const THUMB_UNLIFT: &[[f64; 2]] = &[
     [0.145, 0.96],
     [0.175, 1.0],
 ];
+// Distinct measured switch lift envelopes; nominal time interpolation, not exact private springs.
+const TOGGLE_GROW: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.035, 0.0],
+    [0.06, 0.035],
+    [0.1, 0.18],
+    [0.14, 0.5],
+    [0.19, 0.87],
+    [0.24, 1.0],
+];
+const TOGGLE_SHRINK: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.04, 0.0],
+    [0.09, 0.12],
+    [0.14, 0.4],
+    [0.19, 0.68],
+    [0.24, 0.88],
+    [0.3, 1.01],
+    [0.36, 1.04],
+    [0.42, 1.035],
+    [0.5, 1.015],
+    [0.65, 1.0],
+];
+const TOGGLE_LIFT: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.035, 0.0],
+    [0.06, 0.035],
+    [0.1, 0.18],
+    [0.14, 0.5],
+    [0.19, 0.87],
+    [0.24, 1.0],
+];
+const TOGGLE_UNLIFT: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.04, 0.01],
+    [0.09, 0.2],
+    [0.14, 0.5],
+    [0.19, 0.76],
+    [0.24, 0.93],
+    [0.3, 1.0],
+];
+const TOGGLE_POSITION: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.04, 0.0],
+    [0.09, 0.12],
+    [0.14, 0.4],
+    [0.19, 0.68],
+    [0.24, 0.88],
+    [0.3, 1.0],
+];
 impl State {
     fn thumb_active(&self) -> bool {
         self.kind == Kind::Slider && self.tracking && self.pressed
+            || self.kind.is_toggle() && self.tracking
     }
     fn thumb_progress(&self, t: f64) -> Result<Vec2> {
         let target = if self.thumb_active() { 1. } else { 0. };
         let w = if self.reduce_motion {
             1.
         } else {
-            curve(
-                if self.thumb_active() {
+            curve_geometry(
+                if self.kind.is_toggle() {
+                    if self.thumb_active() {
+                        TOGGLE_GROW
+                    } else {
+                        TOGGLE_SHRINK
+                    }
+                } else if self.thumb_active() {
                     THUMB_PRESS_SHAPE
                 } else {
                     THUMB_SHAPE
                 },
                 t - self.thumb_start,
+                self.kind.is_toggle(),
             )?
         };
         Ok(self.thumb_from.map(|v| v + (target - v) * w))
@@ -295,7 +383,17 @@ impl State {
             1.
         } else {
             curve(
-                if active { THUMB_LIFT } else { THUMB_UNLIFT },
+                if self.kind.is_toggle() {
+                    if active {
+                        TOGGLE_LIFT
+                    } else {
+                        TOGGLE_UNLIFT
+                    }
+                } else if active {
+                    THUMB_LIFT
+                } else {
+                    THUMB_UNLIFT
+                },
                 t - self.thumb_start,
             )?
         };
@@ -327,9 +425,9 @@ impl State {
             count: 3,
             selected: 0,
             highlight: None,
-            value: 0.25,
-            from: 0.25,
-            target: 0.25,
+            value: if kind.is_toggle() { 0. } else { 0.25 },
+            from: if kind.is_toggle() { 0. } else { 0.25 },
+            target: if kind.is_toggle() { 0. } else { 0.25 },
             steps: 0,
             enabled: true,
             focused: false,
@@ -345,6 +443,7 @@ impl State {
             dragging: false,
             drag_offset: 0.,
             drag_travel: None,
+            drag_position: None,
             thumb_from: [0.; 2],
             thumb_material_from: 0.,
             thumb_start: 0.,
@@ -353,8 +452,10 @@ impl State {
         }
     }
     pub fn validate(&self) -> Result<()> {
-        if matches!(self.style, Style::Menu | Style::SliderThumb)
-            || self.count == 0
+        if matches!(
+            self.style,
+            Style::Menu | Style::SliderThumb | Style::ControlWrapper | Style::ToolbarWrapper
+        ) || self.count == 0
             || self.count > 128
             || self.selected >= self.count
             || self.highlight.is_some_and(|i| i >= self.count)
@@ -367,8 +468,17 @@ impl State {
             || self.start > self.time
             || !self.drag_offset.is_finite()
             || self.drag_travel.is_some_and(|x| !x.is_finite() || x <= 0.)
+            || self.drag_position.is_some_and(|v| !unit(v))
+            || self.kind.is_toggle() && self.value != 0. && self.value != 1.
+            || self.motion == Motion::ToggleSet && !self.kind.is_toggle()
             || !unit(self.thumb_material_from)
-            || !self.thumb_from.into_iter().all(unit)
+            || !self.thumb_from.into_iter().all(|v| {
+                if self.kind.is_toggle() {
+                    (-0.1..=1.1).contains(&v)
+                } else {
+                    unit(v)
+                }
+            })
             || !self.thumb_start.is_finite()
             || self.thumb_start < 0.
             || self.thumb_start > self.time
@@ -392,7 +502,7 @@ impl State {
         if !t.is_finite() || t < self.time {
             return Err(Error("control clock must be monotonic"));
         }
-        let value = if self.motion == Motion::SliderTap {
+        let value = if matches!(self.motion, Motion::SliderTap | Motion::ToggleSet) {
             self.from
                 + (self.target - self.from)
                     * if self.reduce_motion {
@@ -402,6 +512,11 @@ impl State {
                     }
         } else {
             self.value
+        };
+        let value = if self.kind.is_toggle() {
+            self.drag_position.unwrap_or(value)
+        } else {
+            value
         };
         let opacity = match self.phase {
             Phase::Open => 1.,
@@ -435,7 +550,8 @@ impl State {
         self.dragging = false;
         self.drag_offset = 0.;
         self.drag_travel = None;
-        if self.kind == Kind::Segmented {
+        self.drag_position = None;
+        if self.kind.is_segment() {
             self.highlight = None;
         }
         if self.phase == Phase::Tracking {
@@ -491,6 +607,24 @@ impl State {
         };
         Ok(())
     }
+    fn set_toggle(&mut self, v: f64, visual: f64) -> Result<()> {
+        if !unit(v) {
+            return Err(Error("invalid toggle value"));
+        }
+        let v = if v >= 0.5 { 1. } else { 0. };
+        self.changed = self.value != v;
+        self.value = v;
+        self.from = visual;
+        self.target = v;
+        self.start = self.time;
+        self.drag_position = None;
+        self.motion = if !self.reduce_motion && visual != v {
+            Motion::ToggleSet
+        } else {
+            Motion::None
+        };
+        Ok(())
+    }
     fn move_index(&mut self, dir: isize) {
         let mut i = if self.kind == Kind::Dropdown {
             self.highlight.map(|x| x as isize).unwrap_or(if dir > 0 {
@@ -539,7 +673,9 @@ impl State {
         n.time = t;
         n.activate = false;
         n.changed = false;
-        if n.motion == Motion::SliderTap && (n.reduce_motion || t - n.start >= 0.36) {
+        if n.motion == Motion::SliderTap && (n.reduce_motion || t - n.start >= 0.36)
+            || n.motion == Motion::ToggleSet && (n.reduce_motion || t - n.start >= 0.30)
+        {
             n.motion = Motion::None;
         }
         if n.phase == Phase::Closing && !p.visible {
@@ -555,6 +691,9 @@ impl State {
             Event::Enable(v) => {
                 n.enabled = v;
                 if !v {
+                    if n.kind.is_toggle() {
+                        n.set_toggle(n.value, p.value)?;
+                    }
                     n.stop();
                     if n.kind == Kind::Dropdown {
                         n.phase = Phase::Idle;
@@ -567,6 +706,9 @@ impl State {
             Event::Focus(v) => {
                 n.focused = v;
                 if !v {
+                    if n.kind.is_toggle() {
+                        n.set_toggle(n.value, p.value)?;
+                    }
                     n.stop();
                     if n.kind == Kind::Dropdown && n.phase == Phase::Open {
                         n.close(false);
@@ -582,7 +724,13 @@ impl State {
                         p.value,
                         input.animate,
                     )?,
-                    Kind::Segmented | Kind::Dropdown => {
+                    Kind::Toggle | Kind::GlassToggle => {
+                        n.set_toggle(input.value.ok_or(Error("toggle value required"))?, p.value)?
+                    }
+                    Kind::Segmented
+                    | Kind::GlassSegmented
+                    | Kind::ToolbarSegmented
+                    | Kind::Dropdown => {
                         if input.index.is_none() {
                             return Err(Error("selection required"));
                         }
@@ -598,6 +746,9 @@ impl State {
             return self.finish_transition(n, p, t);
         }
         if event == Event::Cancel {
+            if n.kind.is_toggle() {
+                n.set_toggle(n.value, p.value)?;
+            }
             n.stop();
             if n.kind == Kind::Dropdown && n.phase == Phase::Open {
                 n.close(false);
@@ -643,7 +794,16 @@ impl State {
                         n.set_value(v, p.value, true)?;
                     }
                 }
-                Kind::Segmented => {
+                Kind::Toggle | Kind::GlassToggle => {
+                    if matches!(key, Key::Space | Key::Enter) {
+                        n.set_toggle(1. - n.value, p.value)?;
+                        n.activate = true;
+                    } else if key == Key::Escape {
+                        n.set_toggle(n.value, p.value)?;
+                        n.stop();
+                    }
+                }
+                Kind::Segmented | Kind::GlassSegmented | Kind::ToolbarSegmented => {
                     if matches!(key, Key::Left | Key::Right) {
                         n.move_index(if (key == Key::Right) != n.rtl { 1 } else { -1 });
                     } else if matches!(key, Key::Home | Key::End) {
@@ -712,7 +872,7 @@ impl State {
                 }
                 _ => {}
             },
-            Kind::Segmented => match event {
+            Kind::Segmented | Kind::GlassSegmented | Kind::ToolbarSegmented => match event {
                 Event::Down => {
                     n.tracking = input.inside && n.allowed(input.index);
                     n.pressed = n.tracking;
@@ -737,6 +897,35 @@ impl State {
                     }
                     n.stop();
                     n.highlight = None;
+                }
+                _ => {}
+            },
+            Kind::Toggle | Kind::GlassToggle => match event {
+                Event::Down if input.inside => {
+                    n.tracking = true;
+                    n.pressed = true;
+                    n.phase = Phase::Tracking;
+                    n.dragging = false;
+                    n.drag_offset = input.position.map_or(0., |v| p.value - v);
+                    n.drag_position = None;
+                }
+                Event::Move if n.tracking && input.position.is_some() => {
+                    n.dragging = true;
+                    n.drag_position = Some(clamp(input.position.unwrap() + n.drag_offset));
+                }
+                Event::Up if n.tracking => {
+                    let v = if n.dragging {
+                        if input.position.map_or(p.value, |v| clamp(v + n.drag_offset)) >= 0.5 {
+                            1.
+                        } else {
+                            0.
+                        }
+                    } else {
+                        1. - n.value
+                    };
+                    n.set_toggle(if input.inside { v } else { n.value }, p.value)?;
+                    n.activate = input.inside;
+                    n.stop();
                 }
                 _ => {}
             },
@@ -815,6 +1004,7 @@ pub struct ControlLayout {
     pub popup: Option<Rect>,
     pub solid: Vec<Layer>,
     pub glass: Option<OpticalLayer>,
+    pub backdrop: Option<OpticalLayer>,
     pub pose: Pose,
 }
 fn neutral(s: Scheme, a: f64) -> Color {
@@ -847,6 +1037,21 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         popup: None,
         solid: vec![],
         glass: None,
+        backdrop: if s.kind.has_wrapper() {
+            Some(OpticalLayer {
+                rect: o.rect,
+                radius: w.min(h) / 2.,
+                profile: if s.kind == Kind::ToolbarSegmented {
+                    Style::ToolbarWrapper
+                } else {
+                    Style::ControlWrapper
+                },
+                pressed: s.pressed,
+                opacity: 1.,
+            })
+        } else {
+            None
+        },
         pose: p,
     };
     let mut q = |id: &str, r: Rect, radius: f64, c: Color, opacity: f64| -> Result<()> {
@@ -863,7 +1068,10 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
     let a = |alpha: f64| [o.accent[0], o.accent[1], o.accent[2], alpha * o.accent[3]];
     let n = |alpha| neutral(s.scheme, alpha);
     let oa = 0.09803921729326248;
-    if matches!(s.kind, Kind::Segmented | Kind::Dropdown) {
+    if matches!(
+        s.kind,
+        Kind::Segmented | Kind::GlassSegmented | Kind::Dropdown
+    ) {
         let z = if !s.enabled && s.kind == Kind::Dropdown {
             0.5
         } else {
@@ -873,7 +1081,64 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         q("base-2", o.rect, 6. * k, n(0.03), z)?;
     }
     match s.kind {
-        Kind::Segmented => {
+        Kind::ToolbarSegmented => {
+            let tk = h / 36.;
+            let sw = w / s.count as f64;
+            let scale = tk.min(sw / 8.);
+            let j_of = |i: usize| if s.rtl { s.count - 1 - i } else { i };
+            let z = if s.enabled { 1. } else { 0.25 };
+            let gray = |v: f32| [f64::from(v), f64::from(v), f64::from(v), 1.];
+            let fill = gray(if s.scheme == Scheme::Dark {
+                0.13725489377975464
+            } else {
+                0.9019607901573181
+            });
+            let divider = gray(if s.scheme == Scheme::Dark {
+                0.0784313753247261
+            } else {
+                0.9490196108818054
+            });
+            for i in 0..s.count {
+                let j = j_of(i);
+                let a = if j == 0 { 0. } else { scale };
+                l.items.push([x + j as f64 * sw + a, y, sw - a, h]);
+            }
+            let pill = |i: usize| {
+                let j = j_of(i);
+                let a = if j == 0 { 4. * scale } else { 2. * scale };
+                let b = if j == s.count - 1 { 4. * scale } else { scale };
+                [
+                    x + j as f64 * sw + a,
+                    y + 4. * tk,
+                    (sw - a - b).max(sw / 16.),
+                    28. * tk,
+                ]
+            };
+            q("selected", pill(s.selected), 14. * tk, fill, z)?;
+            if let Some(i) = s.highlight.filter(|_| s.tracking) {
+                q("press", pill(i), 14. * tk, fill, z)?;
+            }
+            for j in 1..s.count {
+                let (left, right) = if s.rtl {
+                    (s.count - j, s.count - j - 1)
+                } else {
+                    (j - 1, j)
+                };
+                if [left, right].contains(&s.selected)
+                    || s.highlight.is_some_and(|i| [left, right].contains(&i))
+                {
+                    continue;
+                }
+                q(
+                    &format!("divider-{j}"),
+                    [x + j as f64 * sw, y + 8. * tk, scale, 20. * tk],
+                    scale / 2.,
+                    divider,
+                    z,
+                )?;
+            }
+        }
+        Kind::Segmented | Kind::GlassSegmented => {
             let sw = w / s.count as f64;
             for i in 0..s.count {
                 let j = if s.rtl { s.count - 1 - i } else { i };
@@ -913,6 +1178,49 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                     n(oa),
                     1.,
                 )?;
+            }
+        }
+        Kind::Toggle | Kind::GlassToggle => {
+            // Observed normal switch dimensions, continuous logical scaling and fixed travel.
+            let tw = w.min(32. * k) + 18. * k * p.thumb_progress[0];
+            let th = (20. + 11. * p.thumb_progress[1]) * k;
+            let ty = y + (h - th) / 2.;
+            let edge = (w / 2.).min(18. * k);
+            let v = if s.rtl { 1. - p.value } else { p.value };
+            let cx = x + edge + (w - 2. * edge) * v;
+            let thumb = [cx - tw / 2., ty, tw, th];
+            l.track = Some(o.rect);
+            l.thumb = Some(thumb);
+            let z = if s.enabled { 1. } else { 0.5 };
+            q("toggle-off", o.rect, h / 2., n(oa), z * (1. - p.value))?;
+            for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
+                q(&format!("toggle-on-{i}"), o.rect, h / 2., c, z * p.value)?;
+            }
+            if p.thumb_material > 0. {
+                q("toggle-press", o.rect, h / 2., n(oa), z * p.thumb_material)?;
+            }
+            let body = if s.scheme == Scheme::Dark {
+                0.9531050324440002
+            } else {
+                1.
+            };
+            let opaque = z * (1. - p.thumb_material);
+            q(
+                "toggle-thumb-shadow",
+                [cx - tw / 2., ty + k, tw, th],
+                tw.min(th) / 2.,
+                [0., 0., 0., 0.07773755939056767],
+                opaque,
+            )?;
+            q("thumb", thumb, th / 2., [body, body, body, 1.], opaque)?;
+            if p.thumb_material > 0. {
+                l.glass = Some(OpticalLayer {
+                    rect: thumb,
+                    radius: tw.min(th) / 2.,
+                    profile: Style::SliderThumb,
+                    pressed: s.pressed,
+                    opacity: p.thumb_material,
+                });
             }
         }
         Kind::Slider => {
@@ -1038,10 +1346,16 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
     }
     let hit = |b: Rect| p[0] >= b[0] && p[0] <= b[0] + b[2] && p[1] >= b[1] && p[1] <= b[1] + b[3];
     let position = l.thumb.map(|b| {
-        let v = if l.rect[2] == b[2] {
+        let edge = if l.kind.is_toggle() {
+            (l.rect[2] / 2.).min(18. * l.rect[3] / 24.)
+        } else {
+            b[2] / 2.
+        };
+        let travel = l.rect[2] - 2. * edge;
+        let v = if travel == 0. {
             0.5
         } else {
-            (p[0] - l.rect[0] - b[2] / 2.) / (l.rect[2] - b[2])
+            (p[0] - l.rect[0] - edge) / travel
         };
         if l.rtl {
             1. - v
@@ -1057,7 +1371,13 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         index: l.items.iter().position(|&b| hit(b)),
         thumb: l.thumb.is_some_and(hit),
         position,
-        travel: l.thumb.map(|b| l.rect[2] - b[2]),
+        travel: l.thumb.map(|b| {
+            if l.kind.is_toggle() {
+                l.rect[2] - 2. * (l.rect[2] / 2.).min(18. * l.rect[3] / 24.)
+            } else {
+                l.rect[2] - b[2]
+            }
+        }),
         value: None,
         animate: false,
     })
@@ -1307,6 +1627,100 @@ fn slider_thumb_foreground(
         edr,
     }
 }
+/// Owned .glassEffect wrapper graph; explicit face witness, not adaptive selection.
+pub fn control_wrapper_optics(scheme: Scheme, size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
+    let mut b = menu_optics(scheme, size, sr, edr)?;
+    let dark = scheme == Scheme::Dark;
+    let u = &mut b.uniforms;
+    u.face_rows = if dark {
+        [
+            [
+                0.475830078125,
+                -0.209228515625,
+                -0.0210723876953125,
+                0.23876953125,
+            ],
+            [
+                -0.06219482421875,
+                0.328857421875,
+                -0.0211334228515625,
+                0.23876953125,
+            ],
+            [
+                -0.062225341796875,
+                -0.209228515625,
+                0.5166015625,
+                0.23876953125,
+            ],
+        ]
+    } else {
+        [
+            [
+                0.486083984375,
+                -0.1519775390625,
+                -0.0153045654296875,
+                0.68798828125,
+            ],
+            [
+                -0.045166015625,
+                0.37939453125,
+                -0.015350341796875,
+                0.68798828125,
+            ],
+            [
+                -0.045196533203125,
+                -0.1519775390625,
+                0.51611328125,
+                0.68798828125,
+            ],
+        ]
+    };
+    u.shadow_rows = if dark {
+        [
+            [0.8935546875, -0.357666015625, -0.0360107421875, 0.],
+            [-0.1063232421875, 0.642578125, -0.0361328125, 0.],
+            [-0.1063232421875, -0.357666015625, 0.9638671875, 0.],
+        ]
+    } else {
+        [
+            [1.19921875, -0.4208984375, -0.042388916015625, 0.],
+            [-0.1251220703125, 0.90283203125, -0.042510986328125, 0.],
+            [-0.1251220703125, -0.420654296875, 1.28125, 0.],
+        ]
+    };
+    u.shadow_coverage_scale = 1. / 24.;
+    u.shadow_opacity = if dark { 0.39990234375 } else { 0.5 };
+    u.shadow_face_opacity = 0.;
+    u.shadow_base_alpha = if dark {
+        f64::from(0.08_f32)
+    } else {
+        0.34454548358917236
+    };
+    u.composite.clamp_limit = if dark { 1. } else { 1.0283203125 };
+    u.composite.holding_opacity = 1.;
+    u.composite.holding_white = 0.97021484375;
+    b.shadow_offset = [0., -8.];
+    b.bytes.clear();
+    Ok(b)
+}
+/// Native toolbar platter witness at 36pt; general dimensions and adaptive face are bounded.
+pub fn toolbar_wrapper_optics(size: Vec2, sr: Rect, edr: f64) -> Result<Binding> {
+    let mut b = control_wrapper_optics(Scheme::Dark, size, sr, edr)?;
+    let words = crate::public::native_face_words(0.5676470398902893, 0.1, 1.3, [0.; 4])?;
+    let half = |w: u16| {
+        let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+        let e = ((w >> 10) & 31) as i32;
+        let m = f64::from(w & 1023);
+        sign * if e == 0 {
+            m * 2_f64.powi(-24)
+        } else {
+            (1024. + m) * 2_f64.powi(e - 25)
+        }
+    };
+    b.uniforms.face_rows = words.map(|r| r.map(half));
+    b.uniforms.blur_word = f64::from(crate::observed_blur_word(2. / 3., 1., 0.25)?);
+    Ok(b)
+}
 pub fn optics(
     profile: Style,
     scheme: Scheme,
@@ -1316,6 +1730,18 @@ pub fn optics(
 ) -> Result<(Binding, bool)> {
     if !rect_ok(source_rect) || !edr.is_finite() || edr < 0. {
         return Err(Error("invalid control optical context"));
+    }
+    if profile == Style::ToolbarWrapper {
+        return Ok((
+            toolbar_wrapper_optics([184.5, 36.], source_rect, edr)?,
+            false,
+        ));
+    }
+    if profile == Style::ControlWrapper {
+        return Ok((
+            control_wrapper_optics(scheme, [169.5, 24.], source_rect, edr)?,
+            false,
+        ));
     }
     if profile == Style::SliderThumb {
         return Ok((
@@ -1364,6 +1790,51 @@ pub fn optics(
     Ok((b, captured))
 }
 /// Captured vibrant-color matrices; exact private masks remain host supplied.
+/// Ordered native baseline CAFilter matrices; host owns their masks and compositing.
+pub fn wrapped_control_matrix(
+    kind: Kind,
+    scheme: Scheme,
+    index: usize,
+) -> Result<([f32; 20], Option<bool>, f64)> {
+    let a: &[(&str,Option<bool>,f64)]=match (kind,scheme) {
+        (Kind::GlassSegmented,Scheme::Dark)=>&[
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("b24b4c3fa4f42dbf09528cbd000000003433733f67cd4ebefa1fa43eb17e8cbd000000003433733fcbde4ebe63ec2dbfe3706e3f000000003533733f0000000000000000000000008fc2f53c00000000",Some(true),0.0),
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000003333733f00000000",Some(true),1.0),
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000003333733f00000000",Some(true),1.0),
+            ("7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",None,1.0),
+        ],
+        (Kind::GlassSegmented,Scheme::Light)=>&[
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7233d00000000",Some(true),1.0),
+            ("58044f3f12cd24bf5bed84bd0000000000000000d0ea43be1c6fb63e031a85bd00000000000000b334fc43bed2c424bf785d6f3f00000000000000000000000000000000000000008fc2f53c00000000",Some(true),0.0),
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000000803f00000000",Some(true),1.0),
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000000803f00000000",Some(true),1.0),
+            ("3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",None,1.0),
+        ],
+        (Kind::GlassToggle,Scheme::Dark)=>&[
+            ("0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000",None,1.0),
+        ],
+        (Kind::GlassToggle,Scheme::Light)=>&[
+            ("0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000",Some(true),1.0),
+            ("3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000",None,1.0),
+        ],
+        _=>return Err(Error("invalid wrapped control kind")),
+    };
+    let (hex, aware, clamp) = *a
+        .get(index)
+        .ok_or(Error("unknown wrapped control matrix"))?;
+    let bytes = decode_hex(hex)?;
+    let mut m = [0_f32; 20];
+    for (i, v) in m.iter_mut().enumerate() {
+        *v = f32::from_le_bytes(bytes[i * 4..i * 4 + 4].try_into().unwrap());
+    }
+    Ok((m, aware, clamp))
+}
 pub fn slider_thumb_matrix(scheme: Scheme, index: usize) -> Result<[f32; 20]> {
     let hex = match (scheme, index) {
         (_, 0) => "711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000",
@@ -1447,6 +1918,7 @@ pub fn control_shadow_mask(rect: Rect, sigma: f64, p: Vec2) -> Result<f64> {
 fn shadow_sigma(l: &Layer) -> Option<f64> {
     let scale = l.rect[3] / 16.;
     match l.id.as_str() {
+        "toggle-thumb-shadow" => Some(l.rect[3] / 10.),
         "thumb-shadow-wide" => Some(if l.scheme == Scheme::Dark {
             6. * scale
         } else {
@@ -1571,6 +2043,7 @@ pub fn render_frame(
                 v.checked_mul(
                     l.solid.len()
                         + 2
+                        + usize::from(l.backdrop.is_some())
                         + if l
                             .glass
                             .as_ref()
@@ -1618,6 +2091,15 @@ pub fn render_frame(
         None
     };
     let b = binding.or(owned.as_ref());
+    let wrapper = if let Some(g) = &l.backdrop {
+        Some(if g.profile == Style::ToolbarWrapper {
+            toolbar_wrapper_optics([g.rect[2], g.rect[3]], source_rect, 1.)?
+        } else {
+            control_wrapper_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+        })
+    } else {
+        None
+    };
     for sy in 0..view.samples {
         for sx in 0..view.samples {
             let origin = [
@@ -1628,6 +2110,24 @@ pub fn render_frame(
                 origin,
                 samples: 1,
                 ..*view
+            };
+            let background = if let (Some(g), Some(b)) = (&l.backdrop, &wrapper) {
+                let effect = Effect::new(
+                    "control-wrapper",
+                    g.rect,
+                    Glass::REGULAR.appearance(l.scheme),
+                    PublicShape::Rounded([g.radius; 4]),
+                )?;
+                Some(effect.render_air_background_frame(
+                    source,
+                    &b.uniforms,
+                    &v,
+                    source_rect,
+                    b.shadow_offset,
+                    Some(&b.bleed),
+                )?)
+            } else {
+                None
             };
             let mut menu_surface = None;
             let optical = if let (Some(g), Some(b)) = (&l.glass, b) {
@@ -1674,7 +2174,9 @@ pub fn render_frame(
                     origin[0] + (i % view.width) as f64 / rate + 0.5 / rate,
                     origin[1] + (i / view.width) as f64 / rate + 0.5 / rate,
                 ];
-                let mut c = [0.; 4];
+                let mut c = background.as_ref().map_or([0.; 4], |b| {
+                    b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
+                });
                 for a in l.solid.iter().filter(|a| a.id != "menu-highlight") {
                     c = over(c, control_solid_sample(a, p)?, 1.);
                 }

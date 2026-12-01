@@ -88,7 +88,16 @@ fn parity_cases() {
     let src = source();
     let sr = [-16., -16., 320., 160.];
     for scheme in [Scheme::Dark, Scheme::Light] {
-        for kind in [Kind::Button, Kind::Segmented, Kind::Slider, Kind::Dropdown] {
+        for kind in [
+            Kind::Button,
+            Kind::Segmented,
+            Kind::Slider,
+            Kind::Dropdown,
+            Kind::GlassSegmented,
+            Kind::ToolbarSegmented,
+            Kind::Toggle,
+            Kind::GlassToggle,
+        ] {
             for i in 0..3 {
                 let mut s = State::new(kind);
                 s.scheme = scheme;
@@ -100,7 +109,7 @@ fn parity_cases() {
                         }
                         0.
                     }
-                    Kind::Segmented => {
+                    Kind::Segmented | Kind::GlassSegmented | Kind::ToolbarSegmented => {
                         s = s
                             .advance(
                                 Event::Down,
@@ -172,6 +181,33 @@ fn parity_cases() {
                             0.15
                         }
                     }
+                    Kind::Toggle | Kind::GlassToggle => {
+                        s = s
+                            .advance(
+                                Event::Down,
+                                0.,
+                                Input {
+                                    position: Some(0.),
+                                    thumb: true,
+                                    ..Input::default()
+                                },
+                            )
+                            .unwrap();
+                        if i == 2 {
+                            s = s
+                                .advance(
+                                    Event::Up,
+                                    0.24,
+                                    Input {
+                                        position: Some(0.),
+                                        inside: true,
+                                        ..Input::default()
+                                    },
+                                )
+                                .unwrap();
+                        }
+                        [0.10, 0.24, 0.38][i]
+                    }
                 };
                 let l = layout(
                     &s,
@@ -179,8 +215,18 @@ fn parity_cases() {
                     LayoutOptions::new([
                         0.,
                         0.,
-                        if kind == Kind::Slider { 240. } else { 94. },
-                        if kind == Kind::Slider { 16. } else { 24. },
+                        match kind {
+                            Kind::Slider => 240.,
+                            Kind::GlassSegmented => 169.5,
+                            Kind::ToolbarSegmented => 184.5,
+                            Kind::Toggle | Kind::GlassToggle => 54.,
+                            _ => 94.,
+                        },
+                        match kind {
+                            Kind::Slider => 16.,
+                            Kind::ToolbarSegmented => 36.,
+                            _ => 24.,
+                        },
                     ]),
                 )
                 .unwrap();
@@ -376,5 +422,142 @@ fn native_lift_geometry_and_material_witnesses() {
                 .iter()
                 .all(|v| v.is_finite()));
         }
+    }
+}
+
+#[test]
+fn glass_toolbar_and_toggle_witnesses() {
+    for scheme in [Scheme::Dark, Scheme::Light] {
+        let mut s = State::new(Kind::ToolbarSegmented);
+        s.scheme = scheme;
+        let opts = LayoutOptions::new([0., 0., 184.5, 36.]);
+        let l = layout(&s, 0., opts).unwrap();
+        assert_eq!(l.backdrop.unwrap().profile, Style::ToolbarWrapper);
+        assert_eq!(
+            l.solid.iter().find(|l| l.id == "selected").unwrap().rect,
+            [4., 4., 56.5, 28.]
+        );
+        s = s
+            .advance(
+                Event::Down,
+                0.,
+                Input {
+                    index: Some(0),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        s = s
+            .advance(
+                Event::Move,
+                0.1,
+                Input {
+                    index: Some(2),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        assert_eq!(s.selected, 0);
+        assert_eq!(s.highlight, Some(2));
+        s = s
+            .advance(
+                Event::Up,
+                0.2,
+                Input {
+                    index: Some(2),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        assert_eq!(s.selected, 2);
+        assert_eq!(
+            layout(&s, 0.2, opts)
+                .unwrap()
+                .solid
+                .iter()
+                .find(|l| l.id == "selected")
+                .unwrap()
+                .rect,
+            [125., 4., 55.5, 28.]
+        );
+        for kind in [Kind::Toggle, Kind::GlassToggle] {
+            let mut s = State::new(kind);
+            s.scheme = scheme;
+            let opts = LayoutOptions::new([0., 0., 54., 24.]);
+            assert_eq!(
+                layout(&s, 0., opts).unwrap().thumb.unwrap(),
+                [2., 2., 32., 20.]
+            );
+            s = s
+                .advance(
+                    Event::Down,
+                    0.,
+                    Input {
+                        position: Some(0.),
+                        thumb: true,
+                        ..Input::default()
+                    },
+                )
+                .unwrap();
+            let l = layout(&s, 0.29, opts).unwrap();
+            assert_eq!(l.thumb.unwrap(), [-7., -3.5, 50., 31.]);
+            assert_eq!(l.glass.unwrap().opacity, 1.);
+            s = s
+                .advance(
+                    Event::Up,
+                    0.4,
+                    Input {
+                        position: Some(0.),
+                        ..Input::default()
+                    },
+                )
+                .unwrap();
+            assert_eq!(s.value, 1.);
+            assert!(layout(&s, 0.76, opts).unwrap().thumb.unwrap()[2] < 32.);
+            assert_eq!(
+                layout(&s, 1.1, opts).unwrap().thumb.unwrap(),
+                [20., 2., 32., 20.]
+            );
+            s = s
+                .advance(
+                    Event::Down,
+                    1.2,
+                    Input {
+                        position: Some(1.),
+                        thumb: true,
+                        ..Input::default()
+                    },
+                )
+                .unwrap();
+            s = s
+                .advance(
+                    Event::Move,
+                    1.4,
+                    Input {
+                        position: Some(0.),
+                        ..Input::default()
+                    },
+                )
+                .unwrap();
+            assert_eq!(s.value, 1.);
+            assert_eq!(s.pose(1.4).unwrap().value, 0.);
+            s = s
+                .advance(
+                    Event::Up,
+                    1.5,
+                    Input {
+                        position: Some(0.),
+                        ..Input::default()
+                    },
+                )
+                .unwrap();
+            assert_eq!(s.value, 0.);
+        }
+        assert_eq!(
+            wrapped_control_matrix(Kind::GlassToggle, scheme, 0)
+                .unwrap()
+                .1,
+            Some(true)
+        );
     }
 }

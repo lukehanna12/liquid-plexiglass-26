@@ -6,7 +6,7 @@
     "device": "Apple M2",
     "gpu": "G14G"
   },
-  "testedBaseCommit": "5ced1cf6cba48656de5377784e149ae016630344",
+  "testedBaseCommit": "e64374cd06efb42e48287313f2bf29221c417384",
   "font": {
     "requests": 7,
     "glyphs": 35,
@@ -30,7 +30,7 @@
   "sourceOverlay": {
     "web/index.mjs": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
     "rust/lib.rs": "600d07a1b6e7da0342b9630bda04d4097981d77a",
-    "types/index.d.mts": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+    "types/index.d.mts": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
     "web/shell-layout.mjs": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
     "web/shell-notifications.mjs": "c186b336ff723acb6e222def27009888d3bdf83a",
     "web/clock-font.mjs": "9685ddc99d830564b8133a5ea5abea42efef06d9",
@@ -76,7 +76,7 @@
       "scripts/shell-fixtures.mjs": "43793a3628b0bc9c7c0a83d235941af3bbcf4841"
     }
   },
-  "requalification": "Existing native evidence retained; Apple M2 shell and typed interface requalified alongside slider material/interaction additions.",
+  "requalification": "Existing shell GPU and font checks repeated after additive native control public type changes.",
   "priorQualifications": [
     {
       "testedBaseCommit": "a2ca2e4b2b99977f7b1b15f0e5d6495102e396e9",
@@ -162,6 +162,32 @@
         "web/index.mjs": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
         "rust/lib.rs": "600d07a1b6e7da0342b9630bda04d4097981d77a",
         "types/index.d.mts": "864390cb935ac7aa2eda9f4782c8750b8d9e9f37",
+        "web/shell-layout.mjs": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
+        "web/shell-notifications.mjs": "c186b336ff723acb6e222def27009888d3bdf83a",
+        "web/clock-font.mjs": "9685ddc99d830564b8133a5ea5abea42efef06d9",
+        "rust/shell.rs": "749f0a867af79e736578a6833594ab27f6707684",
+        "rust/clock_font.rs": "85ff1e56077a9509ae24d494121b91280147b076",
+        "types/shell.d.mts": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
+        "docs/native/clock-font.swift": "4559b545b60873dc16d18e0a9495f97a73e0a500",
+        "scripts/shell-gpu-check.mjs": "55d1766bd8dde8996b04fefbec0f0e79e5cea3b2",
+        "native/verify-shell-font.mjs": "2f7415c1b9b9afc6d67de974a7dc76affd1ceef0",
+        "rust/shell_native_material.rs": "4ad809a5908b1cc33baf2af610694660024efe39",
+        "web/shell-native-material.mjs": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+        "web/native-appearance-gpu.mjs": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+        "web/native-appearance.mjs": "eec903b6155653379f9912350785ec4fe6d93082",
+        "tests/shell_supplements.rs": "c13cecf36232bab8077a21098b629ffe1d3714cf",
+        "rust/vector.rs": "0a37773bca40d636d5b3d9cc7485f310e1aa8e90",
+        "web/native-appearance.wgsl": "cfdb92e8f44fbe39d759ed260581b8d542bd8bf0",
+        "rust/native_appearance.rs": "03fbc9be477f05f6e96c353be11143ae6db2d720",
+        "scripts/shell-fixtures.mjs": "43793a3628b0bc9c7c0a83d235941af3bbcf4841"
+      }
+    },
+    {
+      "testedBaseCommit": "5ced1cf6cba48656de5377784e149ae016630344",
+      "sourceOverlay": {
+        "web/index.mjs": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
+        "rust/lib.rs": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+        "types/index.d.mts": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
         "web/shell-layout.mjs": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
         "web/shell-notifications.mjs": "c186b336ff723acb6e222def27009888d3bdf83a",
         "web/clock-font.mjs": "9685ddc99d830564b8133a5ea5abea42efef06d9",

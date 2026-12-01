@@ -1210,7 +1210,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Typed explicit source and shader operands, not native UI or private parameter producer.",
-      "gitBlob": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+      "gitBlob": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1354,7 +1354,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference.",
-      "gitBlob": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+      "gitBlob": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1458,7 +1458,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Public finite automatic scene-material resolver and immutable uniform source property, not native producer.",
-      "gitBlob": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+      "gitBlob": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1506,7 +1506,7 @@
       "line": 166,
       "anchor": "static fromBGRA8Bytes",
       "scope": "Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection.",
-      "gitBlob": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+      "gitBlob": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1554,7 +1554,7 @@
       "line": 281,
       "anchor": "export * from \"./shell.mjs\"",
       "scope": "Portable typed shell and host-font contracts; no native SDK ABI assertion.",
-      "gitBlob": "d53eaef0eed9e82d3b886be98dd1354ff01e5485",
+      "gitBlob": "178caef0f39f8122d64eb6ef294b0f77f8b41a61",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2291,7 +2291,7 @@
       "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher.",
       "scope": "Mixed measured control layout, empirical timing, captured optical operands and explicit portable event routing; no private dispatch, hover, or framebuffer equivalence. Menu finite scalar family and active replay lanes, leading segment gaps, fitted continuous thumb shadow and Oracle selection graph. Host Gaussian quadrature, soft-light transfer, source mapping, arbitrary geometry and event scheduling are bounded assumptions.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "web/control-gpu.mjs",
@@ -2331,7 +2331,7 @@
       "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured",
       "scope": "Independent Rust control timing, state, hit testing, logical layout and final-sample render arithmetic with measured endpoints and portable policies. Independent menu scalar/packing evaluation and continuous selected-row and fitted thumb shadow; finite observations constrain geometry, not universal parameter selection, native blending or dispatch.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
     },
     {
       "path": "rust/control_evidence.rs",
@@ -2343,27 +2343,27 @@
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 190,
+      "line": 228,
       "anchor": "export function menuFilterScalars",
       "scope": "Clamped size law constrained by finite Oracle and local native menu cases; general sizes and surface selection remain bounded.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 201,
+      "line": 239,
       "anchor": "export function menuReplayBytes",
       "scope": "Same-input native shader active lanes qualified at eight witnesses; SDF prefix/source-dependent displacement not reconstructed.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 286,
+      "line": 341,
       "anchor": "function selectionColor",
       "scope": "Exact observed layer order and tint operands with authored luma, soft-light, SDR and Gaussian approximations.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "web/control-gpu.mjs",
@@ -2375,67 +2375,115 @@
     },
     {
       "path": "rust/native_controls.rs",
-      "line": 1477,
+      "line": 1949,
       "anchor": "fn menu_selection_color",
       "scope": "Independent Rust selected-row approximation with authored Gaussian quadrature and color equations.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
     },
     {
       "path": "rust/native_controls.rs",
-      "line": 1095,
+      "line": 1415,
       "anchor": "pub fn menu_filter_scalars",
       "scope": "Finite menu family validated against native graphs and same-input shader captures; general-size extension remains bounded.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 41,
+      "line": 42,
       "anchor": "const thumbShape",
       "scope": "Measured outer thumb geometry, press/release and independent material envelopes; interpolation and frame scheduling remain bounded.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 74,
+      "line": 84,
       "anchor": "const dragValue",
       "scope": "Native resting and enlarged cell travel/offset witnesses qualify mapping; normalized-only inputs, zero-travel handling and event dispatch remain portable policies.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "rust/native_controls.rs",
-      "line": 275,
+      "line": 356,
       "anchor": "fn thumb_progress",
       "scope": "Native cell press and release size knots in both schemes; continuous axis interpolation and reversal are bounded, not private spring reconstruction.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
     },
     {
       "path": "rust/native_controls.rs",
-      "line": 315,
+      "line": 413,
       "anchor": "fn drag_value",
       "scope": "Native cell qualified travel and offset calculation; host input routing and degenerate travel policy remain explicit.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
     },
     {
       "path": "web/native-controls.mjs",
-      "line": 218,
+      "line": 256,
       "anchor": "export function sliderThumbOptics",
       "scope": "Native slider lift filter graph projected into bounded AIR operands; exact encoder binding, source transport and masks are unqualified.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c04433763046881a80d4b72c98e06f900d743f60"
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
     },
     {
       "path": "rust/native_controls.rs",
-      "line": 1205,
+      "line": 1525,
       "anchor": "pub fn slider_thumb_optics",
       "scope": "Independent Rust lift graph projection, with explicit finite producer assumptions and no exact native binding claim.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629"
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "line": 47,
+      "anchor": "const toggleGrow",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "line": 147,
+      "anchor": "if(s.kind===\"toolbar-segmented\")",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "line": 268,
+      "anchor": "if(profile===\"toolbar-wrapper\")",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "line": 302,
+      "anchor": "const TOGGLE_GROW",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "line": 1707,
+      "anchor": "pub fn toolbar_wrapper_optics",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "line": 1794,
+      "anchor": "pub fn wrapped_control_matrix",
+      "scope": "Finite native control observations; exact private spring, encoder join, adaptive face, nested backdrop, and mask construction remain bounded.",
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -3355,6 +3403,24 @@
       "gitBlob": "0cb04f697ded1d987f45d09c656307038b919629",
       "reviewedSource": "benchmarks/baselines/native-controls-interaction/rust-native_controls.rs.reviewed",
       "scope": "Owned native segmented event endpoints and slider continuous lift geometry, material transition and captured filter graph. AIR operand projection, timing and private masks remain bounded."
+    }
+  ],
+  "controlGlassChanges": [
+    {
+      "path": "web/native-controls.mjs",
+      "priorGitBlob": "c04433763046881a80d4b72c98e06f900d743f60",
+      "baselineSource": "benchmarks/baselines/native-controls-interaction/web-native-controls.mjs.reviewed",
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813",
+      "reviewedSource": "benchmarks/baselines/native-controls-glass/web-native-controls.mjs.reviewed",
+      "scope": "Owned native toolbar geometry, wrapped Picker graph and switch lift endpoints; continuous fitted timing, host source and private displacement/mask projections remain bounded."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "priorGitBlob": "0cb04f697ded1d987f45d09c656307038b919629",
+      "baselineSource": "benchmarks/baselines/native-controls-interaction/rust-native_controls.rs.reviewed",
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
+      "reviewedSource": "benchmarks/baselines/native-controls-glass/rust-native_controls.rs.reviewed",
+      "scope": "Owned native toolbar geometry, wrapped Picker graph and switch lift endpoints; continuous fitted timing, host source and private displacement/mask projections remain bounded."
     }
   ]
 }

@@ -73,7 +73,7 @@ test("evidence and implementation receipt is source-bound",async()=>{
  for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
  const fit=JSON.parse(await readFile(new URL("timing-fit.json",base)));
  for(const k of ["sliderTap","menuCancel","menuChoose"]){assert.ok(fit[k].samples>=20);assert.ok(fit[k].rmse<.025);assert.ok(fit[k].maxAbsoluteError<.08);}
- const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,38);assert.ok(gpu.maxAbsoluteError<2e-4);
+ const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,62);assert.ok(gpu.maxAbsoluteError<2e-4);
 });
 
 test("Oracle menu evidence and eight independent same-input shader joins",async()=>{
@@ -232,4 +232,35 @@ test("SwiftUI slider lift, independent material transition, native filter and co
  }
  console.log(JSON.stringify({nativeLiftFrames:frames,geometryError,opacityError}));
  assert.ok(geometryError<=.75&&opacityError<=.18,{geometryError,opacityError});
+});
+
+test("owned glass toolbar segmented geometry, selection and toggle lift traces",async()=>{
+ const base=new URL("../evidence/qualification/native-controls/glass-controls/",import.meta.url),w=JSON.parse(await readFile(new URL("witnesses.json",base)));
+ assert.equal(Object.values(w).reduce((n,r)=>n+r.qualified,0),967);
+ for(const scheme of ["dark","light"]){
+  const rows=w[scheme==="dark"?"toolbar-native.jsonl":"toolbar-native-light.jsonl"].observations;
+  const b=rows.find(r=>r.stage==="baseline");
+  const opts={rect:[0,0,184.5,36]};
+  let s=state("toolbar-segmented",{scheme});
+  let l=layout(s,opts);assert.deepEqual(l.backdrop.rect,opts.rect);
+  const sel=l.solid.find(x=>x.id==="selected"),native=b.solids.find(x=>x.bounds[3]===28);
+  assert.deepEqual(sel.rect,[...native.position,...native.bounds.slice(2)]);assert.deepEqual(sel.color,native.color);
+  s=advance(s,"down",0,{index:0});assert.equal(layout(s,opts).solid.filter(x=>x.rect[3]===28).length,2);
+  s=advance(s,"move",.1,{index:2});assert.equal(s.selected,0);assert.equal(s.highlight,2);
+  s=advance(s,"up",.2,{index:2});assert.equal(s.selected,2);assert.deepEqual(layout(s,{...opts,time:.2}).solid.find(x=>x.id==="selected").rect,[125,4,55.5,28]);
+  for(const kind of ["toggle","glass-toggle"]){
+   const obs=w[kind+"-"+scheme+".jsonl"].observations;
+   const o={rect:[0,0,54,24]};let v=state(kind,{scheme});
+   assert.deepEqual(layout(v,o).regions.thumb,[2,2,32,20]);v=advance(v,"down",0,{position:0,thumb:true});
+   assert.deepEqual(layout(v,{...o,time:.29}).regions.thumb,[-7,-3.5,50,31]);assert.equal(layout(v,{...o,time:.29}).glass[0].opacity,1);
+   const nativeHold=obs.find(r=>r.stage==="toggle-hold-sample-10");assert.deepEqual(nativeHold.thumb,[-7,-3.5,50,31]);
+   const filters=nativeHold.filters.filter(f=>f.type==="glassBackground");const lift=filters.find(f=>f.inputs.inputInnerRefractionAmount===-15.5);assert.ok(lift);assert.ok(Math.abs(lift.inputs.inputInnerRefractionHeight-31*.18)<1e-6);
+   assert.ok(nativeHold.filters.some(f=>f.type==="displacementMap"&&f.inputs.inputAmount===7.75));
+   v=advance(v,"up",.4,{inside:true,position:0});assert.equal(v.value,1);assert.ok(layout(v,{...o,time:.76}).regions.thumb[2]<32);assert.deepEqual(layout(v,{...o,time:1.1}).regions.thumb,[20,2,32,20]);
+   v=advance(v,"down",1.2,{position:1,thumb:true});v=advance(v,"move",1.4,{position:0});assert.equal(v.value,1);assert.equal(pose(v,1.4).value,0);v=advance(v,"up",1.5,{position:0,inside:true});assert.equal(v.value,0);
+   const held=advance(state(kind,{scheme}),"down",0,{position:0,thumb:true}),g=layout(held,{...o,time:.25});
+   const x=18,y=12,a=await renderNativeControlFrame(g,null,{width:1,height:1,origin:[x-.5,y-.5],samples:1},{backend:"cpu",source}),z=await renderNativeControlFrame(g,null,{width:1,height:1,origin:[x-.5e-6,y-.5e-6],magnification:1e6,samples:1},{backend:"auto",source});
+   assert.ok(a.every((v,i)=>Math.abs(v-z[i])<1e-6));
+  }
+ }
 });

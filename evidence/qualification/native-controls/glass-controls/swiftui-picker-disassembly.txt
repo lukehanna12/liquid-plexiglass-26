@@ -1,0 +1,166 @@
+0x1B5D2F7A8   adrp     x16, 195451          ; 0x1e58aa000
+0x1B5D2F7AC   ldr      x16, [x16, #0x108]   
+0x1B5D2F7B0   mov      x17, #0x720f         
+0x1B5D2F7B4   pacia    x16, x17             
+0x1B5D2F7B8   mov      x4, x16              
+0x1B5D2F7BC   b        _$s7SwiftUI20SegmentedPickerStyleV9_makeView5value6inputsAA01_G7OutputsVAA11_GraphValueVyAA01_dL0VyACxGG_AA01_G6InputsVtSHRzlFZTm 
+0x1B5D2F7C0   pacibsp                       
+0x1B5D2F7C4   stp      x20, x19, [sp, #-0x20]! 
+0x1B5D2F7C8   stp      x29, x30, [sp, #0x10] 
+0x1B5D2F7CC   add      x29, sp, #0x10       
+0x1B5D2F7D0   mov      x19, x0              
+0x1B5D2F7D4   adrp     x8, 216481           ; 0x1eaad0000
+0x1B5D2F7D8   ldr      x0, [x8, #0x9b0]     ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGML
+0x1B5D2F7DC   cbz      x0, 0x1b5d2f7e8      
+0x1B5D2F7E0   mov      x1, #0x0             
+0x1B5D2F7E4   b        0x1b5d2f83c          
+0x1B5D2F7E8   mov      w0, #0xff            
+0x1B5D2F7EC   bl       _$s7SwiftUI28StyleContextAcceptsPredicateVyAA04MenucD0VGMa 
+0x1B5D2F7F0   mov      x20, x0              
+0x1B5D2F7F4   adrp     x1, 216487           ; 0x1eaad6000
+0x1B5D2F7F8   add      x1, x1, #0xd08       ; _$s7SwiftUI17PickerStyleWriterVyAA07PalettecD0VGML
+0x1B5D2F7FC   adrp     x2, 247124           ; 0x1f2283000
+0x1B5D2F800   add      x2, x2, #0x588       ; _$s7SwiftUI18PalettePickerStyleVN
+0x1B5D2F804   adrp     x3, 247124           ; 0x1f2283000
+0x1B5D2F808   add      x3, x3, #0x508       ; _$s7SwiftUI18PalettePickerStyleVAA0dE0AAWP
+0x1B5D2F80C   mov      w0, #0xff            
+0x1B5D2F810   bl       _$s7SwiftUI17PickerStyleWriterVyAA018InlineAccessoryBarcD0VGMaTm 
+0x1B5D2F814   mov      x2, x0               
+0x1B5D2F818   adrp     x3, 195447           ; 0x1e58a6000
+0x1B5D2F81C   ldr      x3, [x3, #0x688]     
+0x1B5D2F820   mov      x0, x19              
+0x1B5D2F824   mov      x1, x20              
+0x1B5D2F828   bl       _$s7SwiftUI8StaticIfVMa 
+0x1B5D2F82C   cbnz     x1, 0x1b5d2f83c      
+0x1B5D2F830   adrp     x8, 216481           ; 0x1eaad0000
+0x1B5D2F834   add      x8, x8, #0x9b0       ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGML
+0x1B5D2F838   stlr     x0, [x8]             
+0x1B5D2F83C   ldp      x29, x30, [sp, #0x10] 
+0x1B5D2F840   ldp      x20, x19, [sp], #0x20 
+0x1B5D2F844   retab                         
+0x1B5D2F848   adrp     x16, 2704            ; 0x1b67bf000
+0x1B5D2F84C   add      x16, x16, #0x4fc     ; _$s7SwiftUI20SegmentedPickerStyleV4Body33_5BC41B951DD0F9DF4651D9166E291732LLVMn
+0x1B5D2F850   mov      x17, #0xae86         
+0x1B5D2F854   pacda    x16, x17             
+0x1B5D2F858   mov      x4, x16              
+0x1B5D2F85C   b        ___swift_instantiateGenericMetadata 
+0x1B5D2F860   adrp     x8, 216481           ; 0x1eaad0000
+0x1B5D2F864   ldr      x0, [x8, #0x9b8]     ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGACyxq_q0_GAA04ViewN0A2A0o5InputH0RzAaRR_AaRR0_rlWL
+0x1B5D2F868   cbz      x0, 0x1b5d2f870      
+0x1B5D2F86C   ret                           
+0x1B5D2F870   pacibsp                       
+0x1B5D2F874   sub      sp, sp, #0x40        
+0x1B5D2F878   stp      x20, x19, [sp, #0x20] 
+0x1B5D2F87C   stp      x29, x30, [sp, #0x30] 
+0x1B5D2F880   add      x29, sp, #0x30       
+0x1B5D2F884   mov      w0, #0xff            
+0x1B5D2F888   bl       _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGMa 
+0x1B5D2F88C   mov      x19, x0              
+0x1B5D2F890   bl       _$s7SwiftUI28StyleContextAcceptsPredicateVyAA04MenucD0VGACyxGAA09ViewInputF0AAWl 
+0x1B5D2F894   adrp     x8, 227768           ; 0x1ed6e7000
+0x1B5D2F898   add      x8, x8, #0xef0       ; _$s7SwiftUI17PickerStyleWriterVyxGAA12ViewModifierAAWP
+0x1B5D2F89C   stp      x0, x8, [sp, #0x8]   
+0x1B5D2F8A0   adrp     x8, 195447           ; 0x1e58a6000
+0x1B5D2F8A4   ldr      x8, [x8, #0x680]     
+0x1B5D2F8A8   str      x8, [sp, #0x18]      
+0x1B5D2F8AC   adrp     x16, 195451          ; 0x1e58aa000
+0x1B5D2F8B0   ldr      x16, [x16, #0xc68]   
+0x1B5D2F8B4   mov      x17, #0xc6eb         
+0x1B5D2F8B8   pacda    x16, x17             
+0x1B5D2F8BC   mov      x0, x16              
+0x1B5D2F8C0   add      x2, sp, #0x8         
+0x1B5D2F8C4   mov      x1, x19              
+0x1B5D2F8C8   bl       _swift_getWitnessTable 
+0x1B5D2F8CC   adrp     x8, 216481           ; 0x1eaad0000
+0x1B5D2F8D0   add      x8, x8, #0x9b8       ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGACyxq_q0_GAA04ViewN0A2A0o5InputH0RzAaRR_AaRR0_rlWL
+0x1B5D2F8D4   stlr     x0, [x8]             
+0x1B5D2F8D8   ldp      x29, x30, [sp, #0x30] 
+0x1B5D2F8DC   ldp      x20, x19, [sp, #0x20] 
+0x1B5D2F8E0   add      sp, sp, #0x40        
+0x1B5D2F8E4   autibsp                       
+0x1B5D2F8E8   ret                           
+0x1B5D2F8EC   adrp     x16, 195451          ; 0x1e58aa000
+0x1B5D2F8F0   ldr      x16, [x16, #0x110]   
+0x1B5D2F8F4   mov      x17, #0x720f         
+0x1B5D2F8F8   pacia    x16, x17             
+0x1B5D2F8FC   mov      x4, x16              
+0x1B5D2F900   b        _$s7SwiftUI20SegmentedPickerStyleV9_makeView5value6inputsAA01_G7OutputsVAA11_GraphValueVyAA01_dL0VyACxGG_AA01_G6InputsVtSHRzlFZTm 
+0x1B5D2F904   pacibsp                       
+0x1B5D2F908   stp      x28, x27, [sp, #-0x60]! 
+0x1B5D2F90C   stp      x26, x25, [sp, #0x10] 
+0x1B5D2F910   stp      x24, x23, [sp, #0x20] 
+0x1B5D2F914   stp      x22, x21, [sp, #0x30] 
+0x1B5D2F918   stp      x20, x19, [sp, #0x40] 
+0x1B5D2F91C   stp      x29, x30, [sp, #0x50] 
+0x1B5D2F920   add      x29, sp, #0x50       
+0x1B5D2F924   sub      sp, sp, #0x50        
+0x1B5D2F928   stur     x4, [x29, #-0x98]    
+0x1B5D2F92C   mov      x28, x3              
+0x1B5D2F930   mov      x19, x2              
+0x1B5D2F934   mov      x21, x1              
+0x1B5D2F938   mov      x20, x0              
+0x1B5D2F93C   mov      x22, x8              
+0x1B5D2F940   mov      w0, #0xff            
+0x1B5D2F944   mov      x1, x2               
+0x1B5D2F948   mov      x2, x3               
+0x1B5D2F94C   bl       _$s7SwiftUI14ResolvedPickerVMa 
+0x1B5D2F950   mov      x23, x0              
+0x1B5D2F954   mov      w0, #0xff            
+0x1B5D2F958   bl       _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA04MenueF0VGAA06PickerE6WriterVyAA07PalettejE0VGAA13EmptyModifierVGMa 
+0x1B5D2F95C   mov      x2, x0               
+0x1B5D2F960   mov      w0, #0xff            
+0x1B5D2F964   mov      x1, x23              
+0x1B5D2F968   bl       _$s7SwiftUI15ModifiedContentVMa 
+0x1B5D2F96C   mov      x26, x0              
+0x1B5D2F970   adrp     x1, 216487           ; 0x1eaad6000
+0x1B5D2F974   add      x1, x1, #0xd18       ; _$s7SwiftUI17PickerStyleWriterVyAA017ResolvedSegmentedcD033_5BC41B951DD0F9DF4651D9166E291732LLVGML
+0x1B5D2F978   adrp     x2, 247115           ; 0x1f227a000
+0x1B5D2F97C   add      x2, x2, #0xb10       
+0x1B5D2F980   adrp     x3, 247115           ; 0x1f227a000
+0x1B5D2F984   add      x3, x3, #0xb20       ; _$s7SwiftUI28ResolvedSegmentedPickerStyle33_5BC41B951DD0F9DF4651D9166E291732LLVAA0eF0AAWP
+0x1B5D2F988   mov      w0, #0xff            
+0x1B5D2F98C   bl       _$s7SwiftUI17PickerStyleWriterVyAA018InlineAccessoryBarcD0VGMaTm 
+0x1B5D2F990   mov      x2, x0               
+0x1B5D2F994   mov      w0, #0xff            
+0x1B5D2F998   mov      x1, x26              
+0x1B5D2F99C   bl       _$s7SwiftUI15ModifiedContentVMa 
+0x1B5D2F9A0   mov      x23, x0              
+0x1B5D2F9A4   mov      x0, #0x0             
+0x1B5D2F9A8   mov      x1, x23              
+0x1B5D2F9AC   bl       _$s7SwiftUI11_GraphValueVMa 
+0x1B5D2F9B0   mov      x24, x0              
+0x1B5D2F9B4   mov      x9, x0               
+0x1B5D2F9B8   ldr      x8, [x9, #-0x8]!     
+0x1B5D2F9BC   mov      x16, x8              
+0x1B5D2F9C0   mov      x17, x9              
+0x1B5D2F9C4   movk     x17, #0x2e3f, lsl #48 
+0x1B5D2F9C8   autda    x16, x17             
+0x1B5D2F9CC   mov      x17, x16             
+0x1B5D2F9D0   xpacd    x17                  
+0x1B5D2F9D4   cmp      x16, x17             
+0x1B5D2F9D8   b.eq     0x1b5d2f9e0          
+0x1B5D2F9DC   brk      #0xc472              
+0x1B5D2F9E0   mov      x25, x16             
+0x1B5D2F9E4   mov      x16, x8              
+0x1B5D2F9E8   mov      x17, x9              
+0x1B5D2F9EC   movk     x17, #0x2e3f, lsl #48 
+0x1B5D2F9F0   autda    x16, x17             
+0x1B5D2F9F4   ldr      x9, [x16, #0x40]     
+0x1B5D2F9F8   add      x8, x9, #0xf         
+0x1B5D2F9FC   and      x8, x8, #0xfffffffffffffff0 
+0x1B5D2FA00   adrp     x17, 229278          ; 0x1edccd000
+0x1B5D2FA04   add      x17, x17, #0x500     
+0x1B5D2FA08   ldr      x16, [x17]           
+0x1B5D2FA0C   blraa    x16, x17             
+0x1B5D2FA10   mov      x9, sp               
+0x1B5D2FA14   sub      x27, x9, x8          
+0x1B5D2FA18   mov      sp, x27              
+0x1B5D2FA1C   adrp     x8, 247115           ; 0x1f227a000
+0x1B5D2FA20   add      x8, x8, #0xaf0       ; _$s7SwiftUI20SegmentedPickerStyleVN
+0x1B5D2FA24   stp      x8, x19, [x29, #-0x70] 
+0x1B5D2FA28   adrp     x8, 247115           ; 0x1f227a000
+0x1B5D2FA2C   add      x8, x8, #0xa70       ; _$s7SwiftUI20SegmentedPickerStyleVAA0dE0AAWP
+0x1B5D2FA30   stp      x8, x28, [x29, #-0x60] 
+0x1B5D2FA34   sub      x1, x29, #0x70       
+0x1B5D2FA38   mov      w0, #0xff            
+0x1B5D2FA3C   bl       _$s7SwiftUI12_PickerValueVMa 

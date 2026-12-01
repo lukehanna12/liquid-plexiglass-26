@@ -14,13 +14,14 @@ try{
   const {makeSource}=await import("/demo/air-fixtures.mjs");
   const source={source:makeSource(),sourceRect:[-16,-16,320,160]},g=await createControlSolidEvaluator(),adapter=g.adapter;g.dispose();
   let max=0,frames=0,channels=0;
-  for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown"])for(let i=0;i<3;i++){
+  for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"])for(let i=0;i<3;i++){
    let s=state(kind,{scheme,style:kind==="button"?["regular","clear","prominent"][i]:"regular"}),time=0;
    if(kind==="button"&&i>0)s=advance(s,"down",0);
-   if(kind==="segmented"){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
+   if(["segmented","glass-segmented","toolbar-segmented"].includes(kind)){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
    if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
    if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
-   const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
+ if(kind.includes("toggle")){s=advance(s,"down",0,{position:0,thumb:true});if(i===2)s=advance(s,"up",.24,{position:0,inside:true});time=[.10,.24,.38][i];}
+   const l=layout(s,{rect:[0,0,kind==="slider"?240:kind==="glass-segmented"?169.5:kind==="toolbar-segmented"?184.5:kind.includes("toggle")?54:94,kind==="slider"?16:kind==="toolbar-segmented"?36:24],time});
    const v={width:4,height:3,origin:kind==="dropdown"?[42.125,62.125]:kind==="slider"?[l.regions.thumb[0]-3.125,15.125]:[2.125,5.125],samples:2};
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,i,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;

@@ -1,0 +1,267 @@
+0x1B660B294   pacibsp                       
+0x1B660B298   stp      x24, x23, [sp, #-0x40]! 
+0x1B660B29C   stp      x22, x21, [sp, #0x10] 
+0x1B660B2A0   stp      x20, x19, [sp, #0x20] 
+0x1B660B2A4   stp      x29, x30, [sp, #0x30] 
+0x1B660B2A8   add      x29, sp, #0x30       
+0x1B660B2AC   mov      x19, x0              
+0x1B660B2B0   mov      x21, x8              
+0x1B660B2B4   mov      x0, #0x0             
+0x1B660B2B8   bl       _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA011GroupedFormfY0VGAA32_EnvironmentKeyTransformMo 
+0x1B660B2BC   mov      x22, x0              
+0x1B660B2C0   mov      x8, x0               
+0x1B660B2C4   ldr      x16, [x8, #-0x8]!    
+0x1B660B2C8   mov      x17, x8              
+0x1B660B2CC   movk     x17, #0x2e3f, lsl #48 
+0x1B660B2D0   autda    x16, x17             
+0x1B660B2D4   ldr      x8, [x16, #0x40]     
+0x1B660B2D8   mov      x9, x8               
+0x1B660B2DC   adrp     x17, 227010          ; 0x1edccd000
+0x1B660B2E0   add      x17, x17, #0x500     
+0x1B660B2E4   ldr      x16, [x17]           
+0x1B660B2E8   blraa    x16, x17             
+0x1B660B2EC   mov      x9, sp               
+0x1B660B2F0   add      x8, x8, #0xf         
+0x1B660B2F4   and      x8, x8, #0xfffffffffffffff0 
+0x1B660B2F8   sub      x23, x9, x8          
+0x1B660B2FC   mov      sp, x23              
+0x1B660B300   ldrsw    x24, [x0, #0x28]     
+0x1B660B304   mov      x8, x23              
+0x1B660B308   mov      x0, x19              
+0x1B660B30C   mov      x1, x20              
+0x1B660B310   bl       _$s7SwiftUI17SwitchToggleStyleV8makeBody13configurationQrAA0dE13ConfigurationV_tFAA4ViewPAAE11layoutValue3key5valueQrqd__m_0L0Qyd__tAA06LayoutL3KeyRd__lFQOyAA15ModifiedContentVyAiAE9fixedSizeQryFQOyAA0C033_1246D37251EA3A918B392E2B95F8B7EFLLV_Qo_AA8Sta 
+0x1B660B314   mov      w8, #0x2             
+0x1B660B318   strb     w8, [x23, x24]       
+0x1B660B31C   bl       _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA011GroupedFormfY0VGAA32_EnvironmentKeyTransformMo 
+0x1B660B320   mov      x19, x0              
+0x1B660B324   bl       _$s7SwiftUI35AccessibilityCombinedLabeledContentVAcA13ViewInputFlagAAWl 
+0x1B660B328   mov      x4, x0               
+0x1B660B32C   adrp     x0, 244831           ; 0x1f226a000
+0x1B660B330   add      x0, x0, #0x7f0       ; _$s7SwiftUI35AccessibilityCombinedLabeledContentVN
+0x1B660B334   mov      x8, x21              
+0x1B660B338   mov      x1, x22              
+0x1B660B33C   mov      x2, x0               
+0x1B660B340   mov      x3, x19              
+0x1B660B344   mov      x20, x23             
+0x1B660B348   bl       _$s7SwiftUI4ViewPAAE5inputyQrqd__mAA0C9InputFlagRd__lF 
+0x1B660B34C   adrp     x16, 0               ; 0x1b660b000
+0x1B660B350   add      x16, x16, #0x380     ; _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA
+0x1B660B354   mov      x17, #0x49ac         
+0x1B660B358   pacia    x16, x17             
+0x1B660B35C   mov      x1, x16              
+0x1B660B360   mov      x0, x23              
+0x1B660B364   bl       _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA011GroupedFormfY0VGAA32_EnvironmentKeyTransformMo 
+0x1B660B368   sub      sp, x29, #0x30       
+0x1B660B36C   ldp      x29, x30, [sp, #0x30] 
+0x1B660B370   ldp      x20, x19, [sp, #0x20] 
+0x1B660B374   ldp      x22, x21, [sp, #0x10] 
+0x1B660B378   ldp      x24, x23, [sp], #0x40 
+0x1B660B37C   retab                         
+0x1B660B380   pacibsp                       
+0x1B660B384   stp      x20, x19, [sp, #-0x20]! 
+0x1B660B388   stp      x29, x30, [sp, #0x10] 
+0x1B660B38C   add      x29, sp, #0x10       
+0x1B660B390   mov      x19, x0              
+0x1B660B394   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B398   ldr      x0, [x8, #0xe70]     ; _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA
+0x1B660B39C   cbz      x0, 0x1b660b3a8      
+0x1B660B3A0   mov      x1, #0x0             
+0x1B660B3A4   b        0x1b660b3d4          
+0x1B660B3A8   mov      w0, #0xff            
+0x1B660B3AC   bl       _$s7SwiftUI15ModifiedContentVyACyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformModifierVyAA07ControlP0OSgGAA13EmptyModifierVGGAA2 
+0x1B660B3B0   mov      x2, x0               
+0x1B660B3B4   adrp     x1, 244795           ; 0x1f2246000
+0x1B660B3B8   add      x1, x1, #0x28        ; _$s7SwiftUI24ToggleStyleConfigurationV5LabelVN
+0x1B660B3BC   mov      x0, x19              
+0x1B660B3C0   bl       _$s7SwiftUI14LabeledContentVMa 
+0x1B660B3C4   cbnz     x1, 0x1b660b3d4      
+0x1B660B3C8   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B3CC   add      x8, x8, #0xe70       ; _$s7SwiftUI14LabeledContentVyAA24ToggleStyleConfigurationV5LabelVAA08ModifiedD0VyAIyAIyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA0F23ContextAcceptsPredicateVyAA01
+0x1B660B3D0   stlr     x0, [x8]             
+0x1B660B3D4   ldp      x29, x30, [sp, #0x10] 
+0x1B660B3D8   ldp      x20, x19, [sp], #0x20 
+0x1B660B3DC   retab                         
+0x1B660B3E0   pacibsp                       
+0x1B660B3E4   stp      x20, x19, [sp, #-0x20]! 
+0x1B660B3E8   stp      x29, x30, [sp, #0x10] 
+0x1B660B3EC   add      x29, sp, #0x10       
+0x1B660B3F0   mov      x19, x0              
+0x1B660B3F4   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B3F8   ldr      x0, [x8, #0xa50]     ; _$s7SwiftUI15ModifiedContentVyACyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformM
+0x1B660B3FC   cbz      x0, 0x1b660b408      
+0x1B660B400   mov      x1, #0x0             
+0x1B660B404   b        0x1b660b43c          
+0x1B660B408   mov      w0, #0xff            
+0x1B660B40C   bl       _$s7SwiftUI15ModifiedContentVyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformModifierVyAA07ControlP0OSgGAA13EmptyModifierVGGMa 
+0x1B660B410   mov      x20, x0              
+0x1B660B414   mov      w0, #0xff            
+0x1B660B418   bl       _$s7SwiftUI21_TraitWritingModifierVyAA07_LayoutC0VyAA22TopAlignedFormValueKeyVGGMa 
+0x1B660B41C   mov      x2, x0               
+0x1B660B420   mov      x0, x19              
+0x1B660B424   mov      x1, x20              
+0x1B660B428   bl       _$s7SwiftUI15ModifiedContentVMa 
+0x1B660B42C   cbnz     x1, 0x1b660b43c      
+0x1B660B430   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B434   add      x8, x8, #0xa50       ; _$s7SwiftUI15ModifiedContentVyACyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformMod
+0x1B660B438   stlr     x0, [x8]             
+0x1B660B43C   ldp      x29, x30, [sp, #0x10] 
+0x1B660B440   ldp      x20, x19, [sp], #0x20 
+0x1B660B444   retab                         
+0x1B660B448   pacibsp                       
+0x1B660B44C   stp      x20, x19, [sp, #-0x20]! 
+0x1B660B450   stp      x29, x30, [sp, #0x10] 
+0x1B660B454   add      x29, sp, #0x10       
+0x1B660B458   mov      x19, x0              
+0x1B660B45C   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B460   ldr      x0, [x8, #0xa88]     ; _$s7SwiftUI15ModifiedContentVyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformModi
+0x1B660B464   cbz      x0, 0x1b660b470      
+0x1B660B468   mov      x1, #0x0             
+0x1B660B46C   b        0x1b660b4c8          
+0x1B660B470   adrp     x1, 222324           ; 0x1eca7f000
+0x1B660B474   add      x1, x1, #0xb20       ; _$s7SwiftUI15ModifiedContentVyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGML
+0x1B660B478   adrp     x2, 193180           ; 0x1e58a7000
+0x1B660B47C   ldr      x2, [x2, #0x458]     
+0x1B660B480   adrp     x16, 193180          ; 0x1e58a7000
+0x1B660B484   ldr      x16, [x16]           
+0x1B660B488   mov      x17, #0x4346         
+0x1B660B48C   pacia    x16, x17             
+0x1B660B490   mov      x3, x16              
+0x1B660B494   mov      w0, #0xff            
+0x1B660B498   bl       _$s7SwiftUI15ModifiedContentVyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGMaTm 
+0x1B660B49C   mov      x20, x0              
+0x1B660B4A0   mov      w0, #0xff            
+0x1B660B4A4   bl       _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormeF0VGAA32_EnvironmentKeyTransformModifierVyAA11ControlSizeOSgGAA05EmptyN0VGMa 
+0x1B660B4A8   mov      x2, x0               
+0x1B660B4AC   mov      x0, x19              
+0x1B660B4B0   mov      x1, x20              
+0x1B660B4B4   bl       _$s7SwiftUI15ModifiedContentVMa 
+0x1B660B4B8   cbnz     x1, 0x1b660b4c8      
+0x1B660B4BC   adrp     x8, 222324           ; 0x1eca7f000
+0x1B660B4C0   add      x8, x8, #0xa88       ; _$s7SwiftUI15ModifiedContentVyACyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVAA16_FixedSizeLayoutVGAA8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormtU0VGAA32_EnvironmentKeyTransformModifi
+0x1B660B4C4   stlr     x0, [x8]             
+0x1B660B4C8   ldp      x29, x30, [sp, #0x10] 
+0x1B660B4CC   ldp      x20, x19, [sp], #0x20 
+0x1B660B4D0   retab                         
+0x1B660B4D4   adrp     x1, 222320           ; 0x1eca7b000
+0x1B660B4D8   add      x1, x1, #0x5a8       ; _$s7SwiftUI6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVMl
+0x1B660B4DC   adrp     x16, 487             ; 0x1b67f2000
+0x1B660B4E0   add      x16, x16, #0xc64     ; _$s7SwiftUI6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVMn
+0x1B660B4E4   mov      x17, #0xae86         
+0x1B660B4E8   pacda    x16, x17             
+0x1B660B4EC   mov      x2, x16              
+0x1B660B4F0   b        _$s7SwiftUI27MapKitDynamicPropertyBufferVMaTm 
+0x1B660B4F4   pacibsp                       
+0x1B660B4F8   stp      x20, x19, [sp, #-0x20]! 
+0x1B660B4FC   stp      x29, x30, [sp, #0x10] 
+0x1B660B500   add      x29, sp, #0x10       
+0x1B660B504   mov      x19, x0              
+0x1B660B508   adrp     x9, 222320           ; 0x1eca7b000
+0x1B660B50C   ldr      x0, [x9, #0x3d8]     ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormeF0VGAA32_EnvironmentKeyTransformModifierVyAA11ControlSizeOSgGAA05EmptyN0VGML
+0x1B660B510   cbz      x0, 0x1b660b51c      
+0x1B660B514   mov      x1, #0x0             
+0x1B660B518   b        0x1b660b588          
+0x1B660B51C   mov      w0, #0xff            
+0x1B660B520   bl       _$s7SwiftUI28StyleContextAcceptsPredicateVyAA011GroupedFormcD0VGMa 
+0x1B660B524   mov      x20, x0              
+0x1B660B528   adrp     x1, 222321           ; 0x1eca7c000
+0x1B660B52C   add      x1, x1, #0x38        ; _$s7SwiftUI32_EnvironmentKeyTransformModifierVyAA11ControlSizeOSgGML
+0x1B660B530   adrp     x16, 0               ; 0x1b660b000
+0x1B660B534   add      x16, x16, #0x594     ; _$s7SwiftUI11ControlSizeOSgMa
+0x1B660B538   mov      x17, #0xb9c6         
+0x1B660B53C   pacia    x16, x17             
+0x1B660B540   mov      x2, x16              
+0x1B660B544   adrp     x16, 193182          ; 0x1e58a9000
+0x1B660B548   ldr      x16, [x16, #0xab0]   
+0x1B660B54C   mov      x17, #0xd41f         
+0x1B660B550   pacia    x16, x17             
+0x1B660B554   mov      x3, x16              
+0x1B660B558   mov      w0, #0xff            
+0x1B660B55C   bl       _$s7SwiftUI11EnvironmentV7ContentOyAA11ControlSizeO_GMaTm 
+0x1B660B560   mov      x2, x0               
+0x1B660B564   adrp     x3, 193179           ; 0x1e58a6000
+0x1B660B568   ldr      x3, [x3, #0x688]     
+0x1B660B56C   mov      x0, x19              
+0x1B660B570   mov      x1, x20              
+0x1B660B574   bl       _$s7SwiftUI8StaticIfVMa 
+0x1B660B578   cbnz     x1, 0x1b660b588      
+0x1B660B57C   adrp     x8, 222320           ; 0x1eca7b000
+0x1B660B580   add      x8, x8, #0x3d8       ; _$s7SwiftUI8StaticIfVyAA28StyleContextAcceptsPredicateVyAA011GroupedFormeF0VGAA32_EnvironmentKeyTransformModifierVyAA11ControlSizeOSgGAA05EmptyN0VGML
+0x1B660B584   stlr     x0, [x8]             
+0x1B660B588   ldp      x29, x30, [sp, #0x10] 
+0x1B660B58C   ldp      x20, x19, [sp], #0x20 
+0x1B660B590   retab                         
+0x1B660B594   adrp     x1, 222344           ; 0x1eca93000
+0x1B660B598   add      x1, x1, #0x460       ; _$s7SwiftUI11ControlSizeOSgML
+0x1B660B59C   adrp     x16, 193178          ; 0x1e58a5000
+0x1B660B5A0   ldr      x16, [x16, #0xee0]   
+0x1B660B5A4   mov      x17, #0xb9c6         
+0x1B660B5A8   pacia    x16, x17             
+0x1B660B5AC   mov      x2, x16              
+0x1B660B5B0   adrp     x16, 193277          ; 0x1e5908000
+0x1B660B5B4   ldr      x16, [x16, #0xb40]   
+0x1B660B5B8   mov      x17, #0xd41f         
+0x1B660B5BC   pacia    x16, x17             
+0x1B660B5C0   mov      x3, x16              
+0x1B660B5C4   b        _$s7SwiftUI11EnvironmentV7ContentOyAA11ControlSizeO_GMaTm 
+0x1B660B5C8   pacibsp                       
+0x1B660B5CC   stp      x20, x19, [sp, #-0x20]! 
+0x1B660B5D0   stp      x29, x30, [sp, #0x10] 
+0x1B660B5D4   add      x29, sp, #0x10       
+0x1B660B5D8   mov      x19, x0              
+0x1B660B5DC   adrp     x8, 222323           ; 0x1eca7e000
+0x1B660B5E0   ldr      x0, [x8, #0x78]      ; _$s7SwiftUI21_TraitWritingModifierVyAA07_LayoutC0VyAA22TopAlignedFormValueKeyVGGML
+0x1B660B5E4   cbz      x0, 0x1b660b5f0      
+0x1B660B5E8   mov      x1, #0x0             
+0x1B660B5EC   b        0x1b660b650          
+0x1B660B5F0   mov      w0, #0xff            
+0x1B660B5F4   bl       _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGMa 
+0x1B660B5F8   mov      x20, x0              
+0x1B660B5FC   adrp     x0, 222325           ; 0x1eca80000
+0x1B660B600   add      x0, x0, #0x2f0       ; _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGACyxGAA05_ViewdI0AAWL
+0x1B660B604   adrp     x16, 0               ; 0x1b660b000
+0x1B660B608   add      x16, x16, #0x65c     ; _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGMa
+0x1B660B60C   mov      x17, #0x605d         
+0x1B660B610   pacia    x16, x17             
+0x1B660B614   mov      x1, x16              
+0x1B660B618   adrp     x16, 193179          ; 0x1e58a6000
+0x1B660B61C   ldr      x16, [x16, #0x5e8]   
+0x1B660B620   mov      x17, #0xc6eb         
+0x1B660B624   pacda    x16, x17             
+0x1B660B628   mov      x2, x16              
+0x1B660B62C   bl       _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGACyxGAA05_ViewdI0AAWlTm 
+0x1B660B630   mov      x2, x0               
+0x1B660B634   mov      x0, x19              
+0x1B660B638   mov      x1, x20              
+0x1B660B63C   bl       _$s7SwiftUI21_TraitWritingModifierVMa 
+0x1B660B640   cbnz     x1, 0x1b660b650      
+0x1B660B644   adrp     x8, 222323           ; 0x1eca7e000
+0x1B660B648   add      x8, x8, #0x78        ; _$s7SwiftUI21_TraitWritingModifierVyAA07_LayoutC0VyAA22TopAlignedFormValueKeyVGGML
+0x1B660B64C   stlr     x0, [x8]             
+0x1B660B650   ldp      x29, x30, [sp, #0x10] 
+0x1B660B654   ldp      x20, x19, [sp], #0x20 
+0x1B660B658   retab                         
+0x1B660B65C   mov      x8, x0               
+0x1B660B660   adrp     x9, 222325           ; 0x1eca80000
+0x1B660B664   ldr      x0, [x9, #0x2e8]     ; _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGML
+0x1B660B668   cbz      x0, 0x1b660b674      
+0x1B660B66C   mov      x1, #0x0             
+0x1B660B670   ret                           
+0x1B660B674   pacibsp                       
+0x1B660B678   stp      x29, x30, [sp, #-0x10]! 
+0x1B660B67C   mov      x29, sp              
+0x1B660B680   adrp     x1, 244888           ; 0x1f22a3000
+0x1B660B684   add      x1, x1, #0xf48       ; _$s7SwiftUI22TopAlignedFormValueKeyVN
+0x1B660B688   adrp     x2, 222322           ; 0x1eca7d000
+0x1B660B68C   add      x2, x2, #0xc08       ; _$s7SwiftUI22TopAlignedFormValueKeyVAA06LayoutfG0AAWP
+0x1B660B690   mov      x0, x8               
+0x1B660B694   bl       _$s7SwiftUI12_LayoutTraitVMa 
+0x1B660B698   cbnz     x1, 0x1b660b6a8      
+0x1B660B69C   adrp     x8, 222325           ; 0x1eca80000
+0x1B660B6A0   add      x8, x8, #0x2e8       ; _$s7SwiftUI12_LayoutTraitVyAA22TopAlignedFormValueKeyVGML
+0x1B660B6A4   stlr     x0, [x8]             
+0x1B660B6A8   ldp      x29, x30, [sp], #0x10 
+0x1B660B6AC   autibsp                       
+0x1B660B6B0   ret                           
+0x1B660B6B4   pacibsp                       
+0x1B660B6B8   stp      x28, x27, [sp, #-0x60]! 
+0x1B660B6BC   stp      x26, x25, [sp, #0x10] 

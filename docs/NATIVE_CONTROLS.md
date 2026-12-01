@@ -79,3 +79,48 @@ The public native_controls module provides State, Kind, Style, Event, Input, Key
 ## Reproduction and regression gates
 
 Evidence is under evidence/qualification/native-controls. The probes attach only to owned test application processes. Native capture data, aggregate timing fits and limitations are retained outside the runtime packages; only compact runtime evidence operands are shipped. The native-controls tests, Rust/JS parity and Apple M2 and hosted WebGPU parity scripts qualify the portable implementation. These compare independent implementations, not native framebuffer equality or unrestricted control timing.
+
+## Glass-effect segmented controls and switch toggles
+
+The ordinary AppKit segmented control is intentionally distinct from the native
+toolbar glass platter. Use `toolbar-segmented` (Rust `Kind::ToolbarSegmented`)
+for the native macOS toolbar appearance, or `glass-segmented`
+(`Kind::GlassSegmented`) for the observed SwiftUI content Picker with an
+explicit interactive regular glassEffect. Both retain selection, pressed
+highlight, drag across items, cancellation and commit-on-release semantics.
+The toolbar witness is 184.5 x 36 points with 61.5-point nominal segments,
+28-point selection pills, 14-point radii, outer 4-point insets, and
+1- and 2-point interior insets. The glass platter stays present during
+interaction; the native selected and pressed pills update discretely.
+No separate sliding glass selection indicator was observed in these macOS
+routes. The SwiftUI toolbar route and ordinary content route are not interchangeable.
+
+Use `toggle` for the native switch's glass-lift behavior and `glass-toggle`
+for that switch with an explicit interactive glassEffect behind it.
+The normal switch has a 54 x 24 point track, a 32 x 20 point resting thumb,
+18-point center travel, and a 50 x 31 point held refractive thumb. The
+native lift graph has inner refraction amount -15.5 and height 5.58 at
+full lift; its foreground aberration is size-dependent. Press/hold, drag
+preview, release, cancellation, keyboard and reduced motion are represented
+in the control reducer. The observed release includes a small geometry
+undershoot, represented by continuous bounded Hermite interpolation.
+The actual native toggle value remains unchanged during drag until release.
+
+All geometry, animation time and optics are evaluated in logical coordinates;
+no control raster is scaled or reused. The extra backdrop optical layer
+is composed before the existing solids and held thumb. The default optical
+operands are graph-derived projections, not joined native encoder bindings.
+Caller-provided bindings may replace the WebGPU wrapper and thumb separately.
+The captured wrapped-control baseline vibrant matrix words are exposed through
+`nativeControlMatrix` and Rust `wrapped_control_matrix`; private masks remain
+host-owned. The native switch also has a first displacement-map input amount
+7.75 at full lift, retained in the trace but not reconstructed as an exact
+private sampling field. Nested glass source sampling uses the host source,
+not an exact reproduction of the native composed track backdrop.
+
+Bounds: adaptive face selection, private SDF and vibrancy masks, actual
+encoder operands, exact animation spring and event-dispatch scheduling,
+interrupted/keyboard/RTL/disabled policies, general control sizes,
+wrapped inner neutral layer projection, switch resting shadow approximation,
+and nested compositor source selection are not certified native-equivalent.
+Do not interpret independent Rust/WebGPU parity as native framebuffer parity.

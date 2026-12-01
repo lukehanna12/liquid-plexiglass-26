@@ -4,13 +4,14 @@ import {mkdir,writeFile} from "node:fs/promises";
 import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlHitTest as hit,nativeControlTiming as timing,renderNativeControlFrame} from "../web/index.mjs";
 const expected=[],source={source:new AirMipSource([{width:1,height:1,values:[.3,.4,.5,1]}]),sourceRect:[-16,-16,320,160]};
 for(const m of ["sliderTap","menuCancel","menuChoose"])for(const t of [0,.015,.047,.095,.145,.21,.26,.35,.4])expected.push(["T",timing(m,t)]);
-for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown"])for(let i=0;i<3;i++){
+for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"])for(let i=0;i<3;i++){
  let s=state(kind,{scheme,style:kind==="button"?["regular","clear","prominent"][i]:"regular"}),time=0;
  if(kind==="button"){if(i>0)s=advance(s,"down",0);}
- if(kind==="segmented"){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
+ if(["segmented","glass-segmented","toolbar-segmented"].includes(kind)){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
  if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
  if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
- const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
+ if(kind.includes("toggle")){s=advance(s,"down",0,{position:0,thumb:true});if(i===2)s=advance(s,"up",.24,{position:0,inside:true});time=[.10,.24,.38][i];}
+ const l=layout(s,{rect:[0,0,kind==="slider"?240:kind==="glass-segmented"?169.5:kind==="toolbar-segmented"?184.5:kind.includes("toggle")?54:94,kind==="slider"?16:kind==="toolbar-segmented"?36:24],time});
  const origins=[[2.125,5.125],[42.125,48.125]];if(l.regions.thumb){const t=l.regions.thumb;origins.push([t[0]+5.125,5.125],[t[0]-3.125,16.125]);}if(kind==="dropdown")origins.push([42.125,62.125]);
  for(const origin of origins)expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
 }

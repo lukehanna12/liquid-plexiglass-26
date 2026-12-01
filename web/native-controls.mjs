@@ -17,7 +17,8 @@ const vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
 const rect=r=>vec(r,4)&&r[2]>0&&r[3]>0&&Number.isFinite(r[0]+r[2])&&Number.isFinite(r[1]+r[3]);
 const integer=(x,n)=>Number.isSafeInteger(x)&&x>=0&&x<n;
 const freeze=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
-const kinds=["button","segmented","slider","dropdown"],styles=["regular","clear","prominent"];
+const kinds=["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"],styles=["regular","clear","prominent"];
+const isSegment=k=>k==="segmented"||k==="glass-segmented"||k==="toolbar-segmented",isToggle=k=>k==="toggle"||k==="glass-toggle",hasWrapper=k=>k==="glass-segmented"||k==="glass-toggle"||k==="toolbar-segmented";
 const events=["down","move","up","cancel","open","choose","dismiss","key","set","enable","focus","tick"];
 const keys=["left","right","up","down","home","end","enter","space","escape"];
 const accentDefault=Object.freeze([0,0.4784314036369324,1,1]);
@@ -26,14 +27,14 @@ const neutral=(scheme,a)=>scheme==="dark"?[1,1,1,a]:[0,0,0,a];
 
 // Monotone cubic Hermite reconstruction of independently sampled timing knots.
 // Shape-preserving harmonic slopes, zero velocity at endpoints. Not a native spring law.
-export function nativeControlTiming(kind,elapsed){return controlCurve(CONTROL_EVIDENCE.curves[kind],elapsed);}
-function controlCurve(a,elapsed){
+export function nativeControlTiming(kind,elapsed){return controlCurve(kind==="toggleSet"?togglePosition:CONTROL_EVIDENCE.curves[kind],elapsed);}
+function controlCurve(a,elapsed,overshoot=false){
  if(!a||!Number.isFinite(elapsed)||elapsed<0)throw RangeError("Invalid control timing");
  if(elapsed>=a.at(-1)[0])return a.at(-1)[1];
  const d=i=>(a[i+1][1]-a[i][1])/(a[i+1][0]-a[i][0]);
  const slope=i=>{if(i===0||i===a.length-1)return 0;const x=d(i-1),y=d(i);return x*y<=0?0:2*x*y/(x+y);};
  const i=a.findIndex((p,i)=>i<a.length-1&&elapsed<a[i+1][0]),[t,y]=a[i],[u,z]=a[i+1],h=u-t,x=(elapsed-t)/h;
- return clamp((2*x*x*x-3*x*x+1)*y+(x*x*x-2*x*x+x)*h*slope(i)+(-2*x*x*x+3*x*x)*z+(x*x*x-x*x)*h*slope(i+1));
+ const v=(2*x*x*x-3*x*x+1)*y+(x*x*x-2*x*x+x)*h*slope(i)+(-2*x*x*x+3*x*x)*z+(x*x*x-x*x)*h*slope(i+1);return overshoot?v:clamp(v);
 }
 // SwiftUI-hosted AppKit slider: continuous outer thumb geometry observed on
 // the dark host. Quantized inner layers and run-loop scheduling are not copied.
@@ -42,23 +43,32 @@ const thumbShape=[[0,0],[.016,0],[.033,.061239879162758],[.050,.218833912290748]
 const thumbPressShape=[[0,0],[.025,0],[.043,.061239879162758],[.060,.218833912290748],[.076,.4044587132466],[.093,.5794323997237],[.110,.7252892518951],[.126,.8369595485033],[.144,.915887529928],[.160,.9675],[.175,1]];
 const thumbLift=[[0,0],[0.016,0],[0.033,0.02],[0.05,0.13],[0.067,0.3],[0.083,0.52],[0.1,0.67],[0.12,0.85],[0.145,0.93],[0.175,0.99],[0.205,1]];
 const thumbUnlift=[[0,0],[0.01,0.03],[0.033,0.04],[0.05,0.35],[0.067,0.53],[0.083,0.68],[0.1,0.81],[0.12,0.92],[0.145,0.96],[0.175,1]];
-const thumbActive=s=>s.kind==="slider"&&s.tracking&&s.pressed;
-const thumbProgress=(s,time)=>{const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(thumbActive(s)?thumbPressShape:thumbShape,time-s.thumbStart);return s.thumbFrom.map(v=>v+(target-v)*w);};
-const thumbMaterial=(s,time)=>{const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(active?thumbLift:thumbUnlift,time-s.thumbStart);return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
+// Native switch geometry and opacity were observed independently of slider lift.
+const toggleGrow=[[0,0],[0.035,0],[0.06,0.035],[0.1,0.18],[0.14,0.5],[0.19,0.87],[0.24,1]];
+const toggleShrink=[[0,0],[0.04,0],[0.09,0.12],[0.14,0.4],[0.19,0.68],[0.24,0.88],[0.3,1.01],[0.36,1.04],[0.42,1.035],[0.5,1.015],[0.65,1]];
+const toggleLift=[[0,0],[0.035,0],[0.06,0.035],[0.1,0.18],[0.14,0.5],[0.19,0.87],[0.24,1]];
+const toggleUnlift=[[0,0],[0.04,0.01],[0.09,0.2],[0.14,0.5],[0.19,0.76],[0.24,0.93],[0.3,1]];
+const togglePosition=[[0,0],[0.04,0],[0.09,0.12],[0.14,0.4],[0.19,0.68],[0.24,0.88],[0.3,1]];
+const thumbActive=s=>(s.kind==="slider"&&s.tracking&&s.pressed)||(isToggle(s.kind)&&s.tracking);
+const thumbProgress=(s,time)=>{const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(thumbActive(s)?toggleGrow:toggleShrink):(thumbActive(s)?thumbPressShape:thumbShape),time-s.thumbStart,isToggle(s.kind));return s.thumbFrom.map(v=>v+(target-v)*w);};
+const thumbMaterial=(s,time)=>{const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(active?toggleLift:toggleUnlift):(active?thumbLift:thumbUnlift),time-s.thumbStart);return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
 const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
 function checkState(s){
- if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(unit)||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
- if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
+ if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||(s.dragPosition!==null&&!unit(s.dragPosition))||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(v=>isToggle(s.kind)?v>=-.1&&v<=1.1:unit(v))||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","toggleSet","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
+ if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion==="toggleSet"&&!isToggle(s.kind)||isToggle(s.kind)&&s.value!==0&&s.value!==1||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
  return s;
 }
-export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=.25,steps=0,enabled=true,reduceMotion=false,rtl=false,disabledItems=[],time=0}={}){
- const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,thumbFrom:[0,0],thumbMaterialFrom:0,thumbStart:time,activate:false,changed:false};
+export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=undefined,steps=0,enabled=true,reduceMotion=false,rtl=false,disabledItems=[],time=0}={}){
+ value=value??(isToggle(kind)?0:.25);if(isToggle(kind)){if(!unit(value))throw RangeError("Invalid toggle value");value=Number(value>=.5);}
+ const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,dragPosition:null,thumbFrom:[0,0],thumbMaterialFrom:0,thumbStart:time,activate:false,changed:false};
  checkState(s);s.value=s.from=s.target=snap(value,steps);return freeze(s);
 }
 export function nativeControlPose(s,time=s.time){
  checkState(s);if(!Number.isFinite(time)||time<s.time)throw RangeError("Control clock must be monotonic");
  let value=s.value,opacity=s.phase==="open"?1:0,visible=s.phase==="open";
  if(s.motion==="sliderTap")value=s.from+(s.target-s.from)*(s.reduceMotion?1:nativeControlTiming("sliderTap",time-s.start));
+ if(s.motion==="toggleSet")value=s.from+(s.target-s.from)*(s.reduceMotion?1:controlCurve(togglePosition,time-s.start));
+ if(isToggle(s.kind)&&s.dragPosition!==null)value=s.dragPosition;
  if(s.phase==="closing"){opacity=s.reduceMotion?0:nativeControlTiming(s.motion,time-s.start);visible=opacity>0;}
  return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused,thumbProgress:thumbProgress(s,time),thumbMaterial:thumbMaterial(s,time)});
 }
@@ -72,30 +82,32 @@ export function advanceNativeControl(previous,event,time,options={}){
  let n={...s,time,activate:false,changed:false};
  const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbMaterialFrom=p.thumbMaterial;n.thumbStart=time;}checkState(n);return freeze(n);};
  const dragValue=v=>v+(n.dragTravel!==null&&travel!==null&&travel>0?n.dragOffset*n.dragTravel/travel:n.dragOffset);
- if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0]))n.motion="none";
+ if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0])||n.motion==="toggleSet"&&(n.reduceMotion||time-n.start>=.30))n.motion="none";
  if(n.phase==="closing"&&!p.visible){if(n.motion==="menuChoose"&&n.highlight!==null){n.changed=n.selected!==n.highlight;n.selected=n.highlight;n.activate=true;}n.phase="idle";n.motion="none";n.highlight=null;}
  const allowed=i=>i!==null&&!n.disabledItems.includes(i);
- const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;if(n.kind==="segmented")n.highlight=null;if(n.phase==="tracking")n.phase="idle";};
+ const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;n.dragPosition=null;if(isSegment(n.kind))n.highlight=null;if(n.phase==="tracking")n.phase="idle";};
  const open=()=>{n.phase="open";n.motion="none";n.highlight=null;stop();};
  const close=(choose=false)=>{stop();n.phase=n.reduceMotion?"idle":"closing";n.motion=n.reduceMotion?"none":choose?"menuChoose":"menuCancel";n.start=time;if(!choose||n.reduceMotion)n.highlight=null;};
  const setSelected=i=>{if(allowed(i)){n.changed=n.selected!==i;n.selected=i;}};
  const setValue=(v,animate)=>{if(!Number.isFinite(v))throw RangeError("Invalid slider value");v=snap(v,n.steps);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=animate&&!n.reduceMotion&&p.value!==v?"sliderTap":"none";};
+ const setToggle=(v)=>{if(!unit(v))throw RangeError("Invalid toggle value");v=Number(v>=.5);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=!n.reduceMotion&&p.value!==v?"toggleSet":"none";n.dragPosition=null;};
  const moveIndex=dir=>{let i=n.kind==="dropdown"?(n.highlight??(dir>0?-1:n.count)):n.selected;for(let j=0;j<n.count;j++){i+=dir;if(!integer(i,n.count))break;if(allowed(i)){if(n.kind==="dropdown")n.highlight=i;else setSelected(i);break;}}};
- if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){stop();if(n.kind==="dropdown"){n.phase="idle";n.motion="none";n.highlight=null;}}return finish();}
- if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
+ if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){if(isToggle(n.kind))setToggle(n.value);stop();if(n.kind==="dropdown"){n.phase="idle";n.motion="none";n.highlight=null;}}return finish();}
+ if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){if(isToggle(n.kind))setToggle(n.value);stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
  if(event==="tick")return finish();
  if(event==="set"){
-  if(n.kind==="slider")setValue(value,animate);else if(n.kind==="segmented"||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
+  if(n.kind==="slider")setValue(value,animate);else if(isToggle(n.kind))setToggle(value);else if(isSegment(n.kind)||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
   else throw RangeError("Button has no set value");
   return finish();
  }
  if(!n.enabled)return finish();
- if(event==="cancel"){stop();if(n.kind==="dropdown"&&n.phase==="open")close();if(n.phase!=="closing")n.highlight=null;return finish();}
+ if(event==="cancel"){if(isToggle(n.kind))setToggle(n.value);stop();if(n.kind==="dropdown"&&n.phase==="open")close();if(n.phase!=="closing")n.highlight=null;return finish();}
  if(event==="key"){
   if(key===null)throw RangeError("Key required");
   if(n.kind==="button"){if(key==="enter"||key==="space")n.activate=true;else if(key==="escape")stop();}
   else if(n.kind==="slider"){const step=n.steps?1/n.steps:.01;if(key==="home")setValue(0,true);else if(key==="end")setValue(1,true);else if(["left","right","up","down"].includes(key))setValue(n.value+step*((key==="right"&&!n.rtl||key==="left"&&n.rtl||key==="up")?1:-1),true);}
-  else if(n.kind==="segmented"){if(key==="left"||key==="right")moveIndex((key==="right")!==n.rtl?1:-1);else if(key==="home"||key==="end"){const a=Array.from({length:n.count},(_,i)=>key==="home"?i:n.count-1-i).find(allowed);if(a!==undefined)setSelected(a);}}
+  else if(isToggle(n.kind)){if(key==="space"||key==="enter"){setToggle(1-n.value);n.activate=true;}else if(key==="escape"){setToggle(n.value);stop();}}
+  else if(isSegment(n.kind)){if(key==="left"||key==="right")moveIndex((key==="right")!==n.rtl?1:-1);else if(key==="home"||key==="end"){const a=Array.from({length:n.count},(_,i)=>key==="home"?i:n.count-1-i).find(allowed);if(a!==undefined)setSelected(a);}}
   else {if(key==="escape"){if(n.phase==="open")close();}else if(key==="enter"||key==="space"){if(n.phase!=="open")open();else if(allowed(n.highlight)){if(n.reduceMotion){setSelected(n.highlight);n.activate=true;}close(true);}}else if(key==="up"||key==="down"){if(n.phase!=="open")open();moveIndex(key==="down"?1:-1);}}
   return finish();
  }
@@ -110,10 +122,14 @@ export function advanceNativeControl(previous,event,time,options={}){
   if(event==="down"){n.tracking=inside;n.pressed=inside;n.phase=inside?"tracking":"idle";}
   else if(event==="move")n.pressed=n.tracking&&inside;
   else if(event==="up"){n.activate=n.tracking&&inside;stop();}
- }else if(n.kind==="segmented"){
+ }else if(isSegment(n.kind)){
   if(event==="down"){n.tracking=inside&&allowed(index);n.pressed=n.tracking;n.phase=n.tracking?"tracking":"idle";n.highlight=n.tracking?index:null;}
   else if(event==="move"&&n.tracking){n.highlight=inside&&allowed(index)?index:null;n.pressed=n.highlight!==null;}
   else if(event==="up"){if(n.tracking&&inside&&allowed(index))setSelected(index);stop();n.highlight=null;}
+ }else if(isToggle(n.kind)){
+  if(event==="down"&&inside){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=false;n.dragOffset=position===null?0:p.value-position;n.dragPosition=null;}
+  else if(event==="move"&&n.tracking&&position!==null){n.dragging=true;n.dragPosition=clamp(position+n.dragOffset);}
+  else if(event==="up"&&n.tracking){const v=n.dragging?(position===null?p.value:clamp(position+n.dragOffset))>=.5?1:0:1-n.value;setToggle(inside?v:n.value);n.activate=inside;stop();}
  }else if(n.kind==="slider"){
   if(event==="down"&&inside&&position!==null){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=thumb;n.dragOffset=thumb?p.value-position:0;n.dragTravel=thumb&&travel!==null&&travel>0?travel:null;if(!thumb)setValue(position,true);}
   else if(event==="move"&&n.tracking&&position!==null){n.dragging=true;setValue(dragValue(position),false);}
@@ -128,7 +144,16 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
  const background=()=>{q("base",r,6*k,neutral(scheme,baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,6*k,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
- if(s.kind==="segmented"){
+ if(s.kind==="toolbar-segmented"){
+  // Witness: 184.5 x 36, three equal nominal segments, 4pt exterior and 1/2pt interior insets.
+  const tk=h/36,sw=w/s.count,jOf=i=>s.rtl?s.count-1-i:i,scale=Math.min(tk,sw/8),z=s.enabled?1:.25;
+  const gray=v=>[v,v,v,1],fill=gray(scheme==="dark"?0.13725489377975464:0.9019607901573181),divider=gray(scheme==="dark"?0.0784313753247261:0.9490196108818054);
+  for(let i=0;i<s.count;i++){const j=jOf(i),a=j===0?0:scale;regions.items.push(f([j*sw+a,0,sw-a,h]));}
+  const pill=i=>{const j=jOf(i),a=(j===0?4:2)*scale,b=(j===s.count-1?4:1)*scale;return f([j*sw+a,4*tk,Math.max(sw-a-b,sw/16),28*tk]);};
+  q("selected",pill(s.selected),14*tk,fill,z);
+  if(s.tracking&&s.highlight!==null)q("press",pill(s.highlight),14*tk,fill,z);
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;q("divider-"+j,f([j*sw,8*tk,scale,20*tk]),scale/2,divider,z);}
+ }else if(isSegment(s.kind)){
   background();const sw=w/s.count;
   for(let i=0;i<s.count;i++){const j=s.rtl?s.count-1-i:i;regions.items.push(f([j*sw,0,sw,h]));}
   const insetRect=i=>{const b=regions.items[i],inset=(s.rtl?s.count-1-i:i)===0?0:Math.min(k,b[2]*.1);return [b[0]+inset,b[1],b[2]-inset,b[3]];};
@@ -136,6 +161,18 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,6*k,c,z);
   if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,6*k,neutral(scheme,overlayAlpha));q("press-2",r,6*k,neutral(scheme,overlayAlpha));}
   for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
+ }else if(isToggle(s.kind)){
+  // Native normal switch: 54x24 track, 32x20 rest, 50x31 lift; fixed 18-point center travel.
+  const tw=Math.min(w,32*k)+18*k*p.thumbProgress[0],th=(20+11*p.thumbProgress[1])*k,ty=y+(h-th)/2;
+  const edge=Math.min(w/2,18*k),v=s.rtl?1-p.value:p.value,cx=x+edge+(w-2*edge)*v;
+  regions.track=r.slice();regions.thumb=[cx-tw/2,ty,tw,th];
+  const z=s.enabled?1:.5;q("toggle-off",r,h/2,neutral(scheme,overlayAlpha),z*(1-p.value));
+  for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("toggle-on-"+i,r,h/2,c,z*p.value);
+  if(p.thumbMaterial>0)q("toggle-press",r,h/2,neutral(scheme,overlayAlpha),z*p.thumbMaterial);
+  const body=scheme==="dark"?.9531050324440002:1,opaque=z*(1-p.thumbMaterial);
+  const l=shellLayer("toggle-thumb-shadow",[cx-tw/2,ty+k,tw,th],Math.min(tw,th)/2,scheme,"solid",[0,0,0,.07773755939056767],opaque);
+  solid.push({...l,shadowSigma:th/10});q("thumb",regions.thumb,th/2,[body,body,body,1],opaque);
+  if(p.thumbMaterial>0)glass.push({id:"toggle-thumb",rect:regions.thumb,radius:Math.min(tw,th)/2,profile:"slider-thumb",pressed:s.pressed,opacity:p.thumbMaterial});
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
   const k=h/16,tw=Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
@@ -163,13 +200,14 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
    if(s.highlight!==null){const b=regions.items[s.highlight];q("menu-highlight",b,7,scheme==="dark"?[.09020001450005832,.413474287014596,.9011678930430325,1]:[.03922000527381897,.5098000168800354,1,1],1);}
   }
  }
- return freeze({kind:s.kind,scheme,rtl:s.rtl,rect:r.slice(),regions,solid,glass,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled):null,pose:p});
+ const backdrop=hasWrapper(s.kind)?{id:"control-wrapper",rect:r.slice(),radius:Math.min(w,h)/2,profile:s.kind==="toolbar-segmented"?"toolbar-wrapper":"control-wrapper",pressed:s.pressed,opacity:1}:null;
+ return freeze({kind:s.kind,scheme,rtl:s.rtl,rect:r.slice(),regions,solid,glass,backdrop,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled):null,pose:p});
 }
 export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
  const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
  const index=layout.regions.items.findIndex(hit),thumb=!!hit(layout.regions.thumb);
- let position=null,travel=null;if(layout.kind==="slider"){const [x,,w]=layout.rect,tw=layout.regions.thumb[2];travel=w-tw;position=travel===0?.5:(point[0]-x-tw/2)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
+ let position=null,travel=null;if(layout.kind==="slider"||isToggle(layout.kind)){const [x,,w,h]=layout.rect,tw=layout.regions.thumb[2],edge=isToggle(layout.kind)?Math.min(w/2,18*h/24):tw/2;travel=w-2*edge;position=travel===0?.5:(point[0]-x-edge)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
  return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup)||thumb,index:index<0?null:index,thumb,position,travel});
 }
 
@@ -226,7 +264,21 @@ export function sliderThumbOptics(scheme,size,sourceRect,edr=1,scale=.25){
  return freeze({uniforms,bleed,foreground,sourceRect:sourceRect.slice(),scope:"Measured native slider lift filter graph; explicit bounded AIR parameter projection",captured:false});
 }
 export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null}={}){
- if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu","slider-thumb"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu","slider-thumb","control-wrapper","toolbar-wrapper"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ if(profile==="toolbar-wrapper"){
+  const b=nativeControlOptics("control-wrapper","dark",{sourceRect,edr,selectedSurfaceScale,size:size??[184.5,36],face:face??{white:Math.fround(.5676470398902893),black:Math.fround(.1),saturation:Math.fround(1.3),fill:[0,0,0,0]}});
+  const uniforms={...b.uniforms,blurWord:observedBlurWord(2/3,1,selectedSurfaceScale??.25)};
+  return freeze({...b,uniforms,scope:"Native toolbar platter graph at 36pt; adaptive face and other sizes are bounded",captured:false});
+ }
+ if(profile==="control-wrapper"){
+  const dark=scheme==="dark";
+  const b=nativeControlOptics("menu",scheme,{sourceRect,edr,selectedSurfaceScale,size:size??[169.5,24]});
+  const f=face??(dark?{white:Math.fround(.9),black:Math.fround(.44375),saturation:1,fill:[0,0,0,Math.fround(.4620535969734192)]}:{white:Math.fround(1.0125),black:Math.fround(.4125),saturation:1,fill:[.46875,.46875,.46875,.46875]});
+  if(!vec(f.fill,4)||!f.fill.every(unit)||f.fill.slice(0,3).some(x=>x>f.fill[3])||!Number.isFinite(f.white)||f.white<0||f.white>1.2||!unit(f.black)||!Number.isFinite(f.saturation)||f.saturation<0||f.saturation>2)throw RangeError("Invalid resolved wrapper face");
+  const uniforms={...b.uniforms,faceRows:rows(f),clampLimit:half(dark?1:1.028672456741333),shadowCoverageScale:1/24,shadowOffset:[0,-8],shadowOpacity:half(dark?.4:.5),shadowFaceOpacity:0,shadowBaseAlpha:dark?Math.fround(.08):Math.fround(.2645454704761505+.08),shadowRows:rows({white:dark?.5:1,black:0,saturation:dark?1:Math.fround(1.8),fill:[0,0,0,dark?0:Math.fround(.2645454704761505)]}),holdingOpacity:1,holdingWhite:half(.97)};
+  validateAirUniforms(uniforms);
+  return freeze({...b,uniforms,scope:"Owned explicit glassEffect wrapper graph; size continuation and backdrop-dependent face projection are bounded",captured:false});
+ }
  if(profile==="slider-thumb"){if(face!==null)throw RangeError("Slider lift face is fixed; supply resolved binding instead");return sliderThumbOptics(scheme,size??[25,20],sourceRect,edr,selectedSurfaceScale??.25);}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme],hex=BUTTON_CAPTURES[profile+"-"+scheme+"-"+pressed];
  if(profile==="menu"){
@@ -261,7 +313,10 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
  return freeze({uniforms,bleed,sourceRect:sourceRect.slice(),scope:"Measured graph, projected unjoined optical operands; explicit resolved binding may replace this",captured:false});
 }
 const sliderMatrixWords={dark:["711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000","86c9a43fe61d37bf2aa993bd000000000000403fd0b359bea7e8483f98dd93bd000000000000403f07ce59becb1037bf26c2b63f000000000000403f0000000000000000000000000000803f00000000"],light:["711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000","b515a33f5c8f42bf76e09cbd000000000000903f545267be31773d3fe3149dbd000000000000903f8b6c67be408242bfb12eb63f000000000000903f0000000000000000000000000000803f00000000"]};
+const wrappedMatrixInputs={"glass-segmented-dark":[{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"b24b4c3fa4f42dbf09528cbd000000003433733f67cd4ebefa1fa43eb17e8cbd000000003433733fcbde4ebe63ec2dbfe3706e3f000000003533733f0000000000000000000000008fc2f53c00000000","inputBackdropAware":true,"inputClamp":null},{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000003333733f00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000003333733f00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000","inputBackdropAware":null,"inputClamp":1}],"glass-segmented-light":[{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7233d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"58044f3f12cd24bf5bed84bd0000000000000000d0ea43be1c6fb63e031a85bd00000000000000b334fc43bed2c424bf785d6f3f00000000000000000000000000000000000000008fc2f53c00000000","inputBackdropAware":true,"inputClamp":null},{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000000803f00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000000803f00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000","inputBackdropAware":null,"inputClamp":1}],"glass-toggle-dark":[{"inputColorMatrix":"0000803f0000000000000000000000000000803f000000000000803f00000000000000000000803f00000000000000000000803f000000000000803f0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"7e8c2940121497bfd781f3bd000000009999193ef38eb3be7bf2e83f211ff4bd000000009999193e2aa9b3bef60697bfaa603840000000009999193e0000000000000000000000000000803f00000000","inputBackdropAware":null,"inputClamp":1}],"glass-toggle-light":[{"inputColorMatrix":"0000803f000000000000000000000000000080bf000000000000803f0000000000000000000080bf00000000000000000000803f00000000000080bf0000000000000000000000000ad7a33d00000000","inputBackdropAware":true,"inputClamp":1},{"inputColorMatrix":"3ee8993fe02d80bf16d9cebd000000006666663f075f98be9b55ff3e840dcfbd000000006666663f226c98be522780bf270fb33f000000006666663f0000000000000000000000000000803f00000000","inputBackdropAware":null,"inputClamp":1}]};
 export function nativeControlMatrix(profile,scheme,index){
+ if(profile==="glass-segmented"||profile==="glass-toggle"){const a=wrappedMatrixInputs[profile+"-"+scheme];if(!a||!integer(index,a.length))throw RangeError("Unknown wrapped control matrix");const x=a[index];return freeze({...matrixInput(x),backdropAware:x.inputBackdropAware});}
+ if(profile==="toggle-thumb")profile="slider-thumb";
  if(profile==="slider-thumb"){const hex=sliderMatrixWords[scheme]?.[index];if(!hex||!Number.isInteger(index))throw RangeError("Unknown slider lift matrix");const m=matrixInput({inputColorMatrix:hex,inputClamp:1});return freeze({...m,backdropAware:null});}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme];if(!p||!integer(index,p.matrices.length))throw RangeError("Unknown control matrix");
  const bytes=Uint8Array.from(p.matrices[index].inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);
@@ -318,15 +373,15 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
  const v=validateViewport(viewport),n=v.width*v.height,count=v.samples*v.samples;
- if(n*count*(layout.solid.length+layout.glass.length+1+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
+ if(n*count*(layout.solid.length+layout.glass.length+1+Number(!!layout.backdrop)+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
- const optical=layout.glass[0];if(optical&&(!rect(optical.rect)||!unit(optical.opacity)||!Number.isFinite(optical.radius)||optical.radius<0||optical.radius>Math.min(optical.rect[2],optical.rect[3])/2))throw RangeError("Invalid control optical layer");
- const src=optical?(source??shellSourceFromScene(scene)):null;
- if(optical&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
+ const optical=layout.glass[0],backdrop=layout.backdrop??null;for(const layer of [optical,backdrop])if(layer&&(!rect(layer.rect)||!unit(layer.opacity)||!Number.isFinite(layer.radius)||layer.radius<0||layer.radius>Math.min(layer.rect[2],layer.rect[3])/2))throw RangeError("Invalid control optical layer");
+ const src=optical||backdrop?(source??shellSourceFromScene(scene)):null;
+ if((optical||backdrop)&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
  let gpu=null,appearance=null,rowGpu=null;
  try{
-  const localScale=Math.max(v.width/v.rate,v.height/v.rate,...layout.solid.flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
+  const localScale=Math.max(v.width/v.rate,v.height/v.rate,...[...layout.solid,...layout.glass,...(backdrop?[backdrop]:[])].flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
   const gpuPrecision=localScale*2**-23*16<=v.pixel/16;
   if(backend==="gpu"&&!gpuPrecision)throw RangeError("Control GPU coordinate precision exhausted");
   if(backend!=="cpu"&&gpuPrecision){
@@ -336,6 +391,12 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
   for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++){
    const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
    let plane=new Float32Array(n*4);
+   if(backdrop){
+    const b=bindings[backdrop.id]??nativeControlOptics(backdrop.profile,layout.scheme,{sourceRect:src.sourceRect,edr:src.edr??1,size:backdrop.rect.slice(2)});
+    const surface=glassEffect({rect:backdrop.rect,shape:"rounded-rectangle",radii:[backdrop.radius,backdrop.radius,backdrop.radius,backdrop.radius],glass:new Glass({scheme:layout.scheme})});
+    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
+    plane=backdrop.opacity===1?f.rgba:f.rgba.map(v=>v*backdrop.opacity);
+   }
    const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
    // The dropdown trigger is below the popup; native popup highlight is above it.
    const below=layout.solid.filter(l=>l.id!=="menu-highlight"),above=layout.solid.filter(l=>l.id==="menu-highlight");
