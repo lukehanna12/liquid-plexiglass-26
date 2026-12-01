@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
         prefix = f"{name}-{version}/"
         assert all(f.isfile() and f.name.startswith(prefix) and ".." not in Path(f.name).parts for f in files)
         names = {f.name.removeprefix(prefix) for f in files}
-        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "rust/shell.rs", "rust/window_appearance.rs", "rust/clock_font.rs", "docs/native/clock-font.swift", "README.md"} <= names
+        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "rust/shell.rs", "rust/window_appearance.rs", "rust/native_controls.rs", "rust/control_evidence.rs", "rust/clock_font.rs", "docs/native/clock-font.swift", "README.md"} <= names
         assert not any(n.startswith(("evidence/", "native/", "tests/", "benchmark-output/", ".github/")) for n in names)
         t.extractall(extracted, filter="data")
     crate = extracted / f"{name}-{version}"
@@ -67,6 +67,9 @@ fn standalone_consumer() {
     let mip=MipSource::new(vec![(1,1,vec![[0.2,0.4,0.6,1.]])]).unwrap();
     let window=render_inactive_window_frame(&effect,&mip,&view,InactiveOptions::new([0.,0.,320.,64.]),None,None,[0.;2]).unwrap();
     assert_eq!(window.len(),4);
+    use liquid_plexiglass_26::native_controls::{self as controls, State, Kind, LayoutOptions};
+    let layout=controls::layout(&State::new(Kind::Slider),0.,LayoutOptions::new([0.,0.,240.,16.])).unwrap();
+    assert_eq!(controls::render_frame(&layout,&mip,[0.,0.,320.,160.],&view,None).unwrap().len(),4);
     let a=WindowActivation::new(true).request(false).unwrap();assert!(!a.commit(a.revision).unwrap().committed_active);
 }
 """)

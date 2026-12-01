@@ -14,7 +14,7 @@ try{
  const pack=Array.isArray(packed)?packed[0]:(packed.filename?packed:packed["@dofinances/liquid-plexiglass-26"]);
  assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
- for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/native-appearance.wgsl","web/native-appearance.mjs","web/native-appearance-gpu.mjs","web/native-compositor.wgsl","web/native-compositor-gpu.mjs","web/index.mjs","web/native-affine.mjs","types/index.d.mts","types/reference.d.mts","types/webgpu.d.mts","types/native-affine.d.mts","types/shell.d.mts","web/window-appearance.mjs","web/shell-layout.mjs","web/shell-notifications.mjs","web/clock-font.mjs","docs/native/clock-font.swift","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/native-appearance.wgsl","web/native-appearance.mjs","web/native-appearance-gpu.mjs","web/native-compositor.wgsl","web/native-compositor-gpu.mjs","web/index.mjs","web/native-affine.mjs","types/index.d.mts","types/reference.d.mts","types/webgpu.d.mts","types/native-affine.d.mts","types/shell.d.mts","web/window-appearance.mjs","web/native-controls.mjs","web/control-captures.mjs","web/control-evidence.mjs","web/control-gpu.mjs","web/control-solids.wgsl","web/shell-layout.mjs","web/shell-notifications.mjs","web/clock-font.mjs","docs/native/clock-font.swift","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
  const consumer=join(temp,"consumer");mkdirSync(consumer);
  writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
@@ -29,7 +29,7 @@ try{
 
  const smoke=`
 import assert from "node:assert/strict";
-import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference,desktopWidget,dockLayout,clockFontRequest,renderShellFrame,AirMipSource,renderInactiveWindowFrame,nativeWindowCapturedBinding,windowActivationState,requestWindowActivation,commitWindowActivation} from "@dofinances/liquid-plexiglass-26";
+import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference,desktopWidget,dockLayout,clockFontRequest,renderShellFrame,AirMipSource,renderInactiveWindowFrame,nativeWindowCapturedBinding,windowActivationState,requestWindowActivation,commitWindowActivation,nativeControlState,nativeControlLayout,renderNativeControlFrame} from "@dofinances/liquid-plexiglass-26";
 import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
 import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
 import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine";
@@ -45,11 +45,13 @@ const wb=nativeWindowCapturedBinding({style:"regular",scheme:"dark",active:false
 assert.equal(wb.bytes.length,264);
 assert.equal((await renderInactiveWindowFrame(surface,windowSource,{width:1,height:1,origin:[8,8],samples:1},{sourceRect:[0,0,16,16],backend:"cpu"})).rgba.length,4);
 const activation=requestWindowActivation(windowActivationState(),false);assert.equal(commitWindowActivation(activation,activation.revision).committedActive,false);
+const control=nativeControlLayout(nativeControlState("slider"),{rect:[0,0,240,16]});
+assert.equal((await renderNativeControlFrame(control,null,{width:1,height:1,origin:[50,8]},{backend:"cpu",source:{source:windowSource,sourceRect:[0,0,320,160]}})).length,4);
 assert.equal(frame.length,16);assert.ok(frame.every(Number.isFinite));assert.ok(frame[3]>.5);
 assert.equal(typeof roundedBoxField,"function");assert.equal(typeof createEvaluator,"function");
 const server=await startServer();
 try{
- for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl","/web/half-sampler.wgsl","/web/native-appearance.wgsl","/web/native-compositor.wgsl"]){
+ for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl","/web/half-sampler.wgsl","/web/native-appearance.wgsl","/web/native-compositor.wgsl","/web/control-solids.wgsl"]){
   const response=await fetch(server.url+path);assert.equal(response.status,200,path);assert.ok((await response.text()).length>0,path);
  }
  assert.equal((await fetch(server.url+"/package.json")).status,404);

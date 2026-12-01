@@ -101,3 +101,7 @@ The recovered appearance operators in NATIVE_APPEARANCE.md provide explicit nume
 ## Window activation supplement
 
 General inactive-window Regular/Clear backgrounds, explicit captured active/inactive bindings, host-driven commit transitions and optional continuous appearance mixing are available in both backends. The native endpoint evidence, all portable assumptions and the parity/release checks are documented in [INACTIVE_WINDOW.md](INACTIVE_WINDOW.md). The original APIs and prior release gates remain intact.
+
+## Native controls
+
+See [Native controls](NATIVE_CONTROLS.md) for the additive control API, observed interactions, host-resolved masks and evidence boundaries.

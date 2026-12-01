@@ -91,12 +91,28 @@
       "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception."
     },
     {
+      "path": "rust/clock_font.rs",
+      "gitBlob": "85ff1e56077a9509ae24d494121b91280147b076",
+      "line": 3,
+      "anchor": "pub const NATIVE_CLOCK_FONT",
+      "classification": "mixed",
+      "scope": "Independent typed native-font host outline transport and finite resource validation; not a font parser, renderer-specific ABI or native font redistribution."
+    },
+    {
       "path": "rust/compositor.rs",
       "gitBlob": "6f71afdb096019c574bb967728daf03e3f90cd47",
       "line": 1,
       "anchor": "//! Explicit retained C-stage successor arithmetic. Not active-display equivalence.",
       "classification": "bounded-native",
       "scope": "Two retained half successor operators; explicit coverage mask and attachment transport. No inferred raster coverage, derivative, native compositor order or active-display lineage."
+    },
+    {
+      "path": "rust/control_evidence.rs",
+      "gitBlob": "5c246c8d275592b34925c37737532c17b0795d45",
+      "line": 1,
+      "anchor": "//! Target-measured control timing knots; see docs/NATIVE_CONTROLS.md.",
+      "classification": "mixed",
+      "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection."
     },
     {
       "path": "rust/half_sampler.rs",
@@ -108,7 +124,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "a6420aff25480aff32730f53ced42b288c0d7058",
+      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
@@ -129,6 +145,14 @@
       "anchor": "//! Continuous counterparts of retained QuartzCore fixed_frag_lph_cph AIR helpers.",
       "classification": "bounded-native",
       "scope": "Recovered ordinary and backdrop-aware vibrant matrix and SDF key/fill highlight algebra in continuous f64. CA matrix row interpretation, supplied coverage, explicit ordering and continuous arithmetic are portable, not native half packing, shader selection or active display."
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "e332f0216ed321ffd11f58ddf2624ab65e5c20df",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured",
+      "classification": "mixed",
+      "scope": "Independent Rust control timing, state, hit testing, logical layout and final-sample render arithmetic with measured endpoints and portable policies."
     },
     {
       "path": "rust/native_filter.rs",
@@ -171,6 +195,22 @@
       "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable. Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Window activation review: Exposes existing glass descriptor for use by window appearance helpers."
     },
     {
+      "path": "rust/shell.rs",
+      "gitBlob": "749f0a867af79e736578a6833594ab27f6707684",
+      "line": 31,
+      "anchor": "pub const WIDGET_CONTENT_SIZE",
+      "classification": "mixed",
+      "scope": "Independent native shell background binding selection, explicit source and portable geometry/composition; private state and timing laws remain unresolved. Independent ordered shell-frame foreground composition with explicit native graph, sample source, geometry, LOD, opacity and hue policy; captured source mapping optional. No private mask or layer order inferred."
+    },
+    {
+      "path": "rust/shell_native_material.rs",
+      "line": 23,
+      "anchor": "pub enum ShellMaterial",
+      "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred. Independent typed exact shell graph vibrancy word decoding and explicit host-resolved appearance evaluation; no inferred native foreground topology or private ordering. Exact captured map replay and finite native geometry/scale; only inactive singular words normalized, host capture extent remains explicit.",
+      "classification": "mixed",
+      "gitBlob": "4ad809a5908b1cc33baf2af610694660024efe39"
+    },
+    {
       "path": "rust/vector.rs",
       "gitBlob": "0a37773bca40d636d5b3d9cc7485f310e1aa8e90",
       "line": 1,
@@ -179,8 +219,16 @@
       "scope": "Analytic Bezier control-hull solver, winding, adaptive tolerance, topology limits and final integration; no native path rasterization or arbitrary intersection claim. Pure original-control-hull rectangle validation accessor for host-supplied shell masks; original vector solver and native evidence unchanged."
     },
     {
+      "path": "rust/window_appearance.rs",
+      "line": 21,
+      "anchor": "pub fn inactive_window_profile(",
+      "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented.",
+      "classification": "mixed",
+      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+    },
+    {
       "path": "types/index.d.mts",
-      "gitBlob": "137dc6c687fc5d26324f83638e952b87f0a3fdf9",
+      "gitBlob": "159cbcbb9c989311329d57a30704ad814e5218bb",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
@@ -201,6 +249,14 @@
       "anchor": "import type {Vec2} from \"./index.mjs\";",
       "classification": "host",
       "scope": "Typed continuous mathematical reference API."
+    },
+    {
+      "path": "types/shell.d.mts",
+      "gitBlob": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
+      "line": 2,
+      "anchor": "export type ShellLayer",
+      "classification": "host",
+      "scope": "Typed captured background and explicit native source contracts; no private shell ABI claim. Typed exact shell vibrancy graph capture and explicit coverage, sample, destination and hue policy; no inferred native graph routing. Typed captured source mapping and host-selected analytic/vector foreground contracts; not a private SDK ABI."
     },
     {
       "path": "types/webgpu.d.mts",
@@ -323,6 +379,14 @@
       "scope": "Final pixel footprint integration and sRGB presentation using shared optical query; not native WindowServer/display color."
     },
     {
+      "path": "web/clock-font.mjs",
+      "gitBlob": "9685ddc99d830564b8133a5ea5abea42efef06d9",
+      "line": 4,
+      "anchor": "export function clockFontRequest",
+      "classification": "mixed",
+      "scope": "Explicit host-native CoreText request and exact original logical glyph control transport, SVG output. No font asset, native LoginUIKit effect or universal font producer inferred."
+    },
+    {
       "path": "web/compositor.mjs",
       "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb",
       "line": 1,
@@ -337,6 +401,38 @@
       "anchor": "// Experimental logical-space evaluator. No production use or native equivalence claim.",
       "classification": "mixed",
       "scope": "Native-derived logical geometry/envelope and finite face rows; continuous diamond/box integration, authored hover/press/rim/tint/lighting, point specialization and final logical transport are portable."
+    },
+    {
+      "path": "web/control-captures.mjs",
+      "gitBlob": "f774d4cdf910b3b618a372769998d19ab64495d6",
+      "line": 1,
+      "anchor": "// Measured central 264-byte button records, target 25F80.",
+      "classification": "mixed",
+      "scope": "Twelve captured native button bindings and corresponding foreground matrix bytes from owned-process witnesses."
+    },
+    {
+      "path": "web/control-evidence.mjs",
+      "gitBlob": "7f23390f6c91e8d78b458f8e5e53c2813dd941e8",
+      "line": 1,
+      "anchor": "// Target-measured graph controls and empirical timing fits. See docs/NATIVE_CONTROLS.md.",
+      "classification": "mixed",
+      "scope": "Compact retained target graph scalars, matrices and aggregate empirical timing knots; not a recovered private animation law."
+    },
+    {
+      "path": "web/control-gpu.mjs",
+      "gitBlob": "eb8e869f76e88760a3d9d6865b40372c5c76e107",
+      "line": 1,
+      "anchor": "// Continuous rounded-rectangle control layers, final-sample GPU evaluation.",
+      "classification": "mixed",
+      "scope": "Independent GPU dispatch of logical rounded-rectangle coverage, final-sample composition, explicit precision policy and bounded resource transport."
+    },
+    {
+      "path": "web/control-solids.wgsl",
+      "gitBlob": "b380401be8d67b716b2c3bb5a14a242e37a1b031",
+      "line": 1,
+      "anchor": "struct Layer { rect: vec4<f32>, color: vec4<f32>, params: vec4<f32> }",
+      "classification": "mixed",
+      "scope": "Portable analytic rounded-rectangle coverage and premultiplied layer composition for measured control geometry."
     },
     {
       "path": "web/dashboard-glass-material.js",
@@ -388,7 +484,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "edb299ade4f460afdd5dc5fa17315c96d7621fa8",
+      "gitBlob": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
@@ -441,6 +537,14 @@
       "anchor": "// Explicit retained C-stage successor arithmetic. No native raster or display claim.",
       "classification": "bounded-native",
       "scope": "Independent explicit retained C-stage half-word arithmetic. Signed 96-bit dyadic accumulation and ties-to-even encoding are exact mathematical transports for the bounded finite RGB/unit-alpha domain; no native rasterization, mask producer or active-display lineage."
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "58823fc63f16dc65cc2c7fee9b8dee0abdea8d66",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher.",
+      "classification": "mixed",
+      "scope": "Mixed measured control layout, empirical timing, captured optical operands and explicit portable event routing; no private dispatch, hover, or framebuffer equivalence."
     },
     {
       "path": "web/native-diamond.mjs",
@@ -531,6 +635,30 @@
       "scope": "Immutable logical source, bilinear reconstruction, edge extension, prefix/box integration and continuous mip interpolation are mathematical; separate finite native sampling diagnostics do not infer full Apple sampler. Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage."
     },
     {
+      "path": "web/shell-layout.mjs",
+      "gitBlob": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
+      "line": 14,
+      "anchor": "export const SHELL_EVIDENCE",
+      "classification": "mixed",
+      "scope": "Captured native shell background profile selection and explicit host source mapping, fixed input mip adapter, analytic portable geometry and foreground; no private live shell compositing claim. Integrated explicit captured vibrancy and original or host source mapping, ordered final-sample composition, analytic or host vector coverage, explicit source/LOD/opacity/hue selection and bounded path controls. No native shell foreground or source producer inferred."
+    },
+    {
+      "path": "web/shell-native-material.mjs",
+      "line": 23,
+      "anchor": "export function nativeShellMaterial",
+      "scope": "Exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent and SDR convention, immutable input-source box-integrated mip adapter; no private capture producer inferred. Twelve observed shell CAColorMatrix graph bindings, six unique matrices. Exact float32 bytes; explicit sampled color, coverage, destination and hue policy for the existing continuous appearance operator. No inferred foreground mask or native composition order. Direct original displacement map replay and observed capture geometry/scale, no automatic native extent producer; host remapped fallback remains separate.",
+      "classification": "mixed",
+      "gitBlob": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9"
+    },
+    {
+      "path": "web/shell-notifications.mjs",
+      "gitBlob": "c186b336ff723acb6e222def27009888d3bdf83a",
+      "line": 11,
+      "anchor": "export function notificationState",
+      "classification": "mixed",
+      "scope": "Captured native normal/subdued background selection, preserved across portable notification pose; native motion and state producer remain unresolved."
+    },
+    {
       "path": "web/stroke-union.mjs",
       "gitBlob": "4585cdc50b7dc66aa6decc3ec1a0d0412fff050a",
       "line": 1,
@@ -550,7 +678,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },
@@ -563,84 +691,12 @@
       "scope": "Normalized monotone cubic field, control-hull numerical guards and diagnostic rejection; not native path arithmetic or certified interval proof."
     },
     {
-      "path": "web/shell-layout.mjs",
-      "gitBlob": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
-      "line": 14,
-      "anchor": "export const SHELL_EVIDENCE",
-      "classification": "mixed",
-      "scope": "Captured native shell background profile selection and explicit host source mapping, fixed input mip adapter, analytic portable geometry and foreground; no private live shell compositing claim. Integrated explicit captured vibrancy and original or host source mapping, ordered final-sample composition, analytic or host vector coverage, explicit source/LOD/opacity/hue selection and bounded path controls. No native shell foreground or source producer inferred."
-    },
-    {
-      "path": "web/shell-notifications.mjs",
-      "gitBlob": "c186b336ff723acb6e222def27009888d3bdf83a",
-      "line": 11,
-      "anchor": "export function notificationState",
-      "classification": "mixed",
-      "scope": "Captured native normal/subdued background selection, preserved across portable notification pose; native motion and state producer remain unresolved."
-    },
-    {
-      "path": "web/clock-font.mjs",
-      "gitBlob": "9685ddc99d830564b8133a5ea5abea42efef06d9",
-      "line": 4,
-      "anchor": "export function clockFontRequest",
-      "classification": "mixed",
-      "scope": "Explicit host-native CoreText request and exact original logical glyph control transport, SVG output. No font asset, native LoginUIKit effect or universal font producer inferred."
-    },
-    {
-      "path": "rust/shell.rs",
-      "gitBlob": "749f0a867af79e736578a6833594ab27f6707684",
-      "line": 31,
-      "anchor": "pub const WIDGET_CONTENT_SIZE",
-      "classification": "mixed",
-      "scope": "Independent native shell background binding selection, explicit source and portable geometry/composition; private state and timing laws remain unresolved. Independent ordered shell-frame foreground composition with explicit native graph, sample source, geometry, LOD, opacity and hue policy; captured source mapping optional. No private mask or layer order inferred."
-    },
-    {
-      "path": "rust/clock_font.rs",
-      "gitBlob": "85ff1e56077a9509ae24d494121b91280147b076",
-      "line": 3,
-      "anchor": "pub const NATIVE_CLOCK_FONT",
-      "classification": "mixed",
-      "scope": "Independent typed native-font host outline transport and finite resource validation; not a font parser, renderer-specific ABI or native font redistribution."
-    },
-    {
-      "path": "types/shell.d.mts",
-      "gitBlob": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
-      "line": 2,
-      "anchor": "export type ShellLayer",
-      "classification": "host",
-      "scope": "Typed captured background and explicit native source contracts; no private shell ABI claim. Typed exact shell vibrancy graph capture and explicit coverage, sample, destination and hue policy; no inferred native graph routing. Typed captured source mapping and host-selected analytic/vector foreground contracts; not a private SDK ABI."
-    },
-    {
-      "path": "web/shell-native-material.mjs",
-      "line": 23,
-      "anchor": "export function nativeShellMaterial",
-      "scope": "Exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent and SDR convention, immutable input-source box-integrated mip adapter; no private capture producer inferred. Twelve observed shell CAColorMatrix graph bindings, six unique matrices. Exact float32 bytes; explicit sampled color, coverage, destination and hue policy for the existing continuous appearance operator. No inferred foreground mask or native composition order. Direct original displacement map replay and observed capture geometry/scale, no automatic native extent producer; host remapped fallback remains separate.",
-      "classification": "mixed",
-      "gitBlob": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9"
-    },
-    {
-      "path": "rust/shell_native_material.rs",
-      "line": 23,
-      "anchor": "pub enum ShellMaterial",
-      "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred. Independent typed exact shell graph vibrancy word decoding and explicit host-resolved appearance evaluation; no inferred native foreground topology or private ordering. Exact captured map replay and finite native geometry/scale; only inactive singular words normalized, host capture extent remains explicit.",
-      "classification": "mixed",
-      "gitBlob": "4ad809a5908b1cc33baf2af610694660024efe39"
-    },
-    {
       "path": "web/window-appearance.mjs",
       "line": 20,
       "anchor": "export function inactiveWindowProfile",
       "scope": "Captured native window endpoints, native-derived inactive profiles, analytic rendering, host activation transaction, and explicitly authored optional continuous premultiplied endpoint blending. Default adaptive selection and foreground coverage are bounded assumptions; exact native binding and face inputs supported.",
       "classification": "mixed",
       "gitBlob": "85f8e759a934cbd45c40f9736a1f2e16f812ff1a"
-    },
-    {
-      "path": "rust/window_appearance.rs",
-      "line": 21,
-      "anchor": "pub fn inactive_window_profile(",
-      "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented.",
-      "classification": "mixed",
-      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
     }
   ]
 }

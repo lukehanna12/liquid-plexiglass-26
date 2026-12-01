@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdir,writeFile} from "node:fs/promises";
+import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlTiming as timing,renderNativeControlFrame} from "../web/index.mjs";
+const expected=[],source={source:new AirMipSource([{width:1,height:1,values:[.3,.4,.5,1]}]),sourceRect:[-16,-16,320,160]};
+for(const m of ["sliderTap","menuCancel","menuChoose"])for(const t of [0,.015,.047,.095,.145,.21,.26,.35,.4])expected.push(["T",timing(m,t)]);
+for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown"])for(let i=0;i<3;i++){
+ let s=state(kind,{scheme,style:kind==="button"?["regular","clear","prominent"][i]:"regular"}),time=0;
+ if(kind==="button"){if(i>0)s=advance(s,"down",0);}
+ if(kind==="segmented"){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
+ if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
+ if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
+ const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
+ for(const origin of [[2.125,5.125],[42.125,48.125]])expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
+}
+const run=spawnSync("cargo",["test","--quiet","--test","native_controls","parity_cases","--","--nocapture"],{encoding:"utf8",maxBuffer:8*1024*1024});
+assert.equal(run.status,0,run.stderr);const got=run.stdout.split("\n").filter(l=>l.startsWith("CONTROL_CASE ")).map(l=>l.slice(13).split(" "));
+assert.equal(got.length,expected.length);let max=0,frames=0,channels=0,timingCases=0;
+for(let i=0;i<got.length;i++){const [kind,...a]=got[i],[k,...b]=expected[i];assert.equal(kind,k);assert.equal(a.length,b.length);if(k==="F"){frames++;channels+=b.length;}else timingCases++;for(let j=0;j<b.length;j++){const e=Math.abs(Number(a[j])-b[j]);max=Math.max(max,e);assert.ok(e<(k==="T"?1e-12:2e-6),JSON.stringify({i,j,e,a:a[j],b:b[j]}));}}
+const result={frames,channels,timingCases,maxAbsoluteError:max,scope:"Independent Rust and JavaScript logical geometry, control timing and optical composition; not native framebuffer equivalence"};
+await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/native-controls-parity.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

@@ -91,3 +91,7 @@ See [macOS shell supplements](docs/SHELL_SUPPLEMENTS.md) for the pure native hos
 ## Window activation supplement
 
 General inactive-window Regular/Clear backgrounds, explicit captured active/inactive bindings, host-driven commit transitions and optional continuous appearance mixing are available in both backends. The native endpoint evidence, all portable assumptions and the parity/release checks are documented in [docs/INACTIVE_WINDOW.md](docs/INACTIVE_WINDOW.md). The original APIs and prior release gates remain intact.
+
+### Native controls
+
+Normal-size segmented controls, Glass buttons, drop-downs and sliders now have an additive native-evidence state/layout/rendering API in both backends. See [Native controls](docs/NATIVE_CONTROLS.md) for measured profiles, timing qualification, host integration and bounded projections.

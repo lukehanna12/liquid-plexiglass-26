@@ -574,3 +574,5 @@ export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mj
 
 export {nativeShellMaterial,nativeShellBinding,nativeShellCapturedBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "./shell-native-material.mjs";
 export {inactiveWindowProfile,inactiveWindowUniforms,windowActivationState,requestWindowActivation,commitWindowActivation,windowAppearanceWeight,windowGlassForeground,renderInactiveWindowFrame,renderWindowGlassFrame,nativeWindowCapturedBinding,windowGlassForegroundQuery,windowGlassForegroundLayer} from "./window-appearance.mjs";
+
+export {CONTROL_EVIDENCE,nativeControlTiming,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlOptics,nativeControlMatrix,nativeControlForegroundQuery,renderNativeControlFrame} from "./native-controls.mjs";

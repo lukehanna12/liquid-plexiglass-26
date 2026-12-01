@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+import {startServer} from "./serve.mjs";
+import {mkdir,writeFile} from "node:fs/promises";
+const native=process.env.LP_NATIVE==="1";
+if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
+const server=await startServer();let browser;
+try{
+ browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
+ const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
+ const result=await page.evaluate(async()=>{
+  const {nativeControlState:state,advanceNativeControl:advance,nativeControlLayout:layout,renderNativeControlFrame}=await import("/web/index.mjs");
+  const {createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
+  const {makeSource}=await import("/demo/air-fixtures.mjs");
+  const source={source:makeSource(),sourceRect:[-16,-16,320,160]},g=await createControlSolidEvaluator(),adapter=g.adapter;g.dispose();
+  let max=0,frames=0,channels=0;
+  for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown"])for(let i=0;i<3;i++){
+   let s=state(kind,{scheme,style:kind==="button"?["regular","clear","prominent"][i]:"regular"}),time=0;
+   if(kind==="button"&&i>0)s=advance(s,"down",0);
+   if(kind==="segmented"){s=advance(s,"down",0,{index:1});if(i>0)s=advance(s,"up",.01,{index:1});time=.1;}
+   if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
+   if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
+   const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
+   const v={width:4,height:3,origin:kind==="dropdown"?[42.125,48.125]:[2.125,5.125],samples:2};
+   const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+   for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,i,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
+  }
+  return {adapter,frames,channels,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
+ });
+ if(native){assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);}
+ const report={native,...result};await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/native-controls-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
+}finally{await browser?.close();await server.close();}

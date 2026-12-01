@@ -56,3 +56,7 @@ Competitor qualification is maintained independently on the `comparison-matrix` 
 - Added revisioned host activation, optional continuous endpoint mixing, foreground visibility and resolved tint interfaces.
 - Extended the existing native AIR transport to admit the measured terminal blur step only; retained all other precision checks.
 - Added source-bound evidence, independent Rust/WebGPU parity, package-consumer coverage and CI qualification.
+
+## Control supplements (rc.6)
+
+- Add native-evidence button, segmented, dropdown and slider controls with shared timing knots, captured button bindings, logical geometry and independent Rust/WebGPU qualification. See docs/NATIVE_CONTROLS.md.

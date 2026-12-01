@@ -15,7 +15,12 @@
         "tests/window-activation.test.mjs",
         "tests/window_activation.rs",
         "docs/INACTIVE_WINDOW.md",
-        "scripts/window-activation-gpu-check.mjs"
+        "scripts/window-activation-gpu-check.mjs",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs",
+        "scripts/native-controls-parity.mjs",
+        "scripts/native-controls-gpu-check.mjs"
       ]
     },
     {
@@ -53,7 +58,15 @@
         "evidence/qualification/window-activation/README.md",
         "evidence/qualification/window-activation/apple-m2.json",
         "evidence/qualification/window-activation/rust-js-parity.json",
-        "evidence/qualification/window-activation/manifest.json"
+        "evidence/qualification/window-activation/manifest.json",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs",
+        "scripts/native-controls-parity.mjs",
+        "scripts/native-controls-gpu-check.mjs",
+        "evidence/qualification/native-controls/manifest.json",
+        "evidence/qualification/native-controls/receipt.json",
+        "evidence/qualification/native-controls/bindings.json"
       ]
     },
     {
@@ -64,7 +77,10 @@
         "tests/native_face_descriptor.rs",
         "tests/window-activation.test.mjs",
         "tests/window_activation.rs",
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs"
       ]
     },
     {
@@ -85,7 +101,13 @@
         "tests/window_activation.rs",
         "docs/INACTIVE_WINDOW.md",
         "evidence/qualification/window-activation/manifest.json",
-        "evidence/qualification/window-activation/README.md"
+        "evidence/qualification/window-activation/README.md",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs",
+        "evidence/qualification/native-controls/manifest.json",
+        "evidence/qualification/native-controls/receipt.json",
+        "evidence/qualification/native-controls/bindings.json"
       ]
     },
     {
@@ -117,7 +139,12 @@
         "scripts/window-activation-parity.mjs",
         "scripts/window-activation-gpu-check.mjs",
         "evidence/qualification/window-activation/apple-m2.json",
-        "evidence/qualification/window-activation/rust-js-parity.json"
+        "evidence/qualification/window-activation/rust-js-parity.json",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs",
+        "scripts/native-controls-parity.mjs",
+        "scripts/native-controls-gpu-check.mjs"
       ]
     },
     {
@@ -129,7 +156,10 @@
         "scripts/private-distribution.py",
         "scripts/verify-private-release.py",
         "docs/INACTIVE_WINDOW.md",
-        "tests/window-activation.test.mjs"
+        "tests/window-activation.test.mjs",
+        "docs/NATIVE_CONTROLS.md",
+        "tests/native-controls.test.mjs",
+        "tests/native_controls.rs"
       ]
     }
   ]

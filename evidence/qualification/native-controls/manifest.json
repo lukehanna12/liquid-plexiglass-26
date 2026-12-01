@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "testedBaseCommit": "0173006f3f213b3240c0cbabb17452850fbdb2b6",
+  "files": {
+    "ButtonBindingProbe.swift": "8b066fbada4da211cef55f60a885dabbf58d8253f571b5d54e4c27fab51d2b10",
+    "ControlProbe.swift": "4789b2ceeea3fff5fe346ed20f9bafdfa450fd6ffc5af1e89d9b3f85cacf3018",
+    "MenuBindingProbe.swift": "fa568a04b9be93a639fef0e8ebae11d73bb1286fddddc434e07cc2562f343995",
+    "README.md": "1051c1e997ee11b0f5edcce90532adcc2dbc76a96f2f16547589b078709ad3d5",
+    "apple-m2.json": "b92bae1acbcd02562c7df53731823f789f4eb912f9a35c331c8f86c4b49c82a0",
+    "bindings.json": "48abe945d6d074eaf0ca5cc6dcb57fbad2e71e7a656a0da00f4eac9f8d505c3b",
+    "profiles.json": "fdbf30ce21e0defddbd4f38e8b929cb07d5cadb3d1ceb701c47e2535979f4f2c",
+    "receipt.json": "473452a15828fe22c75c472937ac1e7d1c3bcc7e1004de878248ee8fd4a669b1",
+    "rust-js-parity.json": "a8940f28402e10034a542b04e75e843fa7ac2b19489a29497f2bc62055702e7f",
+    "timing-fit.json": "e95378901479839611f0b697882e34d33c62a1a449ff7fbc72d8fab9737c5d21",
+    "unjoined-menu.json": "d6360f2143f82f8d604a1dff8226eea4d7a1240d96f9e1a3f4ecdd4877b71523",
+    "unresolved-drag.json": "55149818435530b0cd69ada7f1a6c6af1083ce5f4894b89838387dbbd2eca1dd"
+  },
+  "sourceOverlay": {
+    "web/index.mjs": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
+    "web/native-controls.mjs": "58823fc63f16dc65cc2c7fee9b8dee0abdea8d66",
+    "web/control-captures.mjs": "f774d4cdf910b3b618a372769998d19ab64495d6",
+    "web/control-evidence.mjs": "7f23390f6c91e8d78b458f8e5e53c2813dd941e8",
+    "web/control-gpu.mjs": "eb8e869f76e88760a3d9d6865b40372c5c76e107",
+    "web/control-solids.wgsl": "b380401be8d67b716b2c3bb5a14a242e37a1b031",
+    "rust/lib.rs": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+    "rust/native_controls.rs": "e332f0216ed321ffd11f58ddf2624ab65e5c20df",
+    "rust/control_evidence.rs": "5c246c8d275592b34925c37737532c17b0795d45",
+    "types/index.d.mts": "159cbcbb9c989311329d57a30704ad814e5218bb",
+    "scripts/native-controls-parity.mjs": "a673ae1bb55d05a33ee98dba6a313b0527982319",
+    "scripts/native-controls-gpu-check.mjs": "9fde98fed2c07adbe371c779886e4abe717ef309"
+  }
+}

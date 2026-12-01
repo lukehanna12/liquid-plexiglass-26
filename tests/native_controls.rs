@@ -1,0 +1,208 @@
+use liquid_plexiglass_26::{air_optics::MipSource, native_controls::*, public::Scheme, Viewport};
+fn source() -> MipSource {
+    MipSource::new(vec![(1, 1, vec![[0.3, 0.4, 0.5, 1.]])]).unwrap()
+}
+#[test]
+fn state_and_timing() {
+    let mut s = State::new(Kind::Button);
+    s = s.advance(Event::Down, 0., Input::default()).unwrap();
+    assert!(s.pressed);
+    s = s
+        .advance(
+            Event::Move,
+            0.01,
+            Input {
+                inside: false,
+                ..Input::default()
+            },
+        )
+        .unwrap();
+    assert!(!s.pressed);
+    s = s.advance(Event::Move, 0.02, Input::default()).unwrap();
+    assert!(s.pressed);
+    s = s.advance(Event::Up, 0.03, Input::default()).unwrap();
+    assert!(s.activate);
+    let mut s = State::new(Kind::Dropdown);
+    s = s.advance(Event::Open, 0., Input::default()).unwrap();
+    s = s
+        .advance(
+            Event::Choose,
+            0.01,
+            Input {
+                index: Some(2),
+                ..Input::default()
+            },
+        )
+        .unwrap();
+    assert_eq!(s.selected, 0);
+    assert!(!s.activate);
+    s = s.advance(Event::Tick, 0.4, Input::default()).unwrap();
+    assert_eq!(s.selected, 2);
+    assert!(s.activate);
+    let s = State::new(Kind::Slider)
+        .advance(
+            Event::Down,
+            0.,
+            Input {
+                position: Some(0.8),
+                ..Input::default()
+            },
+        )
+        .unwrap();
+    assert_eq!(s.pose(0.).unwrap().value, 0.25);
+    assert_eq!(s.pose(0.36).unwrap().value, 0.8);
+    for m in [Motion::SliderTap, Motion::MenuCancel, Motion::MenuChoose] {
+        let mut old = timing(m, 0.).unwrap();
+        for i in 1..401 {
+            let v = timing(m, i as f64 / 1000.).unwrap();
+            assert!((0. ..=1.).contains(&v));
+            assert!(if m == Motion::SliderTap {
+                v >= old - 1e-12
+            } else {
+                v <= old + 1e-12
+            });
+            old = v;
+        }
+    }
+}
+#[test]
+fn all_captured_bindings() {
+    for style in [Style::Regular, Style::Clear, Style::Prominent] {
+        for scheme in [Scheme::Dark, Scheme::Light] {
+            for pressed in [false, true] {
+                let (b, c) = optics(style, scheme, pressed, [0., 0., 320., 160.], 1.).unwrap();
+                assert!(c);
+                assert_eq!(b.bytes.len(), 264);
+                assert!(button_matrix(style, scheme, pressed, "text").is_some());
+            }
+        }
+    }
+}
+#[test]
+fn parity_cases() {
+    for m in [Motion::SliderTap, Motion::MenuCancel, Motion::MenuChoose] {
+        for t in [0., 0.015, 0.047, 0.095, 0.145, 0.21, 0.26, 0.35, 0.4] {
+            println!("CONTROL_CASE T {}", timing(m, t).unwrap());
+        }
+    }
+    let src = source();
+    let sr = [-16., -16., 320., 160.];
+    for scheme in [Scheme::Dark, Scheme::Light] {
+        for kind in [Kind::Button, Kind::Segmented, Kind::Slider, Kind::Dropdown] {
+            for i in 0..3 {
+                let mut s = State::new(kind);
+                s.scheme = scheme;
+                let t = match kind {
+                    Kind::Button => {
+                        s.style = [Style::Regular, Style::Clear, Style::Prominent][i];
+                        if i > 0 {
+                            s = s.advance(Event::Down, 0., Input::default()).unwrap();
+                        }
+                        0.
+                    }
+                    Kind::Segmented => {
+                        s = s
+                            .advance(
+                                Event::Down,
+                                0.,
+                                Input {
+                                    index: Some(1),
+                                    ..Input::default()
+                                },
+                            )
+                            .unwrap();
+                        if i > 0 {
+                            s = s
+                                .advance(
+                                    Event::Up,
+                                    0.01,
+                                    Input {
+                                        index: Some(1),
+                                        ..Input::default()
+                                    },
+                                )
+                                .unwrap();
+                        }
+                        0.1
+                    }
+                    Kind::Slider => {
+                        s = s
+                            .advance(
+                                Event::Down,
+                                0.,
+                                Input {
+                                    position: Some(0.8),
+                                    ..Input::default()
+                                },
+                            )
+                            .unwrap();
+                        [0., 0.145, 0.4][i]
+                    }
+                    Kind::Dropdown => {
+                        s = s.advance(Event::Open, 0., Input::default()).unwrap();
+                        s = s
+                            .advance(
+                                Event::Move,
+                                0.,
+                                Input {
+                                    index: Some(1),
+                                    ..Input::default()
+                                },
+                            )
+                            .unwrap();
+                        if i > 0 {
+                            s = s
+                                .advance(
+                                    if i == 1 {
+                                        Event::Dismiss
+                                    } else {
+                                        Event::Choose
+                                    },
+                                    0.01,
+                                    Input {
+                                        index: Some(1),
+                                        ..Input::default()
+                                    },
+                                )
+                                .unwrap();
+                        }
+                        if i == 0 {
+                            0.
+                        } else {
+                            0.15
+                        }
+                    }
+                };
+                let l = layout(
+                    &s,
+                    t,
+                    LayoutOptions::new([
+                        0.,
+                        0.,
+                        if kind == Kind::Slider { 240. } else { 94. },
+                        if kind == Kind::Slider { 16. } else { 24. },
+                    ]),
+                )
+                .unwrap();
+                for origin in [[2.125, 5.125], [42.125, 48.125]] {
+                    let v = Viewport {
+                        width: 4,
+                        height: 3,
+                        origin,
+                        density: 1.,
+                        magnification: 1.,
+                        samples: 2,
+                    };
+                    let f = render_frame(&l, &src, sr, &v, None).unwrap();
+                    print!("CONTROL_CASE F");
+                    for c in f {
+                        for a in c {
+                            print!(" {a}");
+                        }
+                    }
+                    println!();
+                }
+            }
+        }
+    }
+}
