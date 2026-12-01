@@ -438,7 +438,8 @@ impl MipSource {
         }
         if !self.native_bgra8.is_empty() {
             let last = self.native_bgra8.len() - 1;
-            let z = lod.clamp(0., last as f64);
+            // Native Float32 shader transport precedes half LOD conversion.
+            let z = f64::from(lod as f32).clamp(0., last as f64);
             let word = crate::output_color::half_bits(z);
             let q = (decode_bgra_half(word) * 64.).floor() as usize;
             let a = q / 64;

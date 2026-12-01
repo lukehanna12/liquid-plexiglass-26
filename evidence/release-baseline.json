@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1490,7 +1490,7 @@
       "line": 403,
       "anchor": "pub fn from_bgra8_bytes",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2267,7 +2267,7 @@
       "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
       "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669"
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5"
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -2523,6 +2523,22 @@
       "anchor": "Resolved native Double operands multiply before Float32 transport.",
       "scope": "Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred.",
       "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "line": 441,
+      "anchor": "Native Float32 shader transport precedes half LOD conversion.",
+      "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer.",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/bgra8-sampler.mjs",
+      "line": 34,
+      "anchor": "Match native Float32 shader input before half rounding and Q6 extraction.",
+      "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer.",
+      "gitBlob": "962316c1c01be38323fbe31b20cb16827a31b8e7",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -3549,6 +3565,24 @@
       "gitBlob": "94445a89fedd50398b5dfac401e0404dd8645a06",
       "reviewedSource": "benchmarks/baselines/oracle-window-scale/rust-window_appearance.rs.reviewed",
       "scope": "Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred."
+    }
+  ],
+  "oracleBgraLodChanges": [
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "baselineSource": "benchmarks/baselines/oracle-bgra-lod/rust-air_optics.rs.prior",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
+      "reviewedSource": "benchmarks/baselines/oracle-bgra-lod/rust-air_optics.rs.reviewed",
+      "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer."
+    },
+    {
+      "path": "web/bgra8-sampler.mjs",
+      "priorGitBlob": "ab149c2cdb3bc04c66a99b00a41bd43847147f45",
+      "baselineSource": "benchmarks/baselines/oracle-bgra-lod/web-bgra8-sampler.mjs.prior",
+      "gitBlob": "962316c1c01be38323fbe31b20cb16827a31b8e7",
+      "reviewedSource": "benchmarks/baselines/oracle-bgra-lod/web-bgra8-sampler.mjs.reviewed",
+      "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer."
     }
   ]
 }

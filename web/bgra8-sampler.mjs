@@ -31,7 +31,8 @@ export function weightsQ16(p,q,r){
 }
 export function lodState(lod,last){
  if(!Number.isFinite(lod)||!Number.isInteger(last)||last<0)throw RangeError("Invalid LOD");
- const n=Math.floor(Math.max(0,Math.min(last,half(lod)))*64),a=n>>6;
+ // Match native Float32 shader input before half rounding and Q6 extraction.
+ const n=Math.floor(Math.max(0,Math.min(last,half(f(lod))))*64),a=n>>6;
  return [a,Math.min(a+1,last),n&63];
 }
 function weighted(level,u,v,r,c){

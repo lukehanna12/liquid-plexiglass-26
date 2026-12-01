@@ -84,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim. Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer."
     },
     {
       "path": "rust/clock_font.rs",
@@ -324,11 +324,11 @@
     },
     {
       "path": "web/bgra8-sampler.mjs",
-      "gitBlob": "ab149c2cdb3bc04c66a99b00a41bd43847147f45",
+      "gitBlob": "962316c1c01be38323fbe31b20cb16827a31b8e7",
       "line": 1,
       "anchor": "// Finite native BGRA8 (encoded UNORM, not linear-light) normalized clamp-edge sampler.",
       "classification": "bounded-native",
-      "scope": "Finite encoded BGRA8 compatibility sampler and test PRNG; not a linear-light optical field or all native texture formats."
+      "scope": "Finite encoded BGRA8 compatibility sampler and test PRNG; not a linear-light optical field or all native texture formats. Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer."
     },
     {
       "path": "web/bgra8-sampler.wgsl",

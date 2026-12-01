@@ -373,22 +373,22 @@
       "id": "R-G14G-LINEAR-SAMPLER-FINITE",
       "evidence": "E-R-G14G-LINEAR-SAMPLER-FINITE",
       "group": "sampler",
-      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
+      "disposition": "All 24,576 retained half-return values replay through runtime UNORM8 channel sampling; all 24,576 Float32-return values replay through standalone diagnostic arithmetic. Encoded BGRA8 AIR source is explicit; not inferred capture format.",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-EXPLICIT-LOD-FINITE",
       "evidence": "E-R-G14G-EXPLICIT-LOD-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Explicit native-half mip sampler replays both original return paths, 16,384 numeric values across the grid and held-out LOD controls; Float32-to-half-to-Q6 transport.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-FORMAT-BILINEAR-FINITE",
       "evidence": "E-R-G14G-FORMAT-BILINEAR-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "All 65,536 RGBA16Float values replay through the runtime half texture, including mixed-tap counterexamples; 114,688 standalone RGBA8 Float32 and RGBA32Float values replay through diagnostic arithmetic only. Alternate format selection not established.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "P-SWIFTUI-CLEAR-INTERACTIVE-VALUE-FINITE",
@@ -407,16 +407,16 @@
     {
       "id": "R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
       "evidence": "E-R-G14G-HALF-RETURN-COORDINATE-CONTRAST",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "All 131,072 values replay through runtime half sampler; explicit coordinate half conversion only for the observed coords16 path, not inferred for Glass.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-HALF-MIXED-TAP-FINITE",
       "evidence": "E-R-G14G-HALF-MIXED-TAP-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "360,448 retained numerical values replay through the implemented finite sampler, not a private Glass proof.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "P-SWIFTUI-EDGE-GEOMETRY-SCALAR-FINITE",
@@ -449,16 +449,16 @@
     {
       "id": "R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
       "evidence": "E-R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "3,735,552 retained numerical values replay through the implemented finite sampler, not a private Glass proof.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
       "evidence": "E-R-G14G-HALF-EXHAUSTIVE-WEIGHT-LATTICE-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "5,283,920 retained numerical values replay through the implemented finite sampler, not a private Glass proof.",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
@@ -639,7 +639,7 @@
       "id": "C-R-G14G-BGRA8-TRILINEAR-98304",
       "evidence": "E-R-G14G-BGRA8-TRILINEAR-FINITE",
       "group": "sampler",
-      "disposition": "Exact retained finite encoded BGRA8 sampler; integrated Rust, JS and WGSL AIR source mode; no native source capture or format selection inferred",
+      "disposition": "Exact retained finite encoded BGRA8 sampler; integrated Rust, JS and WGSL AIR source mode; Float32 LOD transport precedes half and Q6 in all three paths; no native source capture or format selection inferred.",
       "reference": "docs/BGRA8_SOURCE.md"
     }
   ],
