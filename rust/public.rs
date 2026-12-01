@@ -170,7 +170,12 @@ pub fn native_blur_caller_with_gate(
     {
         return Err(Error("invalid native caller operands"));
     }
-    let factor = (c.transform_scale * c.capture_scale) as f32;
+    // Native cache +0x1c is Float32, widened before the Double product.
+    let capture_scale = c.capture_scale as f32;
+    if capture_scale <= 0. {
+        return Err(Error("native cache scale transport exhausted"));
+    }
+    let factor = (c.transform_scale * f64::from(capture_scale)) as f32;
     let radius_operand = c.radius as f32 * factor;
     let other_operand = c.other_radius as f32 * factor;
     let mut mip = native_mip_selection(
@@ -180,12 +185,16 @@ pub fn native_blur_caller_with_gate(
         other_operand,
     )?;
     mip.surface_flags = native_mip_surface_flags(mip.level, global_mip_gate);
-    let selected_surface_scale = c.capture_scale
+    let selected_surface_scale = capture_scale
         * if mip.surface_flags & 128 != 0 {
             0.5
         } else {
             1.
         };
+    if selected_surface_scale <= 0. {
+        return Err(Error("native selected scale transport exhausted"));
+    }
+    let selected_surface_scale = f64::from(selected_surface_scale);
     let blur_word =
         c.radius as f32 * (((c.transform_scale * selected_surface_scale) as f32) * 1.6f32);
     if !blur_word.is_finite() {

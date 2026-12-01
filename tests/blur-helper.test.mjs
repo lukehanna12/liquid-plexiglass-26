@@ -25,3 +25,14 @@ test("helper dimensions use uint32 ABI rather than texture allocation limits",()
  assert.throws(()=>nativeMipSelection(0x100000000,1,1,1),RangeError);
  assert.throws(()=>nativeMipSelection(100,100,1e9,1),RangeError);
 });
+
+test("explicit cache transport preserves native Float32 before widening and Surface bit7",()=>{
+ const c={helperWidth:128,helperHeight:128,radius:2/3,otherRadius:1,captureScale:1/1001,transformScale:8/13};
+ const f=Math.fround,a=nativeBlurCaller(c);
+ assert.notEqual(f(c.transformScale*c.captureScale),f(c.transformScale*f(c.captureScale)));
+ assert.equal(a.captureScale,f(c.captureScale));assert.equal(a.factor,f(c.transformScale*f(c.captureScale)));
+ assert.equal(a.blurWord,f(f(c.radius)*f(f(c.transformScale*a.selectedSurfaceScale)*f(1.6))));
+ const b=nativeBlurCaller({...c,radius:1000,otherRadius:1000,captureScale:.3,transformScale:2});
+ assert.equal(b.surfaceFlags,130);assert.equal(b.selectedSurfaceScale,f(f(.3)*.5));
+ assert.throws(()=>nativeBlurCaller({...c,captureScale:1e-100}),/transport exhausted/);
+});

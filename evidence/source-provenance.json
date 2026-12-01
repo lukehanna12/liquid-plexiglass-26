@@ -188,11 +188,11 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "1541b2b2b8b3962f82c4d72a7d41f339926a6b09",
+      "gitBlob": "325e52c67fd462ebf578d55dc65740178b691278",
       "line": 1,
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "classification": "mixed",
-      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable. Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Window activation review: Exposes existing glass descriptor for use by window appearance helpers."
+      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable. Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Window activation review: Exposes existing glass descriptor for use by window appearance helpers. Explicit native Float32 cache word widened before Double transform multiplication, followed by Float32 Surface bit7 halving. Positive scales that exhaust native transport are rejected. No unrestricted scale producer inferred."
     },
     {
       "path": "rust/shell.rs",
@@ -612,11 +612,11 @@
     },
     {
       "path": "web/public-scalars.mjs",
-      "gitBlob": "1b7f6b59095214755408ea9837a91e375c8fa9c8",
+      "gitBlob": "60002f9f26c878e04309ec5e41c1802062592407",
       "line": 1,
       "anchor": "// Direct finite public relations from DoFinances' sidebar-glass-oracle.js.",
       "classification": "bounded-native",
-      "scope": "Finite native public scalar, helper ABI, capture bounds and mip flag relations; explicit capture scale, secondary radius and global byte; general producer and continuous extension not recovered."
+      "scope": "Finite native public scalar, helper ABI, capture bounds and mip flag relations; explicit capture scale, secondary radius and global byte; general producer and continuous extension not recovered. Explicit native Float32 cache word widened before Double transform multiplication, followed by Float32 Surface bit7 halving. Positive scales that exhaust native transport are rejected. No unrestricted scale producer inferred."
     },
     {
       "path": "web/reference.mjs",
@@ -678,7 +678,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },

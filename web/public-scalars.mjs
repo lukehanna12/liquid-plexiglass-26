@@ -78,9 +78,12 @@ export function nativeMipCaptureBounds(width,height,radiusOperand,otherOperand,b
 // not inferred from browser zoom. The observed mip flag-to-scale branch is finite.
 export function nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale,globalMipGate=0}){
  if(![radius,otherRadius].every(v=>Number.isFinite(v)&&v>=0)||![captureScale,transformScale].every(v=>Number.isFinite(v)&&v>0)||captureScale>1)throw RangeError("Invalid native caller operands");
- const f=Math.fround,factor=f(transformScale*captureScale),radiusOperand=f(f(radius)*factor),otherOperand=f(f(otherRadius)*factor);
+ // Native cache +0x1c is Float32, widened before the Double transform product.
+ const f=Math.fround;captureScale=f(captureScale);if(!(captureScale>0))throw RangeError("Native cache scale transport exhausted");
+ const factor=f(transformScale*captureScale),radiusOperand=f(f(radius)*factor),otherOperand=f(f(otherRadius)*factor);
  const mip=nativeMipSelection(helperWidth,helperHeight,radiusOperand,otherOperand);
- const surfaceFlags=nativeMipSurfaceFlags(mip.level,globalMipGate),selectedSurfaceScale=captureScale*((surfaceFlags&128)!==0?.5:1);
+ const surfaceFlags=nativeMipSurfaceFlags(mip.level,globalMipGate),selectedSurfaceScale=f(captureScale*((surfaceFlags&128)!==0?.5:1));
+ if(!(selectedSurfaceScale>0))throw RangeError("Native selected scale transport exhausted");
  return Object.freeze({...mip,surfaceFlags,globalMipGate,factor,radiusOperand,otherOperand,captureScale,selectedSurfaceScale,transformScale,blurWord:observedBlurWord(radius,transformScale,selectedSurfaceScale)});
 }
 export function nativeBlurContext(style,width,height,{helperWidth,helperHeight,otherRadius,transformScale=1,globalMipGate=0}){
