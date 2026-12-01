@@ -126,8 +126,10 @@ position changes and four isolated highlight transitions per appearance.
 The two appearance runs agree on measured phase amplitudes: position
 overshoot peaks at approximately 4.16% of the 18-point center travel.
 The inspected implicit animation context duration is 0.3 seconds, not the
-actual observed settling time. The continuous nominal timing envelope now
-extends through 0.54 seconds; position overshoot is retained in logical
+actual observed settling time. A 10 ms nominal position-phase correction was
+calibrated on dark captures and independently checked against light captures.
+The continuous nominal timing envelope now
+extends through 0.55 seconds; position overshoot is retained in logical
 geometry while color opacity is clamped separately. Pure highlight release
 uses the measured monotone lift envelope; a simultaneous state-change release
 uses the position envelope for the shrinking thumb, with a nominal one-phase
