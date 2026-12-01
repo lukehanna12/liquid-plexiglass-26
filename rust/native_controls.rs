@@ -146,6 +146,7 @@ pub struct State {
     pub from: f64,
     pub target: f64,
     pub steps: usize,
+    pub increment: f64,
     pub enabled: bool,
     pub focused: bool,
     pub reduce_motion: bool,
@@ -565,6 +566,7 @@ impl State {
             from: if kind.is_toggle() { 0. } else { 0.25 },
             target: if kind.is_toggle() { 0. } else { 0.25 },
             steps: 0,
+            increment: 0.,
             enabled: true,
             focused: false,
             reduce_motion: false,
@@ -625,6 +627,8 @@ impl State {
             || self
                 .switch_initial
                 .is_some_and(|v| !self.kind.is_toggle() || !self.tracking || (v != 0. && v != 1.))
+            || !self.increment.is_finite()
+            || self.kind != Kind::Slider && self.increment != 0.
             || self.steps > 1000000
             || !self.time.is_finite()
             || self.time < 0.
@@ -988,6 +992,8 @@ impl State {
                 Kind::Slider => {
                     let step = if n.steps > 0 {
                         1. / n.steps as f64
+                    } else if n.increment > 0. && n.increment <= 1. {
+                        n.increment
                     } else {
                         0.05
                     };

@@ -290,3 +290,19 @@ synthetic enter/exit and window mouseMoved paths did not change the graph.
 This is a negative probe result, not evidence that actual WindowServer
 pointer hover never changes native Glass. No unsupported hover curve
 has been added.
+
+
+## Configured slider keyboard increments
+
+The portable slider accepts an optional normalized `increment` (Rust
+`State::increment`) with default zero. Native direct arrow commands
+use a configured positive increment up to and including one, otherwise
+the existing 5% default; tick-constrained sliders use one interval
+regardless of this setting. The portable option retains the finite
+requested value rather than reproducing native property-storage quirks.
+Native AppKit stored a negative increment but ignored it, and reset
+above-one values to zero. The resulting arrow value and action match
+all 3,600 native observations spanning nine requested increments,
+including adjacent binary64 values around one, ten tick counts and
+both layout directions. Nonfinite portable options are rejected.
+Physical modifier-key dispatch and Home/End remain unqualified.

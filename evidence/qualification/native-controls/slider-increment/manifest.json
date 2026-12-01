@@ -1,0 +1,9 @@
+{
+  "target": "macOS 26.5.1 (25F80), Apple M2",
+  "observations": 3600,
+  "scope": "Direct owned horizontal NSSlider arrow commands; normalized range; nine requested increments including negative, zero, above-one, and adjacent binary64 values around one; tick counts 0\u20139, both directions and endpoint action. Not physical modifier dispatch.",
+  "files": {
+    "SliderIncrementProbe.m": "4a2521b654d1da65b6895e667d4e416051b1a40151afdebeef39fa4b7f27c846",
+    "slider-increment.txt": "7ec1f1e610e796df8571d4d254a3d1fa6bf61ee376e402071c5574a415075863"
+  }
+}
