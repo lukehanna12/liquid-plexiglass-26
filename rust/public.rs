@@ -1874,3 +1874,10 @@ mod extended_public_tests {
         assert_eq!(actual, expected);
     }
 }
+
+impl Effect {
+    /// Original immutable glass descriptor for host appearance routing.
+    pub fn glass(&self) -> Glass {
+        self.glass
+    }
+}

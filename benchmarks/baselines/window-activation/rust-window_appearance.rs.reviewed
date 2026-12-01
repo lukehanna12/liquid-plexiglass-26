@@ -1,0 +1,435 @@
+//! Target 25F80/M2 owned-window evidence; see docs/INACTIVE_WINDOW.md.
+//! Native endpoint observations, explicit host bindings and portable timing policy.
+use crate::{
+    air_material::Composite,
+    air_optics::{Bleed, MipSource, Uniforms},
+    native_filter::Matrix,
+    native_tint::static_tint_graph,
+    public::{native_face_words, Effect, Scheme, Style},
+    Color, Error, Result, Vec2, Viewport,
+};
+
+#[derive(Clone, Copy, Debug)]
+pub struct InactiveProfile {
+    pub blur_radius: f64,
+    pub face: Matrix,
+    pub face_words: [[u16; 4]; 3],
+    pub vibrancy_opacity: f64,
+}
+/// Exact observed scalar profiles. Geometry/backdrop selection beyond the
+/// measured cases is a portable fallback, not the native feedback producer.
+pub fn inactive_window_profile(
+    style: Style,
+    scheme: Scheme,
+    size: Vec2,
+    face: Option<Matrix>,
+) -> Result<InactiveProfile> {
+    if style == Style::Identity || !size.iter().all(|x| x.is_finite() && *x > 0.) {
+        return Err(Error("invalid window glass material"));
+    }
+    let dark = scheme == Scheme::Dark;
+    let regular = style == Style::Regular;
+    let compact = size[0].min(size[1]) < 64.5;
+    let (black, white, alpha, fill) = match (regular, dark, compact) {
+        (false, true, _) => (0.05, 0.8, 0.05, 0.05),
+        (false, false, _) => (0.2, 0.95, 0.1, 0.1),
+        (true, true, true) => (
+            0.3999999761581421_f64 as f32,
+            0.9,
+            0.4285714328289032_f64 as f32,
+            0.,
+        ),
+        (true, false, true) => (0.3, 0.9, 0.5, 0.5),
+        (true, true, false) => (0.2, 0.6, 0.35, 0.),
+        (true, false, false) => (0.5, 0.95, 0.35, 0.35),
+    };
+    let face = face.unwrap_or(Matrix {
+        white,
+        black,
+        saturation: 1.,
+        premultiplied_fill: [fill, fill, fill, alpha],
+    });
+    let face_words = native_face_words(
+        face.white,
+        face.black,
+        face.saturation,
+        face.premultiplied_fill,
+    )?;
+    Ok(InactiveProfile {
+        blur_radius: crate::native_public_blur_radius(regular, size)?,
+        face,
+        face_words,
+        vibrancy_opacity: 0.,
+    })
+}
+fn half(w: u16) -> f64 {
+    let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+    let e = (w >> 10) & 31;
+    let m = w & 1023;
+    if e == 0 {
+        sign * f64::from(m) * 2f64.powi(-24)
+    } else {
+        sign * f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
+    }
+}
+fn extent(r: [f64; 4]) -> Result<()> {
+    if !r.iter().all(|v| v.is_finite())
+        || r[2..]
+            .iter()
+            .any(|v| *v <= 0. || !(1. / v).is_finite() || 1. / v <= 0.)
+    {
+        return Err(Error("invalid logical source extent"));
+    }
+    Ok(())
+}
+#[derive(Clone, Copy, Debug)]
+pub struct InactiveOptions {
+    pub source_rect: [f64; 4],
+    pub face: Option<Matrix>,
+    pub selected_surface_scale: f64,
+    pub transform_scale: f64,
+    pub edr: Option<f64>,
+    pub complex: Option<bool>,
+}
+impl InactiveOptions {
+    pub fn new(source_rect: [f64; 4]) -> Self {
+        Self {
+            source_rect,
+            face: None,
+            selected_surface_scale: 0.25,
+            transform_scale: 1.,
+            edr: None,
+            complex: None,
+        }
+    }
+}
+fn validate(u: &Uniforms, bleed: Option<&Bleed>) -> Result<()> {
+    crate::air_optics::evaluate_background(
+        crate::air_optics::Point {
+            uv: [0.; 2],
+            normal: [0.; 2],
+            distance: 0.,
+            shadow_distance: 0.,
+            coverage: 0.,
+            shadow_shape_opacity: 0.,
+        },
+        u,
+        |_, _| Ok([0.; 4]),
+        bleed,
+    )?;
+    Ok(())
+}
+/// Existing inner geometry and retained native inactive optical switches.
+/// Standalone source map, complex flag, neutral disabled lanes and default
+/// selected scale are portable assumptions. Host can supply actual bindings.
+pub fn inactive_window_uniforms(
+    effect: &Effect,
+    active: Option<&Uniforms>,
+    q: InactiveOptions,
+) -> Result<Uniforms> {
+    extent(q.source_rect)?;
+    let glass = effect.glass();
+    let rect = effect.rect();
+    let size = [rect[2], rect[3]];
+    let p = inactive_window_profile(glass.style, glass.scheme, size, q.face)?;
+    if !(0. < q.selected_surface_scale && q.selected_surface_scale <= 1.)
+        || !q.transform_scale.is_finite()
+        || q.transform_scale <= 0.
+    {
+        return Err(Error("invalid resolved window optical context"));
+    }
+    if let Some(a) = active {
+        validate(a, None)?;
+    }
+    let edr = q
+        .edr
+        .unwrap_or_else(|| active.map_or(1., |a| a.composite.edr));
+    let d = size[0].min(size[1]);
+    let regular = glass.style == Style::Regular;
+    let u = Uniforms {
+        displacement_matrix: active.map_or(
+            [1. / q.source_rect[2], 0., 0., -1. / q.source_rect[3]],
+            |a| a.displacement_matrix,
+        ),
+        inner_amount: active.map_or(
+            f64::from((-60_f64).max(if regular { -0.8 * d } else { -d }) as f32),
+            |a| a.inner_amount,
+        ),
+        inner_height: active.map_or(
+            1. / f64::from((1. / 20_f64.min(if regular { 0.25 * d } else { 0.36 * d })) as f32),
+            |a| a.inner_height,
+        ),
+        outer_amount: 0.,
+        outer_height: 1.,
+        outer_start: 0.,
+        outer_end: 0.,
+        blur_word: f64::from(crate::observed_blur_word(
+            p.blur_radius as f32,
+            q.transform_scale as f32,
+            q.selected_surface_scale as f32,
+        )?),
+        shadow_amount: 0.,
+        shadow_height: 1.,
+        shadow_blur_word: 0.,
+        shadow_coverage_scale: 0.,
+        face_rows: p.face_words.map(|row| row.map(half)),
+        shadow_rows: [[0.; 4]; 3],
+        shadow_face_opacity: 0.,
+        shadow_base_alpha: 0.,
+        blur_weights: [1., 0., 0., 0.],
+        blur_distances: [0.; 4],
+        face_opacity: 1.,
+        shadow_distance_offset: 0.,
+        shadow_opacity: 0.,
+        outer_opacity: 0.,
+        complex: q.complex.unwrap_or(true),
+        composite: Composite {
+            distance: 0.,
+            holding_opacity: 0.,
+            holding_start: 0.,
+            holding_end: 0.,
+            holding_white: 1.,
+            clamp_limit: 1.,
+            preserve_hue: false,
+            edr,
+        },
+    };
+    validate(&u, None)?;
+    Ok(u)
+}
+/// Host commit boundary, not a native duration or animation law.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WindowActivation {
+    pub requested_active: bool,
+    pub committed_active: bool,
+    pub revision: u64,
+}
+impl WindowActivation {
+    pub fn new(active: bool) -> Self {
+        Self {
+            requested_active: active,
+            committed_active: active,
+            revision: 0,
+        }
+    }
+    pub fn request(mut self, active: bool) -> Result<Self> {
+        if self.revision > 9_007_199_254_740_991 {
+            return Err(Error("invalid window revision"));
+        }
+        if active != self.requested_active {
+            if self.revision == 9_007_199_254_740_991 {
+                return Err(Error("window revision exhausted"));
+            }
+            self.requested_active = active;
+            self.revision += 1;
+        }
+        Ok(self)
+    }
+    pub fn commit(mut self, revision: u64) -> Result<Self> {
+        if revision > self.revision || self.revision > 9_007_199_254_740_991 {
+            return Err(Error("invalid window commit revision"));
+        }
+        if revision == self.revision {
+            self.committed_active = self.requested_active;
+        }
+        Ok(self)
+    }
+}
+/// Optional authored premultiplied mixture; host progress, not native timing.
+pub fn window_appearance_weight(from_active: bool, to_active: bool, progress: f64) -> Result<f64> {
+    if !(0. ..=1.).contains(&progress) {
+        return Err(Error("invalid window appearance progress"));
+    }
+    let a = f64::from(u8::from(!from_active));
+    let b = f64::from(u8::from(!to_active));
+    Ok(a + (b - a) * progress)
+}
+#[derive(Clone, Copy, Debug)]
+pub struct WindowForeground {
+    pub vibrancy: [f32; 20],
+    pub vibrancy_opacity: f64,
+    pub tint_matrix: Option<[f32; 20]>,
+}
+/// Exact observed base vibrancy visibility; static tint fallback and explicit
+/// host-resolved active/adaptive tint. Masks and layer order are host-owned.
+pub fn window_glass_foreground(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    tint_opacity: Option<f64>,
+    tint_matrix: Option<[f32; 20]>,
+) -> Result<WindowForeground> {
+    let graph = static_tint_graph(style, scheme, tint_opacity)?;
+    if tint_matrix.is_some_and(|m| tint_opacity.is_none() || m.iter().any(|v| !v.is_finite())) {
+        return Err(Error("invalid resolved tint matrix"));
+    }
+    Ok(WindowForeground {
+        vibrancy: graph.vibrancy,
+        vibrancy_opacity: f64::from(u8::from(active)),
+        tint_matrix: tint_matrix.or(graph.tint_matrix),
+    })
+}
+/// Explicit resolved inactive endpoint overrides the portable derivation.
+pub fn render_inactive_window_frame(
+    effect: &Effect,
+    source: &MipSource,
+    viewport: &Viewport,
+    q: InactiveOptions,
+    inactive: Option<&Uniforms>,
+    bleed: Option<&Bleed>,
+    shadow_offset: Vec2,
+) -> Result<Vec<Color>> {
+    extent(q.source_rect)?;
+    let u = match inactive {
+        Some(v) => *v,
+        None => inactive_window_uniforms(effect, None, q)?,
+    };
+    validate(&u, bleed)?;
+    effect.render_air_background_frame(source, &u, viewport, q.source_rect, shadow_offset, bleed)
+}
+#[derive(Clone, Copy, Debug)]
+pub struct WindowTransition<'a> {
+    pub options: InactiveOptions,
+    pub active: &'a Uniforms,
+    pub inactive: Option<&'a Uniforms>,
+    pub active_bleed: Option<&'a Bleed>,
+    pub inactive_bleed: Option<&'a Bleed>,
+    pub active_shadow_offset: Vec2,
+    pub inactive_shadow_offset: Vec2,
+    pub inactive_weight: f64,
+}
+/// Two fresh endpoint evaluations at final logical samples. Linear
+/// premultiplied mixing commutes with integration; no optical raster cache.
+pub fn render_window_glass_frame(
+    effect: &Effect,
+    source: &MipSource,
+    viewport: &Viewport,
+    q: WindowTransition<'_>,
+) -> Result<Vec<Color>> {
+    extent(q.options.source_rect)?;
+    let t = q.inactive_weight;
+    if !(0. ..=1.).contains(&t) {
+        return Err(Error("invalid inactive weight"));
+    }
+    validate(q.active, q.active_bleed)?;
+    let inactive = match q.inactive {
+        Some(v) => *v,
+        None => inactive_window_uniforms(effect, Some(q.active), q.options)?,
+    };
+    validate(&inactive, q.inactive_bleed)?;
+    let render = |u: &Uniforms, b: Option<&Bleed>, offset: Vec2| {
+        effect.render_air_background_frame(source, u, viewport, q.options.source_rect, offset, b)
+    };
+    if t == 0. {
+        return render(q.active, q.active_bleed, q.active_shadow_offset);
+    }
+    if t == 1. {
+        return render(&inactive, q.inactive_bleed, q.inactive_shadow_offset);
+    }
+    let samples = viewport
+        .width
+        .checked_mul(viewport.height)
+        .and_then(|n| n.checked_mul(viewport.samples))
+        .and_then(|n| n.checked_mul(viewport.samples))
+        .and_then(|n| n.checked_mul(2));
+    if samples.is_none_or(|n| n > 67_108_864)
+        || viewport
+            .width
+            .checked_mul(viewport.height)
+            .and_then(|n| n.checked_mul(2))
+            .is_none_or(|n| n > 16_777_216)
+    {
+        return Err(Error("window transition sample budget exceeded"));
+    }
+    let mut a = render(q.active, q.active_bleed, q.active_shadow_offset)?;
+    let b = render(&inactive, q.inactive_bleed, q.inactive_shadow_offset)?;
+    for (x, y) in a.iter_mut().zip(b) {
+        for k in 0..4 {
+            x[k] = x[k] * (1. - t) + y[k] * t;
+        }
+    }
+    Ok(a)
+}
+
+/// Original central 264-byte capture, not a generalized native producer.
+pub fn native_window_capture_bytes(style: Style, scheme: Scheme, active: bool) -> Result<Vec<u8>> {
+    let hex=match (style,scheme,active) {
+ (Style::Clear, Scheme::Dark, false) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb000040c27b096d3d000000000000807f000080bf000000bf0000004000000000000000000000807f0000f0415555553d00000000000000c1000000000000807f323b70b15fa43d2e76aa3e3a65a43d2e78aa6fb1763b3d2efc3b70b962ac003a76b22a3864ac003a77b26fb9873c003a2b3c1fb09da20000e6a89c3baba20000e8a81eb0453c000000000000cdcccc3d003c0000000000000000000000000000003c00000000003c003c0000000000000000000000000000003c0000003c0000003c000000000000",
+ (Style::Clear, Scheme::Dark, true) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000803b0000000000000000000000bc000040c27b096d3d9a991941abaa2a3e000080bf000000bfcdcc4c3f00000000000000000000807f0000f0415555553d00000000000000c1000000000000807f413c7421c214cd2c8b1a483c5714cd2c6b1a85213f3ccd2cfc3b70b962ac003a76b22a3864ac003a77b26fb9873c003a983b83af06a2000076a8ef3a13a2000078a881afc73b000000000000ec51383e003c0038000000b800ce00bc00000000003c00000000003c003c0000000000000000003c00bc00b8a03c0000c33b0000003c000000000000",
+ (Style::Clear, Scheme::Light, false) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb000040c27b096d3d000000000000807f000080bf000000bf0000004000000000000000000000807f0000f0415555553d00000000000000c1000000000000807fd13a27b124a47b341faaea392aa47b3421aa26b1123b7b34fc3b70b962ac003a76b22a3864ac003a77b26fb9873c003a2b3c1fb09da20000e6a89c3baba20000e8a81eb0453c000000000000cdcccc3d003c0000000000000000000000000000003c00000000003c003c0000000000000000000000000000003c0000003c0000003c000000000000",
+ (Style::Clear, Scheme::Light, true) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000803b0000000000000000000000bc000040c27b096d3d9a991941abaa2a3e000080bf000000bfcdcc4c3f00000000000000000000807f0000f0415555553d00000000000000c1000000000000807f413c7421c214cd2c8b1a483c5714cd2c6b1a85213f3ccd2cfc3b70b962ac003a76b22a3864ac003a77b26fb9873c003a983b83af06a2000076a8ef3a13a2000078a881afc73b000000000000ec51383e003c0038000000b800ce00bc00000000003c00000000003c003c0000000000000000003c00bc00b8a03c0000c33b0000003c000000000000",
+ (Style::Regular, Scheme::Dark, false) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb9a9919c2abaaaa3d000000000000807f000080bf000000bfcdcc4c3f00000000666686413dcf733d0000f0415555553d00000000000000c1000000000000807f3c3926b527a8cd2c1faeda3629a8cd2c20ae26b5bd39cd2c263bb9b59ca80000ceae2439a0a80000ceaeb9b5b63b0000263bb9b59ca80000ceae2439a0a80000ceaeb9b5b63b00000000000000000000003c0000000000000000000000000000003c00000000003c00bc003c000000000000000000000000003c0000003c0000003c000000000000",
+ (Style::Regular, Scheme::Dark, true) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb9a9919c2abaaaa3d9a991941abaa2a3e000080bf000000bf8988083f00000000666686413dcf733d0000f0415555553d00000000000000c100000000abaa2a3d2c3994b580a8cd2ca2ae6c3682a8cd2ca3ae94b5b839cd2c263bb9b59ca80000ceae2439a0a80000ceaeb9b5b63b0000943a44b53ea8000042aeba3841a8000043ae43b5183b0000000000000ad7a33d003c0038000000b800ce00bc00000000003c00000000003c00bc003c00006636cd34003c00bc00b8003c0000c33b0000003c000000000000",
+ (Style::Regular, Scheme::Light, false) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb9a9919c2abaaaa3d000000000000807f000080bf000000bfcdcc4c3f00000000666686413dcf733d0000f0415555553d00000000000000c1000000000000807f523794b060a3333971a9b63566a3333972a994b0c5373339bb3b4bba14ad333b7cb39d3616ad333b7cb34bba7b3c333bb53c9cb653a90000dbaf173b57a90000ddaf9bb6083d000000000000d96d8e3e003c0000000000000000000000000000003c00000000003c003c0000000000000000000000000000003c0000003c0000003c000000000000",
+ (Style::Regular, Scheme::Light, true) => "0000f0420000c04100000000000000000000803f00000000000000000000803f000000000000803f0000c041000000000000003b0000000000000000000080bb9a9919c2abaaaa3d9a991941abaa2a3e000080bf000000bf8988083f00000000666686413dcf733d0000f0415555553d00000000000000c100000000abaa2a3d523794b060a3663971a9b63566a3663972a994b0c5376639bb3b4bba14ad333b7cb39d3616ad333b7cb34bba7b3c333b2f3ce0b5bca80000fcae4e3ac0a80000fdaee0b5793c0000000000009c63b73e003c0038000000b800ce00bc00000000003c00000000003c003c000000000038cd34003c00bc00b8003c0000c33b0000003c000000000000",
+ _=>return Err(Error("identity has no native window binding")),
+ };
+    let nibble = |x: u8| if x <= b'9' { x - b'0' } else { x - b'a' + 10 };
+    Ok(hex
+        .as_bytes()
+        .chunks_exact(2)
+        .map(|p| nibble(p[0]) * 16 + nibble(p[1]))
+        .collect())
+}
+/// Decode the original binding, normalizing only disabled singular lanes.
+/// Optional host logical source remap is portable, not a native capture law.
+pub fn native_window_captured_binding(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    source_rect: Option<[f64; 4]>,
+    edr: f64,
+) -> Result<crate::native_filter::Binding> {
+    let mut b = native_window_capture_bytes(style, scheme, active)?;
+    let h = |b: &[u8], i: usize| u16::from_le_bytes(b[48 + i..50 + i].try_into().unwrap());
+    let f = |b: &[u8], i: usize| f32::from_le_bytes(b[48 + i..52 + i].try_into().unwrap());
+    if h(&b, 180) == 0 && !f(&b, 52).is_finite() {
+        b[100..104].copy_from_slice(&1f32.to_le_bytes());
+    }
+    if h(&b, 190) == 0 && !f(&b, 76).is_finite() {
+        b[124..128].copy_from_slice(&0f32.to_le_bytes());
+    }
+    let mut binding = crate::native_filter::decode(&b, crate::native_filter::Layout::Sdf264, edr)?;
+    if let Some(r) = source_rect {
+        extent(r)?;
+        binding.uniforms.displacement_matrix = [1. / r[2], 0., 0., -1. / r[3]];
+    }
+    Ok(binding)
+}
+
+/// Host-resolved mask and destination semantics, shared with native_appearance.
+pub fn window_glass_foreground_query(
+    appearance: &WindowForeground,
+    tint: bool,
+    mut q: crate::native_appearance::Vibrant,
+) -> Result<Option<crate::native_appearance::Vibrant>> {
+    let opacity = if tint {
+        1.
+    } else {
+        appearance.vibrancy_opacity
+    };
+    if !(0. ..=1.).contains(&opacity) || !(0. ..=1.).contains(&q.source_alpha) {
+        return Err(Error("invalid window foreground opacity"));
+    }
+    let matrix = if tint {
+        appearance.tint_matrix
+    } else {
+        Some(appearance.vibrancy)
+    };
+    if opacity == 0. || matrix.is_none() {
+        return Ok(None);
+    }
+    q.source_alpha *= opacity;
+    q.matrix = crate::native_appearance::matrix_rows(matrix.unwrap());
+    crate::native_appearance::vibrant_color_matrix(q)?;
+    Ok(Some(q))
+}
+pub fn window_glass_foreground_layer(
+    appearance: &WindowForeground,
+    tint: bool,
+    q: crate::native_appearance::Vibrant,
+) -> Result<Option<Color>> {
+    window_glass_foreground_query(appearance, tint, q)?
+        .map(crate::native_appearance::vibrant_color_matrix)
+        .transpose()
+}

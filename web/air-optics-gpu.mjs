@@ -1,6 +1,6 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
-import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
+import {validateAirUniforms,validateAirBleed,windowBlurStep} from "./air-optics.mjs";
 import {foregroundQueryLanes} from "./air-foreground.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 export const AIR_QUERY_LANES=72;
@@ -13,7 +13,7 @@ export function airQueryLanes(p,u){
 export function packAirQuery(p,u){
  const a=Float32Array.from(airQueryLanes(p,u));
  if(a.length!==AIR_QUERY_LANES||!a.every(Number.isFinite)||a[45]<=0||a[47]<=0||a[50]<=0||(a[61]===1&&a[58]>0&&a[59]===a[60])||a[40]>a[41]||a[41]>a[42]||a[42]>a[43])throw RangeError("AIR f32 transport domain");
- for(let i=0;i<3;i++)if(a[40+i]===a[41+i]&&a[37+i]!==0)throw RangeError("AIR f32 blur interval exhausted");
+ for(let i=0;i<3;i++)if(a[40+i]===a[41+i]&&a[37+i]!==0&&!(i===2&&windowBlurStep(u)))throw RangeError("AIR f32 blur interval exhausted");
  return a;
 }
 export async function createAirOpticsEvaluator(source){

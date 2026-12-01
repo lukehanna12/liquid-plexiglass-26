@@ -87,3 +87,7 @@ The [automatic material selector](docs/AUTOMATIC_MATERIAL.md) now uses the recov
 ## macOS shell supplements
 
 See [macOS shell supplements](docs/SHELL_SUPPLEMENTS.md) for the pure native host clock font, top-right notification states, Apps gallery, blank small widgets and Dock layers. The supplement includes explicit native evidence boundaries and portable fallback profiles.
+
+## Window activation supplement
+
+General inactive-window Regular/Clear backgrounds, explicit captured active/inactive bindings, host-driven commit transitions and optional continuous appearance mixing are available in both backends. The native endpoint evidence, all portable assumptions and the parity/release checks are documented in [docs/INACTIVE_WINDOW.md](docs/INACTIVE_WINDOW.md). The original APIs and prior release gates remain intact.

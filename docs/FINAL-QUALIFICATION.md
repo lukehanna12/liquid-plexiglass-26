@@ -67,3 +67,7 @@ The supplemental clock-font, notification, Apps gallery, blank-widget and Dock m
 | Dock | Observed tile/thickness/separator hit bounds, native medium Dock material and geometry-invariant optical controls | Host geometry and source or portable resize/magnification, radius and separator stroke; no inferred private gesture dynamics |
 
 All captured material profiles have exact source-word replay and host-resolved mapping paths. The captured vibrancy matrices have integrated ordered shell-frame numerical consumers in Rust and WebGPU, with host-selected analytic or original vector masks, explicit sample inputs and final-sample composition. Fixed input mip sampling, including the core's native-half and BGRA8 modes, is independent of output density. The core release contract does not require unidentified automatic shell producers, exact private timing, private symbol sources or native final framebuffer lineage. The same explicit evidence boundaries and portable behavior annotations apply here as to the core. This is evidence-consistent release scope, not a claim of unrestricted native equivalence.
+
+## Window activation supplement
+
+General inactive-window Regular/Clear backgrounds, explicit captured active/inactive bindings, host-driven commit transitions and optional continuous appearance mixing are available in both backends. The native endpoint evidence, all portable assumptions and the parity/release checks are documented in [INACTIVE_WINDOW.md](INACTIVE_WINDOW.md). The original APIs and prior release gates remain intact.

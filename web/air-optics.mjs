@@ -20,18 +20,21 @@ export function airCoverage(distance,fwidth,opacity=1){
  if(![distance,fwidth].every(Number.isFinite)||fwidth<0||!unit(opacity))throw RangeError("Invalid AIR coverage");
  return opacity*sat(.5-distance/Math.max(fwidth,AIR_LPH_EPSILON));
 }
+// The observed 25F80 active window graph has a terminal zero-width blur ramp.
+// Its positive-side step is the limiting ramp; the exact equality convention is portable.
+export const windowBlurStep=u=>u.blurDistances[0]<-1&&u.blurDistances[1]===-1&&u.blurDistances[2]===0&&u.blurDistances[3]===0&&u.blurWeights.every((x,i)=>x===[1,.5,0,-.5][i]);
 export function validateAirUniforms(u){
  if(!u||!valid(u.displacementMatrix,4)||!valid(u.faceRows,12)||!valid(u.shadowRows,12)||!valid(u.blurWeights,4)||!valid(u.blurDistances,4)||
  ![u.innerAmount,u.innerHeight,u.outerAmount,u.outerHeight,u.blurWord,u.shadowAmount,u.shadowHeight,u.shadowDistanceOffset,u.shadowCoverageScale,u.shadowBlurWord,u.holdingStart,u.holdingEnd,u.holdingWhite,u.clampLimit,u.edr,u.outerStart,u.outerEnd].every(Number.isFinite)||
  u.innerHeight<=0||u.outerHeight<=0||u.shadowHeight<=0||u.blurWord<0||u.shadowBlurWord<0||u.shadowCoverageScale<0||u.edr<0||(u.complex&&u.outerOpacity>0&&u.outerEnd===u.outerStart)||u.holdingEnd<u.holdingStart||
  ![u.faceOpacity,u.shadowOpacity,u.shadowFaceOpacity,u.shadowBaseAlpha,u.outerOpacity,u.holdingOpacity].every(unit)||
  typeof u.complex!=="boolean"||typeof u.preserveHue!=="boolean"||
- u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0)))throw RangeError("Invalid explicit AIR operands");
+ u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0&&!(i===3&&windowBlurStep(u)))))throw RangeError("Invalid explicit AIR operands");
  return u;
 }
 function matrix(rows,rgb,scale=1){return [0,1,2].map(i=>scale*dot(rows.slice(4*i,4*i+3),rgb)+rows[4*i+3]);}
 function distribution(d,u){
- return u.blurWeights[0]-u.blurDistances.slice(0,3).reduce((s,v,i)=>s+(u.blurWeights[i+1]===0?0:u.blurWeights[i+1]*sat((d-v)/(u.blurDistances[i+1]-v))),0);
+ return u.blurWeights[0]-u.blurDistances.slice(0,3).reduce((s,v,i)=>s+(u.blurWeights[i+1]===0?0:u.blurWeights[i+1]*(u.blurDistances[i+1]===v?Number(d>v):sat((d-v)/(u.blurDistances[i+1]-v)))),0);
 }
 // glass_background_lph AIR lines 513-628; host-resolved bleed operands.
 export function validateAirBleed(b){

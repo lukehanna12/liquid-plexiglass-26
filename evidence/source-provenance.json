@@ -84,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "750adb5b8fc31a4b81d7a929a1786f6e05c7190b",
+      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception."
     },
     {
       "path": "rust/compositor.rs",
@@ -108,11 +108,11 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc",
+      "gitBlob": "a6420aff25480aff32730f53ced42b288c0d7058",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged. Window activation review: Exports independent Rust window appearance implementation without changing existing defaults."
     },
     {
       "path": "rust/main.rs",
@@ -164,11 +164,11 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "e76c933d6ecf01354fb0f9ba573875105f2b239f",
+      "gitBlob": "1541b2b2b8b3962f82c4d72a7d41f339926a6b09",
       "line": 1,
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "classification": "mixed",
-      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable. Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection."
+      "scope": "Public descriptor values and finite material operands; native face binding, blur helper and notification arithmetic bounded by retained witnesses. Default projection, interpolation, continuous pitch, spring, namespace encoding, transition timing, smooth union, group order, hit tests and host content remain portable. Explicit AIR frame uses supplied uniforms, capture and shadow mapping with portable final quadrature; output premultiplication is preserved. Add evidence-bounded realized capsule selection and explicit notification-to-AIR-background integration. Geometry extension beyond matched witness combinations is bounded extrapolation, not native layout snapping. Explicit optional edge bleed in frame renderer; host-supplied uniform and source contract; final-pixel quadrature is portable. Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Window activation review: Exposes existing glass descriptor for use by window appearance helpers."
     },
     {
       "path": "rust/vector.rs",
@@ -180,11 +180,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "afad4a351587c5ab1cd4d121edbf947a34f98858",
+      "gitBlob": "137dc6c687fc5d26324f83638e952b87f0a3fdf9",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer. Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection. Portable typed shell and host-font contracts; no native SDK ABI assertion."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer. Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection. Portable typed shell and host-font contracts; no native SDK ABI assertion. Window activation review: Typed public window appearance, host transaction, explicit binding, and optional continuous transition interfaces."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -236,27 +236,27 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
+      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference."
+      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference. Window activation review: Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only."
     },
     {
       "path": "web/air-optics.mjs",
-      "gitBlob": "3a7f41e9673ce8d30c399a2fb6913ae0764c114d",
+      "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062",
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "classification": "bounded-native",
-      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic. Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation."
+      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic. Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation. Window activation review: Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected."
     },
     {
       "path": "web/air-optics.wgsl",
-      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
+      "gitBlob": "131924b4b7b0b59330a638ae80237b5f1ec3456e",
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "classification": "bounded-native",
-      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof. Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection. Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation."
+      "scope": "Independent f32 explicit no-bleed optical graph; host mip and uniform transport, clamp, coverage and interpolation are not exact private ISA or native source selection. Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof. Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection. Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation. Window activation review: Evaluates observed terminal blur ramp as limiting step, left-side equality convention is an assumption."
     },
     {
       "path": "web/air-uniforms.mjs",
@@ -388,11 +388,11 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "ca635016a938792823d4404cb712c1d05682c8ca",
+      "gitBlob": "edb299ade4f460afdd5dc5fa17315c96d7621fa8",
       "line": 1,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
-      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged. Optional analytic annulus export; existing core unchanged. Additional exact shell graph vibrancy API exports; no change to core or default shell rendering. Additional captured-map export, original core unchanged."
+      "scope": "Measured constructor, notification and public value counterparts; default browser shape, face extrapolation/pitch, host bindings, identity/namespace, transition interpolation, union grouping, source-over, pointer spring, error/fallback and host lifecycle are portable. Expose executable recovered appearance operators and the explicit resolved material route. Existing presentation behavior unchanged; native notification and realized geometry supplied by caller. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Host frame routing and final-pixel quadrature remain portable. Explicit bleed and foreground operators preserve recovered mathematics without inferring private selectors. Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred. Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof. Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection. Additional optional shell and host font entry points only; existing renderer behavior unchanged. Optional analytic annulus export; existing core unchanged. Additional exact shell graph vibrancy API exports; no change to core or default shell rendering. Additional captured-map export, original core unchanged. Window activation review: Exports window appearance helpers without changing existing defaults."
     },
     {
       "path": "web/native-affine.mjs",
@@ -550,7 +550,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },
@@ -625,6 +625,22 @@
       "scope": "Independent exact twelve target-native background word bindings, inactive lane normalization, host coordinate extent, sparse fixed-input mip integration; no private capture producer inferred. Independent typed exact shell graph vibrancy word decoding and explicit host-resolved appearance evaluation; no inferred native foreground topology or private ordering. Exact captured map replay and finite native geometry/scale; only inactive singular words normalized, host capture extent remains explicit.",
       "classification": "mixed",
       "gitBlob": "4ad809a5908b1cc33baf2af610694660024efe39"
+    },
+    {
+      "path": "web/window-appearance.mjs",
+      "line": 20,
+      "anchor": "export function inactiveWindowProfile",
+      "scope": "Captured native window endpoints, native-derived inactive profiles, analytic rendering, host activation transaction, and explicitly authored optional continuous premultiplied endpoint blending. Default adaptive selection and foreground coverage are bounded assumptions; exact native binding and face inputs supported.",
+      "classification": "mixed",
+      "gitBlob": "85f8e759a934cbd45c40f9736a1f2e16f812ff1a"
+    },
+    {
+      "path": "rust/window_appearance.rs",
+      "line": 21,
+      "anchor": "pub fn inactive_window_profile(",
+      "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented.",
+      "classification": "mixed",
+      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
     }
   ]
 }

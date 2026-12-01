@@ -31,6 +31,7 @@ jobs:
       - run: node scripts/compositor-parity.mjs
       - run: node scripts/native-appearance-parity.mjs
       - run: node scripts/air-optics-parity.mjs
+      - run: node scripts/window-activation-parity.mjs
       - run: node scripts/half-sampler-parity.mjs
       - run: node scripts/bgra8-native-parity.mjs
       - run: node scripts/blur-helper-parity.mjs
@@ -74,6 +75,7 @@ jobs:
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs
+      - run: node scripts/window-activation-gpu-check.mjs
       - run: node scripts/half-sampler-gpu-check.mjs
       - run: node scripts/bgra8-native-gpu-check.mjs
       - run: node scripts/shell-gpu-check.mjs

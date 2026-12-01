@@ -26,7 +26,7 @@
     "scope": "independent WGSL continuous appearance AIR algebra; not native half execution"
   },
   "sourceOverlay": {
-    "web/index.mjs": "ca635016a938792823d4404cb712c1d05682c8ca",
+    "web/index.mjs": "edb299ade4f460afdd5dc5fa17315c96d7621fa8",
     "web/shell-native-material.mjs": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
     "rust/shell_native_material.rs": "4ad809a5908b1cc33baf2af610694660024efe39",
     "types/shell.d.mts": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
@@ -36,5 +36,19 @@
     "tests/shell-supplements.test.mjs": "5dbe77eb8f2b46219e5642dc654129fd3e378c03"
   },
   "scope": "Exact graph CAColorMatrix bytes and clamp 1. Explicit host-resolved coverage, sampled color, destination and hue policy. Graph flags null; no native compositor join, foreground mask, symbol geometry or event selection inferred.",
-  "testedBaseCommit": "a2ca2e4b2b99977f7b1b15f0e5d6495102e396e9"
+  "testedBaseCommit": "f3dd3134d27ff57381cffa9c041fa1c4835a2bbf",
+  "priorQualification": {
+    "testedBaseCommit": "a2ca2e4b2b99977f7b1b15f0e5d6495102e396e9",
+    "sourceOverlay": {
+      "web/index.mjs": "ca635016a938792823d4404cb712c1d05682c8ca",
+      "web/shell-native-material.mjs": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
+      "rust/shell_native_material.rs": "4ad809a5908b1cc33baf2af610694660024efe39",
+      "types/shell.d.mts": "6ad0c2a97cd49b854decd0048f3e74cc89e02a9b",
+      "scripts/native-appearance-cases.mjs": "4fad1b71642474f4c3257f81321eebdc4dba93df",
+      "scripts/native-appearance-gpu-check.mjs": "c6aef67e79a720a571e4ab1ac39d8a5ef37759dd",
+      "tests/shell_supplements.rs": "c13cecf36232bab8077a21098b629ffe1d3714cf",
+      "tests/shell-supplements.test.mjs": "5dbe77eb8f2b46219e5642dc654129fd3e378c03"
+    }
+  },
+  "requalification": "Existing native evidence retained; Apple M2 and portable overlay checks rerun on window activation source."
 }

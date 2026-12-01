@@ -11,7 +11,11 @@
         "tests/shell-supplements.test.mjs",
         "tests/shell_supplements.rs",
         "docs/SHELL_SUPPLEMENTS.md",
-        "scripts/shell-gpu-check.mjs"
+        "scripts/shell-gpu-check.mjs",
+        "tests/window-activation.test.mjs",
+        "tests/window_activation.rs",
+        "docs/INACTIVE_WINDOW.md",
+        "scripts/window-activation-gpu-check.mjs"
       ]
     },
     {
@@ -39,7 +43,17 @@
         "docs/SHELL_SUPPLEMENTS.md",
         "scripts/shell-gpu-check.mjs",
         "evidence/qualification/shell-supplements/applicability.json",
-        "evidence/qualification/shell-materials/vibrancy-qualification.json"
+        "evidence/qualification/shell-materials/vibrancy-qualification.json",
+        "tests/window-activation.test.mjs",
+        "tests/window_activation.rs",
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/qualification/window-activation/receipt.json",
+        "evidence/qualification/window-activation/bindings.json",
+        "evidence/qualification/window-activation/capture-words.txt",
+        "evidence/qualification/window-activation/README.md",
+        "evidence/qualification/window-activation/apple-m2.json",
+        "evidence/qualification/window-activation/rust-js-parity.json",
+        "evidence/qualification/window-activation/manifest.json"
       ]
     },
     {
@@ -47,7 +61,10 @@
       "checks": [
         "docs/PUBLIC_INTERFACE.md",
         "tests/public-interface.test.mjs",
-        "tests/native_face_descriptor.rs"
+        "tests/native_face_descriptor.rs",
+        "tests/window-activation.test.mjs",
+        "tests/window_activation.rs",
+        "docs/INACTIVE_WINDOW.md"
       ]
     },
     {
@@ -63,7 +80,12 @@
         "evidence/qualification/shell-materials/receipt.json",
         "evidence/qualification/shell-materials/README.md",
         "evidence/qualification/shell-supplements/applicability.json",
-        "evidence/qualification/shell-materials/vibrancy-qualification.json"
+        "evidence/qualification/shell-materials/vibrancy-qualification.json",
+        "tests/window-activation.test.mjs",
+        "tests/window_activation.rs",
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/qualification/window-activation/manifest.json",
+        "evidence/qualification/window-activation/README.md"
       ]
     },
     {
@@ -88,7 +110,14 @@
         "evidence/qualification/shell-materials/receipt.json",
         "evidence/qualification/shell-materials/README.md",
         "evidence/qualification/shell-supplements/applicability.json",
-        "evidence/qualification/shell-materials/vibrancy-qualification.json"
+        "evidence/qualification/shell-materials/vibrancy-qualification.json",
+        "tests/window-activation.test.mjs",
+        "tests/window_activation.rs",
+        "docs/INACTIVE_WINDOW.md",
+        "scripts/window-activation-parity.mjs",
+        "scripts/window-activation-gpu-check.mjs",
+        "evidence/qualification/window-activation/apple-m2.json",
+        "evidence/qualification/window-activation/rust-js-parity.json"
       ]
     },
     {
@@ -98,7 +127,9 @@
         "scripts/package-check.mjs",
         "scripts/check-rust-package.py",
         "scripts/private-distribution.py",
-        "scripts/verify-private-release.py"
+        "scripts/verify-private-release.py",
+        "docs/INACTIVE_WINDOW.md",
+        "tests/window-activation.test.mjs"
       ]
     }
   ]

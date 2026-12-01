@@ -50,3 +50,9 @@ Competitor qualification is maintained independently on the `comparison-matrix` 
 - Executable ordinary/backdrop-aware vibrant color matrix and key/fill highlight AIR counterparts in Rust, JavaScript and independent WGSL.
 - Measured tint, vibrancy and button matrix numerical consumers; explicit native notification and realized capsule boundary integration.
 - Source-bound recovered helper IR, cross-backend parity and bounded native applicability checks. No invented native timing, hue producer or display lineage.
+### Window activation supplement
+
+- Added native-evidence inactive-window Regular and Clear backgrounds and explicit captured active/inactive bindings.
+- Added revisioned host activation, optional continuous endpoint mixing, foreground visibility and resolved tint interfaces.
+- Extended the existing native AIR transport to admit the measured terminal blur step only; retained all other precision checks.
+- Added source-bound evidence, independent Rust/WebGPU parity, package-consumer coverage and CI qualification.

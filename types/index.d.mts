@@ -279,3 +279,22 @@ export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInp
 export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
 export * from "./shell.mjs";
+
+/** Owned-window native endpoint profiles; fallback selection outside witnesses is portable. */
+export interface WindowInactiveProfile {readonly style:OpticalStyle;readonly scheme:Scheme;readonly blurRadius:number;readonly face:Readonly<ResolvedFilterMatrix>;readonly faceRows:readonly number[];readonly vibrancyOpacity:0;readonly scope:string}
+export function inactiveWindowProfile(options:{style:OpticalStyle;scheme:Scheme;size:Vec2;face?:ResolvedFilterMatrix|null}):WindowInactiveProfile;
+export interface WindowInactiveOptions {sourceRect:Rect;active?:AirUniforms|null;face?:ResolvedFilterMatrix|null;selectedSurfaceScale?:number;transformScale?:number;edr?:number;complex?:boolean}
+export function inactiveWindowUniforms(surface:Surface,options:WindowInactiveOptions):AirUniforms;
+export interface WindowActivation {readonly requestedActive:boolean;readonly committedActive:boolean;readonly revision:number}
+export function windowActivationState(active?:boolean):WindowActivation;
+export function requestWindowActivation(state:WindowActivation,active:boolean):WindowActivation;
+export function commitWindowActivation(state:WindowActivation,revision:number):WindowActivation;
+export function windowAppearanceWeight(fromActive:boolean,toActive:boolean,progress:number):number;
+export function windowGlassForeground(options:{style:OpticalStyle;scheme:Scheme;active:boolean;tintOpacity?:number|null;tintMatrix?:readonly number[]|null}):Readonly<{vibrancy:readonly number[];vibrancyOpacity:number;tintMatrix:readonly number[]|null;scope:string}>;
+export interface WindowFrameOptions extends WindowInactiveOptions,BackendOptions {inactive?:AirUniforms|null;inactiveBleed?:AirBleed|null}
+export interface WindowTransitionOptions extends WindowFrameOptions {active:AirUniforms;activeBleed?:AirBleed|null;inactiveWeight?:number}
+export function renderInactiveWindowFrame(surface:Surface,source:AirMipSource,viewport:Viewport,options:WindowFrameOptions):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function renderWindowGlassFrame(surface:Surface,source:AirMipSource,viewport:Viewport,options:WindowTransitionOptions):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function nativeWindowCapturedBinding(options:{style:OpticalStyle;scheme:Scheme;active:boolean;sourceRect?:Rect|null;edr?:number}):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;size:readonly [240,48];style:OpticalStyle;scheme:Scheme;active:boolean;scope:string}>;
+export function windowGlassForegroundQuery(appearance:ReturnType<typeof windowGlassForeground>,layer:"tint"|"vibrancy",operands:VibrantOperands):VibrantQuery|null;
+export function windowGlassForegroundLayer(appearance:ReturnType<typeof windowGlassForeground>,layer:"tint"|"vibrancy",operands:VibrantOperands):RGBA|null;

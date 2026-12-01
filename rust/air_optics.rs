@@ -72,12 +72,21 @@ pub fn coverage(distance: f64, fwidth: f64, opacity: f64) -> Result<f64> {
 fn matrix(rows: [[f64; 4]; 3], rgb: [f64; 3], scale: f64) -> [f64; 3] {
     rows.map(|r| scale * (r[0] * rgb[0] + r[1] * rgb[1] + r[2] * rgb[2]) + r[3])
 }
+// The measured terminal zero-width active-window ramp is a limiting step.
+// Exact equality uses the portable left-side convention.
+fn window_blur_step(u: &Uniforms) -> bool {
+    u.blur_distances[0] < -1.
+        && u.blur_distances[1..] == [-1., 0., 0.]
+        && u.blur_weights == [1., 0.5, 0., -0.5]
+}
 fn distribution(d: f64, u: &Uniforms) -> f64 {
     u.blur_weights[0]
         - (0..3)
             .map(|i| {
                 if u.blur_weights[i + 1] == 0. {
                     0.
+                } else if u.blur_distances[i + 1] == u.blur_distances[i] {
+                    u.blur_weights[i + 1] * f64::from(u8::from(d > u.blur_distances[i]))
                 } else {
                     u.blur_weights[i + 1]
                         * sat((d - u.blur_distances[i])
@@ -186,10 +195,10 @@ pub fn evaluate_background(
         ]
         .into_iter()
         .all(unit)
-        || u.blur_distances
-            .windows(2)
-            .enumerate()
-            .any(|(i, w)| w[1] < w[0] || w[1] == w[0] && u.blur_weights[i + 1] != 0.)
+        || u.blur_distances.windows(2).enumerate().any(|(i, w)| {
+            w[1] < w[0]
+                || w[1] == w[0] && u.blur_weights[i + 1] != 0. && !(i == 2 && window_blur_step(u))
+        })
     {
         return Err(Error("invalid explicit AIR operands"));
     }

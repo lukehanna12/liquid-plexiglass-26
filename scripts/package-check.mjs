@@ -14,7 +14,7 @@ try{
  const pack=Array.isArray(packed)?packed[0]:(packed.filename?packed:packed["@dofinances/liquid-plexiglass-26"]);
  assert.ok(pack&&typeof pack.filename==="string"&&Array.isArray(pack.files),"Unexpected npm pack metadata");
  assert.ok(pack.files.some(f=>f.path==="web/continuous.wgsl"));
- for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/native-appearance.wgsl","web/native-appearance.mjs","web/native-appearance-gpu.mjs","web/native-compositor.wgsl","web/native-compositor-gpu.mjs","web/index.mjs","web/native-affine.mjs","types/index.d.mts","types/reference.d.mts","types/webgpu.d.mts","types/native-affine.d.mts","types/shell.d.mts","web/shell-layout.mjs","web/shell-notifications.mjs","web/clock-font.mjs","docs/native/clock-font.swift","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
+ for(const path of ["web/vector-path.wgsl","web/canvas.wgsl","web/air-optics.wgsl","web/half-sampler.wgsl","web/native-appearance.wgsl","web/native-appearance.mjs","web/native-appearance-gpu.mjs","web/native-compositor.wgsl","web/native-compositor-gpu.mjs","web/index.mjs","web/native-affine.mjs","types/index.d.mts","types/reference.d.mts","types/webgpu.d.mts","types/native-affine.d.mts","types/shell.d.mts","web/window-appearance.mjs","web/shell-layout.mjs","web/shell-notifications.mjs","web/clock-font.mjs","docs/native/clock-font.swift","scripts/serve.mjs","demo/index.html"])assert.ok(pack.files.some(f=>f.path===path),path);
  assert.ok(!pack.files.some(f=>/^(evidence|native|\.github|tests|benchmark-output)\//.test(f.path)||f.path.endsWith(".test.mjs")));
  const consumer=join(temp,"consumer");mkdirSync(consumer);
  writeFileSync(join(consumer,"package.json"),JSON.stringify({name:"private-consumer-test",version:"1.0.0",private:true,type:"module"}));
@@ -29,7 +29,7 @@ try{
 
  const smoke=`
 import assert from "node:assert/strict";
-import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference,desktopWidget,dockLayout,clockFontRequest,renderShellFrame} from "@dofinances/liquid-plexiglass-26";
+import {Glass,ContinuousScene,glassEffect,renderReference,renderRebasedReference,desktopWidget,dockLayout,clockFontRequest,renderShellFrame,AirMipSource,renderInactiveWindowFrame,nativeWindowCapturedBinding,windowActivationState,requestWindowActivation,commitWindowActivation} from "@dofinances/liquid-plexiglass-26";
 import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
 import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
 import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine";
@@ -40,6 +40,11 @@ const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,sh
 const frame=renderReference(surface,source,{width:2,height:2,origin:[7,7],samples:1});
 assert.deepEqual(renderRebasedReference(surface,source,{width:2,height:2,origin:[7,7],samples:1}),frame);
 assert.equal(desktopWidget().rect[2],164);assert.equal(dockLayout({orientation:"left",length:500}).rect[2],59);assert.equal(clockFontRequest("12:34",63).family,".SFNS");assert.equal((await renderShellFrame(desktopWidget(),source,{width:1,height:1,origin:[80,80],samples:1},{backend:"cpu"})).length,4);
+const windowSource=new AirMipSource([{width:1,height:1,values:[.2,.4,.6,1]}]);
+const wb=nativeWindowCapturedBinding({style:"regular",scheme:"dark",active:false,sourceRect:[0,0,16,16]});
+assert.equal(wb.bytes.length,264);
+assert.equal((await renderInactiveWindowFrame(surface,windowSource,{width:1,height:1,origin:[8,8],samples:1},{sourceRect:[0,0,16,16],backend:"cpu"})).rgba.length,4);
+const activation=requestWindowActivation(windowActivationState(),false);assert.equal(commitWindowActivation(activation,activation.revision).committedActive,false);
 assert.equal(frame.length,16);assert.ok(frame.every(Number.isFinite));assert.ok(frame[3]>.5);
 assert.equal(typeof roundedBoxField,"function");assert.equal(typeof createEvaluator,"function");
 const server=await startServer();
@@ -52,7 +57,7 @@ try{
 }finally{await server.close();}
 `;
  writeFileSync(join(consumer,"smoke.mjs"),smoke);exec(process.execPath,["smoke.mjs"],consumer);
- const typed=`import { Glass, glassEffect, ContinuousScene, render, renderUnion, createCanvasRenderer, nativeFaceMatrix, desktopWidget, renderShellFrame, clockFontRequest, type Surface, type Viewport } from "@dofinances/liquid-plexiglass-26";
+ const typed=`import { Glass, glassEffect, ContinuousScene, render, renderUnion, createCanvasRenderer, nativeFaceMatrix, desktopWidget, renderShellFrame, clockFontRequest, AirMipSource, renderInactiveWindowFrame, nativeWindowCapturedBinding, type Surface, type Viewport } from "@dofinances/liquid-plexiglass-26";
 import { roundedBoxField } from "@dofinances/liquid-plexiglass-26/reference";
 import { query, createEvaluator } from "@dofinances/liquid-plexiglass-26/webgpu";
 import { nativeAffineMatrix } from "@dofinances/liquid-plexiglass-26/native-affine";
@@ -65,6 +70,9 @@ const offscreen = await createCanvasRenderer({width:2,height:2},scene,{offscreen
 offscreen.draw(surface); offscreen.dispose();
 await renderShellFrame(desktopWidget({active:true,scheme:"light"}),scene,view,{backend:"cpu"});clockFontRequest("12:34",63);
 nativeFaceMatrix({white:.8,black:.2,saturation:1,premultipliedFill:[0,0,0,0]});
+const windowSource = new AirMipSource([{width:1,height:1,values:[.2,.4,.6,1]}]);
+await renderInactiveWindowFrame(surface,windowSource,view,{sourceRect:[0,0,20,20],backend:"cpu"});
+nativeWindowCapturedBinding({style:"regular",scheme:"dark",active:false});
 roundedBoxField(0,0,20,20,4); query({x:0,y:0,w:20,h:20,r:4}); nativeAffineMatrix(.8,.2,1); void createEvaluator; void frame;
 // @ts-expect-error unknown material
 glassEffect({rect:[0,0,20,20],glass:new Glass({style:"incorrect"})});

@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
         prefix = f"{name}-{version}/"
         assert all(f.isfile() and f.name.startswith(prefix) and ".." not in Path(f.name).parts for f in files)
         names = {f.name.removeprefix(prefix) for f in files}
-        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "rust/shell.rs", "rust/clock_font.rs", "docs/native/clock-font.swift", "README.md"} <= names
+        assert {"Cargo.toml", "Cargo.lock", "rust/lib.rs", "rust/public.rs", "rust/shell.rs", "rust/window_appearance.rs", "rust/clock_font.rs", "docs/native/clock-font.swift", "README.md"} <= names
         assert not any(n.startswith(("evidence/", "native/", "tests/", "benchmark-output/", ".github/")) for n in names)
         t.extractall(extracted, filter="data")
     crate = extracted / f"{name}-{version}"
@@ -61,6 +61,13 @@ fn standalone_consumer() {
     let view = Viewport {origin:[80.,80.],..view};
     assert_eq!(render_layers(&w.layers,&scene,&view).unwrap().len(),4);
     validate_clock_request("12:34",63.).unwrap();
+    use liquid_plexiglass_26::{air_optics::MipSource,public::Style,window_appearance::{native_window_captured_binding,render_inactive_window_frame,InactiveOptions,WindowActivation}};
+    let binding=native_window_captured_binding(Style::Regular,Scheme::Dark,false,None,1.).unwrap();
+    assert_eq!(binding.uniforms.shadow_opacity,0.);
+    let mip=MipSource::new(vec![(1,1,vec![[0.2,0.4,0.6,1.]])]).unwrap();
+    let window=render_inactive_window_frame(&effect,&mip,&view,InactiveOptions::new([0.,0.,320.,64.]),None,None,[0.;2]).unwrap();
+    assert_eq!(window.len(),4);
+    let a=WindowActivation::new(true).request(false).unwrap();assert!(!a.commit(a.revision).unwrap().committed_active);
 }
 """)
     run(["cargo", "test", "--offline", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)

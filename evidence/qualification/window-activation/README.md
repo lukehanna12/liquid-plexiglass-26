@@ -1,0 +1,11 @@
+# Owned window activation controls
+
+Target: macOS 26.5.1 (25F80), Apple M2. `receipt.json` retains 22 runs of 13 observations each with actual key/main/application state and exact captured CAFilter scalar values, CGColor components and vibrancy matrix bytes. `bindings.json` retains eight valid separate active/inactive traces including 152 verified joins. The central row is the first 264-byte row with zero SDF offset in each trace. `capture-words.txt` is a text extraction for independent Rust tests. The raw captures are not output pixel measurements.
+
+The two Swift probes create only their own windows. To reproduce the state receipt, build the probe as the executable of a minimal macOS app bundle with CFBundlePackageType APPL and a unique bundle identifier. Launch it with `open -n -W Probe.app --args dark /path/to/empty-output.jsonl`. The file must exist. The probe records the full actual key-window state. Additional flags: clear, light, appkit, tint, interactive, width, height, gray. Reject runs where the observed focus does not match the stage or the application is inactive.
+
+For the binding probe, use the executable/module name BindingProbe, and launch the same app-bundle procedure with `open -n BindingProbe.app --args dark capture-inactive /path/to/empty-output.jsonl`. Omit capture-inactive for the active case. Attach LLDB only to this owned application process, break at the Swift marker, create the output filename plus .go gate, continue to the marker and import the existing shell-materials/trace.py. No system-service attachment, native file modification or SIP changes are necessary. The target UUID is verified by the trace. Each original joined byte buffer is retained with SHA256. The ordinary host display is not captured. The probe requires a valid focus state and exits after the three offscreen renders.
+
+The earlier direct executable launch produced invalid non-key observations and was discarded. The source of truth is the valid bundled-app receipt. The earlier unsuccessful C-thunk marker attempt is not counted; the Swift marker was used for successful joins.
+
+See docs/INACTIVE_WINDOW.md for exact scope, native versus portable classification, and public integration.

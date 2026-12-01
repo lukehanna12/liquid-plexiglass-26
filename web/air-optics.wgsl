@@ -157,7 +157,7 @@ fn sampleAir(uv:vec2<f32>,z:f32,native:f32)->vec4<f32>{
 }
 fn snap(x:vec3<f32>)->vec3<f32>{return select(x,vec3<f32>(0.0),abs(x)<vec3<f32>(EPS));}
 fn distribution(d:f32,q:Query)->f32{
- var w=q.weights.x;for(var i=0u;i<3u;i++){let a=q.weights[i+1u];if(a!=0.0){w-=a*sat((d-q.distances[i])/(q.distances[i+1u]-q.distances[i]));}}return w;
+ var w=q.weights.x;for(var i=0u;i<3u;i++){let a=q.weights[i+1u];if(a!=0.0){let lo=q.distances[i];let hi=q.distances[i+1u];if(hi==lo){w-=a*select(0.0,1.0,d>lo);}else{w-=a*sat((d-lo)/(hi-lo));}}}return w;
 }
 fn evaluate(q:Query)->Result{
  let d=q.shape.x;let coverage=q.shape.z;let n=vec2<f32>(dot(q.normalMatrix.xy,q.point.zw),dot(q.normalMatrix.zw,q.point.zw));

@@ -573,3 +573,4 @@ export {notificationState,advanceNotification,notificationLayout,notificationDur
 export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mjs";
 
 export {nativeShellMaterial,nativeShellBinding,nativeShellCapturedBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "./shell-native-material.mjs";
+export {inactiveWindowProfile,inactiveWindowUniforms,windowActivationState,requestWindowActivation,commitWindowActivation,windowAppearanceWeight,windowGlassForeground,renderInactiveWindowFrame,renderWindowGlassFrame,nativeWindowCapturedBinding,windowGlassForegroundQuery,windowGlassForegroundLayer} from "./window-appearance.mjs";

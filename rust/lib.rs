@@ -861,3 +861,5 @@ pub mod clock_font;
 pub mod shell;
 
 pub mod shell_native_material;
+
+pub mod window_appearance;
