@@ -77,7 +77,6 @@ jobs:
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs
       - run: node scripts/window-activation-gpu-check.mjs
-      - run: node scripts/native-controls-gpu-check.mjs
       - run: node scripts/half-sampler-gpu-check.mjs
       - run: node scripts/bgra8-native-gpu-check.mjs
       - run: node scripts/shell-gpu-check.mjs
@@ -90,8 +89,31 @@ jobs:
           name: webgpu-parity
           path: benchmark-output/
 
+  native-control-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/native-controls-gpu-check.mjs
+        env:
+          LP_CONTROL_SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-control-webgpu-${{ matrix.shard }}
+          path: benchmark-output/native-controls-gpu.json
+          if-no-files-found: error
+
   qualify-private-release:
-    needs: [portable, webgpu]
+    needs: [portable, webgpu, native-control-webgpu]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -100,6 +122,11 @@ jobs:
         with:
           name: private-distribution
           path: verified-distribution
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-control-webgpu-*
+          path: control-qualification
+      - run: python3 scripts/verify-control-shards.py control-qualification
       - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json
       - uses: actions/upload-artifact@v4
         with:
