@@ -107,7 +107,11 @@ test("endpoint rendering, optional continuous blend, source immutability and fai
 test("window evidence and replay inputs have a source-bound integrity manifest",()=>{
  const manifest=JSON.parse(readFileSync(new URL("../evidence/qualification/window-activation/manifest.json",import.meta.url)));
  assert.equal(manifest.schema,1);
- for(const [path,digest] of Object.entries(manifest.sha256))assert.equal(sha(readFileSync(new URL("../"+path,import.meta.url))),digest,path);
+ // Preserve the historical window receipt against its actual tested bytes.
+ // The later oracle-clock-binding overlay is independently checked by the
+ // release-baseline, source-provenance and current endpoint parity tests.
+ const prior={"web/air-optics.mjs":"benchmarks/baselines/oracle-clock-binding/web-air-optics.mjs.prior","rust/air_optics.rs":"benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.prior"};
+ for(const [path,digest] of Object.entries(manifest.sha256))assert.equal(sha(readFileSync(new URL("../"+(prior[path]??path),import.meta.url))),digest,path);
  const gpu=JSON.parse(readFileSync(new URL("../evidence/qualification/window-activation/apple-m2.json",import.meta.url)));
  assert.equal(gpu.native,true);assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,25);assert.equal(gpu.foregroundCases,12);assert.ok(gpu.maxAbsoluteError<1e-6);
 });
