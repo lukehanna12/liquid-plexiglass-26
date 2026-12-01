@@ -2,14 +2,15 @@ import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {startServer} from "./serve.mjs";
 import {mkdir,writeFile} from "node:fs/promises";
+import {template,filterInputs} from "./resolved-filter-fixtures.mjs";
 const native=process.env.LP_NATIVE==="1";
 const server=await startServer();let browser;
 try{
  const executablePath=process.env.LP_BROWSER;
  browser=await chromium.launch({...(executablePath?{executablePath}:{channel:"chromium"}),headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async native=>{
-  const {Glass,glassEffect,glassEffectUnion,GlassEffectContainer,ContinuousScene,renderContainer,renderContainerReference,prepareVectorPath,rebaseContainer}=await import("/web/index.mjs");
+ const result=await page.evaluate(async ({native,t,q})=>{
+  const {Glass,glassEffect,glassEffectUnion,GlassEffectContainer,ContinuousScene,renderContainer,renderContainerReference,prepareVectorPath,rebaseContainer,AirMipSource,renderResolvedContainerBatchFrame}=await import("/web/index.mjs");
   const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error("No GPU");
   const info={vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter};
   if(native&&(info.isFallbackAdapter||!/apple/i.test(JSON.stringify(info))))throw Error("Not Apple GPU");
@@ -32,8 +33,15 @@ try{
   const deep=await renderContainer(r.container,r.scene,r.viewport,r.state);
   const near=renderContainerReference(x,scene,{...view,origin:[24+1e-6,17-1e-6]});
   if(deep.some((v,i)=>v!==near[i]))throw Error("Rebased deep container mismatch");
-  return {max,count,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
- },native);
+  const airSource=AirMipSource.fromHalfWords([{width:64,height:64,words:Array.from({length:4096},(_,i)=>[0x3000+(i%16)*32,0x3800,0x3a00,0x3c00]).flat()}]);
+  const shared=new GlassEffectContainer({spacing:16}).add(glassEffect({rect:[0,0,24,24],shape:"capsule"})).add(glassEffect({rect:[31,0,80,80],shape:"capsule",glass:Glass.regular.tint([1,0,0,1])}));
+  const g=shared.backdropBatches()[0],view2={width:16,height:8,origin:[17,7],samples:2},opts={sourceRect:[-8,-8,128,128]};
+  const ac=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"cpu"});
+  const ag=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"gpu"});
+  let airMax=0;for(let i=0;i<ac.rgba.length;i++)airMax=Math.max(airMax,Math.abs(ac.rgba[i]-ag.rgba[i]));
+  if(airMax>2e-4)throw Error("Shared AIR mismatch "+airMax);
+  return {max,count,airMax,airChannels:ac.rgba.length,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
+ },{native,t:[...template()],q:filterInputs(0)});
  assert.ok(result.max<.005,JSON.stringify(result));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/container-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}

@@ -139,3 +139,53 @@ Evidence: `evidence/qualification/native-container/`, seven compressed raw
 captures, five Swift probe sources, and a compact Rust replay corpus. The
 replays qualify 1,315 of 1,657 graph observations, including standalone size
 controls, 1,657 batches and 29,826 scalar comparisons per implementation.
+
+
+### Shared backdrop and explicit AIR union rendering
+
+The follow-up mounted three-element probe (264 observations in light and dark)
+establishes that distinct tint values, explicit transparent tint, and interactive
+flags do not split the underlying native backdrop. The batch key on the
+qualified geometry is style and appearance, not full Glass value equality.
+An explicit union within that batch uses the first member's shape **and** tint
+descriptor, even if the other members differ. Separate nonempty Regular and
+Clear batches retain order of first appearance. Native identity-only empty
+placeholders are omitted from the optical output.
+
+`backdropBatches()` / `backdrop_batches()` expose this plan;
+`batches()` retains portable presentation sub-batches for incompatible tint
+or interaction states after explicit union collapse. The follow-up replay
+checks 312 nonempty backdrops, 528 SDF element geometries, 112 tint gradient
+layers (counts only), and 5,616 raw filter scalar comparisons per implementation.
+Custom vector paths and explicit context/projection/binding overrides remain
+outside this mounted topology qualification.
+
+`resolveContainerBatchFilter(group, template, inputs)` /
+`native_filter::resolve_container_batch` projects measured geometry operands
+onto the explicit LPH binding, for short dimensions in 8–200 points. It
+recomputes inner, outer, bleed, shadow envelopes, terminal blur ramp,
+observed opacity, and selected blur words through the existing resolver.
+The first four blur distances/weights map to the LPH ramp; no fifth distance
+lane is invented. The current template and host inputs remain authoritative
+for unresolved shadow coverage scale, adaptive color matrices, selected
+Surface scale, capture coordinates, auxiliary scale outside the retained
+route, EDR and context. This is a projected binding, not a direct native ABI
+capture for the container.
+
+`renderResolvedContainerBatchFrame(group, spacing, source, template, inputs,
+viewport, options)` / `Binding::render_container_batch` evaluate a whole
+backdrop through the recovered continuous AIR background operator, including
+outer refraction, bleed, and offset shadow. `renderAirUnionFrame` /
+`render_air_union_frame` also accept a caller-resolved uniform state directly.
+Geometry is evaluated at final logical subsamples, not rasterized to an
+intermediate field. All source and shadow-offset precision checks are applied
+to every member. Independent Rust and JS replay the same generated 272-byte
+projected binding and 512-channel portable frame; those fixtures are not
+native framebuffer measurements.
+
+The exact native ordinary smooth merger and animated topology/appearance
+producer are still unresolved, and the separate native tint gradient and
+interactive highlight compositor is not reproduced by this backdrop-only
+route. Default presentation still uses the portable appearance projection.
+The original static corpus remains unchanged; new raw evidence and probe
+are retained in `evidence/qualification/native-container-shared/`.

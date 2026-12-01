@@ -289,7 +289,107 @@ pub fn resolve(template: &[u8], layout: Layout, edr: f64, q: Inputs) -> Result<B
     binding.source_dimensions = Some(q.source_dimensions);
     Ok(binding)
 }
+/// Bind observed container geometry and opacity inputs to an explicit host
+/// template. Unrecovered Context and capture operands remain host-supplied.
+pub fn resolve_container_batch(
+    group: &[crate::public::Effect],
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    mut q: Inputs,
+) -> Result<Binding> {
+    let p = crate::public::container_batch_filter_scalars(group)?;
+    if template.len() != layout.size() {
+        return Err(Error("invalid container filter template"));
+    }
+    let mut bytes = template.to_vec();
+    let b = &mut bytes[layout.offset()..];
+    for (off, v) in [
+        (16, p.inner_amount),
+        (20, 1. / p.inner_height),
+        (24, p.outer_amount),
+        (28, 1. / p.outer_height),
+        (32, -1.),
+        (36, -0.5),
+        (48, p.bleed_amount),
+        (
+            52,
+            if p.bleed_height == 0. {
+                0.
+            } else {
+                1. / p.bleed_height
+            },
+        ),
+        (56, p.shadow_amount),
+        (60, 1. / p.shadow_height),
+    ] {
+        put(b, off, v)?;
+    }
+    for (i, v) in [1., 0.5, 0., -0.5, p.blur_distance0, -1., 0., 0.]
+        .into_iter()
+        .enumerate()
+    {
+        put_half(b, 160 + 2 * i, v)?;
+    }
+    let glass = group[0].glass();
+    for (off, v) in [
+        (176, 1.),
+        (178, 0.),
+        (182, 1.),
+        (188, 0.),
+        (
+            192,
+            if glass.style == crate::public::Style::Regular {
+                0.3
+            } else {
+                0.
+            },
+        ),
+        (196, -1.),
+        (198, -0.5),
+        (202, 0.),
+        (204, 0.97),
+        (208, 1.),
+    ] {
+        put_half(b, off, v)?;
+    }
+    q.holding_tone_enabled = true;
+    q.bleed_darken =
+        glass.style == crate::public::Style::Clear || glass.scheme == crate::public::Scheme::Light;
+    q.blur_radius = p.blur_radius;
+    q.bleed_opacity = p.bleed_opacity;
+    q.bleed_blur_radius = p.bleed_blur_radius;
+    q.shadow_opacity = p.shadow_opacity;
+    q.shadow_blur_radius = p.shadow_blur_radius;
+    resolve(&bytes, layout, edr, q)
+}
 impl Binding {
+    pub fn render_container_batch(
+        &self,
+        group: &[crate::public::Effect],
+        spacing: f64,
+        source: &crate::air_optics::MipSource,
+        view: &crate::Viewport,
+        source_rect: [f64; 4],
+    ) -> Result<Vec<Color>> {
+        if self
+            .source_dimensions
+            .is_some_and(|d| source.dimensions() != d.map(|v| v as usize))
+        {
+            return Err(Error("resolved filter source dimensions mismatch"));
+        }
+        crate::public::render_air_union_frame(
+            group,
+            spacing,
+            source,
+            &self.uniforms,
+            view,
+            source_rect,
+            self.shadow_offset,
+            Some(&self.bleed),
+        )
+    }
+
     pub fn render(
         &self,
         effect: &crate::public::Effect,

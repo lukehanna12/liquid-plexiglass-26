@@ -1260,88 +1260,16 @@ impl Effect {
         shadow_offset: Vec2,
         bleed: Option<&crate::air_optics::Bleed>,
     ) -> Result<Vec<Color>> {
-        if let Some(b) = bleed {
-            b.validate()?;
-        }
-        if self.glass.style == Style::Identity
-            || !finite(&source_rect)
-            || !finite(&shadow_offset)
-            || source_rect[2] <= 0.
-            || source_rect[3] <= 0.
-        {
-            return Err(Error("invalid explicit AIR frame"));
-        }
-        let surface = self.resolve(Interaction::default())?;
-        // Only the coordinate validation uses this one-texel logical extent.
-        // The real optical source is the immutable supplied mip lattice.
-        let extent = Scene::new(
-            1,
-            1,
-            vec![[0.; 4]],
-            [source_rect[0], source_rect[1]],
-            [source_rect[2], source_rect[3]],
-        )?;
-        viewport.validate_precision(&surface, &extent)?;
-        let shifted = Viewport {
-            origin: [
-                viewport.origin[0] + shadow_offset[0],
-                viewport.origin[1] + shadow_offset[1],
-            ],
-            ..*viewport
-        };
-        shifted.validate_precision(&surface, &extent)?;
-        let rate = viewport.density * viewport.magnification;
-        let budget = 1. / rate / 16.;
-        let count = (viewport.samples * viewport.samples) as f64;
-        let mut out = vec![[0.; 4]; viewport.width * viewport.height];
-        let field = |p: Vec2| -> Result<Field> {
-            let local = [p[0] - surface.center[0], p[1] - surface.center[1]];
-            match &self.path {
-                Some(path) => path.field_with_tolerance(local, budget),
-                None => surface.shape.field(local, surface.size),
-            }
-        };
-        for y in 0..viewport.height {
-            for x in 0..viewport.width {
-                for sy in 0..viewport.samples {
-                    for sx in 0..viewport.samples {
-                        let p = [
-                            viewport.origin[0]
-                                + (x as f64 + (sx as f64 + 0.5) / viewport.samples as f64) / rate,
-                            viewport.origin[1]
-                                + (y as f64 + (sy as f64 + 0.5) / viewport.samples as f64) / rate,
-                        ];
-                        let g = field(p)?;
-                        let sd = if shadow_offset == [0.; 2] {
-                            g.distance
-                        } else {
-                            field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
-                        };
-                        let v = source
-                            .evaluate_background(
-                                crate::air_optics::Point {
-                                    uv: [
-                                        (p[0] - source_rect[0]) / source_rect[2],
-                                        (p[1] - source_rect[1]) / source_rect[3],
-                                    ],
-                                    normal: g.normal,
-                                    distance: g.distance,
-                                    shadow_distance: sd,
-                                    coverage: if g.distance <= 0. { 1. } else { 0. },
-                                    shadow_shape_opacity: 1.,
-                                },
-                                uniforms,
-                                bleed,
-                            )?
-                            .rgba;
-                        for k in 0..4 {
-                            out[y * viewport.width + x][k] += v[k] / count;
-                        }
-                    }
-                }
-            }
-        }
-        Ok(out)
+        render_air_union_frame(
+            std::slice::from_ref(self),
+            0.,
+            source,
+            uniforms,
+            viewport,
+            source_rect,
+            shadow_offset,
+            bleed,
+        )
     }
     fn compatible(&self, other: &Self) -> bool {
         self.glass == other.glass
@@ -1483,12 +1411,26 @@ pub fn native_container_filter_scalars(
     })
 }
 fn native_container_eligible(e: &Effect) -> bool {
-    !e.glass.has_tint
-        && !e.glass.interactive
-        && e.path.is_none()
-        && e.context.is_none()
-        && !e.air_background
-        && e.native_face_binding.is_none()
+    e.path.is_none() && e.context.is_none() && !e.air_background && e.native_face_binding.is_none()
+}
+pub fn container_batch_filter_scalars(group: &[Effect]) -> Result<ContainerFilterScalars> {
+    if group.is_empty()
+        || group.iter().any(|e| {
+            !native_container_eligible(e)
+                || e.glass.style == Style::Identity
+                || e.glass.style != group[0].glass.style
+                || e.glass.scheme != group[0].glass.scheme
+        })
+    {
+        return Err(Error("expected compatible native backdrop batch"));
+    }
+    let dims = group.iter().map(|e| e.rect[2].min(e.rect[3]));
+    let lo = dims.clone().fold(f64::INFINITY, f64::min);
+    let hi = dims.fold(0., f64::max);
+    if lo < 8. || hi > 200. {
+        return Err(Error("outside measured container filter dimensions"));
+    }
+    native_container_filter_scalars(group[0].glass.style, group[0].glass.scheme, lo, hi)
 }
 fn container_rect(e: &Effect) -> [f64; 4] {
     let [x, y, w, h] = e.rect;
@@ -1610,7 +1552,7 @@ impl EffectContainer {
         groups
     }
     /// Static native-style render batches. Legacy groups() remains a proximity query.
-    pub fn batches(&self) -> Vec<Vec<Effect>> {
+    pub fn backdrop_batches(&self) -> Vec<Vec<Effect>> {
         let active: Vec<_> = self
             .effects
             .iter()
@@ -1626,7 +1568,10 @@ impl EffectContainer {
             if fallback.iter().flatten().any(|&a| std::ptr::eq(a, e)) {
                 continue;
             }
-            if let Some(g) = groups.iter_mut().find(|g| g[0].compatible(e)) {
+            if let Some(g) = groups
+                .iter_mut()
+                .find(|g| g[0].glass.style == e.glass.style && g[0].glass.scheme == e.glass.scheme)
+            {
                 g.push(e);
             } else {
                 groups.push(vec![e]);
@@ -1659,6 +1604,26 @@ impl EffectContainer {
         }
         planned.sort_by_key(|r| r.0);
         planned.into_iter().map(|r| r.1).collect()
+    }
+    /// Presentation sub-batches retain the portable tint/interaction projection.
+    pub fn batches(&self) -> Vec<Vec<Effect>> {
+        self.backdrop_batches()
+            .into_iter()
+            .flat_map(|group| {
+                if !group.iter().all(native_container_eligible) {
+                    return vec![group];
+                }
+                let mut result: Vec<Vec<Effect>> = vec![];
+                for e in group {
+                    if let Some(g) = result.iter_mut().find(|g| g[0].compatible(&e)) {
+                        g.push(e);
+                    } else {
+                        result.push(vec![e]);
+                    }
+                }
+                result
+            })
+            .collect()
     }
 }
 pub fn sample_effect_group(
@@ -1696,6 +1661,16 @@ fn sample_resolved_group<E: std::borrow::Borrow<Effect>>(
     tolerance: Option<f64>,
     carrier: usize,
 ) -> Result<Color> {
+    let a = resolved_union_field(effects, surfaces, p, spacing, tolerance)?;
+    surfaces[carrier].evaluate_field(scene, p, a)
+}
+fn resolved_union_field<E: std::borrow::Borrow<Effect>>(
+    effects: &[E],
+    surfaces: &[Surface],
+    p: Vec2,
+    spacing: f64,
+    tolerance: Option<f64>,
+) -> Result<Field> {
     let field = |i: usize| -> Result<Field> {
         let s = &surfaces[i];
         let local = [p[0] - s.center[0], p[1] - s.center[1]];
@@ -1733,7 +1708,105 @@ fn sample_resolved_group<E: std::borrow::Borrow<Effect>>(
             },
         };
     }
-    surfaces[carrier].evaluate_field(scene, p, a)
+    Ok(a)
+}
+/// Explicit resolved AIR backdrop evaluation over continuous union geometry.
+/// No native SDF-merger or tint/interaction compositor equivalence is implied.
+pub fn render_air_union_frame(
+    effects: &[Effect],
+    spacing: f64,
+    source: &crate::air_optics::MipSource,
+    uniforms: &crate::air_optics::Uniforms,
+    viewport: &Viewport,
+    source_rect: [f64; 4],
+    shadow_offset: Vec2,
+    bleed: Option<&crate::air_optics::Bleed>,
+) -> Result<Vec<Color>> {
+    if let Some(b) = bleed {
+        b.validate()?;
+    }
+    if effects.is_empty()
+        || effects.iter().any(|e| e.glass.style == Style::Identity)
+        || !spacing.is_finite()
+        || spacing < 0.
+        || !finite(&source_rect)
+        || !finite(&shadow_offset)
+        || source_rect[2] <= 0.
+        || source_rect[3] <= 0.
+    {
+        return Err(Error("invalid explicit AIR frame"));
+    }
+    let surfaces: Vec<_> = effects
+        .iter()
+        .map(|e| e.resolve(Interaction::default()))
+        .collect::<Result<_>>()?;
+    // Only the coordinate validation uses this one-texel logical extent.
+    // The real optical source is the immutable supplied mip lattice.
+    let extent = Scene::new(
+        1,
+        1,
+        vec![[0.; 4]],
+        [source_rect[0], source_rect[1]],
+        [source_rect[2], source_rect[3]],
+    )?;
+
+    let shifted = Viewport {
+        origin: [
+            viewport.origin[0] + shadow_offset[0],
+            viewport.origin[1] + shadow_offset[1],
+        ],
+        ..*viewport
+    };
+    for surface in &surfaces {
+        viewport.validate_precision(surface, &extent)?;
+        shifted.validate_precision(surface, &extent)?;
+    }
+    let rate = viewport.density * viewport.magnification;
+    let budget = 1. / rate / 16.;
+    let count = (viewport.samples * viewport.samples) as f64;
+    let mut out = vec![[0.; 4]; viewport.width * viewport.height];
+    let field = |p| resolved_union_field(effects, &surfaces, p, spacing, Some(budget));
+    for y in 0..viewport.height {
+        for x in 0..viewport.width {
+            for sy in 0..viewport.samples {
+                for sx in 0..viewport.samples {
+                    let p = [
+                        viewport.origin[0]
+                            + (x as f64 + (sx as f64 + 0.5) / viewport.samples as f64) / rate,
+                        viewport.origin[1]
+                            + (y as f64 + (sy as f64 + 0.5) / viewport.samples as f64) / rate,
+                    ];
+                    let g = field(p)?;
+                    let sd = if shadow_offset == [0.; 2] {
+                        g.distance
+                    } else {
+                        field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
+                    };
+                    let v = source
+                        .evaluate_background(
+                            crate::air_optics::Point {
+                                uv: [
+                                    (p[0] - source_rect[0]) / source_rect[2],
+                                    (p[1] - source_rect[1]) / source_rect[3],
+                                ],
+                                normal: g.normal,
+                                distance: g.distance,
+                                shadow_distance: sd,
+                                coverage: if g.distance <= 0. { 1. } else { 0. },
+                                shadow_shape_opacity: 1.,
+                            },
+                            uniforms,
+                            bleed,
+                        )?
+                        .rgba;
+                    for k in 0..4 {
+                        out[y * viewport.width + x][k] += v[k] / count;
+                    }
+                }
+            }
+        }
+    }
+    Ok(out)
 }
 type ResolvedGroup = (Vec<Effect>, Vec<Surface>, usize);
 

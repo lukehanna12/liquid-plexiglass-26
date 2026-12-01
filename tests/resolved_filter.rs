@@ -171,3 +171,59 @@ fn captured_clock_binding_qualifies_only_measured_terminal_ramp() {
     bad[190..192].copy_from_slice(&0x3c00u16.to_le_bytes());
     assert!(decode(&bad, Layout::Base224, 1.).is_err());
 }
+
+#[test]
+fn resolved_container_batch_binding_and_render() {
+    use liquid_plexiglass_26::{native_filter::resolve_container_batch, public::EffectContainer};
+    let mut c = EffectContainer::new(16.).unwrap();
+    c.add(
+        Effect::new(
+            "a",
+            [0., 0., 24., 24.],
+            Glass::REGULAR,
+            PublicShape::Capsule,
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    c.add(
+        Effect::new(
+            "b",
+            [31., 0., 80., 80.],
+            Glass::REGULAR,
+            PublicShape::Capsule,
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    let groups = c.backdrop_batches();
+    let g = &groups[0];
+    let b = resolve_container_batch(g, TEMPLATE, Layout::Sdf272, 1., input(0)).unwrap();
+    let fixture =
+        include_bytes!("../evidence/qualification/native-container-shared/portable-binding.bin");
+    assert_eq!(&b.bytes, fixture);
+    let source = MipSource::from_half_words(vec![(
+        64,
+        64,
+        [0x3400, 0x3800, 0x3a00, 0x3c00].repeat(4096),
+    )])
+    .unwrap();
+    let view = Viewport {
+        width: 16,
+        height: 8,
+        origin: [17., 7.],
+        density: 1.,
+        magnification: 1.,
+        samples: 2,
+    };
+    let frame = b
+        .render_container_batch(g, 16., &source, &view, [-8., -8., 128., 128.])
+        .unwrap();
+    let reference =
+        include_bytes!("../evidence/qualification/native-container-shared/portable-frame.bin");
+    for (a, bb) in frame.iter().flatten().zip(reference.chunks_exact(4)) {
+        let v = f32::from_le_bytes(bb.try_into().unwrap()) as f64;
+        assert!((a - v).abs() < 2e-6, "{a} != {v}");
+    }
+    assert_eq!(frame.len() * 16, reference.len());
+}

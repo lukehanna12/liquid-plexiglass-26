@@ -1,0 +1,47 @@
+{
+  "target": "macOS 26.5.1 25F80 / Apple M2",
+  "observations": 264,
+  "nonemptyBatches": 312,
+  "elements": 528,
+  "gradientLayers": 112,
+  "emptyIdentityPlaceholders": 24,
+  "scalarKeys": [
+    "BlurRadius",
+    "InnerRefractionAmount",
+    "InnerRefractionHeight",
+    "OuterRefractionAmount",
+    "OuterRefractionHeight",
+    "BleedAmount",
+    "BleedHeight",
+    "BleedBlurRadius",
+    "BleedOpacity",
+    "ShadowAmount",
+    "ShadowHeight",
+    "ShadowRadius",
+    "ShadowBlurRadius",
+    "ShadowOpacity",
+    "ShadowVibrancyContribution",
+    "SDRShadowOpacity",
+    "BlurDistance0",
+    "BlurDistance4"
+  ],
+  "captures": [
+    {
+      "file": "container-mixed-dark.jsonl.gz",
+      "rows": 132,
+      "sha256": "4c2ea215a657a6d428de2be58fcf5bb6e2d928b59dffd403a155d385ae619040"
+    },
+    {
+      "file": "container-mixed-light.jsonl.gz",
+      "rows": 132,
+      "sha256": "e17cbbea646030b938768cf2b6734db9b8db01b8f5efe8a62b34453a7da3178e"
+    }
+  ],
+  "portableFixtures": {
+    "portable-binding.bin": "9bcc5ad41398e59780d180337b159ffe804243f33312425925ae50a6e46e97c1",
+    "portable-frame.bin": "0af4961b56250e5338b368932991cf6eeb64080b554ebd69d9943e94d62022d6",
+    "cases.tsv": "848ad400042b2727454c8f7ba828a7fb508f2fce1b6355516f7ba89c2c055c9a",
+    "ContainerMixedProbe.swift": "ebd8e83b79ea3e2511c60d271d6626a011f35300588dc00ffa47e7a2735ee171"
+  },
+  "portableScope": "Generated host-resolved projected binding and portable frame, cross-backend regression only, not native framebuffer capture"
+}

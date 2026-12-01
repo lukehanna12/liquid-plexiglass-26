@@ -123,6 +123,7 @@ export class GlassEffectContainer {
   add(surface:Surface):this;
   groups():Surface[][];
   batches():Surface[][];
+  backdropBatches():Surface[][];
 }
 export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
   constructor(options?:{spacing?:number;contentView?:T});
@@ -184,6 +185,7 @@ export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"ba
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
 export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
 export function airCoverage(distance:number,fwidth:number,opacity?:number):number;
@@ -281,6 +283,8 @@ export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInp
 
 export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
+export function resolveContainerBatchFilter(group:readonly Surface[],template:Uint8Array,inputs:ResolvedFilterInputs):ReturnType<typeof resolveNativeFilter>;
+export function renderResolvedContainerBatchFrame(group:readonly Surface[],spacing:number,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):ReturnType<typeof renderAirFrame>;
 export * from "./shell.mjs";
 
 /** Owned-window native endpoint profiles; fallback selection outside witnesses is portable. */

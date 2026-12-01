@@ -13,7 +13,7 @@ Logical geometry includes native modes 4/5, a Euclidean round/capsule extension,
 | rectangles / capsules / circles / asymmetric corners | yes | yes | finite modes + analytic shapes |
 | arbitrary vector contours | CPU/GPU Bézier | adaptive even-odd and nonzero curve field | simple disjoint or nested outlines, bounded |
 | effect identity / namespace | yes | Effect descriptor | authored semantics |
-| container spacing / union | static native-style batches, first-member bounding-shape unions, size-reduced filter operands | EffectContainer and explicit union field | measured layer topology and operands; smooth-min approximation, no exact native merger law |
+| container spacing / union | native-style shared backdrop batches, first-member bounding-shape unions, size-reduced operands and explicit AIR union rendering | EffectContainer and explicit union field | measured layer topology and operands; smooth-min approximation, no exact native merger law |
 | matched/materialize/identity transitions | yes | Effect descriptor matched / materialize / identity | interpolation, no native timing proof |
 | glass / prominent button | yes, explicit Glass overload | style constructors | authored tint and event response |
 | AppKit view lifecycle, native content interaction, environmental accessibility | host integration required | host integration required | not a full AppKit replacement |

@@ -3,6 +3,7 @@ import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
 import {resolveNativeFilter} from "./native-filter.mjs";
+import {binary16Bits} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter};
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
@@ -349,7 +350,7 @@ export function rebaseFrame(surface,scene,viewport,state={}, {anchor=viewport?.o
  const active=surface.glass.isInteractive&&((state.hover??0)!==0||(state.press??0)!==0);
  const pointer=active?[...relative(p.slice(0,2)),...p.slice(2)]:[...origin,...p.slice(2)];
  if(![...rect,...origin,...sourceOrigin,...pointer].every(Number.isFinite))throw RangeError("Local coordinates overflow");
- const localized=glassEffect({...surface,rect,radii:surface.geometry.radii});
+ const localized=glassEffect({...surface,rect,radii:surface.radii});
  const source=scene.withOrigin(sourceOrigin);
  const localView={width:view.width,height:view.height,origin:Object.freeze(origin),density:view.density,magnification:view.magnification,samples:view.samples};
  return Object.freeze({surface:localized,scene:source,viewport:Object.freeze(localView),state:Object.freeze({...state,pointer:Object.freeze(pointer)})});
@@ -387,10 +388,10 @@ export async function render(surface,scene,viewport,state,{backend="auto"}={}){
 }
 // Public semantic counterparts. Union planning and transition interpolation are
 // portable authored behavior, not native morph/merge equations.
-// Native static container batching is distinct from proximity groups. Restrict
-// the native-qualified plan to untinted presentation geometry with no supplied
-// material/context override; unsupported combinations keep the authored route.
-const nativeContainerEligible=s=>!s.glass.hasTint&&!s.glass.isInteractive&&!s.path&&!s.blurContext&&s.projection==="presentation"&&s.nativeFaceBinding===undefined&&["capsule","circle","rounded-rectangle","rectangle"].includes(s.shape);
+// Native backdrop batching is distinct from proximity groups. Standard
+// presentation geometry with no material/context override is qualified.
+// Tint/interaction layers remain a separate portable presentation projection.
+const nativeContainerEligible=s=>!s.path&&!s.blurContext&&s.projection==="presentation"&&s.nativeFaceBinding===undefined&&["capsule","circle","rounded-rectangle","rectangle"].includes(s.shape);
 const shortDimension=s=>Math.min(s.rect[2],s.rect[3]);
 function containerCarrier(group){return group.every(nativeContainerEligible)?group.reduce((a,b)=>shortDimension(b)>shortDimension(a)?b:a):group[0];}
 // On-screen native CAFilter operands, not a selected offscreen Surface scale.
@@ -414,13 +415,13 @@ export class GlassEffectContainer {
   const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
   for(const s of active){const same=g=>g.some(t=>sameMaterial(t,s)&&((s.union!==null&&s.union===t.union&&(s.unionNamespace??s.namespace)===(t.unionNamespace??t.namespace))||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
  }
- // Actual static render batches; groups() retains the legacy proximity API.
- batches(){
+ // Native backdrop topology, including distinct tint and interaction descriptors.
+ backdropBatches(){
   const active=this.surfaces.filter(s=>s.glass.style!=="identity"),batches=[];
   const fallback=this.groups().filter(g=>!g.every(nativeContainerEligible)),excluded=new Set(fallback.flat());
   for(const s of active){
    if(excluded.has(s))continue;
-   let b=batches.find(g=>sameMaterial(g[0],s));
+   let b=batches.find(g=>g[0].glass.style===s.glass.style&&g[0].glass.scheme===s.glass.scheme);
    if(!b){b=[];batches.push(b);}b.push(s);
   }
   const planned=batches.map(b=>{
@@ -434,8 +435,20 @@ export class GlassEffectContainer {
   for(const g of fallback)planned.push({order:active.indexOf(g[0]),group:g});
   return planned.sort((a,b)=>a.order-b.order).map(r=>r.group);
  }
+ // The portable presentation route cannot yet composite different tints and
+ // interactions on one native backdrop. Preserve the geometry unions, then
+ // split only the appearance projection. The explicit AIR route below uses
+ // the complete backdrop geometry, with caller-resolved optical state.
+ batches(){
+  return this.backdropBatches().flatMap(group=>{
+   if(!group.every(nativeContainerEligible))return [group];
+   const result=[];
+   for(const s of group){const g=result.find(g=>sameMaterial(g[0],s));if(g)g.push(s);else result.push([s]);}
+   return result;
+  });
+ }
 }
-export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
+export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.radii});}
 export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.radii});}
 export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  if(!unit(t)||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid transition");
@@ -503,14 +516,43 @@ export async function renderResolvedFilterFrame(surface,source,template,inputs,v
  return renderAirFrame(surface,source,uniforms,viewport,{...options,bleed,shadowOffset:uniforms.shadowOffset});
 }
 
+/** Resolve observed container geometry operands onto a host-supplied LPH template.
+ * The producer of the SDF, adaptive color, Context, shadow coverage and
+ * selected source scale remains external. This is not a native byte oracle.
+ */
+export function resolveContainerBatchFilter(group,template,inputs){
+ if(!Array.isArray(group)||!group.length||!group.every(s=>nativeContainerEligible(s)&&s.glass.style!=="identity"&&s.glass.style===group[0].glass.style&&s.glass.scheme===group[0].glass.scheme))throw RangeError("Expected a compatible native backdrop batch");
+ const dims=group.map(shortDimension),lo=Math.min(...dims),hi=Math.max(...dims);
+ if(lo<8||hi>200)throw RangeError("Outside measured container filter dimensions");
+ const p=nativeContainerFilterScalars(group[0].glass.style,lo,hi,group[0].glass.scheme);
+ const bytes=Uint8Array.from(template),size={base224:224,sdf264:264,sdf272:272}[inputs?.layout];
+ if(!(template instanceof Uint8Array)||!size||bytes.length!==size)throw RangeError("Invalid container filter template");
+ const d=new DataView(bytes.buffer,inputs.layout==="base224"?0:48);
+ for(const [off,v] of [[16,p.innerAmount],[20,1/p.innerHeight],[24,p.outerAmount],[28,1/p.outerHeight],[32,-1],[36,-.5],[48,p.bleedAmount],[52,p.bleedHeight===0?0:1/p.bleedHeight],[56,p.shadowAmount],[60,1/p.shadowHeight]])d.setFloat32(off,v,true);
+ // Four weights in the observed terminal ramp; distance4 is not an LPH lane.
+ for(const [i,v] of [1,.5,0,-.5,p.blurDistance0,-1,0,0].entries())d.setUint16(160+2*i,binary16Bits(Math.fround(v)),true);
+ for(const [i,v] of [[176,1],[178,0],[182,1],[188,0],[192,group[0].glass.style==="regular"?.3:0],[196,-1],[198,-.5],[202,0],[204,.97],[208,1]])d.setUint16(i,binary16Bits(Math.fround(v)),true);
+ return resolveNativeFilter(bytes,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:true,bleedDarken:group[0].glass.style==="clear"||group[0].glass.scheme==="light"});
+}
+export async function renderResolvedContainerBatchFrame(group,spacing,source,template,inputs,viewport,options){
+ if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
+ const a=resolveContainerBatchFilter(group,template,inputs);
+ return renderAirUnionFrame(group,spacing,source,a.uniforms,viewport,{...options,bleed:a.bleed,shadowOffset:a.uniforms.shadowOffset});
+}
 // Explicit host mapping. No inference of native capture coordinates or uniforms.
 // Coverage is final-pixel quadrature, not an emulation of native fwidth.
-export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null}={}){
+export function renderAirFrame(surface,source,uniforms,viewport,options){
+ return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
+}
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null}={}){
+ if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
- if(surface.glass.style==="identity")throw RangeError("AIR frame requires optical geometry");
  validateAirUniforms(uniforms);if(bleed!==null)validateAirBleed(bleed);
  const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
- const plan=precisionPlan(surface,{origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},view);
+ const extent={origin:sourceRect.slice(0,2),step:sourceRect.slice(2)};
+ const shifted={...view,origin:view.origin.map((v,i)=>v+shadowOffset[i])};
+ const plans=group.flatMap(s=>[precisionPlan(s,extent,view),precisionPlan(s,extent,shifted)]);
+ const plan=plans.find(p=>p.route==="unsupported")??plans.find(p=>p.route==="cpu")??plans[0];
  if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
  const useGPU=backend!=="cpu"&&plan.route==="gpu"&&Boolean(globalThis.navigator?.gpu);
  if(backend==="gpu"&&!useGPU)throw new WebGPUUnavailableError();
@@ -518,14 +560,14 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
  let gpu=null;
  if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
- const [left,top,w,h]=sourceRect,options={tolerance:plan.budget};
+ const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
  let batch=[],indices=[];
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
  const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
  try{
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
-   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=field(surface,px,py,options);
-   const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:field(surface,px+shadowOffset[0],py+shadowOffset[1],options).distance;
+   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=geometry(px,py);
+   const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance;
    const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
    const i=y*width+x;
    if(gpu){batch.push(p);indices.push(i);if(batch.length===4096)await flush();}
