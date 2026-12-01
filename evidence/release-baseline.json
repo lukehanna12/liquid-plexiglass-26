@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -922,7 +922,7 @@
       "line": 15,
       "anchor": "export function decodeAirNoBleedUniforms",
       "scope": "Explicit finite little-endian ABI decode; caller selects layout, EDR and no-bleed route, not an automatic native producer.",
-      "gitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
+      "gitBlob": "55c83619e35923d8169c0e46e2149f54c6bfb7c2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1138,7 +1138,7 @@
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "scope": "Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation.",
-      "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062",
+      "gitBlob": "4843067e940cf0d4ba903cb5b59b21a4c9c4bae8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1154,7 +1154,7 @@
       "line": 1,
       "anchor": "// Explicit little-endian LPH ABI decode from pinned uniform_field_layouts.jsonl.",
       "scope": "Exact retained little-endian LPH uniform field offsets. Caller chooses explicit layout and EDR; inverse-height conversion and inactive branch normalization are continuous model policies.",
-      "gitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
+      "gitBlob": "55c83619e35923d8169c0e46e2149f54c6bfb7c2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1274,7 +1274,7 @@
       "line": 1,
       "anchor": "//! Resolved CAFilter to LPH ABI handoff. Explicit Context and source operands.",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1282,23 +1282,23 @@
       "line": 79,
       "anchor": "pub fn decode(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 210,
+      "line": 215,
       "anchor": "pub fn resolve(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 288,
+      "line": 293,
       "anchor": "pub fn render(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1490,7 +1490,7 @@
       "line": 403,
       "anchor": "pub fn from_bgra8_bytes",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2256,18 +2256,18 @@
     {
       "path": "web/air-optics.mjs",
       "line": 23,
-      "anchor": "// The observed 25F80 active window graph has a terminal zero-width blur ramp.",
-      "scope": "Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected.",
+      "anchor": "// Two observed 25F80 terminal zero-width ramps: active window and clock text.",
+      "scope": "Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062"
+      "gitBlob": "4843067e940cf0d4ba903cb5b59b21a4c9c4bae8"
     },
     {
       "path": "rust/air_optics.rs",
       "line": 75,
-      "anchor": "// The measured terminal zero-width active-window ramp is a limiting step.",
-      "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception.",
+      "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
+      "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d"
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669"
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -3421,6 +3421,40 @@
       "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
       "reviewedSource": "benchmarks/baselines/native-controls-glass/rust-native_controls.rs.reviewed",
       "scope": "Owned native toolbar geometry, wrapped Picker graph and switch lift endpoints; continuous fitted timing, host source and private displacement/mask projections remain bounded."
+    }
+  ],
+  "oracleRefinementChanges": [
+    {
+      "path": "web/air-optics.mjs",
+      "priorGitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062",
+      "baselineSource": "benchmarks/baselines/oracle-clock-binding/web-air-optics.mjs.prior",
+      "gitBlob": "4843067e940cf0d4ba903cb5b59b21a4c9c4bae8",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/web-air-optics.mjs.reviewed",
+      "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "baselineSource": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.prior",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.reviewed",
+      "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
+    },
+    {
+      "path": "web/air-uniforms.mjs",
+      "priorGitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
+      "baselineSource": "benchmarks/baselines/oracle-clock-binding/web-air-uniforms.mjs.prior",
+      "gitBlob": "55c83619e35923d8169c0e46e2149f54c6bfb7c2",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/web-air-uniforms.mjs.reviewed",
+      "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
+    },
+    {
+      "path": "rust/native_filter.rs",
+      "priorGitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "baselineSource": "benchmarks/baselines/oracle-clock-binding/rust-native_filter.rs.prior",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/rust-native_filter.rs.reviewed",
+      "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
     }
   ]
 }

@@ -71,3 +71,29 @@ All captured material profiles have exact source-word replay and host-resolved m
 ## Window activation supplement
 
 General inactive-window Regular/Clear backgrounds, explicit captured active/inactive bindings, host-driven commit transitions and optional continuous appearance mixing are available in both backends. The native endpoint evidence, all portable assumptions and the parity/release checks are documented in [INACTIVE_WINDOW.md](INACTIVE_WINDOW.md). The original APIs and prior release gates remain intact.
+
+
+## Oracle clock-material refinement
+
+The retained 25F80 LoginUIKit matching-scalar witness (256 bytes, SHA-256
+`8c951303af3cdad59a363b4fca70f2a4cf3a952953dd04329ca3973d6fb86e2a`) is
+now accepted by the explicit AIR background path. Its first 224 bytes
+match the retained base uniform field offsets; the remaining 32 bytes
+are zero. Hosts may explicitly decode that prefix with `base224` and a
+host-supplied EDR value, then use the existing analytic field/frame APIs.
+No native dispatch identity or private glyph-SDF producer is inferred.
+
+The exact blur weights [0.5, -0.5, 0.5, -0.5] and distances
+[-24, -1, 0, 0] admit the same analytic terminal-step treatment as the
+observed active-window ramp. At equality the portable left-side
+convention applies. The captured +Infinity shadow coverage operand is
+normalized only when shadow opacity is zero; active nonfinite scales
+and unqualified degenerate ramps still fail closed. Original witness
+bytes remain unchanged. No glyph raster, pixel-dependent geometry,
+texture fitting, or new display-resolution dependency is introduced.
+The original clock-font API remains purely vector-based.
+
+The intake test now checks every capability ID and evidence ID against
+the pinned Oracle STATUS inventory, including all unresolved proof IDs.
+This verifies inventory completeness, not independent proof of every
+underlying observation or maximal possible native fidelity.

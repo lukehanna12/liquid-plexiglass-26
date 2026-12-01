@@ -72,12 +72,12 @@ pub fn coverage(distance: f64, fwidth: f64, opacity: f64) -> Result<f64> {
 fn matrix(rows: [[f64; 4]; 3], rgb: [f64; 3], scale: f64) -> [f64; 3] {
     rows.map(|r| scale * (r[0] * rgb[0] + r[1] * rgb[1] + r[2] * rgb[2]) + r[3])
 }
-// The measured terminal zero-width active-window ramp is a limiting step.
+// The measured active-window and clock-text terminal ramps are limiting steps.
 // Exact equality uses the portable left-side convention.
 fn window_blur_step(u: &Uniforms) -> bool {
-    u.blur_distances[0] < -1.
-        && u.blur_distances[1..] == [-1., 0., 0.]
-        && u.blur_weights == [1., 0.5, 0., -0.5]
+    u.blur_distances[1..] == [-1., 0., 0.]
+        && ((u.blur_distances[0] < -1. && u.blur_weights == [1., 0.5, 0., -0.5])
+            || (u.blur_distances[0] == -24. && u.blur_weights == [0.5, -0.5, 0.5, -0.5]))
 }
 fn distribution(d: f64, u: &Uniforms) -> f64 {
     u.blur_weights[0]

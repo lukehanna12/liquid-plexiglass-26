@@ -16,7 +16,9 @@ test("all six reachable LPH graph identities are preserved",()=>{
   assert.ok(JSON.parse(gunzipSync(raw)).entrypoint.endsWith("_lph"));
  }
  assert.equal(new Set(audit.capabilities.map(c=>c.id)).size,audit.capabilities.length);
- assert.ok(audit.capabilities.length>=80);
+ const status=JSON.parse(read("evidence/oracle/model/STATUS.json"));
+ assert.deepEqual(audit.capabilities.map(({id,evidence})=>({id,evidence})),status.verified_capabilities.map(({id,evidence})=>({id,evidence})));
+ assert.deepEqual(audit.unresolvedProofIds,status.unresolved_proof_ids);
 });
 test("native half source preserves exact input words and rejects unsupported alpha",()=>{
  const words=[0x0001,0x8001,0x3800,0x3c00],s=AirMipSource.fromHalfWords([{width:1,height:1,words}]);
@@ -47,4 +49,28 @@ test("background decoder preserves captured ABI and active bleed adds a distinct
  evaluateAirNoBleed(p,u,()=>{a++;return [.2,.3,.4,1]});
  evaluateAirBackground(p,u,()=>{b++;return [.2,.3,.4,1]},bleed);
  assert.equal(b,a+1);assert.equal(uniforms.faceOpacity,1);
+});
+
+test("captured clock material qualifies only its measured terminal ramp",()=>{
+ const root="evidence/qualification/shell-supplements/";
+ const oracle=JSON.parse(read(root+"clock-oracle.json")),bytes=read(root+"clock-binding.bin");
+ assert.equal(bytes.length,256);
+ assert.deepEqual(bytes,Buffer.from(oracle.binding.data_b64,"base64"));
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),oracle.binding.sha256);
+ assert.ok(bytes.subarray(224).every(x=>x===0));
+ const {uniforms:u,bleed}=decodeAirBackgroundUniforms(bytes.subarray(0,224),{layout:"base224",edr:1});
+ assert.deepEqual(u.blurWeights,[.5,-.5,.5,-.5]);
+ assert.deepEqual(u.blurDistances,[-24,-1,0,0]);
+ assert.equal(u.shadowCoverageScale,0);assert.equal(u.shadowOpacity,0);
+ assert.equal(u.innerAmount,-60);assert.equal(bleed.amount,64);assert.equal(bleed.height,8);
+ const point={uv:[.5,.5],normal:[1,0],distance:60,shadowDistance:0,coverage:.5,shadowShapeOpacity:1};
+ const sample=()=>[.2,.3,.4,1];
+ for(const [distance,weight] of [[59.75,.625],[60,.5],[60.25,1]]){
+  const r=evaluateAirBackground({...point,distance},u,sample,bleed);
+  const expected=Math.max(0,Math.log2(1+.5*u.blurWord*weight));
+  assert.ok(Math.abs(r.innerLOD-expected)<1e-12);assert.equal(r.shadowWeight,0);assert.ok(r.rgba.every(Number.isFinite));
+ }
+ const bad=Uint8Array.from(bytes.subarray(0,224));new DataView(bad.buffer).setUint16(190,0x3c00,true);
+ assert.throws(()=>decodeAirBackgroundUniforms(bad,{layout:"base224",edr:1}));
+ assert.throws(()=>evaluateAirBackground(point,{...u,blurWeights:[.6,-.5,.5,-.5]},sample,bleed));
 });

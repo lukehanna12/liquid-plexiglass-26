@@ -132,3 +132,42 @@ fn resolved_filter_renders_live_state_without_authored_interaction() {
     )
     .is_err());
 }
+
+#[test]
+fn captured_clock_binding_qualifies_only_measured_terminal_ramp() {
+    use liquid_plexiglass_26::air_optics::{evaluate_background, Point};
+    let bytes = include_bytes!("../evidence/qualification/shell-supplements/clock-binding.bin");
+    assert_eq!(bytes.len(), 256);
+    assert!(bytes[224..].iter().all(|b| *b == 0));
+    let b = decode(&bytes[..224], Layout::Base224, 1.).unwrap();
+    assert_eq!(b.uniforms.blur_weights, [0.5, -0.5, 0.5, -0.5]);
+    assert_eq!(b.uniforms.blur_distances, [-24., -1., 0., 0.]);
+    assert_eq!(b.uniforms.shadow_coverage_scale, 0.);
+    assert_eq!(b.uniforms.shadow_opacity, 0.);
+    assert_eq!(b.bleed.amount, 64.);
+    assert_eq!(b.bleed.height, 8.);
+    for (distance, weight) in [(59.75, 0.625), (60., 0.5), (60.25, 1.)] {
+        let p = Point {
+            uv: [0.5, 0.5],
+            normal: [1., 0.],
+            distance,
+            shadow_distance: 0.,
+            coverage: 0.5,
+            shadow_shape_opacity: 1.,
+        };
+        let r = evaluate_background(
+            p,
+            &b.uniforms,
+            |_, _| Ok([0.2, 0.3, 0.4, 1.]),
+            Some(&b.bleed),
+        )
+        .unwrap();
+        let expected = (1. + 0.5 * b.uniforms.blur_word * weight).log2();
+        assert!((r.inner_lod.unwrap() - expected).abs() < 1e-12);
+        assert_eq!(r.shadow_weight, 0.);
+        assert!(r.rgba.iter().all(|x| x.is_finite()));
+    }
+    let mut bad = bytes[..224].to_vec();
+    bad[190..192].copy_from_slice(&0x3c00u16.to_le_bytes());
+    assert!(decode(&bad, Layout::Base224, 1.).is_err());
+}

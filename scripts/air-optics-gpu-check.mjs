@@ -1,18 +1,19 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {startServer} from "./serve.mjs";
-import {mkdir,writeFile} from "node:fs/promises";
+import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {bleedCases,foregroundControls} from "./air-recovered-fixtures.mjs";
 import {template,filterInputs} from "./resolved-filter-fixtures.mjs";
 import {makeHalfLevels} from "./air-half-fixtures.mjs";
+const clockBinding=[...await readFile(new URL("../evidence/qualification/shell-supplements/clock-binding.bin",import.meta.url))];
 const native=process.env.LP_NATIVE==="1";if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs})=>{
+ const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -109,9 +110,21 @@ try{
     compare(c.rgba,d.rgba);bgraFrames++;
    }
    if(maxResolved>2e-4)throw Error("Resolved filter frame mismatch "+maxResolved);
-   return {adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
+   // Real captured clock material, evaluated over host-owned logical points.
+   const clock=decodeAirBackgroundUniforms(Uint8Array.from(clockBinding.slice(0,224)),{layout:"base224",edr:1});
+   const clockPoints=[-24,-1,0,59.75,60,60.25].flatMap(distance=>[.5,1].map(coverage=>({uv:[.5,.5],normal:[1,0],distance,shadowDistance:0,coverage,shadowShapeOpacity:1})));
+   const clockActual=await gpu.evaluate(clockPoints,clock.uniforms,clock.bleed);
+   let clockCases=0,maxClock=0;
+   clockActual.forEach((v,i)=>{
+    const r=evaluateAirBackground(clockPoints[i],clock.uniforms,(uv,lod)=>source.sample(uv,lod),clock.bleed);
+    for(const [a,b] of [...v.rgba.map((x,j)=>[x,r.rgba[j]]),[v.innerLOD,r.innerLOD]]){
+     const e=Math.abs(a-b);maxClock=Math.max(maxClock,e);if(e>2e-4)throw Error("Clock binding parity "+JSON.stringify({i,e,a,b}));
+    }
+    clockCases++;
+   });
+   return {clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
- },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs)});
+ },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"air-optics-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}

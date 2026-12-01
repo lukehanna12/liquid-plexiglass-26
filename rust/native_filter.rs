@@ -135,7 +135,12 @@ pub fn decode(bytes: &[u8], layout: Layout, edr: f64) -> Result<Binding> {
         shadow_amount: f(56),
         shadow_height: height(f(56), f(60))?,
         shadow_distance_offset: h(188),
-        shadow_coverage_scale: f(76),
+        // A disabled shadow has no contribution. The clock witness has +Inf here.
+        shadow_coverage_scale: if h(190) == 0. && f(76) == f64::INFINITY {
+            0.
+        } else {
+            f(76)
+        },
         shadow_blur_word: f(72),
         face_opacity: h(182),
         shadow_opacity: h(190),

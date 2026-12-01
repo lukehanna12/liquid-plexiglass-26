@@ -84,11 +84,11 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "classification": "bounded-native",
-      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception."
+      "scope": "Explicit no-bleed optical graph using caller uniforms, logical refraction, fixed mip and coverage arithmetic; continuous LOD, interpolation and f64 arithmetic are portable, not full G14G execution. Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred. Exposes base source dimensions; no optical arithmetic changes. Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster. Window activation review: Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
     },
     {
       "path": "rust/clock_font.rs",
@@ -156,11 +156,11 @@
     },
     {
       "path": "rust/native_filter.rs",
-      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
+      "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "line": 1,
       "anchor": "//! Resolved CAFilter to LPH ABI handoff. Explicit Context and source operands.",
       "classification": "bounded-native",
-      "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state."
+      "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
     },
     {
       "path": "rust/native_interaction.rs",
@@ -300,11 +300,11 @@
     },
     {
       "path": "web/air-optics.mjs",
-      "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062",
+      "gitBlob": "4843067e940cf0d4ba903cb5b59b21a4c9c4bae8",
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "classification": "bounded-native",
-      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic. Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation. Window activation review: Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected."
+      "scope": "Recovered LPH relations with explicit operands; real-arithmetic continuous mip interpolation and coverage; no private selection or full G14G arithmetic. Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation. Window activation review: Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
     },
     {
       "path": "web/air-optics.wgsl",
@@ -316,11 +316,11 @@
     },
     {
       "path": "web/air-uniforms.mjs",
-      "gitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
+      "gitBlob": "55c83619e35923d8169c0e46e2149f54c6bfb7c2",
       "line": 1,
       "anchor": "// Explicit little-endian LPH ABI decode from pinned uniform_field_layouts.jsonl.",
       "classification": "bounded-native",
-      "scope": "Finite little-endian binding offsets and decoded rows; layout, EDR and no-bleed mode supplied by host. Exact retained little-endian LPH uniform field offsets. Caller chooses explicit layout and EDR; inverse-height conversion and inactive branch normalization are continuous model policies."
+      "scope": "Finite little-endian binding offsets and decoded rows; layout, EDR and no-bleed mode supplied by host. Exact retained little-endian LPH uniform field offsets. Caller chooses explicit layout and EDR; inverse-height conversion and inactive branch normalization are continuous model policies. Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
     },
     {
       "path": "web/bgra8-sampler.mjs",

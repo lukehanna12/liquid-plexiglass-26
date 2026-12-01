@@ -20,9 +20,9 @@ export function airCoverage(distance,fwidth,opacity=1){
  if(![distance,fwidth].every(Number.isFinite)||fwidth<0||!unit(opacity))throw RangeError("Invalid AIR coverage");
  return opacity*sat(.5-distance/Math.max(fwidth,AIR_LPH_EPSILON));
 }
-// The observed 25F80 active window graph has a terminal zero-width blur ramp.
-// Its positive-side step is the limiting ramp; the exact equality convention is portable.
-export const windowBlurStep=u=>u.blurDistances[0]<-1&&u.blurDistances[1]===-1&&u.blurDistances[2]===0&&u.blurDistances[3]===0&&u.blurWeights.every((x,i)=>x===[1,.5,0,-.5][i]);
+// Two observed 25F80 terminal zero-width ramps: active window and clock text.
+// The positive-side limiting step is analytic; exact equality is portable.
+export const windowBlurStep=u=>u.blurDistances[1]===-1&&u.blurDistances[2]===0&&u.blurDistances[3]===0&&(u.blurDistances[0]<-1&&u.blurWeights.every((x,i)=>x===[1,.5,0,-.5][i])||u.blurDistances[0]===-24&&u.blurWeights.every((x,i)=>x===[.5,-.5,.5,-.5][i]));
 export function validateAirUniforms(u){
  if(!u||!valid(u.displacementMatrix,4)||!valid(u.faceRows,12)||!valid(u.shadowRows,12)||!valid(u.blurWeights,4)||!valid(u.blurDistances,4)||
  ![u.innerAmount,u.innerHeight,u.outerAmount,u.outerHeight,u.blurWord,u.shadowAmount,u.shadowHeight,u.shadowDistanceOffset,u.shadowCoverageScale,u.shadowBlurWord,u.holdingStart,u.holdingEnd,u.holdingWhite,u.clampLimit,u.edr,u.outerStart,u.outerEnd].every(Number.isFinite)||
