@@ -1,0 +1,71 @@
+{
+  "target": "macOS 26.5.1 25F80 / Apple M2",
+  "rawRows": 1657,
+  "qualifiedRows": 1315,
+  "qualifiedBatches": 1657,
+  "scalarKeys": [
+    "BlurRadius",
+    "InnerRefractionAmount",
+    "InnerRefractionHeight",
+    "OuterRefractionAmount",
+    "OuterRefractionHeight",
+    "BleedAmount",
+    "BleedHeight",
+    "BleedBlurRadius",
+    "BleedOpacity",
+    "ShadowAmount",
+    "ShadowHeight",
+    "ShadowRadius",
+    "ShadowBlurRadius",
+    "ShadowOpacity",
+    "ShadowVibrancyContribution",
+    "SDRShadowOpacity",
+    "BlurDistance0",
+    "BlurDistance4"
+  ],
+  "captures": [
+    {
+      "file": "container-dark.jsonl.gz",
+      "kind": "base",
+      "rows": 880,
+      "sha256": "2e5daa7199c1b38379f8f1c06dd7982771941df67def47670051de8e48221af3"
+    },
+    {
+      "file": "container-operands-dark.jsonl.gz",
+      "kind": "base",
+      "rows": 360,
+      "sha256": "1e8f87cd6fd931d9000896d3364320c7b4af7b524f6c45e63ef07b0e8707404e"
+    },
+    {
+      "file": "container-pair-size-dark.jsonl.gz",
+      "kind": "pair",
+      "rows": 25,
+      "sha256": "a24034b889ccc5047607a8c3668d9263a047bd8d47605cdc537db2a39ad10463"
+    },
+    {
+      "file": "container-size-dark.jsonl.gz",
+      "kind": "size",
+      "rows": 108,
+      "sha256": "86b13690410d9ffb688ebedc591920a0369b9798e9fb8dd47013f9c4bf771d53"
+    },
+    {
+      "file": "container-size-light.jsonl.gz",
+      "kind": "size",
+      "rows": 108,
+      "sha256": "6867c7cbd236a80fbce0a2f5640b9056dc3b4f482edbf5acbd944459edf95aed"
+    },
+    {
+      "file": "container-variants-dark.jsonl.gz",
+      "kind": "variant",
+      "rows": 88,
+      "sha256": "a0e6e0e0b4b2316e6bc5b4abdbfc3074a69962649543e7c7905ded59873a639a"
+    },
+    {
+      "file": "container-variants-light.jsonl.gz",
+      "kind": "variant",
+      "rows": 88,
+      "sha256": "17d2e92bd7374ef2a50f50ab4a684e58e4af1ad8e27e2b4a486a6dcd4c6a3710"
+    }
+  ],
+  "excluded": "Mixed tint or interactive batches retained as evidence, not qualified for presentation compositing; standalone size controls included."
+}

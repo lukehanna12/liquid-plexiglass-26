@@ -115,11 +115,14 @@ export function renderRebased(surface:Surface,scene:ContinuousScene,viewport:Vie
 
 export interface GlassView<T=unknown> {readonly contentView:T;readonly style:OpticalStyle;readonly cornerRadius:number;readonly tintColor:Vec4|null;readonly surface:Surface}
 export function glassEffectView<T=unknown>(options:{rect:Rect;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;contentView?:T;id?:Key|null;namespace?:Key}):GlassView<T|null>;
+export interface ContainerFilterScalars {readonly minDimension:number;readonly maxDimension:number;readonly blurRadius:number;readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly bleedBlurRadius:number;readonly bleedOpacity:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly shadowRadius:number;readonly shadowBlurRadius:number;readonly shadowOpacity:number;readonly shadowVibrancyContribution:number;readonly sdrShadowOpacity:number;readonly blurDistance0:number;readonly blurDistance4:number}
+export function nativeContainerFilterScalars(style:"regular"|"clear",minDimension:number,maxDimension?:number,scheme?:"dark"|"light"):ContainerFilterScalars;
 export class GlassEffectContainer {
   constructor(options?:{spacing?:number});
   spacing:number; surfaces:Surface[];
   add(surface:Surface):this;
   groups():Surface[][];
+  batches():Surface[][];
 }
 export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
   constructor(options?:{spacing?:number;contentView?:T});

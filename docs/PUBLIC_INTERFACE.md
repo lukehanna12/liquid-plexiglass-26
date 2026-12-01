@@ -105,3 +105,37 @@ General inactive-window Regular/Clear backgrounds, explicit captured active/inac
 ## Native controls
 
 See [Native controls](NATIVE_CONTROLS.md) for the additive control API, observed interactions, host-resolved masks and evidence boundaries.
+
+
+### Static GlassEffectContainer qualification
+
+SwiftUI-style containers default to spacing 8; the AppKit-shaped container view
+retains spacing 0. `groups()` retains the legacy proximity query, while
+`batches()` exposes the actual rendering plan. Eligible static untinted
+presentation effects with equal material share a batch independently of
+distance, spacing, or differing union keys. Within that batch, equal explicit
+union identifiers and namespaces produce one bounding shape using the first
+member's original shape parameters; Circle is centered and inscribed in the
+combined bounds. Regular and Clear remain distinct batches.
+
+The minimum short dimension of the realized elements determines inner
+refraction. The maximum determines the observed outer-refraction, blur,
+bleed, and shadow operands. `nativeContainerFilterScalars(style, min, max, scheme)`
+and Rust `native_container_filter_scalars(style, scheme, min, max)` expose the
+18 on-screen CAFilter scalar relations, including separate light/dark opacity
+curves. The presentation renderer uses minimum-size inner refraction and
+the maximum-size carrier's existing portable projected optical material.
+Raw on-screen blur is not assumed to be the selected offscreen Surface blur
+word; the remaining raw operands are not a claim of a fully native compositor.
+
+The static qualification excludes tinted, interactive, custom-path and
+explicit material-override cases from native batching; they retain the
+legacy rendering plan. Continuous smooth-min blending between independent
+elements remains an approximation; exact native SDF merger and animated
+topology/compositor behavior are not established. No output-resolution
+dependent geometry or intermediate raster is introduced.
+
+Evidence: `evidence/qualification/native-container/`, seven compressed raw
+captures, five Swift probe sources, and a compact Rust replay corpus. The
+replays qualify 1,315 of 1,657 graph observations, including standalone size
+controls, 1,657 batches and 29,826 scalar comparisons per implementation.

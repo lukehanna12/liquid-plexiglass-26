@@ -9,7 +9,7 @@ test("native default layout and non-square Circle bounds",()=>{
  const c=glassEffect({rect:[7,13,120,40],shape:"circle"});assert.deepEqual(c.rect,[47,13,40,40]);assert.ok(field(c,67,33).distance<0);assert.ok(field(c,8,33).distance>0);
 });
 test("optional identity and independent union namespace",()=>{
- const c=new GlassEffectContainer(),a=glassEffect({rect:[0,0,40,30]}),b=glassEffectID(a,42,Symbol("identity"));
+ const c=new GlassEffectContainer({spacing:0}),a=glassEffect({rect:[0,0,40,30]}),b=glassEffectID(a,42,Symbol("identity"));
  c.add(a).add(a);assert.equal(c.groups().length,2);
  assert.equal(glassEffectID(b,null).id,null);
  assert.throws(()=>glassEffectTransition(a,a,.5),/identity/);

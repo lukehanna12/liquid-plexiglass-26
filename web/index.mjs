@@ -387,17 +387,56 @@ export async function render(surface,scene,viewport,state,{backend="auto"}={}){
 }
 // Public semantic counterparts. Union planning and transition interpolation are
 // portable authored behavior, not native morph/merge equations.
+// Native static container batching is distinct from proximity groups. Restrict
+// the native-qualified plan to untinted presentation geometry with no supplied
+// material/context override; unsupported combinations keep the authored route.
+const nativeContainerEligible=s=>!s.glass.hasTint&&!s.glass.isInteractive&&!s.path&&!s.blurContext&&s.projection==="presentation"&&s.nativeFaceBinding===undefined&&["capsule","circle","rounded-rectangle","rectangle"].includes(s.shape);
+const shortDimension=s=>Math.min(s.rect[2],s.rect[3]);
+function containerCarrier(group){return group.every(nativeContainerEligible)?group.reduce((a,b)=>shortDimension(b)>shortDimension(a)?b:a):group[0];}
+// On-screen native CAFilter operands, not a selected offscreen Surface scale.
+export function nativeContainerFilterScalars(style,minDimension,maxDimension=minDimension,scheme="dark"){
+ if(!["regular","clear"].includes(style)||!["dark","light"].includes(scheme)||![minDimension,maxDimension].every(Number.isFinite)||minDimension<=0||maxDimension<minDimension)throw RangeError("Invalid container filter dimensions");
+ const regular=style==="regular",lo=minDimension,hi=maxDimension,t=Math.max(0,Math.min(1,(hi-48)/112)),bleed=Math.max(0,Math.min(1,(hi-64)/96));
+ return Object.freeze({minDimension:lo,maxDimension:hi,blurRadius:regular?4/3+(8/3)*t:1,innerAmount:Math.max(-60,(regular?-.8:-1)*lo),innerHeight:Math.min(20,(regular?.25:.36)*lo),outerAmount:.2*hi,outerHeight:.125*hi,bleedAmount:regular?.35*hi:0,bleedHeight:regular?.35*hi:0,bleedBlurRadius:regular&&hi>64?.7*hi:0,bleedOpacity:regular?(scheme==="light"?.5:.8)*bleed:0,shadowAmount:Math.min(75,.625*hi),shadowHeight:.4*hi,shadowRadius:regular?24:0,shadowBlurRadius:regular&&hi>64?40:0,shadowOpacity:regular?(scheme==="light"?.5-.25*t:.4-.15*t):0,shadowVibrancyContribution:regular?bleed:0,sdrShadowOpacity:.08+.16*t,blurDistance0:-.5*lo,blurDistance4:regular?.2*hi:0});
+}
+function collapseContainerUnion(group){
+ if(group.length===1)return group[0];
+ const a=group[0];let x=Infinity,y=Infinity,w=0,h=0;
+ for(const s of group){x=Math.min(x,s.rect[0]);y=Math.min(y,s.rect[1]);}
+ for(const s of group){w=Math.max(w,s.rect[0]-x+s.rect[2]);h=Math.max(h,s.rect[1]-y+s.rect[3]);}
+ return glassEffect({...a,rect:[x,y,w,h]});
+}
 export class GlassEffectContainer {
- constructor({spacing=0}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
+ constructor({spacing=8}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
  add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(surface.id!==null&&this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
  groups(){
   const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
   const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
   for(const s of active){const same=g=>g.some(t=>sameMaterial(t,s)&&((s.union!==null&&s.union===t.union&&(s.unionNamespace??s.namespace)===(t.unionNamespace??t.namespace))||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
  }
+ // Actual static render batches; groups() retains the legacy proximity API.
+ batches(){
+  const active=this.surfaces.filter(s=>s.glass.style!=="identity"),batches=[];
+  const fallback=this.groups().filter(g=>!g.every(nativeContainerEligible)),excluded=new Set(fallback.flat());
+  for(const s of active){
+   if(excluded.has(s))continue;
+   let b=batches.find(g=>sameMaterial(g[0],s));
+   if(!b){b=[];batches.push(b);}b.push(s);
+  }
+  const planned=batches.map(b=>{
+   const elements=[];
+   for(const s of b){
+    let u=s.union===null?null:elements.find(g=>g[0].union===s.union&&(g[0].unionNamespace??g[0].namespace)===(s.unionNamespace??s.namespace));
+    if(u)u.push(s);else elements.push([s]);
+   }
+   return {order:active.indexOf(b[0]),group:elements.map(collapseContainerUnion)};
+  });
+  for(const g of fallback)planned.push({order:active.indexOf(g[0]),group:g});
+  return planned.sort((a,b)=>a.order-b.order).map(r=>r.group);
+ }
 }
 export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.geometry.radii});}
-export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.geometry.radii});}
+export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.radii});}
 export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  if(!unit(t)||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid transition");
  if(style==="identity")return {surface:t<1?from:to,opacity:1};
@@ -428,15 +467,18 @@ export function unionField(group,x,y,spacing=0,tolerance){
  let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};
  for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
 }
-function groupQuery(group,x,y,spacing,state,computed){
+function groupQuery(group,x,y,spacing,state,computed,nativeBatch=false){
  if(!Array.isArray(group)||!group.length||group.some(s=>!sameMaterial(s,group[0])||s.glass.style==="identity"))throw Error("Union requires nonidentity matching materials");
- const q=makeQuery(group[0],x,y,state),f=computed??unionField(group,x,y,spacing,state?.fieldTolerance);q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
+ const qualified=nativeBatch&&group.every(nativeContainerEligible),carrier=qualified?containerCarrier(group):group[0];
+ const q=makeQuery(carrier,x,y,state),f=computed??unionField(group,x,y,spacing,state?.fieldTolerance);
+ if(qualified){const lo=group.reduce((a,b)=>Math.min(a,shortDimension(b)),Infinity),p=nativeContainerFilterScalars(carrier.glass.style,lo,shortDimension(carrier),carrier.glass.scheme);q[6]=q.logical.lanes[6]=p.innerAmount;q[7]=q.logical.lanes[7]=p.innerHeight;}
+ q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);return q;
 }
-export function sampleUnion(group,scene,x,y,{spacing=0,state={}}={}){
+export function sampleUnion(group,scene,x,y,{spacing=0,state={},nativeBatch=false}={}){
  if(group?.length===1&&group[0]?.glass?.style!=="identity"&&Number.isFinite(spacing)&&spacing>=0){const s=resolveSceneMaterial(group[0],scene);if(s!==group[0])return sample(s,scene,x,y,state);}
- const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
+ const f=unionField(group,x,y,spacing,state?.fieldTolerance),q=groupQuery(group,x,y,spacing,state,f,nativeBatch);if(f.distance>0)return [0,0,0,0];const a=pointReference(q,scene,{kernel:"diamond",field:f,precision:"logical"});return a[11]===0?[0,0,0,0]:a.slice(8,12);
 }
-export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend="auto"}={}){
+export async function renderUnion(group,scene,viewport,{spacing=0,state={},backend="auto",nativeBatch=false}={}){
  requireBackend(backend);
  if(!Array.isArray(group)||!group.length||group.some(s=>!(s?.glass instanceof Glass)))throw RangeError("Invalid union");
  if(!(scene instanceof ContinuousScene))throw TypeError("Fixed source required");
@@ -444,11 +486,11 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+ const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options,nativeBatch}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
  if(backend==="cpu"||backend==="auto"&&(plans.some(p=>p.route==="cpu")||!globalThis.navigator?.gpu))return cpu();
  if(plans.some(p=>p.route!=="gpu"))throw RangeError("Union GPU precision exhausted");
  let gpu;
- try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state)});}
+ try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state,undefined,nativeBatch)});}
  catch(e){if(backend==="auto"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}
  finally{gpu?.dispose();}
 }
@@ -498,18 +540,18 @@ export async function renderAirFrame(surface,source,uniforms,viewport,{sourceRec
 function compositeGroups(groups,scene,x,y,spacing,state){
  let rgb=[0,0,0],alpha=0;
  for(const group of groups){
-  const c=group.length===1?sample(group[0],scene,x,y,state):sampleUnion(group,scene,x,y,{spacing,state});
+  const c=group.length===1?sample(group[0],scene,x,y,state):sampleUnion(group,scene,x,y,{spacing,state,nativeBatch:true});
   rgb=rgb.map((v,i)=>c[i]*c[3]+v*(1-c[3]));alpha=c[3]+alpha*(1-c[3]);
  }
  return alpha?[...rgb.map(v=>v/alpha),alpha]:[0,0,0,0];
 }
 export function sampleContainer(container,scene,x,y,state={}){
  if(!(container instanceof GlassEffectContainer))throw TypeError("Glass container required");
- return compositeGroups(container.groups(),scene,x,y,container.spacing,state);
+ return compositeGroups(container.batches(),scene,x,y,container.spacing,state);
 }
 export function renderContainerReference(container,scene,viewport,state={}){
  if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene))throw TypeError("Glass container and scene required");
- const groups=container.groups(),options={samples:4,...viewport},view=validateViewport(options);
+ const groups=container.batches(),options={samples:4,...viewport},view=validateViewport(options);
  if(!groups.length)return new Float32Array(view.width*view.height*4);
  const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
@@ -519,7 +561,7 @@ export function renderContainerReference(container,scene,viewport,state={}){
 // before downsampling; averaging layers separately would corrupt overlap coverage.
 export async function renderContainer(container,scene,viewport,state={}, {backend="auto"}={}){
  if(!(container instanceof GlassEffectContainer)||!(scene instanceof ContinuousScene)||!["auto","cpu","gpu"].includes(backend))throw TypeError("Invalid container frame");
- const options={samples:4,...viewport},view=validateViewport(options),groups=container.groups();
+ const options={samples:4,...viewport},view=validateViewport(options),groups=container.batches();
  if(!groups.length)return new Float32Array(view.width*view.height*4);
  const plans=groups.flat().map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
@@ -539,7 +581,7 @@ export async function renderContainer(container,scene,viewport,state={}, {backen
   }
   const accum=new Float32Array(sw*h*4);
   for(const group of groups){
-   const v=group.length===1?await render(group[0],scene,sub,state,{backend:"gpu"}):await renderUnion(group,scene,sub,{spacing:container.spacing,state,backend:"gpu"});
+   const v=group.length===1?await render(group[0],scene,sub,state,{backend:"gpu"}):await renderUnion(group,scene,sub,{spacing:container.spacing,state,backend:"gpu",nativeBatch:true});
    for(let k=0;k<v.length;k+=4){const inv=1-v[k+3];for(let c=0;c<4;c++)accum[k+c]=v[k+c]+accum[k+c]*inv;}
   }
   for(let j=0;j<h;j++)for(let i=0;i<sw;i++){

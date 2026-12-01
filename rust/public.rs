@@ -1410,13 +1410,134 @@ pub fn transition_effect(
     effect.resolve(Interaction::default())?;
     Ok((effect, 1.))
 }
+/// Direct on-screen CAFilter geometry operands for the qualified static container.
+/// The renderer's selected offscreen Surface scale is a separate unresolved input.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ContainerFilterScalars {
+    pub min_dimension: f64,
+    pub max_dimension: f64,
+    pub blur_radius: f64,
+    pub inner_amount: f64,
+    pub inner_height: f64,
+    pub outer_amount: f64,
+    pub outer_height: f64,
+    pub bleed_amount: f64,
+    pub bleed_height: f64,
+    pub bleed_blur_radius: f64,
+    pub bleed_opacity: f64,
+    pub shadow_amount: f64,
+    pub shadow_height: f64,
+    pub shadow_radius: f64,
+    pub shadow_blur_radius: f64,
+    pub shadow_opacity: f64,
+    pub shadow_vibrancy_contribution: f64,
+    pub sdr_shadow_opacity: f64,
+    pub blur_distance0: f64,
+    pub blur_distance4: f64,
+}
+pub fn native_container_filter_scalars(
+    style: Style,
+    scheme: Scheme,
+    lo: f64,
+    hi: f64,
+) -> Result<ContainerFilterScalars> {
+    if style == Style::Identity || !finite(&[lo, hi]) || lo <= 0. || hi < lo {
+        return Err(Error("invalid container filter dimensions"));
+    }
+    let regular = style == Style::Regular;
+    let t = ((hi - 48.) / 112.).clamp(0., 1.);
+    let b = ((hi - 64.) / 96.).clamp(0., 1.);
+    Ok(ContainerFilterScalars {
+        min_dimension: lo,
+        max_dimension: hi,
+        blur_radius: if regular { 4. / 3. + (8. / 3.) * t } else { 1. },
+        inner_amount: ((if regular { -0.8 } else { -1. }) * lo).max(-60.),
+        inner_height: ((if regular { 0.25 } else { 0.36 }) * lo).min(20.),
+        outer_amount: 0.2 * hi,
+        outer_height: 0.125 * hi,
+        bleed_amount: if regular { 0.35 * hi } else { 0. },
+        bleed_height: if regular { 0.35 * hi } else { 0. },
+        bleed_blur_radius: if regular && hi > 64. { 0.7 * hi } else { 0. },
+        bleed_opacity: if regular {
+            (if scheme == Scheme::Light { 0.5 } else { 0.8 }) * b
+        } else {
+            0.
+        },
+        shadow_amount: (0.625 * hi).min(75.),
+        shadow_height: 0.4 * hi,
+        shadow_radius: if regular { 24. } else { 0. },
+        shadow_blur_radius: if regular && hi > 64. { 40. } else { 0. },
+        shadow_opacity: if regular {
+            if scheme == Scheme::Light {
+                0.5 - 0.25 * t
+            } else {
+                0.4 - 0.15 * t
+            }
+        } else {
+            0.
+        },
+        shadow_vibrancy_contribution: if regular { b } else { 0. },
+        sdr_shadow_opacity: 0.08 + 0.16 * t,
+        blur_distance0: -0.5 * lo,
+        blur_distance4: if regular { 0.2 * hi } else { 0. },
+    })
+}
+fn native_container_eligible(e: &Effect) -> bool {
+    !e.glass.has_tint
+        && !e.glass.interactive
+        && e.path.is_none()
+        && e.context.is_none()
+        && !e.air_background
+        && e.native_face_binding.is_none()
+}
+fn container_rect(e: &Effect) -> [f64; 4] {
+    let [x, y, w, h] = e.rect;
+    if e.shape == PublicShape::Circle {
+        let d = w.min(h);
+        [x + (w - d) / 2., y + (h - d) / 2., d, d]
+    } else {
+        e.rect
+    }
+}
+fn collapse_container_union(group: Vec<&Effect>) -> Effect {
+    let mut e = group[0].clone();
+    if group.len() == 1 {
+        return e;
+    }
+    let (mut x, mut y) = (f64::INFINITY, f64::INFINITY);
+    for a in &group {
+        let r = container_rect(a);
+        x = x.min(r[0]);
+        y = y.min(r[1]);
+    }
+    let (mut w, mut h) = (0f64, 0f64);
+    for a in &group {
+        let r = container_rect(a);
+        w = w.max(r[0] - x + r[2]);
+        h = h.max(r[1] - y + r[3]);
+    }
+    e.rect = [x, y, w, h];
+    e.rect = container_rect(&e);
+    e
+}
 /// Deterministic transitive grouping of compatible effects.
 #[derive(Clone, Debug)]
 pub struct EffectContainer {
     spacing: f64,
     effects: Vec<Effect>,
 }
+impl Default for EffectContainer {
+    fn default() -> Self {
+        Self {
+            spacing: 8.,
+            effects: vec![],
+        }
+    }
+}
 impl EffectContainer {
+    pub fn spacing(&self) -> f64 {
+        self.spacing
+    }
     pub fn new(spacing: f64) -> Result<Self> {
         if !spacing.is_finite() || spacing < 0. {
             return Err(Error("invalid spacing"));
@@ -1488,6 +1609,57 @@ impl EffectContainer {
         }
         groups
     }
+    /// Static native-style render batches. Legacy groups() remains a proximity query.
+    pub fn batches(&self) -> Vec<Vec<Effect>> {
+        let active: Vec<_> = self
+            .effects
+            .iter()
+            .filter(|e| e.glass.style != Style::Identity)
+            .collect();
+        let fallback: Vec<_> = self
+            .groups()
+            .into_iter()
+            .filter(|g| !g.iter().all(|e| native_container_eligible(e)))
+            .collect();
+        let mut groups: Vec<Vec<&Effect>> = vec![];
+        for &e in &active {
+            if fallback.iter().flatten().any(|&a| std::ptr::eq(a, e)) {
+                continue;
+            }
+            if let Some(g) = groups.iter_mut().find(|g| g[0].compatible(e)) {
+                g.push(e);
+            } else {
+                groups.push(vec![e]);
+            }
+        }
+        let order = |e: &Effect| active.iter().position(|a| std::ptr::eq(*a, e)).unwrap();
+        let mut planned: Vec<(usize, Vec<Effect>)> = vec![];
+        for g in groups {
+            let index = order(g[0]);
+            let mut elements: Vec<Vec<&Effect>> = vec![];
+            for e in g {
+                if let Some(u) = elements.iter_mut().find(|u| {
+                    e.union.is_some()
+                        && e.union == u[0].union
+                        && e.union_namespace.as_ref().unwrap_or(&e.namespace)
+                            == u[0].union_namespace.as_ref().unwrap_or(&u[0].namespace)
+                }) {
+                    u.push(e);
+                } else {
+                    elements.push(vec![e]);
+                }
+            }
+            planned.push((
+                index,
+                elements.into_iter().map(collapse_container_union).collect(),
+            ));
+        }
+        for g in fallback {
+            planned.push((order(g[0]), g.into_iter().cloned().collect()));
+        }
+        planned.sort_by_key(|r| r.0);
+        planned.into_iter().map(|r| r.1).collect()
+    }
 }
 pub fn sample_effect_group(
     effects: &[&Effect],
@@ -1513,20 +1685,21 @@ pub fn sample_effect_group(
             }
         })
         .collect::<Result<_>>()?;
-    sample_resolved_group(effects, &surfaces, scene, p, spacing, None)
+    sample_resolved_group(effects, &surfaces, scene, p, spacing, None, 0)
 }
-fn sample_resolved_group(
-    effects: &[&Effect],
+fn sample_resolved_group<E: std::borrow::Borrow<Effect>>(
+    effects: &[E],
     surfaces: &[Surface],
     scene: &Scene,
     p: Vec2,
     spacing: f64,
     tolerance: Option<f64>,
+    carrier: usize,
 ) -> Result<Color> {
     let field = |i: usize| -> Result<Field> {
         let s = &surfaces[i];
         let local = [p[0] - s.center[0], p[1] - s.center[1]];
-        if let Some(path) = &effects[i].path {
+        if let Some(path) = &effects[i].borrow().path {
             if let Some(t) = tolerance {
                 path.field_with_tolerance(local, t)
             } else {
@@ -1560,20 +1733,20 @@ fn sample_resolved_group(
             },
         };
     }
-    surfaces[0].evaluate_field(scene, p, a)
+    surfaces[carrier].evaluate_field(scene, p, a)
 }
-type ResolvedGroup<'a> = (Vec<&'a Effect>, Vec<Surface>);
+type ResolvedGroup = (Vec<Effect>, Vec<Surface>, usize);
 
 fn composite_resolved(
-    groups: &[ResolvedGroup<'_>],
+    groups: &[ResolvedGroup],
     scene: &Scene,
     p: Vec2,
     spacing: f64,
     tolerance: Option<f64>,
 ) -> Result<Color> {
     let mut out = [0.; 4];
-    for (group, surfaces) in groups {
-        let c = sample_resolved_group(group, surfaces, scene, p, spacing, tolerance)?;
+    for (group, surfaces, carrier) in groups {
+        let c = sample_resolved_group(group, surfaces, scene, p, spacing, tolerance, *carrier)?;
         for i in 0..3 {
             out[i] = c[i] * c[3] + out[i] * (1. - c[3]);
         }
@@ -1592,11 +1765,11 @@ impl EffectContainer {
         &self,
         scene: &Scene,
         interaction: Interaction,
-    ) -> Result<Vec<ResolvedGroup<'_>>> {
-        self.groups()
+    ) -> Result<Vec<ResolvedGroup>> {
+        self.batches()
             .into_iter()
             .map(|group| {
-                let surfaces = group
+                let mut surfaces: Vec<Surface> = group
                     .iter()
                     .map(|e| {
                         if group.len() == 1 {
@@ -1606,7 +1779,34 @@ impl EffectContainer {
                         }
                     })
                     .collect::<Result<_>>()?;
-                Ok((group, surfaces))
+                let carrier = if group.iter().all(native_container_eligible) {
+                    (0..surfaces.len())
+                        .max_by(|&i, &j| {
+                            surfaces[i].size[0]
+                                .min(surfaces[i].size[1])
+                                .total_cmp(&surfaces[j].size[0].min(surfaces[j].size[1]))
+                                .then_with(|| j.cmp(&i))
+                        })
+                        .unwrap()
+                } else {
+                    0
+                };
+                if group.len() > 1 && group.iter().all(native_container_eligible) {
+                    let lo = surfaces
+                        .iter()
+                        .map(|s| s.size[0].min(s.size[1]))
+                        .fold(f64::INFINITY, f64::min);
+                    let hi = surfaces[carrier].size[0].min(surfaces[carrier].size[1]);
+                    let p = native_container_filter_scalars(
+                        group[carrier].glass.style,
+                        group[carrier].glass.scheme,
+                        lo,
+                        hi,
+                    )?;
+                    surfaces[carrier].material.amount = p.inner_amount;
+                    surfaces[carrier].material.depth = p.inner_height;
+                }
+                Ok((group, surfaces, carrier))
             })
             .collect()
     }
@@ -1626,7 +1826,7 @@ impl EffectContainer {
         interaction: Interaction,
     ) -> Result<Vec<Color>> {
         let groups = self.resolved_groups(scene, interaction)?;
-        let first = if let Some((_, surfaces)) = groups.first() {
+        let first = if let Some((_, surfaces, _)) = groups.first() {
             surfaces[0]
         } else {
             Glass::IDENTITY.surface(
@@ -1635,7 +1835,7 @@ impl EffectContainer {
                 Interaction::default(),
             )?
         };
-        for (_, surfaces) in &groups {
+        for (_, surfaces, _) in &groups {
             for s in surfaces {
                 viewport.validate_precision(s, scene)?;
             }

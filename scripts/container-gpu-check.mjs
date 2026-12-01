@@ -19,8 +19,10 @@ try{
   const path=prepareVectorPath([[[[-10,-10],[10,-10]],[[10,-10],[10,10]],[[10,10],[-10,10]],[[-10,10],[-10,-10]]]],{tolerance:.001});
   const d=glassEffect({id:"d",rect:[3,3,40,40],glass:Glass.clear,shape:"path",path});
   const vector=new GlassEffectContainer().add(d);
+  const u=new GlassEffectContainer({spacing:0}).add(glassEffectUnion(glassEffect({id:"u1",rect:[0,0,40,40],glass:Glass.regular,shape:"capsule"}),"u")).add(glassEffectUnion(glassEffect({id:"u2",rect:[100,0,64,64],glass:Glass.regular,shape:"capsule"}),"u"));
+  const split=new GlassEffectContainer({spacing:16}).add(glassEffect({id:"s1",rect:[0,0,24,24],glass:Glass.clear,shape:"capsule"})).add(glassEffect({id:"s2",rect:[31,0,64,64],glass:Glass.clear,shape:"capsule"}));
   let max=0,count=0;
-  for(const [container,v] of [[x,{width:15,height:8,origin:[5.17,7.31],samples:2}],[x,{width:12,height:8,origin:[16.17,12.31],samples:4,magnification:2}],[vector,{width:8,height:8,origin:[15.19,15.21],samples:2}]]){
+  for(const [container,v] of [[x,{width:15,height:8,origin:[5.17,7.31],samples:2}],[x,{width:12,height:8,origin:[16.17,12.31],samples:4,magnification:2}],[vector,{width:8,height:8,origin:[15.19,15.21],samples:2}],[u,{width:8,height:8,origin:[66,16],samples:2}],[split,{width:16,height:8,origin:[16,6],samples:2}]]){
    const cpu=renderContainerReference(container,scene,v),gpu=await renderContainer(container,scene,v,{}, {backend:"gpu"});
    for(let i=0;i<cpu.length;i++){max=Math.max(max,Math.abs(cpu[i]-gpu[i]));count++;}
   }
