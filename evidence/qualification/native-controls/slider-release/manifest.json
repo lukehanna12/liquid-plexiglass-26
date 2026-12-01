@@ -1,0 +1,21 @@
+{
+  "target": "macOS 26.5.1 (25F80), Apple M2",
+  "observations": 2620,
+  "releaseCounts": {
+    "interrupt-dark": 220,
+    "interrupt-light": 220,
+    "repeat-dark": 825,
+    "repeat-light": 825
+  },
+  "scope": "Geometry recurrence on eight consecutive native phase amplitudes; material transfer fitted on initial dark capture and tested against independent light and repeated captures; no private integrator or exact scheduling claim.",
+  "files": {
+    "SliderInterruptProbe.swift": "279bc574c10d3360f1526be1f5fd40737cf364e59be6caf8faf24ae76dc6f8d0",
+    "SliderRepeatProbe.swift": "0d116493ce378f0552efad54248aa6cafe63c3ad71b6005488513cc2f5904f7f",
+    "fit.json": "196a28cd352ff85a5052ee5cba3f89b8852a8fcbb25a930db714c8bd419417d7",
+    "replay.tsv": "3df6efe951154848ffe7a7fde469be72c16a2e7001da7a15e9d5a560aac11558",
+    "slider-interrupt-dark.jsonl.gz": "ce0bf4cf9abea3d8a353ff6f39e68e1662d0e4f49c94bcc4af18d27a718ea2af",
+    "slider-interrupt-light.jsonl.gz": "04dc695889e85eb85e92bd5b61dc2b848c7c6b7b1786fa178983634a3d096b31",
+    "slider-repeat-dark.jsonl.gz": "aa1c5cab2c9ed1bb2d465d87229e3a4a700f251d66bca3aa67d25141f6e95a56",
+    "slider-repeat-light.jsonl.gz": "4770e7b2ada8e9866273266747adee294c3c1a92c5ffc223a3d3d061d0c3a862"
+  }
+}

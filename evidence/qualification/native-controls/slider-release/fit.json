@@ -1,0 +1,29 @@
+{
+  "source": "evidence/qualification/native-controls/interrupted-motion/slider-motion-dark.jsonl.gz",
+  "sourceSHA256": "6a5548940fc63579e4b488bddbebdef969ac2c9a8020f2acb232cbd6a752a1bc",
+  "geometryPhases": [
+    0.0,
+    0.06123987916275837,
+    0.21883391189092477,
+    0.4044587124981831,
+    0.5794320007324785,
+    0.7254214963978782,
+    0.8369595485033472,
+    0.9158875299280453
+  ],
+  "recurrence": [
+    1.3764247990533196,
+    -0.5109666225735925
+  ],
+  "maxRecurrenceError": 2.6645352591003757e-15,
+  "decay": 20.143530263149025,
+  "frequency": 16.42183172485434,
+  "materialRetarget": {
+    "delay": 0.004,
+    "velocityMultiplier": 1.25,
+    "timeMultiplier": 1.1,
+    "taperStart": 0.32,
+    "settle": 0.4
+  },
+  "scope": "Geometry recurrence on eight consecutive native phase amplitudes; material transfer fitted on initial dark capture and tested against independent light and repeated captures; no private integrator or exact scheduling claim."
+}

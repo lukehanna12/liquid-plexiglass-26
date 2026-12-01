@@ -52,9 +52,10 @@ const togglePosition=[[0,0],[0.05,0],[0.06666666666666667,0.018600506862761615],
 // Preserve velocity only on interrupted state changes; the calibrated rest
 // trajectory remains the existing finite witness reconstruction.
 const switchDecay=9.66257723,switchFrequency=9.54988865,switchRetargetDelay=.024,switchRetargetEnd=.6;
-function switchSpring(x,v,q,t){
+function switchSpring(x,v,q,t){return dampedSpring(x,v,q,t,switchDecay,switchFrequency);}
+function dampedSpring(x,v,q,t,a,w){
  if(t===0)return [x,v];
- const a=switchDecay,w=switchFrequency,e=Math.exp(-a*t),c=Math.cos(w*t),s=Math.sin(w*t),d=x-q;
+ const e=Math.exp(-a*t),c=Math.cos(w*t),s=Math.sin(w*t),d=x-q;
  return [q+e*(d*c+(v+a*d)/w*s),e*(v*c-((a*a+w*w)*d+a*v)/w*s)];
 }
 function switchMotion(s,t){
@@ -69,9 +70,21 @@ function switchMotion(s,t){
  const h=switchRetargetEnd-.48,k=(u-.48)/h,f=1-k*k*(3-2*k),df=-6*k*(1-k)/h;
  return [s.target+(y-s.target)*f,dy*f+(y-s.target)*df];
 }
+// Slider lift geometry phase recurrence constrains a bounded material
+// retarget model, calibrated on dark and checked on independent appearances.
+function sliderLiftRelease(from,age,t){
+ if(t===0)return from;if(t>=.4)return 0;
+ const a=20.143530263147625,w=16.421831724855004,delay=.004;
+ const v=1.25*controlCurve(thumbLift,age,false,true);
+ if(t<=delay)return clamp(dampedSpring(from,v,1,t,a,w)[0]);
+ const [x,dx]=dampedSpring(from,v,1,delay,a,w);
+ const y=clamp(dampedSpring(x,dx,0,(t-delay)*1.1,a,w)[0]);
+ if(t<=.32)return y;
+ const k=(t-.32)/.08;return y*(1-k*k*(3-2*k));
+}
 const thumbActive=s=>(s.kind==="slider"&&s.tracking&&s.pressed)||(isToggle(s.kind)&&s.tracking);
-const thumbProgress=(s,time)=>{if(s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart,v=controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+.02));return [v,v];}const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(thumbActive(s)||!s.thumbSpring?toggleGrow:togglePosition):(thumbActive(s)?thumbPressShape:thumbShape),time-s.thumbStart,isToggle(s.kind));return s.thumbFrom.map(v=>v+(target-v)*w);};
-const thumbMaterial=(s,time)=>{if(s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart;return clamp(controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+1/60+.01)));}const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(active||!s.thumbSpring?toggleGrow:togglePosition):(active?thumbLift:thumbUnlift),time-s.thumbStart+(isToggle(s.kind)&&!active?1/60:0));return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
+const thumbProgress=(s,time)=>{if(isToggle(s.kind)&&s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart,v=controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+.02));return [v,v];}const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(thumbActive(s)||!s.thumbSpring?toggleGrow:togglePosition):(thumbActive(s)?thumbPressShape:thumbShape),time-s.thumbStart,isToggle(s.kind));return s.thumbFrom.map(v=>v+(target-v)*w);};
+const thumbMaterial=(s,time)=>{if(s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart;if(s.kind==="slider")return sliderLiftRelease(s.thumbMaterialFrom,s.thumbCarry,t);return clamp(controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+1/60+.01)));}const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(active||!s.thumbSpring?toggleGrow:togglePosition):(active?thumbLift:thumbUnlift),time-s.thumbStart+(isToggle(s.kind)&&!active?1/60:0));return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
 // Native NSSlider tick marks are reciprocal-spaced Float64 values. Compare
 // actual adjacent distances; exact equal distances select the lower tick.
 const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
@@ -81,7 +94,7 @@ function snapSlider(x,n){
  return Math.abs(hi-v)<Math.abs(v-lo)?hi:lo;
 }
 function checkState(s){
- if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!(isToggle(s.kind)?Number.isFinite(s.from)&&s.from>=-.1&&s.from<=1.1:unit(s.from))||!unit(s.target)||s.continuous&&!isToggle(s.kind)||s.switchInitial!==null&&(!isToggle(s.kind)||!s.tracking||![0,1].includes(s.switchInitial))||s.motionVelocity!==null&&(!isToggle(s.kind)||!Number.isFinite(s.motionVelocity))||s.thumbCarry!==null&&(!isToggle(s.kind)||!Number.isFinite(s.thumbCarry)||s.thumbCarry<0||s.thumbCarry>=toggleGrow.at(-1)[0]||thumbActive(s)||s.thumbSpring)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||(s.dragPosition!==null&&!unit(s.dragPosition))||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(v=>isToggle(s.kind)?v>=-.1&&v<=1.1:unit(v))||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","toggleSet","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging","thumbSpring","continuous"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
+ if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!(isToggle(s.kind)?Number.isFinite(s.from)&&s.from>=-.1&&s.from<=1.1:unit(s.from))||!unit(s.target)||s.continuous&&!isToggle(s.kind)||s.switchInitial!==null&&(!isToggle(s.kind)||!s.tracking||![0,1].includes(s.switchInitial))||s.motionVelocity!==null&&(!isToggle(s.kind)||!Number.isFinite(s.motionVelocity))||s.thumbCarry!==null&&(!isToggle(s.kind)&&s.kind!=="slider"||!Number.isFinite(s.thumbCarry)||s.thumbCarry<0||s.thumbCarry>=(isToggle(s.kind)?toggleGrow:thumbLift).at(-1)[0]||thumbActive(s)||s.thumbSpring)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||(s.dragPosition!==null&&!unit(s.dragPosition))||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(v=>isToggle(s.kind)?v>=-.1&&v<=1.1:unit(v))||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","toggleSet","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging","thumbSpring","continuous"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
  if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion==="toggleSet"&&!isToggle(s.kind)||isToggle(s.kind)&&s.value!==0&&s.value!==1||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
  return s;
 }
@@ -108,7 +121,7 @@ export function advanceNativeControl(previous,event,time,options={}){
  const {inside=true,index=null,position=null,travel=null,thumb=false,key=null,value=null,enabled=null,focused=null,animate=false}=options;
  if(typeof inside!=="boolean"||typeof thumb!=="boolean"||typeof animate!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||travel!==null&&(!Number.isFinite(travel)||travel<0)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
  let n={...s,time,activate:false,changed:false};
- const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbMaterialFrom=p.thumbMaterial;n.thumbStart=time;n.thumbSpring=isToggle(n.kind)&&!thumbActive(n)&&n.motion==="toggleSet"&&(n.changed||n.start===time);const age=time-s.thumbStart;n.thumbCarry=isToggle(n.kind)&&!n.thumbSpring&&!thumbActive(n)&&thumbActive(s)&&!s.reduceMotion&&s.thumbFrom.every(v=>v===0)&&s.thumbMaterialFrom===0&&age<toggleGrow.at(-1)[0]?age:null;}checkState(n);return freeze(n);};
+ const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbMaterialFrom=p.thumbMaterial;n.thumbStart=time;n.thumbSpring=isToggle(n.kind)&&!thumbActive(n)&&n.motion==="toggleSet"&&(n.changed||n.start===time);const age=time-s.thumbStart;n.thumbCarry=(isToggle(n.kind)||n.kind==="slider")&&!n.thumbSpring&&!thumbActive(n)&&thumbActive(s)&&!s.reduceMotion&&s.thumbFrom.every(v=>v===0)&&s.thumbMaterialFrom===0&&age<(isToggle(n.kind)?toggleGrow:thumbLift).at(-1)[0]?age:null;}checkState(n);return freeze(n);};
  const dragValue=v=>v+(n.dragTravel!==null&&travel!==null&&travel>0?n.dragOffset*n.dragTravel/travel:n.dragOffset);
  if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0])||n.motion==="toggleSet"&&(n.reduceMotion||time-n.start>=(n.motionVelocity===null?togglePosition.at(-1)[0]:switchRetargetEnd))){n.motion="none";n.motionVelocity=null;}
  if(n.phase==="closing"&&!p.visible){if(n.motion==="menuChoose"&&n.highlight!==null){n.changed=n.selected!==n.highlight;n.selected=n.highlight;n.activate=true;}n.phase="idle";n.motion="none";n.highlight=null;}

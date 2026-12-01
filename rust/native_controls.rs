@@ -377,16 +377,39 @@ const SWITCH_FREQUENCY: f64 = 9.54988865;
 const SWITCH_RETARGET_DELAY: f64 = 0.024;
 const SWITCH_RETARGET_END: f64 = 0.6;
 fn switch_spring(x: f64, v: f64, q: f64, t: f64) -> (f64, f64) {
+    damped_spring(x, v, q, t, SWITCH_DECAY, SWITCH_FREQUENCY)
+}
+fn damped_spring(x: f64, v: f64, q: f64, t: f64, a: f64, w: f64) -> (f64, f64) {
     if t == 0. {
         return (x, v);
     }
-    let (a, w) = (SWITCH_DECAY, SWITCH_FREQUENCY);
     let (e, c, s) = ((-a * t).exp(), (w * t).cos(), (w * t).sin());
     let d = x - q;
     (
         q + e * (d * c + (v + a * d) / w * s),
         e * (v * c - ((a * a + w * w) * d + a * v) / w * s),
     )
+}
+// Geometry phase recurrence constrains an empirically qualified material retarget.
+fn slider_lift_release(from: f64, age: f64, t: f64) -> Result<f64> {
+    if t == 0. {
+        return Ok(from);
+    }
+    if t >= 0.4 {
+        return Ok(0.);
+    }
+    let (a, w, delay) = (20.143530263147625, 16.421831724855004, 0.004);
+    let v = 1.25 * curve_sample(THUMB_LIFT, age, false, true)?;
+    if t <= delay {
+        return Ok(clamp(damped_spring(from, v, 1., t, a, w).0));
+    }
+    let (x, dx) = damped_spring(from, v, 1., delay, a, w);
+    let y = clamp(damped_spring(x, dx, 0., (t - delay) * 1.1, a, w).0);
+    if t <= 0.32 {
+        return Ok(y);
+    }
+    let k = (t - 0.32) / 0.08;
+    Ok(y * (1. - k * k * (3. - 2. * k)))
 }
 impl State {
     fn switch_motion(&self, t: f64) -> Result<(f64, f64)> {
@@ -423,7 +446,10 @@ impl State {
             || self.kind.is_toggle() && self.tracking
     }
     fn thumb_progress(&self, t: f64) -> Result<Vec2> {
-        if let Some(age) = self.thumb_carry.filter(|_| !self.reduce_motion) {
+        if let Some(age) = self
+            .thumb_carry
+            .filter(|_| !self.reduce_motion && self.kind.is_toggle())
+        {
             let u = t - self.thumb_start;
             let v = curve(TOGGLE_GROW, age + u)? * (1. - curve(TOGGLE_GROW, u + 0.02)?);
             return Ok([v, v]);
@@ -453,6 +479,9 @@ impl State {
     fn thumb_material(&self, t: f64) -> Result<f64> {
         if let Some(age) = self.thumb_carry.filter(|_| !self.reduce_motion) {
             let u = t - self.thumb_start;
+            if self.kind == Kind::Slider {
+                return slider_lift_release(self.thumb_material_from, age, u);
+            }
             return Ok(clamp(
                 curve(TOGGLE_GROW, age + u)? * (1. - curve(TOGGLE_GROW, u + 1. / 60. + 0.01)?),
             ));
@@ -496,15 +525,19 @@ impl State {
                 && n.motion == Motion::ToggleSet
                 && (n.changed || n.start == t);
             let age = t - self.thumb_start;
-            n.thumb_carry = if n.kind.is_toggle()
+            n.thumb_carry = if (n.kind.is_toggle() || n.kind == Kind::Slider)
                 && !n.thumb_spring
                 && !n.thumb_active()
                 && self.thumb_active()
                 && !self.reduce_motion
                 && self.thumb_from == [0.; 2]
                 && self.thumb_material_from == 0.
-                && age < TOGGLE_GROW.last().unwrap()[0]
-            {
+                && age
+                    < if n.kind.is_toggle() {
+                        TOGGLE_GROW.last().unwrap()[0]
+                    } else {
+                        THUMB_LIFT.last().unwrap()[0]
+                    } {
                 Some(age)
             } else {
                 None
@@ -577,10 +610,14 @@ impl State {
                 .motion_velocity
                 .is_some_and(|v| !self.kind.is_toggle() || !v.is_finite())
             || self.thumb_carry.is_some_and(|v| {
-                !self.kind.is_toggle()
+                !self.kind.is_toggle() && self.kind != Kind::Slider
                     || !v.is_finite()
                     || v < 0.
-                    || v >= TOGGLE_GROW.last().unwrap()[0]
+                    || v >= if self.kind.is_toggle() {
+                        TOGGLE_GROW.last().unwrap()[0]
+                    } else {
+                        THUMB_LIFT.last().unwrap()[0]
+                    }
                     || self.thumb_active()
                     || self.thumb_spring
             })

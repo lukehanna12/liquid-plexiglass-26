@@ -31,6 +31,10 @@ for(const age of [.08,.14,.2]){
  const a=advance(state("glass-toggle"),"down",0,{position:.1}),b=advance(a,"cancel",age);
  for(const dt of [0,.013,.024,.05,.1,.2,.35]){const p=pose(b,age+dt);expected.push(["T",p.thumbProgress[0],p.thumbMaterial]);}
 }
+for(const age of [.045,.075,.11,.14,.18]){
+ const a=advance(state("slider"),"down",0,{position:.25,thumb:true}),b=advance(a,"up",age);
+ for(const dt of [0,.002,.004,.03,.07,.13,.32,.36,.4]){const p=pose(b,age+dt);expected.push(["T",p.thumbProgress[0],p.thumbMaterial]);}
+}
 const run=spawnSync("cargo",["test","--quiet","--test","native_controls","parity_cases","--","--nocapture"],{encoding:"utf8",maxBuffer:8*1024*1024});
 assert.equal(run.status,0,run.stderr);const got=run.stdout.split("\n").filter(l=>l.startsWith("CONTROL_CASE ")).map(l=>l.slice(13).split(" "));
 assert.equal(got.length,expected.length);let max=0,frames=0,channels=0,timingCases=0;

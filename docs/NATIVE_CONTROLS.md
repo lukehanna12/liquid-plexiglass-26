@@ -236,3 +236,31 @@ operator is used in slider pointer, keyboard and programmatic updates;
 general event dispatch, non-normalized ranges, tick drawing and counts
 outside the captured range remain portable policies. Zero intervals
 retains the continuous control contract.
+
+
+## Interrupted slider material release
+
+Eight consecutive measured outer-thumb geometry amplitudes satisfy a
+second-order recurrence with maximum normalized residual 2.7e-15
+(excluding terminal clamping). The fitted decay is 20.14353026315/s
+and damped frequency is 16.42183172485 rad/s. These are phase-law
+parameters, not a recovered private integrator identity. Applying them to
+an interrupted optical lift uses the existing lift derivative with a
+1.25 velocity multiplier, 4 ms nominal old-target continuation, and
+1.1 release time multiplier, calibrated on the initial dark interruption
+capture. The release retains its initial optical weight exactly, clamps to
+the unit interval, and settles continuously by 0.4 s. Early re-press
+starts from the current crossfade. Rest-to-rest release, reduced motion,
+and the existing geometry envelope remain unchanged; alternative geometry
+retarget fits did not generalize to independent captures.
+
+The source-bound evidence retains 2,620 observations across four native
+capture groups, with 2,090 release samples replayed independently in both
+backends. Normalized optical-weight RMS errors change from 0.07289 to
+0.02720 (initial dark), 0.05698 to 0.04681 (initial light), 0.05380 to
+0.04445 (repeated dark) and 0.07209 to 0.03964 (repeated light).
+The repeated dataset uses 15 sequences per appearance and records actual
+release age rather than a last-observation proxy. These measurements do not
+establish exact native framebuffer equivalence, global pointer scheduling,
+or general arbitrary interruption equivalence. The GPU suite includes
+12 additional early-release frames; Rust/JavaScript parity adds 45 timing cases.

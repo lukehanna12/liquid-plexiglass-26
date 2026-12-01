@@ -339,6 +339,27 @@ fn parity_cases() {
             );
         }
     }
+    for age in [0.045, 0.075, 0.11, 0.14, 0.18] {
+        let a = State::new(Kind::Slider)
+            .advance(
+                Event::Down,
+                0.,
+                Input {
+                    position: Some(0.25),
+                    thumb: true,
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        let b = a.advance(Event::Up, age, Input::default()).unwrap();
+        for dt in [0., 0.002, 0.004, 0.03, 0.07, 0.13, 0.32, 0.36, 0.4] {
+            let p = b.pose(age + dt).unwrap();
+            println!(
+                "CONTROL_CASE T {} {}",
+                p.thumb_progress[0], p.thumb_material
+            );
+        }
+    }
 }
 
 #[test]
