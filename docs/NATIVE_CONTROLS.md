@@ -264,3 +264,29 @@ release age rather than a last-observation proxy. These measurements do not
 establish exact native framebuffer equivalence, global pointer scheduling,
 or general arbitrary interruption equivalence. The GPU suite includes
 12 additional early-release frames; Rust/JavaScript parity adds 45 timing cases.
+
+
+## Native slider keyboard commands and hover evidence
+
+The native default horizontal slider arrow increment is 5% of its normalized
+range, not 1%. A tick-constrained slider advances one tick interval and
+uses the native tick snapping rule. Left/right follow the layout direction;
+up/down increase/decrease independently. Each arrow command sends one
+action even when already clamped at the endpoint. The portable reducer
+returns activate for that action and changed only for a changed value.
+All 400 direct native command observations match both backends exactly.
+In two SwiftUI-hosted slider captures, 440 sampled arrow-command states
+show immediate bound-value updates and only the old or new thumb position,
+not intermediate tap-animation positions. Keyboard arrow presentation is
+therefore immediate in the portable logical model; the first native
+displayed frame may be scheduled later. Home/end behavior remains the
+previous explicit portable policy; custom increment and modifier-key
+behavior are not qualified.
+
+A separate synthetic hover investigation retained 148 active graph
+observations of regular glass buttons, sliders, glass switches and glass
+segmented controls. The tested views exposed no tracking areas, and
+synthetic enter/exit and window mouseMoved paths did not change the graph.
+This is a negative probe result, not evidence that actual WindowServer
+pointer hover never changes native Glass. No unsupported hover curve
+has been added.

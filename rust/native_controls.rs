@@ -989,7 +989,7 @@ impl State {
                     let step = if n.steps > 0 {
                         1. / n.steps as f64
                     } else {
-                        0.01
+                        0.05
                     };
                     let v = match key {
                         Key::Home => Some(0.),
@@ -1009,7 +1009,9 @@ impl State {
                         _ => None,
                     };
                     if let Some(v) = v {
-                        n.set_value(v, p.value, true)?;
+                        let arrow = matches!(key, Key::Left | Key::Right | Key::Up | Key::Down);
+                        n.set_value(v, p.value, !arrow)?;
+                        n.activate = arrow;
                     }
                 }
                 Kind::Toggle | Kind::GlassToggle => {
