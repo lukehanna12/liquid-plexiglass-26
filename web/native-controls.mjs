@@ -1,6 +1,6 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
-import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,field,WebGPUUnavailableError} from "./index.mjs";
+import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./index.mjs";
 import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
@@ -35,20 +35,24 @@ function controlCurve(a,elapsed){
  const i=a.findIndex((p,i)=>i<a.length-1&&elapsed<a[i+1][0]),[t,y]=a[i],[u,z]=a[i+1],h=u-t,x=(elapsed-t)/h;
  return clamp((2*x*x*x-3*x*x+1)*y+(x*x*x-2*x*x+x)*h*slope(i)+(-2*x*x*x+3*x*x)*z+(x*x*x-x*x)*h*slope(i+1));
 }
-// Owned AppKit NSSliderCell tracking geometry, sampled at nominal run-loop times.
-// Independent axis interpolation and interruptible reversal are authored policies.
-const thumbGrow=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
-const thumbShrink=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
-const thumbActive=s=>s.kind==="slider"&&s.tracking&&s.dragging;
-const thumbProgress=(s,time)=>{const a=thumbActive(s),target=Number(a),curves=a?thumbGrow:thumbShrink;return s.thumbFrom.map((v,i)=>v+(target-v)*(s.reduceMotion?1:controlCurve(curves[i],time-s.thumbStart)));};
+// SwiftUI-hosted AppKit slider: continuous outer thumb geometry observed on
+// the dark host. Quantized inner layers and run-loop scheduling are not copied.
+// The size and lift-material weights are separate phase envelopes.
+const thumbShape=[[0,0],[.016,0],[.033,.061239879162758],[.050,.218833912290748],[.067,.4044587132466],[.083,.5794323997237],[.100,.7252892518951],[.117,.8369595485033],[.133,.915887529928],[.150,.9675],[.175,1]];
+const thumbPressShape=[[0,0],[.025,0],[.043,.061239879162758],[.060,.218833912290748],[.076,.4044587132466],[.093,.5794323997237],[.110,.7252892518951],[.126,.8369595485033],[.144,.915887529928],[.160,.9675],[.175,1]];
+const thumbLift=[[0,0],[0.016,0],[0.033,0.02],[0.05,0.13],[0.067,0.3],[0.083,0.52],[0.1,0.67],[0.12,0.85],[0.145,0.93],[0.175,0.99],[0.205,1]];
+const thumbUnlift=[[0,0],[0.01,0.03],[0.033,0.04],[0.05,0.35],[0.067,0.53],[0.083,0.68],[0.1,0.81],[0.12,0.92],[0.145,0.96],[0.175,1]];
+const thumbActive=s=>s.kind==="slider"&&s.tracking&&s.pressed;
+const thumbProgress=(s,time)=>{const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(thumbActive(s)?thumbPressShape:thumbShape,time-s.thumbStart);return s.thumbFrom.map(v=>v+(target-v)*w);};
+const thumbMaterial=(s,time)=>{const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(active?thumbLift:thumbUnlift,time-s.thumbStart);return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
 const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
 function checkState(s){
- if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(unit)||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
+ if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(unit)||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
  if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
  return s;
 }
 export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=.25,steps=0,enabled=true,reduceMotion=false,rtl=false,disabledItems=[],time=0}={}){
- const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,thumbFrom:[0,0],thumbStart:time,activate:false,changed:false};
+ const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,thumbFrom:[0,0],thumbMaterialFrom:0,thumbStart:time,activate:false,changed:false};
  checkState(s);s.value=s.from=s.target=snap(value,steps);return freeze(s);
 }
 export function nativeControlPose(s,time=s.time){
@@ -56,22 +60,22 @@ export function nativeControlPose(s,time=s.time){
  let value=s.value,opacity=s.phase==="open"?1:0,visible=s.phase==="open";
  if(s.motion==="sliderTap")value=s.from+(s.target-s.from)*(s.reduceMotion?1:nativeControlTiming("sliderTap",time-s.start));
  if(s.phase==="closing"){opacity=s.reduceMotion?0:nativeControlTiming(s.motion,time-s.start);visible=opacity>0;}
- return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused,thumbProgress:thumbProgress(s,time)});
+ return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused,thumbProgress:thumbProgress(s,time),thumbMaterial:thumbMaterial(s,time)});
 }
 // Host coordinates are logical, normalized slider positions and exact segment/item hit tests.
 // Native button and segment endpoint behavior is observed; keyboard/focus/cancel/RTL are host policies.
 export function advanceNativeControl(previous,event,time,options={}){
  const s=checkState(previous),p=nativeControlPose(s,time);
  if(!events.includes(event))throw RangeError("Unknown control event");
- const {inside=true,index=null,position=null,travel=null,thumb=false,key=null,value=null,enabled=null,focused=null}=options;
- if(typeof inside!=="boolean"||typeof thumb!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||travel!==null&&(!Number.isFinite(travel)||travel<0)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
+ const {inside=true,index=null,position=null,travel=null,thumb=false,key=null,value=null,enabled=null,focused=null,animate=false}=options;
+ if(typeof inside!=="boolean"||typeof thumb!=="boolean"||typeof animate!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||travel!==null&&(!Number.isFinite(travel)||travel<0)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
  let n={...s,time,activate:false,changed:false};
- const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbStart=time;}checkState(n);return freeze(n);};
+ const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbMaterialFrom=p.thumbMaterial;n.thumbStart=time;}checkState(n);return freeze(n);};
  const dragValue=v=>v+(n.dragTravel!==null&&travel!==null&&travel>0?n.dragOffset*n.dragTravel/travel:n.dragOffset);
  if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0]))n.motion="none";
  if(n.phase==="closing"&&!p.visible){if(n.motion==="menuChoose"&&n.highlight!==null){n.changed=n.selected!==n.highlight;n.selected=n.highlight;n.activate=true;}n.phase="idle";n.motion="none";n.highlight=null;}
  const allowed=i=>i!==null&&!n.disabledItems.includes(i);
- const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;if(n.phase==="tracking")n.phase="idle";};
+ const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;if(n.kind==="segmented")n.highlight=null;if(n.phase==="tracking")n.phase="idle";};
  const open=()=>{n.phase="open";n.motion="none";n.highlight=null;stop();};
  const close=(choose=false)=>{stop();n.phase=n.reduceMotion?"idle":"closing";n.motion=n.reduceMotion?"none":choose?"menuChoose":"menuCancel";n.start=time;if(!choose||n.reduceMotion)n.highlight=null;};
  const setSelected=i=>{if(allowed(i)){n.changed=n.selected!==i;n.selected=i;}};
@@ -81,7 +85,7 @@ export function advanceNativeControl(previous,event,time,options={}){
  if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
  if(event==="tick")return finish();
  if(event==="set"){
-  if(n.kind==="slider")setValue(value,true);else if(n.kind==="segmented"||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
+  if(n.kind==="slider")setValue(value,animate);else if(n.kind==="segmented"||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
   else throw RangeError("Button has no set value");
   return finish();
  }
@@ -140,7 +144,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,3*k,c);else q("fill-disabled",fill,3*k,neutral(scheme,overlayAlpha),.25);}
   // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
   // Analytic Gaussian parameters are fitted to owned native cacheDisplay samples.
-  const dark=scheme==="dark",z=s.enabled?1:.5,body=dark?.9531050324440002:1;
+  const dark=scheme==="dark",z=(s.enabled?1:.5)*(1-p.thumbMaterial),body=dark?.9531050324440002:1;
   const shadows=dark?[[6,3,.04451236540953556],[1,1,.06632307068543485]]:[[4,3,0],[2,1,.07773755939056767]];
   for(const [i,[sigma,dy,alpha]] of shadows.entries()){
    if(alpha===0)continue;
@@ -148,6 +152,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
    solid.push({...l,shadowSigma:sigma*tk});
   }
   q("thumb",regions.thumb,th/2,[body,body,body,1],z);
+  if(p.thumbMaterial>0)glass.push({id:"slider-thumb",rect:regions.thumb,radius:Math.min(tw,th)/2,profile:"slider-thumb",pressed:s.pressed,opacity:p.thumbMaterial});
  }else if(s.kind==="button"){
   glass.push({id:"button",rect:r,radius:Math.min(6*k,w/2),profile:s.style,pressed:s.pressed,opacity:1});
  }else{
@@ -165,7 +170,7 @@ export function nativeControlHitTest(layout,point){
  const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
  const index=layout.regions.items.findIndex(hit),thumb=!!hit(layout.regions.thumb);
  let position=null,travel=null;if(layout.kind==="slider"){const [x,,w]=layout.rect,tw=layout.regions.thumb[2];travel=w-tw;position=travel===0?.5:(point[0]-x-tw/2)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
- return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup),index:index<0?null:index,thumb,position,travel});
+ return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup)||thumb,index:index<0?null:index,thumb,position,travel});
 }
 
 function rows(m){
@@ -207,8 +212,22 @@ export function menuReplayBytes(scheme,size,selectedSurfaceScale=.25){
  bytes.set(Uint8Array.from(shadow.match(/../g),v=>parseInt(v,16)),176);
  return bytes;
 }
+// Native SwiftUI slider lift graph, sampled at multiple logical heights.
+ // The actual encoder argument transport and zero-height shadow limit are not
+ // recovered. Source scale, clamp selection and shadow transport are bounded.
+export function sliderThumbOptics(scheme,size,sourceRect,edr=1,scale=.25){
+ if(!["dark","light"].includes(scheme)||!vec(size,2)||size.some(x=>x<=0)||!rect(sourceRect)||!Number.isFinite(edr)||edr<0||!(scale>0&&scale<=1))throw RangeError("Invalid slider lift operands");
+ const d=Math.min(...size),h=size[1],shadowFill=[.3374999463558197,.4451470971107483,.5625,1];
+ const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:-.5*d,innerHeight:.18*d,outerAmount:0,outerHeight:1,outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(2,1,scale),shadowAmount:.25*d,shadowHeight:1e-6,shadowOffset:[0,-7],shadowBlurWord:0,shadowCoverageScale:1/8,faceRows:rows({white:1,black:Math.fround(.1),saturation:1,fill:[0,0,0,0]}),shadowRows:rows({white:1,black:0,saturation:1,fill:shadowFill}),shadowFaceOpacity:0,shadowBaseAlpha:1,blurWeights:[1,.5,0,-.5],blurDistances:[-10,-1,0,0],faceOpacity:1,shadowDistanceOffset:0,shadowOpacity:half(.18),outerOpacity:0,holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(.97),clampLimit:0,preserveHue:false,complex:true,edr};
+ const bleed={rows:[1,0,0,0,0,1,0,0,0,0,1,0],amount:0,height:1,blurWord:0,start:1,end:0,opacity:0,darken:scheme==="light"?[1,0]:[-1,1]};
+ const angle=-Math.PI/12;
+ const foreground={displacementMatrix:uniforms.displacementMatrix,refractionAmount:0,refractionInvHeight:0,refractionOffset:0,refractionAngle:[1,0],aberrationAmount:h/19,aberrationInvHeight:0,aberrationOffset:h/1.8,aberrationAngle:[Math.cos(angle),Math.sin(angle)],edgeStart:-h*.2,edgeEnd:0,edgeOpacityStart:1,edgeOpacityEnd:0,edr};
+ validateAirUniforms(uniforms);validateAirBleed(bleed);
+ return freeze({uniforms,bleed,foreground,sourceRect:sourceRect.slice(),scope:"Measured native slider lift filter graph; explicit bounded AIR parameter projection",captured:false});
+}
 export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null}={}){
- if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu","slider-thumb"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ if(profile==="slider-thumb"){if(face!==null)throw RangeError("Slider lift face is fixed; supply resolved binding instead");return sliderThumbOptics(scheme,size??[25,20],sourceRect,edr,selectedSurfaceScale??.25);}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme],hex=BUTTON_CAPTURES[profile+"-"+scheme+"-"+pressed];
  if(profile==="menu"){
   const menuSize=size??p.size,bytes=menuReplayBytes(scheme,menuSize,selectedSurfaceScale??.25);
@@ -241,7 +260,9 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
  validateAirUniforms(uniforms);validateAirBleed(bleed);
  return freeze({uniforms,bleed,sourceRect:sourceRect.slice(),scope:"Measured graph, projected unjoined optical operands; explicit resolved binding may replace this",captured:false});
 }
+const sliderMatrixWords={dark:["711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000","86c9a43fe61d37bf2aa993bd000000000000403fd0b359bea7e8483f98dd93bd000000000000403f07ce59becb1037bf26c2b63f000000000000403f0000000000000000000000000000803f00000000"],light:["711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000","b515a33f5c8f42bf76e09cbd000000000000903f545267be31773d3fe3149dbd000000000000903f8b6c67be408242bfb12eb63f000000000000903f0000000000000000000000000000803f00000000"]};
 export function nativeControlMatrix(profile,scheme,index){
+ if(profile==="slider-thumb"){const hex=sliderMatrixWords[scheme]?.[index];if(!hex||!Number.isInteger(index))throw RangeError("Unknown slider lift matrix");const m=matrixInput({inputColorMatrix:hex,inputClamp:1});return freeze({...m,backdropAware:null});}
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme];if(!p||!integer(index,p.matrices.length))throw RangeError("Unknown control matrix");
  const bytes=Uint8Array.from(p.matrices[index].inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);
  return freeze({matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),backdropAware:p.matrices[index].inputBackdropAware,clampLimit:p.matrices[index].inputClamp});
@@ -297,7 +318,7 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
  for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
  const v=validateViewport(viewport),n=v.width*v.height,count=v.samples*v.samples;
- if(n*count*(layout.solid.length+layout.glass.length+1+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
+ if(n*count*(layout.solid.length+layout.glass.length+1+7*layout.glass.filter(l=>l.profile==="slider-thumb").length+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
  const optical=layout.glass[0];if(optical&&(!rect(optical.rect)||!unit(optical.opacity)||!Number.isFinite(optical.radius)||optical.radius<0||optical.radius>Math.min(optical.rect[2],optical.rect[3])/2))throw RangeError("Invalid control optical layer");
@@ -330,6 +351,17 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
     const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
     // Optical output is premultiplied. Group opacity is applied once.
     const trigger=plane;plane=f.rgba;
+    if(optical.profile==="slider-thumb"&&b.foreground){
+     if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
+     const sr=b.sourceRect??src.sourceRect;
+     let qs=[],indices=[];
+     const flush=async()=>{if(!qs.length)return;const result=rowGpu?await rowGpu.evaluateForeground(qs,b.foreground):qs.map(q=>evaluateAirForeground(q,b.foreground,(uv,lod)=>src.source.sample(uv,lod)));
+      result.forEach((c,j)=>plane.set(over(Array.from(plane.subarray(indices[j]*4,indices[j]*4+4)),c),indices[j]*4));qs=[];indices=[];};
+     for(let i=0;i<n;i++){const [x,y]=point(i),g=field(surface,x,y);if(g.distance>0||g.distance<b.foreground.edgeStart)continue;
+      qs.push({uv:[(x-sr[0])/sr[2],(y-sr[1])/sr[3]],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,fwidth:0,fieldOpacity:1});indices.push(i);if(qs.length===4096)await flush();}
+     await flush();
+    }
+
     for(const role of ["tint","overlay"]){if(!layout.appearance?.[role])continue;
      const l=shellLayer("button-overlay",optical.rect,optical.radius,layout.scheme,"solid",[1,1,1,1]);
      let qs=[],indices=[];

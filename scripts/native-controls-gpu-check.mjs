@@ -40,9 +40,9 @@ try{
   }
   for(const scheme of ["dark","light"]){
    const opts={rect:[0,0,240,16]};let s=state("slider",{scheme});s=advance(s,"down",0,hit(layout(s,opts),[69,8]));
-   for(const [time,release] of [[.12,false],[.30,true]]){
+   for(const [time,release] of [[.12,false],[.22,false],[.30,true]]){
     if(release)s=advance(s,"up",.24);
-    const l=layout(s,{...opts,time}),t=l.regions.thumb,v={width:8,height:8,origin:[t[0]-3.125,t[1]+t[3]-4.125],samples:2};
+    const l=layout(s,{...opts,time}),t=l.regions.thumb,v={width:32,height:26,origin:[t[0]-3.125,t[1]-3.125],samples:2};
     const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
     for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"slider-thumb-press",scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
    }

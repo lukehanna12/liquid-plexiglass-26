@@ -24,6 +24,7 @@ pub enum Style {
     Clear,
     Prominent,
     Menu,
+    SliderThumb,
 }
 impl Style {
     fn name(self) -> &'static str {
@@ -32,6 +33,7 @@ impl Style {
             Self::Clear => "clear",
             Self::Prominent => "prominent",
             Self::Menu => "menu",
+            Self::SliderThumb => "slider-thumb",
         }
     }
 }
@@ -91,6 +93,7 @@ pub struct Input {
     pub travel: Option<f64>,
     pub thumb: bool,
     pub value: Option<f64>,
+    pub animate: bool,
 }
 impl Default for Input {
     fn default() -> Self {
@@ -101,6 +104,7 @@ impl Default for Input {
             travel: None,
             thumb: false,
             value: None,
+            animate: false,
         }
     }
 }
@@ -131,6 +135,7 @@ pub struct State {
     pub drag_offset: f64,
     pub drag_travel: Option<f64>,
     pub thumb_from: Vec2,
+    pub thumb_material_from: f64,
     pub thumb_start: f64,
     pub activate: bool,
     pub changed: bool,
@@ -145,6 +150,7 @@ pub struct Pose {
     pub highlight: Option<usize>,
     pub focused: bool,
     pub thumb_progress: Vec2,
+    pub thumb_material: f64,
 }
 fn clamp(x: f64) -> f64 {
     x.clamp(0., 1.)
@@ -209,48 +215,98 @@ fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
             + (x * x * x - x * x) * h * slope(i + 1),
     ))
 }
-// Owned AppKit NSSliderCell nominal run-loop geometry knots, not a recovered spring.
-// Shape-preserving interpolation and interrupted transition blending are host policies.
-const THUMB_X: &[[f64; 2]] = &[
+// SwiftUI-hosted AppKit continuous outer geometry and separate native lift
+// material opacity. Nominal phase interpolation is not private spring recovery.
+const THUMB_SHAPE: &[[f64; 2]] = &[
     [0., 0.],
-    [0.01, 0.],
-    [0.03, 0.1],
-    [0.06, 0.4],
-    [0.12, 0.9],
-    [0.24, 1.],
+    [0.016, 0.],
+    [0.033, 0.061239879162758],
+    [0.050, 0.218833912290748],
+    [0.067, 0.4044587132466],
+    [0.083, 0.5794323997237],
+    [0.100, 0.7252892518951],
+    [0.117, 0.8369595485033],
+    [0.133, 0.915887529928],
+    [0.150, 0.9675],
+    [0.175, 1.],
 ];
-const THUMB_Y: &[[f64; 2]] = &[
+const THUMB_PRESS_SHAPE: &[[f64; 2]] = &[
     [0., 0.],
-    [0.01, 0.],
-    [0.03, 0.],
-    [0.06, 0.375],
-    [0.12, 0.875],
-    [0.24, 1.],
+    [0.025, 0.],
+    [0.043, 0.061239879162758],
+    [0.060, 0.218833912290748],
+    [0.076, 0.4044587132466],
+    [0.093, 0.5794323997237],
+    [0.110, 0.7252892518951],
+    [0.126, 0.8369595485033],
+    [0.144, 0.915887529928],
+    [0.160, 0.9675],
+    [0.175, 1.],
+];
+const THUMB_LIFT: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.016, 0.0],
+    [0.033, 0.02],
+    [0.05, 0.13],
+    [0.067, 0.3],
+    [0.083, 0.52],
+    [0.1, 0.67],
+    [0.12, 0.85],
+    [0.145, 0.93],
+    [0.175, 0.99],
+    [0.205, 1.0],
+];
+const THUMB_UNLIFT: &[[f64; 2]] = &[
+    [0.0, 0.0],
+    [0.01, 0.03],
+    [0.033, 0.04],
+    [0.05, 0.35],
+    [0.067, 0.53],
+    [0.083, 0.68],
+    [0.1, 0.81],
+    [0.12, 0.92],
+    [0.145, 0.96],
+    [0.175, 1.0],
 ];
 impl State {
     fn thumb_active(&self) -> bool {
-        self.kind == Kind::Slider && self.tracking && self.dragging
+        self.kind == Kind::Slider && self.tracking && self.pressed
     }
     fn thumb_progress(&self, t: f64) -> Result<Vec2> {
         let target = if self.thumb_active() { 1. } else { 0. };
-        let a = if self.reduce_motion {
+        let w = if self.reduce_motion {
             1.
         } else {
-            curve(THUMB_X, t - self.thumb_start)?
+            curve(
+                if self.thumb_active() {
+                    THUMB_PRESS_SHAPE
+                } else {
+                    THUMB_SHAPE
+                },
+                t - self.thumb_start,
+            )?
         };
-        let b = if self.reduce_motion {
+        Ok(self.thumb_from.map(|v| v + (target - v) * w))
+    }
+    fn thumb_material(&self, t: f64) -> Result<f64> {
+        let active = self.thumb_active();
+        let target = if active { 1. } else { 0. };
+        let w = if self.reduce_motion {
             1.
         } else {
-            curve(THUMB_Y, t - self.thumb_start)?
+            curve(
+                if active { THUMB_LIFT } else { THUMB_UNLIFT },
+                t - self.thumb_start,
+            )?
         };
-        Ok([
-            self.thumb_from[0] + (target - self.thumb_from[0]) * a,
-            self.thumb_from[1] + (target - self.thumb_from[1]) * b,
-        ])
+        Ok(clamp(
+            self.thumb_material_from + (target - self.thumb_material_from) * w,
+        ))
     }
     fn finish_transition(&self, mut n: Self, p: Pose, t: f64) -> Result<Self> {
         if self.thumb_active() != n.thumb_active() {
             n.thumb_from = p.thumb_progress;
+            n.thumb_material_from = p.thumb_material;
             n.thumb_start = t;
         }
         n.validate()?;
@@ -290,13 +346,14 @@ impl State {
             drag_offset: 0.,
             drag_travel: None,
             thumb_from: [0.; 2],
+            thumb_material_from: 0.,
             thumb_start: 0.,
             activate: false,
             changed: false,
         }
     }
     pub fn validate(&self) -> Result<()> {
-        if self.style == Style::Menu
+        if matches!(self.style, Style::Menu | Style::SliderThumb)
             || self.count == 0
             || self.count > 128
             || self.selected >= self.count
@@ -310,6 +367,7 @@ impl State {
             || self.start > self.time
             || !self.drag_offset.is_finite()
             || self.drag_travel.is_some_and(|x| !x.is_finite() || x <= 0.)
+            || !unit(self.thumb_material_from)
             || !self.thumb_from.into_iter().all(unit)
             || !self.thumb_start.is_finite()
             || self.thumb_start < 0.
@@ -365,6 +423,7 @@ impl State {
             highlight: self.highlight,
             focused: self.focused,
             thumb_progress: self.thumb_progress(t)?,
+            thumb_material: self.thumb_material(t)?,
         })
     }
     fn allowed(&self, i: Option<usize>) -> bool {
@@ -376,6 +435,9 @@ impl State {
         self.dragging = false;
         self.drag_offset = 0.;
         self.drag_travel = None;
+        if self.kind == Kind::Segmented {
+            self.highlight = None;
+        }
         if self.phase == Phase::Tracking {
             self.phase = Phase::Idle;
         }
@@ -518,7 +580,7 @@ impl State {
                     Kind::Slider => n.set_value(
                         input.value.ok_or(Error("slider value required"))?,
                         p.value,
-                        true,
+                        input.animate,
                     )?,
                     Kind::Segmented | Kind::Dropdown => {
                         if input.index.is_none() {
@@ -880,7 +942,7 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                     q("fill-disabled", fill, 3. * k, n(oa), 0.25)?;
                 }
             }
-            let z = if s.enabled { 1. } else { 0.5 };
+            let z = (if s.enabled { 1. } else { 0.5 }) * (1. - p.thumb_material);
             let dark = s.scheme == Scheme::Dark;
             let shadows = if dark {
                 [(6., 3., 0.04451236540953556), (1., 1., 0.06632307068543485)]
@@ -905,6 +967,15 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
             }
             let body = if dark { 0.9531050324440002 } else { 1. };
             q("thumb", thumb, th / 2., [body, body, body, 1.], z)?;
+            if p.thumb_material > 0. {
+                l.glass = Some(OpticalLayer {
+                    rect: thumb,
+                    radius: th.min(tw) / 2.,
+                    profile: Style::SliderThumb,
+                    pressed: s.pressed,
+                    opacity: p.thumb_material,
+                });
+            }
         }
         Kind::Button => {
             l.glass = Some(OpticalLayer {
@@ -982,12 +1053,13 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         return Err(Error("invalid slider travel"));
     }
     Ok(Input {
-        inside: hit(l.rect) || l.popup.is_some_and(hit),
+        inside: hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit),
         index: l.items.iter().position(|&b| hit(b)),
         thumb: l.thumb.is_some_and(hit),
         position,
         travel: l.thumb.map(|b| l.rect[2] - b[2]),
         value: None,
+        animate: false,
     })
 }
 fn decode_hex(h: &str) -> Result<Vec<u8>> {
@@ -1129,6 +1201,112 @@ pub fn menu_optics(scheme: Scheme, size: Vec2, source_rect: Rect, edr: f64) -> R
     b.uniforms.displacement_matrix = [1. / source_rect[2], 0., 0., -1. / source_rect[3]];
     Ok(b)
 }
+/// Measured slider lift CAFilter graph with bounded producer assumptions.
+pub fn slider_thumb_optics(
+    scheme: Scheme,
+    size: Vec2,
+    source_rect: Rect,
+    edr: f64,
+) -> Result<Binding> {
+    if !rect_ok(source_rect)
+        || !size.into_iter().all(|v| v.is_finite() && v > 0.)
+        || !edr.is_finite()
+        || edr < 0.
+    {
+        return Err(Error("invalid slider lift operands"));
+    }
+    let d = size[0].min(size[1]);
+    let mut b = menu_optics(scheme, [90., 82.], source_rect, edr)?;
+    let u = &mut b.uniforms;
+    u.inner_amount = -0.5 * d;
+    u.inner_height = 0.18 * d;
+    u.outer_amount = 0.;
+    u.outer_height = 1.;
+    u.outer_start = -1.;
+    u.outer_end = -0.5;
+    u.blur_word = f64::from(crate::observed_blur_word(2., 1., 0.25)?);
+    u.shadow_amount = 0.25 * d;
+    u.shadow_height = 1e-6;
+    u.shadow_distance_offset = 0.;
+    u.shadow_coverage_scale = 1. / 8.;
+    u.shadow_blur_word = 0.;
+    u.shadow_face_opacity = 0.;
+    u.shadow_base_alpha = 1.;
+    u.face_opacity = 1.;
+    u.outer_opacity = 0.;
+    u.blur_weights = [1., 0.5, 0., -0.5];
+    u.blur_distances = [-10., -1., 0., 0.];
+    u.complex = true;
+    let face = crate::public::native_face_words(1., 0.1, 1., [0.; 4])?;
+    let shadow = crate::public::native_face_words(
+        1.,
+        0.,
+        1.,
+        [0.3374999463558197, 0.4451470971107483, 0.5625, 1.],
+    )?;
+    let half = |w: u16| {
+        let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+        let e = ((w >> 10) & 31) as i32;
+        let m = f64::from(w & 1023);
+        sign * if e == 0 {
+            m * 2_f64.powi(-24)
+        } else {
+            (1024. + m) * 2_f64.powi(e - 25)
+        }
+    };
+    u.face_rows = face.map(|r| r.map(half));
+    u.shadow_rows = shadow.map(|r| r.map(half));
+    u.shadow_opacity = half(crate::output_color::half_bits(f64::from(0.18_f32)));
+    u.composite = crate::air_material::Composite {
+        holding_opacity: 1.,
+        holding_start: -1.,
+        holding_end: -0.5,
+        holding_white: half(crate::output_color::half_bits(f64::from(0.97_f32))),
+        edr,
+        ..Default::default()
+    };
+    b.shadow_offset = [0., -7.];
+    b.bytes.clear();
+    b.bleed = crate::air_optics::Bleed {
+        rows: [[1., 0., 0., 0.], [0., 1., 0., 0.], [0., 0., 1., 0.]],
+        darken: if scheme == Scheme::Light {
+            [1., 0.]
+        } else {
+            [-1., 1.]
+        },
+        amount: 0.,
+        height: 1.,
+        blur_word: 0.,
+        start: 1.,
+        end: 0.,
+        opacity: 0.,
+    };
+    Ok(b)
+}
+fn slider_thumb_foreground(
+    size: Vec2,
+    source_rect: Rect,
+    edr: f64,
+) -> crate::air_foreground::Uniforms {
+    let h = size[1];
+    let angle = -std::f64::consts::PI / 12.;
+    crate::air_foreground::Uniforms {
+        displacement_matrix: [1. / source_rect[2], 0., 0., -1. / source_rect[3]],
+        refraction_amount: 0.,
+        refraction_inv_height: 0.,
+        refraction_offset: 0.,
+        refraction_angle: [1., 0.],
+        aberration_amount: h / 19.,
+        aberration_inv_height: 0.,
+        aberration_offset: h / 1.8,
+        aberration_angle: [angle.cos(), angle.sin()],
+        edge_start: -h * 0.2,
+        edge_end: 0.,
+        edge_opacity_start: 1.,
+        edge_opacity_end: 0.,
+        edr,
+    }
+}
 pub fn optics(
     profile: Style,
     scheme: Scheme,
@@ -1138,6 +1316,12 @@ pub fn optics(
 ) -> Result<(Binding, bool)> {
     if !rect_ok(source_rect) || !edr.is_finite() || edr < 0. {
         return Err(Error("invalid control optical context"));
+    }
+    if profile == Style::SliderThumb {
+        return Ok((
+            slider_thumb_optics(scheme, [25., 20.], source_rect, edr)?,
+            false,
+        ));
     }
     if profile == Style::Menu {
         return Ok((menu_optics(scheme, [90., 82.], source_rect, edr)?, false));
@@ -1178,6 +1362,19 @@ pub fn optics(
     };
     b.uniforms.displacement_matrix = [1. / source_rect[2], 0., 0., -1. / source_rect[3]];
     Ok((b, captured))
+}
+/// Captured vibrant-color matrices; exact private masks remain host supplied.
+pub fn slider_thumb_matrix(scheme: Scheme, index: usize) -> Result<[f32; 20]> {
+    let hex = match (scheme, index) {
+        (_, 0) => "711b0140cdcca4bf4aea04be00000000999919bf6f8184be64aa403fea04b4bd000000007958a8bd5cfe43bef8c224bfae47913f00000000cccc4c3e0000000000000000000000000000803f00000000",
+        (Scheme::Dark, 1) => "86c9a43fe61d37bf2aa993bd000000000000403fd0b359bea7e8483f98dd93bd000000000000403f07ce59becb1037bf26c2b63f000000000000403f0000000000000000000000000000803f00000000",
+        (Scheme::Light, 1) => "b515a33f5c8f42bf76e09cbd000000000000903f545267be31773d3fe3149dbd000000000000903f8b6c67be408242bfb12eb63f000000000000903f0000000000000000000000000000803f00000000",
+        _ => return Err(Error("unknown slider lift matrix")),
+    };
+    let b = decode_hex(hex)?;
+    Ok(std::array::from_fn(|i| {
+        f32::from_le_bytes(b[4 * i..4 * i + 4].try_into().unwrap())
+    }))
 }
 pub fn button_matrix(
     style: Style,
@@ -1374,6 +1571,15 @@ pub fn render_frame(
                 v.checked_mul(
                     l.solid.len()
                         + 2
+                        + if l
+                            .glass
+                            .as_ref()
+                            .is_some_and(|g| g.profile == Style::SliderThumb)
+                        {
+                            7
+                        } else {
+                            0
+                        }
                         + 24 * l.solid.iter().filter(|l| shadow_sigma(l).is_some()).count()
                         + 9 * l.solid.iter().filter(|l| l.id == "menu-highlight").count(),
                 )
@@ -1398,7 +1604,9 @@ pub fn render_frame(
     let mut out = vec![[0.; 4]; n];
     let owned = if let Some(g) = &l.glass {
         if binding.is_none() {
-            Some(if g.profile == Style::Menu {
+            Some(if g.profile == Style::SliderThumb {
+                slider_thumb_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+            } else if g.profile == Style::Menu {
                 menu_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
             } else {
                 optics(g.profile, l.scheme, g.pressed, source_rect, 1.)?.0
@@ -1435,7 +1643,7 @@ pub fn render_frame(
                     glass,
                     PublicShape::Rounded([g.radius; 4]),
                 )?;
-                if g.profile == Style::Menu {
+                if matches!(g.profile, Style::Menu | Style::SliderThumb) {
                     menu_surface = Some(effect.resolve(crate::Interaction::default())?);
                 }
                 Some(effect.render_air_background_frame(
@@ -1472,6 +1680,33 @@ pub fn render_frame(
                 }
                 if let (Some(g), Some(f)) = (&l.glass, &optical) {
                     let mut q = f[i];
+                    if g.profile == Style::SliderThumb {
+                        let s = menu_surface.as_ref().unwrap();
+                        let f = s
+                            .shape
+                            .field([p[0] - s.center[0], p[1] - s.center[1]], s.size)?;
+                        let u = slider_thumb_foreground(
+                            [g.rect[2], g.rect[3]],
+                            source_rect,
+                            b.map_or(1., |x| x.uniforms.composite.edr),
+                        );
+                        if f.distance <= 0. && f.distance >= u.edge_start {
+                            let fg = source.evaluate_foreground(
+                                crate::air_foreground::Point {
+                                    uv: [
+                                        (p[0] - source_rect[0]) / source_rect[2],
+                                        (p[1] - source_rect[1]) / source_rect[3],
+                                    ],
+                                    normal: f.normal,
+                                    distance: f.distance,
+                                    fwidth: 0.,
+                                    field_opacity: 1.,
+                                },
+                                &u,
+                            )?;
+                            q = over(q, fg, 1.);
+                        }
+                    }
                     if mask.as_ref().unwrap().solid_sample(p)?[3] > 0. && l.kind == Kind::Button {
                         for role in ["tint", "overlay"] {
                             if let Some((m, clamp_limit)) =

@@ -302,8 +302,79 @@ fn native_slider_tracking_and_geometry() {
             let thumb = layout(&s, t, opts).unwrap().thumb.unwrap();
             for i in 0..2 {
                 let expected: f64 = a[5 + i].parse().unwrap();
-                assert!((thumb[2 + i] - expected).abs() < 1e-10, "{line}: {thumb:?}");
+                let elapsed: f64 = a[4].parse().unwrap();
+                let tolerance = if elapsed == 0. || elapsed >= 0.24 {
+                    1e-10
+                } else {
+                    1.5
+                };
+                assert!(
+                    (thumb[2 + i] - expected).abs() <= tolerance,
+                    "{line}: {thumb:?}"
+                );
             }
+        }
+    }
+}
+
+#[test]
+fn native_lift_geometry_and_material_witnesses() {
+    let opts = LayoutOptions::new([0., 0., 240., 16.]);
+    let data = include_str!("../evidence/qualification/native-controls/interaction/lift-words.txt");
+    let mut count = 0;
+    for line in data.lines() {
+        let a: Vec<_> = line.split_whitespace().collect();
+        let mut s = State::new(Kind::Slider);
+        s.scheme = if a[0] == "dark" {
+            Scheme::Dark
+        } else {
+            Scheme::Light
+        };
+        s = s
+            .advance(
+                Event::Down,
+                0.,
+                Input {
+                    position: Some(0.25),
+                    thumb: true,
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        let mut t: f64 = a[2].parse().unwrap();
+        if a[1] == "up" {
+            s = s.advance(Event::Up, 0.5, Input::default()).unwrap();
+            t += 0.5;
+        }
+        let thumb = layout(&s, t, opts).unwrap().thumb.unwrap();
+        let p = s.pose(t).unwrap();
+        for i in 0..2 {
+            let expected: f64 = a[3 + i].parse().unwrap();
+            assert!((thumb[2 + i] - expected).abs() <= 0.75, "{line}");
+        }
+        let opacity: f64 = a[5].parse().unwrap();
+        assert!((p.thumb_material - opacity).abs() <= 0.18, "{line}");
+        count += 1;
+    }
+    assert_eq!(count, 120);
+    let s = State::new(Kind::Slider)
+        .advance(
+            Event::Set,
+            0.,
+            Input {
+                value: Some(0.75),
+                ..Input::default()
+            },
+        )
+        .unwrap();
+    assert_eq!(s.pose(0.).unwrap().value, 0.75);
+    assert_eq!(layout(&s, 0., opts).unwrap().thumb.unwrap()[0], 165.);
+    for scheme in [Scheme::Dark, Scheme::Light] {
+        for i in 0..2 {
+            assert!(slider_thumb_matrix(scheme, i)
+                .unwrap()
+                .iter()
+                .all(|v| v.is_finite()));
         }
     }
 }

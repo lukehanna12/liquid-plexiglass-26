@@ -43,7 +43,7 @@ test("segments commit on release, RTL hit regions and disabled items",()=>{
 });
 test("slider tap, drag, interruption, reduced motion, RTL",()=>{
  let s=state("slider");s=advance(s,"down",0,{position:.8});assert.equal(s.value,.8);assert.equal(pose(s,0).value,.25);assert.ok(pose(s,.16).value>.25&&pose(s,.16).value<.8);
- const v=pose(s,.1).value;s=advance(s,"set",.1,{value:.4});assert.equal(pose(s,.1).value,v);
+ const v=pose(s,.1).value;s=advance(s,"set",.1,{value:.4,animate:true});assert.equal(pose(s,.1).value,v);
  s=advance(s,"move",.12,{position:.9});assert.equal(pose(s,.12).value,.9);s=advance(s,"up",.13,{position:1.2});assert.equal(s.value,1);
  let r=state("slider",{rtl:true,reduceMotion:true,steps:10});r=advance(r,"set",.2,{value:.36});assert.equal(pose(r,.2).value,.4);
  assert.equal(hit(layout(r,{rect:[0,0,240,16]}),[10,8]).position,1);
@@ -73,7 +73,7 @@ test("evidence and implementation receipt is source-bound",async()=>{
  for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
  const fit=JSON.parse(await readFile(new URL("timing-fit.json",base)));
  for(const k of ["sliderTap","menuCancel","menuChoose"]){assert.ok(fit[k].samples>=20);assert.ok(fit[k].rmse<.025);assert.ok(fit[k].maxAbsoluteError<.08);}
- const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,36);assert.ok(gpu.maxAbsoluteError<2e-4);
+ const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,38);assert.ok(gpu.maxAbsoluteError<2e-4);
 });
 
 test("Oracle menu evidence and eight independent same-input shader joins",async()=>{
@@ -145,7 +145,7 @@ test("native slider cell tracks exact values, grab offsets and press/release dim
    assert.equal(s.value,.25);
    for(const o of r.geometry??[])if(o.stage==="down"){
     const th=layout(s,{...opts,time:o.elapsed}).regions.thumb;
-    near(th[2],o.knob[2]);near(th[3],o.knob[3]);
+    for(let i=2;i<4;i++)assert.ok(Math.abs(th[i]-o.knob[i])<=(o.elapsed===0||o.elapsed>=.24?1e-10:1.5),JSON.stringify({th,o}));
    }
    for(const o of r.observations.slice(1)){
     s=advance(s,"move",t,hit(layout(s,{...opts,time:t}),[o.x,8]));near(s.value,o.value);
@@ -153,7 +153,7 @@ test("native slider cell tracks exact values, grab offsets and press/release dim
    s=advance(s,"up",t);near(s.value,r.final);
    for(const o of r.geometry??[])if(o.stage==="up"){
     const th=layout(s,{...opts,time:t+o.elapsed}).regions.thumb;
-    near(th[2],o.knob[2]);near(th[3],o.knob[3]);
+    for(let i=2;i<4;i++)assert.ok(Math.abs(th[i]-o.knob[i])<=(o.elapsed===0||o.elapsed>=.24?1e-10:1.5),JSON.stringify({th,o}));
    }
   }
  }
@@ -163,4 +163,73 @@ test("native slider cell tracks exact values, grab offsets and press/release dim
  let reduced=state("slider",{reduceMotion:true,rtl:true});reduced=advance(reduced,"down",0,hit(layout(reduced,opts),[175,8]));assert.deepEqual(pose(reduced,0).thumbProgress,[1,1]);
  reduced=advance(reduced,"move",.1,hit(layout(reduced,{...opts,time:.1}),[-50,8]));assert.equal(reduced.value,1);
  reduced=advance(reduced,"up",.1);assert.deepEqual(pose(reduced,.1).thumbProgress,[0,0]);
+});
+
+test("owned SwiftUI segmented interaction witnesses: selection, press, exit, reentry",async()=>{
+ const d=JSON.parse(await readFile(new URL("../evidence/qualification/native-controls/interaction/witnesses.json",import.meta.url)));
+ for(const scheme of ["dark","light"]){
+  const w=d[scheme].segments,opts={rect:[0,0,169.5,24]};
+  const check=(s,stage)=>{const r=w.find(x=>x.stage===stage);assert.ok(r&&r.active&&r.key);assert.equal(s.selected,r.selected);assert.deepEqual(layout(s,opts).solid.filter(l=>l.id==="press"||l.id==="press-2").map(l=>l.rect),r.pressed);assert.equal(r.animationKeys,0);};
+  let s=state("segmented",{scheme});
+  s=advance(s,"down",0,{index:1});check(s,"out-sample-5");
+  s=advance(s,"move",.14,{inside:false});check(s,"out-sample-7");
+  s=advance(s,"up",.28,{inside:false});assert.equal(s.selected,0);
+  s=advance(s,"down",1,{index:1});check(s,"reenter-sample-5");
+  s=advance(s,"move",1.14,{inside:false});
+  s=advance(s,"move",1.28,{index:2});check(s,"reenter-sample-10");
+  s=advance(s,"move",1.42,{index:0});check(s,"reenter-sample-13");
+  s=advance(s,"up",1.56,{index:0});assert.equal(s.selected,0);
+  s=advance(s,"down",2,{index:2});check(s,"choose-sample-5");
+  s=advance(s,"up",2.28,{index:2});check(s,"choose-sample-12");
+  s=advance(s,"set",3,{index:1});check(s,"programmatic");
+  for(const [event,params] of [["cancel",{}],["focus",{focused:false}],["enable",{enabled:false}]]){
+   let t=advance(state("segmented",{scheme}),"down",0,{index:2});t=advance(t,event,.1,params);
+   assert.equal(t.highlight,null);assert.equal(t.tracking,false);assert.equal(t.selected,0);
+  }
+ }
+});
+
+test("SwiftUI slider lift, independent material transition, native filter and color operands",async()=>{
+ const d=JSON.parse(await readFile(new URL("../evidence/qualification/native-controls/interaction/witnesses.json",import.meta.url)));
+ const {nativeControlMatrix}=await import("../web/index.mjs");
+ let geometryError=0,opacityError=0,frames=0;
+ for(const scheme of ["dark","light"]){
+  const opts={rect:[0,0,240,16]},down=advance(state("slider",{scheme}),"down",0,{position:.25,thumb:true}),up=advance(down,"up",.5);
+  for(const r of [...d[scheme].lift,...d[scheme].repeated].filter(x=>["thumb-down","up"].includes(x.stage))){
+   assert.ok(r.active&&r.key);
+   const s=r.stage==="up"?up:down,t=r.time+(r.stage==="up"?.5:0),p=pose(s,t),l=layout(s,{...opts,time:t});
+   geometryError=Math.max(geometryError,...[2,3].map(i=>Math.abs(l.regions.thumb[i]-r.rect[i])));
+   opacityError=Math.max(opacityError,Math.abs(p.thumbMaterial-Math.max(0,Math.min(1,r.glassOpacity))));
+   frames++;
+   const bg=r.filters.find(f=>f.type==="glassBackground"),fg=r.filters.find(f=>f.type==="glassForeground");
+   if(bg&&fg){
+    const b=nativeControlOptics("slider-thumb",scheme,{sourceRect:source.sourceRect,size:bg.size});
+    assert.equal(b.captured,false);
+    assert.ok(Math.abs(b.uniforms.innerAmount-bg.inputs.inputInnerRefractionAmount)<1e-6);
+    assert.ok(Math.abs(b.uniforms.innerHeight-bg.inputs.inputInnerRefractionHeight)<1e-6);
+    assert.ok(Math.abs(b.uniforms.shadowAmount-bg.inputs.inputShadowAmount)<1e-6);
+    assert.ok(Math.abs(b.foreground.aberrationAmount-fg.inputs.inputAberrationAmount)<1e-6);
+    assert.ok(Math.abs(b.foreground.aberrationOffset-fg.inputs.inputAberrationOffset)<1e-5);
+    assert.ok(Math.abs(b.foreground.edgeStart-fg.inputs.inputEdgeStart)<1e-6);
+    for(const [i,m] of r.filters.filter(f=>f.type==="vibrantColorMatrix").entries()){
+     const a=nativeControlMatrix("slider-thumb",scheme,i),buf=Buffer.alloc(80);a.matrix.forEach((v,j)=>buf.writeFloatLE(v,j*4));
+     assert.equal(buf.toString("hex"),m.inputs.inputColorMatrix);
+    }
+   }
+  }
+  const held=layout(down,{...opts,time:.5});assert.equal(held.glass[0].opacity,1);assert.equal(held.solid.find(x=>x.id==="thumb").opacity,0);
+  assert.equal(hit(held,[65,-1]).inside,true);
+  const tap=advance(state("slider",{scheme}),"down",0,{position:.8});
+  assert.ok(pose(tap,.12).thumbMaterial>0);assert.ok(pose(tap,.12).thumbProgress[0]>0);
+  const q=advance(tap,"up",.12);assert.equal(pose(q,.12).thumbMaterial,pose(tap,.12).thumbMaterial);assert.equal(pose(q,.4).thumbMaterial,0);
+  const set=advance(state("slider",{scheme}),"set",0,{value:.75});
+  assert.equal(pose(set,0).value,.75);assert.equal(layout(set,opts).regions.thumb[0],165);
+  assert.ok(d[scheme].programmatic.filter(x=>x.stage==="programmatic"&&x.time>.02).every(x=>x.rect[0]===165));
+  const x=held.regions.thumb[0]+5.125,y=held.regions.thumb[1]+4.125;
+  const a=await renderNativeControlFrame(held,null,{width:1,height:1,origin:[x-.5,y-.5],samples:1},{backend:"cpu",source});
+  const b=await renderNativeControlFrame(held,null,{width:1,height:1,origin:[x-.5e-6,y-.5e-6],magnification:1e6,samples:1},{backend:"cpu",source});
+  assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-6));
+ }
+ console.log(JSON.stringify({nativeLiftFrames:frames,geometryError,opacityError}));
+ assert.ok(geometryError<=.75&&opacityError<=.18,{geometryError,opacityError});
 });

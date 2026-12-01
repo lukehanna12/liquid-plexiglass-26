@@ -14,3 +14,7 @@ oracle/ retains original evidence and probes at the pinned Oracle commit. MenuRe
 ## Native slider cell tracking
 
 AppKitCellProbe.m and AppKitCellGeometryProbe.m exercise startTrackingAt, continueTracking, and stopTracking in owned AppKit cells. The two JSON receipts contain eight successful active/key runs in both schemes, centered and four-point-offset grabs, rest and fully grown thumb travel. The geometry receipt includes measured down/up logical dimensions at nominal run-loop waits through 0.48 s. slider-tracking-words.txt is a compact transcription for independent Rust tests. These are actual native cell results, not full OS pointer-dispatch traces; timing interpolation and scale extension remain bounded.
+
+## Extended interaction captures
+
+The interaction directory retains ten gzip-compressed owned-window traces and their five Swift probes. Run python3 interaction/extract.py to regenerate witnesses.json from that directory's raw traces; lift-words.txt is the compact Rust test input for the 120 press/release samples. The graph-derived slider lift material and independent phase curves are finite fits, not recovered private springs or exact shader bindings. See docs/NATIVE_CONTROLS.md for numerical errors and explicit host policies.
