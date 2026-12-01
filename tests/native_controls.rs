@@ -540,7 +540,8 @@ fn glass_toolbar_and_toggle_witnesses() {
                 )
                 .unwrap();
             assert_eq!(s.value, 1.);
-            assert_eq!(s.pose(1.4).unwrap().value, 0.);
+            assert_eq!(s.pose(1.4).unwrap().value, 1.);
+            assert!(s.pose(1.55).unwrap().value < 1.);
             s = s
                 .advance(
                     Event::Up,

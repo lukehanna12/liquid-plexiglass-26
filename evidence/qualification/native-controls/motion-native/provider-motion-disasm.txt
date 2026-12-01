@@ -1,0 +1,695 @@
+0x184D4B140   pacibsp                       
+0x184D4B144   sub      sp, sp, #0x110       
+0x184D4B148   stp      x20, x19, [sp, #0xf0] 
+0x184D4B14C   stp      x29, x30, [sp, #0x100] 
+0x184D4B150   add      x29, sp, #0x100      
+0x184D4B154   ldrb     w6, [x2, #0x10]      
+0x184D4B158   ldrb     w1, [x2, #0x38]      
+0x184D4B15C   ldrb     w3, [x2, #0x39]      
+0x184D4B160   ldrb     w4, [x2, #0x3a]      
+0x184D4B164   ldr      x5, [x2, #0x40]      
+0x184D4B168   ldr      d0, [x2, #0x68]      
+0x184D4B16C   ldrb     w16, [x2, #0x70]     
+0x184D4B170   ldrb     w13, [x2, #0x88]     
+0x184D4B174   ldr      x14, [x2, #0x90]     
+0x184D4B178   ldrb     w15, [x2, #0x98]     
+0x184D4B17C   ldrb     w8, [x2, #0xc0]      
+0x184D4B180   ldr      x9, [x2, #0xc8]      
+0x184D4B184   ldrb     w10, [x2, #0xd0]     
+0x184D4B188   ldr      x11, [x2, #0xd8]     
+0x184D4B18C   ldrb     w12, [x2, #0xe0]     
+0x184D4B190   adrp     x17, 413578          ; 0x1e9cd5000
+0x184D4B194   ldr      x17, [x17, #0x840]   
+0x184D4B198   add      x17, x0, x17         
+0x184D4B19C   ldur     q1, [x2, #0x28]      
+0x184D4B1A0   ldur     q2, [x2, #0x48]      
+0x184D4B1A4   ldur     q3, [x2, #0x58]      
+0x184D4B1A8   ldp      q4, q5, [x2, #0xa0]  
+0x184D4B1AC   ldr      q6, [x2]             
+0x184D4B1B0   ldur     q7, [x2, #0x18]      
+0x184D4B1B4   ldur     q16, [x2, #0x78]     
+0x184D4B1B8   ldp      q17, q18, [x17, #0xc0] 
+0x184D4B1BC   stp      q17, q18, [sp, #0xc0] 
+0x184D4B1C0   ldr      x2, [x17, #0xe0]     
+0x184D4B1C4   str      x2, [sp, #0xe0]      
+0x184D4B1C8   ldp      q17, q18, [x17, #0x80] 
+0x184D4B1CC   stp      q17, q18, [sp, #0x80] 
+0x184D4B1D0   ldp      q18, q17, [x17, #0xa0] 
+0x184D4B1D4   stp      q18, q17, [sp, #0xa0] 
+0x184D4B1D8   ldp      q17, q18, [x17, #0x40] 
+0x184D4B1DC   stp      q17, q18, [sp, #0x40] 
+0x184D4B1E0   ldp      q18, q17, [x17, #0x60] 
+0x184D4B1E4   stp      q18, q17, [sp, #0x60] 
+0x184D4B1E8   ldp      q17, q18, [x17]      
+0x184D4B1EC   stp      q17, q18, [sp]       
+0x184D4B1F0   ldp      q18, q17, [x17, #0x20] 
+0x184D4B1F4   stp      q18, q17, [sp, #0x20] 
+0x184D4B1F8   str      q6, [x17]            
+0x184D4B1FC   strb     w6, [x17, #0x10]     
+0x184D4B200   stur     q7, [x17, #0x18]     
+0x184D4B204   stur     q1, [x17, #0x28]     
+0x184D4B208   strb     w1, [x17, #0x38]     
+0x184D4B20C   strb     w3, [x17, #0x39]     
+0x184D4B210   strb     w4, [x17, #0x3a]     
+0x184D4B214   str      x5, [x17, #0x40]     
+0x184D4B218   stur     q2, [x17, #0x48]     
+0x184D4B21C   stur     q3, [x17, #0x58]     
+0x184D4B220   str      d0, [x17, #0x68]     
+0x184D4B224   strb     w16, [x17, #0x70]    
+0x184D4B228   stur     q16, [x17, #0x78]    
+0x184D4B22C   strb     w13, [x17, #0x88]    
+0x184D4B230   str      x14, [x17, #0x90]    
+0x184D4B234   strb     w15, [x17, #0x98]    
+0x184D4B238   stp      q4, q5, [x17, #0xa0] 
+0x184D4B23C   strb     w8, [x17, #0xc0]     
+0x184D4B240   str      x9, [x17, #0xc8]     
+0x184D4B244   strb     w10, [x17, #0xd0]    
+0x184D4B248   str      x11, [x17, #0xd8]    
+0x184D4B24C   strb     w12, [x17, #0xe0]    
+0x184D4B250   bl       _objc_retain         
+0x184D4B254   mov      x20, x0              
+0x184D4B258   mov      x0, sp               
+0x184D4B25C   bl       0x184d4b284          
+0x184D4B260   mov      x0, x20              
+0x184D4B264   ldp      x29, x30, [sp, #0x100] 
+0x184D4B268   ldp      x20, x19, [sp, #0xf0] 
+0x184D4B26C   add      sp, sp, #0x110       
+0x184D4B270   autibsp                       
+0x184D4B274   eor      x16, x30, x30, lsl #1 
+0x184D4B278   tbz      x16, #0x3e, 0x184d4b280 
+0x184D4B27C   brk      #0xc471              
+0x184D4B280   b        _objc_release        
+0x184D4B284   pacibsp                       
+0x184D4B288   stp      x28, x27, [sp, #-0x60]! 
+0x184D4B28C   stp      x26, x25, [sp, #0x10] 
+0x184D4B290   stp      x24, x23, [sp, #0x20] 
+0x184D4B294   stp      x22, x21, [sp, #0x30] 
+0x184D4B298   stp      x20, x19, [sp, #0x40] 
+0x184D4B29C   stp      x29, x30, [sp, #0x50] 
+0x184D4B2A0   add      x29, sp, #0x50       
+0x184D4B2A4   mov      x19, x20             
+0x184D4B2A8   mov      x21, x0              
+0x184D4B2AC   mov      x0, #0x0             
+0x184D4B2B0   bl       0x185a90808          
+0x184D4B2B4   mov      x22, x0              
+0x184D4B2B8   mov      x9, x0               
+0x184D4B2BC   ldr      x8, [x9, #-0x8]!     
+0x184D4B2C0   mov      x16, x8              
+0x184D4B2C4   mov      x17, x9              
+0x184D4B2C8   movk     x17, #0x2e3f, lsl #48 
+0x184D4B2CC   autda    x16, x17             
+0x184D4B2D0   mov      x17, x16             
+0x184D4B2D4   xpacd    x17                  
+0x184D4B2D8   cmp      x16, x17             
+0x184D4B2DC   b.eq     0x184d4b2e4          
+0x184D4B2E0   brk      #0xc472              
+0x184D4B2E4   mov      x23, x16             
+0x184D4B2E8   mov      x16, x8              
+0x184D4B2EC   mov      x17, x9              
+0x184D4B2F0   movk     x17, #0x2e3f, lsl #48 
+0x184D4B2F4   autda    x16, x17             
+0x184D4B2F8   ldr      x8, [x16, #0x40]     
+0x184D4B2FC   mov      x9, x8               
+0x184D4B300   adrp     x17, 429954          ; 0x1edccd000
+0x184D4B304   add      x17, x17, #0x500     
+0x184D4B308   ldr      x16, [x17]           
+0x184D4B30C   blraa    x16, x17             
+0x184D4B310   mov      x9, sp               
+0x184D4B314   add      x10, x8, #0xf        
+0x184D4B318   and      x12, x10, #0xfffffffffffffff0 
+0x184D4B31C   sub      x24, x9, x12         
+0x184D4B320   mov      sp, x24              
+0x184D4B324   mov      x9, x8               
+0x184D4B328   adrp     x17, 429954          ; 0x1edccd000
+0x184D4B32C   add      x17, x17, #0x500     
+0x184D4B330   ldr      x16, [x17]           
+0x184D4B334   blraa    x16, x17             
+0x184D4B338   mov      x8, sp               
+0x184D4B33C   sub      x25, x8, x12         
+0x184D51DF0   pacibsp                       
+0x184D51DF4   sub      sp, sp, #0x50        
+0x184D51DF8   stp      x20, x19, [sp, #0x30] 
+0x184D51DFC   stp      x29, x30, [sp, #0x40] 
+0x184D51E00   add      x29, sp, #0x40       
+0x184D51E04   ldr      d0, [x2]             
+0x184D51E08   ldr      x8, [x2, #0x18]      
+0x184D51E0C   ldrb     w9, [x2, #0x20]      
+0x184D51E10   str      d0, [sp, #0x8]       
+0x184D51E14   ldur     q0, [x2, #0x8]       
+0x184D51E18   stur     q0, [sp, #0x10]      
+0x184D51E1C   str      x8, [sp, #0x20]      
+0x184D51E20   strb     w9, [sp, #0x28]      
+0x184D51E24   bl       _objc_retain         
+0x184D51E28   mov      x20, x0              
+0x184D51E2C   add      x0, sp, #0x8         
+0x184D51E30   bl       0x184d51620          
+0x184D51E34   mov      x0, x20              
+0x184D51E38   ldp      x29, x30, [sp, #0x40] 
+0x184D51E3C   ldp      x20, x19, [sp, #0x30] 
+0x184D51E40   add      sp, sp, #0x50        
+0x184D51E44   autibsp                       
+0x184D51E48   eor      x16, x30, x30, lsl #1 
+0x184D51E4C   tbz      x16, #0x3e, 0x184d51e54 
+0x184D51E50   brk      #0xc471              
+0x184D51E54   b        _objc_release        
+0x184D51E58   pacibsp                       
+0x184D51E5C   stp      x24, x23, [sp, #-0x40]! 
+0x184D51E60   stp      x22, x21, [sp, #0x10] 
+0x184D51E64   stp      x20, x19, [sp, #0x20] 
+0x184D51E68   stp      x29, x30, [sp, #0x30] 
+0x184D51E6C   add      x29, sp, #0x30       
+0x184D51E70   mov      x22, x20             
+0x184D51E74   mov      x19, x0              
+0x184D51E78   adrp     x8, 413572           ; 0x1e9cd5000
+0x184D51E7C   ldr      x20, [x8, #0xad0]    
+0x184D51E80   add      x0, x22, x20         
+0x184D51E84   bl       _swift_unknownObjectWeakLoadStrong 
+0x184D51E88   mov      x21, x0              
+0x184D51E8C   add      x0, x22, x20         
+0x184D51E90   mov      x1, x19              
+0x184D51E94   bl       _swift_unknownObjectWeakAssign 
+0x184D51E98   add      x0, x22, x20         
+0x184D51E9C   bl       _swift_unknownObjectWeakLoadStrong 
+0x184D51EA0   cbz      x21, 0x184d51ef8     
+0x184D51EA4   cbz      x0, 0x184d51f00      
+0x184D51EA8   adrp     x1, 413572           ; 0x1e9cd5000
+0x184D51EAC   add      x1, x1, #0xb78       
+0x184D51EB0   adrp     x2, 397414           ; 0x1e5db7000
+0x184D51EB4   add      x2, x2, #0xae0       ; _OBJC_CLASS_$_NSTableViewRowAction@got
+0x184D51EB8   mov      x23, x0              
+0x184D51EBC   mov      x0, #0x0             
+0x184D51EC0   bl       0x184d1debc          
+0x184D51EC4   mov      x20, x0              
+0x184D51EC8   mov      x0, x21              
+0x184D51ECC   bl       _objc_retain         
+0x184D51ED0   mov      x24, x0              
+0x184D51ED4   mov      x1, x23              
+0x184D51ED8   bl       0x185a94e18          
+0x184D51EDC   mov      x20, x0              
+0x184D51EE0   mov      x0, x24              
+0x184D51EE4   bl       _objc_release        
+0x184D51EE8   mov      x0, x23              
+0x184D51EEC   bl       _objc_release        
+0x184D51EF0   tbz      w20, #0x0, 0x184d51f00 
+0x184D51EF4   b        0x184d51f10          
+0x184D51EF8   cbz      x0, 0x184d51f18      
+0x184D51EFC   bl       _objc_release        
+0x184D51F00   adrp     x8, 413572           ; 0x1e9cd5000
+0x184D51F04   ldr      x8, [x8, #0xac0]     
+0x184D51F08   ldr      x0, [x22, x8]        
+0x184D51F0C   bl       _objc_msgSend$removeFromSuperview 
+0x184D51F10   mov      x0, x21              
+0x184D51F14   bl       _objc_release        
+0x184D51F18   mov      x0, x19              
+0x184D51F1C   ldp      x29, x30, [sp, #0x30] 
+0x184D51F20   ldp      x20, x19, [sp, #0x20] 
+0x184D51F24   ldp      x22, x21, [sp, #0x10] 
+0x184D51F28   ldp      x24, x23, [sp], #0x40 
+0x184D51F2C   autibsp                       
+0x184D51F30   eor      x16, x30, x30, lsl #1 
+0x184D51F34   tbz      x16, #0x3e, 0x184d51f3c 
+0x184D51F38   brk      #0xc471              
+0x184D51F3C   b        _objc_release        
+0x184D51F40   pacibsp                       
+0x184D51F44   stp      x22, x21, [sp, #-0x30]! 
+0x184D51F48   stp      x20, x19, [sp, #0x10] 
+0x184D51F4C   stp      x29, x30, [sp, #0x20] 
+0x184D51F50   add      x29, sp, #0x20       
+0x184D51F54   mov      x19, x2              
+0x184D51F58   mov      x20, x0              
+0x184D51F5C   mov      x0, x2               
+0x184D51F60   bl       _objc_retain         
+0x184D51F64   bl       _objc_retain         
+0x184D51F68   mov      x21, x0              
+0x184D51F6C   mov      x0, x20              
+0x184D51F70   bl       _objc_retain         
+0x184D51F74   mov      x20, x0              
+0x184D51F78   mov      x0, x19              
+0x184D51F7C   bl       0x184d51e58          
+0x184D51F80   mov      x0, x21              
+0x184D51F84   bl       _objc_release        
+0x184D51F88   mov      x0, x20              
+0x184D51F8C   ldp      x29, x30, [sp, #0x20] 
+0x184D51F90   ldp      x20, x19, [sp, #0x10] 
+0x184D51F94   ldp      x22, x21, [sp], #0x30 
+0x184D51F98   autibsp                       
+0x184D51F9C   eor      x16, x30, x30, lsl #1 
+0x184D51FA0   tbz      x16, #0x3e, 0x184d51fa8 
+0x184D51FA4   brk      #0xc471              
+0x184D51FA8   b        _objc_release        
+0x184D51FAC   pacibsp                       
+0x184D51FB0   stp      x24, x23, [sp, #-0x40]! 
+0x184D51FB4   stp      x22, x21, [sp, #0x10] 
+0x184D51FB8   stp      x20, x19, [sp, #0x20] 
+0x184D51FBC   stp      x29, x30, [sp, #0x30] 
+0x184D51FC0   add      x29, sp, #0x30       
+0x184D51FC4   mov      x21, x2              
+0x184D51FC8   mov      x20, x0              
+0x184D51FCC   adrp     x8, 413572           ; 0x1e9cd5000
+0x184D51FD0   ldr      x8, [x8, #0xad0]     
+0x184D51FD4   add      x0, x0, x8           
+0x184D51FD8   bl       _swift_unknownObjectWeakLoadStrong 
+0x184D51FDC   cbz      x0, 0x184d52080      
+0x184D51FE0   mov      x19, x0              
+0x184D51FE4   adrp     x1, 413572           ; 0x1e9cd5000
+0x184D51FE8   add      x1, x1, #0xb78       
+0x184D51FEC   adrp     x2, 397414           ; 0x1e5db7000
+0x185142C24   pacibsp                       
+0x185142C28   sub      sp, sp, #0x60        
+0x185142C2C   stp      x22, x21, [sp, #0x30] 
+0x185142C30   stp      x20, x19, [sp, #0x40] 
+0x185142C34   stp      x29, x30, [sp, #0x50] 
+0x185142C38   add      x29, sp, #0x50       
+0x185142C3C   mov      x20, x2              
+0x185142C40   adrp     x8, 412557           ; 0x1e9ccf000
+0x185142C44   ldrsw    x8, [x8, #0x588]     
+0x185142C48   ldr      x19, [x0, x8]        
+0x185142C4C   mov      x0, x19              
+0x185142C50   bl       _objc_retain         
+0x185142C54   mov      x0, x19              
+0x185142C58   bl       _objc_msgSend$state  
+0x185142C5C   mov      x21, x0              
+0x185142C60   mov      x0, x19              
+0x185142C64   mov      x2, x20              
+0x185142C68   bl       "_objc_msgSend$setState:" 
+0x185142C6C   cmp      x21, x20             
+0x185142C70   b.eq     0x185142cf0          
+0x185142C74   mov      x0, x19              
+0x185142C78   bl       _objc_msgSend$_viewRoot 
+0x185142C7C   mov      x29, x29             
+0x185142C80   bl       _objc_retainAutoreleasedReturnValue 
+0x185142C84   mov      x20, x0              
+0x185142C88   bl       _objc_release        
+0x185142C8C   cbz      x20, 0x185142cf0     
+0x185142C90   add      x8, sp, #0x8         
+0x185142C94   adrp     x16, 395208          ; 0x1e590a000
+0x185142C98   ldr      x16, [x16, #0xbc0]   
+0x185142C9C   mov      x17, x8              
+0x185142CA0   movk     x17, #0x6ae1, lsl #48 
+0x185142CA4   pacda    x16, x17             
+0x185142CA8   str      x16, [sp, #0x8]      
+0x185142CAC   adrp     x9, 2654             ; 0x185ba0000
+0x185142CB0   ldr      d0, [x9, #0xe78]     
+0x185142CB4   str      d0, [sp, #0x10]      
+0x185142CB8   add      x8, x8, #0x10        
+0x185142CBC   adrp     x16, 0               ; 0x185142000
+0x185142CC0   add      x16, x16, #0xe3c     ; ___37-[_NSViewAnimator_NSSwitch setState:]_block_invoke
+0x185142CC4   pacia    x16, x8              
+0x185142CC8   adrp     x8, 429973           ; 0x1ee0d7000
+0x185142CCC   add      x8, x8, #0x268       ; ___block_descriptor_40_ea8_32s_e5_v8?0l
+0x185142CD0   stp      x16, x8, [sp, #0x18] 
+0x185142CD4   mov      x0, x19              
+0x185142CD8   bl       _objc_retain         
+0x185142CDC   str      x19, [sp, #0x28]     
+0x185142CE0   add      x0, sp, #0x8         
+0x185142CE4   bl       __NSSwitchPerformWithImplicitAnimation 
+0x185142CE8   ldr      x0, [sp, #0x28]      
+0x185142CEC   bl       _objc_release        
+0x185142CF0   mov      x0, x19              
+0x185142CF4   bl       _objc_release        
+0x185142CF8   ldp      x29, x30, [sp, #0x50] 
+0x185142CFC   ldp      x20, x19, [sp, #0x40] 
+0x185142D00   ldp      x22, x21, [sp, #0x30] 
+0x185142D04   add      sp, sp, #0x60        
+0x185142D08   retab                         
+0x185142D0C   mov      x20, x0              
+0x185142D10   ldr      x0, [sp, #0x28]      
+0x185142D14   bl       _objc_release        
+0x185142D18   b        0x185142d20          
+0x185142D1C   mov      x20, x0              
+0x185142D20   mov      x0, x19              
+0x185142D24   bl       _objc_release        
+0x185142D28   mov      x0, x20              
+0x185142D2C   bl       __Unwind_Resume      
+0x185142D30   pacibsp                       
+0x185142D34   stp      x22, x21, [sp, #-0x30]! 
+0x185142D38   stp      x20, x19, [sp, #0x10] 
+0x185142D3C   stp      x29, x30, [sp, #0x20] 
+0x185142D40   add      x29, sp, #0x20       
+0x185142D44   mov      x19, x0              
+0x185142D48   bl       _objc_retain         
+0x185142D4C   adrp     x22, 396404          ; 0x1e5db6000
+0x185142D50   ldr      x0, [x22, #0xe98]    ; _OBJC_CLASS_$_NSBitmapGraphicsContext@got
+0x185142D54   bl       _objc_msgSend$currentContext 
+0x185142D58   mov      x29, x29             
+0x185142D5C   bl       _objc_retainAutoreleasedReturnValue 
+0x185142D60   mov      x20, x0              
+0x185142D64   bl       _objc_msgSend$allowsImplicitAnimation 
+0x185142D68   mov      x21, x0              
+0x185142D6C   mov      x0, x20              
+0x185142D70   mov      w2, #0x1             
+0x185142D74   bl       "_objc_msgSend$setAllowsImplicitAnimation:" 
+0x185142D78   ldr      x0, [x22, #0xe98]    
+0x185142D7C   bl       _objc_msgSend$_hasActiveGrouping 
+0x185142D80   tbnz     w0, #0x0, 0x185142db0 
+0x185142D84   adrp     x2, 423306           ; 0x1ec6cc000
+0x185142D88   add      x2, x2, #0xd00       ; __MergedGlobals.13
+0x185142D8C   ldarb    w8, [x2]             
+0x185142D90   cmp      w8, #0x1             
+0x185142D94   b.ne     0x185142df8          
+0x185142D98   adrp     x8, 423306           ; 0x1ec6cc000
+0x185142D9C   add      x8, x8, #0xd08       
+0x185142DA0   ldar     x8, [x8]             
+0x185142DA4   fmov     d0, x8               
+0x185142DA8   mov      x0, x20              
+0x185142DAC   bl       "_objc_msgSend$setDuration:" 
+0x185142DB0   mov      x8, x19              
+0x185142DB4   ldr      x9, [x8, #0x10]!     
+0x185142DB8   mov      x0, x19              
+0x185142DBC   blraa    x9, x8               
+0x185142DC0   mov      x0, x20              
+0x185142DC4   mov      x2, x21              
+0x185142DC8   bl       "_objc_msgSend$setAllowsImplicitAnimation:" 
+0x185142DCC   mov      x0, x20              
+0x185142DD0   bl       _objc_release        
+0x185142DD4   mov      x0, x19              
+0x185142DD8   ldp      x29, x30, [sp, #0x20] 
+0x185142DDC   ldp      x20, x19, [sp, #0x10] 
+0x185142DE0   ldp      x22, x21, [sp], #0x30 
+0x185142DE4   autibsp                       
+0x185142DE8   eor      x16, x30, x30, lsl #1 
+0x185142DEC   tbz      x16, #0x3e, 0x185142df4 
+0x185142DF0   brk      #0xc471              
+0x185142DF4   b        _objc_release        
+0x185142DF8   adrp     x0, 430022           ; 0x1ee108000
+0x185142DFC   add      x0, x0, #0xcd8       
+0x185142E00   adrp     x8, 2655             ; 0x185ba1000
+0x185142E04   ldr      d0, [x8, #0xc30]     
+0x185142E08   add      x1, x2, #0x8         
+0x185142E0C   mov      x3, #0x0             
+0x185142E10   bl       __NSGetCGFloatAppConfig 
+0x185142E14   b        0x185142da8          
+0x185142E18   mov      x21, x0              
+0x185142E1C   b        0x185142e2c          
+0x185142E20   mov      x21, x0              
+0x185142E24   mov      x0, x20              
+0x185142E28   bl       _objc_release        
+0x185142E2C   mov      x0, x19              
+0x185142E30   bl       _objc_release        
+0x185142E34   mov      x0, x21              
+0x185142E38   bl       __Unwind_Resume      
+0x185142E3C   pacibsp                       
+0x185142E40   sub      sp, sp, #0x50        
+0x185142E44   stp      x20, x19, [sp, #0x30] 
+0x185142E48   stp      x29, x30, [sp, #0x40] 
+0x185142E4C   add      x29, sp, #0x40       
+0x185142E50   mov      x20, x0              
+0x185142E54   ldr      x0, [x0, #0x20]      
+0x185142E58   bl       _objc_msgSend$_visualProvider 
+0x185142E5C   mov      x29, x29             
+0x185142E60   bl       _objc_retainAutoreleasedReturnValue 
+0x185142E64   mov      x19, x0              
+0x185142E68   ldr      x0, [x20, #0x20]     
+0x185142E6C   cbz      x0, 0x185142e7c      
+0x185142E70   mov      x8, sp               
+0x185142E74   bl       _objc_msgSend$_currentDrawingState 
+0x185142E78   b        0x185142e88          
+0x185142E7C   str      xzr, [sp, #0x20]     
+0x185142E80   movi.2d  v0, #0000000000000000 
+0x185142E84   stp      q0, q0, [sp]         
+0x185142E88   mov      x2, sp               
+0x185142E8C   mov      x0, x19              
+0x185142E90   bl       "_objc_msgSend$updateDrawingState:" 
+0x185142E94   mov      x0, x19              
+0x185142E98   bl       _objc_release        
+0x185142E9C   ldr      x0, [x20, #0x20]     
+0x185142EA0   bl       _objc_msgSend$_visualProvider 
+0x185142EA4   mov      x29, x29             
+0x185142EA8   bl       _objc_retainAutoreleasedReturnValue 
+0x185142EAC   mov      x19, x0              
+0x185142EB0   bl       _objc_msgSend$layout 
+0x185142EB4   mov      x0, x19              
+0x185142EB8   bl       _objc_release        
+0x185142EBC   ldp      x29, x30, [sp, #0x40] 
+0x185142EC0   ldp      x20, x19, [sp, #0x30] 
+0x185142EC4   add      sp, sp, #0x50        
+0x185142EC8   retab                         
+0x185142ECC   b        0x185142ed0          
+0x185142ED0   mov      x20, x0              
+0x185142ED4   mov      x0, x19              
+0x185142ED8   bl       _objc_release        
+0x185142EDC   mov      x0, x20              
+0x185142EE0   bl       __Unwind_Resume      
+0x185142EE4   pacibsp                       
+0x185142EE8   sub      sp, sp, #0x60        
+0x185142EEC   stp      x22, x21, [sp, #0x30] 
+0x185142EF0   stp      x20, x19, [sp, #0x40] 
+0x185142EF4   stp      x29, x30, [sp, #0x50] 
+0x185142EF8   add      x29, sp, #0x50       
+0x185142EFC   mov      x20, x2              
+0x185142F00   adrp     x8, 412557           ; 0x1e9ccf000
+0x185142F04   ldrsw    x8, [x8, #0x588]     
+0x185142F08   ldr      x19, [x0, x8]        
+0x185142F0C   mov      x0, x19              
+0x185142F10   bl       _objc_retain         
+0x185142F14   mov      x0, x19              
+0x185142F18   bl       _objc_msgSend$_presentationState 
+0x185142F1C   mov      x21, x0              
+0x185142F20   mov      x0, x19              
+0x185142F24   mov      x2, x20              
+0x185142F28   bl       "_objc_msgSend$_setPresentationStateOverride:" 
+0x185142F2C   cmp      x21, x20             
+0x185142F30   b.eq     0x185142fb0          
+0x185142F34   mov      x0, x19              
+0x185142F38   bl       _objc_msgSend$_viewRoot 
+0x185142F3C   mov      x29, x29             
+0x185142F40   bl       _objc_retainAutoreleasedReturnValue 
+0x185142F44   mov      x20, x0              
+0x185142F48   bl       _objc_release        
+0x185142F4C   cbz      x20, 0x185142fb0     
+0x185142F50   add      x8, sp, #0x8         
+0x185142F54   adrp     x16, 395208          ; 0x1e590a000
+0x185142F58   ldr      x16, [x16, #0xbc0]   
+0x185142F5C   mov      x17, x8              
+0x185142F60   movk     x17, #0x6ae1, lsl #48 
+0x185142F64   pacda    x16, x17             
+0x185142F68   str      x16, [sp, #0x8]      
+0x185142F6C   adrp     x9, 2654             ; 0x185ba0000
+0x185142F70   ldr      d0, [x9, #0xe78]     
+0x185142F74   str      d0, [sp, #0x10]      
+0x185142F78   add      x8, x8, #0x10        
+0x185142F7C   adrp     x16, 0               ; 0x185142000
+0x185142F80   add      x16, x16, #0xff0     ; ___58-[_NSViewAnimator_NSSwitch _setPresentationStateOverride:]_block_invoke
+0x185142F84   pacia    x16, x8              
+0x185142F88   adrp     x8, 429973           ; 0x1ee0d7000
+0x185142F8C   add      x8, x8, #0x268       ; ___block_descriptor_40_ea8_32s_e5_v8?0l
+0x185142F90   stp      x16, x8, [sp, #0x18] 
+0x185142F94   mov      x0, x19              
+0x185142F98   bl       _objc_retain         
+0x185142F9C   str      x19, [sp, #0x28]     
+0x185142FA0   add      x0, sp, #0x8         
+0x185142FA4   bl       __NSSwitchPerformWithImplicitAnimation 
+0x185142FA8   ldr      x0, [sp, #0x28]      
+0x185142FAC   bl       _objc_release        
+0x185142FB0   mov      x0, x19              
+0x185142FB4   bl       _objc_release        
+0x185142FB8   ldp      x29, x30, [sp, #0x50] 
+0x185142FBC   ldp      x20, x19, [sp, #0x40] 
+0x185142FC0   ldp      x22, x21, [sp, #0x30] 
+0x185142FC4   add      sp, sp, #0x60        
+0x185142FC8   retab                         
+0x185142FCC   mov      x20, x0              
+0x185142FD0   ldr      x0, [sp, #0x28]      
+0x185142FD4   bl       _objc_release        
+0x185142FD8   b        0x185142fe0          
+0x185142FDC   mov      x20, x0              
+0x185142FE0   mov      x0, x19              
+0x185142FE4   bl       _objc_release        
+0x185142FE8   mov      x0, x20              
+0x185142FEC   bl       __Unwind_Resume      
+0x185142FF0   pacibsp                       
+0x185142FF4   sub      sp, sp, #0x50        
+0x185142FF8   stp      x20, x19, [sp, #0x30] 
+0x185142FFC   stp      x29, x30, [sp, #0x40] 
+0x185143000   add      x29, sp, #0x40       
+0x185143004   mov      x20, x0              
+0x185143008   ldr      x0, [x0, #0x20]      
+0x18514300C   bl       _objc_msgSend$_visualProvider 
+0x185143010   mov      x29, x29             
+0x185143014   bl       _objc_retainAutoreleasedReturnValue 
+0x185143018   mov      x19, x0              
+0x18514301C   ldr      x0, [x20, #0x20]     
+0x185143020   cbz      x0, 0x185143030      
+0x185143024   mov      x8, sp               
+0x185143028   bl       _objc_msgSend$_currentDrawingState 
+0x18514302C   b        0x18514303c          
+0x185143030   str      xzr, [sp, #0x20]     
+0x185143034   movi.2d  v0, #0000000000000000 
+0x185143038   stp      q0, q0, [sp]         
+0x18514303C   mov      x2, sp               
+0x185143040   mov      x0, x19              
+0x185143044   bl       "_objc_msgSend$updateDrawingState:" 
+0x185143048   mov      x0, x19              
+0x18514304C   bl       _objc_release        
+0x185143050   ldr      x0, [x20, #0x20]     
+0x185143054   bl       _objc_msgSend$_visualProvider 
+0x185143058   mov      x29, x29             
+0x18514305C   bl       _objc_retainAutoreleasedReturnValue 
+0x185143060   mov      x19, x0              
+0x185143064   bl       _objc_msgSend$layout 
+0x185143068   mov      x0, x19              
+0x18514306C   bl       _objc_release        
+0x185143070   ldp      x29, x30, [sp, #0x40] 
+0x185143074   ldp      x20, x19, [sp, #0x30] 
+0x185143078   add      sp, sp, #0x50        
+0x18514307C   retab                         
+0x185143080   b        0x185143084          
+0x185143084   mov      x20, x0              
+0x185143088   mov      x0, x19              
+0x18514308C   bl       _objc_release        
+0x185143090   mov      x0, x20              
+0x185143094   bl       __Unwind_Resume      
+0x185143098   pacibsp                       
+0x18514309C   sub      sp, sp, #0x60        
+0x1851430A0   stp      x22, x21, [sp, #0x30] 
+0x1851430A4   stp      x20, x19, [sp, #0x40] 
+0x1851430A8   stp      x29, x30, [sp, #0x50] 
+0x1851430AC   add      x29, sp, #0x50       
+0x1851430B0   mov      x20, x2              
+0x1851430B4   adrp     x8, 412556           ; 0x1e9ccf000
+0x1851430B8   ldrsw    x8, [x8, #0x588]     
+0x1851430BC   ldr      x19, [x0, x8]        
+0x1851430C0   mov      x0, x19              
+0x1851430C4   bl       _objc_retain         
+0x1851430C8   mov      x0, x19              
+0x1851430CC   bl       _objc_msgSend$isHighlighted 
+0x1851430D0   mov      x21, x0              
+0x1851430D4   mov      x0, x19              
+0x1851430D8   mov      x2, x20              
+0x1851430DC   bl       "_objc_msgSend$setHighlighted:" 
+0x1851430E0   cmp      w20, w21             
+0x1851430E4   b.eq     0x185143164          
+0x1851430E8   mov      x0, x19              
+0x1851430EC   bl       _objc_msgSend$_viewRoot 
+0x1851430F0   mov      x29, x29             
+0x1851430F4   bl       _objc_retainAutoreleasedReturnValue 
+0x1851430F8   mov      x20, x0              
+0x1851430FC   bl       _objc_release        
+0x185143100   cbz      x20, 0x185143164     
+0x185143104   add      x8, sp, #0x8         
+0x185143108   adrp     x16, 395207          ; 0x1e590a000
+0x18514310C   ldr      x16, [x16, #0xbc0]   
+0x185143110   mov      x17, x8              
+0x185143114   movk     x17, #0x6ae1, lsl #48 
+0x185143118   pacda    x16, x17             
+0x18514311C   str      x16, [sp, #0x8]      
+0x185143120   adrp     x9, 2653             ; 0x185ba0000
+0x185143124   ldr      d0, [x9, #0xe78]     
+0x185143128   str      d0, [sp, #0x10]      
+0x18514312C   add      x8, x8, #0x10        
+0x185143130   adrp     x16, 0               ; 0x185143000
+0x185143134   add      x16, x16, #0x1a4     ; ___43-[_NSViewAnimator_NSSwitch setHighlighted:]_block_invoke
+0x185143138   pacia    x16, x8              
+0x18514313C   adrp     x8, 429972           ; 0x1ee0d7000
+0x185143140   add      x8, x8, #0x268       ; ___block_descriptor_40_ea8_32s_e5_v8?0l
+0x185143144   stp      x16, x8, [sp, #0x18] 
+0x185143148   mov      x0, x19              
+0x18514314C   bl       _objc_retain         
+0x185143150   str      x19, [sp, #0x28]     
+0x185143154   add      x0, sp, #0x8         
+0x185143158   bl       __NSSwitchPerformWithImplicitAnimation 
+0x18514315C   ldr      x0, [sp, #0x28]      
+0x185143160   bl       _objc_release        
+0x185143164   mov      x0, x19              
+0x185143168   bl       _objc_release        
+0x18514316C   ldp      x29, x30, [sp, #0x50] 
+0x185143170   ldp      x20, x19, [sp, #0x40] 
+0x185143174   ldp      x22, x21, [sp, #0x30] 
+0x185143178   add      sp, sp, #0x60        
+0x18514317C   retab                         
+0x185143180   mov      x20, x0              
+0x185143184   ldr      x0, [sp, #0x28]      
+0x185143188   bl       _objc_release        
+0x18514318C   b        0x185143194          
+0x185143190   mov      x20, x0              
+0x185143194   mov      x0, x19              
+0x185143198   bl       _objc_release        
+0x18514319C   mov      x0, x20              
+0x1851431A0   bl       __Unwind_Resume      
+0x1851431A4   pacibsp                       
+0x1851431A8   sub      sp, sp, #0x50        
+0x1851431AC   stp      x20, x19, [sp, #0x30] 
+0x1851431B0   stp      x29, x30, [sp, #0x40] 
+0x1851431B4   add      x29, sp, #0x40       
+0x1851431B8   mov      x20, x0              
+0x1851431BC   ldr      x0, [x0, #0x20]      
+0x1851431C0   bl       _objc_msgSend$_visualProvider 
+0x1851431C4   mov      x29, x29             
+0x1851431C8   bl       _objc_retainAutoreleasedReturnValue 
+0x1851431CC   mov      x19, x0              
+0x1851431D0   ldr      x0, [x20, #0x20]     
+0x1851431D4   cbz      x0, 0x1851431e4      
+0x1851431D8   mov      x8, sp               
+0x1851431DC   bl       _objc_msgSend$_currentDrawingState 
+0x1851431E0   b        0x1851431f0          
+0x1851431E4   str      xzr, [sp, #0x20]     
+0x1851431E8   movi.2d  v0, #0000000000000000 
+0x1851431EC   stp      q0, q0, [sp]         
+0x1851431F0   mov      x2, sp               
+0x1851431F4   mov      x0, x19              
+0x1851431F8   bl       "_objc_msgSend$updateDrawingState:" 
+0x1851431FC   mov      x0, x19              
+0x185143200   bl       _objc_release        
+0x185143204   ldr      x0, [x20, #0x20]     
+0x185143208   bl       _objc_msgSend$_visualProvider 
+0x18514320C   mov      x29, x29             
+0x185143210   bl       _objc_retainAutoreleasedReturnValue 
+0x185143214   mov      x19, x0              
+0x185143218   bl       _objc_msgSend$layout 
+0x18514321C   mov      x0, x19              
+0x185143220   bl       _objc_release        
+0x185143224   ldp      x29, x30, [sp, #0x40] 
+0x185143228   ldp      x20, x19, [sp, #0x30] 
+0x18514322C   add      sp, sp, #0x50        
+0x185143230   retab                         
+0x185143234   b        0x185143238          
+0x185143238   mov      x20, x0              
+0x18514323C   mov      x0, x19              
+0x185143240   bl       _objc_release        
+0x185143244   mov      x0, x20              
+0x185143248   bl       __Unwind_Resume      
+0x18514324C   pacibsp                       
+0x185143250   stp      x20, x19, [sp, #-0x20]! 
+0x185143254   stp      x29, x30, [sp, #0x10] 
+0x185143258   add      x29, sp, #0x10       
+0x18514325C   bl       _objc_msgSend$_visualProvider 
+0x185143260   mov      x29, x29             
+0x185143264   bl       _objc_retainAutoreleasedReturnValue 
+0x185143268   mov      x19, x0              
+0x18514326C   adrp     x8, 426556           ; 0x1ed37f000
+0x185143270   add      x0, x8, #0x568       ; _OBJC_CLASS_$_NSSwitchAquaduckVisualProvider
+0x185143274   bl       _objc_opt_class      
+0x185143278   mov      x1, x0               
+0x18514327C   mov      x0, x19              
+0x185143280   bl       _objc_opt_isKindOfClass 
+0x185143284   mov      x20, x0              
+0x185143288   mov      x0, x19              
+0x18514328C   bl       _objc_release        
+0x185143290   and      w0, w20, #0x1        
+0x185143294   ldp      x29, x30, [sp, #0x10] 
+0x185143298   ldp      x20, x19, [sp], #0x20 
+0x18514329C   retab                         
+0x1851432A0   mov      x20, x0              
+0x1851432A4   mov      x0, x19              
+0x1851432A8   bl       _objc_release        
+0x1851432AC   mov      x0, x20              
+0x1851432B0   bl       __Unwind_Resume      
+0x1851432B4   pacibsp                       
+0x1851432B8   stp      x20, x19, [sp, #-0x20]! 
+0x1851432BC   stp      x29, x30, [sp, #0x10] 
+0x1851432C0   add      x29, sp, #0x10       
+0x1851432C4   mov      x20, x2              
+0x1851432C8   mov      x19, x0              
+0x1851432CC   bl       _objc_msgSend$usesAquaduck 
+0x1851432D0   cmp      w20, w0              
+0x1851432D4   b.eq     0x18514332c          
+0x1851432D8   adrp     x8, 396404           ; 0x1e5db7000
+0x1851432DC   add      x8, x8, #0xaf0       ; (null)@got
+0x1851432E0   adrp     x9, 396404           ; 0x1e5db7000
+0x1851432E4   add      x9, x9, #0xae8       ; (null)@got
+0x1851432E8   cmp      w20, #0x0            
+0x1851432EC   csel     x8, x8, x9, ne       
+0x1851432F0   ldr      x0, [x8]             
+0x1851432F4   bl       _objc_opt_class      
+0x1851432F8   bl       _objc_opt_new        
+0x1851432FC   mov      x20, x0              

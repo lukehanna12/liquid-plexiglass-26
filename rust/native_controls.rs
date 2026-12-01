@@ -163,6 +163,7 @@ pub struct State {
     pub drag_position: Option<f64>,
     pub thumb_from: Vec2,
     pub thumb_material_from: f64,
+    pub thumb_spring: bool,
     pub thumb_start: f64,
     pub activate: bool,
     pub changed: bool,
@@ -209,7 +210,7 @@ fn knots(m: Motion) -> &'static [[f64; 2]] {
     }
 }
 pub fn timing(m: Motion, t: f64) -> Result<f64> {
-    curve(knots(m), t)
+    curve_geometry(knots(m), t, m == Motion::ToggleSet)
 }
 fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
     curve_geometry(a, t, false)
@@ -302,51 +303,50 @@ const THUMB_UNLIFT: &[[f64; 2]] = &[
 const TOGGLE_GROW: &[[f64; 2]] = &[
     [0.0, 0.0],
     [0.035, 0.0],
-    [0.06, 0.035],
-    [0.1, 0.18],
-    [0.14, 0.5],
-    [0.19, 0.87],
-    [0.24, 1.0],
-];
-const TOGGLE_SHRINK: &[[f64; 2]] = &[
-    [0.0, 0.0],
-    [0.04, 0.0],
-    [0.09, 0.12],
-    [0.14, 0.4],
-    [0.19, 0.68],
-    [0.24, 0.88],
-    [0.3, 1.01],
-    [0.36, 1.04],
-    [0.42, 1.035],
-    [0.5, 1.015],
-    [0.65, 1.0],
-];
-const TOGGLE_LIFT: &[[f64; 2]] = &[
-    [0.0, 0.0],
-    [0.035, 0.0],
-    [0.06, 0.035],
-    [0.1, 0.18],
-    [0.14, 0.5],
-    [0.19, 0.87],
-    [0.24, 1.0],
-];
-const TOGGLE_UNLIFT: &[[f64; 2]] = &[
-    [0.0, 0.0],
-    [0.04, 0.01],
-    [0.09, 0.2],
-    [0.14, 0.5],
-    [0.19, 0.76],
-    [0.24, 0.93],
-    [0.3, 1.0],
+    [0.051666666666666666, 0.01360321044921875],
+    [0.06833333333333333, 0.05612659454345703],
+    [0.085, 0.1291513442993164],
+    [0.10166666666666667, 0.23175621032714844],
+    [0.11833333333333333, 0.3587989807128906],
+    [0.135, 0.4999656677246094],
+    [0.15166666666666667, 0.6411352157592773],
+    [0.16833333333333333, 0.7681884765625],
+    [0.185, 0.8708066940307617],
+    [0.20166666666666666, 0.9438457489013672],
+    [0.21833333333333332, 0.9863834381103516],
+    [0.23500000000000001, 1.0],
 ];
 const TOGGLE_POSITION: &[[f64; 2]] = &[
     [0.0, 0.0],
     [0.04, 0.0],
-    [0.09, 0.12],
-    [0.14, 0.4],
-    [0.19, 0.68],
-    [0.24, 0.88],
-    [0.3, 1.0],
+    [0.05666666666666667, 0.018600506862761615],
+    [0.07333333333333333, 0.07491195356651008],
+    [0.09, 0.15609240830984877],
+    [0.10666666666666666, 0.2517507463205926],
+    [0.12333333333333332, 0.35372530282088577],
+    [0.14, 0.4558261729792659],
+    [0.15666666666666668, 0.5535624163950411],
+    [0.17333333333333334, 0.6438702289328888],
+    [0.19, 0.7248536793830971],
+    [0.20666666666666667, 0.7955458665073193],
+    [0.22333333333333333, 0.8556952976499564],
+    [0.24000000000000002, 0.9055798672360701],
+    [0.25666666666666665, 0.9458489539848417],
+    [0.2733333333333333, 0.9773927855688471],
+    [0.29, 1.0012372637799922],
+    [0.30666666666666664, 1.0184618296138166],
+    [0.3233333333333333, 1.0301376086574021],
+    [0.33999999999999997, 1.0372829519378328],
+    [0.35666666666666663, 1.040833522551215],
+    [0.3733333333333333, 1.0416242282460455],
+    [0.38999999999999996, 1.0403805265571175],
+    [0.4066666666666666, 1.0377169011108802],
+    [0.42333333333333334, 1.034140600920467],
+    [0.44, 1.0300590302319093],
+    [0.45666666666666667, 1.0257894611635596],
+    [0.47333333333333333, 1.0215700056200765],
+    [0.49, 1.0175710208565032],
+    [0.54, 1.0],
 ];
 impl State {
     fn thumb_active(&self) -> bool {
@@ -360,10 +360,10 @@ impl State {
         } else {
             curve_geometry(
                 if self.kind.is_toggle() {
-                    if self.thumb_active() {
+                    if self.thumb_active() || !self.thumb_spring {
                         TOGGLE_GROW
                     } else {
-                        TOGGLE_SHRINK
+                        TOGGLE_POSITION
                     }
                 } else if self.thumb_active() {
                     THUMB_PRESS_SHAPE
@@ -384,17 +384,22 @@ impl State {
         } else {
             curve(
                 if self.kind.is_toggle() {
-                    if active {
-                        TOGGLE_LIFT
+                    if active || !self.thumb_spring {
+                        TOGGLE_GROW
                     } else {
-                        TOGGLE_UNLIFT
+                        TOGGLE_POSITION
                     }
                 } else if active {
                     THUMB_LIFT
                 } else {
                     THUMB_UNLIFT
                 },
-                t - self.thumb_start,
+                t - self.thumb_start
+                    + if self.kind.is_toggle() && !active {
+                        1. / 60.
+                    } else {
+                        0.
+                    },
             )?
         };
         Ok(clamp(
@@ -406,6 +411,10 @@ impl State {
             n.thumb_from = p.thumb_progress;
             n.thumb_material_from = p.thumb_material;
             n.thumb_start = t;
+            n.thumb_spring = n.kind.is_toggle()
+                && !n.thumb_active()
+                && n.motion == Motion::ToggleSet
+                && (n.changed || n.start == t);
         }
         n.validate()?;
         Ok(n)
@@ -446,6 +455,7 @@ impl State {
             drag_position: None,
             thumb_from: [0.; 2],
             thumb_material_from: 0.,
+            thumb_spring: false,
             thumb_start: 0.,
             activate: false,
             changed: false,
@@ -459,7 +469,12 @@ impl State {
             || self.count > 128
             || self.selected >= self.count
             || self.highlight.is_some_and(|i| i >= self.count)
-            || ![self.value, self.from, self.target].into_iter().all(unit)
+            || ![self.value, self.target].into_iter().all(unit)
+            || !(if self.kind.is_toggle() {
+                (-0.1..=1.1).contains(&self.from)
+            } else {
+                unit(self.from)
+            })
             || self.steps > 1000000
             || !self.time.is_finite()
             || self.time < 0.
@@ -511,12 +526,11 @@ impl State {
                         timing(self.motion, t - self.start)?
                     }
         } else {
-            self.value
-        };
-        let value = if self.kind.is_toggle() {
-            self.drag_position.unwrap_or(value)
-        } else {
-            value
+            if self.kind.is_toggle() {
+                self.drag_position.unwrap_or(self.value)
+            } else {
+                self.value
+            }
         };
         let opacity = match self.phase {
             Phase::Open => 1.,
@@ -607,6 +621,16 @@ impl State {
         };
         Ok(())
     }
+    fn retarget_toggle(&mut self, v: f64, visual: f64) {
+        self.from = visual;
+        self.target = v;
+        self.start = self.time;
+        self.motion = if !self.reduce_motion && visual != v {
+            Motion::ToggleSet
+        } else {
+            Motion::None
+        };
+    }
     fn set_toggle(&mut self, v: f64, visual: f64) -> Result<()> {
         if !unit(v) {
             return Err(Error("invalid toggle value"));
@@ -614,16 +638,33 @@ impl State {
         let v = if v >= 0.5 { 1. } else { 0. };
         self.changed = self.value != v;
         self.value = v;
-        self.from = visual;
-        self.target = v;
-        self.start = self.time;
+        if !(self.drag_position.is_some() && self.target == v && self.motion == Motion::ToggleSet) {
+            self.retarget_toggle(v, visual);
+        }
         self.drag_position = None;
-        self.motion = if !self.reduce_motion && visual != v {
-            Motion::ToggleSet
-        } else {
-            Motion::None
-        };
         Ok(())
+    }
+    // Native NSSwitch full-track target selection; bounded normalized host operands.
+    fn switch_drag_target(&self, pos: f64) -> f64 {
+        let side = |x: f64| {
+            if if self.rtl { x > 0.5 } else { x >= 0.5 } {
+                1.
+            } else {
+                0.
+            }
+        };
+        if side(self.drag_offset) == self.value {
+            side(pos)
+        } else if (if self.value == 0. {
+            pos - self.drag_offset
+        } else {
+            self.drag_offset - pos
+        }) > 0.4
+        {
+            1. - self.value
+        } else {
+            self.value
+        }
     }
     fn move_index(&mut self, dir: isize) {
         let mut i = if self.kind == Kind::Dropdown {
@@ -674,7 +715,8 @@ impl State {
         n.activate = false;
         n.changed = false;
         if n.motion == Motion::SliderTap && (n.reduce_motion || t - n.start >= 0.36)
-            || n.motion == Motion::ToggleSet && (n.reduce_motion || t - n.start >= 0.30)
+            || n.motion == Motion::ToggleSet
+                && (n.reduce_motion || t - n.start >= TOGGLE_POSITION.last().unwrap()[0])
         {
             n.motion = Motion::None;
         }
@@ -906,25 +948,27 @@ impl State {
                     n.pressed = true;
                     n.phase = Phase::Tracking;
                     n.dragging = false;
-                    n.drag_offset = input.position.map_or(0., |v| p.value - v);
+                    n.drag_offset = input.position.unwrap_or(n.value);
                     n.drag_position = None;
                 }
                 Event::Move if n.tracking && input.position.is_some() => {
-                    n.dragging = true;
-                    n.drag_position = Some(clamp(input.position.unwrap() + n.drag_offset));
+                    let v = n.switch_drag_target(input.position.unwrap());
+                    if v != n.drag_position.unwrap_or(n.value) {
+                        n.dragging = true;
+                        n.retarget_toggle(v, p.value);
+                        n.drag_position = Some(v);
+                    }
                 }
                 Event::Up if n.tracking => {
-                    let v = if n.dragging {
-                        if input.position.map_or(p.value, |v| clamp(v + n.drag_offset)) >= 0.5 {
-                            1.
-                        } else {
-                            0.
-                        }
-                    } else {
+                    let v = if input.inside && !n.dragging {
                         1. - n.value
+                    } else if let Some(pos) = input.position {
+                        n.switch_drag_target(pos)
+                    } else {
+                        n.drag_position.unwrap_or(n.value)
                     };
-                    n.set_toggle(if input.inside { v } else { n.value }, p.value)?;
-                    n.activate = input.inside;
+                    n.set_toggle(v, p.value)?;
+                    n.activate = n.changed;
                     n.stop();
                 }
                 _ => {}
@@ -1192,9 +1236,21 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
             l.track = Some(o.rect);
             l.thumb = Some(thumb);
             let z = if s.enabled { 1. } else { 0.5 };
-            q("toggle-off", o.rect, h / 2., n(oa), z * (1. - p.value))?;
+            q(
+                "toggle-off",
+                o.rect,
+                h / 2.,
+                n(oa),
+                z * (1. - clamp(p.value)),
+            )?;
             for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
-                q(&format!("toggle-on-{i}"), o.rect, h / 2., c, z * p.value)?;
+                q(
+                    &format!("toggle-on-{i}"),
+                    o.rect,
+                    h / 2.,
+                    c,
+                    z * clamp(p.value),
+                )?;
             }
             if p.thumb_material > 0. {
                 q("toggle-press", o.rect, h / 2., n(oa), z * p.thumb_material)?;
@@ -1346,11 +1402,7 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
     }
     let hit = |b: Rect| p[0] >= b[0] && p[0] <= b[0] + b[2] && p[1] >= b[1] && p[1] <= b[1] + b[3];
     let position = l.thumb.map(|b| {
-        let edge = if l.kind.is_toggle() {
-            (l.rect[2] / 2.).min(18. * l.rect[3] / 24.)
-        } else {
-            b[2] / 2.
-        };
+        let edge = if l.kind.is_toggle() { 0. } else { b[2] / 2. };
         let travel = l.rect[2] - 2. * edge;
         let v = if travel == 0. {
             0.5
@@ -1367,13 +1419,15 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         return Err(Error("invalid slider travel"));
     }
     Ok(Input {
-        inside: hit(l.rect) || l.popup.is_some_and(hit) || l.thumb.is_some_and(hit),
+        inside: hit(l.rect)
+            || l.popup.is_some_and(hit)
+            || (!l.kind.is_toggle() && l.thumb.is_some_and(hit)),
         index: l.items.iter().position(|&b| hit(b)),
         thumb: l.thumb.is_some_and(hit),
         position,
         travel: l.thumb.map(|b| {
             if l.kind.is_toggle() {
-                l.rect[2] - 2. * (l.rect[2] / 2.).min(18. * l.rect[3] / 24.)
+                l.rect[2]
             } else {
                 l.rect[2] - b[2]
             }

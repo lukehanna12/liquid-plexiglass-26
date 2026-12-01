@@ -106,6 +106,41 @@ in the control reducer. The observed release includes a small geometry
 undershoot, represented by continuous bounded Hermite interpolation.
 The actual native toggle value remains unchanged during drag until release.
 
+### Target-qualified switch tracking and motion refinement
+
+The macOS 26.5.1 (25F80) AppKit implementation was inspected through the
+connected local shell using dyld_info and direct native method probes.
+The 828 retained decisions cover both initial values, both layout directions,
+and pointer locations across and outside the track. Switch hit testing now
+reports the full-track logical fraction (slider input remains thumb travel).
+On the current-value half, crossing the center selects the other binary
+presentation target. When the initial press is on the opposite half, a
+strict 40% full-width directional displacement is required. RTL midpoint
+tie behavior follows the observed native branch. Dragging animates toward
+a binary preview, rather than sliding directly with the pointer. Commit
+preserves an ongoing preview transition; unchanged releases do not activate.
+Cancellation and normalized host input remain portable integration policies.
+
+Native layer captures retain 1,642 observations, including six programmatic
+position changes and four isolated highlight transitions per appearance.
+The two appearance runs agree on measured phase amplitudes: position
+overshoot peaks at approximately 4.16% of the 18-point center travel.
+The inspected implicit animation context duration is 0.3 seconds, not the
+actual observed settling time. The continuous nominal timing envelope now
+extends through 0.54 seconds; position overshoot is retained in logical
+geometry while color opacity is clamped separately. Pure highlight release
+uses the measured monotone lift envelope; a simultaneous state-change release
+uses the position envelope for the shrinking thumb, with a nominal one-phase
+material lead. These phase intervals and interrupted-motion retargeting are
+bounded reconstructions, not a recovered private spring integrator. Reduced
+motion still selects the endpoint immediately. No runtime frame quantization
+or output-density dependency is introduced.
+
+Raw native probes, disassembly, compressed logical layer observations,
+phase knots and their SHA-256 manifest are retained in
+evidence/qualification/native-controls/motion-native. Rust and JavaScript
+replay all tracking decisions and phase knots independently.
+
 All geometry, animation time and optics are evaluated in logical coordinates;
 no control raster is scaled or reused. The extra backdrop optical layer
 is composed before the existing solids and held thumb. The default optical

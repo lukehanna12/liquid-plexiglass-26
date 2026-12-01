@@ -70,7 +70,7 @@ test("logical geometry and independent output sample density",async()=>{
 test("evidence and implementation receipt is source-bound",async()=>{
  const root=new URL("../",import.meta.url),base=new URL("evidence/qualification/native-controls/",root),manifest=JSON.parse(await readFile(new URL("manifest.json",base)));
  for(const [name,hash] of Object.entries(manifest.files)){const b=await readFile(new URL(name,base));assert.equal(createHash("sha256").update(b).digest("hex"),hash,name);}
- const prior={"web/index.mjs":"benchmarks/baselines/oracle-public-blit/web-index.mjs.prior","types/index.d.mts":"benchmarks/baselines/oracle-public-blit/types-index.d.mts.prior"};
+ const prior={"web/native-controls.mjs":"benchmarks/baselines/native-switch-motion/web-native-controls.mjs.prior","rust/native_controls.rs":"benchmarks/baselines/native-switch-motion/rust-native_controls.rs.prior","web/index.mjs":"benchmarks/baselines/oracle-public-blit/web-index.mjs.prior","types/index.d.mts":"benchmarks/baselines/oracle-public-blit/types-index.d.mts.prior"};
  for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(prior[name]??name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
  const fit=JSON.parse(await readFile(new URL("timing-fit.json",base)));
  for(const k of ["sliderTap","menuCancel","menuChoose"]){assert.ok(fit[k].samples>=20);assert.ok(fit[k].rmse<.025);assert.ok(fit[k].maxAbsoluteError<.08);}
@@ -258,7 +258,7 @@ test("owned glass toolbar segmented geometry, selection and toggle lift traces",
    const filters=nativeHold.filters.filter(f=>f.type==="glassBackground");const lift=filters.find(f=>f.inputs.inputInnerRefractionAmount===-15.5);assert.ok(lift);assert.ok(Math.abs(lift.inputs.inputInnerRefractionHeight-31*.18)<1e-6);
    assert.ok(nativeHold.filters.some(f=>f.type==="displacementMap"&&f.inputs.inputAmount===7.75));
    v=advance(v,"up",.4,{inside:true,position:0});assert.equal(v.value,1);assert.ok(layout(v,{...o,time:.76}).regions.thumb[2]<32);assert.deepEqual(layout(v,{...o,time:1.1}).regions.thumb,[20,2,32,20]);
-   v=advance(v,"down",1.2,{position:1,thumb:true});v=advance(v,"move",1.4,{position:0});assert.equal(v.value,1);assert.equal(pose(v,1.4).value,0);v=advance(v,"up",1.5,{position:0,inside:true});assert.equal(v.value,0);
+   v=advance(v,"down",1.2,{position:1,thumb:true});v=advance(v,"move",1.4,{position:0});assert.equal(v.value,1);assert.equal(pose(v,1.4).value,1);assert.ok(pose(v,1.55).value<1);v=advance(v,"up",1.5,{position:0,inside:true});assert.equal(v.value,0);
    const held=advance(state(kind,{scheme}),"down",0,{position:0,thumb:true}),g=layout(held,{...o,time:.25});
    const x=18,y=12,a=await renderNativeControlFrame(g,null,{width:1,height:1,origin:[x-.5,y-.5],samples:1},{backend:"cpu",source}),z=await renderNativeControlFrame(g,null,{width:1,height:1,origin:[x-.5e-6,y-.5e-6],magnification:1e6,samples:1},{backend:"auto",source});
    assert.ok(a.every((v,i)=>Math.abs(v-z[i])<1e-6));

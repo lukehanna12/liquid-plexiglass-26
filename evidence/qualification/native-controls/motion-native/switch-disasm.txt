@@ -1,0 +1,698 @@
+-[NSSwitch _continueTrackingFromPoint:toPoint:]:
+0x185141A64   pacibsp                       
+0x185141A68   stp      x29, x30, [sp, #-0x10]! 
+0x185141A6C   mov      x29, sp              
+0x185141A70   mov.16b  v1, v3               
+0x185141A74   mov.16b  v0, v2               
+0x185141A78   mov      w2, #0x0             
+0x185141A7C   mov      w3, #0x0             
+0x185141A80   bl       "_objc_msgSend$_updateStateForDragAtPoint:isFinished:isDirectTouch:" 
+0x185141A84   mov      w0, #0x1             
+0x185141A88   ldp      x29, x30, [sp], #0x10 
+0x185141A8C   retab                         
+-[NSSwitch _stopTrackingFromPoint:endingAtPoint:]:
+0x185141A90   mov.16b  v1, v3               
+0x185141A94   mov.16b  v0, v2               
+0x185141A98   mov      w2, #0x1             
+0x185141A9C   mov      w3, #0x0             
+0x185141AA0   b        "_objc_msgSend$_updateStateForDragAtPoint:isFinished:isDirectTouch:" 
+-[NSSwitch acceptsFirstMouse:]:
+0x185141AA4   mov      w0, #0x1             
+0x185141AA8   ret                           
+-[NSSwitch _hitTestForTrackMouseEvent:inRect:ofView:]:
+0x185141AAC   pacibsp                       
+0x185141AB0   stp      d9, d8, [sp, #-0x30]! 
+0x185141AB4   stp      x20, x19, [sp, #0x10] 
+0x185141AB8   stp      x29, x30, [sp, #0x20] 
+0x185141ABC   add      x29, sp, #0x20       
+0x185141AC0   mov      x19, x2              
+0x185141AC4   mov      x20, x0              
+0x185141AC8   mov      x0, x2               
+0x185141ACC   bl       _objc_retain         
+0x185141AD0   mov      x0, x19              
+0x185141AD4   bl       _objc_msgSend$locationInWindow 
+0x185141AD8   mov      x0, x20              
+0x185141ADC   mov      x2, #0x0             
+0x185141AE0   bl       "_objc_msgSend$convertPoint:fromView:" 
+0x185141AE4   mov.16b  v8, v0               
+0x185141AE8   mov.16b  v9, v1               
+0x185141AEC   mov      x0, x20              
+0x185141AF0   bl       _objc_msgSend$_trackRect 
+0x185141AF4   mov.16b  v4, v0               
+0x185141AF8   mov.16b  v5, v1               
+0x185141AFC   mov.16b  v6, v2               
+0x185141B00   mov.16b  v7, v3               
+0x185141B04   mov.16b  v0, v8               
+0x185141B08   mov.16b  v1, v9               
+0x185141B0C   mov.16b  v2, v4               
+0x185141B10   mov.16b  v3, v5               
+0x185141B14   mov.16b  v4, v6               
+0x185141B18   mov.16b  v5, v7               
+0x185141B1C   bl       _NSPointInRect       
+0x185141B20   mov      x20, x0              
+0x185141B24   mov      x0, x19              
+0x185141B28   bl       _objc_release        
+0x185141B2C   mov      x0, x20              
+0x185141B30   ldp      x29, x30, [sp, #0x20] 
+0x185141B34   ldp      x20, x19, [sp, #0x10] 
+0x185141B38   ldp      d9, d8, [sp], #0x30  
+0x185141B3C   retab                         
+0x185141B40   mov      x20, x0              
+0x185141B44   mov      x0, x19              
+0x185141B48   bl       _objc_release        
+0x185141B4C   mov      x0, x20              
+0x185141B50   bl       __Unwind_Resume      
+-[NSSwitch _hitTestForTouch:]:
+0x185141B54   pacibsp                       
+0x185141B58   stp      d13, d12, [sp, #-0x50]! 
+0x185141B5C   stp      d11, d10, [sp, #0x10] 
+0x185141B60   stp      d9, d8, [sp, #0x20]  
+0x185141B64   stp      x20, x19, [sp, #0x30] 
+0x185141B68   stp      x29, x30, [sp, #0x40] 
+0x185141B6C   add      x29, sp, #0x40       
+0x185141B70   mov      x19, x2              
+0x185141B74   mov      x20, x0              
+0x185141B78   mov      x0, x2               
+0x185141B7C   bl       _objc_retain         
+0x185141B80   mov      x0, x19              
+0x185141B84   mov      x2, x20              
+0x185141B88   bl       "_objc_msgSend$locationInView:" 
+0x185141B8C   mov.16b  v8, v0               
+0x185141B90   mov.16b  v9, v1               
+0x185141B94   mov      x0, x20              
+0x185141B98   bl       _objc_msgSend$_trackRect 
+0x185141B9C   mov.16b  v10, v0              
+0x185141BA0   mov.16b  v11, v1              
+0x185141BA4   mov.16b  v12, v2              
+0x185141BA8   mov.16b  v13, v3              
+0x185141BAC   mov      x0, x19              
+0x185141BB0   bl       _objc_msgSend$phase  
+0x185141BB4   cmp      x0, #0x1             
+0x185141BB8   b.eq     0x185141bec          
+0x185141BBC   mov      x8, #-0x3fbc000000000000 
+0x185141BC0   fmov     d4, x8               
+0x185141BC4   mov.16b  v0, v10              
+0x185141BC8   mov.16b  v1, v11              
+0x185141BCC   mov.16b  v2, v12              
+0x185141BD0   mov.16b  v3, v13              
+0x185141BD4   mov.16b  v5, v4               
+0x185141BD8   bl       _NSInsetRect         
+0x185141BDC   mov.16b  v10, v0              
+0x185141BE0   mov.16b  v11, v1              
+0x185141BE4   mov.16b  v12, v2              
+0x185141BE8   mov.16b  v13, v3              
+0x185141BEC   mov.16b  v0, v8               
+0x185141BF0   mov.16b  v1, v9               
+0x185141BF4   mov.16b  v2, v10              
+0x185141BF8   mov.16b  v3, v11              
+0x185141BFC   mov.16b  v4, v12              
+0x185141C00   mov.16b  v5, v13              
+0x185141C04   bl       _NSPointInRect       
+0x185141C08   mov      x20, x0              
+0x185141C0C   mov      x0, x19              
+0x185141C10   bl       _objc_release        
+0x185141C14   mov      x0, x20              
+0x185141C18   ldp      x29, x30, [sp, #0x40] 
+0x185141C1C   ldp      x20, x19, [sp, #0x30] 
+0x185141C20   ldp      d9, d8, [sp, #0x20]  
+0x185141C24   ldp      d11, d10, [sp, #0x10] 
+0x185141C28   ldp      d13, d12, [sp], #0x50 
+0x185141C2C   retab                         
+0x185141C30   b        0x185141c38          
+0x185141C34   b        0x185141c38          
+0x185141C38   mov      x20, x0              
+0x185141C3C   mov      x0, x19              
+0x185141C40   bl       _objc_release        
+0x185141C44   mov      x0, x20              
+0x185141C48   bl       __Unwind_Resume      
+-[NSSwitch touchesBeganWithEvent:]:
+0x185141C4C   pacibsp                       
+0x185141C50   sub      sp, sp, #0x120       
+0x185141C54   stp      x26, x25, [sp, #0xd0] 
+0x185141C58   stp      x24, x23, [sp, #0xe0] 
+0x185141C5C   stp      x22, x21, [sp, #0xf0] 
+0x185141C60   stp      x20, x19, [sp, #0x100] 
+0x185141C64   stp      x29, x30, [sp, #0x110] 
+0x185141C68   add      x29, sp, #0x110      
+0x185141C6C   mov      x19, x2              
+0x185141C70   mov      x20, x0              
+0x185141C74   adrp     x8, 395209           ; 0x1e590a000
+0x185141C78   ldr      x8, [x8, #0xbe0]     
+0x185141C7C   ldr      x8, [x8]             
+0x185141C80   stur     x8, [x29, #-0x48]    
+0x185141C84   mov      x0, x2               
+0x185141C88   bl       _objc_retain         
+0x185141C8C   mov      x0, x20              
+0x185141C90   bl       _objc_msgSend$isEnabled 
+0x185141C94   cbz      w0, 0x185141dd4      
+0x185141C98   mov      x0, x20              
+0x185141C9C   bl       _objc_msgSend$_trackingTouch 
+0x185141CA0   mov      x29, x29             
+0x185141CA4   bl       _objc_retainAutoreleasedReturnValue 
+0x185141CA8   mov      x21, x0              
+0x185141CAC   bl       _objc_release        
+0x185141CB0   cbnz     x21, 0x185141dd4     
+0x185141CB4   movi.2d  v0, #0000000000000000 
+0x185141CB8   stp      q0, q0, [sp, #0x20]  
+0x185141CBC   stp      q0, q0, [sp]         
+0x185141CC0   mov      x0, x19              
+0x185141CC4   mov      w2, #0x1             
+0x185141CC8   mov      x3, x20              
+0x185141CCC   bl       "_objc_msgSend$touchesMatchingPhase:inView:" 
+0x185141CD0   mov      x29, x29             
+0x185141CD4   bl       _objc_retainAutoreleasedReturnValue 
+0x185141CD8   mov      x21, x0              
+0x185141CDC   mov      x2, sp               
+0x185141CE0   add      x3, sp, #0x48        
+0x185141CE4   mov      w4, #0x10            
+0x185141CE8   bl       "_objc_msgSend$countByEnumeratingWithState:objects:count:" 
+0x185141CEC   mov      x23, x0              
+0x185141CF0   cbz      x0, 0x185141d64      
+0x185141CF4   ldr      x8, [sp, #0x10]      
+0x185141CF8   ldr      x24, [x8]            
+0x185141CFC   mov      x25, #0x0            
+0x185141D00   ldr      x8, [sp, #0x10]      
+0x185141D04   ldr      x8, [x8]             
+0x185141D08   cmp      x8, x24              
+0x185141D0C   b.eq     0x185141d18          
+0x185141D10   mov      x0, x21              
+0x185141D14   bl       _objc_enumerationMutation 
+0x185141D18   ldr      x8, [sp, #0x8]       
+0x185141D1C   ldr      x22, [x8, x25, lsl #3] 
+0x185141D20   mov      x0, x22              
+0x185141D24   bl       _objc_msgSend$type   
+0x185141D28   cbnz     x0, 0x185141d3c      
+0x185141D2C   mov      x0, x20              
+0x185141D30   mov      x2, x22              
+0x185141D34   bl       "_objc_msgSend$_hitTestForTouch:" 
+0x185141D38   tbnz     w0, #0x0, 0x185141d74 
+0x185141D3C   add      x25, x25, #0x1       
+0x185141D40   cmp      x23, x25             
+0x185141D44   b.ne     0x185141d00          
+0x185141D48   mov      x2, sp               
+0x185141D4C   add      x3, sp, #0x48        
+0x185141D50   mov      x0, x21              
+0x185141D54   mov      w4, #0x10            
+0x185141D58   bl       "_objc_msgSend$countByEnumeratingWithState:objects:count:" 
+0x185141D5C   mov      x23, x0              
+0x185141D60   cbnz     x0, 0x185141cfc      
+0x185141D64   mov      x0, x21              
+0x185141D68   bl       _objc_release        
+0x185141D6C   mov      x22, #0x0            
+-[NSSwitch _initializeTrackingStateForInitialPoint:]:
+0x1851425B0   pacibsp                       
+0x1851425B4   stp      d11, d10, [sp, #-0x50]! 
+0x1851425B8   stp      d9, d8, [sp, #0x10]  
+0x1851425BC   stp      x22, x21, [sp, #0x20] 
+0x1851425C0   stp      x20, x19, [sp, #0x30] 
+0x1851425C4   stp      x29, x30, [sp, #0x40] 
+0x1851425C8   add      x29, sp, #0x40       
+0x1851425CC   mov.16b  v8, v1               
+0x1851425D0   mov.16b  v9, v0               
+0x1851425D4   mov      x19, x0              
+0x1851425D8   bl       _objc_msgSend$_trackRect 
+0x1851425DC   mov.16b  v10, v0              
+0x1851425E0   mov.16b  v11, v1              
+0x1851425E4   mov      x0, x19              
+0x1851425E8   bl       _objc_msgSend$state  
+0x1851425EC   mov      x20, x0              
+0x1851425F0   adrp     x8, 423288           ; 0x1ec6ba000
+0x1851425F4   ldrsw    x8, [x8, #0x35c]     
+0x1851425F8   add      x21, x19, x8         
+0x1851425FC   str      x0, [x21]            
+0x185142600   fsub     d0, d9, d10          
+0x185142604   fsub     d1, d8, d11          
+0x185142608   stp      d0, d1, [x21, #0x8]  
+0x18514260C   strb     wzr, [x21, #0x18]    
+0x185142610   mov      x0, x19              
+0x185142614   mov.16b  v0, v9               
+0x185142618   mov.16b  v1, v8               
+0x18514261C   bl       "_objc_msgSend$_stateForDragAtPoint:" 
+0x185142620   cmp      x0, x20              
+0x185142624   cset     w8, ne               
+0x185142628   strb     w8, [x21, #0x19]     
+0x18514262C   ldp      x29, x30, [sp, #0x40] 
+0x185142630   ldp      x20, x19, [sp, #0x30] 
+0x185142634   ldp      x22, x21, [sp, #0x20] 
+0x185142638   ldp      d9, d8, [sp, #0x10]  
+0x18514263C   ldp      d11, d10, [sp], #0x50 
+0x185142640   retab                         
+-[NSSwitch _updateStateForDragAtPoint:isFinished:isDirectTouch:]:
+0x185142644   pacibsp                       
+0x185142648   stp      d9, d8, [sp, #-0x70]! 
+0x18514264C   stp      x28, x27, [sp, #0x10] 
+0x185142650   stp      x26, x25, [sp, #0x20] 
+0x185142654   stp      x24, x23, [sp, #0x30] 
+0x185142658   stp      x22, x21, [sp, #0x40] 
+0x18514265C   stp      x20, x19, [sp, #0x50] 
+0x185142660   stp      x29, x30, [sp, #0x60] 
+0x185142664   add      x29, sp, #0x60       
+0x185142668   mov      x20, x3              
+0x18514266C   mov      x21, x2              
+0x185142670   mov.16b  v8, v1               
+0x185142674   mov.16b  v9, v0               
+0x185142678   mov      x19, x0              
+0x18514267C   bl       _objc_msgSend$state  
+0x185142680   mov      x22, x0              
+0x185142684   mov      x0, x19              
+0x185142688   bl       _objc_msgSend$_presentationState 
+0x18514268C   mov      x23, x0              
+0x185142690   mov      x0, x19              
+0x185142694   bl       _objc_msgSend$_trackRect 
+0x185142698   mov.16b  v7, v0               
+0x18514269C   mov.16b  v6, v1               
+0x1851426A0   mov.16b  v16, v2              
+0x1851426A4   mov.16b  v5, v3               
+0x1851426A8   cbz      w20, 0x1851426dc     
+0x1851426AC   mov      x8, #-0x3fbc000000000000 
+0x1851426B0   fmov     d4, x8               
+0x1851426B4   mov.16b  v0, v7               
+0x1851426B8   mov.16b  v1, v6               
+0x1851426BC   mov.16b  v2, v16              
+0x1851426C0   mov.16b  v3, v5               
+0x1851426C4   mov.16b  v5, v4               
+0x1851426C8   bl       _NSInsetRect         
+0x1851426CC   mov.16b  v7, v0               
+0x1851426D0   mov.16b  v6, v1               
+0x1851426D4   mov.16b  v16, v2              
+0x1851426D8   mov.16b  v5, v3               
+0x1851426DC   mov.16b  v0, v9               
+0x1851426E0   mov.16b  v1, v8               
+0x1851426E4   mov.16b  v2, v7               
+0x1851426E8   mov.16b  v3, v6               
+0x1851426EC   mov.16b  v4, v16              
+0x1851426F0   bl       _NSPointInRect       
+0x1851426F4   mov      x25, x0              
+0x1851426F8   mov      x0, x19              
+0x1851426FC   bl       _objc_msgSend$_hasSolariumAppearance 
+0x185142700   orr      w26, w0, w25         
+0x185142704   eor      w27, w21, #0x1       
+0x185142708   mov      x0, x19              
+0x18514270C   bl       _objc_msgSend$animator 
+0x185142710   mov      x29, x29             
+0x185142714   bl       _objc_retainAutoreleasedReturnValue 
+0x185142718   mov      x24, x0              
+0x18514271C   and      w2, w27, w26         
+0x185142720   bl       "_objc_msgSend$setHighlighted:" 
+0x185142724   mov      x0, x24              
+0x185142728   bl       _objc_release        
+0x18514272C   and      w8, w21, w25         
+0x185142730   cmp      w8, #0x1             
+0x185142734   b.ne     0x18514274c          
+0x185142738   adrp     x8, 423288           ; 0x1ec6ba000
+0x18514273C   ldrsw    x8, [x8, #0x35c]     
+0x185142740   add      x8, x19, x8          
+0x185142744   ldrb     w9, [x8, #0x18]      
+0x185142748   tbz      w9, #0x0, 0x185142764 
+0x18514274C   mov      x0, x19              
+0x185142750   mov.16b  v0, v9               
+0x185142754   mov.16b  v1, v8               
+0x185142758   bl       "_objc_msgSend$_stateForDragAtPoint:" 
+0x18514275C   mov      x25, x0              
+0x185142760   b        0x185142770          
+0x185142764   ldr      x8, [x8]             
+0x185142768   cmp      x8, #0x0             
+0x18514276C   cset     w25, eq              
+0x185142770   mov      x0, x19              
+0x185142774   bl       _objc_msgSend$isContinuous 
+0x185142778   tbnz     w21, #0x0, 0x1851427f8 
+0x18514277C   cbnz     w0, 0x1851427f8      
+0x185142780   cmp      x23, x25             
+0x185142784   b.eq     0x185142810          
+0x185142788   adrp     x8, 423288           ; 0x1ec6ba000
+0x18514278C   ldrsw    x8, [x8, #0x35c]     
+0x185142790   add      x8, x19, x8          
+0x185142794   mov      w9, #0x1             
+0x185142798   strh     w9, [x8, #0x18]      
+0x18514279C   mov      x0, x19              
+0x1851427A0   bl       _objc_msgSend$animator 
+0x1851427A4   mov      x29, x29             
+0x1851427A8   bl       _objc_retainAutoreleasedReturnValue 
+0x1851427AC   mov      x24, x0              
+0x1851427B0   mov      x2, x25              
+0x1851427B4   bl       "_objc_msgSend$_setPresentationStateOverride:" 
+0x1851427B8   mov      x0, x24              
+0x1851427BC   bl       _objc_release        
+0x1851427C0   tbnz     w20, #0x0, 0x185142810 
+0x1851427C4   mov      x0, x19              
+0x1851427C8   ldp      x29, x30, [sp, #0x60] 
+0x1851427CC   ldp      x20, x19, [sp, #0x50] 
+0x1851427D0   ldp      x22, x21, [sp, #0x40] 
+0x1851427D4   ldp      x24, x23, [sp, #0x30] 
+0x1851427D8   ldp      x26, x25, [sp, #0x20] 
+0x1851427DC   ldp      x28, x27, [sp, #0x10] 
+0x1851427E0   ldp      d9, d8, [sp], #0x70  
+0x1851427E4   autibsp                       
+0x1851427E8   eor      x16, x30, x30, lsl #1 
+0x1851427EC   tbz      x16, #0x3e, 0x1851427f4 
+0x1851427F0   brk      #0xc471              
+0x1851427F4   b        _objc_msgSend$_performHapticFeedbackIfEligible 
+0x1851427F8   adrp     x8, 423288           ; 0x1ec6ba000
+0x1851427FC   ldrsw    x8, [x8, #0x354]     
+0x185142800   mov      x9, #-0x1            
+0x185142804   str      x9, [x19, x8]        
+0x185142808   cmp      x22, x25             
+0x18514280C   b.ne     0x185142830          
+0x185142810   ldp      x29, x30, [sp, #0x60] 
+0x185142814   ldp      x20, x19, [sp, #0x50] 
+0x185142818   ldp      x22, x21, [sp, #0x40] 
+0x18514281C   ldp      x24, x23, [sp, #0x30] 
+0x185142820   ldp      x26, x25, [sp, #0x20] 
+0x185142824   ldp      x28, x27, [sp, #0x10] 
+0x185142828   ldp      d9, d8, [sp], #0x70  
+0x18514282C   retab                         
+0x185142830   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142834   ldrsw    x8, [x8, #0x35c]     
+0x185142838   add      x8, x19, x8          
+0x18514283C   mov      w9, #0x1             
+0x185142840   strh     w9, [x8, #0x18]      
+0x185142844   mov      x0, x19              
+0x185142848   bl       _objc_msgSend$animator 
+0x18514284C   mov      x29, x29             
+0x185142850   bl       _objc_retainAutoreleasedReturnValue 
+0x185142854   mov      x24, x0              
+0x185142858   mov      x2, x25              
+0x18514285C   bl       "_objc_msgSend$setState:" 
+0x185142860   mov      x0, x24              
+0x185142864   bl       _objc_release        
+0x185142868   tbnz     w21, #0x0, 0x185142878 
+0x18514286C   tbnz     w20, #0x0, 0x185142878 
+0x185142870   mov      x0, x19              
+0x185142874   bl       _objc_msgSend$_performHapticFeedbackIfEligible 
+0x185142878   mov      x0, x19              
+0x18514287C   mov      x2, x19              
+0x185142880   ldp      x29, x30, [sp, #0x60] 
+0x185142884   ldp      x20, x19, [sp, #0x50] 
+0x185142888   ldp      x22, x21, [sp, #0x40] 
+0x18514288C   ldp      x24, x23, [sp, #0x30] 
+0x185142890   ldp      x26, x25, [sp, #0x20] 
+0x185142894   ldp      x28, x27, [sp, #0x10] 
+0x185142898   ldp      d9, d8, [sp], #0x70  
+0x18514289C   autibsp                       
+0x1851428A0   eor      x16, x30, x30, lsl #1 
+0x1851428A4   tbz      x16, #0x3e, 0x1851428ac 
+0x1851428A8   brk      #0xc471              
+0x1851428AC   b        "_objc_msgSend$_sendActionFrom:" 
+0x1851428B0   b        0x1851428b8          
+0x1851428B4   b        0x1851428b8          
+0x1851428B8   mov      x19, x0              
+0x1851428BC   mov      x0, x24              
+0x1851428C0   bl       _objc_release        
+0x1851428C4   mov      x0, x19              
+0x1851428C8   bl       __Unwind_Resume      
+-[NSSwitch _stateForDragAtPoint:]:
+0x1851428CC   pacibsp                       
+0x1851428D0   stp      d9, d8, [sp, #-0x40]! 
+0x1851428D4   stp      x22, x21, [sp, #0x10] 
+0x1851428D8   stp      x20, x19, [sp, #0x20] 
+0x1851428DC   stp      x29, x30, [sp, #0x30] 
+0x1851428E0   add      x29, sp, #0x30       
+0x1851428E4   mov.16b  v8, v0               
+0x1851428E8   mov      x20, x0              
+0x1851428EC   adrp     x8, 423288           ; 0x1ec6ba000
+0x1851428F0   ldrsw    x8, [x8, #0x35c]     
+0x1851428F4   add      x21, x0, x8          
+0x1851428F8   ldr      x19, [x21]           
+0x1851428FC   bl       _objc_msgSend$_trackRect 
+0x185142900   ldrb     w8, [x21, #0x19]     
+0x185142904   cmp      w8, #0x1             
+0x185142908   b.ne     0x185142948          
+0x18514290C   fsub     d0, d8, d0           
+0x185142910   adrp     x8, 2655             ; 0x185ba1000
+0x185142914   ldr      d1, [x8, #0x418]     
+0x185142918   fmul     d8, d2, d1           
+0x18514291C   ldr      d1, [x21, #0x8]      
+0x185142920   fsub     d9, d0, d1           
+0x185142924   cmp      x19, #0x0            
+0x185142928   cset     w21, eq              
+0x18514292C   mov      x0, x20              
+0x185142930   bl       _objc_msgSend$_isRTL 
+0x185142934   cmp      w21, w0              
+0x185142938   b.eq     0x185142968          
+0x18514293C   fcmp     d9, d8               
+0x185142940   b.gt     0x185142974          
+0x185142944   b        0x18514297c          
+0x185142948   fmov     d1, #0.50000000      
+0x18514294C   fmadd    d9, d2, d1, d0       
+0x185142950   mov      x0, x20              
+0x185142954   bl       _objc_msgSend$_isRTL 
+0x185142958   fcmp     d8, d9               
+0x18514295C   cset     w8, pl               
+0x185142960   eor      w19, w8, w0          
+0x185142964   b        0x18514297c          
+0x185142968   fneg     d0, d9               
+0x18514296C   fcmp     d8, d0               
+0x185142970   b.pl     0x18514297c          
+0x185142974   cmp      x19, #0x0            
+0x185142978   cset     w19, eq              
+0x18514297C   mov      x0, x19              
+0x185142980   ldp      x29, x30, [sp, #0x30] 
+0x185142984   ldp      x20, x19, [sp, #0x20] 
+0x185142988   ldp      x22, x21, [sp, #0x10] 
+0x18514298C   ldp      d9, d8, [sp], #0x40  
+0x185142990   retab                         
+-[NSSwitch _performHapticFeedbackIfEligible]:
+0x185142994   pacibsp                       
+0x185142998   stp      x20, x19, [sp, #-0x20]! 
+0x18514299C   stp      x29, x30, [sp, #0x10] 
+0x1851429A0   add      x29, sp, #0x10       
+0x1851429A4   adrp     x8, 412631           ; 0x1e9d19000
+0x1851429A8   add      x8, x8, #0xd52       ; _sNSSwitchHapticsEnabledComputedValue
+0x1851429AC   ldarb    w8, [x8]             
+0x1851429B0   cmp      w8, #0x2             
+0x1851429B4   b.eq     0x185142a20          
+0x1851429B8   cbz      w8, 0x185142a00      
+0x1851429BC   adrp     x8, 396405           ; 0x1e5db7000
+0x1851429C0   ldr      x0, [x8, #0x3b0]     ; _OBJC_CLASS_$_NSInputAlignmentController@got
+0x1851429C4   bl       _objc_msgSend$defaultPerformer 
+0x1851429C8   mov      x29, x29             
+0x1851429CC   bl       _objc_retainAutoreleasedReturnValue 
+0x1851429D0   mov      x19, x0              
+0x1851429D4   mov      w2, #0x2             
+0x1851429D8   mov      x3, #0x0             
+0x1851429DC   bl       "_objc_msgSend$performFeedbackPattern:performanceTime:" 
+0x1851429E0   mov      x0, x19              
+0x1851429E4   ldp      x29, x30, [sp, #0x10] 
+0x1851429E8   ldp      x20, x19, [sp], #0x20 
+0x1851429EC   autibsp                       
+0x1851429F0   eor      x16, x30, x30, lsl #1 
+0x1851429F4   tbz      x16, #0x3e, 0x1851429fc 
+0x1851429F8   brk      #0xc471              
+0x1851429FC   b        _objc_release        
+0x185142A00   adrp     x0, 430022           ; 0x1ee108000
+0x185142A04   add      x0, x0, #0xcb8       
+0x185142A08   adrp     x2, 412631           ; 0x1e9d19000
+0x185142A0C   add      x2, x2, #0xd52       ; _sNSSwitchHapticsEnabledComputedValue
+0x185142A10   mov      w1, #0x1             
+0x185142A14   mov      x3, #0x0             
+0x185142A18   bl       __NSGetBoolAppConfig 
+0x185142A1C   cbnz     w0, 0x1851429bc      
+0x185142A20   ldp      x29, x30, [sp, #0x10] 
+0x185142A24   ldp      x20, x19, [sp], #0x20 
+0x185142A28   retab                         
+0x185142A2C   mov      x20, x0              
+0x185142A30   mov      x0, x19              
+0x185142A34   bl       _objc_release        
+0x185142A38   mov      x0, x20              
+0x185142A3C   bl       __Unwind_Resume      
+-[NSSwitch _shouldToggleForEndTrackingAtPoint:]:
+0x185142A40   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142A44   ldrsw    x8, [x8, #0x35c]     
+0x185142A48   add      x8, x0, x8           
+0x185142A4C   ldrb     w8, [x8, #0x18]      
+0x185142A50   tbz      w8, #0x0, 0x185142a5c 
+0x185142A54   mov      w0, #0x0             
+0x185142A58   ret                           
+0x185142A5C   pacibsp                       
+0x185142A60   stp      d9, d8, [sp, #-0x20]! 
+0x185142A64   stp      x29, x30, [sp, #0x10] 
+0x185142A68   add      x29, sp, #0x10       
+0x185142A6C   mov.16b  v8, v1               
+0x185142A70   mov.16b  v9, v0               
+0x185142A74   bl       _objc_msgSend$_trackRect 
+0x185142A78   mov.16b  v4, v0               
+0x185142A7C   mov.16b  v5, v1               
+0x185142A80   mov.16b  v6, v2               
+0x185142A84   mov.16b  v7, v3               
+0x185142A88   mov.16b  v0, v9               
+0x185142A8C   mov.16b  v1, v8               
+0x185142A90   mov.16b  v2, v4               
+0x185142A94   mov.16b  v3, v5               
+0x185142A98   mov.16b  v4, v6               
+0x185142A9C   mov.16b  v5, v7               
+0x185142AA0   ldp      x29, x30, [sp, #0x10] 
+0x185142AA4   ldp      d9, d8, [sp], #0x20  
+0x185142AA8   autibsp                       
+0x185142AAC   eor      x16, x30, x30, lsl #1 
+0x185142AB0   tbz      x16, #0x3e, 0x185142ab8 
+0x185142AB4   brk      #0xc471              
+0x185142AB8   b        _NSPointInRect       
+-[NSSwitch accessibilityLabel]:
+0x185142ABC   pacibsp                       
+0x185142AC0   sub      sp, sp, #0x20        
+0x185142AC4   stp      x29, x30, [sp, #0x10] 
+0x185142AC8   add      x29, sp, #0x10       
+0x185142ACC   adrp     x8, 396509           ; 0x1e5e1f000
+0x185142AD0   ldr      x8, [x8, #0xe68]     
+0x185142AD4   stp      x0, x8, [sp]         
+0x185142AD8   adrp     x8, 479332           ; 0x1fa1a6000
+0x185142ADC   add      x1, x8, #0xb16       
+0x185142AE0   mov      x0, sp               
+0x185142AE4   bl       _objc_msgSendSuper2  
+0x185142AE8   mov      x29, x29             
+0x185142AEC   bl       _objc_retainAutoreleasedReturnValue 
+0x185142AF0   ldp      x29, x30, [sp, #0x10] 
+0x185142AF4   add      sp, sp, #0x20        
+0x185142AF8   autibsp                       
+0x185142AFC   eor      x16, x30, x30, lsl #1 
+0x185142B00   tbz      x16, #0x3e, 0x185142b08 
+0x185142B04   brk      #0xc471              
+0x185142B08   b        _objc_autoreleaseReturnValue 
+-[NSSwitch accessibilityValue]:
+0x185142B0C   pacibsp                       
+0x185142B10   sub      sp, sp, #0x20        
+0x185142B14   stp      x29, x30, [sp, #0x10] 
+0x185142B18   add      x29, sp, #0x10       
+0x185142B1C   adrp     x8, 396509           ; 0x1e5e1f000
+0x185142B20   ldr      x8, [x8, #0xe68]     
+0x185142B24   stp      x0, x8, [sp]         
+0x185142B28   adrp     x8, 481461           ; 0x1fa9f7000
+0x185142B2C   add      x1, x8, #0xef8       
+0x185142B30   mov      x0, sp               
+0x185142B34   bl       _objc_msgSendSuper2  
+0x185142B38   mov      x29, x29             
+0x185142B3C   bl       _objc_retainAutoreleasedReturnValue 
+0x185142B40   ldp      x29, x30, [sp, #0x10] 
+0x185142B44   add      sp, sp, #0x20        
+0x185142B48   autibsp                       
+0x185142B4C   eor      x16, x30, x30, lsl #1 
+0x185142B50   tbz      x16, #0x3e, 0x185142b58 
+0x185142B54   brk      #0xc471              
+0x185142B58   b        _objc_autoreleaseReturnValue 
+-[NSSwitch accessibilityPerformPress]:
+0x185142B5C   pacibsp                       
+0x185142B60   sub      sp, sp, #0x20        
+0x185142B64   stp      x29, x30, [sp, #0x10] 
+0x185142B68   add      x29, sp, #0x10       
+0x185142B6C   adrp     x8, 396509           ; 0x1e5e1f000
+0x185142B70   ldr      x8, [x8, #0xe68]     
+0x185142B74   stp      x0, x8, [sp]         
+0x185142B78   adrp     x8, 483549           ; 0x1fb21f000
+0x185142B7C   add      x1, x8, #0x7ae       
+0x185142B80   mov      x0, sp               
+0x185142B84   bl       _objc_msgSendSuper2  
+0x185142B88   ldp      x29, x30, [sp, #0x10] 
+0x185142B8C   add      sp, sp, #0x20        
+0x185142B90   retab                         
+-[NSSwitch _trackingTouch]:
+0x185142B94   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142B98   ldrsw    x2, [x8, #0x360]     
+0x185142B9C   mov      w3, #0x1             
+0x185142BA0   b        _objc_getProperty    
+-[NSSwitch set_trackingTouch:]:
+0x185142BA4   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142BA8   ldrsw    x3, [x8, #0x360]     
+0x185142BAC   b        _objc_setProperty_atomic 
+-[NSSwitch _presentationStateOverride]:
+0x185142BB0   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142BB4   ldrsw    x8, [x8, #0x354]     
+0x185142BB8   ldr      x0, [x0, x8]         
+0x185142BBC   ret                           
+-[NSSwitch _setPresentationStateOverride:]:
+0x185142BC0   adrp     x8, 423288           ; 0x1ec6ba000
+0x185142BC4   ldrsw    x8, [x8, #0x354]     
+0x185142BC8   str      x2, [x0, x8]         
+0x185142BCC   ret                           
+-[NSSwitch .cxx_destruct]:
+0x185142BD0   pacibsp                       
+0x185142BD4   stp      x20, x19, [sp, #-0x20]! 
+0x185142BD8   stp      x29, x30, [sp, #0x10] 
+0x185142BDC   add      x29, sp, #0x10       
+0x185142BE0   mov      x19, x0              
+0x185142BE4   adrp     x20, 423288          ; 0x1ec6ba000
+0x185142BE8   add      x20, x20, #0x358     
+0x185142BEC   ldrsw    x8, [x20, #0x8]      
+0x185142BF0   add      x0, x0, x8           
+0x185142BF4   mov      x1, #0x0             
+0x185142BF8   bl       _objc_storeStrong    
+0x185142BFC   ldrsw    x8, [x20]            
+0x185142C00   add      x0, x19, x8          
+0x185142C04   mov      x1, #0x0             
+0x185142C08   ldp      x29, x30, [sp, #0x10] 
+0x185142C0C   ldp      x20, x19, [sp], #0x20 
+0x185142C10   autibsp                       
+0x185142C14   eor      x16, x30, x30, lsl #1 
+0x185142C18   tbz      x16, #0x3e, 0x185142c20 
+0x185142C1C   brk      #0xc471              
+0x185142C20   b        _objc_storeStrong    
+-[_NSViewAnimator_NSSwitch setState:]:
+0x185142C24   pacibsp                       
+0x185142C28   sub      sp, sp, #0x60        
+0x185142C2C   stp      x22, x21, [sp, #0x30] 
+0x185142C30   stp      x20, x19, [sp, #0x40] 
+0x185142C34   stp      x29, x30, [sp, #0x50] 
+0x185142C38   add      x29, sp, #0x50       
+0x185142C3C   mov      x20, x2              
+0x185142C40   adrp     x8, 412557           ; 0x1e9ccf000
+0x185142C44   ldrsw    x8, [x8, #0x588]     
+0x185142C48   ldr      x19, [x0, x8]        
+0x185142C4C   mov      x0, x19              
+0x185142C50   bl       _objc_retain         
+0x185142C54   mov      x0, x19              
+0x185142C58   bl       _objc_msgSend$state  
+0x185142C5C   mov      x21, x0              
+0x185142C60   mov      x0, x19              
+0x185142C64   mov      x2, x20              
+0x185142C68   bl       "_objc_msgSend$setState:" 
+0x185142C6C   cmp      x21, x20             
+0x185142C70   b.eq     0x185142cf0          
+0x185142C74   mov      x0, x19              
+0x185142C78   bl       _objc_msgSend$_viewRoot 
+0x185142C7C   mov      x29, x29             
+0x185142C80   bl       _objc_retainAutoreleasedReturnValue 
+0x185142C84   mov      x20, x0              
+0x185142C88   bl       _objc_release        
+0x185142C8C   cbz      x20, 0x185142cf0     
+0x185142C90   add      x8, sp, #0x8         
+0x185142C94   adrp     x16, 395208          ; 0x1e590a000
+0x185142C98   ldr      x16, [x16, #0xbc0]   
+0x185142C9C   mov      x17, x8              
+0x185142CA0   movk     x17, #0x6ae1, lsl #48 
+0x185142CA4   pacda    x16, x17             
+0x185142CA8   str      x16, [sp, #0x8]      
+0x185142CAC   adrp     x9, 2654             ; 0x185ba0000
+0x185142CB0   ldr      d0, [x9, #0xe78]     
+0x185142CB4   str      d0, [sp, #0x10]      
+0x185142CB8   add      x8, x8, #0x10        
+0x185142CBC   adrp     x16, 0               ; 0x185142000
+0x185142CC0   add      x16, x16, #0xe3c     ; ___37-[_NSViewAnimator_NSSwitch setState:]_block_invoke
+0x185142CC4   pacia    x16, x8              
+0x185142CC8   adrp     x8, 429973           ; 0x1ee0d7000
+0x185142CCC   add      x8, x8, #0x268       ; ___block_descriptor_40_ea8_32s_e5_v8?0l
+0x185142CD0   stp      x16, x8, [sp, #0x18] 
+0x185142CD4   mov      x0, x19              
+0x185142CD8   bl       _objc_retain         
+0x185142CDC   str      x19, [sp, #0x28]     
+0x185142CE0   add      x0, sp, #0x8         
+0x185142CE4   bl       __NSSwitchPerformWithImplicitAnimation 
+0x185142CE8   ldr      x0, [sp, #0x28]      
+0x185142CEC   bl       _objc_release        
+0x185142CF0   mov      x0, x19              
+0x185142CF4   bl       _objc_release        
+0x185142CF8   ldp      x29, x30, [sp, #0x50] 
+0x185142CFC   ldp      x20, x19, [sp, #0x40] 
+0x185142D00   ldp      x22, x21, [sp, #0x30] 
+0x185142D04   add      sp, sp, #0x60        
+0x185142D08   retab                         
+0x185142D0C   mov      x20, x0              
+0x185142D10   ldr      x0, [sp, #0x28]      
+0x185142D14   bl       _objc_release        
+0x185142D18   b        0x185142d20          
+0x185142D1C   mov      x20, x0              
+0x185142D20   mov      x0, x19              
+0x185142D24   bl       _objc_release        
+0x185142D28   mov      x0, x20              
+0x185142D2C   bl       __Unwind_Resume      
+__NSSwitchPerformWithImplicitAnimation:
+0x185142D30   pacibsp                       
+0x185142D34   stp      x22, x21, [sp, #-0x30]! 
