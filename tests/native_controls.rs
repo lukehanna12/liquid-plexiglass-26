@@ -293,6 +293,52 @@ fn parity_cases() {
             }
         }
     }
+    for age in [0.08, 0.14, 0.22, 0.34] {
+        let a = State::new(Kind::Toggle)
+            .advance(
+                Event::Set,
+                0.,
+                Input {
+                    value: Some(1.),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        let b = a
+            .advance(
+                Event::Set,
+                age,
+                Input {
+                    value: Some(0.),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        for dt in [0., 0.013, 0.024, 0.05, 0.1, 0.2, 0.35, 0.52, 0.6] {
+            let p = b.pose(age + dt).unwrap();
+            println!("CONTROL_CASE T {}", p.value);
+        }
+    }
+    for age in [0.08, 0.14, 0.2] {
+        let a = State::new(Kind::GlassToggle)
+            .advance(
+                Event::Down,
+                0.,
+                Input {
+                    position: Some(0.1),
+                    ..Input::default()
+                },
+            )
+            .unwrap();
+        let b = a.advance(Event::Cancel, age, Input::default()).unwrap();
+        for dt in [0., 0.013, 0.024, 0.05, 0.1, 0.2, 0.35] {
+            let p = b.pose(age + dt).unwrap();
+            println!(
+                "CONTROL_CASE T {} {}",
+                p.thumb_progress[0], p.thumb_material
+            );
+        }
+    }
 }
 
 #[test]

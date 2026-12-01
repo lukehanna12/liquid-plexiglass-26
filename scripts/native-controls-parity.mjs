@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdir,writeFile} from "node:fs/promises";
-import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlHitTest as hit,nativeControlTiming as timing,renderNativeControlFrame} from "../web/index.mjs";
+import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlHitTest as hit,nativeControlTiming as timing,nativeControlPose as pose,renderNativeControlFrame} from "../web/index.mjs";
 const expected=[],source={source:new AirMipSource([{width:1,height:1,values:[.3,.4,.5,1]}]),sourceRect:[-16,-16,320,160]};
 for(const m of ["sliderTap","menuCancel","menuChoose"])for(const t of [0,.015,.047,.095,.145,.21,.26,.35,.4])expected.push(["T",timing(m,t)]);
 for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"])for(let i=0;i<3;i++){
@@ -22,6 +22,14 @@ for(const scheme of ["dark","light"]){
   const l=layout(s,{...opts,time}),t=l.regions.thumb;
   for(const origin of [[t[0]+2.125,t[1]+2.125],[t[0]-3.125,t[1]+t[3]+.125]])expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
  }
+}
+for(const age of [.08,.14,.22,.34]){
+ const a=advance(state("toggle"),"set",0,{value:1}),b=advance(a,"set",age,{value:0});
+ for(const dt of [0,.013,.024,.05,.1,.2,.35,.52,.6])expected.push(["T",pose(b,age+dt).value]);
+}
+for(const age of [.08,.14,.2]){
+ const a=advance(state("glass-toggle"),"down",0,{position:.1}),b=advance(a,"cancel",age);
+ for(const dt of [0,.013,.024,.05,.1,.2,.35]){const p=pose(b,age+dt);expected.push(["T",p.thumbProgress[0],p.thumbMaterial]);}
 }
 const run=spawnSync("cargo",["test","--quiet","--test","native_controls","parity_cases","--","--nocapture"],{encoding:"utf8",maxBuffer:8*1024*1024});
 assert.equal(run.status,0,run.stderr);const got=run.stdout.split("\n").filter(l=>l.startsWith("CONTROL_CASE ")).map(l=>l.slice(13).split(" "));

@@ -153,6 +153,7 @@ pub struct State {
     pub disabled_items: Vec<usize>,
     pub time: f64,
     pub start: f64,
+    pub motion_velocity: Option<f64>,
     pub phase: Phase,
     pub motion: Motion,
     pub tracking: bool,
@@ -164,6 +165,7 @@ pub struct State {
     pub thumb_from: Vec2,
     pub thumb_material_from: f64,
     pub thumb_spring: bool,
+    pub thumb_carry: Option<f64>,
     pub thumb_start: f64,
     pub activate: bool,
     pub changed: bool,
@@ -216,11 +218,14 @@ fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
     curve_geometry(a, t, false)
 }
 fn curve_geometry(a: &[[f64; 2]], t: f64, overshoot: bool) -> Result<f64> {
+    curve_sample(a, t, overshoot, false)
+}
+fn curve_sample(a: &[[f64; 2]], t: f64, overshoot: bool, derivative: bool) -> Result<f64> {
     if !t.is_finite() || t < 0. {
         return Err(Error("invalid control timing"));
     }
     if t >= a.last().unwrap()[0] {
-        return Ok(a.last().unwrap()[1]);
+        return Ok(if derivative { 0. } else { a.last().unwrap()[1] });
     }
     let d = |i: usize| (a[i + 1][1] - a[i][1]) / (a[i + 1][0] - a[i][0]);
     let slope = |i: usize| {
@@ -240,6 +245,13 @@ fn curve_geometry(a: &[[f64; 2]], t: f64, overshoot: bool) -> Result<f64> {
     let [u, z] = a[i + 1];
     let h = u - v;
     let x = (t - v) / h;
+    if derivative {
+        return Ok(((6. * x * x - 6. * x) * y
+            + (3. * x * x - 4. * x + 1.) * h * slope(i)
+            + (-6. * x * x + 6. * x) * z
+            + (3. * x * x - 2. * x) * h * slope(i + 1))
+            / h);
+    }
     let v = (2. * x * x * x - 3. * x * x + 1.) * y
         + (x * x * x - 2. * x * x + x) * h * slope(i)
         + (-2. * x * x * x + 3. * x * x) * z
@@ -348,12 +360,63 @@ const TOGGLE_POSITION: &[[f64; 2]] = &[
     [0.5, 1.0175710208565032],
     [0.55, 1.0],
 ];
+// Finite native phase fit; analytic interruption only, no private spring identity claim.
+const SWITCH_DECAY: f64 = 9.66257723;
+const SWITCH_FREQUENCY: f64 = 9.54988865;
+const SWITCH_RETARGET_DELAY: f64 = 0.024;
+const SWITCH_RETARGET_END: f64 = 0.6;
+fn switch_spring(x: f64, v: f64, q: f64, t: f64) -> (f64, f64) {
+    if t == 0. {
+        return (x, v);
+    }
+    let (a, w) = (SWITCH_DECAY, SWITCH_FREQUENCY);
+    let (e, c, s) = ((-a * t).exp(), (w * t).cos(), (w * t).sin());
+    let d = x - q;
+    (
+        q + e * (d * c + (v + a * d) / w * s),
+        e * (v * c - ((a * a + w * w) * d + a * v) / w * s),
+    )
+}
 impl State {
+    fn switch_motion(&self, t: f64) -> Result<(f64, f64)> {
+        let u = t - self.start;
+        let Some(v) = self.motion_velocity else {
+            return Ok((
+                self.from + (self.target - self.from) * curve_geometry(TOGGLE_POSITION, u, true)?,
+                (self.target - self.from) * curve_sample(TOGGLE_POSITION, u, true, true)?,
+            ));
+        };
+        if u >= SWITCH_RETARGET_END {
+            return Ok((self.target, 0.));
+        }
+        let old = 1. - self.target;
+        if u <= SWITCH_RETARGET_DELAY {
+            return Ok(switch_spring(self.from, v, old, u));
+        }
+        let (x, v) = switch_spring(self.from, v, old, SWITCH_RETARGET_DELAY);
+        let (y, dy) = switch_spring(x, v, self.target, u - SWITCH_RETARGET_DELAY);
+        if u <= 0.48 {
+            return Ok((y, dy));
+        }
+        let h = SWITCH_RETARGET_END - 0.48;
+        let k = (u - 0.48) / h;
+        let f = 1. - k * k * (3. - 2. * k);
+        let df = -6. * k * (1. - k) / h;
+        Ok((
+            self.target + (y - self.target) * f,
+            dy * f + (y - self.target) * df,
+        ))
+    }
     fn thumb_active(&self) -> bool {
         self.kind == Kind::Slider && self.tracking && self.pressed
             || self.kind.is_toggle() && self.tracking
     }
     fn thumb_progress(&self, t: f64) -> Result<Vec2> {
+        if let Some(age) = self.thumb_carry.filter(|_| !self.reduce_motion) {
+            let u = t - self.thumb_start;
+            let v = curve(TOGGLE_GROW, age + u)? * (1. - curve(TOGGLE_GROW, u + 0.02)?);
+            return Ok([v, v]);
+        }
         let target = if self.thumb_active() { 1. } else { 0. };
         let w = if self.reduce_motion {
             1.
@@ -377,6 +440,12 @@ impl State {
         Ok(self.thumb_from.map(|v| v + (target - v) * w))
     }
     fn thumb_material(&self, t: f64) -> Result<f64> {
+        if let Some(age) = self.thumb_carry.filter(|_| !self.reduce_motion) {
+            let u = t - self.thumb_start;
+            return Ok(clamp(
+                curve(TOGGLE_GROW, age + u)? * (1. - curve(TOGGLE_GROW, u + 1. / 60. + 0.01)?),
+            ));
+        }
         let active = self.thumb_active();
         let target = if active { 1. } else { 0. };
         let w = if self.reduce_motion {
@@ -415,6 +484,20 @@ impl State {
                 && !n.thumb_active()
                 && n.motion == Motion::ToggleSet
                 && (n.changed || n.start == t);
+            let age = t - self.thumb_start;
+            n.thumb_carry = if n.kind.is_toggle()
+                && !n.thumb_spring
+                && !n.thumb_active()
+                && self.thumb_active()
+                && !self.reduce_motion
+                && self.thumb_from == [0.; 2]
+                && self.thumb_material_from == 0.
+                && age < TOGGLE_GROW.last().unwrap()[0]
+            {
+                Some(age)
+            } else {
+                None
+            };
         }
         n.validate()?;
         Ok(n)
@@ -445,6 +528,7 @@ impl State {
             disabled_items: vec![],
             time: 0.,
             start: 0.,
+            motion_velocity: None,
             phase: Phase::Idle,
             motion: Motion::None,
             tracking: false,
@@ -456,6 +540,7 @@ impl State {
             thumb_from: [0.; 2],
             thumb_material_from: 0.,
             thumb_spring: false,
+            thumb_carry: None,
             thumb_start: 0.,
             activate: false,
             changed: false,
@@ -474,6 +559,17 @@ impl State {
                 (-0.1..=1.1).contains(&self.from)
             } else {
                 unit(self.from)
+            })
+            || self
+                .motion_velocity
+                .is_some_and(|v| !self.kind.is_toggle() || !v.is_finite())
+            || self.thumb_carry.is_some_and(|v| {
+                !self.kind.is_toggle()
+                    || !v.is_finite()
+                    || v < 0.
+                    || v >= TOGGLE_GROW.last().unwrap()[0]
+                    || self.thumb_active()
+                    || self.thumb_spring
             })
             || self.steps > 1000000
             || !self.time.is_finite()
@@ -517,7 +613,13 @@ impl State {
         if !t.is_finite() || t < self.time {
             return Err(Error("control clock must be monotonic"));
         }
-        let value = if matches!(self.motion, Motion::SliderTap | Motion::ToggleSet) {
+        let value = if self.motion == Motion::ToggleSet {
+            if self.reduce_motion {
+                self.target
+            } else {
+                self.switch_motion(t)?.0
+            }
+        } else if self.motion == Motion::SliderTap {
             self.from
                 + (self.target - self.from)
                     * if self.reduce_motion {
@@ -621,15 +723,26 @@ impl State {
         };
         Ok(())
     }
-    fn retarget_toggle(&mut self, v: f64, visual: f64) {
+    fn retarget_toggle(&mut self, v: f64, visual: f64) -> Result<()> {
+        let carry = self.motion == Motion::ToggleSet
+            && self.target != v
+            && !self.reduce_motion
+            && (self.motion_velocity.is_some() || self.time - self.start > 0.05);
+        let velocity = if carry {
+            Some(self.switch_motion(self.time)?.1)
+        } else {
+            None
+        };
+        self.motion_velocity = velocity;
         self.from = visual;
         self.target = v;
         self.start = self.time;
-        self.motion = if !self.reduce_motion && visual != v {
+        self.motion = if !self.reduce_motion && (visual != v || velocity.is_some()) {
             Motion::ToggleSet
         } else {
             Motion::None
         };
+        Ok(())
     }
     fn set_toggle(&mut self, v: f64, visual: f64) -> Result<()> {
         if !unit(v) {
@@ -639,7 +752,7 @@ impl State {
         self.changed = self.value != v;
         self.value = v;
         if !(self.target == v && self.motion == Motion::ToggleSet) {
-            self.retarget_toggle(v, visual);
+            self.retarget_toggle(v, visual)?;
         }
         self.drag_position = None;
         Ok(())
@@ -716,9 +829,16 @@ impl State {
         n.changed = false;
         if n.motion == Motion::SliderTap && (n.reduce_motion || t - n.start >= 0.36)
             || n.motion == Motion::ToggleSet
-                && (n.reduce_motion || t - n.start >= TOGGLE_POSITION.last().unwrap()[0])
+                && (n.reduce_motion
+                    || t - n.start
+                        >= if n.motion_velocity.is_some() {
+                            SWITCH_RETARGET_END
+                        } else {
+                            TOGGLE_POSITION.last().unwrap()[0]
+                        })
         {
             n.motion = Motion::None;
+            n.motion_velocity = None;
         }
         if n.phase == Phase::Closing && !p.visible {
             if n.motion == Motion::MenuChoose && n.highlight.is_some() {
@@ -955,7 +1075,7 @@ impl State {
                     let v = n.switch_drag_target(input.position.unwrap());
                     if v != n.drag_position.unwrap_or(n.value) {
                         n.dragging = true;
-                        n.retarget_toggle(v, p.value);
+                        n.retarget_toggle(v, p.value)?;
                         n.drag_position = Some(v);
                     }
                 }

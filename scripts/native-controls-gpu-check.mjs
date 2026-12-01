@@ -55,10 +55,27 @@ try{
     for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"slider-thumb-press",scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
    }
   }
+  for(const scheme of ["dark","light"])for(const kind of ["toggle","glass-toggle"]){
+   let s=state(kind,{scheme}),opts={rect:[0,0,54,24]};
+   s=advance(s,"set",0,{value:1});s=advance(s,"set",.14,{value:0});
+   for(const time of [.18,.25]){
+    if(!selected())continue;
+    const l=layout(s,{...opts,time}),t=l.regions.thumb,v={width:4,height:3,origin:[t[0]-1.125,t[1]+4.125],samples:2};
+    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
+   }
+   s=advance(state(kind,{scheme}),"down",0,{position:.1});s=advance(s,"cancel",.08);
+   for(const time of [.13,.18]){
+    if(!selected())continue;
+    const l=layout(s,{...opts,time}),t=l.regions.thumb,v={width:4,height:3,origin:[t[0]-1.125,t[1]+4.125],samples:2};
+    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
+   }
+  }
   return {adapter,frames,channels,frameIds,totalFrames:ordinal,shard,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
  },shard);
- assert.equal(result.totalFrames,62);assert.equal(result.frames,result.frameIds.length);
- if(shard===null){assert.equal(result.frames,62);assert.equal(result.channels,70720);}else assert.deepEqual(result.frameIds,Array.from({length:62},(_,i)=>i).filter(i=>i%4===shard));
+ assert.equal(result.totalFrames,78);assert.equal(result.frames,result.frameIds.length);
+ if(shard===null){assert.equal(result.frames,78);assert.equal(result.channels,71488);}else assert.deepEqual(result.frameIds,Array.from({length:78},(_,i)=>i).filter(i=>i%4===shard));
  if(native){assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);}
  const report={native,...result};await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/native-controls-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}

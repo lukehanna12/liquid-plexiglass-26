@@ -161,3 +161,34 @@ interrupted/keyboard/RTL/disabled policies, general control sizes,
 wrapped inner neutral layer projection, switch resting shadow approximation,
 and nested compositor source selection are not certified native-equivalent.
 Do not interpret independent Rust/WebGPU parity as native framebuffer parity.
+
+
+## Interrupted switch motion
+
+Fresh owned SwiftUI switch probes retained 1,366 observations in dark and
+light appearances, including four programmatic reversals and three early
+pure-lift releases per appearance. A separate 884-observation slider probe
+did not justify replacing the current slider curves. All raw logical layer
+records and probe sources are retained in interrupted-motion with a SHA-256
+manifest. The 28 phase samples before terminal settlement satisfy a fitted
+second-order recurrence to approximately 2e-14 normalized amplitude.
+The associated damped frequency is 9.54988865 rad/s and decay 9.66257723/s.
+These identify a finite observed response, not the private integrator.
+
+When the switch position is retargeted during movement, the continuous
+position and derivative are carried into an analytic damped response, with
+a 24 ms nominal previous-target continuation calibrated on dark observations.
+The subsequent response settles continuously to the new endpoint. A pure
+release during the initial lift overlaps the previous growth with the
+release envelope; geometry and material have separately calibrated phase
+leads. Arbitrary repeated interruptions remain a bounded projection;
+the original rest-to-endpoint curve and reduced-motion endpoints are
+unchanged. The replay tests require improvement against all six appearance
+and channel groups, and independent Rust/JS parity adds 57 motion cases.
+The GPU qualification now includes 16 extra interrupted frames.
+
+Normalized RMS error falls from 0.09039 to 0.02040 (dark reversal position),
+0.07392 to 0.02387 (light), 0.11084 to 0.02860 (dark lift geometry),
+0.10574 to 0.02972 (light), 0.15395 to 0.09040 (dark lift material), and
+0.15999 to 0.08804 (light). These finite traces do not certify arbitrary
+native timing, exact pointer dispatch, or native framebuffer equivalence.
