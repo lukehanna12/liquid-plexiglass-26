@@ -29,8 +29,12 @@ function verify(name,coordinateKey,texKey,outKey,patternKey){
  }
  return count;
 }
+const minimum=verify("half_sampler_minimum_support_finite","coordinates_f32x2_le_hex","source_texel_rgba16_le_hex","native_output_f32x4_le_hex","patterns");
+const axis=verify("half_sampler_axis_weight_finite","coordinates_f32x2_le_hex","texel_rgba16_le_hex","output_f32x4_le_hex","patterns");
+const eighth=verify("half_sampler_eighth_weight_heldout_finite","coordinate_f32x2_le_hex","texel_rgba16_le_hex","native_output_f32x4_le_hex","patterns");
+assert.deepEqual([minimum,axis,eighth],[622592,1130496,2327040]);
 const mixed=verify("half_sampler_mixed_taps_finite","coordinates_f32x2_le_hex","texture_rgba16_le_hex","observed_output_f32x4_le_hex","patterns");
 const exhaustive=verify("half_sampler_exhaustive_weights_finite","coordinate_f32x2_le_hex","texel_rgba16_le_hex","native_output_f32x4_le_hex","patterns");
 const dyadic=verify("half_sampler_dyadic_equivariance_finite","coordinate_f32x2_le_hex","texel_rgba16_le_hex","native_output_f32x4_le_hex","cases");
 assert.deepEqual([mixed,exhaustive,dyadic],[360448,5283920,3735552]);
-console.log(JSON.stringify({mixed,exhaustive,dyadic,total:mixed+exhaustive+dyadic,exact:true,scope:"pinned finite native numerical sampler witnesses"}));
+console.log(JSON.stringify({minimum,axis,eighth,mixed,exhaustive,dyadic,total:minimum+axis+eighth+mixed+exhaustive+dyadic,exact:true,scope:"pinned finite native numerical sampler witnesses"}));

@@ -435,16 +435,16 @@
     {
       "id": "R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
       "evidence": "E-R-G14G-HALF-MINIMAL-SUPPORT-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Exact numerical replay through implemented half sampler of all retained words in this corpus; finite source sampling, not private Glass route proof",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-HALF-AXIS-WEIGHT-FINITE",
       "evidence": "E-R-G14G-HALF-AXIS-WEIGHT-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Exact numerical replay through implemented half sampler of all retained words in this corpus; finite source sampling, not private Glass route proof",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "R-G14G-HALF-DYADIC-EQUIVARIANCE-SUBNORMAL-FINITE",
@@ -463,9 +463,9 @@
     {
       "id": "R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
       "evidence": "E-R-G14G-HALF-EIGHTH-WEIGHT-ADVERSARIAL-FINITE",
-      "group": "other",
-      "disposition": "Retained finite context, negative evidence or diagnostic; not an unrestricted rendering law",
-      "reference": "docs/NATIVE_GATE.md"
+      "group": "sampler",
+      "disposition": "Exact numerical replay through implemented half sampler of all retained words in this corpus; finite source sampling, not private Glass route proof",
+      "reference": "docs/HALF_SAMPLER.md"
     },
     {
       "id": "P-SWIFTUI-THIN-CLEAR-RECT-FINITE",
@@ -597,7 +597,7 @@
       "id": "C-R-G14G-PUBLIC-BLIT-MIPMAP-9",
       "evidence": "E-R-G14G-PUBLIC-BLIT-MIPMAP-FINITE",
       "group": "sampler",
-      "disposition": "Finite half, mip and BGRA8 compatibility operators; integrated explicit native-half and BGRA8 AIR sources; continuous logical source remains separate",
+      "disposition": "Explicit public Metal blit half mip model in Rust/JS, 252 retained lanes; distinct from private Glass diamond, fixed source lattice only",
       "reference": "docs/HALF_SAMPLER.md"
     },
     {

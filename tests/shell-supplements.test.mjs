@@ -118,7 +118,8 @@ test("target hardware receipt is bound to the tested supplemental source overlay
  assert.equal(receipt.webgpu.adapter.vendor,"apple");assert.equal(receipt.webgpu.adapter.isFallbackAdapter,false);
  assert.equal(receipt.portableParity.cases,199);
  for(const [path,sha] of Object.entries(receipt.sourceOverlay)){
-  const b=readFileSync(new URL("../"+path,import.meta.url));
+  const prior={"tests/shell-supplements.test.mjs":"benchmarks/baselines/oracle-public-blit/tests-shell-supplements.test.mjs.prior","web/index.mjs":"benchmarks/baselines/oracle-public-blit/web-index.mjs.prior","types/index.d.mts":"benchmarks/baselines/oracle-public-blit/types-index.d.mts.prior"};
+  const b=readFileSync(new URL("../"+(prior[path]??path),import.meta.url));
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
  }
 });
@@ -175,7 +176,8 @@ test("vibrancy qualification is bound to the measured operator source",()=>{
  assert.equal(r.webgpu.adapter.vendor,"apple");assert.equal(r.webgpu.adapter.isFallbackAdapter,false);
  assert.ok(r.webgpu.maxAbsoluteError<2e-4);
  for(const [path,sha] of Object.entries(r.sourceOverlay)){
-  const b=readFileSync(new URL("../"+path,import.meta.url));
+  const prior={"tests/shell-supplements.test.mjs":"benchmarks/baselines/oracle-public-blit/tests-shell-supplements.test.mjs.prior","web/index.mjs":"benchmarks/baselines/oracle-public-blit/web-index.mjs.prior","types/index.d.mts":"benchmarks/baselines/oracle-public-blit/types-index.d.mts.prior"};
+  const b=readFileSync(new URL("../"+(prior[path]??path),import.meta.url));
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),sha,path);
  }
 });

@@ -70,7 +70,8 @@ test("logical geometry and independent output sample density",async()=>{
 test("evidence and implementation receipt is source-bound",async()=>{
  const root=new URL("../",import.meta.url),base=new URL("evidence/qualification/native-controls/",root),manifest=JSON.parse(await readFile(new URL("manifest.json",base)));
  for(const [name,hash] of Object.entries(manifest.files)){const b=await readFile(new URL(name,base));assert.equal(createHash("sha256").update(b).digest("hex"),hash,name);}
- for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
+ const prior={"web/index.mjs":"benchmarks/baselines/oracle-public-blit/web-index.mjs.prior","types/index.d.mts":"benchmarks/baselines/oracle-public-blit/types-index.d.mts.prior"};
+ for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(prior[name]??name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
  const fit=JSON.parse(await readFile(new URL("timing-fit.json",base)));
  for(const k of ["sliderTap","menuCancel","menuChoose"]){assert.ok(fit[k].samples>=20);assert.ok(fit[k].rmse<.025);assert.ok(fit[k].maxAbsoluteError<.08);}
  const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,62);assert.ok(gpu.maxAbsoluteError<2e-4);

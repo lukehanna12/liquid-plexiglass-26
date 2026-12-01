@@ -1,0 +1,123 @@
+{
+  "schema": "liquid-plexiglass-public-blit-mipmap-finite-v1",
+  "evidence_id": "E-R-G14G-PUBLIC-BLIT-MIPMAP-FINITE",
+  "target": {
+    "os": "macOS 26.5.1",
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_public_blit_mipmap.swift",
+  "source_sha256": "75b5c0d01ee3d0d1d255c498c7f0cd14d1a5f96c31b85d452b2890362b0f6d73",
+  "source_bytes": 1597,
+  "stdout_sha256": "e6aeaa49941910f0b94b7e7ecf6fe508bf8afe7a0745800e86652998ab54969d",
+  "process_replicates": 2,
+  "scope": "Owned public MTLBlitCommandEncoder.generateMipmaps on shared RGBA16Float textures; 5 derivation shapes and 4 independently selected signed held-out shapes, all mip levels; center-aligned previous-level bilinear interpolation with weights rounded to nearest 1/256 and final half rounding ties away from zero matches the finite numeric domain. Signed zero is compared numerically; no claim of universal weight ties, sampler internals, QuartzCore blur selection or Glass output.",
+  "lineage": "Same owned texture: replace level 0, submit blit generateMipmaps, await successful completion, read each generated level via getBytes; no displayed pixels. Two independent launches produce identical full stdout bytes.",
+  "cases": [
+    {
+      "width": 4,
+      "height": 4,
+      "variant": 0,
+      "input_sha256": "ddcb91b5dc369525088f13f6dde51e258cf522536a2481e919f0cc0d00ef5825",
+      "levels": [
+        "002a0000002d0036002f000040350036803100006037003680330034a0370036",
+        "8030002c60350036"
+      ]
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "variant": 0,
+      "input_sha256": "42b9ebcd7da09a3c5d3d524f6360772bfd77227e7a4147d47ec835fe6d8277dd",
+      "levels": [
+        "802d0000403100364031000010390036",
+        "0030000060360036"
+      ]
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "variant": 0,
+      "input_sha256": "8592dd2bbb3706621431e2e9ab33b900d8c4be977172b7f1036d919ca9a9d86e",
+      "levels": [
+        "562c0000d72f003680300000e0370036d53200008a3600362b330000fd360036c034000080390036eb35502dc2370036",
+        "00330000b8380036"
+      ]
+    },
+    {
+      "width": 1,
+      "height": 7,
+      "variant": 0,
+      "input_sha256": "fbbfd4af4228fd28ab621d77c5314d96cb9cd4b59838ca8d566d7bd268ff6edb",
+      "levels": [
+        "58290000022c003600320000c03a003655355035d5360036",
+        "00320000c03a0036"
+      ]
+    },
+    {
+      "width": 8,
+      "height": 6,
+      "variant": 0,
+      "input_sha256": "4d4e95b05a2b6c2bedf5e489052a01b83d3778569f898de8cf9f3e51faf2f375",
+      "levels": [
+        "002a0000002d0036002f00004035003680310000b038003680330000e0350036803100006037003680330000a0370036c034000000380036c035000040380036c034000000390036c035000080360036c036000000370036c0370034a0370036",
+        "80320000803700364035000020380036",
+        "40340000e0370036"
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "variant": 1,
+      "input_sha256": "38241423665e635b957f8a347fdc4ff1acdaa96edd0a105371a7b1382f932f7b",
+      "levels": [
+        "b0a5000082b900b6282a00009ab800b6942f0000abb500b60a3200003e3300b660b10000003a00b640ae0000e8b800b600a7000090b700b68029000080ab00b605b50000af2e00b6cab300006b3700b68ab10000733400b694aef8afa4b900b6",
+        "40b00000602c00b60020000040b400b6",
+        "00ac000050ae00b6"
+      ]
+    },
+    {
+      "width": 3,
+      "height": 5,
+      "variant": 1,
+      "input_sha256": "460b2f9d96da3a6d782ee0c243921a0ad85b85b6262ae47fd8bed277c88f8a67",
+      "levels": [
+        "00a4000080b800b680b10000f03900b6",
+        "00ae0000c02d00b6"
+      ]
+    },
+    {
+      "width": 5,
+      "height": 1,
+      "variant": 1,
+      "input_sha256": "60e00bcd73e3ce2114e93e3c5ac5ef18ad9805e3173bd6a46c96b547e282eadb",
+      "levels": [
+        "0026000070ba00b6802e00b4b0b800b6",
+        "002c00b090b900b6"
+      ]
+    },
+    {
+      "width": 11,
+      "height": 3,
+      "variant": 1,
+      "input_sha256": "9d6fe91b74884634ca9ac9c49008d0776813ba2ada64901f8b35dc8a1f207ffa",
+      "levels": [
+        "98a90000ffb800b66826000003b600b6002e000040ba00b633310000db3800b666330000fc3000b6",
+        "0420000002b700b6c0310000e83700b6",
+        "002e0000302700b6"
+      ]
+    }
+  ],
+  "mismatch_counts": {
+    "box": 83,
+    "center": 30,
+    "q256": 3,
+    "q256away": 0
+  },
+  "limits": [
+    "No independent proof of actual QuartzCore use of this blit operator.",
+    "Not a continuous blur kernel; finite public API evidence only.",
+    "No global obligation closure."
+  ]
+}

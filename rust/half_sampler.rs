@@ -236,3 +236,85 @@ impl MipTexture {
         trilinear_bits(a, b, aw, bw, r)
     }
 }
+
+/// Explicit public Metal blit mip model, not the private Glass diamond.
+/// Center-aligned source-space Q8 weights, exact dyadic sum, half-away return.
+/// The retained witness compares signed zero numerically; ties in spatial
+/// quantization use the reference model's nearest-even convention.
+pub fn public_blit_half_downsample(
+    words: &[u16],
+    width: usize,
+    height: usize,
+) -> Result<(usize, usize, Vec<u16>)> {
+    if width == 0
+        || height == 0
+        || width > 4096
+        || height > 4096
+        || width.max(height) < 2
+        || words.len() != width * height * 4
+        || words.iter().any(|b| b & 0x7c00 == 0x7c00)
+    {
+        return Err(Error("invalid public half mip source"));
+    }
+    let (w, h) = ((width / 2).max(1), (height / 2).max(1));
+    let axis = |i: usize, n: usize, d: usize| {
+        let den = 2 * d;
+        let num = ((2 * i + 1) * n - d).min((n - 1) * den);
+        let lo = num / den;
+        let v = (num % den) * 256;
+        let q = v / den;
+        let r = v % den;
+        (
+            lo,
+            (lo + 1).min(n - 1),
+            q + usize::from(2 * r > den || 2 * r == den && q % 2 == 1),
+        )
+    };
+    let integer = |b: u16| -> i64 {
+        let e = (b >> 10) & 31;
+        let m = i64::from((b & 1023) + if e != 0 { 1024 } else { 0 });
+        let v = m << e.saturating_sub(1);
+        if b & 32768 != 0 {
+            -v
+        } else {
+            v
+        }
+    };
+    let round = |n: i64| -> u16 {
+        if n == 0 {
+            return 0;
+        }
+        let sign = if n < 0 { 32768 } else { 0 };
+        let m = n.unsigned_abs();
+        let mut e = m.ilog2() as i32 - 40;
+        let shift = (e + 30).max(16) as u32;
+        let mut s = ((m + (1u64 << (shift - 1))) >> shift) as u16;
+        if s == 0 {
+            return 0;
+        }
+        if e < -14 {
+            return sign | s;
+        }
+        if s == 2048 {
+            e += 1;
+            s = 1024;
+        }
+        sign | (((e + 15) as u16) << 10) | (s - 1024)
+    };
+    let mut out = vec![0; w * h * 4];
+    for y in 0..h {
+        for x in 0..w {
+            let (a, b, k) = axis(x, width, w);
+            let (d, e, l) = axis(y, height, h);
+            let weights = [(256 - k) * (256 - l), k * (256 - l), (256 - k) * l, k * l];
+            let indices = [d * width + a, d * width + b, e * width + a, e * width + b];
+            for c in 0..4 {
+                let sum = (0..4)
+                    .map(|i| integer(words[indices[i] * 4 + c]) * weights[i] as i64)
+                    .sum();
+                out[(y * w + x) * 4 + c] = round(sum);
+            }
+        }
+    }
+    Ok((w, h, out))
+}

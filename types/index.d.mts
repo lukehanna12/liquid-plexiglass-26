@@ -323,3 +323,6 @@ export function nativeControlOptics(profile:NativeControlStyle|"menu"|"slider-th
 export function nativeControlMatrix(profile:NativeControlStyle|"menu"|"slider-thumb"|"toggle-thumb"|"glass-segmented"|"glass-toggle",scheme:Scheme,index:number):Readonly<{matrix:readonly number[];backdropAware:boolean|null;clampLimit:number|null}>;
 export function nativeControlForegroundQuery(layout:NativeControlLayout,layer:"text"|"overlay"|"tint",operands:VibrantOperands):VibrantQuery|null;
 export function renderNativeControlFrame(layout:NativeControlLayout,scene:ContinuousScene|null,viewport:Viewport,options?:BackendOptions&{source?:{source:AirMipSource;sourceRect:Rect;edr?:number}|null;bindings?:Readonly<Record<string,{uniforms:AirUniforms;bleed?:AirBleed|null;foreground?:AirForegroundUniforms;sourceRect?:Rect}>>}):Promise<Float32Array>;
+
+/** Finite public Metal blit model; not private Glass blur selection. */
+export function nativePublicBlitHalfDownsample(words:ArrayLike<number>,width:number,height:number):{width:number;height:number;words:Uint16Array};
