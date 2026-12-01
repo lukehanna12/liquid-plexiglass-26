@@ -197,11 +197,20 @@ fn rect_ok(r: Rect) -> bool {
         && (r[0] + r[2]).is_finite()
         && (r[1] + r[3]).is_finite()
 }
+// The native slider compares distances to actual binary64 tick words.
 fn snap(x: f64, n: usize) -> f64 {
+    let v = clamp(x);
     if n == 0 {
-        clamp(x)
+        return v;
+    }
+    let step = 1. / n as f64;
+    let i = ((v / step).floor() as usize).min(n);
+    let lo = i as f64 * step;
+    let hi = (i + 1).min(n) as f64 * step;
+    if (hi - v).abs() < (v - lo).abs() {
+        hi
     } else {
-        (clamp(x) * n as f64).round() / n as f64
+        lo
     }
 }
 fn knots(m: Motion) -> &'static [[f64; 2]] {

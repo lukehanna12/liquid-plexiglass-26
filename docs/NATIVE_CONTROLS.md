@@ -217,3 +217,22 @@ track rectangle. Both portable switch kinds independently replay all
 is restricted to normal-size Solarium NSSwitch controls, not general
 direct-touch input, system haptics, or arbitrary native sizes. The
 resolution-independent geometry policy is unchanged.
+
+
+## Native slider tick arithmetic
+
+The normalized slider step contract now follows AppKit's actual binary64
+tick values: `steps` denotes the number of intervals, so the corresponding
+native tick-mark count is `steps + 1`. The tick word is the index
+multiplied by the reciprocal interval count, rather than index division.
+The closest tick is chosen by comparing the two neighboring represented
+distances, with an exact tie selecting the lower tick. This differs from
+rounding the normalized value times the interval count, especially near
+midpoints and non-power-of-two counts. Both backends reproduce 28,350
+native closest-tick and programmatic set-value observations across tick
+counts 2 through 64 and both layout directions, including the binary64
+predecessor and successor of each nominal midpoint. The same snapping
+operator is used in slider pointer, keyboard and programmatic updates;
+general event dispatch, non-normalized ranges, tick drawing and counts
+outside the captured range remain portable policies. Zero intervals
+retains the continuous control contract.

@@ -72,7 +72,14 @@ function switchMotion(s,t){
 const thumbActive=s=>(s.kind==="slider"&&s.tracking&&s.pressed)||(isToggle(s.kind)&&s.tracking);
 const thumbProgress=(s,time)=>{if(s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart,v=controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+.02));return [v,v];}const target=Number(thumbActive(s)),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(thumbActive(s)||!s.thumbSpring?toggleGrow:togglePosition):(thumbActive(s)?thumbPressShape:thumbShape),time-s.thumbStart,isToggle(s.kind));return s.thumbFrom.map(v=>v+(target-v)*w);};
 const thumbMaterial=(s,time)=>{if(s.thumbCarry!==null&&!s.reduceMotion){const t=time-s.thumbStart;return clamp(controlCurve(toggleGrow,s.thumbCarry+t)*(1-controlCurve(toggleGrow,t+1/60+.01)));}const active=thumbActive(s),target=Number(active),w=s.reduceMotion?1:controlCurve(isToggle(s.kind)?(active||!s.thumbSpring?toggleGrow:togglePosition):(active?thumbLift:thumbUnlift),time-s.thumbStart+(isToggle(s.kind)&&!active?1/60:0));return clamp(s.thumbMaterialFrom+(target-s.thumbMaterialFrom)*w);};
+// Native NSSlider tick marks are reciprocal-spaced Float64 values. Compare
+// actual adjacent distances; exact equal distances select the lower tick.
 const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
+function snapSlider(x,n){
+ const v=clamp(x);if(n===0)return v;
+ const step=1/n,i=Math.min(n,Math.floor(v/step)),lo=i*step,hi=Math.min(n,i+1)*step;
+ return Math.abs(hi-v)<Math.abs(v-lo)?hi:lo;
+}
 function checkState(s){
  if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!(isToggle(s.kind)?Number.isFinite(s.from)&&s.from>=-.1&&s.from<=1.1:unit(s.from))||!unit(s.target)||s.continuous&&!isToggle(s.kind)||s.switchInitial!==null&&(!isToggle(s.kind)||!s.tracking||![0,1].includes(s.switchInitial))||s.motionVelocity!==null&&(!isToggle(s.kind)||!Number.isFinite(s.motionVelocity))||s.thumbCarry!==null&&(!isToggle(s.kind)||!Number.isFinite(s.thumbCarry)||s.thumbCarry<0||s.thumbCarry>=toggleGrow.at(-1)[0]||thumbActive(s)||s.thumbSpring)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||(s.dragPosition!==null&&!unit(s.dragPosition))||!unit(s.thumbMaterialFrom)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(v=>isToggle(s.kind)?v>=-.1&&v<=1.1:unit(v))||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","toggleSet","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging","thumbSpring","continuous"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
  if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion==="toggleSet"&&!isToggle(s.kind)||isToggle(s.kind)&&s.value!==0&&s.value!==1||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
@@ -81,7 +88,7 @@ function checkState(s){
 export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=undefined,steps=0,enabled=true,reduceMotion=false,rtl=false,continuous=false,disabledItems=[],time=0}={}){
  value=value??(isToggle(kind)?0:.25);if(isToggle(kind)){if(!unit(value))throw RangeError("Invalid toggle value");value=Number(value>=.5);}
  const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,continuous,switchInitial:null,disabledItems:[...disabledItems],time,start:time,motionVelocity:null,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,dragPosition:null,thumbFrom:[0,0],thumbMaterialFrom:0,thumbSpring:false,thumbCarry:null,thumbStart:time,activate:false,changed:false};
- checkState(s);s.value=s.from=s.target=snap(value,steps);return freeze(s);
+ checkState(s);s.value=s.from=s.target=kind==="slider"?snapSlider(value,steps):snap(value,steps);return freeze(s);
 }
 export function nativeControlPose(s,time=s.time){
  checkState(s);if(!Number.isFinite(time)||time<s.time)throw RangeError("Control clock must be monotonic");
@@ -110,7 +117,7 @@ export function advanceNativeControl(previous,event,time,options={}){
  const open=()=>{n.phase="open";n.motion="none";n.highlight=null;stop();};
  const close=(choose=false)=>{stop();n.phase=n.reduceMotion?"idle":"closing";n.motion=n.reduceMotion?"none":choose?"menuChoose":"menuCancel";n.start=time;if(!choose||n.reduceMotion)n.highlight=null;};
  const setSelected=i=>{if(allowed(i)){n.changed=n.selected!==i;n.selected=i;}};
- const setValue=(v,animate)=>{if(!Number.isFinite(v))throw RangeError("Invalid slider value");v=snap(v,n.steps);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=animate&&!n.reduceMotion&&p.value!==v?"sliderTap":"none";};
+ const setValue=(v,animate)=>{if(!Number.isFinite(v))throw RangeError("Invalid slider value");v=snapSlider(v,n.steps);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=animate&&!n.reduceMotion&&p.value!==v?"sliderTap":"none";};
  const retargetToggle=v=>{const carry=n.motion==="toggleSet"&&n.target!==v&&!n.reduceMotion&&(n.motionVelocity!==null||time-n.start>.05);const velocity=carry?switchMotion(n,time)[1]:null;n.from=p.value;n.target=v;n.start=time;n.motionVelocity=velocity;n.motion=!n.reduceMotion&&(p.value!==v||velocity!==null)?"toggleSet":"none";};
  const setToggle=(v)=>{if(!unit(v))throw RangeError("Invalid toggle value");v=Number(v>=.5);n.changed=n.value!==v;n.value=v;if(!(n.target===v&&n.motion==="toggleSet"))retargetToggle(v);n.dragPosition=null;};
  const moveIndex=dir=>{let i=n.kind==="dropdown"?(n.highlight??(dir>0?-1:n.count)):n.selected;for(let j=0;j<n.count;j++){i+=dir;if(!integer(i,n.count))break;if(allowed(i)){if(n.kind==="dropdown")n.highlight=i;else setSelected(i);break;}}};
