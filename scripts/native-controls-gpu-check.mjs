@@ -9,7 +9,7 @@ try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async()=>{
-  const {nativeControlState:state,advanceNativeControl:advance,nativeControlLayout:layout,renderNativeControlFrame}=await import("/web/index.mjs");
+  const {nativeControlState:state,advanceNativeControl:advance,nativeControlLayout:layout,nativeControlHitTest:hit,renderNativeControlFrame}=await import("/web/index.mjs");
   const {createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
   const {makeSource}=await import("/demo/air-fixtures.mjs");
   const source={source:makeSource(),sourceRect:[-16,-16,320,160]},g=await createControlSolidEvaluator(),adapter=g.adapter;g.dispose();
@@ -37,6 +37,15 @@ try{
    const l=layout(s,{rect:[0,0,94,24],menuWidth:count===1?94:190}),v={width:12,height:10,origin:[6.125,33.125],samples:1};
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"menu-size",scheme,count,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
+  }
+  for(const scheme of ["dark","light"]){
+   const opts={rect:[0,0,240,16]};let s=state("slider",{scheme});s=advance(s,"down",0,hit(layout(s,opts),[69,8]));
+   for(const [time,release] of [[.12,false],[.30,true]]){
+    if(release)s=advance(s,"up",.24);
+    const l=layout(s,{...opts,time}),t=l.regions.thumb,v={width:8,height:8,origin:[t[0]-3.125,t[1]+t[3]-4.125],samples:2};
+    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"slider-thumb-press",scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
+   }
   }
   return {adapter,frames,channels,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
  });

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdir,writeFile} from "node:fs/promises";
-import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlTiming as timing,renderNativeControlFrame} from "../web/index.mjs";
+import {AirMipSource,nativeControlState as state,advanceNativeControl as advance,nativeControlLayout as layout,nativeControlHitTest as hit,nativeControlTiming as timing,renderNativeControlFrame} from "../web/index.mjs";
 const expected=[],source={source:new AirMipSource([{width:1,height:1,values:[.3,.4,.5,1]}]),sourceRect:[-16,-16,320,160]};
 for(const m of ["sliderTap","menuCancel","menuChoose"])for(const t of [0,.015,.047,.095,.145,.21,.26,.35,.4])expected.push(["T",timing(m,t)]);
 for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown"])for(let i=0;i<3;i++){
@@ -13,6 +13,14 @@ for(const scheme of ["dark","light"])for(const kind of ["button","segmented","sl
  const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
  const origins=[[2.125,5.125],[42.125,48.125]];if(l.regions.thumb){const t=l.regions.thumb;origins.push([t[0]+5.125,5.125],[t[0]-3.125,16.125]);}if(kind==="dropdown")origins.push([42.125,62.125]);
  for(const origin of origins)expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
+}
+for(const scheme of ["dark","light"]){
+ const opts={rect:[0,0,240,16]};let s=state("slider",{scheme});s=advance(s,"down",0,hit(layout(s,opts),[69,8]));
+ for(const [time,release] of [[.03,false],[.12,false],[.24,false],[.30,true]]){
+  if(release)s=advance(s,"up",.24);
+  const l=layout(s,{...opts,time}),t=l.regions.thumb;
+  for(const origin of [[t[0]+2.125,t[1]+2.125],[t[0]-3.125,t[1]+t[3]+.125]])expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
+ }
 }
 const run=spawnSync("cargo",["test","--quiet","--test","native_controls","parity_cases","--","--nocapture"],{encoding:"utf8",maxBuffer:8*1024*1024});
 assert.equal(run.status,0,run.stderr);const got=run.stdout.split("\n").filter(l=>l.startsWith("CONTROL_CASE ")).map(l=>l.slice(13).split(" "));

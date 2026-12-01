@@ -88,6 +88,7 @@ pub struct Input {
     pub inside: bool,
     pub index: Option<usize>,
     pub position: Option<f64>,
+    pub travel: Option<f64>,
     pub thumb: bool,
     pub value: Option<f64>,
 }
@@ -97,6 +98,7 @@ impl Default for Input {
             inside: true,
             index: None,
             position: None,
+            travel: None,
             thumb: false,
             value: None,
         }
@@ -127,6 +129,9 @@ pub struct State {
     pub pressed: bool,
     pub dragging: bool,
     pub drag_offset: f64,
+    pub drag_travel: Option<f64>,
+    pub thumb_from: Vec2,
+    pub thumb_start: f64,
     pub activate: bool,
     pub changed: bool,
 }
@@ -139,6 +144,7 @@ pub struct Pose {
     pub selected: usize,
     pub highlight: Option<usize>,
     pub focused: bool,
+    pub thumb_progress: Vec2,
 }
 fn clamp(x: f64) -> f64 {
     x.clamp(0., 1.)
@@ -169,10 +175,12 @@ fn knots(m: Motion) -> &'static [[f64; 2]] {
     }
 }
 pub fn timing(m: Motion, t: f64) -> Result<f64> {
+    curve(knots(m), t)
+}
+fn curve(a: &[[f64; 2]], t: f64) -> Result<f64> {
     if !t.is_finite() || t < 0. {
         return Err(Error("invalid control timing"));
     }
-    let a = knots(m);
     if t >= a.last().unwrap()[0] {
         return Ok(a.last().unwrap()[1]);
     }
@@ -201,7 +209,60 @@ pub fn timing(m: Motion, t: f64) -> Result<f64> {
             + (x * x * x - x * x) * h * slope(i + 1),
     ))
 }
+// Owned AppKit NSSliderCell nominal run-loop geometry knots, not a recovered spring.
+// Shape-preserving interpolation and interrupted transition blending are host policies.
+const THUMB_X: &[[f64; 2]] = &[
+    [0., 0.],
+    [0.01, 0.],
+    [0.03, 0.1],
+    [0.06, 0.4],
+    [0.12, 0.9],
+    [0.24, 1.],
+];
+const THUMB_Y: &[[f64; 2]] = &[
+    [0., 0.],
+    [0.01, 0.],
+    [0.03, 0.],
+    [0.06, 0.375],
+    [0.12, 0.875],
+    [0.24, 1.],
+];
 impl State {
+    fn thumb_active(&self) -> bool {
+        self.kind == Kind::Slider && self.tracking && self.dragging
+    }
+    fn thumb_progress(&self, t: f64) -> Result<Vec2> {
+        let target = if self.thumb_active() { 1. } else { 0. };
+        let a = if self.reduce_motion {
+            1.
+        } else {
+            curve(THUMB_X, t - self.thumb_start)?
+        };
+        let b = if self.reduce_motion {
+            1.
+        } else {
+            curve(THUMB_Y, t - self.thumb_start)?
+        };
+        Ok([
+            self.thumb_from[0] + (target - self.thumb_from[0]) * a,
+            self.thumb_from[1] + (target - self.thumb_from[1]) * b,
+        ])
+    }
+    fn finish_transition(&self, mut n: Self, p: Pose, t: f64) -> Result<Self> {
+        if self.thumb_active() != n.thumb_active() {
+            n.thumb_from = p.thumb_progress;
+            n.thumb_start = t;
+        }
+        n.validate()?;
+        Ok(n)
+    }
+    fn drag_value(&self, v: f64, travel: Option<f64>) -> f64 {
+        v + match (self.drag_travel, travel) {
+            (Some(a), Some(b)) if b > 0. => self.drag_offset * a / b,
+            _ => self.drag_offset,
+        }
+    }
+
     pub fn new(kind: Kind) -> Self {
         Self {
             kind,
@@ -227,6 +288,9 @@ impl State {
             pressed: false,
             dragging: false,
             drag_offset: 0.,
+            drag_travel: None,
+            thumb_from: [0.; 2],
+            thumb_start: 0.,
             activate: false,
             changed: false,
         }
@@ -245,7 +309,11 @@ impl State {
             || self.start < 0.
             || self.start > self.time
             || !self.drag_offset.is_finite()
-            || self.drag_offset.abs() > 1.
+            || self.drag_travel.is_some_and(|x| !x.is_finite() || x <= 0.)
+            || !self.thumb_from.into_iter().all(unit)
+            || !self.thumb_start.is_finite()
+            || self.thumb_start < 0.
+            || self.thumb_start > self.time
             || self.pressed && !self.tracking
             || self
                 .disabled_items
@@ -296,6 +364,7 @@ impl State {
             selected: self.selected,
             highlight: self.highlight,
             focused: self.focused,
+            thumb_progress: self.thumb_progress(t)?,
         })
     }
     fn allowed(&self, i: Option<usize>) -> bool {
@@ -306,6 +375,7 @@ impl State {
         self.pressed = false;
         self.dragging = false;
         self.drag_offset = 0.;
+        self.drag_travel = None;
         if self.phase == Phase::Tracking {
             self.phase = Phase::Idle;
         }
@@ -399,6 +469,7 @@ impl State {
         let p = self.pose(t)?;
         if input.index.is_some_and(|i| i >= self.count)
             || input.position.is_some_and(|x| !x.is_finite())
+            || input.travel.is_some_and(|x| !x.is_finite() || x < 0.)
         {
             return Err(Error("invalid control event operands"));
         }
@@ -429,7 +500,7 @@ impl State {
                         n.highlight = None;
                     }
                 }
-                return Ok(n);
+                return self.finish_transition(n, p, t);
             }
             Event::Focus(v) => {
                 n.focused = v;
@@ -439,9 +510,9 @@ impl State {
                         n.close(false);
                     }
                 }
-                return Ok(n);
+                return self.finish_transition(n, p, t);
             }
-            Event::Tick => return Ok(n),
+            Event::Tick => return self.finish_transition(n, p, t),
             Event::Set => {
                 match n.kind {
                     Kind::Slider => n.set_value(
@@ -457,12 +528,12 @@ impl State {
                     }
                     _ => return Err(Error("button has no set value")),
                 };
-                return Ok(n);
+                return self.finish_transition(n, p, t);
             }
             _ => {}
         }
         if !n.enabled {
-            return Ok(n);
+            return self.finish_transition(n, p, t);
         }
         if event == Event::Cancel {
             n.stop();
@@ -472,7 +543,7 @@ impl State {
             if n.phase != Phase::Closing {
                 n.highlight = None;
             }
-            return Ok(n);
+            return self.finish_transition(n, p, t);
         }
         if let Event::Key(key) = event {
             match n.kind {
@@ -537,7 +608,7 @@ impl State {
                     }
                 }
             }
-            return Ok(n);
+            return self.finish_transition(n, p, t);
         }
         match n.kind {
             Kind::Dropdown => {
@@ -614,19 +685,24 @@ impl State {
                     n.pressed = true;
                     n.phase = Phase::Tracking;
                     n.dragging = input.thumb;
-                    n.drag_offset = if input.thumb { p.value - clamp(v) } else { 0. };
+                    n.drag_offset = if input.thumb { p.value - v } else { 0. };
+                    n.drag_travel = input.travel.filter(|x| input.thumb && *x > 0.);
                     if !input.thumb {
                         n.set_value(v, p.value, true)?;
                     }
                 }
                 Event::Move if n.tracking && input.position.is_some() => {
                     n.dragging = true;
-                    n.set_value(input.position.unwrap() + n.drag_offset, p.value, false)?;
+                    n.set_value(
+                        n.drag_value(input.position.unwrap(), input.travel),
+                        p.value,
+                        false,
+                    )?;
                 }
                 Event::Up if n.tracking => {
                     if n.dragging {
                         if let Some(v) = input.position {
-                            n.set_value(v + n.drag_offset, p.value, false)?;
+                            n.set_value(n.drag_value(v, input.travel), p.value, false)?;
                         }
                     }
                     n.stop();
@@ -634,8 +710,7 @@ impl State {
                 _ => {}
             },
         }
-        n.validate()?;
-        Ok(n)
+        self.finish_transition(n, p, t)
     }
 }
 pub const DEFAULT_ACCENT: Color = [0., 0.4784314036369324, 1., 1.];
@@ -780,7 +855,10 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         }
         Kind::Slider => {
             let k = h / 16.;
-            let tw = w.min(20. * k);
+            let tw = w.min((20. + 5. * p.thumb_progress[0]) * k);
+            let th = (16. + 4. * p.thumb_progress[1]) * k;
+            let tk = th / 16.;
+            let ty = y + (h - th) / 2.;
             let v = if s.rtl { 1. - p.value } else { p.value };
             let cx = x + tw / 2. + (w - tw) * v;
             let track = [x, y + 5. * k, w, 6. * k];
@@ -789,7 +867,7 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
             } else {
                 [x, y + 5. * k, cx - x, 6. * k]
             };
-            let thumb = [cx - tw / 2., y, tw, h];
+            let thumb = [cx - tw / 2., ty, tw, th];
             l.track = Some(track);
             l.thumb = Some(thumb);
             q("track", track, 3. * k, n(oa), 1.)?;
@@ -819,14 +897,14 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                     } else {
                         "thumb-shadow-tight"
                     },
-                    [cx - tw / 2., y + dy * k, tw, h],
-                    8. * k,
+                    [cx - tw / 2., ty + dy * tk, tw, th],
+                    th / 2.,
                     [0., 0., 0., alpha],
                     z,
                 )?;
             }
             let body = if dark { 0.9531050324440002 } else { 1. };
-            q("thumb", thumb, 8. * k, [body, body, body, 1.], z)?;
+            q("thumb", thumb, th / 2., [body, body, body, 1.], z)?;
         }
         Kind::Button => {
             l.glass = Some(OpticalLayer {
@@ -892,7 +970,7 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
         let v = if l.rect[2] == b[2] {
             0.5
         } else {
-            clamp((p[0] - l.rect[0] - b[2] / 2.) / (l.rect[2] - b[2]))
+            (p[0] - l.rect[0] - b[2] / 2.) / (l.rect[2] - b[2])
         };
         if l.rtl {
             1. - v
@@ -900,11 +978,15 @@ pub fn hit_test(l: &ControlLayout, p: Vec2) -> Result<Input> {
             v
         }
     });
+    if position.is_some_and(|v| !v.is_finite()) {
+        return Err(Error("invalid slider travel"));
+    }
     Ok(Input {
         inside: hit(l.rect) || l.popup.is_some_and(hit),
         index: l.items.iter().position(|&b| hit(b)),
         thumb: l.thumb.is_some_and(hit),
         position,
+        travel: l.thumb.map(|b| l.rect[2] - b[2]),
         value: None,
     })
 }

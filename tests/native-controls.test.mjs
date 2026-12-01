@@ -73,7 +73,7 @@ test("evidence and implementation receipt is source-bound",async()=>{
  for(const [name,hash] of Object.entries(manifest.sourceOverlay)){const b=await readFile(new URL(name,root));assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),hash,name);}
  const fit=JSON.parse(await readFile(new URL("timing-fit.json",base)));
  for(const k of ["sliderTap","menuCancel","menuChoose"]){assert.ok(fit[k].samples>=20);assert.ok(fit[k].rmse<.025);assert.ok(fit[k].maxAbsoluteError<.08);}
- const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,32);assert.ok(gpu.maxAbsoluteError<2e-4);
+ const gpu=JSON.parse(await readFile(new URL("apple-m2.json",base)));assert.equal(gpu.adapter.vendor,"apple");assert.equal(gpu.adapter.isFallbackAdapter,false);assert.equal(gpu.frames,36);assert.ok(gpu.maxAbsoluteError<2e-4);
 });
 
 test("Oracle menu evidence and eight independent same-input shader joins",async()=>{
@@ -133,4 +133,34 @@ test("selected menu row and thumb shadow remain independent of requested resolut
   const b=await renderNativeControlFrame(l,null,{width:1,height:1,origin:[x-.5e-6,y-.5e-6],magnification:1e6,samples:1},{backend:"auto",source});
   assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-6));assert.ok(a[3]>0);
  }
+});
+test("native slider cell tracks exact values, grab offsets and press/release dimensions",async()=>{
+ const base=new URL("../evidence/qualification/native-controls/",import.meta.url),opts={rect:[0,0,240,16]},near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,JSON.stringify({a,b}));
+ for(const [file,t] of [["appkit-cell.json",0],["appkit-cell-geometry.json",.48]]){
+  const runs=JSON.parse(await readFile(new URL(file,base)));assert.equal(runs.length,4);
+  for(const r of runs){
+   assert.ok(r.active&&r.key);assert.equal(r.observations.length,5);
+   const scheme=r.scheme.includes("Dark")?"dark":"light";let s=state("slider",{scheme});
+   s=advance(s,"down",0,hit(layout(s,opts),[r.observations[0].x,8]));
+   assert.equal(s.value,.25);
+   for(const o of r.geometry??[])if(o.stage==="down"){
+    const th=layout(s,{...opts,time:o.elapsed}).regions.thumb;
+    near(th[2],o.knob[2]);near(th[3],o.knob[3]);
+   }
+   for(const o of r.observations.slice(1)){
+    s=advance(s,"move",t,hit(layout(s,{...opts,time:t}),[o.x,8]));near(s.value,o.value);
+   }
+   s=advance(s,"up",t);near(s.value,r.final);
+   for(const o of r.geometry??[])if(o.stage==="up"){
+    const th=layout(s,{...opts,time:t+o.elapsed}).regions.thumb;
+    near(th[2],o.knob[2]);near(th[3],o.knob[3]);
+   }
+  }
+ }
+ let s=state("slider"),l=layout(s,opts);s=advance(s,"down",0,hit(l,[69,8]));
+ const before=pose(s,.09).thumbProgress;s=advance(s,"up",.09);assert.deepEqual(pose(s,.09).thumbProgress,before);
+ s=advance(s,"down",.14,hit(layout(s,{...opts,time:.14}),[65,8]));assert.ok(pose(s,.38).thumbProgress.every(v=>v===1));
+ let reduced=state("slider",{reduceMotion:true,rtl:true});reduced=advance(reduced,"down",0,hit(layout(reduced,opts),[175,8]));assert.deepEqual(pose(reduced,0).thumbProgress,[1,1]);
+ reduced=advance(reduced,"move",.1,hit(layout(reduced,{...opts,time:.1}),[-50,8]));assert.equal(reduced.value,1);
+ reduced=advance(reduced,"up",.1);assert.deepEqual(pose(reduced,.1).thumbProgress,[0,0]);
 });

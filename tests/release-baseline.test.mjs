@@ -48,8 +48,10 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(controls.size,(record.controlChanges??[]).length);
  const refinement=new Map((record.controlRefinementChanges??[]).map(r=>[r.path,r]));
  assert.equal(refinement.size,(record.controlRefinementChanges??[]).length);
+ const tracking=new Map((record.controlTrackingChanges??[]).map(r=>[r.path,r]));
+ assert.equal(tracking.size,(record.controlTrackingChanges??[]).length);
  const previous=async(path,current)=>{
-  for(const layer of [refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -189,6 +191,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of tracking.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of refinement.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of controls.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of windowActivation.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));

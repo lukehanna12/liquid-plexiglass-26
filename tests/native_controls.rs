@@ -212,6 +212,41 @@ fn parity_cases() {
             }
         }
     }
+    for scheme in [Scheme::Dark, Scheme::Light] {
+        let opts = LayoutOptions::new([0., 0., 240., 16.]);
+        let mut s = State::new(Kind::Slider);
+        s.scheme = scheme;
+        let input = hit_test(&layout(&s, 0., opts).unwrap(), [69., 8.]).unwrap();
+        s = s.advance(Event::Down, 0., input).unwrap();
+        for (time, release) in [(0.03, false), (0.12, false), (0.24, false), (0.30, true)] {
+            if release {
+                s = s.advance(Event::Up, 0.24, Input::default()).unwrap();
+            }
+            let l = layout(&s, time, opts).unwrap();
+            let t = l.thumb.unwrap();
+            for origin in [
+                [t[0] + 2.125, t[1] + 2.125],
+                [t[0] - 3.125, t[1] + t[3] + 0.125],
+            ] {
+                let v = Viewport {
+                    width: 4,
+                    height: 3,
+                    origin,
+                    density: 1.,
+                    magnification: 1.,
+                    samples: 2,
+                };
+                let f = render_frame(&l, &src, sr, &v, None).unwrap();
+                print!("CONTROL_CASE F");
+                for c in f {
+                    for a in c {
+                        print!(" {a}");
+                    }
+                }
+                println!();
+            }
+        }
+    }
 }
 
 #[test]
@@ -231,5 +266,44 @@ fn native_menu_replay_active_words() {
             .map(|i| u8::from_str_radix(&a[3][i..i + 2], 16).unwrap())
             .collect();
         assert_eq!(&raw[64..], &observed[64..], "{}", a[0]);
+    }
+}
+
+#[test]
+fn native_slider_tracking_and_geometry() {
+    let opts = LayoutOptions::new([0., 0., 240., 16.]);
+    let data = include_str!("../evidence/qualification/native-controls/slider-tracking-words.txt");
+    for line in data.lines() {
+        let a: Vec<_> = line.split_whitespace().collect();
+        let mut s = State::new(Kind::Slider);
+        s.scheme = if a[1] == "dark" {
+            Scheme::Dark
+        } else {
+            Scheme::Light
+        };
+        let offset: f64 = a[2].parse().unwrap();
+        let first = hit_test(&layout(&s, 0., opts).unwrap(), [65. + offset, 8.]).unwrap();
+        s = s.advance(Event::Down, 0., first).unwrap();
+        if a[0] == "drag" {
+            let t = if a[3] == "1" { 0.48 } else { 0. };
+            for pair in a[6..].chunks_exact(2) {
+                let x = pair[0].parse().unwrap();
+                let value: f64 = pair[1].parse().unwrap();
+                let input = hit_test(&layout(&s, t, opts).unwrap(), [x, 8.]).unwrap();
+                s = s.advance(Event::Move, t, input).unwrap();
+                assert!((s.value - value).abs() < 1e-12, "{line}: {}", s.value);
+            }
+        } else {
+            let mut t: f64 = a[4].parse().unwrap();
+            if a[3] == "up" {
+                s = s.advance(Event::Up, 0.48, Input::default()).unwrap();
+                t += 0.48;
+            }
+            let thumb = layout(&s, t, opts).unwrap().thumb.unwrap();
+            for i in 0..2 {
+                let expected: f64 = a[5 + i].parse().unwrap();
+                assert!((thumb[2 + i] - expected).abs() < 1e-10, "{line}: {thumb:?}");
+            }
+        }
     }
 }

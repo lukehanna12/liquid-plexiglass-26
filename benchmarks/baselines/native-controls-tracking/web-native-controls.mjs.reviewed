@@ -1,0 +1,352 @@
+// Native graph controls and empirical timing, not the private platform event dispatcher.
+import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
+import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,field,WebGPUUnavailableError} from "./index.mjs";
+import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
+import {shellSourceFromScene} from "./shell-native-material.mjs";
+import {AirMipSource} from "./air-mip-source.mjs";
+import {vibrantColorMatrix} from "./native-appearance.mjs";
+import {nativeAffineMatrix} from "./native-affine.mjs";
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
+import {observedBlurWord} from "./public-scalars.mjs";
+import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
+import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
+import {BUTTON_CAPTURES,BUTTON_MATRICES,MENU_REPLAY_TEMPLATES} from "./control-captures.mjs";
+
+const clamp=x=>Math.max(0,Math.min(1,x)),unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+const vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
+const rect=r=>vec(r,4)&&r[2]>0&&r[3]>0&&Number.isFinite(r[0]+r[2])&&Number.isFinite(r[1]+r[3]);
+const integer=(x,n)=>Number.isSafeInteger(x)&&x>=0&&x<n;
+const freeze=x=>{if(x&&typeof x==="object"&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+const kinds=["button","segmented","slider","dropdown"],styles=["regular","clear","prominent"];
+const events=["down","move","up","cancel","open","choose","dismiss","key","set","enable","focus","tick"];
+const keys=["left","right","up","down","home","end","enter","space","escape"];
+const accentDefault=Object.freeze([0,0.4784314036369324,1,1]);
+const overlayAlpha=0.09803921729326248,baseAlpha=0.0470588244497776;
+const neutral=(scheme,a)=>scheme==="dark"?[1,1,1,a]:[0,0,0,a];
+
+// Monotone cubic Hermite reconstruction of independently sampled timing knots.
+// Shape-preserving harmonic slopes, zero velocity at endpoints. Not a native spring law.
+export function nativeControlTiming(kind,elapsed){return controlCurve(CONTROL_EVIDENCE.curves[kind],elapsed);}
+function controlCurve(a,elapsed){
+ if(!a||!Number.isFinite(elapsed)||elapsed<0)throw RangeError("Invalid control timing");
+ if(elapsed>=a.at(-1)[0])return a.at(-1)[1];
+ const d=i=>(a[i+1][1]-a[i][1])/(a[i+1][0]-a[i][0]);
+ const slope=i=>{if(i===0||i===a.length-1)return 0;const x=d(i-1),y=d(i);return x*y<=0?0:2*x*y/(x+y);};
+ const i=a.findIndex((p,i)=>i<a.length-1&&elapsed<a[i+1][0]),[t,y]=a[i],[u,z]=a[i+1],h=u-t,x=(elapsed-t)/h;
+ return clamp((2*x*x*x-3*x*x+1)*y+(x*x*x-2*x*x+x)*h*slope(i)+(-2*x*x*x+3*x*x)*z+(x*x*x-x*x)*h*slope(i+1));
+}
+// Owned AppKit NSSliderCell tracking geometry, sampled at nominal run-loop times.
+// Independent axis interpolation and interruptible reversal are authored policies.
+const thumbGrow=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
+const thumbShrink=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
+const thumbActive=s=>s.kind==="slider"&&s.tracking&&s.dragging;
+const thumbProgress=(s,time)=>{const a=thumbActive(s),target=Number(a),curves=a?thumbGrow:thumbShrink;return s.thumbFrom.map((v,i)=>v+(target-v)*(s.reduceMotion?1:controlCurve(curves[i],time-s.thumbStart)));};
+const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
+function checkState(s){
+ if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(unit)||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
+ if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
+ return s;
+}
+export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=.25,steps=0,enabled=true,reduceMotion=false,rtl=false,disabledItems=[],time=0}={}){
+ const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,thumbFrom:[0,0],thumbStart:time,activate:false,changed:false};
+ checkState(s);s.value=s.from=s.target=snap(value,steps);return freeze(s);
+}
+export function nativeControlPose(s,time=s.time){
+ checkState(s);if(!Number.isFinite(time)||time<s.time)throw RangeError("Control clock must be monotonic");
+ let value=s.value,opacity=s.phase==="open"?1:0,visible=s.phase==="open";
+ if(s.motion==="sliderTap")value=s.from+(s.target-s.from)*(s.reduceMotion?1:nativeControlTiming("sliderTap",time-s.start));
+ if(s.phase==="closing"){opacity=s.reduceMotion?0:nativeControlTiming(s.motion,time-s.start);visible=opacity>0;}
+ return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused,thumbProgress:thumbProgress(s,time)});
+}
+// Host coordinates are logical, normalized slider positions and exact segment/item hit tests.
+// Native button and segment endpoint behavior is observed; keyboard/focus/cancel/RTL are host policies.
+export function advanceNativeControl(previous,event,time,options={}){
+ const s=checkState(previous),p=nativeControlPose(s,time);
+ if(!events.includes(event))throw RangeError("Unknown control event");
+ const {inside=true,index=null,position=null,travel=null,thumb=false,key=null,value=null,enabled=null,focused=null}=options;
+ if(typeof inside!=="boolean"||typeof thumb!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||travel!==null&&(!Number.isFinite(travel)||travel<0)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
+ let n={...s,time,activate:false,changed:false};
+ const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbStart=time;}checkState(n);return freeze(n);};
+ const dragValue=v=>v+(n.dragTravel!==null&&travel!==null&&travel>0?n.dragOffset*n.dragTravel/travel:n.dragOffset);
+ if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0]))n.motion="none";
+ if(n.phase==="closing"&&!p.visible){if(n.motion==="menuChoose"&&n.highlight!==null){n.changed=n.selected!==n.highlight;n.selected=n.highlight;n.activate=true;}n.phase="idle";n.motion="none";n.highlight=null;}
+ const allowed=i=>i!==null&&!n.disabledItems.includes(i);
+ const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;if(n.phase==="tracking")n.phase="idle";};
+ const open=()=>{n.phase="open";n.motion="none";n.highlight=null;stop();};
+ const close=(choose=false)=>{stop();n.phase=n.reduceMotion?"idle":"closing";n.motion=n.reduceMotion?"none":choose?"menuChoose":"menuCancel";n.start=time;if(!choose||n.reduceMotion)n.highlight=null;};
+ const setSelected=i=>{if(allowed(i)){n.changed=n.selected!==i;n.selected=i;}};
+ const setValue=(v,animate)=>{if(!Number.isFinite(v))throw RangeError("Invalid slider value");v=snap(v,n.steps);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=animate&&!n.reduceMotion&&p.value!==v?"sliderTap":"none";};
+ const moveIndex=dir=>{let i=n.kind==="dropdown"?(n.highlight??(dir>0?-1:n.count)):n.selected;for(let j=0;j<n.count;j++){i+=dir;if(!integer(i,n.count))break;if(allowed(i)){if(n.kind==="dropdown")n.highlight=i;else setSelected(i);break;}}};
+ if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){stop();if(n.kind==="dropdown"){n.phase="idle";n.motion="none";n.highlight=null;}}return finish();}
+ if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
+ if(event==="tick")return finish();
+ if(event==="set"){
+  if(n.kind==="slider")setValue(value,true);else if(n.kind==="segmented"||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
+  else throw RangeError("Button has no set value");
+  return finish();
+ }
+ if(!n.enabled)return finish();
+ if(event==="cancel"){stop();if(n.kind==="dropdown"&&n.phase==="open")close();if(n.phase!=="closing")n.highlight=null;return finish();}
+ if(event==="key"){
+  if(key===null)throw RangeError("Key required");
+  if(n.kind==="button"){if(key==="enter"||key==="space")n.activate=true;else if(key==="escape")stop();}
+  else if(n.kind==="slider"){const step=n.steps?1/n.steps:.01;if(key==="home")setValue(0,true);else if(key==="end")setValue(1,true);else if(["left","right","up","down"].includes(key))setValue(n.value+step*((key==="right"&&!n.rtl||key==="left"&&n.rtl||key==="up")?1:-1),true);}
+  else if(n.kind==="segmented"){if(key==="left"||key==="right")moveIndex((key==="right")!==n.rtl?1:-1);else if(key==="home"||key==="end"){const a=Array.from({length:n.count},(_,i)=>key==="home"?i:n.count-1-i).find(allowed);if(a!==undefined)setSelected(a);}}
+  else {if(key==="escape"){if(n.phase==="open")close();}else if(key==="enter"||key==="space"){if(n.phase!=="open")open();else if(allowed(n.highlight)){if(n.reduceMotion){setSelected(n.highlight);n.activate=true;}close(true);}}else if(key==="up"||key==="down"){if(n.phase!=="open")open();moveIndex(key==="down"?1:-1);}}
+  return finish();
+ }
+ if(n.kind==="dropdown"){
+  if(event==="open"||event==="down"&&inside&&n.phase!=="open"){open();}
+  else if(event==="dismiss"||event==="down"&&!inside){if(n.phase==="open")close();}
+  else if(event==="move"&&n.phase==="open")n.highlight=inside&&allowed(index)?index:null;
+  else if((event==="choose"||event==="up")&&n.phase==="open"&&inside&&allowed(index)){n.highlight=index;if(n.reduceMotion){setSelected(index);n.activate=true;}close(true);}
+  return finish();
+ }
+ if(n.kind==="button"){
+  if(event==="down"){n.tracking=inside;n.pressed=inside;n.phase=inside?"tracking":"idle";}
+  else if(event==="move")n.pressed=n.tracking&&inside;
+  else if(event==="up"){n.activate=n.tracking&&inside;stop();}
+ }else if(n.kind==="segmented"){
+  if(event==="down"){n.tracking=inside&&allowed(index);n.pressed=n.tracking;n.phase=n.tracking?"tracking":"idle";n.highlight=n.tracking?index:null;}
+  else if(event==="move"&&n.tracking){n.highlight=inside&&allowed(index)?index:null;n.pressed=n.highlight!==null;}
+  else if(event==="up"){if(n.tracking&&inside&&allowed(index))setSelected(index);stop();n.highlight=null;}
+ }else if(n.kind==="slider"){
+  if(event==="down"&&inside&&position!==null){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=thumb;n.dragOffset=thumb?p.value-position:0;n.dragTravel=thumb&&travel!==null&&travel>0?travel:null;if(!thumb)setValue(position,true);}
+  else if(event==="move"&&n.tracking&&position!==null){n.dragging=true;setValue(dragValue(position),false);}
+  else if(event==="up"&&n.tracking){if(n.dragging&&position!==null)setValue(dragValue(position),false);stop();}
+ }
+ return finish();
+}
+
+// Logical geometry; measured normal-size controls, equal-width reflow is explicit host layout.
+export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4}={}){
+ const p=nativeControlPose(s,time);
+ if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
+ const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
+ const background=()=>{q("base",r,6*k,neutral(scheme,baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,6*k,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
+ if(s.kind==="segmented"){
+  background();const sw=w/s.count;
+  for(let i=0;i<s.count;i++){const j=s.rtl?s.count-1-i:i;regions.items.push(f([j*sw,0,sw,h]));}
+  const insetRect=i=>{const b=regions.items[i],inset=(s.rtl?s.count-1-i:i)===0?0:Math.min(k,b[2]*.1);return [b[0]+inset,b[1],b[2]-inset,b[3]];};
+  const selection=insetRect(s.selected),z=s.enabled?1:.25;
+  for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,6*k,c,z);
+  if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,6*k,neutral(scheme,overlayAlpha));q("press-2",r,6*k,neutral(scheme,overlayAlpha));}
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
+ }else if(s.kind==="slider"){
+  // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
+  const k=h/16,tw=Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
+  regions.track=track;regions.thumb=[cx-tw/2,ty,tw,th];
+  q("track",track,3*k,neutral(scheme,overlayAlpha));
+  if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,3*k,c);else q("fill-disabled",fill,3*k,neutral(scheme,overlayAlpha),.25);}
+  // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
+  // Analytic Gaussian parameters are fitted to owned native cacheDisplay samples.
+  const dark=scheme==="dark",z=s.enabled?1:.5,body=dark?.9531050324440002:1;
+  const shadows=dark?[[6,3,.04451236540953556],[1,1,.06632307068543485]]:[[4,3,0],[2,1,.07773755939056767]];
+  for(const [i,[sigma,dy,alpha]] of shadows.entries()){
+   if(alpha===0)continue;
+   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[cx-tw/2,ty+dy*tk,tw,th],Math.min(th/2,tw/2),scheme,"solid",[0,0,0,alpha],z);
+   solid.push({...l,shadowSigma:sigma*tk});
+  }
+  q("thumb",regions.thumb,th/2,[body,body,body,1],z);
+ }else if(s.kind==="button"){
+  glass.push({id:"button",rect:r,radius:Math.min(6*k,w/2),profile:s.style,pressed:s.pressed,opacity:1});
+ }else{
+  background();if(p.visible){
+   const mw=Math.max(menuWidth,Math.min(w,menuWidth)),mh=rowHeight*s.count+10,px=s.rtl?x+w-mw:x,py=y+h+menuGap;
+   regions.popup=[px,py,mw,mh];glass.push({id:"popup",rect:regions.popup,radius:Math.min(12,mw/2,mh/2),profile:"menu",pressed:false,opacity:p.opacity});
+   for(let i=0;i<s.count;i++)regions.items.push([px+5,py+5+i*rowHeight,mw-10,rowHeight]);
+   if(s.highlight!==null){const b=regions.items[s.highlight];q("menu-highlight",b,7,scheme==="dark"?[.09020001450005832,.413474287014596,.9011678930430325,1]:[.03922000527381897,.5098000168800354,1,1],1);}
+  }
+ }
+ return freeze({kind:s.kind,scheme,rtl:s.rtl,rect:r.slice(),regions,solid,glass,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled):null,pose:p});
+}
+export function nativeControlHitTest(layout,point){
+ if(!vec(point,2))throw RangeError("Invalid point");
+ const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
+ const index=layout.regions.items.findIndex(hit),thumb=!!hit(layout.regions.thumb);
+ let position=null,travel=null;if(layout.kind==="slider"){const [x,,w]=layout.rect,tw=layout.regions.thumb[2];travel=w-tw;position=travel===0?.5:(point[0]-x-tw/2)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
+ return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup),index:index<0?null:index,thumb,position,travel});
+}
+
+function rows(m){
+ const {white,black,saturation,fill}=m,f=Math.fround,b=Math.min(1,white),a=nativeAffineMatrix(b,black,saturation).slice();
+ // Bounded extended-white projection uses the observed YCC luma contribution;
+ // arithmetic outside the original unit input constructor is not word-qualified.
+ const extra=f(f(white)-f(b)),luma=Array.from(new Float32Array(new Uint32Array([0x3e59b3d0,0x3f371759,0x3d93dd98]).buffer));
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)a[i*5+j]=f(a[i*5+j]+f(extra*luma[j]));
+ const scale=f(1-f(fill[3]));
+ return [0,1,2].flatMap(i=>[0,1,2,4].map(j=>decodeBinary16(binary16Bits(f(f(a[i*5+j]*scale)+(j===4?f(fill[i]):0))))));
+}
+function filterMatrix(q,k){const p="input"+k+"ColorMatrix",c=q[p+"FillColor"]?.components??[0,0,0,0];return {white:q[p+"White"],black:q[p+"Black"],saturation:q[p+"Saturation"],fill:[c[0]*c[3],c[1]*c[3],c[2]*c[3],c[3]]};}
+const half=x=>decodeBinary16(binary16Bits(Math.fround(x)));
+// Native menu CAFilter scalar families, constrained by six independent Oracle
+// cases plus two three-item controls. The clamp continuation outside witnesses
+// is a bounded extension; no unrestricted private parameter selector is claimed.
+export function menuFilterScalars(scheme,size){
+ if(!["light","dark"].includes(scheme)||!vec(size,2)||size.some(x=>x<4||x>16384))throw RangeError("Invalid logical menu size");
+ const d=Math.min(...size),dark=scheme==="dark",f=Math.fround;
+ const radius=Math.min(4,Math.max(4/3,(d+8)/42)),v=clamp((d-64)/96),z=clamp((d-48)/112),sdr=f(f(.24)*f(radius/4));
+ return freeze({d,radius,innerAmount:Math.max(-60,-.8*d),innerHeight:Math.min(20,.25*d),outerAmount:.2*d,outerHeight:.125*d,
+  shadowAmount:Math.min(75,.625*d),shadowHeight:.4*d,shadowBlurRadius:v>0?40:0,shadowOpacity:f((dark?.4:.5)-z*(dark?.15:.25)),shadowVibrancy:f(v),
+  sdrShadow:sdr,shadowBaseAlpha:f(sdr+(dark?0:f(.12))),bleedAmount:.35*d,bleedHeight:.35*d,bleedBlurRadius:v>0?.7*d:0,bleedOpacity:f(v*(dark?.8:.5)),
+  blurDistance:-d*.5,scale:.25,rowScale:.125,rowBlur:30,rowRadius:7,rowFillOpacity:.75});
+}
+// Exact active lanes at all eight retained same-input native replays. Prefix
+// and source-dependent displacement are intentionally not reconstructed.
+export function menuReplayBytes(scheme,size,selectedSurfaceScale=.25){
+ const q=menuFilterScalars(scheme,size),f=Math.fround;
+ if(!Number.isFinite(selectedSurfaceScale)||selectedSurfaceScale<=0||selectedSurfaceScale>1)throw RangeError("Invalid menu source scale");
+ const bytes=Uint8Array.from(MENU_REPLAY_TEMPLATES[scheme+"-3"].match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
+ const put=(i,x)=>d.setFloat32(i,x,true),halfPut=(i,x)=>d.setUint16(i,binary16Bits(f(x)),true);
+ const factor=f(f(selectedSurfaceScale)*f(1.6)),aux=(r,o)=>o===0?0:f(f(f(r)*.5)*factor);
+ put(16,q.innerAmount);put(20,1/q.innerHeight);put(24,q.outerAmount);put(28,1/q.outerHeight);
+ put(40,observedBlurWord(q.radius,1,selectedSurfaceScale));put(44,aux(q.bleedBlurRadius,q.bleedOpacity));
+ put(48,q.bleedAmount);put(52,1/q.bleedHeight);put(56,q.shadowAmount);put(60,1/q.shadowHeight);put(72,aux(q.shadowBlurRadius,q.shadowOpacity));
+ put(152,q.shadowVibrancy);put(156,q.shadowBaseAlpha);halfPut(168,q.blurDistance);halfPut(180,q.bleedOpacity);halfPut(190,q.shadowOpacity);
+ const shadow=nativeFaceMatrix({white:scheme==="dark"?.5:1,black:0,saturation:scheme==="dark"?1:1.8,premultipliedFill:[0,0,0,q.shadowBaseAlpha]}).nativeFaceBinding;
+ bytes.set(Uint8Array.from(shadow.match(/../g),v=>parseInt(v,16)),176);
+ return bytes;
+}
+export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null}={}){
+ if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
+ const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme],hex=BUTTON_CAPTURES[profile+"-"+scheme+"-"+pressed];
+ if(profile==="menu"){
+  const menuSize=size??p.size,bytes=menuReplayBytes(scheme,menuSize,selectedSurfaceScale??.25);
+  if(face!==null){
+   if(!vec(face.fill,4)||!face.fill.every(unit)||face.fill.slice(0,3).some(x=>x>face.fill[3])||!Number.isFinite(face.white)||face.white<0||face.white>1.2||!unit(face.black)||!Number.isFinite(face.saturation)||face.saturation<0||face.saturation>2)throw RangeError("Invalid resolved control face");
+   const f=rows(face);
+   const d=new DataView(bytes.buffer);f.forEach((x,i)=>d.setUint16(128+2*i,binary16Bits(Math.fround(x)),true));
+  }
+  const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
+  return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Menu scalar family and owned same-input native shader replays; explicit logical source remap, offscreen context and general-size extension",captured:false});
+ }
+
+ if(captured&&hex&&face===null&&selectedSurfaceScale===null){
+  const bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
+  if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
+  if(d.getUint16(190,true)===0&&!Number.isFinite(d.getFloat32(76,true)))d.setFloat32(76,0,true);
+  const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
+  return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Native owned button binding, host source extent remapped",captured:true});
+ }
+ // Explicit non-menu graph fallback projected into the existing continuous AIR ABI.
+ // Source scale, clamp gamma, auxiliary blur, shadow contribution and extended-white
+ // row transport are bounded host conventions until a native encoder join is obtained.
+ const q=p.filter,scale=selectedSurfaceScale??(profile==="clear"?.5:.25);
+ if(!Number.isFinite(scale)||scale<=0||scale>1)throw RangeError("Invalid control source scale");
+ const f=face??filterMatrix(q,"Face"),sh=filterMatrix(q,"Shadow");
+ if(!vec(f.fill,4)||!f.fill.every(unit)||f.fill.slice(0,3).some(x=>x>f.fill[3])||!Number.isFinite(f.white)||f.white<0||f.white>1.2||!unit(f.black)||!Number.isFinite(f.saturation)||f.saturation<0||f.saturation>2)throw RangeError("Invalid resolved control face");
+ const uniforms={displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]],innerAmount:Math.fround(q.inputInnerRefractionAmount),innerHeight:1/Math.fround(1/q.inputInnerRefractionHeight),outerAmount:Math.fround(q.inputOuterRefractionAmount),outerHeight:1/Math.fround(1/q.inputOuterRefractionHeight),outerStart:-1,outerEnd:-.5,blurWord:observedBlurWord(q.inputBlurRadius,1,scale),shadowAmount:q.inputShadowAmount,shadowHeight:q.inputShadowHeight,shadowOffset:[0,-8],shadowBlurWord:q.inputShadowBlurRadius*.2,shadowCoverageScale:1/q.inputShadowRadius||0,faceRows:rows(f),shadowRows:rows(sh),shadowFaceOpacity:q.inputShadowVibrancyContribution,shadowBaseAlpha:clamp(sh.fill[3]+q.inputSDRShadowOpacity),blurWeights:[1,.5,0,-.5],blurDistances:[q.inputBlurDistance0,-1,0,0],faceOpacity:1,shadowDistanceOffset:q.inputShadowDistanceOffset,shadowOpacity:half(q.inputShadowOpacity),outerOpacity:half(q.inputRefractionOpacity),holdingOpacity:1,holdingStart:-1,holdingEnd:-.5,holdingWhite:half(q.inputSDRHoldingToneWhite),clampLimit:half(q.inputClamp),preserveHue:false,complex:true,edr};
+ if(!Number.isFinite(uniforms.shadowCoverageScale))uniforms.shadowCoverageScale=0;
+ const bleed={rows:rows(filterMatrix(q,"Bleed")),amount:q.inputBleedAmount,height:q.inputBleedHeight||1,blurWord:q.inputBleedBlurRadius*.2,start:1,end:0,opacity:half(q.inputBleedOpacity),darken:q.inputBleedDarkenBlend?[1,0]:[-1,1]};
+ validateAirUniforms(uniforms);validateAirBleed(bleed);
+ return freeze({uniforms,bleed,sourceRect:sourceRect.slice(),scope:"Measured graph, projected unjoined optical operands; explicit resolved binding may replace this",captured:false});
+}
+export function nativeControlMatrix(profile,scheme,index){
+ const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme];if(!p||!integer(index,p.matrices.length))throw RangeError("Unknown control matrix");
+ const bytes=Uint8Array.from(p.matrices[index].inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);
+ return freeze({matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),backdropAware:p.matrices[index].inputBackdropAware,clampLimit:p.matrices[index].inputClamp});
+}
+// Foreground labels, glyphs and symbol masks are resolved by the host. Same
+// measured matrix can be evaluated by the CPU or existing WebGPU appearance evaluator.
+function matrixInput(x){if(!x)return null;const bytes=Uint8Array.from(x.inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);return {matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),clampLimit:x.inputClamp??0};}
+function buttonAppearance(style,scheme,pressed,enabled){const m=BUTTON_MATRICES[style+"-"+scheme+"-"+pressed],text=matrixInput(m.text);if(!enabled)text.matrix[18]=Math.fround(scheme==="dark"?.28:.3);return {text,overlay:matrixInput(m.overlay),tint:matrixInput(m.tint)};}
+export function nativeControlForegroundQuery(layout,layer,operands){
+ if(layout.kind!=="button"||!["text","overlay","tint"].includes(layer))throw RangeError("Unknown button foreground");
+ const m=layout.appearance[layer];
+ if(!m)return null;const q={...operands,sampled:[...operands.sampled],...(operands.destination?{destination:[...operands.destination]}:{}),kind:"vibrant",matrix:[...m.matrix],clampLimit:operands.clampLimit??m.clampLimit};
+ vibrantColorMatrix(q);return freeze(q);
+}
+
+const over=(d,c,opacity=1)=>{const a=c[3]*opacity;return d.map((v,i)=>c[i]*opacity+v*(1-a));};
+// Oracle row graph: normalized monochrome backdrop, soft-light tint, .75 fill.
+// Three-node Gaussian quadrature per axis, sigma=radius/2, and the standard
+// separable soft-light/luma equations are bounded host approximations.
+const rowNodes=[-15*Math.sqrt(3),0,15*Math.sqrt(3)],rowWeights=[1/6,2/3,1/6];
+function selectionColor(rgb,tint){
+ const l=clamp(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]),d=l<=.25?((16*l-12)*l+4)*l:Math.sqrt(l);
+ return [...tint.slice(0,3).map(t=>.75*t+.25*(t<=.5?l-(1-2*t)*l*(1-l):l+(2*t-1)*(d-l))),1];
+}
+async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu){
+ const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
+ let queries=[],tasks=[];
+ const flush=async()=>{
+  if(!queries.length)return;
+  const results=gpu?await gpu.evaluate(queries,b.uniforms,b.bleed):queries.map(p=>evaluateAirBackground(p,b.uniforms,(uv,lod)=>source.sample(uv,lod),b.bleed));
+  for(let i=0;i<results.length;i++){
+   const [row,weight]=tasks[i],p=queries[i],c=over(source.sample(p.uv,0),results[i].rgba);
+   for(let k=0;k<3;k++)row.rgb[k]+=weight*clamp(c[3]>0?c[k]/c[3]:0);
+  }
+  queries=[];tasks=[];
+ };
+ for(let i=0;i<n;i++){
+  const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;
+  const row={i,rgb:[0,0,0]};rows.push(row);
+  for(let a=0;a<3;a++)for(let c=0;c<3;c++){
+   const px=x+rowNodes[a],py=y+rowNodes[c],g=field(surface,px,py),sd=field(surface,px+offset[0],py+offset[1]).distance;
+   queries.push({uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1});
+   tasks.push([row,rowWeights[a]*rowWeights[c]]);if(queries.length===4096)await flush();
+  }
+  // Bound temporary memory independently of output dimensions.
+  if(rows.length===512){await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);rows.length=0;}
+ }
+ await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);
+}
+// Evaluate each layer at final logical subsamples. Source textures are immutable
+// input mips; no pre-rendered optical or animation raster is rescaled.
+export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={}}={}){
+ if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
+ for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
+ const v=validateViewport(viewport),n=v.width*v.height,count=v.samples*v.samples;
+ if(n*count*(layout.solid.length+layout.glass.length+1+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
+ const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
+ if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
+ const optical=layout.glass[0];if(optical&&(!rect(optical.rect)||!unit(optical.opacity)||!Number.isFinite(optical.radius)||optical.radius<0||optical.radius>Math.min(optical.rect[2],optical.rect[3])/2))throw RangeError("Invalid control optical layer");
+ const src=optical?(source??shellSourceFromScene(scene)):null;
+ if(optical&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
+ let gpu=null,appearance=null,rowGpu=null;
+ try{
+  const localScale=Math.max(v.width/v.rate,v.height/v.rate,...layout.solid.flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
+  const gpuPrecision=localScale*2**-23*16<=v.pixel/16;
+  if(backend==="gpu"&&!gpuPrecision)throw RangeError("Control GPU coordinate precision exhausted");
+  if(backend!=="cpu"&&gpuPrecision){
+   try{gpu=await createControlSolidEvaluator();}catch(e){if(backend==="gpu"||!(e instanceof WebGPUUnavailableError))throw e;}
+   if(optical?.profile!=="menu"&&(layout.appearance?.overlay||layout.appearance?.tint)&&gpu)appearance=await createNativeAppearanceEvaluator();
+  }
+  for(let sy=0;sy<v.samples;sy++)for(let sx=0;sx<v.samples;sx++){
+   const origin=[v.origin[0]+((sx+.5)/v.samples-.5)/v.rate,v.origin[1]+((sy+.5)/v.samples-.5)/v.rate],view={...v,origin,samples:1};
+   let plane=new Float32Array(n*4);
+   const point=i=>[origin[0]+(i%v.width+.5)/v.rate,origin[1]+(Math.floor(i/v.width)+.5)/v.rate];
+   // The dropdown trigger is below the popup; native popup highlight is above it.
+   const below=layout.solid.filter(l=>l.id!=="menu-highlight"),above=layout.solid.filter(l=>l.id==="menu-highlight");
+   const solids=async layers=>{
+    if(!layers.length)return;
+    if(gpu){plane=await gpu.evaluate(layers,plane,view);return;}
+    for(let i=0;i<n;i++){const [x,y]=point(i);let c=Array.from(plane.subarray(i*4,i*4+4));for(const l of layers)c=over(c,controlSolidSample(l,x,y));plane.set(c,i*4);}
+   };
+   await solids(below);
+   if(optical){
+    const b=bindings[optical.id]??nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1,size:optical.rect.slice(2)});
+    const surface=glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
+    const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
+    // Optical output is premultiplied. Group opacity is applied once.
+    const trigger=plane;plane=f.rgba;
+    for(const role of ["tint","overlay"]){if(!layout.appearance?.[role])continue;
+     const l=shellLayer("button-overlay",optical.rect,optical.radius,layout.scheme,"solid",[1,1,1,1]);
+     let qs=[],indices=[];
+     const flush=async()=>{if(!qs.length)return;const a=appearance?await appearance.evaluate(qs):qs.map(q=>({rgba:vibrantColorMatrix(q)}));a.forEach((r,j)=>plane.set(r.rgba,indices[j]*4));qs=[];indices=[];};
+     for(let i=0;i<n;i++){const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;const [rx,ry,rw,rh]=src.sourceRect,q=nativeControlForegroundQuery(layout,role,{sourceAlpha:1,sampled:src.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(plane.subarray(i*4,i*4+4))});qs.push(q);indices.push(i);if(qs.length===4096)await flush();}await flush();
+    }
+    if(optical.profile==="menu"&&above.length){
+     if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
+     for(const l of above)await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu);
+    }else await solids(above);
+    for(let i=0;i<n;i++)trigger.set(over(Array.from(trigger.subarray(i*4,i*4+4)),Array.from(plane.subarray(i*4,i*4+4)),optical.opacity),i*4);
+    plane=trigger;
+   }
+   for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;
+  }
+  return out;
+ }finally{rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}
+}
+import {createControlSolidEvaluator,controlSolidSample} from "./control-gpu.mjs";
+export {CONTROL_EVIDENCE};

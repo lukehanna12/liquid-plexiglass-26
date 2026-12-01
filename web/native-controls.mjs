@@ -26,8 +26,8 @@ const neutral=(scheme,a)=>scheme==="dark"?[1,1,1,a]:[0,0,0,a];
 
 // Monotone cubic Hermite reconstruction of independently sampled timing knots.
 // Shape-preserving harmonic slopes, zero velocity at endpoints. Not a native spring law.
-export function nativeControlTiming(kind,elapsed){
- const a=CONTROL_EVIDENCE.curves[kind];
+export function nativeControlTiming(kind,elapsed){return controlCurve(CONTROL_EVIDENCE.curves[kind],elapsed);}
+function controlCurve(a,elapsed){
  if(!a||!Number.isFinite(elapsed)||elapsed<0)throw RangeError("Invalid control timing");
  if(elapsed>=a.at(-1)[0])return a.at(-1)[1];
  const d=i=>(a[i+1][1]-a[i][1])/(a[i+1][0]-a[i][0]);
@@ -35,14 +35,20 @@ export function nativeControlTiming(kind,elapsed){
  const i=a.findIndex((p,i)=>i<a.length-1&&elapsed<a[i+1][0]),[t,y]=a[i],[u,z]=a[i+1],h=u-t,x=(elapsed-t)/h;
  return clamp((2*x*x*x-3*x*x+1)*y+(x*x*x-2*x*x+x)*h*slope(i)+(-2*x*x*x+3*x*x)*z+(x*x*x-x*x)*h*slope(i+1));
 }
+// Owned AppKit NSSliderCell tracking geometry, sampled at nominal run-loop times.
+// Independent axis interpolation and interruptible reversal are authored policies.
+const thumbGrow=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
+const thumbShrink=[[[0,0],[.01,0],[.03,.1],[.06,.4],[.12,.9],[.24,1]],[[0,0],[.01,0],[.03,0],[.06,.375],[.12,.875],[.24,1]]];
+const thumbActive=s=>s.kind==="slider"&&s.tracking&&s.dragging;
+const thumbProgress=(s,time)=>{const a=thumbActive(s),target=Number(a),curves=a?thumbGrow:thumbShrink;return s.thumbFrom.map((v,i)=>v+(target-v)*(s.reduceMotion?1:controlCurve(curves[i],time-s.thumbStart)));};
 const snap=(x,n)=>n===0?clamp(x):Math.round(clamp(x)*n)/n;
 function checkState(s){
- if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||Math.abs(s.dragOffset)>1||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
+ if(!s||!kinds.includes(s.kind)||!styles.includes(s.style)||!["light","dark"].includes(s.scheme)||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!integer(s.selected,s.count)||s.highlight!==null&&!integer(s.highlight,s.count)||!unit(s.value)||!unit(s.from)||!unit(s.target)||!Number.isSafeInteger(s.steps)||s.steps<0||s.steps>1000000||!Number.isFinite(s.time)||s.time<0||!Number.isFinite(s.start)||s.start<0||s.start>s.time||!Number.isFinite(s.dragOffset)||s.dragTravel!==null&&(!Number.isFinite(s.dragTravel)||s.dragTravel<=0)||!vec(s.thumbFrom,2)||!s.thumbFrom.every(unit)||!Number.isFinite(s.thumbStart)||s.thumbStart<0||s.thumbStart>s.time||!["idle","tracking","open","closing"].includes(s.phase)||!["none","sliderTap","menuCancel","menuChoose"].includes(s.motion)||!["enabled","tracking","pressed","focused","reduceMotion","rtl","dragging"].every(k=>typeof s[k]==="boolean")||s.pressed&&!s.tracking||!Array.isArray(s.disabledItems)||s.disabledItems.length>s.count||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count)))throw RangeError("Invalid native control state");
  if(s.motion==="sliderTap"&&s.kind!=="slider"||s.motion.startsWith("menu")&&(s.kind!=="dropdown"||s.phase!=="closing")||s.kind!=="dropdown"&&["open","closing"].includes(s.phase))throw RangeError("Invalid control phase");
  return s;
 }
 export function nativeControlState(kind,{scheme="dark",style="regular",count=3,selected=0,value=.25,steps=0,enabled=true,reduceMotion=false,rtl=false,disabledItems=[],time=0}={}){
- const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,activate:false,changed:false};
+ const s={kind,scheme,style,count,selected,highlight:null,value,from:value,target:value,steps,enabled,focused:false,reduceMotion,rtl,disabledItems:[...disabledItems],time,start:time,phase:"idle",motion:"none",tracking:false,pressed:false,dragging:false,dragOffset:0,dragTravel:null,thumbFrom:[0,0],thumbStart:time,activate:false,changed:false};
  checkState(s);s.value=s.from=s.target=snap(value,steps);return freeze(s);
 }
 export function nativeControlPose(s,time=s.time){
@@ -50,49 +56,51 @@ export function nativeControlPose(s,time=s.time){
  let value=s.value,opacity=s.phase==="open"?1:0,visible=s.phase==="open";
  if(s.motion==="sliderTap")value=s.from+(s.target-s.from)*(s.reduceMotion?1:nativeControlTiming("sliderTap",time-s.start));
  if(s.phase==="closing"){opacity=s.reduceMotion?0:nativeControlTiming(s.motion,time-s.start);visible=opacity>0;}
- return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused});
+ return freeze({value,opacity,visible,pressed:s.pressed,selected:s.selected,highlight:s.highlight,focused:s.focused,thumbProgress:thumbProgress(s,time)});
 }
 // Host coordinates are logical, normalized slider positions and exact segment/item hit tests.
 // Native button and segment endpoint behavior is observed; keyboard/focus/cancel/RTL are host policies.
 export function advanceNativeControl(previous,event,time,options={}){
  const s=checkState(previous),p=nativeControlPose(s,time);
  if(!events.includes(event))throw RangeError("Unknown control event");
- const {inside=true,index=null,position=null,thumb=false,key=null,value=null,enabled=null,focused=null}=options;
- if(typeof inside!=="boolean"||typeof thumb!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
+ const {inside=true,index=null,position=null,travel=null,thumb=false,key=null,value=null,enabled=null,focused=null}=options;
+ if(typeof inside!=="boolean"||typeof thumb!=="boolean"||index!==null&&!integer(index,s.count)||position!==null&&!Number.isFinite(position)||travel!==null&&(!Number.isFinite(travel)||travel<0)||key!==null&&!keys.includes(key))throw RangeError("Invalid control event operands");
  let n={...s,time,activate:false,changed:false};
+ const finish=()=>{if(thumbActive(s)!==thumbActive(n)){n.thumbFrom=p.thumbProgress;n.thumbStart=time;}checkState(n);return freeze(n);};
+ const dragValue=v=>v+(n.dragTravel!==null&&travel!==null&&travel>0?n.dragOffset*n.dragTravel/travel:n.dragOffset);
  if(n.motion==="sliderTap"&&(n.reduceMotion||time-n.start>=CONTROL_EVIDENCE.curves.sliderTap.at(-1)[0]))n.motion="none";
  if(n.phase==="closing"&&!p.visible){if(n.motion==="menuChoose"&&n.highlight!==null){n.changed=n.selected!==n.highlight;n.selected=n.highlight;n.activate=true;}n.phase="idle";n.motion="none";n.highlight=null;}
  const allowed=i=>i!==null&&!n.disabledItems.includes(i);
- const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;if(n.phase==="tracking")n.phase="idle";};
+ const stop=()=>{n.tracking=false;n.pressed=false;n.dragging=false;n.dragOffset=0;n.dragTravel=null;if(n.phase==="tracking")n.phase="idle";};
  const open=()=>{n.phase="open";n.motion="none";n.highlight=null;stop();};
  const close=(choose=false)=>{stop();n.phase=n.reduceMotion?"idle":"closing";n.motion=n.reduceMotion?"none":choose?"menuChoose":"menuCancel";n.start=time;if(!choose||n.reduceMotion)n.highlight=null;};
  const setSelected=i=>{if(allowed(i)){n.changed=n.selected!==i;n.selected=i;}};
  const setValue=(v,animate)=>{if(!Number.isFinite(v))throw RangeError("Invalid slider value");v=snap(v,n.steps);n.changed=n.value!==v;n.value=v;n.from=p.value;n.target=v;n.start=time;n.motion=animate&&!n.reduceMotion&&p.value!==v?"sliderTap":"none";};
  const moveIndex=dir=>{let i=n.kind==="dropdown"?(n.highlight??(dir>0?-1:n.count)):n.selected;for(let j=0;j<n.count;j++){i+=dir;if(!integer(i,n.count))break;if(allowed(i)){if(n.kind==="dropdown")n.highlight=i;else setSelected(i);break;}}};
- if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){stop();if(n.kind==="dropdown"){n.phase="idle";n.motion="none";n.highlight=null;}}return freeze(n);}
- if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return freeze(n);}
- if(event==="tick")return freeze(n);
+ if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){stop();if(n.kind==="dropdown"){n.phase="idle";n.motion="none";n.highlight=null;}}return finish();}
+ if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
+ if(event==="tick")return finish();
  if(event==="set"){
   if(n.kind==="slider")setValue(value,true);else if(n.kind==="segmented"||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
   else throw RangeError("Button has no set value");
-  return freeze(n);
+  return finish();
  }
- if(!n.enabled)return freeze(n);
- if(event==="cancel"){stop();if(n.kind==="dropdown"&&n.phase==="open")close();if(n.phase!=="closing")n.highlight=null;return freeze(n);}
+ if(!n.enabled)return finish();
+ if(event==="cancel"){stop();if(n.kind==="dropdown"&&n.phase==="open")close();if(n.phase!=="closing")n.highlight=null;return finish();}
  if(event==="key"){
   if(key===null)throw RangeError("Key required");
   if(n.kind==="button"){if(key==="enter"||key==="space")n.activate=true;else if(key==="escape")stop();}
   else if(n.kind==="slider"){const step=n.steps?1/n.steps:.01;if(key==="home")setValue(0,true);else if(key==="end")setValue(1,true);else if(["left","right","up","down"].includes(key))setValue(n.value+step*((key==="right"&&!n.rtl||key==="left"&&n.rtl||key==="up")?1:-1),true);}
   else if(n.kind==="segmented"){if(key==="left"||key==="right")moveIndex((key==="right")!==n.rtl?1:-1);else if(key==="home"||key==="end"){const a=Array.from({length:n.count},(_,i)=>key==="home"?i:n.count-1-i).find(allowed);if(a!==undefined)setSelected(a);}}
   else {if(key==="escape"){if(n.phase==="open")close();}else if(key==="enter"||key==="space"){if(n.phase!=="open")open();else if(allowed(n.highlight)){if(n.reduceMotion){setSelected(n.highlight);n.activate=true;}close(true);}}else if(key==="up"||key==="down"){if(n.phase!=="open")open();moveIndex(key==="down"?1:-1);}}
-  return freeze(n);
+  return finish();
  }
  if(n.kind==="dropdown"){
   if(event==="open"||event==="down"&&inside&&n.phase!=="open"){open();}
   else if(event==="dismiss"||event==="down"&&!inside){if(n.phase==="open")close();}
   else if(event==="move"&&n.phase==="open")n.highlight=inside&&allowed(index)?index:null;
   else if((event==="choose"||event==="up")&&n.phase==="open"&&inside&&allowed(index)){n.highlight=index;if(n.reduceMotion){setSelected(index);n.activate=true;}close(true);}
-  return freeze(n);
+  return finish();
  }
  if(n.kind==="button"){
   if(event==="down"){n.tracking=inside;n.pressed=inside;n.phase=inside?"tracking":"idle";}
@@ -103,11 +111,11 @@ export function advanceNativeControl(previous,event,time,options={}){
   else if(event==="move"&&n.tracking){n.highlight=inside&&allowed(index)?index:null;n.pressed=n.highlight!==null;}
   else if(event==="up"){if(n.tracking&&inside&&allowed(index))setSelected(index);stop();n.highlight=null;}
  }else if(n.kind==="slider"){
-  if(event==="down"&&inside&&position!==null){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=thumb;n.dragOffset=thumb?p.value-clamp(position):0;if(!thumb)setValue(position,true);}
-  else if(event==="move"&&n.tracking&&position!==null){n.dragging=true;setValue(position+n.dragOffset,false);}
-  else if(event==="up"&&n.tracking){if(n.dragging&&position!==null)setValue(position+n.dragOffset,false);stop();}
+  if(event==="down"&&inside&&position!==null){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=thumb;n.dragOffset=thumb?p.value-position:0;n.dragTravel=thumb&&travel!==null&&travel>0?travel:null;if(!thumb)setValue(position,true);}
+  else if(event==="move"&&n.tracking&&position!==null){n.dragging=true;setValue(dragValue(position),false);}
+  else if(event==="up"&&n.tracking){if(n.dragging&&position!==null)setValue(dragValue(position),false);stop();}
  }
- return freeze(n);
+ return finish();
 }
 
 // Logical geometry; measured normal-size controls, equal-width reflow is explicit host layout.
@@ -126,8 +134,8 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
-  const k=h/16,tw=Math.min(w,20*k),v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
-  regions.track=track;regions.thumb=[cx-tw/2,y,tw,h];
+  const k=h/16,tw=Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
+  regions.track=track;regions.thumb=[cx-tw/2,ty,tw,th];
   q("track",track,3*k,neutral(scheme,overlayAlpha));
   if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,3*k,c);else q("fill-disabled",fill,3*k,neutral(scheme,overlayAlpha),.25);}
   // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
@@ -136,10 +144,10 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   const shadows=dark?[[6,3,.04451236540953556],[1,1,.06632307068543485]]:[[4,3,0],[2,1,.07773755939056767]];
   for(const [i,[sigma,dy,alpha]] of shadows.entries()){
    if(alpha===0)continue;
-   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[cx-tw/2,y+dy*k,tw,h],Math.min(8*k,tw/2),scheme,"solid",[0,0,0,alpha],z);
-   solid.push({...l,shadowSigma:sigma*k});
+   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[cx-tw/2,ty+dy*tk,tw,th],Math.min(th/2,tw/2),scheme,"solid",[0,0,0,alpha],z);
+   solid.push({...l,shadowSigma:sigma*tk});
   }
-  q("thumb",regions.thumb,8*k,[body,body,body,1],z);
+  q("thumb",regions.thumb,th/2,[body,body,body,1],z);
  }else if(s.kind==="button"){
   glass.push({id:"button",rect:r,radius:Math.min(6*k,w/2),profile:s.style,pressed:s.pressed,opacity:1});
  }else{
@@ -156,8 +164,8 @@ export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
  const hit=b=>b&&point[0]>=b[0]&&point[0]<=b[0]+b[2]&&point[1]>=b[1]&&point[1]<=b[1]+b[3];
  const index=layout.regions.items.findIndex(hit),thumb=!!hit(layout.regions.thumb);
- let position=null;if(layout.kind==="slider"){const [x,,w]=layout.rect,tw=layout.regions.thumb[2];position=w===tw?.5:clamp((point[0]-x-tw/2)/(w-tw));if(layout.rtl)position=1-position;}
- return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup),index:index<0?null:index,thumb,position});
+ let position=null,travel=null;if(layout.kind==="slider"){const [x,,w]=layout.rect,tw=layout.regions.thumb[2];travel=w-tw;position=travel===0?.5:(point[0]-x-tw/2)/travel;if(layout.rtl)position=1-position;if(!Number.isFinite(position))throw RangeError("Invalid slider travel");}
+ return freeze({inside:!!hit(layout.rect)||!!hit(layout.regions.popup),index:index<0?null:index,thumb,position,travel});
 }
 
 function rows(m){
