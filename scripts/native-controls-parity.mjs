@@ -11,7 +11,8 @@ for(const scheme of ["dark","light"])for(const kind of ["button","segmented","sl
  if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
  if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
  const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
- for(const origin of [[2.125,5.125],[42.125,48.125]])expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
+ const origins=[[2.125,5.125],[42.125,48.125]];if(l.regions.thumb){const t=l.regions.thumb;origins.push([t[0]+5.125,5.125],[t[0]-3.125,16.125]);}if(kind==="dropdown")origins.push([42.125,62.125]);
+ for(const origin of origins)expected.push(["F",...await renderNativeControlFrame(l,null,{width:4,height:3,origin,samples:2},{backend:"cpu",source})]);
 }
 const run=spawnSync("cargo",["test","--quiet","--test","native_controls","parity_cases","--","--nocapture"],{encoding:"utf8",maxBuffer:8*1024*1024});
 assert.equal(run.status,0,run.stderr);const got=run.stdout.split("\n").filter(l=>l.startsWith("CONTROL_CASE ")).map(l=>l.slice(13).split(" "));

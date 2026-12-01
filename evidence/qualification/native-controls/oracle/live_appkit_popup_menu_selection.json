@@ -1,0 +1,176 @@
+{
+  "schema": "liquid-plexiglass-appkit-popup-menu-selection-25f80-finite-v1",
+  "target": {
+    "build": "25F80",
+    "os": "macOS 26.5.1",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_appkit_popup_menu_selection.m",
+  "source_sha256": "8d373a5026bacb958fd286c4e7cc36122a102b687a0e5ea24d215a0f772f5c70",
+  "source_bytes": 4456,
+  "processes": 1,
+  "scope": "One active native AppKit process, four-item NSPopUpButton menu, both schemes on 25F80/M2. Exact selected-row layer order, frames, radius, Gaussian input, backdrop scale, colorMonochrome color, softLightBlendMode tint and accent fill inputs. Accent RGB is configuration-dependent. No native blend/color-space execution or pixel equivalence claim.",
+  "cases": [
+    {
+      "scheme": "light",
+      "active": true,
+      "menu": [
+        94,
+        106,
+        12,
+        0.25
+      ],
+      "selection": {
+        "class": "CALayer",
+        "name": "kCUIVariantContextMenuSelectionMaterial",
+        "frame": [
+          0,
+          0,
+          84,
+          24
+        ],
+        "opacity": 1,
+        "sublayers": [
+          {
+            "class": "CABackdropLayer",
+            "name": "backdrop",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 1,
+            "corner": 7,
+            "scale": 0.125,
+            "gaussianRadius": 30,
+            "monochromeColor": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "class": "CALayer",
+            "name": "tint",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 1,
+            "corner": 7,
+            "compositingFilter": "softLightBlendMode",
+            "backgroundColor": [
+              0.03922000527381897,
+              0.5098000168800354,
+              1,
+              1
+            ]
+          },
+          {
+            "class": "CALayer",
+            "name": "fill",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 0.75,
+            "corner": 7,
+            "backgroundColor": [
+              0.03922000527381897,
+              0.5098000168800354,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scheme": "dark",
+      "active": true,
+      "menu": [
+        94,
+        106,
+        12,
+        0.25
+      ],
+      "selection": {
+        "class": "CALayer",
+        "name": "kCUIVariantContextMenuSelectionMaterial",
+        "frame": [
+          0,
+          0,
+          84,
+          24
+        ],
+        "opacity": 1,
+        "sublayers": [
+          {
+            "class": "CABackdropLayer",
+            "name": "backdrop",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 1,
+            "corner": 7,
+            "scale": 0.125,
+            "gaussianRadius": 30,
+            "monochromeColor": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "class": "CALayer",
+            "name": "tint",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 1,
+            "corner": 7,
+            "compositingFilter": "softLightBlendMode",
+            "backgroundColor": [
+              0.09020001450005832,
+              0.413474287014596,
+              0.9011678930430325,
+              1
+            ]
+          },
+          {
+            "class": "CALayer",
+            "name": "fill",
+            "frame": [
+              0,
+              0,
+              84,
+              24
+            ],
+            "opacity": 0.75,
+            "corner": 7,
+            "backgroundColor": [
+              0.09020001450005832,
+              0.413474287014596,
+              0.9011678930430325,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

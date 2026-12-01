@@ -21,7 +21,7 @@ try{
    if(kind==="slider"){s=advance(s,"down",0,{position:.8});time=[0,.145,.4][i];}
    if(kind==="dropdown"){s=advance(s,"open",0);s=advance(s,"move",0,{index:1});if(i>0){s=advance(s,i===1?"dismiss":"choose",.01,{index:1});time=.15;}}
    const l=layout(s,{rect:[0,0,kind==="slider"?240:94,kind==="slider"?16:24],time});
-   const v={width:4,height:3,origin:kind==="dropdown"?[42.125,48.125]:[2.125,5.125],samples:2};
+   const v={width:4,height:3,origin:kind==="dropdown"?[42.125,62.125]:kind==="slider"?[l.regions.thumb[0]-3.125,15.125]:[2.125,5.125],samples:2};
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,i,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
   }
@@ -31,6 +31,12 @@ try{
    const v={width:178,height:32,samples:1};
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"segment-boundary",scheme,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
+  }
+  for(const scheme of ["dark","light"])for(const count of [1,6,12]){
+   let s=state("dropdown",{scheme,count});s=advance(s,"open",0);s=advance(s,"move",0,{index:0});
+   const l=layout(s,{rect:[0,0,94,24],menuWidth:count===1?94:190}),v={width:12,height:10,origin:[6.125,33.125],samples:1};
+   const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+   for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"menu-size",scheme,count,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
   }
   return {adapter,frames,channels,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
  });

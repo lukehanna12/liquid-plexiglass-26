@@ -742,15 +742,19 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                 let j = if s.rtl { s.count - 1 - i } else { i };
                 l.items.push([x + j as f64 * sw, y, sw, h]);
             }
-            let r = l.items[s.selected];
+            let inset_rect = |i: usize| {
+                let b = l.items[i];
+                let j = if s.rtl { s.count - 1 - i } else { i };
+                let v = if j == 0 { 0. } else { k.min(b[2] * 0.1) };
+                [b[0] + v, b[1], b[2] - v, b[3]]
+            };
+            let r = inset_rect(s.selected);
             let z = if s.enabled { 1. } else { 0.25 };
             for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
                 q(&format!("selected-{i}"), r, 6. * k, c, z)?;
             }
             if let Some(i) = s.highlight.filter(|&i| i != s.selected && s.tracking) {
-                let b = l.items[i];
-                let v = k.min(b[2] * 0.1);
-                let r = [b[0] + v, b[1], b[2] - 2. * v, b[3]];
+                let r = inset_rect(i);
                 q("press", r, 6. * k, n(oa), 1.)?;
                 q("press-2", r, 6. * k, n(oa), 1.)?;
             }
@@ -767,7 +771,7 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                 }
                 q(
                     &format!("divider-{j}"),
-                    [x + j as f64 * sw - k / 2., y + 5. * k, k, 14. * k],
+                    [x + j as f64 * sw, y + 5. * k, k.min(sw * 0.1), 14. * k],
                     k / 2.,
                     n(oa),
                     1.,
@@ -799,24 +803,30 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                 }
             }
             let z = if s.enabled { 1. } else { 0.5 };
-            q(
-                "thumb-shadow",
-                [cx - tw / 2., y + k.min(h * 0.05), tw, h],
-                8. * k,
-                [0., 0., 0., 0.15],
-                z,
-            )?;
-            q(
-                "thumb",
-                thumb,
-                8. * k,
-                if s.scheme == Scheme::Light {
-                    [1.; 4]
-                } else {
-                    [0.85, 0.85, 0.87, 1.]
-                },
-                z,
-            )?;
+            let dark = s.scheme == Scheme::Dark;
+            let shadows = if dark {
+                [(6., 3., 0.04451236540953556), (1., 1., 0.06632307068543485)]
+            } else {
+                [(4., 3., 0.), (2., 1., 0.07773755939056767)]
+            };
+            for (i, (_, dy, alpha)) in shadows.into_iter().enumerate() {
+                if alpha == 0. {
+                    continue;
+                }
+                q(
+                    if i == 0 {
+                        "thumb-shadow-wide"
+                    } else {
+                        "thumb-shadow-tight"
+                    },
+                    [cx - tw / 2., y + dy * k, tw, h],
+                    8. * k,
+                    [0., 0., 0., alpha],
+                    z,
+                )?;
+            }
+            let body = if dark { 0.9531050324440002 } else { 1. };
+            q("thumb", thumb, 8. * k, [body, body, body, 1.], z)?;
         }
         Kind::Button => {
             l.glass = Some(OpticalLayer {
@@ -904,6 +914,139 @@ fn decode_hex(h: &str) -> Result<Vec<u8>> {
         .map(|i| u8::from_str_radix(&h[i..i + 2], 16).map_err(|_| Error("invalid control capture")))
         .collect()
 }
+/// Native menu scalar family and independently captured same-input replay packing.
+/// Only finite measured endpoints establish native provenance. The general-size
+/// continuation and selected source scale are explicit bounded assumptions.
+#[derive(Clone, Copy, Debug)]
+pub struct MenuFilterScalars {
+    pub d: f64,
+    pub radius: f64,
+    pub inner_amount: f64,
+    pub inner_height: f64,
+    pub outer_amount: f64,
+    pub outer_height: f64,
+    pub shadow_amount: f64,
+    pub shadow_height: f64,
+    pub shadow_blur_radius: f64,
+    pub shadow_opacity: f32,
+    pub shadow_vibrancy: f32,
+    pub sdr_shadow: f32,
+    pub shadow_base_alpha: f32,
+    pub bleed_amount: f64,
+    pub bleed_height: f64,
+    pub bleed_blur_radius: f64,
+    pub bleed_opacity: f32,
+    pub blur_distance: f64,
+}
+pub fn menu_filter_scalars(scheme: Scheme, size: Vec2) -> Result<MenuFilterScalars> {
+    if !size.into_iter().all(|v| (4. ..=16384.).contains(&v)) {
+        return Err(Error("invalid logical menu size"));
+    }
+    let d = size[0].min(size[1]);
+    let dark = scheme == Scheme::Dark;
+    let radius = ((d + 8.) / 42.).clamp(4. / 3., 4.);
+    let v = clamp((d - 64.) / 96.);
+    let z = clamp((d - 48.) / 112.);
+    let sdr_shadow = 0.24_f32 * (radius / 4.) as f32;
+    Ok(MenuFilterScalars {
+        d,
+        radius,
+        inner_amount: (-60_f64).max(-0.8 * d),
+        inner_height: 20_f64.min(0.25 * d),
+        outer_amount: 0.2 * d,
+        outer_height: 0.125 * d,
+        shadow_amount: 75_f64.min(0.625 * d),
+        shadow_height: 0.4 * d,
+        shadow_blur_radius: if v > 0. { 40. } else { 0. },
+        shadow_opacity: ((if dark { 0.4 } else { 0.5 }) - z * (if dark { 0.15 } else { 0.25 }))
+            as f32,
+        shadow_vibrancy: v as f32,
+        sdr_shadow,
+        shadow_base_alpha: sdr_shadow + if dark { 0. } else { 0.12_f32 },
+        bleed_amount: 0.35 * d,
+        bleed_height: 0.35 * d,
+        bleed_blur_radius: if v > 0. { 0.7 * d } else { 0. },
+        bleed_opacity: (v * if dark { 0.8 } else { 0.5 }) as f32,
+        blur_distance: -0.5 * d,
+    })
+}
+/// Native offscreen replay template with independently computed active lanes.
+/// The SDF prefix and source-dependent displacement are not reconstructed.
+pub fn menu_replay_bytes(
+    scheme: Scheme,
+    size: Vec2,
+    selected_surface_scale: f64,
+) -> Result<Vec<u8>> {
+    let q = menu_filter_scalars(scheme, size)?;
+    if !(selected_surface_scale > 0. && selected_surface_scale <= 1.) {
+        return Err(Error("invalid menu source scale"));
+    }
+    let hex = evidence::MENU_REPLAY_TEMPLATES
+        .iter()
+        .find(|(s, _)| *s == scheme_name(scheme))
+        .ok_or(Error("missing menu replay"))?
+        .1;
+    let mut bytes = decode_hex(hex)?;
+    let f = |b: &mut [u8], i: usize, x: f32| b[48 + i..52 + i].copy_from_slice(&x.to_le_bytes());
+    let h = |b: &mut [u8], i: usize, x: f32| {
+        b[48 + i..50 + i]
+            .copy_from_slice(&crate::output_color::half_bits(f64::from(x)).to_le_bytes())
+    };
+    let factor = selected_surface_scale as f32 * 1.6_f32;
+    let aux = |r: f64, o: f32| {
+        if o == 0. {
+            0.
+        } else {
+            r as f32 * 0.5_f32 * factor
+        }
+    };
+    for (i, x) in [
+        (16, q.inner_amount),
+        (20, 1. / q.inner_height),
+        (24, q.outer_amount),
+        (28, 1. / q.outer_height),
+        (48, q.bleed_amount),
+        (52, 1. / q.bleed_height),
+        (56, q.shadow_amount),
+        (60, 1. / q.shadow_height),
+    ] {
+        f(&mut bytes, i, x as f32);
+    }
+    f(
+        &mut bytes,
+        40,
+        crate::observed_blur_word(q.radius as f32, 1., selected_surface_scale as f32)?,
+    );
+    f(&mut bytes, 44, aux(q.bleed_blur_radius, q.bleed_opacity));
+    f(&mut bytes, 72, aux(q.shadow_blur_radius, q.shadow_opacity));
+    f(&mut bytes, 152, q.shadow_vibrancy);
+    f(&mut bytes, 156, q.shadow_base_alpha);
+    h(&mut bytes, 168, q.blur_distance as f32);
+    h(&mut bytes, 180, q.bleed_opacity);
+    h(&mut bytes, 190, q.shadow_opacity);
+    let dark = scheme == Scheme::Dark;
+    let words = crate::public::native_face_words(
+        if dark { 0.5 } else { 1. },
+        0.,
+        if dark { 1. } else { 1.8 },
+        [0., 0., 0., q.shadow_base_alpha],
+    )?;
+    for (i, w) in words.into_iter().flatten().enumerate() {
+        bytes[176 + i * 2..178 + i * 2].copy_from_slice(&w.to_le_bytes());
+    }
+    Ok(bytes)
+}
+/// Same-input native menu replay with host remapped source extent, not a live
+/// native popup binding. Exact source mapping and compositor remain host-owned.
+pub fn menu_optics(scheme: Scheme, size: Vec2, source_rect: Rect, edr: f64) -> Result<Binding> {
+    if !rect_ok(source_rect) || !edr.is_finite() || edr < 0. {
+        return Err(Error("invalid menu optical context"));
+    }
+    let bytes = menu_replay_bytes(scheme, size, 0.25)?;
+    let mut b = native_filter::decode(&bytes, native_filter::Layout::Sdf264, edr)?;
+    b.uniforms.displacement_matrix = [1. / source_rect[2], 0., 0., -1. / source_rect[3]];
+    Ok(b)
+}
 pub fn optics(
     profile: Style,
     scheme: Scheme,
@@ -913,6 +1056,9 @@ pub fn optics(
 ) -> Result<(Binding, bool)> {
     if !rect_ok(source_rect) || !edr.is_finite() || edr < 0. {
         return Err(Error("invalid control optical context"));
+    }
+    if profile == Style::Menu {
+        return Ok((menu_optics(scheme, [90., 82.], source_rect, edr)?, false));
     }
     let key = format!("{}-{}", profile.name(), scheme_name(scheme));
     let capture = format!("{key}-{pressed}");
@@ -980,8 +1126,144 @@ pub fn button_text_matrix(state: &State) -> Result<([f32; 20], f64)> {
     }
     Ok((m, c))
 }
+// Authored continuous Gaussian convolution, evaluated on logical sample points.
+fn normal_cdf(x: f64) -> f64 {
+    let a = x.abs();
+    let t = 1. / (1. + 0.2316419 * a);
+    let tail = 0.3989422804014327
+        * (-0.5 * a * a).exp()
+        * t
+        * (0.31938153
+            + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    if x >= 0. {
+        1. - tail
+    } else {
+        tail
+    }
+}
+pub fn control_shadow_mask(rect: Rect, sigma: f64, p: Vec2) -> Result<f64> {
+    if !rect_ok(rect) || !sigma.is_finite() || sigma <= 0. || !p.into_iter().all(f64::is_finite) {
+        return Err(Error("invalid control shadow"));
+    }
+    let [x, y, w, h] = rect;
+    let r = w.min(h) / 2.;
+    let dx = p[0] - x - w / 2.;
+    let dy = p[1] - y - h / 2.;
+    let step = w / 24.;
+    if dx.abs() > w / 2. + 8. * sigma || dy.abs() > h / 2. + 8. * sigma {
+        return Ok(0.);
+    }
+    let mut a = 0.;
+    for i in 0..24 {
+        let u = -w / 2. + (f64::from(i) + 0.5) * step;
+        let v = (u.abs() - (w / 2. - r)).max(0.);
+        let hh = h / 2. - r + (r * r - v * v).max(0.).sqrt();
+        a += (-0.5 * ((dx - u) / sigma).powi(2)).exp() / sigma
+            * 0.3989422804014327
+            * step
+            * (normal_cdf((hh - dy) / sigma) - normal_cdf((-hh - dy) / sigma));
+    }
+    Ok(clamp(a))
+}
+fn shadow_sigma(l: &Layer) -> Option<f64> {
+    let scale = l.rect[3] / 16.;
+    match l.id.as_str() {
+        "thumb-shadow-wide" => Some(if l.scheme == Scheme::Dark {
+            6. * scale
+        } else {
+            4. * scale
+        }),
+        "thumb-shadow-tight" => Some(if l.scheme == Scheme::Dark {
+            scale
+        } else {
+            2. * scale
+        }),
+        _ => None,
+    }
+}
+fn control_solid_sample(l: &Layer, p: Vec2) -> Result<Color> {
+    if let Some(sigma) = shadow_sigma(l) {
+        if let LayerKind::Solid(c) = l.kind {
+            let a = control_shadow_mask(l.rect, sigma, p)? * c[3] * l.opacity;
+            return Ok([c[0] * a, c[1] * a, c[2] * a, a]);
+        }
+    }
+    l.solid_sample(p)
+}
 fn over(d: Color, c: Color, o: f64) -> Color {
     std::array::from_fn(|i| c[i] * o + d[i] * (1. - c[3] * o))
+}
+// Oracle layer order with bounded continuous Gaussian quadrature and host
+// soft-light/luma equations, not a private CoreAnimation kernel.
+fn menu_selection_color(
+    surface: &crate::Surface,
+    source: &MipSource,
+    b: &Binding,
+    sr: Rect,
+    p: Vec2,
+    tint: Color,
+) -> Result<Color> {
+    let nodes = [-15. * 3_f64.sqrt(), 0., 15. * 3_f64.sqrt()];
+    let weights = [1. / 6., 2. / 3., 1. / 6.];
+    let mut rgb = [0.; 3];
+    let field = |p: Vec2| {
+        surface.shape.field(
+            [p[0] - surface.center[0], p[1] - surface.center[1]],
+            surface.size,
+        )
+    };
+    for a in 0..3 {
+        for c in 0..3 {
+            let q = [p[0] + nodes[a], p[1] + nodes[c]];
+            let g = field(q)?;
+            let sd = field([q[0] + b.shadow_offset[0], q[1] + b.shadow_offset[1]])?.distance;
+            let uv = [(q[0] - sr[0]) / sr[2], (q[1] - sr[1]) / sr[3]];
+            let sample = source
+                .evaluate_background(
+                    crate::air_optics::Point {
+                        uv,
+                        normal: g.normal,
+                        distance: g.distance,
+                        shadow_distance: sd,
+                        coverage: if g.distance <= 0. { 1. } else { 0. },
+                        shadow_shape_opacity: 1.,
+                    },
+                    &b.uniforms,
+                    Some(&b.bleed),
+                )?
+                .rgba;
+            let color = over(source.sample(uv, 0.)?, sample, 1.);
+            for k in 0..3 {
+                rgb[k] += weights[a]
+                    * weights[c]
+                    * clamp(if color[3] > 0. {
+                        color[k] / color[3]
+                    } else {
+                        0.
+                    });
+            }
+        }
+    }
+    let l = clamp(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]);
+    let d = if l <= 0.25 {
+        ((16. * l - 12.) * l + 4.) * l
+    } else {
+        l.sqrt()
+    };
+    Ok(std::array::from_fn(|i| {
+        if i == 3 {
+            1.
+        } else {
+            let t = tint[i];
+            0.75 * t
+                + 0.25
+                    * if t <= 0.5 {
+                        l - (1. - 2. * t) * l * (1. - l)
+                    } else {
+                        l + (2. * t - 1.) * (d - l)
+                    }
+        }
+    }))
 }
 pub fn render_frame(
     l: &ControlLayout,
@@ -1006,7 +1288,14 @@ pub fn render_frame(
         || !rate.is_finite()
         || rate <= 0.
         || n.checked_mul(count)
-            .and_then(|v| v.checked_mul(l.solid.len() + 2))
+            .and_then(|v| {
+                v.checked_mul(
+                    l.solid.len()
+                        + 2
+                        + 24 * l.solid.iter().filter(|l| shadow_sigma(l).is_some()).count()
+                        + 9 * l.solid.iter().filter(|l| l.id == "menu-highlight").count(),
+                )
+            })
             .is_none_or(|v| v > 134217728)
         || l.solid.len() > 512
         || !rect_ok(source_rect)
@@ -1027,7 +1316,11 @@ pub fn render_frame(
     let mut out = vec![[0.; 4]; n];
     let owned = if let Some(g) = &l.glass {
         if binding.is_none() {
-            Some(optics(g.profile, l.scheme, g.pressed, source_rect, 1.)?.0)
+            Some(if g.profile == Style::Menu {
+                menu_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
+            } else {
+                optics(g.profile, l.scheme, g.pressed, source_rect, 1.)?.0
+            })
         } else {
             None
         }
@@ -1046,6 +1339,7 @@ pub fn render_frame(
                 samples: 1,
                 ..*view
             };
+            let mut menu_surface = None;
             let optical = if let (Some(g), Some(b)) = (&l.glass, b) {
                 let glass = if g.profile == Style::Clear {
                     Glass::CLEAR
@@ -1059,6 +1353,9 @@ pub fn render_frame(
                     glass,
                     PublicShape::Rounded([g.radius; 4]),
                 )?;
+                if g.profile == Style::Menu {
+                    menu_surface = Some(effect.resolve(crate::Interaction::default())?);
+                }
                 Some(effect.render_air_background_frame(
                     source,
                     &b.uniforms,
@@ -1089,7 +1386,7 @@ pub fn render_frame(
                 ];
                 let mut c = [0.; 4];
                 for a in l.solid.iter().filter(|a| a.id != "menu-highlight") {
-                    c = over(c, a.solid_sample(p)?, 1.);
+                    c = over(c, control_solid_sample(a, p)?, 1.);
                 }
                 if let (Some(g), Some(f)) = (&l.glass, &optical) {
                     let mut q = f[i];
@@ -1116,7 +1413,15 @@ pub fn render_frame(
                         }
                     }
                     for a in l.solid.iter().filter(|a| a.id == "menu-highlight") {
-                        q = over(q, a.solid_sample(p)?, 1.);
+                        if a.solid_sample(p)?[3] > 0. {
+                            if let (Some(s), Some(b), LayerKind::Solid(tint)) =
+                                (&menu_surface, b, &a.kind)
+                            {
+                                q = menu_selection_color(s, source, b, source_rect, p, *tint)?;
+                            } else {
+                                q = over(q, a.solid_sample(p)?, 1.);
+                            }
+                        }
                     }
                     c = over(c, q, g.opacity);
                 }

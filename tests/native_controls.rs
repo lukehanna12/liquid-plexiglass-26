@@ -184,7 +184,14 @@ fn parity_cases() {
                     ]),
                 )
                 .unwrap();
-                for origin in [[2.125, 5.125], [42.125, 48.125]] {
+                let mut origins = vec![[2.125, 5.125], [42.125, 48.125]];
+                if let Some(t) = l.thumb {
+                    origins.extend([[t[0] + 5.125, 5.125], [t[0] - 3.125, 16.125]]);
+                }
+                if kind == Kind::Dropdown {
+                    origins.push([42.125, 62.125]);
+                }
+                for origin in origins {
                     let v = Viewport {
                         width: 4,
                         height: 3,
@@ -204,5 +211,25 @@ fn parity_cases() {
                 }
             }
         }
+    }
+}
+
+#[test]
+fn native_menu_replay_active_words() {
+    let data = include_str!("../evidence/qualification/native-controls/menu-replay-words.txt");
+    for line in data.lines() {
+        let a: Vec<_> = line.split_whitespace().collect();
+        let scheme = if a[0].starts_with("dark") {
+            Scheme::Dark
+        } else {
+            Scheme::Light
+        };
+        let size = [a[1].parse().unwrap(), a[2].parse().unwrap()];
+        let raw = menu_replay_bytes(scheme, size, 0.25).unwrap();
+        let observed: Vec<_> = (0..a[3].len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&a[3][i..i + 2], 16).unwrap())
+            .collect();
+        assert_eq!(&raw[64..], &observed[64..], "{}", a[0]);
     }
 }

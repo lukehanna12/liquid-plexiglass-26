@@ -108,11 +108,11 @@
     },
     {
       "path": "rust/control_evidence.rs",
-      "gitBlob": "5c246c8d275592b34925c37737532c17b0795d45",
+      "gitBlob": "dd69a69ecca729aa2001160a656a92060232dcad",
       "line": 1,
       "anchor": "//! Target-measured control timing knots; see docs/NATIVE_CONTROLS.md.",
       "classification": "mixed",
-      "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection."
+      "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection. Retained same-input native menu template bytes alongside original button and timing evidence; not live popup shader transport."
     },
     {
       "path": "rust/half_sampler.rs",
@@ -148,11 +148,11 @@
     },
     {
       "path": "rust/native_controls.rs",
-      "gitBlob": "e332f0216ed321ffd11f58ddf2624ab65e5c20df",
+      "gitBlob": "2d20d0df4082c309608f2e881789e8ff62294953",
       "line": 1,
       "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured",
       "classification": "mixed",
-      "scope": "Independent Rust control timing, state, hit testing, logical layout and final-sample render arithmetic with measured endpoints and portable policies."
+      "scope": "Independent Rust control timing, state, hit testing, logical layout and final-sample render arithmetic with measured endpoints and portable policies. Independent menu scalar/packing evaluation and continuous selected-row and fitted thumb shadow; finite observations constrain geometry, not universal parameter selection, native blending or dispatch."
     },
     {
       "path": "rust/native_filter.rs",
@@ -228,11 +228,11 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "159cbcbb9c989311329d57a30704ad814e5218bb",
+      "gitBlob": "ab2c21e97c1dcc551b13221719e27887a28ffa7b",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
-      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer. Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection. Portable typed shell and host-font contracts; no native SDK ABI assertion. Window activation review: Typed public window appearance, host transaction, explicit binding, and optional continuous transition interfaces."
+      "scope": "Portable typed public API and explicit bounded native operand descriptions; not native SDK binary ABI. Typed explicit appearance, highlight and resolved material entrypoints. Native uniform packing and event/graph order are not inferred. Exposes explicit native C-stage compatibility arithmetic; caller supplies native stage operands. Typed explicit source and shader operands, not native UI or private parameter producer. Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference. Public finite automatic scene-material resolver and immutable uniform source property, not native producer. Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection. Portable typed shell and host-font contracts; no native SDK ABI assertion. Window activation review: Typed public window appearance, host transaction, explicit binding, and optional continuous transition interfaces. Typed logical menu size and fitted shadow sigma inputs; not native SDK ABI."
     },
     {
       "path": "types/native-affine.d.mts",
@@ -404,11 +404,11 @@
     },
     {
       "path": "web/control-captures.mjs",
-      "gitBlob": "f774d4cdf910b3b618a372769998d19ab64495d6",
+      "gitBlob": "bb39ca53274176e328871567db6bc46600e24a40",
       "line": 1,
       "anchor": "// Measured central 264-byte button records, target 25F80.",
       "classification": "mixed",
-      "scope": "Twelve captured native button bindings and corresponding foreground matrix bytes from owned-process witnesses."
+      "scope": "Twelve captured native button bindings and corresponding foreground matrix bytes from owned-process witnesses. Owned same-input native menu template bytes in addition to exact button captures; no live popup WindowServer join."
     },
     {
       "path": "web/control-evidence.mjs",
@@ -420,19 +420,19 @@
     },
     {
       "path": "web/control-gpu.mjs",
-      "gitBlob": "55d0aef69d54bbfad7d0b385f9cf57cb28ef56f1",
+      "gitBlob": "d329b7d3e4226c15a73ae235d9cc4d712f5706b1",
       "line": 1,
       "anchor": "// Continuous rounded-rectangle control layers, final-sample GPU evaluation.",
       "classification": "mixed",
-      "scope": "Independent GPU dispatch of logical rounded-rectangle coverage, final-sample composition, explicit precision policy and bounded resource transport. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold."
+      "scope": "Independent GPU dispatch of logical rounded-rectangle coverage, final-sample composition, explicit precision policy and bounded resource transport. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold. Continuous capsule shadow integration with fitted coefficients and authored normal-CDF/quadrature; bounded GPU transport, not native CA kernel."
     },
     {
       "path": "web/control-solids.wgsl",
-      "gitBlob": "16d82f2500b48f6c3cf87b9ae3d380688bfce59d",
+      "gitBlob": "2314d3ca43ecb1605ef2c32ca1c7453d5cbad47f",
       "line": 1,
       "anchor": "struct Layer { rect: vec4<f32>, color: vec4<f32>, params: vec4<f32> }",
       "classification": "mixed",
-      "scope": "Portable analytic rounded-rectangle coverage and premultiplied layer composition for measured control geometry. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold."
+      "scope": "Portable analytic rounded-rectangle coverage and premultiplied layer composition for measured control geometry. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold. Independent analytic shadow quadrature and portable compositing, not native CA kernels; f32 edge fallback retained."
     },
     {
       "path": "web/dashboard-glass-material.js",
@@ -540,11 +540,11 @@
     },
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "58823fc63f16dc65cc2c7fee9b8dee0abdea8d66",
+      "gitBlob": "432951ab65f85bee2e04d88770900378a3fb738a",
       "line": 1,
       "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher.",
       "classification": "mixed",
-      "scope": "Mixed measured control layout, empirical timing, captured optical operands and explicit portable event routing; no private dispatch, hover, or framebuffer equivalence."
+      "scope": "Mixed measured control layout, empirical timing, captured optical operands and explicit portable event routing; no private dispatch, hover, or framebuffer equivalence. Menu finite scalar family and active replay lanes, leading segment gaps, fitted continuous thumb shadow and Oracle selection graph. Host Gaussian quadrature, soft-light transfer, source mapping, arbitrary geometry and event scheduling are bounded assumptions."
     },
     {
       "path": "web/native-diamond.mjs",

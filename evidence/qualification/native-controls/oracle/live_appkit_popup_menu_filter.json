@@ -1,0 +1,414 @@
+{
+  "schema": "liquid-plexiglass-appkit-popup-filter-25f80-finite-v1",
+  "target": {
+    "build": "25F80",
+    "os": "macOS 26.5.1",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "source": "model/probes/target_appkit_popup_menu_filter.m",
+  "source_sha256": "a3d29fb0fa5bfa0d21ed3ed872a9ed743c8ff97b77aeea447d77b5d04102b7f9",
+  "source_bytes": 3835,
+  "replicates": 2,
+  "replicate_equal": true,
+  "raw_stdout_sha256": "37a75ad8e5914dda9209933f50ec74b6a6e49ca2661c1084ba733a96d05b4a4d",
+  "scope": "Six active NSPopUpButton menu cases; native layer geometry and CAFilter numeric/null/color components only; not GPU uniform, animation or displayed output equivalence.",
+  "common_inputs": {
+    "inputBleedColorMatrixFillColor": null,
+    "inputBleedDistance0": 1,
+    "inputBleedDistance1": 0,
+    "inputBlurDistance1": -1,
+    "inputBlurDistance2": 0,
+    "inputBlurDistance3": 0,
+    "inputBlurOpacity0": 1,
+    "inputBlurOpacity1": 0.5,
+    "inputBlurOpacity2": 0.5,
+    "inputBlurOpacity3": 1,
+    "inputBlurOpacity4": 1,
+    "inputClampPreserveHue": 0,
+    "inputFaceColorMatrixSaturation": 1,
+    "inputFaceOpacity": 1,
+    "inputMaxHeadroom": 9999,
+    "inputRefractionDistance0": -1,
+    "inputRefractionDistance1": -0.5,
+    "inputRefractionOpacity": 0.30000001192092896,
+    "inputSDRGradientDistance0": -1,
+    "inputSDRGradientDistance1": -0.5,
+    "inputSDRHoldingToneEnabled": 1,
+    "inputSDRHoldingToneWhite": 0.9700000286102295,
+    "inputShadowColorMatrixBlack": 0,
+    "inputShadowDistanceOffset": 0,
+    "inputShadowRadius": 24
+  },
+  "cases": [
+    {
+      "scheme": "light",
+      "count": 2,
+      "inputs": {
+        "inputBleedAmount": 20.299999999999997,
+        "inputBleedBlurRadius": 0,
+        "inputBleedColorMatrixBlack": 0.8999999761581421,
+        "inputBleedColorMatrixSaturation": 1.2000000476837158,
+        "inputBleedColorMatrixWhite": 1,
+        "inputBleedDarkenBlend": 1,
+        "inputBleedHeight": 20.299999999999997,
+        "inputBleedOpacity": 0,
+        "inputBlurDistance0": -29,
+        "inputBlurDistance4": 11.600000000000001,
+        "inputBlurRadius": 1.5714285714285714,
+        "inputClamp": 1.0696101188659668,
+        "inputFaceColorMatrixBlack": 0.5,
+        "inputFaceColorMatrixFillColor": [
+          1,
+          1,
+          1,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 1.0299999713897705,
+        "inputInnerRefractionAmount": -46.400000000000006,
+        "inputInnerRefractionHeight": 14.5,
+        "inputOuterRefractionAmount": 11.600000000000001,
+        "inputOuterRefractionHeight": 7.25,
+        "inputSDRShadowOpacity": 0.09428571164608002,
+        "inputShadowAmount": 36.25,
+        "inputShadowBlurRadius": 0,
+        "inputShadowColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.11999999731779099
+        ],
+        "inputShadowColorMatrixSaturation": 1.7999999523162842,
+        "inputShadowColorMatrixWhite": 1,
+        "inputShadowHeight": 23.200000000000003,
+        "inputShadowOpacity": 0.4776785671710968,
+        "inputShadowVibrancyContribution": 0
+      },
+      "menu": [
+        94,
+        58,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        84,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scheme": "light",
+      "count": 4,
+      "inputs": {
+        "inputBleedAmount": 32.9,
+        "inputBleedBlurRadius": 65.8,
+        "inputBleedColorMatrixBlack": 0.8999999761581421,
+        "inputBleedColorMatrixSaturation": 1.2000000476837158,
+        "inputBleedColorMatrixWhite": 1,
+        "inputBleedDarkenBlend": 1,
+        "inputBleedHeight": 32.9,
+        "inputBleedOpacity": 0.15625,
+        "inputBlurDistance0": -47,
+        "inputBlurDistance4": 18.8,
+        "inputBlurRadius": 2.428571428571429,
+        "inputClamp": 1.0696101188659668,
+        "inputFaceColorMatrixBlack": 0.5,
+        "inputFaceColorMatrixFillColor": [
+          1,
+          1,
+          1,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 1.0299999713897705,
+        "inputInnerRefractionAmount": -60,
+        "inputInnerRefractionHeight": 20,
+        "inputOuterRefractionAmount": 18.8,
+        "inputOuterRefractionHeight": 11.75,
+        "inputSDRShadowOpacity": 0.14571428298950195,
+        "inputShadowAmount": 58.75,
+        "inputShadowBlurRadius": 40,
+        "inputShadowColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.11999999731779099
+        ],
+        "inputShadowColorMatrixSaturation": 1.7999999523162842,
+        "inputShadowColorMatrixWhite": 1,
+        "inputShadowHeight": 37.6,
+        "inputShadowOpacity": 0.3973214328289032,
+        "inputShadowVibrancyContribution": 0.3125
+      },
+      "menu": [
+        94,
+        106,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        84,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scheme": "light",
+      "count": 8,
+      "inputs": {
+        "inputBleedAmount": 66.5,
+        "inputBleedBlurRadius": 133,
+        "inputBleedColorMatrixBlack": 0.8999999761581421,
+        "inputBleedColorMatrixSaturation": 1.2000000476837158,
+        "inputBleedColorMatrixWhite": 1,
+        "inputBleedDarkenBlend": 1,
+        "inputBleedHeight": 66.5,
+        "inputBleedOpacity": 0.5,
+        "inputBlurDistance0": -95,
+        "inputBlurDistance4": 38,
+        "inputBlurRadius": 4,
+        "inputClamp": 1.0696101188659668,
+        "inputFaceColorMatrixBlack": 0.5,
+        "inputFaceColorMatrixFillColor": [
+          1,
+          1,
+          1,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 1.0299999713897705,
+        "inputInnerRefractionAmount": -60,
+        "inputInnerRefractionHeight": 20,
+        "inputOuterRefractionAmount": 38,
+        "inputOuterRefractionHeight": 23.75,
+        "inputSDRShadowOpacity": 0.23999999463558197,
+        "inputShadowAmount": 75,
+        "inputShadowBlurRadius": 40,
+        "inputShadowColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.11999999731779099
+        ],
+        "inputShadowColorMatrixSaturation": 1.7999999523162842,
+        "inputShadowColorMatrixWhite": 1,
+        "inputShadowHeight": 76,
+        "inputShadowOpacity": 0.25,
+        "inputShadowVibrancyContribution": 1
+      },
+      "menu": [
+        190,
+        202,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        180,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scheme": "dark",
+      "count": 2,
+      "inputs": {
+        "inputBleedAmount": 20.299999999999997,
+        "inputBleedBlurRadius": 0,
+        "inputBleedColorMatrixBlack": 0,
+        "inputBleedColorMatrixSaturation": 1,
+        "inputBleedColorMatrixWhite": 0.5,
+        "inputBleedDarkenBlend": 0,
+        "inputBleedHeight": 20.299999999999997,
+        "inputBleedOpacity": 0,
+        "inputBlurDistance0": -29,
+        "inputBlurDistance4": 11.600000000000001,
+        "inputBlurRadius": 1.5714285714285714,
+        "inputClamp": 1,
+        "inputFaceColorMatrixBlack": 0.20000000298023224,
+        "inputFaceColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 0.6000000238418579,
+        "inputInnerRefractionAmount": -46.400000000000006,
+        "inputInnerRefractionHeight": 14.5,
+        "inputOuterRefractionAmount": 11.600000000000001,
+        "inputOuterRefractionHeight": 7.25,
+        "inputSDRShadowOpacity": 0.09428571164608002,
+        "inputShadowAmount": 36.25,
+        "inputShadowBlurRadius": 0,
+        "inputShadowColorMatrixFillColor": null,
+        "inputShadowColorMatrixSaturation": 1,
+        "inputShadowColorMatrixWhite": 0.5,
+        "inputShadowHeight": 23.200000000000003,
+        "inputShadowOpacity": 0.3866071403026581,
+        "inputShadowVibrancyContribution": 0
+      },
+      "menu": [
+        94,
+        58,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        84,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scheme": "dark",
+      "count": 4,
+      "inputs": {
+        "inputBleedAmount": 32.9,
+        "inputBleedBlurRadius": 65.8,
+        "inputBleedColorMatrixBlack": 0,
+        "inputBleedColorMatrixSaturation": 1,
+        "inputBleedColorMatrixWhite": 0.5,
+        "inputBleedDarkenBlend": 0,
+        "inputBleedHeight": 32.9,
+        "inputBleedOpacity": 0.25,
+        "inputBlurDistance0": -47,
+        "inputBlurDistance4": 18.8,
+        "inputBlurRadius": 2.428571428571429,
+        "inputClamp": 1,
+        "inputFaceColorMatrixBlack": 0.20000000298023224,
+        "inputFaceColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 0.6000000238418579,
+        "inputInnerRefractionAmount": -60,
+        "inputInnerRefractionHeight": 20,
+        "inputOuterRefractionAmount": 18.8,
+        "inputOuterRefractionHeight": 11.75,
+        "inputSDRShadowOpacity": 0.14571428298950195,
+        "inputShadowAmount": 58.75,
+        "inputShadowBlurRadius": 40,
+        "inputShadowColorMatrixFillColor": null,
+        "inputShadowColorMatrixSaturation": 1,
+        "inputShadowColorMatrixWhite": 0.5,
+        "inputShadowHeight": 37.6,
+        "inputShadowOpacity": 0.33839285373687744,
+        "inputShadowVibrancyContribution": 0.3125
+      },
+      "menu": [
+        94,
+        106,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        84,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scheme": "dark",
+      "count": 8,
+      "inputs": {
+        "inputBleedAmount": 66.5,
+        "inputBleedBlurRadius": 133,
+        "inputBleedColorMatrixBlack": 0,
+        "inputBleedColorMatrixSaturation": 1,
+        "inputBleedColorMatrixWhite": 0.5,
+        "inputBleedDarkenBlend": 0,
+        "inputBleedHeight": 66.5,
+        "inputBleedOpacity": 0.800000011920929,
+        "inputBlurDistance0": -95,
+        "inputBlurDistance4": 38,
+        "inputBlurRadius": 4,
+        "inputClamp": 1,
+        "inputFaceColorMatrixBlack": 0.20000000298023224,
+        "inputFaceColorMatrixFillColor": [
+          0,
+          0,
+          0,
+          0.4000000059604645
+        ],
+        "inputFaceColorMatrixWhite": 0.6000000238418579,
+        "inputInnerRefractionAmount": -60,
+        "inputInnerRefractionHeight": 20,
+        "inputOuterRefractionAmount": 38,
+        "inputOuterRefractionHeight": 23.75,
+        "inputSDRShadowOpacity": 0.23999999463558197,
+        "inputShadowAmount": 75,
+        "inputShadowBlurRadius": 40,
+        "inputShadowColorMatrixFillColor": null,
+        "inputShadowColorMatrixSaturation": 1,
+        "inputShadowColorMatrixWhite": 0.5,
+        "inputShadowHeight": 76,
+        "inputShadowOpacity": 0.25,
+        "inputShadowVibrancyContribution": 1
+      },
+      "menu": [
+        190,
+        202,
+        12,
+        0.25
+      ],
+      "active": true,
+      "row": [
+        180,
+        24,
+        7,
+        0.125
+      ],
+      "row_blur": 30,
+      "row_color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "schema": "liquid-plexiglass-scalar-cpu-producer-contract-v1",
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "recovered_source": {
+    "path": "model/primary_evidence/scalars/historical_cpu_to_air_bridge.json",
+    "sha256": "3705c9a964b1400939738ea9a163bd993557501a78915b7d66e1afc251d4abb0",
+    "source_metallib_sha256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a",
+    "source_quartzcore_disassembly_sha256": "bf88a03001f72a9f53c0dd634256e24a5ad401a23aa4b08c09b0a7ee8730640d"
+  },
+  "families": [
+    {
+      "family": "displacement_matrix",
+      "fields": [
+        {
+          "air_offset": 0,
+          "air_size": 16,
+          "air_type": "float4",
+          "air_field": "displacement_mat",
+          "key_id": null,
+          "exported_key": null,
+          "cpu_definition": "derived from source dimensions and Context transform",
+          "default": null,
+          "status": "exact dataflow; symbolic matrix body retained"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "final_blur_radius_scale",
+      "fields": [
+        {
+          "air_offset": 40,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "blur_radius",
+          "key_id": "0x164",
+          "exported_key": "_kCAFilterInputBlurRadius",
+          "cpu_definition": "float(key[0x164])",
+          "default": 30,
+          "status": "exact"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "edge_bleed_blur_radius_scale",
+      "fields": [
+        {
+          "air_offset": 44,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "edge_bleed_blur_radius",
+          "key_id": "0x157 + 0x14E",
+          "exported_key": "BleedOpacity + BleedBlurRadius",
+          "cpu_definition": "0 if key[0x157] ≤ 0; otherwise 0.5 × key[0x14E], then render-scale conversion",
+          "default": "1.0 / 100.0",
+          "status": "helper exact; final scale producer unresolved"
+        }
+      ],
+      "historical_cpu_producer_status": "bounded_exact_or_partial"
+    },
+    {
+      "family": "shadow_offset_geometry",
+      "fields": [
+        {
+          "air_offset": 64,
+          "air_size": 8,
+          "air_type": "float2",
+          "air_field": "shadow_offset",
+          "key_id": "0x1AB",
+          "exported_key": "_kCAFilterInputShadowOffset",
+          "cpu_definition": "geometryTransform(vec2(key[0x1AB]))",
+          "default": "(0,0)",
+          "status": "exact key/transform path"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "shadow_blur_scale",
+      "fields": [
+        {
+          "air_offset": 72,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "shadow_blur_radius",
+          "key_id": "0x1AC + 0x1A2",
+          "exported_key": "ShadowOpacity + ShadowBlurRadius",
+          "cpu_definition": "0 if key[0x1AC] ≤ 0; otherwise 0.5 × key[0x1A2], then render/surface scale",
+          "default": "1.0 / 25.0",
+          "status": "helper exact; final scale producer unresolved"
+        }
+      ],
+      "historical_cpu_producer_status": "bounded_exact_or_partial"
+    },
+    {
+      "family": "face_bleed_shadow_color_matrices",
+      "fields": [
+        {
+          "air_offset": 80,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "face_cm0",
+          "key_id": "0x176–0x179",
+          "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 88,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "face_cm1",
+          "key_id": "0x176–0x179",
+          "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 96,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "face_cm2",
+          "key_id": "0x176–0x179",
+          "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 104,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "bleed_cm0",
+          "key_id": "0x14F–0x152",
+          "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 112,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "bleed_cm1",
+          "key_id": "0x14F–0x152",
+          "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 120,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "bleed_cm2",
+          "key_id": "0x14F–0x152",
+          "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 128,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "shadow_cm0",
+          "key_id": "0x1A5–0x1A8",
+          "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 136,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "shadow_cm1",
+          "key_id": "0x1A5–0x1A8",
+          "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        },
+        {
+          "air_offset": 144,
+          "air_size": 8,
+          "air_type": "half4",
+          "air_field": "shadow_cm2",
+          "key_id": "0x1A5–0x1A8",
+          "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+          "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+          "default": null,
+          "status": "exact"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "shadow_face_opacity",
+      "fields": [
+        {
+          "air_offset": 156,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "shadow_face_opacity",
+          "key_id": "0x19F",
+          "exported_key": "_kCAFilterInputSDRShadowOpacity",
+          "cpu_definition": "CPU-derived from key[0x19F] and face/shadow state",
+          "default": null,
+          "status": "high-confidence name; exact expression retained"
+        }
+      ],
+      "historical_cpu_producer_status": "bounded_exact_or_partial"
+    },
+    {
+      "family": "bleed_darken",
+      "fields": [
+        {
+          "air_offset": 208,
+          "air_size": 8,
+          "air_type": "float2",
+          "air_field": "bleed_darken",
+          "key_id": "0x153",
+          "exported_key": "_kCAFilterInputBleedDarkenBlend",
+          "cpu_definition": "float2 from integer branch-selected constants",
+          "default": 0,
+          "status": "exact branch/destination"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "holding_tone_opacity",
+      "fields": [
+        {
+          "air_offset": 228,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "holding_tone_opacity",
+          "key_id": "0x19D + derived face state",
+          "exported_key": "_kCAFilterInputSDRHoldingToneEnabled",
+          "cpu_definition": "branch-selected value from key[0x19D] and derived face term",
+          "default": 0,
+          "status": "exact branch; scalar producer retained"
+        }
+      ],
+      "historical_cpu_producer_status": "exact"
+    },
+    {
+      "family": "clamp_limit_color_space_gamma",
+      "fields": [
+        {
+          "air_offset": 240,
+          "air_size": 4,
+          "air_type": "float",
+          "air_field": "clamp_limit",
+          "key_id": "0x166",
+          "exported_key": "_kCAFilterInputClamp",
+          "cpu_definition": "powf(key or initialized override, reciprocal Context transfer exponent)",
+          "default": 0,
+          "status": "operation/key exact; exponent producer open"
+        }
+      ],
+      "historical_cpu_producer_status": "bounded_exact_or_partial"
+    }
+  ],
+  "exact_equations": {
+    "bleed_blur": "0 if key[0x157]≤0; else 0.5×key[0x14E]",
+    "shadow_blur": "0 if key[0x1AC]≤0; else 0.5×key[0x1A2]",
+    "background_max_range": "maxNum(|key[0x14D]|,|key[0x182]|,|key[0x18B]|,|key[0x1A1]|)",
+    "foreground_roi_radius": "max(|key[0x193]|,|key[0x13C]|)"
+  },
+  "color_matrix": {
+    "constructor": "ColorMatrix::set_ycc_composite(white,black,saturation,fillColor)",
+    "destinations": [
+      "face_cm0..2",
+      "bleed_cm0..2",
+      "shadow_cm0..2"
+    ],
+    "conversion": "CPU rows converted to half4"
+  },
+  "unresolved_from_historical_contract": [
+    "Context state to final AIR constant-buffer packing/upload",
+    "LPF versus LPH selection",
+    "texture and render-target formats",
+    "sampler descriptor semantic decoding",
+    "complete displacement-matrix simplification",
+    "complete blur-alpha coefficient simplification",
+    "complex_refraction predicate",
+    "Context transfer exponent feeding clamp_limit",
+    "native Apple-GPU lowering",
+    "post-fragment compositor"
+  ],
+  "closure_effect": {
+    "cpu_producer_rediscovery_required": false,
+    "live_final_binding_join_and_heldout_validation_still_required": true,
+    "scalar_obligation_closed": false
+  },
+  "scope": "Recovered exact historical CPU→AIR producer/dataflow contract. This is not itself proof of the final live CPU/private-input→bound Apple uniform relation required by LG-P-SCALARS."
+}

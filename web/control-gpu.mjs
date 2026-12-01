@@ -1,6 +1,26 @@
 // Continuous rounded-rectangle control layers, final-sample GPU evaluation.
 import {shellSolidSample} from "./shell-layout.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+// Gaussian integral over a logical rounded capsule. A&S normal-CDF and
+// fixed 24-node midpoint quadrature are authored numerical choices, not CA kernels.
+function normalCdf(x){
+ const a=Math.abs(x),t=1/(1+.2316419*a);
+ const tail=.3989422804014327*Math.exp(-.5*a*a)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+ return x>=0?1-tail:tail;
+}
+export function controlShadowMask(rect,sigma,x,y){
+ const w=rect[2],h=rect[3],r=Math.min(w,h)/2,dx=x-rect[0]-w/2,dy=y-rect[1]-h/2,step=w/24;
+ if(Math.abs(dx)>w/2+8*sigma||Math.abs(dy)>h/2+8*sigma)return 0;
+ let a=0;
+ for(let i=0;i<24;i++){const u=-w/2+(i+.5)*step,v=Math.max(0,Math.abs(u)-(w/2-r)),half=h/2-r+Math.sqrt(Math.max(0,r*r-v*v));
+  a+=Math.exp(-.5*((dx-u)/sigma)**2)/sigma*.3989422804014327*step*(normalCdf((half-dy)/sigma)-normalCdf((-half-dy)/sigma));}
+ return Math.max(0,Math.min(1,a));
+}
+export function controlSolidSample(l,x,y){
+ if(!l.shadowSigma)return shellSolidSample(l,x,y);
+ const a=controlShadowMask(l.rect,l.shadowSigma,x,y)*l.color[3]*l.opacity;
+ return [l.color[0]*a,l.color[1]*a,l.color[2]*a,a];
+}
 export async function createControlSolidEvaluator(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
@@ -17,7 +37,7 @@ export async function createControlSolidEvaluator(){
     check();const {width,height,origin,rate}=view,size=plane.byteLength;
     if(!layers.length)return plane;
     const data=new Float32Array(layers.length*12);
-    layers.forEach((l,i)=>data.set([l.rect[0]-origin[0],l.rect[1]-origin[1],l.rect[2],l.rect[3],...l.color,l.radius,l.opacity,0,0],i*12));
+    layers.forEach((l,i)=>data.set([l.rect[0]-origin[0],l.rect[1]-origin[1],l.rect[2],l.rect[3],...l.color,l.radius,l.opacity,l.shadowSigma??0,0],i*12));
     const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
     if(!data.every(Number.isFinite)||size>limit||data.byteLength>limit||Math.ceil(width/8)>device.limits.maxComputeWorkgroupsPerDimension||Math.ceil(height/8)>device.limits.maxComputeWorkgroupsPerDimension)throw RangeError("Control GPU transport exhausted");
     const head=new ArrayBuffer(16),dv=new DataView(head);dv.setUint32(0,width,true);dv.setUint32(4,height,true);dv.setUint32(8,layers.length,true);dv.setFloat32(12,1/rate,true);
@@ -38,7 +58,7 @@ export async function createControlSolidEvaluator(){
      for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
       const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
       let c=Array.from(plane.subarray(i*4,i*4+4));
-      for(const l of layers){const p=shellSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
+      for(const l of layers){const p=controlSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
       result.set(c,i*4);
      }
      read.unmap();flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");return result;

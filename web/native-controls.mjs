@@ -1,6 +1,6 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
-import {Glass,glassEffect,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,WebGPUUnavailableError} from "./index.mjs";
+import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,field,WebGPUUnavailableError} from "./index.mjs";
 import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
@@ -10,7 +10,7 @@ import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {observedBlurWord} from "./public-scalars.mjs";
 import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
-import {BUTTON_CAPTURES,BUTTON_MATRICES} from "./control-captures.mjs";
+import {BUTTON_CAPTURES,BUTTON_MATRICES,MENU_REPLAY_TEMPLATES} from "./control-captures.mjs";
 
 const clamp=x=>Math.max(0,Math.min(1,x)),unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
 const vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
@@ -119,19 +119,27 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
  if(s.kind==="segmented"){
   background();const sw=w/s.count;
   for(let i=0;i<s.count;i++){const j=s.rtl?s.count-1-i:i;regions.items.push(f([j*sw,0,sw,h]));}
-  const selection=regions.items[s.selected],z=s.enabled?1:.25;
+  const insetRect=i=>{const b=regions.items[i],inset=(s.rtl?s.count-1-i:i)===0?0:Math.min(k,b[2]*.1);return [b[0]+inset,b[1],b[2]-inset,b[3]];};
+  const selection=insetRect(s.selected),z=s.enabled?1:.25;
   for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,6*k,c,z);
-  if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const b=regions.items[s.highlight],inset=Math.min(k,b[2]*.1);const r=[b[0]+inset,b[1],b[2]-2*inset,b[3]];q("press",r,6*k,neutral(scheme,overlayAlpha));q("press-2",r,6*k,neutral(scheme,overlayAlpha));}
-  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw-k/2,5*k,k,14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
+  if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,6*k,neutral(scheme,overlayAlpha));q("press-2",r,6*k,neutral(scheme,overlayAlpha));}
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
   const k=h/16,tw=Math.min(w,20*k),v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
   regions.track=track;regions.thumb=[cx-tw/2,y,tw,h];
   q("track",track,3*k,neutral(scheme,overlayAlpha));
   if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,3*k,c);else q("fill-disabled",fill,3*k,neutral(scheme,overlayAlpha),.25);}
-  // Light thumb body is observed white; dark RBDrawingLayer shadow/body is a bounded approximation.
-  q("thumb-shadow",[cx-tw/2,y+Math.min(k,h*.05),tw,h],8*k,[0,0,0,.15],s.enabled?1:.5);
-  q("thumb",regions.thumb,8*k,scheme==="light"?[1,1,1,1]:[.85,.85,.87,1],s.enabled?1:.5);
+  // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
+  // Analytic Gaussian parameters are fitted to owned native cacheDisplay samples.
+  const dark=scheme==="dark",z=s.enabled?1:.5,body=dark?.9531050324440002:1;
+  const shadows=dark?[[6,3,.04451236540953556],[1,1,.06632307068543485]]:[[4,3,0],[2,1,.07773755939056767]];
+  for(const [i,[sigma,dy,alpha]] of shadows.entries()){
+   if(alpha===0)continue;
+   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[cx-tw/2,y+dy*k,tw,h],Math.min(8*k,tw/2),scheme,"solid",[0,0,0,alpha],z);
+   solid.push({...l,shadowSigma:sigma*k});
+  }
+  q("thumb",regions.thumb,8*k,[body,body,body,1],z);
  }else if(s.kind==="button"){
   glass.push({id:"button",rect:r,radius:Math.min(6*k,w/2),profile:s.style,pressed:s.pressed,opacity:1});
  }else{
@@ -163,9 +171,48 @@ function rows(m){
 }
 function filterMatrix(q,k){const p="input"+k+"ColorMatrix",c=q[p+"FillColor"]?.components??[0,0,0,0];return {white:q[p+"White"],black:q[p+"Black"],saturation:q[p+"Saturation"],fill:[c[0]*c[3],c[1]*c[3],c[2]*c[3],c[3]]};}
 const half=x=>decodeBinary16(binary16Bits(Math.fround(x)));
-export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true}={}){
+// Native menu CAFilter scalar families, constrained by six independent Oracle
+// cases plus two three-item controls. The clamp continuation outside witnesses
+// is a bounded extension; no unrestricted private parameter selector is claimed.
+export function menuFilterScalars(scheme,size){
+ if(!["light","dark"].includes(scheme)||!vec(size,2)||size.some(x=>x<4||x>16384))throw RangeError("Invalid logical menu size");
+ const d=Math.min(...size),dark=scheme==="dark",f=Math.fround;
+ const radius=Math.min(4,Math.max(4/3,(d+8)/42)),v=clamp((d-64)/96),z=clamp((d-48)/112),sdr=f(f(.24)*f(radius/4));
+ return freeze({d,radius,innerAmount:Math.max(-60,-.8*d),innerHeight:Math.min(20,.25*d),outerAmount:.2*d,outerHeight:.125*d,
+  shadowAmount:Math.min(75,.625*d),shadowHeight:.4*d,shadowBlurRadius:v>0?40:0,shadowOpacity:f((dark?.4:.5)-z*(dark?.15:.25)),shadowVibrancy:f(v),
+  sdrShadow:sdr,shadowBaseAlpha:f(sdr+(dark?0:f(.12))),bleedAmount:.35*d,bleedHeight:.35*d,bleedBlurRadius:v>0?.7*d:0,bleedOpacity:f(v*(dark?.8:.5)),
+  blurDistance:-d*.5,scale:.25,rowScale:.125,rowBlur:30,rowRadius:7,rowFillOpacity:.75});
+}
+// Exact active lanes at all eight retained same-input native replays. Prefix
+// and source-dependent displacement are intentionally not reconstructed.
+export function menuReplayBytes(scheme,size,selectedSurfaceScale=.25){
+ const q=menuFilterScalars(scheme,size),f=Math.fround;
+ if(!Number.isFinite(selectedSurfaceScale)||selectedSurfaceScale<=0||selectedSurfaceScale>1)throw RangeError("Invalid menu source scale");
+ const bytes=Uint8Array.from(MENU_REPLAY_TEMPLATES[scheme+"-3"].match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
+ const put=(i,x)=>d.setFloat32(i,x,true),halfPut=(i,x)=>d.setUint16(i,binary16Bits(f(x)),true);
+ const factor=f(f(selectedSurfaceScale)*f(1.6)),aux=(r,o)=>o===0?0:f(f(f(r)*.5)*factor);
+ put(16,q.innerAmount);put(20,1/q.innerHeight);put(24,q.outerAmount);put(28,1/q.outerHeight);
+ put(40,observedBlurWord(q.radius,1,selectedSurfaceScale));put(44,aux(q.bleedBlurRadius,q.bleedOpacity));
+ put(48,q.bleedAmount);put(52,1/q.bleedHeight);put(56,q.shadowAmount);put(60,1/q.shadowHeight);put(72,aux(q.shadowBlurRadius,q.shadowOpacity));
+ put(152,q.shadowVibrancy);put(156,q.shadowBaseAlpha);halfPut(168,q.blurDistance);halfPut(180,q.bleedOpacity);halfPut(190,q.shadowOpacity);
+ const shadow=nativeFaceMatrix({white:scheme==="dark"?.5:1,black:0,saturation:scheme==="dark"?1:1.8,premultipliedFill:[0,0,0,q.shadowBaseAlpha]}).nativeFaceBinding;
+ bytes.set(Uint8Array.from(shadow.match(/../g),v=>parseInt(v,16)),176);
+ return bytes;
+}
+export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr=1,face=null,selectedSurfaceScale=null,captured=true,size=null}={}){
  if(!rect(sourceRect)||!["light","dark"].includes(scheme)||!["regular","clear","prominent","menu"].includes(profile)||typeof pressed!=="boolean"||typeof captured!=="boolean"||!Number.isFinite(edr)||edr<0)throw RangeError("Invalid control optical context");
  const p=CONTROL_EVIDENCE.profiles[profile+"-"+scheme],hex=BUTTON_CAPTURES[profile+"-"+scheme+"-"+pressed];
+ if(profile==="menu"){
+  const menuSize=size??p.size,bytes=menuReplayBytes(scheme,menuSize,selectedSurfaceScale??.25);
+  if(face!==null){
+   if(!vec(face.fill,4)||!face.fill.every(unit)||face.fill.slice(0,3).some(x=>x>face.fill[3])||!Number.isFinite(face.white)||face.white<0||face.white>1.2||!unit(face.black)||!Number.isFinite(face.saturation)||face.saturation<0||face.saturation>2)throw RangeError("Invalid resolved control face");
+   const f=rows(face);
+   const d=new DataView(bytes.buffer);f.forEach((x,i)=>d.setUint16(128+2*i,binary16Bits(Math.fround(x)),true));
+  }
+  const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
+  return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Menu scalar family and owned same-input native shader replays; explicit logical source remap, offscreen context and general-size extension",captured:false});
+ }
+
  if(captured&&hex&&face===null&&selectedSurfaceScale===null){
   const bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
   if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
@@ -173,7 +220,7 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
   return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Native owned button binding, host source extent remapped",captured:true});
  }
- // Measured menu CAFilter graph projected into the existing continuous AIR ABI.
+ // Explicit non-menu graph fallback projected into the existing continuous AIR ABI.
  // Source scale, clamp gamma, auxiliary blur, shadow contribution and extended-white
  // row transport are bounded host conventions until a native encoder join is obtained.
  const q=p.filter,scale=selectedSurfaceScale??(profile==="clear"?.5:.25);
@@ -203,19 +250,52 @@ export function nativeControlForegroundQuery(layout,layer,operands){
 }
 
 const over=(d,c,opacity=1)=>{const a=c[3]*opacity;return d.map((v,i)=>c[i]*opacity+v*(1-a));};
+// Oracle row graph: normalized monochrome backdrop, soft-light tint, .75 fill.
+// Three-node Gaussian quadrature per axis, sigma=radius/2, and the standard
+// separable soft-light/luma equations are bounded host approximations.
+const rowNodes=[-15*Math.sqrt(3),0,15*Math.sqrt(3)],rowWeights=[1/6,2/3,1/6];
+function selectionColor(rgb,tint){
+ const l=clamp(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]),d=l<=.25?((16*l-12)*l+4)*l:Math.sqrt(l);
+ return [...tint.slice(0,3).map(t=>.75*t+.25*(t<=.5?l-(1-2*t)*l*(1-l):l+(2*t-1)*(d-l))),1];
+}
+async function menuSelection(plane,l,point,n,surface,source,b,sr,gpu){
+ const [left,top,w,h]=sr,offset=b.uniforms.shadowOffset??[0,0],rows=[];
+ let queries=[],tasks=[];
+ const flush=async()=>{
+  if(!queries.length)return;
+  const results=gpu?await gpu.evaluate(queries,b.uniforms,b.bleed):queries.map(p=>evaluateAirBackground(p,b.uniforms,(uv,lod)=>source.sample(uv,lod),b.bleed));
+  for(let i=0;i<results.length;i++){
+   const [row,weight]=tasks[i],p=queries[i],c=over(source.sample(p.uv,0),results[i].rgba);
+   for(let k=0;k<3;k++)row.rgb[k]+=weight*clamp(c[3]>0?c[k]/c[3]:0);
+  }
+  queries=[];tasks=[];
+ };
+ for(let i=0;i<n;i++){
+  const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;
+  const row={i,rgb:[0,0,0]};rows.push(row);
+  for(let a=0;a<3;a++)for(let c=0;c<3;c++){
+   const px=x+rowNodes[a],py=y+rowNodes[c],g=field(surface,px,py),sd=field(surface,px+offset[0],py+offset[1]).distance;
+   queries.push({uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1});
+   tasks.push([row,rowWeights[a]*rowWeights[c]]);if(queries.length===4096)await flush();
+  }
+  // Bound temporary memory independently of output dimensions.
+  if(rows.length===512){await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);rows.length=0;}
+ }
+ await flush();for(const r of rows)plane.set(selectionColor(r.rgb,l.color),r.i*4);
+}
 // Evaluate each layer at final logical subsamples. Source textures are immutable
 // input mips; no pre-rendered optical or animation raster is rescaled.
 export async function renderNativeControlFrame(layout,scene,viewport,{backend="auto",source=null,bindings={}}={}){
  if(!layout||!Array.isArray(layout.solid)||!Array.isArray(layout.glass)||!["auto","cpu","gpu"].includes(backend)||layout.solid.length>512||layout.glass.length>1)throw RangeError("Invalid control frame");
- for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring)throw RangeError("Invalid control layer");}
+ for(const l of layout.solid){if(l.kind!=="solid"||!rect(l.rect)||!vec(l.color,4)||!l.color.every(unit)||!unit(l.opacity)||!Number.isFinite(l.radius)||l.radius<0||l.radius>Math.min(l.rect[2],l.rect[3])/2||l.segment||l.ring||l.shadowSigma!==undefined&&(!Number.isFinite(l.shadowSigma)||l.shadowSigma<=0||l.shadowSigma>16384))throw RangeError("Invalid control layer");}
  const v=validateViewport(viewport),n=v.width*v.height,count=v.samples*v.samples;
- if(n*count*(layout.solid.length+layout.glass.length+1)>134217728)throw RangeError("Control sample budget exceeded");
+ if(n*count*(layout.solid.length+layout.glass.length+1+24*layout.solid.filter(l=>l.shadowSigma).length+9*layout.solid.filter(l=>l.id==="menu-highlight").length)>134217728)throw RangeError("Control sample budget exceeded");
  const out=new Float32Array(n*4),world=Math.max(1,...layout.rect.map(Math.abs),...v.origin.map(Math.abs));
  if(world*Number.EPSILON*16>v.pixel/16)throw RangeError("Control coordinate precision exhausted");
  const optical=layout.glass[0];if(optical&&(!rect(optical.rect)||!unit(optical.opacity)||!Number.isFinite(optical.radius)||optical.radius<0||optical.radius>Math.min(optical.rect[2],optical.rect[3])/2))throw RangeError("Invalid control optical layer");
  const src=optical?(source??shellSourceFromScene(scene)):null;
  if(optical&&(!(src.source instanceof AirMipSource)||!rect(src.sourceRect)))throw RangeError("Invalid control source");
- let gpu=null,appearance=null;
+ let gpu=null,appearance=null,rowGpu=null;
  try{
   const localScale=Math.max(v.width/v.rate,v.height/v.rate,...layout.solid.flatMap(l=>[Math.abs(l.rect[0]-v.origin[0]),Math.abs(l.rect[1]-v.origin[1]),l.rect[2],l.rect[3]]));
   const gpuPrecision=localScale*2**-23*16<=v.pixel/16;
@@ -233,11 +313,11 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
    const solids=async layers=>{
     if(!layers.length)return;
     if(gpu){plane=await gpu.evaluate(layers,plane,view);return;}
-    for(let i=0;i<n;i++){const [x,y]=point(i);let c=Array.from(plane.subarray(i*4,i*4+4));for(const l of layers)c=over(c,shellSolidSample(l,x,y));plane.set(c,i*4);}
+    for(let i=0;i<n;i++){const [x,y]=point(i);let c=Array.from(plane.subarray(i*4,i*4+4));for(const l of layers)c=over(c,controlSolidSample(l,x,y));plane.set(c,i*4);}
    };
    await solids(below);
    if(optical){
-    const b=bindings[optical.id]??nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1});
+    const b=bindings[optical.id]??nativeControlOptics(optical.profile,layout.scheme,{sourceRect:src.sourceRect,pressed:optical.pressed,edr:src.edr??1,size:optical.rect.slice(2)});
     const surface=glassEffect({rect:optical.rect,shape:"rounded-rectangle",radii:[optical.radius,optical.radius,optical.radius,optical.radius],glass:new Glass({style:optical.profile==="clear"?"clear":"regular",scheme:layout.scheme})});
     const f=await renderAirFrame(surface,src.source,b.uniforms,view,{sourceRect:b.sourceRect??src.sourceRect,backend,bleed:b.bleed});
     // Optical output is premultiplied. Group opacity is applied once.
@@ -248,14 +328,17 @@ export async function renderNativeControlFrame(layout,scene,viewport,{backend="a
      const flush=async()=>{if(!qs.length)return;const a=appearance?await appearance.evaluate(qs):qs.map(q=>({rgba:vibrantColorMatrix(q)}));a.forEach((r,j)=>plane.set(r.rgba,indices[j]*4));qs=[];indices=[];};
      for(let i=0;i<n;i++){const [x,y]=point(i);if(shellSolidSample(l,x,y)[3]===0)continue;const [rx,ry,rw,rh]=src.sourceRect,q=nativeControlForegroundQuery(layout,role,{sourceAlpha:1,sampled:src.source.sample([(x-rx)/rw,(y-ry)/rh],0),destination:Array.from(plane.subarray(i*4,i*4+4))});qs.push(q);indices.push(i);if(qs.length===4096)await flush();}await flush();
     }
-    await solids(above);
+    if(optical.profile==="menu"&&above.length){
+     if(f.backend==="gpu"&&!rowGpu)rowGpu=await createAirOpticsEvaluator(src.source);
+     for(const l of above)await menuSelection(plane,l,point,n,surface,src.source,b,b.sourceRect??src.sourceRect,rowGpu);
+    }else await solids(above);
     for(let i=0;i<n;i++)trigger.set(over(Array.from(trigger.subarray(i*4,i*4+4)),Array.from(plane.subarray(i*4,i*4+4)),optical.opacity),i*4);
     plane=trigger;
    }
    for(let i=0;i<out.length;i++)out[i]+=plane[i]/count;
   }
   return out;
- }finally{appearance?.dispose();gpu?.dispose();}
+ }finally{rowGpu?.dispose();appearance?.dispose();gpu?.dispose();}
 }
-import {createControlSolidEvaluator} from "./control-gpu.mjs";
+import {createControlSolidEvaluator,controlSolidSample} from "./control-gpu.mjs";
 export {CONTROL_EVIDENCE};
