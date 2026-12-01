@@ -25,6 +25,13 @@ try{
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,i,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
   }
+  // Full witness dimensions, including exact half-point segment boundaries.
+  for(const scheme of ["dark","light"]){
+   const s=advance(state("segmented",{scheme}),"down",0,{index:1}),l=layout(s,{rect:[4,4,169.5,24],time:.15});
+   const v={width:178,height:32,samples:1};
+   const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+   for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"segment-boundary",scheme,j,e,a:a[j],b:b[j]}));max=Math.max(max,e);channels++;}frames++;
+  }
   return {adapter,frames,channels,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
  });
  if(native){assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);}

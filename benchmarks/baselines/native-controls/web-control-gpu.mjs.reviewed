@@ -1,4 +1,5 @@
 // Continuous rounded-rectangle control layers, final-sample GPU evaluation.
+import {shellSolidSample} from "./shell-layout.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 export async function createControlSolidEvaluator(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
@@ -26,8 +27,21 @@ export async function createControlSolidEvaluator(){
      const src=make(plane,GPUBufferUsage.STORAGE),ls=make(data,GPUBufferUsage.STORAGE),h=make(head,GPUBufferUsage.UNIFORM);
      const out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});buffers.push(out);
      const read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});buffers.push(read);
-     const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[src,ls,h,out].map((buffer,binding)=>({binding,resource:{buffer}}))});
-     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);device.queue.submit([enc.finish()]);await read.mapAsync(GPUMapMode.READ);const result=new Float32Array(read.getMappedRange()).slice();read.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");return result;
+     const flags=device.createBuffer({size:size/4,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});buffers.push(flags);
+     const flagRead=device.createBuffer({size:size/4,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});buffers.push(flagRead);
+     const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[src,ls,h,out,flags].map((buffer,binding)=>({binding,resource:{buffer}}))});
+     const enc=device.createCommandEncoder(),p=enc.beginComputePass();p.setPipeline(pipeline);p.setBindGroup(0,bind);p.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));p.end();enc.copyBufferToBuffer(out,0,read,0,size);enc.copyBufferToBuffer(flags,0,flagRead,0,size/4);device.queue.submit([enc.finish()]);
+     await Promise.all([read.mapAsync(GPUMapMode.READ),flagRead.mapAsync(GPUMapMode.READ)]);
+     const result=new Float32Array(read.getMappedRange()).slice(),uncertain=new Uint32Array(flagRead.getMappedRange());
+     // Resolve only f32-near-boundary samples in logical f64, preserving exact
+     // source-over order. No cached raster, no approximate coverage threshold.
+     for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
+      const x=origin[0]+(i%width+.5)/rate,y=origin[1]+(Math.floor(i/width)+.5)/rate;
+      let c=Array.from(plane.subarray(i*4,i*4+4));
+      for(const l of layers){const p=shellSolidSample(l,x,y);c=c.map((d,k)=>p[k]+d*(1-p[3]));}
+      result.set(c,i*4);
+     }
+     read.unmap();flagRead.unmap();check();if(!result.every(Number.isFinite))throw Error("Nonfinite control frame");return result;
     }finally{for(const b of buffers)b.destroy();}
    }
   });

@@ -420,19 +420,19 @@
     },
     {
       "path": "web/control-gpu.mjs",
-      "gitBlob": "eb8e869f76e88760a3d9d6865b40372c5c76e107",
+      "gitBlob": "55d0aef69d54bbfad7d0b385f9cf57cb28ef56f1",
       "line": 1,
       "anchor": "// Continuous rounded-rectangle control layers, final-sample GPU evaluation.",
       "classification": "mixed",
-      "scope": "Independent GPU dispatch of logical rounded-rectangle coverage, final-sample composition, explicit precision policy and bounded resource transport."
+      "scope": "Independent GPU dispatch of logical rounded-rectangle coverage, final-sample composition, explicit precision policy and bounded resource transport. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold."
     },
     {
       "path": "web/control-solids.wgsl",
-      "gitBlob": "b380401be8d67b716b2c3bb5a14a242e37a1b031",
+      "gitBlob": "16d82f2500b48f6c3cf87b9ae3d380688bfce59d",
       "line": 1,
       "anchor": "struct Layer { rect: vec4<f32>, color: vec4<f32>, params: vec4<f32> }",
       "classification": "mixed",
-      "scope": "Portable analytic rounded-rectangle coverage and premultiplied layer composition for measured control geometry."
+      "scope": "Portable analytic rounded-rectangle coverage and premultiplied layer composition for measured control geometry. Near-boundary uncertainty is resolved analytically in f64; no raster or approximate coverage threshold."
     },
     {
       "path": "web/dashboard-glass-material.js",
