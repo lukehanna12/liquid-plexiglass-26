@@ -227,3 +227,62 @@ fn resolved_container_batch_binding_and_render() {
     }
     assert_eq!(frame.len() * 16, reference.len());
 }
+
+#[test]
+fn projected_container_tint_frame_matches_js_fixture() {
+    use liquid_plexiglass_26::{native_filter::resolve_container_batch, public::EffectContainer};
+    let mut c = EffectContainer::new(16.).unwrap();
+    c.add(
+        Effect::new(
+            "a",
+            [0., 0., 24., 24.],
+            Glass::REGULAR,
+            PublicShape::Capsule,
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    c.add(
+        Effect::new(
+            "b",
+            [24., 0., 80., 80.],
+            Glass::REGULAR.tint([1., 0., 0., 0.5]).unwrap(),
+            PublicShape::Capsule,
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    let groups = c.backdrop_batches();
+    let g = &groups[0];
+    let b = resolve_container_batch(g, TEMPLATE, Layout::Sdf272, 1., input(0)).unwrap();
+    let source = MipSource::from_half_words(vec![(
+        64,
+        64,
+        [0x3400, 0x3800, 0x3a00, 0x3c00].repeat(4096),
+    )])
+    .unwrap();
+    let view = Viewport {
+        width: 24,
+        height: 8,
+        origin: [10., 8.],
+        density: 1.,
+        magnification: 1.,
+        samples: 2,
+    };
+    let frame = b
+        .render_container_batch_with_tint(g, 16., &source, &view, [-8., -8., 128., 128.])
+        .unwrap();
+    let base = b
+        .render_container_batch(g, 16., &source, &view, [-8., -8., 128., 128.])
+        .unwrap();
+    assert_ne!(frame, base);
+    let reference = include_bytes!(
+        "../evidence/qualification/native-container-appearance/portable-tint-frame.bin"
+    );
+    assert_eq!(reference.len(), frame.len() * 16);
+    for (a, bb) in frame.iter().flatten().zip(reference.chunks_exact(4)) {
+        let v = f32::from_le_bytes(bb.try_into().unwrap()) as f64;
+        assert!((a - v).abs() < 2e-6, "{a} != {v}");
+    }
+    assert!(frame.iter().zip(base).all(|(a, b)| a[3] == b[3]));
+}

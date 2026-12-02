@@ -189,3 +189,53 @@ interactive highlight compositor is not reproduced by this backdrop-only
 route. Default presentation still uses the portable appearance projection.
 The original static corpus remains unchanged; new raw evidence and probe
 are retained in `evidence/qualification/native-container-shared/`.
+
+
+### Native static container tint appearance
+
+The mounted follow-up preserves 708 observations across eight captures.
+The 144 mask observations establish that each distinct tint gradient
+retains every collapsed backdrop element, hiding members of the other
+tints. A white destination-in fill clips the combined tint layers to the
+shared silhouette. Explicit unions retain the first member's tint.
+The continuous gradient uses white/white/transparent alpha stops at
+signed distances -1, 0 and 10 points, premultiplied interpolation, and
+the measured float32 cubic controls (0.60938, 0.00663), (0.47124, 0.99115).
+The x coordinate is inverted rather than treating the Bezier parameter
+as the distance fraction. Native tint layer order varies across mounted
+configuration history; the portable order is deterministic first appearance.
+
+`nativeContainerAppearancePlan` and Rust `container_appearance_plan`
+expose tint membership and captured matrices for explicit sRGB red and blue.
+The latter are **not** SwiftUI dynamic system Color.red/blue. Forty-six
+qualified hue/alpha observations (920 float32 words) cover Regular and Clear,
+both appearances and six opacity values. Two initial all-zero matrix
+observations are retained but excluded from hue invariance. Other hues
+return an unresolved matrix; no interpolation of unknown native colors
+is claimed. The JS plan also exposes the retained static key/fill
+highlight descriptors (white, 1 point height, half strength, 0.7 curvature,
+angles -pi/4 and 3pi/4, pi/2 spreads). Highlight execution remains unresolved.
+
+`renderResolvedContainerBatchFrame` and `renderAirUnionFrame` accept
+`tintProjection:true`; the corresponding Rust routes are
+`Binding::render_container_batch_with_tint` and
+`render_air_union_with_tint`. This optional path applies the measured
+visibility/gradient and hue matrices to the resolved backdrop at each
+final logical subsample; the native RGB color-space and backdrop-aware
+compositor is **not** identified. It explicitly uses a portable
+straight-color affine interpolation preserving alpha. Unknown hue matrices
+reject the opt-in request. The existing background-only default is unchanged.
+The tint-frame fixture is generated cross-backend parity, not a native
+framebuffer capture. No intermediate mask raster or output-dependent
+geometry has been introduced.
+
+The 25F80 QuartzCore AIR extraction also identifies the native
+`sdf_gen_field` nearest-seed distance/alpha correction and
+`sdf_gen_gradients` centered-difference reconstruction. Source module
+hashes and a reproducible local extractor are retained. These stages
+consume intermediate textures; their presence does not identify the
+upstream smoothness-to-boundary selection, and copying them into the
+portable geometry would violate resolution independence. Ordinary
+smooth-min remains explicitly approximate. Animated topology,
+native highlight composition and unrestricted hue/color adaptation
+are not qualified.

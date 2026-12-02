@@ -22,7 +22,8 @@ export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags} from "./public-scalars.mjs";
-export {nativeStaticTintGraph} from "./native-tint.mjs";
+import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint} from "./native-tint.mjs";
+export {nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
 export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
@@ -539,14 +540,35 @@ export async function renderResolvedContainerBatchFrame(group,spacing,source,tem
  const a=resolveContainerBatchFilter(group,template,inputs);
  return renderAirUnionFrame(group,spacing,source,a.uniforms,viewport,{...options,bleed:a.bleed,shadowOffset:a.uniforms.shadowOffset});
 }
+/** Static native appearance layer plan over an already collapsed backdrop batch.
+ * Each gradient retains the batch geometry and hides elements of other tints.
+ * Unknown color matrices are explicitly unresolved, never approximated here.
+ */
+export function nativeContainerAppearancePlan(group){
+ if(!Array.isArray(group)||!group.length||!group.every(s=>nativeContainerEligible(s)&&s.glass.style!=="identity"&&s.glass.style===group[0].glass.style&&s.glass.scheme===group[0].glass.scheme))throw RangeError("Expected native backdrop batch");
+ const tints=[];
+ for(let i=0;i<group.length;i++){
+  const g=group[i].glass;if(!g.hasTint)continue;
+  let t=tints.find(t=>t.rgba.every((v,j)=>v===g.rgba[j]));
+  if(!t){t={rgba:g.rgba,visible:Array(group.length).fill(false),matrix:nativeContainerTintMatrix(g.scheme,g.rgba)};tints.push(t);}
+  t.visible[i]=true;
+ }
+ return freezeData({tints,gradientDistances:[-1,0,10],gradientAlpha:[1,1,0],gradientCurve:nativeContainerTintCurve,premultiplied:true,clip:tints.length?"destIn":null,
+  highlight:{curvature:.7,keyAmount:.5,fillAmount:.5,keyAngle:-Math.PI/4,fillAngle:3*Math.PI/4,keyHeight:1,fillHeight:1,keySpread:Math.PI/2,fillSpread:Math.PI/2,global:false}});
+}
 // Explicit host mapping. No inference of native capture coordinates or uniforms.
 // Coverage is final-pixel quadrature, not an emulation of native fwidth.
 export function renderAirFrame(surface,source,uniforms,viewport,options){
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
+ if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
+ const tintLayers=tintProjection?nativeContainerAppearancePlan(group).tints.map(t=>{
+  if(!t.matrix)throw RangeError("Unqualified container tint matrix");
+  return {members:group.filter((_,i)=>t.visible[i]),matrix:t.matrix};
+ }):[];
  validateAirUniforms(uniforms);if(bleed!==null)validateAirBleed(bleed);
  const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
  const extent={origin:sourceRect.slice(0,2),step:sourceRect.slice(2)};
@@ -561,17 +583,22 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  if(useGPU)try{gpu=await createAirOpticsEvaluator(source);}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
 
  const [left,top,w,h]=sourceRect,geometry=(x,y)=>group.length===1?field(group[0],x,y,{tolerance:plan.budget}):unionField(group,x,y,spacing,plan.budget);
- let batch=[],indices=[];
+ const appearance=(c,p,x,y)=>{
+  if(!p.coverage||!tintLayers.length)return c;
+  for(const t of tintLayers)c=projectContainerTint(c,unionField(t.members,x,y,spacing,plan.budget).distance,t.matrix);
+  return c;
+ };
+ let batch=[],indices=[],positions=[];
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
- const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],r.rgba));batch=[];indices=[];};
+ const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
  try{
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=geometry(px,py);
    const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance;
    const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
    const i=y*width+x;
-   if(gpu){batch.push(p);indices.push(i);if(batch.length===4096)await flush();}
-   else accumulate(i,evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba);
+   if(gpu){batch.push(p);indices.push(i);positions.push([px,py]);if(batch.length===4096)await flush();}
+   else accumulate(i,appearance(evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba,p,px,py));
   }
   if(gpu)await flush();
   return {rgba:out,backend:gpu?"gpu":"cpu",precision:plan};

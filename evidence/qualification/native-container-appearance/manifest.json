@@ -1,0 +1,91 @@
+{
+  "target": "macOS 26.5.1 25F80 / Apple M2",
+  "observations": 708,
+  "maskObservations": 144,
+  "alphaObservations": 48,
+  "qualifiedMatrixObservations": 46,
+  "maskLayers": 112,
+  "hiddenElements": 112,
+  "highlightObservations": 216,
+  "clipObservations": 144,
+  "matrixWords": 920,
+  "captures": [
+    {
+      "file": "container-effects-dark.jsonl.gz",
+      "kind": "effects",
+      "scheme": "dark",
+      "rows": 198,
+      "sha256": "ea3f16cf9c5205123b189d38d6a5724c3f2e8985e78a3c33eaa596615e7a4113"
+    },
+    {
+      "file": "container-effects-light.jsonl.gz",
+      "kind": "effects",
+      "scheme": "light",
+      "rows": 198,
+      "sha256": "d7d8b426b9daa118f5096d556781517cbd9599840304ab7e0074f3b17a401344"
+    },
+    {
+      "file": "container-timing-dark.jsonl.gz",
+      "kind": "timing",
+      "scheme": "dark",
+      "rows": 60,
+      "sha256": "d2f39cfa846c419756386deec648f9f3c808fb6bdd458a96b653976251c0866d"
+    },
+    {
+      "file": "container-timing-light.jsonl.gz",
+      "kind": "timing",
+      "scheme": "light",
+      "rows": 60,
+      "sha256": "9146b862040bc1696a978e247373b20dba1de57c9116197be4e15d59ee1851d2"
+    },
+    {
+      "file": "container-masks-dark.jsonl.gz",
+      "kind": "masks",
+      "scheme": "dark",
+      "rows": 72,
+      "sha256": "98f07e67227e5e900d806253a362f17bfcfa9c8715186bce67a8b9c0a82e1e4a"
+    },
+    {
+      "file": "container-masks-light.jsonl.gz",
+      "kind": "masks",
+      "scheme": "light",
+      "rows": 72,
+      "sha256": "20877af884bf71f9f4e31a1c4fdd16a76932b8c51ad3f17879c346d130c4a9aa"
+    },
+    {
+      "file": "container-alpha-dark.jsonl.gz",
+      "kind": "alpha",
+      "scheme": "dark",
+      "rows": 24,
+      "sha256": "744a7858fa6307afe949881ad936629b673ad3fc82b6ebbea070713d1a9df4ce"
+    },
+    {
+      "file": "container-alpha-light.jsonl.gz",
+      "kind": "alpha",
+      "scheme": "light",
+      "rows": 24,
+      "sha256": "c2f37ac882e187b306bf691b331a0576b6a4837289927c982334acdf97911150"
+    }
+  ],
+  "excluded": "Initial zero-alpha red matrix on each appearance transiently all zero; omitted from hue-word invariance, retained raw. System dynamic Color.red/blue used in masks, explicit RGB hues in alpha sweep.",
+  "files": {
+    "ContainerAlphaProbe.swift": "aa41e81cbf30e0b3d72ac2de55119d022753ba78c9f2150889a497f5d47e0604",
+    "ContainerEffectsProbe.swift": "2ccc49cd49f4f74b0d1a3264a83fafbc23f1aff6524b518174db8dc852c3c535",
+    "ContainerMasksProbe.swift": "060ff15b2d97e0c268f68fecd601ada9838d4a02ba04c6f6794a9de72d7f7293",
+    "ContainerTimingProbe.swift": "d3b842fc2bcc2bb1dfc172a6c77b2a12bba08269ded833846441993997514237",
+    "alpha.tsv": "80b196770d435cf6a56abb3a91da894b933ff55f5dcfd6ebc23cb55a234bb93a",
+    "container-alpha-dark.jsonl.gz": "c0765d9bc823cd76795b2323fd65695b4b9bdcd9f7779c1cc04c147b1d699db0",
+    "container-alpha-light.jsonl.gz": "a05c818c03a5b74b62718974a5c90747447cfaf9e62a0f18e41bd9829b70888d",
+    "container-effects-dark.jsonl.gz": "000c8c3cce8486330c08a35b80b681d790d0adcb129e9a035ec23407335a8a9b",
+    "container-effects-light.jsonl.gz": "d924d4fc2ac834e0cb59bdecbcbd25c5cb2663ff22e90eec84906dedf15ffeab",
+    "container-masks-dark.jsonl.gz": "cd2b91032cfc94508438c12a57b1ae38bf74a4de6b30b3e1d42fc9314b1223e5",
+    "container-masks-light.jsonl.gz": "2ee6245447e94727f62f56515638adee169813130af8e42c159c70453659d5d9",
+    "container-timing-dark.jsonl.gz": "acf4a44deaed56616e44f7267555f1bc0fcae2a131771c55aca6ee08b09898a2",
+    "container-timing-light.jsonl.gz": "fdc3efb27f297ab9d39d83c7669b49b135b4e0fbafd45b480dc39555b925afff",
+    "extract-native-field.py": "d5b78978a3e2b6b07ceb0e964286ebc94633f5d6c613ca60f78595004d5e457e",
+    "masks.tsv": "392f4e26cc9c401160c4e4619c1034507fa5bf2ad0fded90eebca903f4eb0cb0",
+    "native-field-extraction.json": "e3d6e63f03fc9d63c0cd557f8dd07570100103e9989a5e6a7b71e1e1d496a434",
+    "portable-tint-frame.bin": "d48d536395e1f42f442a0eed5a6e3b97a54112a1ffbf0dab8ee50cd3ad4042fc"
+  },
+  "portableScope": "Generated tint projection frame; not native color compositor or framebuffer"
+}

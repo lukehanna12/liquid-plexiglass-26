@@ -1710,6 +1710,44 @@ fn resolved_union_field<E: std::borrow::Borrow<Effect>>(
     }
     Ok(a)
 }
+/// Native static tint layer membership and the optional captured matrix.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContainerTintLayer {
+    pub rgba: Color,
+    pub visible: Vec<bool>,
+    pub matrix: Option<[f32; 20]>,
+}
+pub fn container_appearance_plan(group: &[Effect]) -> Result<Vec<ContainerTintLayer>> {
+    if group.is_empty()
+        || group.iter().any(|e| {
+            !native_container_eligible(e)
+                || e.glass.style == Style::Identity
+                || e.glass.style != group[0].glass.style
+                || e.glass.scheme != group[0].glass.scheme
+        })
+    {
+        return Err(Error("expected native backdrop batch"));
+    }
+    let mut out: Vec<ContainerTintLayer> = vec![];
+    for (i, e) in group.iter().enumerate() {
+        let g = e.glass;
+        if !g.has_tint {
+            continue;
+        }
+        if let Some(t) = out.iter_mut().find(|t| t.rgba == g.rgba) {
+            t.visible[i] = true;
+        } else {
+            let mut visible = vec![false; group.len()];
+            visible[i] = true;
+            out.push(ContainerTintLayer {
+                rgba: g.rgba,
+                visible,
+                matrix: crate::native_tint::container_tint_matrix(g.scheme, g.rgba)?,
+            });
+        }
+    }
+    Ok(out)
+}
 /// Explicit resolved AIR backdrop evaluation over continuous union geometry.
 /// No native SDF-merger or tint/interaction compositor equivalence is implied.
 pub fn render_air_union_frame(
@@ -1721,6 +1759,53 @@ pub fn render_air_union_frame(
     source_rect: [f64; 4],
     shadow_offset: Vec2,
     bleed: Option<&crate::air_optics::Bleed>,
+) -> Result<Vec<Color>> {
+    render_air_union_projected(
+        effects,
+        spacing,
+        source,
+        uniforms,
+        viewport,
+        source_rect,
+        shadow_offset,
+        bleed,
+        false,
+    )
+}
+/// Captured tint-mask/curve projection over the resolved backdrop.
+/// Color composition is portable, not native vibrantColorMatrix execution.
+pub fn render_air_union_with_tint(
+    effects: &[Effect],
+    spacing: f64,
+    source: &crate::air_optics::MipSource,
+    uniforms: &crate::air_optics::Uniforms,
+    viewport: &Viewport,
+    source_rect: [f64; 4],
+    shadow_offset: Vec2,
+    bleed: Option<&crate::air_optics::Bleed>,
+) -> Result<Vec<Color>> {
+    render_air_union_projected(
+        effects,
+        spacing,
+        source,
+        uniforms,
+        viewport,
+        source_rect,
+        shadow_offset,
+        bleed,
+        true,
+    )
+}
+fn render_air_union_projected(
+    effects: &[Effect],
+    spacing: f64,
+    source: &crate::air_optics::MipSource,
+    uniforms: &crate::air_optics::Uniforms,
+    viewport: &Viewport,
+    source_rect: [f64; 4],
+    shadow_offset: Vec2,
+    bleed: Option<&crate::air_optics::Bleed>,
+    tint_projection: bool,
 ) -> Result<Vec<Color>> {
     if let Some(b) = bleed {
         b.validate()?;
@@ -1740,6 +1825,23 @@ pub fn render_air_union_frame(
         .iter()
         .map(|e| e.resolve(Interaction::default()))
         .collect::<Result<_>>()?;
+    let mut layers = vec![];
+    if tint_projection {
+        for t in container_appearance_plan(effects)? {
+            let matrix = t.matrix.ok_or(Error("unqualified container tint matrix"))?;
+            let members: Vec<_> = effects
+                .iter()
+                .zip(&t.visible)
+                .filter_map(|(e, v)| v.then_some(e))
+                .collect();
+            let geometry: Vec<_> = surfaces
+                .iter()
+                .zip(&t.visible)
+                .filter_map(|(e, v)| v.then_some(e.clone()))
+                .collect();
+            layers.push((members, geometry, matrix));
+        }
+    }
     // Only the coordinate validation uses this one-texel logical extent.
     // The real optical source is the immutable supplied mip lattice.
     let extent = Scene::new(
@@ -1782,7 +1884,7 @@ pub fn render_air_union_frame(
                     } else {
                         field([p[0] + shadow_offset[0], p[1] + shadow_offset[1]])?.distance
                     };
-                    let v = source
+                    let mut v = source
                         .evaluate_background(
                             crate::air_optics::Point {
                                 uv: [
@@ -1799,6 +1901,14 @@ pub fn render_air_union_frame(
                             bleed,
                         )?
                         .rgba;
+                    if g.distance <= 0. {
+                        for (members, geometry, matrix) in &layers {
+                            let d =
+                                resolved_union_field(members, geometry, p, spacing, Some(budget))?
+                                    .distance;
+                            v = crate::native_tint::project_container_tint(v, d, matrix)?;
+                        }
+                    }
                     for k in 0..4 {
                         out[y * viewport.width + x][k] += v[k] / count;
                     }

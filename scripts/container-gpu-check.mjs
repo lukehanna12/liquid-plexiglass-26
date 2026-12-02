@@ -40,7 +40,13 @@ try{
   const ag=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"gpu"});
   let airMax=0;for(let i=0;i<ac.rgba.length;i++)airMax=Math.max(airMax,Math.abs(ac.rgba[i]-ag.rgba[i]));
   if(airMax>2e-4)throw Error("Shared AIR mismatch "+airMax);
-  return {max,count,airMax,airChannels:ac.rgba.length,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
+  const tintView={...view2,origin:[45,20]};
+  const tb=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,tintView,{...opts,backend:"cpu"});
+  const tc=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,tintView,{...opts,backend:"cpu",tintProjection:true});
+  const tg=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,tintView,{...opts,backend:"gpu",tintProjection:true});
+  let tintMax=0;for(let i=0;i<tc.rgba.length;i++)tintMax=Math.max(tintMax,Math.abs(tc.rgba[i]-tg.rgba[i]));
+  if(tintMax>2e-4||tc.rgba.every((v,i)=>v===tb.rgba[i]))throw Error("Tint projection mismatch "+tintMax);
+  return {max,count,airMax,airChannels:ac.rgba.length,tintMax,tintChannels:tc.rgba.length,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
  },{native,t:[...template()],q:filterInputs(0)});
  assert.ok(result.max<.005,JSON.stringify(result));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/container-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

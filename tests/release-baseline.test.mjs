@@ -62,6 +62,8 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(cacheScale.size,(record.oracleCacheScaleChanges??[]).length);
  const windowScale=new Map((record.oracleWindowScaleChanges??[]).map(r=>[r.path,r]));
  assert.equal(windowScale.size,(record.oracleWindowScaleChanges??[]).length);
+ const containerAppearance=new Map((record.nativeContainerAppearanceChanges??[]).map(r=>[r.path,r]));
+ assert.equal(containerAppearance.size,(record.nativeContainerAppearanceChanges??[]).length);
  const containerShared=new Map((record.nativeContainerSharedChanges??[]).map(r=>[r.path,r]));
  assert.equal(containerShared.size,(record.nativeContainerSharedChanges??[]).length);
  const containerNative=new Map((record.nativeContainerChanges??[]).map(r=>[r.path,r]));
@@ -85,7 +87,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const bgraLod=new Map((record.oracleBgraLodChanges??[]).map(r=>[r.path,r]));
  assert.equal(bgraLod.size,(record.oracleBgraLodChanges??[]).length);
  const previous=async(path,current)=>{
-  for(const layer of [containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -225,6 +227,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   for(const row of perf.rows)assert.ok(row.optimizedMedianMs<row.originalMedianMs);
  }
  for(const r of record.addedRuntime??[]){const raw=await previous(r.path,await read(r.path));assert.equal(blob(raw),r.gitBlob);assert.deepEqual(raw,await read(r.reviewedSource));}
+ for(const path of containerAppearance.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of containerShared.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of containerNative.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  for(const path of sliderFocusedKeys.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));

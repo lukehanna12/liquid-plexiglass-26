@@ -1,0 +1,33 @@
+{
+  "build": "25F80",
+  "librarySHA256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a",
+  "sliceSHA256": "b851044d91dfb1eaa3b553da5fba1ebf80e5bdaff7fa7c54c50d731c401f422b",
+  "modules": {
+    "sdf_gen_field_lph": {
+      "airSHA256": "a6f0a1b09f4eb4622c81ef60f32700378649bd17d37e68057384edc78f02deca",
+      "bytes": 4800,
+      "irBodySHA256": "95ee64ff943798ae4c3f0ea4847a0ae1ba92afad1ef56310790fce47f2064f75"
+    },
+    "sdf_gen_field_lpf": {
+      "airSHA256": "2c413a795070297f437d41cd26f47411c94fd6f5498e0c81093209e1bc1d4b7d",
+      "bytes": 4784,
+      "irBodySHA256": "91578be89c7224743eb42268e3980d766b84a78f1aac08f7a721ad2643d0584c"
+    },
+    "sdf_gen_gradients_lph": {
+      "airSHA256": "061b1ea76731fab1550d7c9cb6badc0b5ee7ce3716bbfd84c1d3afd7c7641ac4",
+      "bytes": 4704,
+      "irBodySHA256": "435040a152144fbf895b51d7b1c8e15790d42855994edad244301a84b8b8c378"
+    },
+    "sdf_gen_gradients_lpf": {
+      "airSHA256": "f6ff1754719439887bba6f793ac42be51a0b0b47c183ba1dd5b62cefb7b80209",
+      "bytes": 4560,
+      "irBodySHA256": "96aee466ecfc360685ca0a1a411656e81b24a35822aeaac6a192d4f664f8c1ef"
+    },
+    "sdf_filter_vert_lph": {
+      "airSHA256": "ecc0de9673828c57c083f0b4eb12e1ebf6bf9419b3f956fcb64db1908de4fc55",
+      "bytes": 3808,
+      "irBodySHA256": null
+    }
+  },
+  "scope": "Field generator consumes resolved nearest seed coordinates and source alpha, computes signed distance plus boundary-alpha correction, then scale and offset. Gradient generator uses centered axial differences and normalized gradient. These are raster field stages; neither establishes smoothness-to-boundary merger selection. No raster port."
+}

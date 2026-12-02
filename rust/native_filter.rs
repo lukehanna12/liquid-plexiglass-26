@@ -364,6 +364,31 @@ pub fn resolve_container_batch(
     resolve(&bytes, layout, edr, q)
 }
 impl Binding {
+    pub fn render_container_batch_with_tint(
+        &self,
+        group: &[crate::public::Effect],
+        spacing: f64,
+        source: &crate::air_optics::MipSource,
+        view: &crate::Viewport,
+        source_rect: [f64; 4],
+    ) -> Result<Vec<Color>> {
+        if self
+            .source_dimensions
+            .is_some_and(|d| source.dimensions() != d.map(|v| v as usize))
+        {
+            return Err(Error("resolved filter source dimensions mismatch"));
+        }
+        crate::public::render_air_union_with_tint(
+            group,
+            spacing,
+            source,
+            &self.uniforms,
+            view,
+            source_rect,
+            self.shadow_offset,
+            Some(&self.bleed),
+        )
+    }
     pub fn render_container_batch(
         &self,
         group: &[crate::public::Effect],

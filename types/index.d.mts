@@ -184,8 +184,8 @@ export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
 export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;dispose():void}>;
-export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
-export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
 export function airCoverage(distance:number,fwidth:number,opacity?:number):number;
@@ -233,6 +233,10 @@ export interface FixedMipOptions {origin?:Vec2;step?:Vec2;base:Vec2;limits:Vec4;
 export interface FixedMipEntry {readonly level:MipLevel&{readonly sourceOrigin:Vec2;readonly sourcePitch:number|null;readonly sourcePitchXY?:Vec2};readonly encoding:"bgra8-unorm-normalized-rgba"|"rgba16float";readonly scene:ContinuousScene}
 export function fixedMipScenes(src:ArrayLike<number>,w:number,h:number,options:FixedMipOptions):FixedMipEntry[];
 export function fixedMipField(entries:readonly FixedMipEntry[]):Readonly<{encoding:FixedMipEntry["encoding"];uv(x:number,y:number):Vec2;continuous(x:number,y:number,lod:number,rx?:number,ry?:number):RGBA;native(x:number,y:number,lod:number):RGBA}>;
+export const nativeContainerTintCurve:readonly number[];
+export function nativeContainerTintMatrix(scheme:Scheme,rgba:Vec4):readonly number[]|null;
+export function nativeContainerTintWeight(distance:number):number;
+export function nativeContainerAppearancePlan(group:readonly Surface[]):Readonly<{tints:readonly {rgba:Vec4;visible:readonly boolean[];matrix:readonly number[]|null}[];gradientDistances:readonly number[];gradientAlpha:readonly number[];gradientCurve:readonly number[];premultiplied:boolean;clip:"destIn"|null;highlight:Readonly<Record<string,number|boolean>>}>;
 export function nativeStaticTintGraph(options:{style:OpticalStyle;scheme:Scheme;opacity?:number|null;interactive?:boolean}):Readonly<{layerCount:number;filterCount:number;baseScale:number;tintMatrix:readonly number[]|null;vibrancy:readonly number[];backdropAware:boolean;scope:string}>;
 export function nativeButtonAppearance(scheme:Scheme,pressed:boolean):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:null}>;
 export function nativeButtonState(state:{tracking:boolean;pressed:boolean}|undefined,event:"down"|"move"|"up"|"cancel",inside:boolean):Readonly<{tracking:boolean;pressed:boolean;activate:boolean}>;
@@ -284,7 +288,7 @@ export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInp
 export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
 export function resolveContainerBatchFilter(group:readonly Surface[],template:Uint8Array,inputs:ResolvedFilterInputs):ReturnType<typeof resolveNativeFilter>;
-export function renderResolvedContainerBatchFrame(group:readonly Surface[],spacing:number,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):ReturnType<typeof renderAirFrame>;
+export function renderResolvedContainerBatchFrame(group:readonly Surface[],spacing:number,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;tintProjection?:boolean}):ReturnType<typeof renderAirFrame>;
 export * from "./shell.mjs";
 
 /** Owned-window native endpoint profiles; fallback selection outside witnesses is portable. */

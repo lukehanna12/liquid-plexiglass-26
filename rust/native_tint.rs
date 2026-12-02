@@ -55,3 +55,95 @@ pub fn static_tint_graph(
         vibrancy: v.map(f32::from_bits),
     })
 }
+
+const CONTAINER_DARK_RED: [u32; 20] = [
+    0xbc029f0e, 0xbcdbb591, 0xbb317044, 0x00000000, 0x3f80b852, 0x3d31ca4f, 0x3e158644, 0x3c718388,
+    0x00000000, 0xbcfae149, 0x3d31ca6d, 0x3e15865d, 0x3c7183b0, 0x00000000, 0xbcfae171, 0x00000000,
+    0x00000000, 0x00000000, 0x3f800000, 0x00000000,
+];
+
+const CONTAINER_DARK_BLUE: [u32; 20] = [
+    0x3d31ca4f, 0x3e158644, 0x3c718388, 0x00000000, 0xbcfae147, 0x3d31ca4f, 0x3e158644, 0x3c718388,
+    0x00000000, 0xbcfae149, 0xbc029f0e, 0xbcdbb591, 0xbb317044, 0x00000000, 0x3f80b852, 0x00000000,
+    0x00000000, 0x00000000, 0x3f800000, 0x00000000,
+];
+
+const CONTAINER_LIGHT_RED: [u32; 20] = [
+    0x3dae2972, 0x3e927913, 0x3cec95be, 0x00000000, 0x3f19999a, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x3f800000, 0x00000000,
+];
+
+const CONTAINER_LIGHT_BLUE: [u32; 20] = [
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x3dae2972, 0x3e927913, 0x3cec95be, 0x00000000, 0x3f19999a, 0x00000000,
+    0x00000000, 0x00000000, 0x3f800000, 0x00000000,
+];
+
+// Native explicit RGB hue witnesses, not system dynamic colors.
+pub fn container_tint_matrix(scheme: Scheme, rgba: Color) -> Result<Option<[f32; 20]>> {
+    if !rgba.iter().all(|v| (0. ..=1.).contains(v)) {
+        return Err(Error("invalid container tint"));
+    }
+    let r = rgba[..3] == [1., 0., 0.];
+    let b = rgba[..3] == [0., 0., 1.];
+    let mut m = match (scheme, r, b) {
+        (Scheme::Dark, true, _) => CONTAINER_DARK_RED,
+        (Scheme::Dark, _, true) => CONTAINER_DARK_BLUE,
+        (Scheme::Light, true, _) => CONTAINER_LIGHT_RED,
+        (Scheme::Light, _, true) => CONTAINER_LIGHT_BLUE,
+        _ => return Ok(None),
+    }
+    .map(f32::from_bits);
+    m[18] = rgba[3] as f32;
+    Ok(Some(m))
+}
+pub const CONTAINER_TINT_CURVE: [f64; 4] = [
+    0.60938f32 as f64,
+    0.00663f32 as f64,
+    0.47124f32 as f64,
+    0.99115f32 as f64,
+];
+pub fn container_tint_weight(d: f64) -> Result<f64> {
+    if !d.is_finite() {
+        return Err(Error("finite tint distance required"));
+    }
+    if d <= 0. {
+        return Ok(1.);
+    }
+    if d >= 10. {
+        return Ok(0.);
+    }
+    let [x1, y1, x2, y2] = CONTAINER_TINT_CURVE;
+    let cubic =
+        |t: f64, a, b| 3. * (1. - t) * (1. - t) * t * a + 3. * (1. - t) * t * t * b + t * t * t;
+    let (mut lo, mut hi) = (0., 1.);
+    for _ in 0..48 {
+        let t = (lo + hi) / 2.;
+        if cubic(t, x1, x2) < d / 10. {
+            lo = t;
+        } else {
+            hi = t;
+        }
+    }
+    Ok((1. - cubic((lo + hi) / 2., y1, y2)).clamp(0., 1.))
+}
+pub(crate) fn project_container_tint(base: Color, d: f64, m: &[f32; 20]) -> Result<Color> {
+    let w = container_tint_weight(d)? * f64::from(m[18]);
+    let a = base[3];
+    if w == 0. || a == 0. {
+        return Ok(base);
+    }
+    let rgb = [base[0] / a, base[1] / a, base[2] / a];
+    let mut out = base;
+    for i in 0..3 {
+        let q = &m[5 * i..5 * i + 5];
+        let v = f64::from(q[0]) * rgb[0]
+            + f64::from(q[1]) * rgb[1]
+            + f64::from(q[2]) * rgb[2]
+            + f64::from(q[3])
+            + f64::from(q[4]);
+        out[i] = a * (rgb[i] + (v - rgb[i]) * w);
+    }
+    Ok(out)
+}
