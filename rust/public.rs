@@ -351,6 +351,114 @@ pub fn native_face_matrix(
     matrix[18] += fill[3];
     Ok(matrix)
 }
+// Native encoded source byte operands for all qualified grayscale
+// stimuli; two independent owned SwiftUI source-grid captures.
+const GRAY_SOURCE_CODES: &[(f64, u8)] = &[
+    (0.0, 0),
+    (0.00390625, 1),
+    (0.0078125, 2),
+    (0.01171875, 3),
+    (0.015625, 4),
+    (0.03125, 8),
+    (0.046875, 12),
+    (0.0625, 16),
+    (0.06640625, 17),
+    (0.0703125, 18),
+    (0.07421875, 19),
+    (0.09375, 24),
+    (0.1, 25),
+    (0.109375, 28),
+    (0.125, 32),
+    (0.15625, 40),
+    (0.171875, 44),
+    (0.1875, 48),
+    (0.19140625, 49),
+    (0.1953125, 50),
+    (0.19921875, 51),
+    (0.2, 51),
+    (0.203125, 52),
+    (0.21875, 56),
+    (0.234375, 60),
+    (0.25, 64),
+    (0.265625, 68),
+    (0.28125, 72),
+    (0.3, 77),
+    (0.3125, 80),
+    (0.31640625, 81),
+    (0.3203125, 82),
+    (0.32421875, 83),
+    (0.34375, 88),
+    (0.359375, 92),
+    (0.375, 96),
+    (0.4, 102),
+    (0.40625, 104),
+    (0.4375, 112),
+    (0.46875, 120),
+    (0.47265625, 121),
+    (0.4765625, 122),
+    (0.48046875, 123),
+    (0.484375, 124),
+    (0.5, 128),
+    (0.515625, 131),
+    (0.53125, 135),
+    (0.5625, 143),
+    (0.59375, 151),
+    (0.6, 153),
+    (0.625, 159),
+    (0.640625, 163),
+    (0.65625, 167),
+    (0.6875, 175),
+    (0.69140625, 176),
+    (0.6953125, 177),
+    (0.69921875, 178),
+    (0.71875, 183),
+    (0.734375, 187),
+    (0.75, 191),
+    (0.78125, 199),
+    (0.8, 204),
+    (0.8125, 207),
+    (0.84375, 215),
+    (0.859375, 219),
+    (0.875, 223),
+    (0.87890625, 224),
+    (0.8828125, 225),
+    (0.88671875, 226),
+    (0.890625, 227),
+    (0.9, 229),
+    (0.90625, 231),
+    (0.921875, 235),
+    (0.9375, 239),
+    (0.94140625, 240),
+    (0.9453125, 241),
+    (0.94921875, 242),
+    (0.95, 242),
+    (0.96875, 247),
+    (0.97265625, 248),
+    (0.9765625, 249),
+    (0.98046875, 250),
+    (0.984375, 251),
+    (1.0, 255),
+];
+fn observed_gray_source_code(v: f64) -> Result<Option<u8>> {
+    // Binary search is on the exact decoded values, including exact f32 transport.
+    let mut lo = 0;
+    let mut hi = GRAY_SOURCE_CODES.len();
+    while lo < hi {
+        let mid = (lo + hi) / 2;
+        let (encoded, code) = GRAY_SOURCE_CODES[mid];
+        let d = crate::output_color::decode_srgb(encoded)?;
+        if v == d || v == f64::from(d as f32) || v.to_bits().abs_diff(d.to_bits()) <= 2 {
+            return Ok(Some(code));
+        }
+        if v < d {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    Ok(None)
+}
+
 /// Native half-row binding from a resolved matrix; not the adaptive producer.
 pub fn native_face_words(
     white: f32,
@@ -1154,9 +1262,32 @@ impl Effect {
                 let c = codes.map(|v| f64::from(v) / 255.);
                 let mut render_rows = [[0.; 4]; 3];
                 for i in 0..3 {
-                    let encoded =
-                        (rows[i][0] * c[0] + rows[i][1] * c[1] + rows[i][2] * c[2] + rows[i][3])
-                            .clamp(0., 1.);
+                    let half = |v: f64| {
+                        if !v.is_finite() {
+                            return v;
+                        }
+                        let bits = crate::output_color::half_bits(v);
+                        let sign = if bits & 0x8000 != 0 { -1. } else { 1. };
+                        let e = (bits >> 10) & 31;
+                        let m = bits & 1023;
+                        if e == 31 {
+                            sign * f64::INFINITY
+                        } else if e == 0 {
+                            sign * f64::from(m) * 2f64.powi(-24)
+                        } else {
+                            sign * f64::from(1024 + m) * 2f64.powi(i32::from(e) - 25)
+                        }
+                    };
+                    let hc = c.map(half);
+                    let mut a = 0.;
+                    for j in 0..3 {
+                        a = half(a + rows[i][j] * hc[j]);
+                    }
+                    a = half(a + rows[i][3]);
+                    if !a.is_finite() {
+                        a = rows[i][0] * c[0] + rows[i][1] * c[1] + rows[i][2] * c[2] + rows[i][3];
+                    }
+                    let encoded = a.clamp(0., 1.);
                     render_rows[i][3] = crate::output_color::decode_srgb(encoded)?;
                 }
                 s.material.face = Face::AirBackground { rows: render_rows };
@@ -1187,7 +1318,7 @@ impl Effect {
             || self.glass.style == Style::Identity
             || self.glass.has_tint
             || self.glass.interactive
-            || self.shape != PublicShape::Capsule
+            || (self.glass.style == Style::Regular && self.shape != PublicShape::Capsule)
             || self.path.is_some()
             || self.context.is_some()
             || self.resolved_blur.is_some()
@@ -1197,22 +1328,63 @@ impl Effect {
         }
         if self.glass.style == Style::Clear {
             let [_, _, w, h] = self.rect;
-            if w == 220. && [32., 64., 95., 128.].contains(&h) {
-                if let Some(rgb) = scene.uniform_rgb() {
-                    let mut matched = true;
-                    for (v, encoded) in rgb.into_iter().zip([0.25, 0.5, 0.75]) {
-                        let d = crate::output_color::decode_srgb(encoded)?;
-                        matched &= v == d
-                            || v == f64::from(d as f32)
-                            || v.to_bits().abs_diff(d.to_bits()) <= 2;
+            let observed = match self.shape {
+                PublicShape::Capsule => {
+                    w == 220. && [32., 64., 95., 128.].contains(&h)
+                        || (w, h) == (48., 20.)
+                        || (w, h) == (80., 48.)
+                        || (w, h) == (32., 32.)
+                }
+                PublicShape::Rectangle => (w, h) == (120., 64.),
+                PublicShape::Circle => (w, h) == (48., 48.),
+                PublicShape::Rounded(r) => (w, h) == (120., 64.) && r == [12.; 4],
+            };
+            if !observed {
+                return Ok(None);
+            }
+            if let Some(rgb) = scene.uniform_rgb() {
+                let matches = |v: f64, d: f64| {
+                    v == d || v == f64::from(d as f32) || v.to_bits().abs_diff(d.to_bits()) <= 2
+                };
+                let mut codes = [0; 3];
+                let mut exact = true;
+                for i in 0..3 {
+                    codes[i] = (255. * crate::output_color::encode_srgb(rgb[i])?).round() as u8;
+                    exact &= matches(
+                        rgb[i],
+                        crate::output_color::decode_srgb(f64::from(codes[i]) / 255.)?,
+                    );
+                }
+                if !exact {
+                    if let Some(v) = scene.uniform_gray() {
+                        if let Some(code) = observed_gray_source_code(v)? {
+                            codes = [code; 3];
+                            exact = true;
+                        }
                     }
-                    if matched {
-                        return Ok(Some(
-                            self.clone()
-                                .with_air_background(true)?
-                                .with_native_uniform_srgb([64, 128, 191])?,
-                        ));
+                }
+                if !exact {
+                    // Prior independently observed colored-source operands.
+                    const COLORS: [[f64; 3]; 2] = [[0.25, 0.5, 0.75], [0.75, 0.25, 0.5]];
+                    for encoded in COLORS {
+                        let mut matched = true;
+                        for i in 0..3 {
+                            matched &=
+                                matches(rgb[i], crate::output_color::decode_srgb(encoded[i])?);
+                        }
+                        if matched {
+                            codes = encoded.map(|v| (v * 255.).round() as u8);
+                            exact = true;
+                            break;
+                        }
                     }
+                }
+                if exact {
+                    return Ok(Some(
+                        self.clone()
+                            .with_air_background(true)?
+                            .with_native_uniform_srgb(codes)?,
+                    ));
                 }
             }
             return Ok(None);
@@ -1387,100 +1559,9 @@ impl Effect {
         if !observed {
             return Ok(None);
         }
-        // Native encoded source byte operands for all qualified grayscale
-        // stimuli; two independent owned SwiftUI source-grid captures.
-        const GRAY_SOURCE_CODES: &[(f64, u8)] = &[
-            (0.0, 0),
-            (0.00390625, 1),
-            (0.0078125, 2),
-            (0.01171875, 3),
-            (0.015625, 4),
-            (0.03125, 8),
-            (0.046875, 12),
-            (0.0625, 16),
-            (0.06640625, 17),
-            (0.0703125, 18),
-            (0.07421875, 19),
-            (0.09375, 24),
-            (0.1, 25),
-            (0.109375, 28),
-            (0.125, 32),
-            (0.15625, 40),
-            (0.171875, 44),
-            (0.1875, 48),
-            (0.19140625, 49),
-            (0.1953125, 50),
-            (0.19921875, 51),
-            (0.2, 51),
-            (0.203125, 52),
-            (0.21875, 56),
-            (0.234375, 60),
-            (0.25, 64),
-            (0.265625, 68),
-            (0.28125, 72),
-            (0.3, 77),
-            (0.3125, 80),
-            (0.31640625, 81),
-            (0.3203125, 82),
-            (0.32421875, 83),
-            (0.34375, 88),
-            (0.359375, 92),
-            (0.375, 96),
-            (0.4, 102),
-            (0.40625, 104),
-            (0.4375, 112),
-            (0.46875, 120),
-            (0.47265625, 121),
-            (0.4765625, 122),
-            (0.48046875, 123),
-            (0.484375, 124),
-            (0.5, 128),
-            (0.515625, 131),
-            (0.53125, 135),
-            (0.5625, 143),
-            (0.59375, 151),
-            (0.6, 153),
-            (0.625, 159),
-            (0.640625, 163),
-            (0.65625, 167),
-            (0.6875, 175),
-            (0.69140625, 176),
-            (0.6953125, 177),
-            (0.69921875, 178),
-            (0.71875, 183),
-            (0.734375, 187),
-            (0.75, 191),
-            (0.78125, 199),
-            (0.8, 204),
-            (0.8125, 207),
-            (0.84375, 215),
-            (0.859375, 219),
-            (0.875, 223),
-            (0.87890625, 224),
-            (0.8828125, 225),
-            (0.88671875, 226),
-            (0.890625, 227),
-            (0.9, 229),
-            (0.90625, 231),
-            (0.921875, 235),
-            (0.9375, 239),
-            (0.94140625, 240),
-            (0.9453125, 241),
-            (0.94921875, 242),
-            (0.95, 242),
-            (0.96875, 247),
-            (0.97265625, 248),
-            (0.9765625, 249),
-            (0.98046875, 250),
-            (0.984375, 251),
-            (1.0, 255),
-        ];
         let mut resolved = self.clone().with_resolved_native_luma(f32::from(k) / 32.)?;
-        for &(encoded, code) in GRAY_SOURCE_CODES {
-            if matches(crate::output_color::decode_srgb(encoded)?) {
-                resolved = resolved.with_native_uniform_srgb([code; 3])?;
-                break;
-            }
+        if let Some(code) = observed_gray_source_code(v)? {
+            resolved = resolved.with_native_uniform_srgb([code; 3])?;
         }
         Ok(Some(resolved))
     }

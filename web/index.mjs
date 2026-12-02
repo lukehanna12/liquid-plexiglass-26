@@ -3,7 +3,7 @@ import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
 import {resolveNativeFilter} from "./native-filter.mjs";
-import {binary16Bits} from "./binary16.mjs";
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter};
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
@@ -197,9 +197,10 @@ const observedOffgridLevels={
  ]
 };
 function decodedGrayMatches(v,d){
+ if(v===d||v===Math.fround(d))return true;
  const bits=new DataView(new ArrayBuffer(8));
  bits.setFloat64(0,v);const a=bits.getBigUint64(0);bits.setFloat64(0,d);const b=bits.getBigUint64(0);
- return v===d||v===Math.fround(d)||(a>b?a-b:b-a)<=2n;
+ return (a>b?a-b:b-a)<=2n;
 }
 function observedOffgridLevel(v,scheme){
  if(v===null)return null;
@@ -248,12 +249,42 @@ const observedGraySourceCodes=Object.freeze([
 ].map(([v,c])=>Object.freeze([decodeSRGB(v),c])));
 function observedGraySourceCode(v){
  if(v===null)return null;
- return observedGraySourceCodes.find(([linear])=>decodedGrayMatches(v,linear))?.[1]??null;
+ let lo=0,hi=observedGraySourceCodes.length;
+ while(lo<hi){
+  const mid=(lo+hi)>>1,[linear,code]=observedGraySourceCodes[mid];
+  if(decodedGrayMatches(v,linear))return code;
+  if(v<linear)hi=mid;else lo=mid+1;
+ }
+ return null;
 }
 function observedCapsuleGeometry(w,h,k,scheme){
  if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
  if(k!==(scheme==="light"?12:20))return false;
  return (w===128&&(h===64||h===32&&scheme==="light"))||(w===32&&h===128)||(w===320&&(h===64.5||scheme==="light"&&(h===63.5||h===65)))||(h===320&&(w===64||w===64.5||w===65&&scheme==="light"))||(w===h&&(w===48||w===64&&scheme==="light"));
+}
+// Exact decoded byte operands, not nearest-color selection. Both Float64
+// and the exact Float32 transport of each observed byte are admissible.
+function nativeByteRGB(rgb){
+ if(!rgb)return null;
+ const codes=rgb.map(v=>Math.round(255*encodeSRGB(v)));
+ return codes.every((c,i)=>c>=0&&c<=255&&decodedGrayMatches(rgb[i],decodeSRGB(c/255)))?codes:null;
+}
+function observedClearGeometry(surface){
+ const [,,w,h]=surface.rect;
+ if(surface.shape==="capsule")return w===220&&[32,64,95,128].includes(h)||w===48&&h===20||w===80&&h===48||w===32&&h===32;
+ if(surface.shape==="rectangle")return w===120&&h===64;
+ if(surface.shape==="circle")return w===48&&h===48;
+ return surface.shape==="rounded-rectangle"&&w===120&&h===64&&surface.radii.every(v=>v===12);
+}
+const uniformHalf=v=>decodeBinary16(binary16Bits(v));
+function uniformFaceChannel(row,c,hc){
+ // Native half sample conversion, ordered half FMA accumulation, then
+ // separately rounded half bias addition. Finite oversized explicit
+ // bindings retain the old arithmetic if half accumulation overflows.
+ let a=0;
+ for(let i=0;i<3;i++)a=uniformHalf(a+row[i]*hc[i]);
+ a=uniformHalf(a+row[3]);
+ return Number.isFinite(a)?a:row[0]*c[0]+row[1]*c[1]+row[2]*c[2]+row[3];
 }
 const sceneMaterials=new WeakMap();
 // Default single-effect route selects the strongest applicable retained face.
@@ -266,17 +297,20 @@ export function resolveSceneMaterial(surface,scene){
   if(!rgb||!rgb.every((v,i)=>Math.abs(255*encodeSRGB(v)-surface.nativeUniformSRGB[i])<=.50001))throw RangeError("Resolved native uniform source does not match scene");
   return surface;
  }
- if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="capsule"||surface.path||surface.blurContext||surface.union!==null)return surface;
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule")||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
  const [, ,w,h]=surface.rect;
  const colored=observedColoredState(scene);
  let result=surface;
  if(surface.glass.style==="clear"){
-  // Mounted Clear graph and center readback: the measured mixed source,
-  // four exact capsule heights, both schemes; no authored rim.
-  if(w===220&&[32,64,95,128].includes(h)&&colored?.[2].every((v,i)=>v===[64,128,191][i]))
-   result=glassEffect({...surface,projection:"air-background",nativeUniformSRGB:colored[2]});
+  // Static Clear matrix remains invariant over the observed shapes/sizes
+  // and full byte-channel sweeps; no inferred adaptive brightness reducer.
+  if(observedClearGeometry(surface)){
+   const gray=observedGraySourceCode(scene.uniformGray);
+   const codes=nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
+   if(codes)result=glassEffect({...surface,projection:"air-background",nativeUniformSRGB:codes});
+  }
  }else if(w===320&&h===64&&colored){
   result=glassEffect({...nativeRegularCapsuleEffect(surface,colored[1]/32),nativeUniformSRGB:colored[2]});
  }else{
@@ -381,11 +415,14 @@ export function material(surface){
  // preserved native matrix on those code operands and transport the result
  // back to the renderer's linear working space. Constant affine rows are
  // exact for this uniform-source domain and do not depend on raster size.
- const renderRows=surface.nativeUniformSRGB===undefined?rows:[0,1,2].flatMap(i=>{
-  const c=surface.nativeUniformSRGB.map(v=>v/255);
-  const encoded=Math.max(0,Math.min(1,rows[4*i]*c[0]+rows[4*i+1]*c[1]+rows[4*i+2]*c[2]+rows[4*i+3]));
-  return [0,0,0,decodeSRGB(encoded)];
- });
+ let renderRows=rows;
+ if(surface.nativeUniformSRGB!==undefined){
+  const c=surface.nativeUniformSRGB.map(v=>v/255),hc=c.map(uniformHalf);
+  renderRows=[0,1,2].flatMap(i=>{
+   const encoded=Math.max(0,Math.min(1,uniformFaceChannel(rows.slice(4*i,4*i+4),c,hc)));
+   return [0,0,0,decodeSRGB(encoded)];
+  });
+ }
  const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,renderRows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
   faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
   scope:SCOPE});
