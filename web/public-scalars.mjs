@@ -14,7 +14,8 @@ export function observedBlurWord(radius,transformScale=1,surfaceScale=.25){
 // or viewport/device magnification.
 export function nativeReadbackTransformScale(affine){
  if(!Array.isArray(affine)||affine.length!==4||!affine.every(Number.isFinite))throw RangeError("Invalid read-back affine");
- const [a,b,c,d]=affine,scale=Math.max(Math.hypot(a,b),Math.hypot(c,d));
+ const [a,b,c,d]=affine,squared=Math.max(a*a+b*b,c*c+d*d);
+ const scale=Number.isFinite(squared)&&squared>=2**-1022?Math.sqrt(squared):Math.max(Math.hypot(a,b),Math.hypot(c,d));
  if(!(scale>0)||!Number.isFinite(scale))throw RangeError("Invalid read-back transform scale");
  return scale;
 }
@@ -59,7 +60,7 @@ export function nativeMipSelection(width,height,radiusOperand,otherOperand){
  if(!(p>=0&&q>=0&&Number.isFinite(p)&&Number.isFinite(q)))throw RangeError("Invalid f32 helper products");
  // The native helper calls log2f before floor/ceil. In particular, values
  // just below or above powers of two can round to the integer boundary.
- const dimension=Math.floor(f(Math.log2(Math.max(width,height))))+1;
+ const dimension=Math.floor(f(Math.log2(f(Math.max(width,height)))))+1;
  const scale=Math.max(0,Math.ceil(f(Math.log2(p))))+1;
  const available=Math.min(dimension,scale===1&&p!==0?2:scale);
  const maximum=Math.max(0,available-1),logLevel=Math.max(0,Math.floor(f(Math.log2(q)))),level=Math.min(maximum,logLevel);

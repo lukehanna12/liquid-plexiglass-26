@@ -58,7 +58,12 @@ pub fn native_readback_transform_scale(affine: [f64; 4]) -> Result<f64> {
         return Err(Error("invalid read-back affine"));
     }
     let [a, b, c, d] = affine;
-    let scale = a.hypot(b).max(c.hypot(d));
+    let squared = (a * a + b * b).max(c * c + d * d);
+    let scale = if squared.is_finite() && squared >= f64::MIN_POSITIVE {
+        squared.sqrt()
+    } else {
+        a.hypot(b).max(c.hypot(d))
+    };
     if !(scale.is_finite() && scale > 0.) {
         return Err(Error("invalid read-back transform scale"));
     }
@@ -118,7 +123,7 @@ pub fn native_mip_selection(
     if !(p.is_finite() && q.is_finite() && p >= 0. && q >= 0.) {
         return Err(Error("invalid f32 helper products"));
     }
-    let dimension = ((width.max(height) as f64).log2() as f32).floor() as u32 + 1;
+    let dimension = (f64::from(width.max(height) as f32).log2() as f32).floor() as u32 + 1;
     let scale = (p as f64).log2() as f32;
     let scale = scale.ceil().max(0.) as u32 + 1;
     let available = dimension.min(if scale == 1 && p != 0. { 2 } else { scale });

@@ -99,8 +99,11 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const affineBlur=new Map((record.oracleAffineBlurChanges??[]).map(r=>[r.path,r]));
  assert.equal(affineBlur.size,(record.oracleAffineBlurChanges??[]).length);
  for(const path of affineBlur.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const mipDimension=new Map((record.nativeMipDimensionChanges??[]).map(r=>[r.path,r]));
+ assert.equal(mipDimension.size,(record.nativeMipDimensionChanges??[]).length);
+ for(const path of mipDimension.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

@@ -36,6 +36,7 @@ jobs:
       - run: node scripts/half-sampler-parity.mjs
       - run: node scripts/bgra8-native-parity.mjs
       - run: node scripts/blur-helper-parity.mjs
+      - run: node scripts/blur-helper-parity.mjs --dimension-frontier
       - run: python3 scripts/check-native-caller-fixtures.py
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check

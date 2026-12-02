@@ -29,3 +29,18 @@ export function blurHelperCases(){
  }
  return rows;
 }
+
+// Independent native helper frontier: large uint32 dimensions, every
+// Float32 power-of-two neighborhood, and zero/subnormal transport.
+export function blurHelperDimensionFrontier(){
+ const rows=[],f=Math.fround;
+ for(let e=1;e<=31;e++)for(let j=-1000;j<=1000;j++){
+  const w=2**e+j;if(w<1)continue;rows.push([w,1,f(1e8),f(1e8),0,0,1,1,0]);
+ }
+ for(let e=-126;e<=27;e++)for(let j=-64;j<=64;j++){
+  const x=bits(f(2**e/f(1.6)))+j;if(x<=0||value(x)>1e8)continue;
+  rows.push([0xffffffff,1,value(x),f(1e8),0,0,1,1,0],[0xffffffff,1,f(1e8),value(x),0,0,1,1,0]);
+ }
+ for(const w of [1,2,3,128,0xffffffff])for(const r of [0,1,2,3,0x7fffff,0x800000,0x800001,0x1000000,0x33800000,0x3f800000])for(const o of [0,1,2,0x7fffff,0x800000,0x800001,0x3f800000])rows.push([w,1,value(r),value(o),-1,-1,3,5,0]);
+ return rows;
+}

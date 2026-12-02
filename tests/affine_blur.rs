@@ -32,10 +32,7 @@ fn all_retained_affine_words_and_effects() {
         };
         let radius = native_public_blur_radius(regular, size).unwrap();
         let r = native_resolved_blur(radius, c).unwrap();
-        assert!(
-            (r.transform_scale - double(a[9])).abs()
-                <= 2. * f64::EPSILON * r.transform_scale.max(1.)
-        );
+        assert_eq!(r.transform_scale.to_bits(), double(a[9]).to_bits());
         assert_eq!((r.selected_surface_scale as f32).to_bits(), word(a[10]));
         assert_eq!(r.blur_word.to_bits(), word(a[11]));
         let g = if regular {
@@ -70,6 +67,14 @@ fn resolved_affine_rejects_invalid_inputs() {
         1.
     );
     assert!(native_readback_transform_scale([0.; 4]).is_err());
+    assert_eq!(
+        native_readback_transform_scale([1e200, 0., 0., 1e-200]).unwrap(),
+        1e200
+    );
+    assert_eq!(
+        native_readback_transform_scale([1e-200, 0., 0., 0.]).unwrap(),
+        1e-200
+    );
     let c = ResolvedBlurContext {
         readback_affine: [1., 0., 1., 1.],
         pre_mipmap_scale: 1e-100,

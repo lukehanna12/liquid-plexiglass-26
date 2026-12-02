@@ -27,7 +27,7 @@ test("all 80 native affine observations drive the continuous material with exact
   const c={readbackAffine:r.affine_abcd,preMipmapScale:f32(r.mipmap_before_f32_le),surfaceFlags:r.surface_flag_u16};
   const got=nativeResolvedBlur(nativePublicBlurRadius(r.style,r.width,r.height),c);
   const t=f64(r.transform_operand_f64_le);
-  assert.ok(Math.abs(got.transformScale-t)<=2*Number.EPSILON*Math.max(1,t));
+  assert.equal(got.transformScale,t);
   assert.equal(hex(got.selectedSurfaceScale),r.mipmap_after_f32_le);
   assert.equal(hex(got.blurWord),r.render_product_f32_le);
   const m=material(glassEffect({rect:[0,0,r.width,r.height],glass:new Glass({style:r.style}),blurContext:c}));
@@ -57,6 +57,9 @@ test("resolved affine context is explicit, immutable and independent of viewport
   assert.deepEqual(makeQuery(local.surface,30,20),q);
  }
  assert.equal(nativeReadbackTransformScale([0,1,-1,0]),1);
+ assert.equal(nativeReadbackTransformScale([.75,.5,0,.25]),Math.sqrt(.75*.75+.5*.5));
+ assert.equal(nativeReadbackTransformScale([1e200,0,0,1e-200]),1e200);
+ assert.equal(nativeReadbackTransformScale([1e-200,0,0,0]),1e-200);
  assert.throws(()=>nativeReadbackTransformScale([0,0,0,0]),RangeError);
  assert.throws(()=>nativeResolvedBlur(3,{...c,surfaceFlags:-1}),RangeError);
  assert.throws(()=>nativeResolvedBlur(3,{...c,preMipmapScale:1e-100}),RangeError);
