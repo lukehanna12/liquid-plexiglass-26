@@ -21,6 +21,13 @@ try{
   const page=await browser.newPage();
   try{
    if(!bundle)await page.route("**/web/continuous.wgsl",r=>r.fulfill({status:200,contentType:"text/plain",body:faceBaseline||productionBaseline?productionShader:optimized?candidate:source}));
+   // Historical baseline entry modules define their own Glass identity. Restore
+   // the prior dependency routing for their consumers before any earlier
+   // production-specific overlay is installed. Keep the numerical A/B checks.
+   if((faceBaseline||productionBaseline)&&!optimized)for(const name of ["canvas.mjs","native-controls.mjs","shell-layout.mjs","window-appearance.mjs"]){
+    const body=await readFile("benchmarks/baselines/stable-interface/web-"+name+".prior","utf8");
+    await page.route("**/web/"+name,r=>r.fulfill({status:200,contentType:"text/javascript",body}));
+   }
    if(productionBaseline&&!optimized)for(const name of ["index.mjs","canvas.mjs","gpu-evaluator.mjs","air-optics-gpu.mjs","half-sampler-gpu.mjs"]){
     const body=await readFile("benchmarks/baselines/production/"+name,"utf8");
     await page.route("**/web/"+name,r=>r.fulfill({status:200,contentType:"text/javascript",body}));
