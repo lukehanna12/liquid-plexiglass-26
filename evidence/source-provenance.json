@@ -180,11 +180,11 @@
     },
     {
       "path": "rust/output_color.rs",
-      "gitBlob": "d2c3a23265d7f06e1ab14262536aae358138d03f",
+      "gitBlob": "8d48bf3cc5c22469cef50237acd417bae959061b",
       "line": 1,
       "anchor": "//! Standalone output-stage models; not the runtime native display compositor.",
       "classification": "bounded-native",
-      "scope": "Explicit standalone transfer/ColorSync and fixed encoding candidates with retained residuals; no inferred display profile, tone map, EDR or final output chain."
+      "scope": "Explicit standalone transfer/ColorSync and fixed encoding candidates with retained residuals; no inferred display profile, tone map, EDR or final output chain. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
     },
     {
       "path": "rust/public.rs",
@@ -596,11 +596,11 @@
     },
     {
       "path": "web/output-color.mjs",
-      "gitBlob": "af26b8100893e6e4b83dbb408d6f7c05a00c3f4a",
+      "gitBlob": "7a5106ba2007e47ffff351be4ef3fb1e76b7ba39",
       "line": 1,
       "anchor": "// Explicit standalone color operations. Not a recovered runtime compositor chain.",
       "classification": "bounded-native",
-      "scope": "Standalone measured conversion/encoding models and residuals, not native active-display transfer, tone map, EDR, dither or quantization order."
+      "scope": "Standalone measured conversion/encoding models and residuals, not native active-display transfer, tone map, EDR, dither or quantization order. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
     },
     {
       "path": "web/precision.mjs",

@@ -39,8 +39,8 @@ for(const line of raw.trim().split("\n")){
 }
 assert.deepEqual(Object.keys(groups).sort(),["alpha","alphaExtended","alphaLinear","grid","heldout"]);
 assert.equal(groups.grid.rows,2052);assert.equal(groups.heldout.rows,4100);assert.equal(groups.alpha.rows,2048);
-assert.equal(groups.grid.rgbMismatch,5);assert.equal(groups.grid.baselineRgbMismatch,190);
-assert.equal(groups.heldout.rgbMismatch,5);assert.equal(groups.heldout.nearBlackRgbMismatch,0);
+assert.equal(groups.grid.rgbMismatch,0);assert.equal(groups.grid.baselineRgbMismatch,190);
+assert.equal(groups.heldout.rgbMismatch,0);assert.equal(groups.heldout.nearBlackRgbMismatch,0);
 assert.equal(groups.alpha.alphaMismatch,0);
 for(const name of ["alphaExtended","alphaLinear"]){assert.equal(groups[name].rows,4096);assert.equal(groups[name].alphaMismatch,0);assert.equal(groups[name].rgbMismatch,0);}
 assert.ok(Object.values(groups).every(g=>g.maxCodeError<=1));

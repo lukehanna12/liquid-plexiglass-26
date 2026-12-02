@@ -56,6 +56,23 @@ func capture(_ group: String, _ values: [SIMD4<Float>], linear: Bool = false) {
     }
 }
 func gray(_ x: Float) -> SIMD4<Float> { SIMD4(x,x,x,1) }
+// The frontier mode accepts deterministic Float32 words, avoiding decimal transport.
+if CommandLine.arguments.contains("--word-frontier") {
+    let linear = CommandLine.arguments.contains("--linear")
+    var values: [SIMD4<Float>] = []
+    while let line = readLine() {
+        let words = line.split(separator: " ").map { UInt32($0)! }
+        precondition(words.count == 4)
+        values.append(SIMD4(Float(bitPattern: words[0]), Float(bitPattern: words[1]),
+                            Float(bitPattern: words[2]), Float(bitPattern: words[3])))
+        if values.count == 4096 {
+            capture("frontier", values, linear: linear)
+            values.removeAll(keepingCapacity: true)
+        }
+    }
+    if !values.isEmpty { capture("frontier", values, linear: linear) }
+    exit(0)
+}
 let controls: [Float] = [0.001,0,1,0.5]
 let grid = controls + (0..<1024).map { Float(-0.005)+Float($0)*Float(0.000017) }
     + (0..<1024).map { Float(-0.6)+Float($0)*Float(0.002123) }

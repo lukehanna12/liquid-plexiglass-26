@@ -463,10 +463,10 @@
     },
     {
       "path": "web/output-color.mjs",
-      "line": 39,
-      "anchor": "Mathematical encoding candidate",
-      "scope": "Finite encoding model retains residuals; active-display EDR/ColorSync not recovered.",
-      "gitBlob": "af26b8100893e6e4b83dbb408d6f7c05a00c3f4a",
+      "line": 42,
+      "anchor": "const XR_SRGB_THRESHOLDS",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
+      "gitBlob": "7a5106ba2007e47ffff351be4ef3fb1e76b7ba39",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -879,10 +879,10 @@
     },
     {
       "path": "rust/output_color.rs",
-      "line": 90,
+      "line": 152,
       "anchor": "pub fn encode_fixed_output",
-      "scope": "Finite output conversion models, not a recovered active-display chain; retained XR residuals remain explicit.",
-      "gitBlob": "d2c3a23265d7f06e1ab14262536aae358138d03f",
+      "scope": "Finite output conversion models, not a recovered active-display chain; retained XR residuals remain explicit. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
+      "gitBlob": "8d48bf3cc5c22469cef50237acd417bae959061b",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3060,6 +3060,22 @@
       "scope": "Retained target read-back affine 80 observations match exact binary64 multiply/add/sqrt column norm, including six JavaScript hypot word discrepancies. Robust hypot is kept for exhausted square-sum transport as explicitly portable extreme-range fallback, not native evidence.",
       "gitBlob": "6f510bc36007684a182ba64441f87b81b962ffaf",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/output-color.mjs",
+      "line": 42,
+      "anchor": "const XR_SRGB_THRESHOLDS",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
+      "gitBlob": "7a5106ba2007e47ffff351be4ef3fb1e76b7ba39",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/output_color.rs",
+      "line": 92,
+      "anchor": "const XR_SRGB_THRESHOLDS",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
+      "gitBlob": "8d48bf3cc5c22469cef50237acd417bae959061b",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -4567,6 +4583,24 @@
       "baselineSource": "benchmarks/baselines/native-mip-dimension/rust-public.rs.prior",
       "reviewedSource": "benchmarks/baselines/native-mip-dimension/rust-public.rs.reviewed",
       "scope": "Native AArch64 UCVTF of maximum uint32 dimension precedes log2f and floor. Direct repeated target helper witness distinguishes old binary64-first evaluation. Explicit helper operand domain only; public producers remain unresolved. Retained target read-back affine 80 observations match exact binary64 multiply/add/sqrt column norm, including six JavaScript hypot word discrepancies. Robust hypot is kept for exhausted square-sum transport as explicitly portable extreme-range fallback, not native evidence."
+    }
+  ],
+  "nativeXrFrontierChanges": [
+    {
+      "path": "web/output-color.mjs",
+      "priorGitBlob": "af26b8100893e6e4b83dbb408d6f7c05a00c3f4a",
+      "gitBlob": "7a5106ba2007e47ffff351be4ef3fb1e76b7ba39",
+      "baselineSource": "benchmarks/baselines/native-xr-frontier/web-output-color.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-xr-frontier/web-output-color.mjs.reviewed",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
+    },
+    {
+      "path": "rust/output_color.rs",
+      "priorGitBlob": "d2c3a23265d7f06e1ab14262536aae358138d03f",
+      "gitBlob": "8d48bf3cc5c22469cef50237acd417bae959061b",
+      "baselineSource": "benchmarks/baselines/native-xr-frontier/rust-output_color.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-xr-frontier/rust-output_color.rs.reviewed",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
     }
   ]
 }

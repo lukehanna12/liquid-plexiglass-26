@@ -44,6 +44,6 @@ test("XR candidate preserves signed extended values, alpha and saturation",()=>{
  assert.deepEqual(code(-1e30,1e30),[0,894]);
  assert.deepEqual(code(1e30,-1e30),[1023,384]);
  for(const format of ["bgra10XR","bgra10XR_sRGB"])for(const [alpha,want] of [[-0.5,384],[0,384],[1,894],[1.5,894]])assert.equal(Buffer.from(encodeFixedOutput([0,0,0,alpha],format)).readUInt16LE(6)>>6,want);
- // Independent Metal residuals are not corrected with a lookup table.
- for(const [x,native] of [[-.3749000132083893,54],[-.014982044696807861,318],[.08704197406768799,551],[.21315497159957886,639],[1.525296926498413,997]])assert.ok(Math.abs(code(x)[0]-native)<=1);
+ // Independently observed Metal quantizer transition regressions.
+ for(const [x,native] of [[-.3749000132083893,54],[-.014982044696807861,318],[.08704197406768799,551],[.21315497159957886,639],[1.525296926498413,997]])assert.equal(code(x)[0],native);
 });
