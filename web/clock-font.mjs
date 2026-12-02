@@ -1,5 +1,5 @@
 // Pure outline consumer for the installed native clock font. No font file,
-// glyph table, bitmap atlas or size interpolation is included in this library.
+// glyph table or bitmap atlas is included in this library.
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 export function clockFontRequest(text,size){
  if(typeof text!=="string"||text.length>4096||!Number.isFinite(size)||size<=0||size>1e6)throw RangeError("Invalid clock text request");
@@ -54,7 +54,7 @@ export function clockOpticalMasterWeight(opticalSize){
 export function nativeClockGlassProfile(variant){
  const i=CLOCK_VARIANTS.indexOf(variant);if(i<0)throw RangeError("Explicit native clock graph variant required");
  const p=CLOCK_PROFILES[i];
- return Object.freeze({variant,scalars:p.scalars,matrices:p.matrices,gradientInterpolations:CLOCK_GRADIENT_INTERPOLATIONS,
+ return Object.freeze({variant,scalars:p.scalars,matrices:p.matrices,gradientInterpolations:CLOCK_GRADIENT_INTERPOLATIONS,gradientControlPoints:CLOCK_GRADIENT_CONTROL_POINTS,contentFormat:CLOCK_CONTENT_FORMAT,
   elementMode:"contents",elementOperation:"union",sourceSublayerName:"@0",gradientBackdropAware:true,highlightBackdropAware:null,gradientClamp:null,highlightClamp:p.scalars["highlightFilter.inputClamp"],preserveHue:null});
 }
 function validateClockScale(size,opticalSize){
@@ -105,3 +105,68 @@ export function nativeClockGlassVibrancyQuery(variant,layer,operands){
  vibrantColorMatrix(q);return freezeTree(q);
 }
 export function nativeClockGlassVibrantLayer(variant,layer,operands){return vibrantColorMatrix(nativeClockGlassVibrancyQuery(variant,layer,operands));}
+
+// Target 25F80 owned RenderBox content diagnostic. The zero word is an
+// outside/unpopulated sentinel, not a measured signed distance or zero normal.
+// Nonzero words have top bits 3; B/G (in CG RGB101010 order) are y/x
+// outward normals, R is the measured linear distance code. This interprets
+// producer words, not the unobserved compositor texture sampling/packing.
+export function interpretNativeClockContentWord(word){
+ if(!Number.isInteger(word)||word<0||word>0xffffffff)throw RangeError("Unsigned 32-bit clock content word required");
+ if(word===0)return null;
+ if(word>>>30!==3)throw RangeError("Unqualified clock content word");
+ return Object.freeze({distance:1-25*((word>>>20)&1023)/1023,
+  normal:Object.freeze([2*((word>>>10)&1023)/1023-1,2*(word&1023)/1023-1])});
+}
+import {prepareVectorPath} from "./vector-field.mjs";
+// The macOS host supplies a normalized filled union, not a concatenation
+// of glyph contours. Resolve overlap before continuous CPU/GPU distance
+// evaluation. No sampling scale or quantization enters the geometry path.
+export function clockGlassUnionPath(run,requestedSize,origin=[0,0],tolerance=1e-4){
+ if(!run||run.size!==requestedSize||run.pathMode!=="normalized-winding"||!Array.isArray(run.unionContours)||!finite(origin,2)||!Number.isFinite(tolerance)||tolerance<=0)throw RangeError("Current-size normalized native clock union required");
+ validateClockScale(requestedSize,run.opticalSize);
+ const glyphs=clockFontPaths(run);
+ if(!run.unionContours.length){
+  if(glyphs.some(g=>g.contours.length))throw RangeError("Missing filled clock union");
+  return null;
+ }
+ if(!glyphs.some(g=>g.contours.length))throw RangeError("Unexpected filled clock union");
+ const [union]=clockFontPaths({...run,glyphs:[{font:run.font,position:[0,0],contours:run.unionContours}]},origin);
+ return prepareVectorPath(union.contours,{fillRule:"nonzero",tolerance});
+}
+
+// Native producer observations, not a required rendering raster.
+const CLOCK_CONTENT_FORMAT=freezeTree({
+ bitmapInfo:0x32006,pixelFormat:"RGB101010",bitsPerComponent:10,bitsPerPixel:32,
+ alphaInfo:6,producerScale:2,colorMode:16,opaque:true,backgroundGPUMode:0,
+ targetHeadroom:"unbounded",zeroValueDistance:1,oneValueDistance:-24,
+ wordBits:{distance:[20,10],normalX:[10,10],normalY:[0,10],padding:[30,2]},
+ coordinateSystem:"image x-right/y-down",nonzeroPaddingBits:3
+});
+export function nativeClockContentFormat(){return CLOCK_CONTENT_FORMAT;}
+// Continuous endpoint projection; not a quantized texture.
+export function clockContentLanes(distance,normal){
+ if(!Number.isFinite(distance)||!finite(normal,2)||normal.some(v=>v< -1||v>1))throw RangeError("Finite logical distance and signed normal lanes required");
+ return Object.freeze([Math.max(0,Math.min(1,(1-distance)/25)),(normal[0]+1)/2,(normal[1]+1)/2]);
+}
+const CLOCK_GRADIENT_CONTROL_POINTS=freezeTree([
+ [[0,0],[0,0],[1,1],[1,1]],
+ [[0,0],[0.6093800067901611,0.006630000192672014],[0.47124001383781433,0.9911500215530396],[1,1]]
+]);
+export function nativeClockGradientControlPoints(){return CLOCK_GRADIENT_CONTROL_POINTS;}
+// Continuous mathematical curve qualified against native CPU timing function,
+// not a recovered compositor shader.
+export function clockGradientProgress(index,x){
+ if((index!==0&&index!==1)||!Number.isFinite(x)||x<0||x>1)throw RangeError("Invalid clock gradient input");
+ if(index===0||x===0||x===1)return x;
+ const [,a,b]=CLOCK_GRADIENT_CONTROL_POINTS[index];
+ const cubic=(t,p,q)=>{const u=1-t;return 3*u*u*t*p+3*u*t*t*q+t*t*t;};
+ let t=x,lo=0,hi=1;
+ for(let i=0;i<48;i++){
+  const e=cubic(t,a[0],b[0])-x;if(Math.abs(e)<1e-14)break;
+  if(e<0)lo=t;else hi=t;
+  const u=1-t,d=3*(u*u*a[0]+2*u*t*(b[0]-a[0])+t*t*(1-b[0]));
+  const next=t-e/d;t=next>lo&&next<hi?next:(lo+hi)/2;
+ }
+ return cubic(t,a[1],b[1]);
+}

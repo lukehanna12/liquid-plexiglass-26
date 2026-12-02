@@ -1,0 +1,74 @@
+{
+  "callers": [
+    {
+      "renderCall": "0x22da0d0ac",
+      "returnPC": "0x22da0d1ec",
+      "setContentsCall": "0x22da0d1e8",
+      "symbol": "SwiftUI.SDFLayer.update(list:size:style:options:in:backdropGroupID:)"
+    },
+    {
+      "renderCall": "0x22da0e290",
+      "returnPC": "0x22da0e490",
+      "setContentsCall": "0x22da0e48c",
+      "symbol": "SwiftUI.SDFLayer.update(shape:size:in:backdropGroupID:)"
+    }
+  ],
+  "class": "RBDevice",
+  "options": {
+    "backgroundGPUMode": 0,
+    "colorMode": 16,
+    "opaque": 1,
+    "scale": 2,
+    "targetHeadroom": "inf"
+  },
+  "results": [
+    {
+      "image": [
+        318,
+        102,
+        10,
+        32,
+        204806
+      ],
+      "rect": [
+        0,
+        0,
+        159,
+        51
+      ]
+    },
+    {
+      "image": [
+        312,
+        98,
+        10,
+        32,
+        204806
+      ],
+      "rect": [
+        0,
+        0,
+        156,
+        49
+      ]
+    }
+  ],
+  "schema": 1,
+  "scope": "Owned process setContents call stack, live RBDevice render options and static disassembly at 25F80; not the underlying distance solver.",
+  "selector": "renderImageInRect:options:renderer:",
+  "shapeModeScope": "Observed RBShape setter calls within the second 63-point native render; no assertion of internal blend or distance solver.",
+  "shapeModes": [
+    {
+      "argument": 24,
+      "mode": 2
+    },
+    {
+      "argument": 1,
+      "mode": 3
+    }
+  ],
+  "target": {
+    "architecture": "arm64",
+    "os": "Version 26.5.1 (Build 25F80)"
+  }
+}

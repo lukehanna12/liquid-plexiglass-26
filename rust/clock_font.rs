@@ -123,6 +123,8 @@ pub struct ClockGlassProfile {
     pub scalars: &'static [(&'static str, f64)],
     pub matrices: [[f32; 20]; 2],
     pub gradient_interpolations: [&'static str; 2],
+    pub gradient_control_points: [[[f64; 2]; 4]; 2],
+    pub content_format: ClockContentFormat,
     pub element_mode: &'static str,
     pub element_operation: &'static str,
     pub source_sublayer_name: &'static str,
@@ -448,6 +450,8 @@ pub fn native_clock_glass_profile(variant: ClockGlassVariant) -> ClockGlassProfi
         scalars,
         matrices,
         gradient_interpolations: ["linear", "(0.60938 0.00663; 0.47124 0.99115)"],
+        gradient_control_points: CLOCK_GRADIENT_CONTROL_POINTS,
+        content_format: native_clock_content_format(),
         element_mode: "contents",
         element_operation: "union",
         source_sublayer_name: "@0",
@@ -610,4 +614,167 @@ pub fn native_clock_glass_vibrant_layer(
         q.clamp_limit = p.highlight_clamp;
     }
     crate::native_appearance::vibrant_color_matrix(q)
+}
+
+/// Diagnostic interpretation of the owned 25F80 native RGB101010 clock
+/// content producer. Zero means unpopulated; no distance is inferred there.
+/// This is not a native compositor texture sampler or a raster geometry path.
+pub fn interpret_native_clock_content_word(word: u32) -> Result<Option<crate::Field>> {
+    if word == 0 {
+        return Ok(None);
+    }
+    if word >> 30 != 3 {
+        return Err(Error("unqualified clock content word"));
+    }
+    Ok(Some(crate::Field {
+        distance: 1. - 25. * ((word >> 20) & 1023) as f64 / 1023.,
+        normal: [
+            2. * ((word >> 10) & 1023) as f64 / 1023. - 1.,
+            2. * (word & 1023) as f64 / 1023. - 1.,
+        ],
+    }))
+}
+
+/// Consume a current-size host-normalized filled union (Swift --union).
+/// The host must resolve overlap before transport, rather than concatenate
+/// individual contours. This produces an ordinary continuous vector path,
+/// not a texture or a claim of the private native SDF algorithm.
+pub fn clock_glass_union_path(
+    run: &ClockRun,
+    requested_size: f64,
+    optical_size: f64,
+    union_contours: &Contours,
+    origin: Vec2,
+    tolerance: f64,
+) -> Result<Option<crate::vector::Path>> {
+    if run.size != requested_size
+        || !origin.iter().all(|v| v.is_finite())
+        || !tolerance.is_finite()
+        || tolerance <= 0.
+    {
+        return Err(Error("current-size normalized native clock union required"));
+    }
+    validate_clock_scale(requested_size, optical_size)?;
+    let glyphs = clock_font_paths(run, [0., 0.])?;
+    let has_ink = glyphs.iter().any(|g| !g.is_empty());
+    if union_contours.is_empty() {
+        return if has_ink {
+            Err(Error("missing filled clock union"))
+        } else {
+            Ok(None)
+        };
+    }
+    if !has_ink {
+        return Err(Error("unexpected filled clock union"));
+    }
+    let union_run = ClockRun {
+        schema: run.schema,
+        font: run.font.clone(),
+        size: run.size,
+        metrics: run.metrics,
+        glyphs: vec![ClockGlyph {
+            font: run.font.clone(),
+            position: [0., 0.],
+            contours: union_contours.clone(),
+        }],
+    };
+    let contours = clock_font_paths(&union_run, origin)?
+        .pop()
+        .ok_or(Error("missing clock union"))?;
+    Ok(Some(crate::vector::Path::new_with_fill_rule(
+        contours,
+        tolerance,
+        crate::vector::FillRule::NonZero,
+    )?))
+}
+
+/// Observed 25F80 producer format. The portable renderer uses continuous geometry.
+#[derive(Clone, Copy, Debug)]
+pub struct ClockContentFormat {
+    pub bitmap_info: u32,
+    pub bits_per_component: u8,
+    pub bits_per_pixel: u8,
+    pub alpha_info: u8,
+    pub producer_scale: f64,
+    pub color_mode: u32,
+    pub opaque: bool,
+    pub background_gpu_mode: u32,
+    pub target_headroom_unbounded: bool,
+    pub zero_value_distance: f64,
+    pub one_value_distance: f64,
+}
+pub fn native_clock_content_format() -> ClockContentFormat {
+    ClockContentFormat {
+        bitmap_info: 0x32006,
+        bits_per_component: 10,
+        bits_per_pixel: 32,
+        alpha_info: 6,
+        producer_scale: 2.,
+        color_mode: 16,
+        opaque: true,
+        background_gpu_mode: 0,
+        target_headroom_unbounded: true,
+        zero_value_distance: 1.,
+        one_value_distance: -24.,
+    }
+}
+pub fn clock_content_lanes(distance: f64, normal: Vec2) -> Result<[f64; 3]> {
+    if !distance.is_finite()
+        || !normal
+            .iter()
+            .all(|v| v.is_finite() && *v >= -1. && *v <= 1.)
+    {
+        return Err(Error("invalid clock content lanes"));
+    }
+    Ok([
+        ((1. - distance) / 25.).clamp(0., 1.),
+        (normal[0] + 1.) / 2.,
+        (normal[1] + 1.) / 2.,
+    ])
+}
+pub const CLOCK_GRADIENT_CONTROL_POINTS: [[[f64; 2]; 4]; 2] = [
+    [[0., 0.], [0., 0.], [1., 1.], [1., 1.]],
+    [
+        [0., 0.],
+        [0.6093800067901611, 0.006630000192672014],
+        [0.47124001383781433, 0.9911500215530396],
+        [1., 1.],
+    ],
+];
+pub fn native_clock_gradient_control_points() -> [[[f64; 2]; 4]; 2] {
+    CLOCK_GRADIENT_CONTROL_POINTS
+}
+pub fn clock_gradient_progress(index: usize, x: f64) -> Result<f64> {
+    if index > 1 || !x.is_finite() || !(0. ..=1.).contains(&x) {
+        return Err(Error("invalid clock gradient input"));
+    }
+    if index == 0 || x == 0. || x == 1. {
+        return Ok(x);
+    }
+    let [_, a, b, _] = CLOCK_GRADIENT_CONTROL_POINTS[index];
+    let cubic = |t: f64, p: f64, q: f64| {
+        let u = 1. - t;
+        3. * u * u * t * p + 3. * u * t * t * q + t * t * t
+    };
+    let (mut t, mut lo, mut hi) = (x, 0., 1.);
+    for _ in 0..48 {
+        let e = cubic(t, a[0], b[0]) - x;
+        if e.abs() < 1e-14 {
+            break;
+        }
+        if e < 0. {
+            lo = t;
+        } else {
+            hi = t;
+        }
+        let u = 1. - t;
+        let d = 3. * (u * u * a[0] + 2. * u * t * (b[0] - a[0]) + t * t * (1. - b[0]));
+        let next = t - e / d;
+        t = if next > lo && next < hi {
+            next
+        } else {
+            (lo + hi) / 2.
+        };
+    }
+    Ok(cubic(t, a[1], b[1]))
 }

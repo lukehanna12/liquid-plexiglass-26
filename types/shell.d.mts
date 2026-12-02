@@ -31,7 +31,7 @@ export function notificationDuration(reason:NotificationCause|null):number;
 export function notificationPose(state:NotificationState,progress:number,width:number,height:number):NotificationPose;
 export function applyNotificationPose(shell:NotificationLayout,pose:NotificationPose):NotificationLayout;
 export interface ClockGlyph {readonly glyphId?:number;readonly font:string;readonly position:Vec2;readonly contours:readonly (readonly (readonly Vec2[])[])[]}
-export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly pathMode?:"raw-nonzero"|"normalized-winding";readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[]}
+export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly pathMode?:"raw-nonzero"|"normalized-winding";readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[];readonly unionContours?:ClockGlyph["contours"]}
 export function clockFontRequest(text:string,size:number):Readonly<{text:string;size:number;family:".SFNS";weight:0;host:string}>;
 export function clockFontPaths(run:ClockRun,origin?:Vec2):readonly Readonly<{font:string;contours:ClockGlyph["contours"]}>[];
 export function clockFontSVGPaths(run:ClockRun,origin?:Vec2):readonly string[];
@@ -61,7 +61,7 @@ export function nativeShellVibrantLayer(kind:ShellMaterialKind,scheme:Scheme,ope
 export interface ShellForegroundBinding {profile:ShellMaterialKind;source:AirMipSource;sourceRect:Rect;lod:number;opacity:number;preserveHue:boolean;path?:PreparedPath|null}
 
 export type ClockGlassVariant="settled"|"alternate";
-export interface ClockGlassProfile {readonly variant:ClockGlassVariant;readonly scalars:Readonly<Record<string,number>>;readonly matrices:readonly (readonly number[])[];readonly gradientInterpolations:readonly string[];readonly elementMode:"contents";readonly elementOperation:"union";readonly sourceSublayerName:"@0";readonly gradientBackdropAware:true;readonly highlightBackdropAware:null;readonly gradientClamp:null;readonly highlightClamp:number;readonly preserveHue:null}
+export interface ClockGlassProfile {readonly variant:ClockGlassVariant;readonly scalars:Readonly<Record<string,number>>;readonly matrices:readonly (readonly number[])[];readonly gradientInterpolations:readonly string[];readonly gradientControlPoints:ReturnType<typeof nativeClockGradientControlPoints>;readonly contentFormat:ClockContentFormat;readonly elementMode:"contents";readonly elementOperation:"union";readonly sourceSublayerName:"@0";readonly gradientBackdropAware:true;readonly highlightBackdropAware:null;readonly gradientClamp:null;readonly highlightClamp:number;readonly preserveHue:null}
 export function clockOpticalMasterWeight(opticalSize:number):number;
 export function nativeClockGlassProfile(variant:ClockGlassVariant):ClockGlassProfile;
 export function clockGlassPlan(run:ClockRun,requestedSize:number,variant:ClockGlassVariant,origin?:Vec2):Readonly<{size:number;opticalSize:number;geometry:"direct-native-host";glyphs:ReturnType<typeof clockFontPaths>;profile:ClockGlassProfile}>;
@@ -71,3 +71,11 @@ export function clockOpticalPaths(model:ClockOpticalMasters,size:number,opticalS
 export interface ClockGlassVibrancyOperands {sourceAlpha:number;sampled:Vec4;destination:Vec4;preserveHue:boolean;clampLimit?:number}
 export function nativeClockGlassVibrancyQuery(variant:ClockGlassVariant,layer:"gradient"|"highlight",operands:ClockGlassVibrancyOperands):Readonly<VibrantQuery>;
 export function nativeClockGlassVibrantLayer(variant:ClockGlassVariant,layer:"gradient"|"highlight",operands:ClockGlassVibrancyOperands):RGBA;
+
+export function interpretNativeClockContentWord(word:number):Readonly<{distance:number;normal:Vec2}>|null;
+export function clockGlassUnionPath(run:ClockRun,requestedSize:number,origin?:Vec2,tolerance?:number):PreparedPath|null;
+export interface ClockContentFormat {readonly bitmapInfo:number;readonly pixelFormat:"RGB101010";readonly bitsPerComponent:10;readonly bitsPerPixel:32;readonly alphaInfo:6;readonly producerScale:2;readonly colorMode:16;readonly opaque:true;readonly backgroundGPUMode:0;readonly targetHeadroom:"unbounded";readonly zeroValueDistance:1;readonly oneValueDistance:-24;readonly wordBits:Readonly<Record<"distance"|"normalX"|"normalY"|"padding",readonly [number,number]>>;readonly coordinateSystem:string;readonly nonzeroPaddingBits:3}
+export function nativeClockContentFormat():ClockContentFormat;
+export function clockContentLanes(distance:number,normal:Vec2):readonly [number,number,number];
+export function nativeClockGradientControlPoints():readonly (readonly Vec2[])[];
+export function clockGradientProgress(index:0|1,x:number):number;

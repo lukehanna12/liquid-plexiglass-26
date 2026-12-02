@@ -5,10 +5,12 @@ import AppKit
 import CoreText
 import CoreGraphics
 
-let raw = CommandLine.arguments.count == 3 && CommandLine.arguments[2] == "--raw"
-guard (CommandLine.arguments.count == 2 || raw),
+let mode = CommandLine.arguments.count == 3 ? CommandLine.arguments[2] : ""
+let raw = mode == "--raw"
+let union = mode == "--union"
+guard (CommandLine.arguments.count == 2 || raw || union),
       let size = Double(CommandLine.arguments[1]), size.isFinite, size > 0, size <= 1e6
-else { fatalError("Usage: swift clock-font.swift POINT_SIZE [--raw] < text.txt") }
+else { fatalError("Usage: swift clock-font.swift POINT_SIZE [--raw|--union] < text.txt") }
 let input = FileHandle.standardInput.readDataToEndOfFile()
 guard input.count <= 16384, let text = String(data: input, encoding: .utf8),
       text.utf16.count <= 4096 else { fatalError("Invalid text") }
@@ -46,6 +48,7 @@ func contours(_ path: CGPath) -> [[[[Double]]]] {
     return result
 }
 var glyphs = [[String: Any]]()
+var unionPath: CGPath?
 for run in CTLineGetGlyphRuns(line) as! [CTRun] {
     let attrs = CTRunGetAttributes(run) as NSDictionary
     let f = attrs[kCTFontAttributeName] as! CTFont
@@ -59,6 +62,13 @@ for run in CTLineGetGlyphRuns(line) as! [CTRun] {
         if path == nil && CTFontGetSymbolicTraits(f).contains(.traitColorGlyphs) {
             fatalError("Color glyph requires a non-outline renderer")
         }
+        if union, let path = path, !path.isEmpty {
+            var transform = CGAffineTransform(translationX: positions[i].x, y: positions[i].y)
+            guard let positioned = path.copy(using: &transform) else { fatalError("Invalid positioned glyph") }
+            let normalized = positioned.normalized(using: .winding)
+            // Union the *filled* glyphs, not their signed distances or a raster mask.
+            unionPath = unionPath.map { $0.union(normalized, using: .winding) } ?? normalized
+        }
         glyphs.append(["glyphId": Int(ids[i]), "font": CTFontCopyPostScriptName(f) as String,
                        "position": [Double(positions[i].x), -Double(positions[i].y)],
                        "contours": path.map { contours(raw ? $0 : $0.normalized(using: .winding)) } ?? []])
@@ -68,6 +78,7 @@ var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
 let advance = CTLineGetTypographicBounds(line, &ascent, &descent, &leading)
 let variation = CTFontCopyVariation(font) as? [NSNumber: NSNumber] ?? [:]
 let optical = variation[NSNumber(value: 0x6f70737a)]?.doubleValue ?? 28
-let output: [String: Any] = ["schema": 1, "font": name, "size": size, "opticalSize": optical, "pathMode": raw ? "raw-nonzero" : "normalized-winding",
+var output: [String: Any] = ["schema": 1, "font": name, "size": size, "opticalSize": optical, "pathMode": raw ? "raw-nonzero" : "normalized-winding",
                              "metrics": [advance, Double(ascent), Double(descent)], "glyphs": glyphs]
+if union { output["unionContours"] = unionPath.map { contours($0.normalized(using: .winding)) } ?? [] }
 FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject: output, options: [.sortedKeys]))
