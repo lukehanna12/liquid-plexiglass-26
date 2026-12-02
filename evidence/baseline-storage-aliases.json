@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "scope": "Byte-identical historical baseline consolidation; no native evidence or distinct source bytes removed. Historical path aliases resolve to verified retained blobs.",
+  "removedFiles": 67,
+  "removedBytes": 2426312,
+  "aliases": [
+    {
+      "formerPath": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/rust-air_optics.rs.reviewed",
+      "bytes": 15570,
+      "sha256": "03bb1c97ce37261d2c1db122b18686cc33772fa414183d56387dfb0dd2b21933",
+      "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-increment/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-keys/web-native-controls.mjs.reviewed",
+      "bytes": 57751,
+      "sha256": "09999739ac2d6af86ba3fbd60058ca0276158da39ef3842d599a215ea373ec94",
+      "gitBlob": "905e3fc475617760c48874fe67cf56d14bed1df7"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-interrupted-motion/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-switch-motion/web-native-controls.mjs.reviewed",
+      "bytes": 53709,
+      "sha256": "0b8dca6e4ac7daff95c55d9e6f17b8b1924de93c1eff533d3885f034e4dea277",
+      "gitBlob": "fe40df46c96d5e781bed2c24304790ebd09548f9"
+    },
+    {
+      "formerPath": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/web-air-mip-source.mjs.reviewed",
+      "bytes": 3940,
+      "sha256": "0f897cd549ee181f1db80f00df06d3dcdd2d10e04198a96ca364d859d40e223b",
+      "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/web-air-optics.wgsl.prior",
+      "retainedPath": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.reviewed",
+      "bytes": 13491,
+      "sha256": "1053e6a1136550c2e26eed8090c6b9d6ee834cab3b162d5531825f756f77cd0f",
+      "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-supplements/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/offgrid-material/web-index.mjs.reviewed",
+      "bytes": 41545,
+      "sha256": "13c349e2ae5afdcb9194b22e6909b30a5d860220e95ceb167d60846813e15e65",
+      "gitBlob": "9272396adb2e2fb2e7215f6ff5f120bc771192b0"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/web-air-optics-gpu.mjs.prior",
+      "retainedPath": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.reviewed",
+      "bytes": 6131,
+      "sha256": "174feaa89a74e0d7e0d087266d81a25743a6fd260bb1d448d4d9bf923a7530c6",
+      "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-integrated/web-shell-layout.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/web-shell-layout.mjs.reviewed",
+      "bytes": 14532,
+      "sha256": "18f5b532b38bfb06ceab71465d912e093c3680db5b5f911d6d4117d5061ddf44",
+      "gitBlob": "293878d0111719d59b12b3c33c75b351d4fee08e"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-foreground/rust-shell.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-supplements/rust-shell.rs.reviewed",
+      "bytes": 30341,
+      "sha256": "1e2f66297267130ae7eecbe87d695479c17cccaec938369afb04719352bad3f2",
+      "gitBlob": "e25f291ac8e000bf2a0d264461898fb683c01b06"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-release/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-ticks/web-native-controls.mjs.reviewed",
+      "bytes": 56890,
+      "sha256": "224195b30dd778872fd7c9002b6b22e54369b75f571bc027ed979f0012c30085",
+      "gitBlob": "1941fb332ef8c7f89b1e3663c726b2c8919437ea"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/web-air-optics.mjs.reviewed",
+      "retainedPath": "benchmarks/baselines/oracle-clock-binding/web-air-optics.mjs.prior",
+      "bytes": 7078,
+      "sha256": "23ae891ed35d7943c00cc62114602a4e149827178f05b5bc1043d650250b81c1",
+      "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/rust-lib.rs.reviewed",
+      "bytes": 28436,
+      "sha256": "250bf1841e134ac39f2d45ba017609984980fe9639779cfc8fece4e422967c31",
+      "gitBlob": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-keys/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-release/web-native-controls.mjs.reviewed",
+      "bytes": 57732,
+      "sha256": "26154859826a3d6150de21912a16d5a83695ea5e55fd58215d82ed4890a6d59f",
+      "gitBlob": "385bed8b1889cde7ae80cacd85ac9211741c37e4"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-materials/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-supplements/rust-lib.rs.reviewed",
+      "bytes": 28404,
+      "sha256": "3523e0753b0dfc64e8db8f74880999bd1e80df0bb89146e5adab45f2e58c4acd",
+      "gitBlob": "35dcea75075fcdb8b5893b234dc450a9e9087d57"
+    },
+    {
+      "formerPath": "benchmarks/baselines/oracle-bgra-lod/rust-air_optics.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.reviewed",
+      "bytes": 19501,
+      "sha256": "355f33c1467a5bd584c7ba7480dd757c562e3fdf9e4b788bd321f9f8b05091e7",
+      "gitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-controls/web-index.mjs.reviewed",
+      "retainedPath": "benchmarks/baselines/oracle-public-blit/web-index.mjs.prior",
+      "bytes": 42875,
+      "sha256": "366e7636d58d47d7cc254a355dc13c224fd058393f4bb09e3840e2280975aea1",
+      "gitBlob": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc"
+    },
+    {
+      "formerPath": "benchmarks/baselines/automatic-material/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/rust-lib.rs.reviewed",
+      "bytes": 28005,
+      "sha256": "3a2f207fc16561cb8f27e1edf092668aad7d61fc8e2e736c383f81435a4259c5",
+      "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-ticks/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-switch-dispatch/rust-native_controls.rs.reviewed",
+      "bytes": 87454,
+      "sha256": "3b857fdda283ca5ea0b866e185d7fb93e83a1afffe6167f0328c37110016a1ed",
+      "gitBlob": "6575b190602bb0000557026c29b02302b5f8c778"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-materials/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-foreground/web-index.mjs.reviewed",
+      "bytes": 42055,
+      "sha256": "3ba00cc03ded69bc137e81df35c6b402c79fc02722a22787d07e195ac99cc276",
+      "gitBlob": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-controls/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/window-activation/web-index.mjs.reviewed",
+      "bytes": 42605,
+      "sha256": "3c5bb53474275d89f45b96e521728bd3995e0d533aa8b95ac14bc56fd1de675e",
+      "gitBlob": "edb299ade4f460afdd5dc5fa17315c96d7621fa8"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-integrated/rust-shell.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/rust-shell.rs.reviewed",
+      "bytes": 35201,
+      "sha256": "3d6a6a5412020de00e422f2665e59ea53e732eb1b3f1943f3abbdb555cc9ad96",
+      "gitBlob": "723c5566ec6ec6035257b84fa123ebbbf88784a8"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-controls-glass/web-native-controls.mjs.reviewed",
+      "retainedPath": "benchmarks/baselines/native-switch-motion/web-native-controls.mjs.prior",
+      "bytes": 51859,
+      "sha256": "3e32ca6b1ea9ceb2c652d2818bd101976161ba91e50d3bbad84a32e993a5332b",
+      "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-vibrancy/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/web-index.mjs.reviewed",
+      "bytes": 42178,
+      "sha256": "3fe99f7e5d19bdb89dc484b980c885b25ecd52e908ccce2e3a876742527c605d",
+      "gitBlob": "10ab0a823dbf2934c3b42d18dc999d8922e8fd37"
+    },
+    {
+      "formerPath": "benchmarks/baselines/automatic-material/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/web-index.mjs.reviewed",
+      "bytes": 36970,
+      "sha256": "409ce9343df8d82b25de6dae6b1402ed862b7702c062d03bde28dc77ee8fa355",
+      "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/web-air-optics.mjs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-air-optics.mjs.reviewed",
+      "bytes": 6664,
+      "sha256": "40a41f4d3c1fe567c8e84703998680b0a5a3df1cd21ff9c66e8d2f2a4b55133e",
+      "gitBlob": "3a7f41e9673ce8d30c399a2fb6913ae0764c114d"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-controls-glass/rust-native_controls.rs.reviewed",
+      "retainedPath": "benchmarks/baselines/native-switch-motion/rust-native_controls.rs.prior",
+      "bytes": 79247,
+      "sha256": "40fe69706cd9794b54ee8c55f4511e3297fccd4ccbdb5e7cb396d4bd4b0bb292",
+      "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-foreground/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-supplements/web-index.mjs.reviewed",
+      "bytes": 42045,
+      "sha256": "45ffbe533eaa56be428520e053ad7fb54a1562873ddc1ffcb034e9d4de9b9309",
+      "gitBlob": "d597c05f8dcdaa8ef8ff6f238f5d7afd2a0a7c5e"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-release/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-ticks/rust-native_controls.rs.reviewed",
+      "bytes": 87721,
+      "sha256": "4662c10f5f7c99105e2df72001a2fd3f27d59928a42879e0a753b276a5e23754",
+      "gitBlob": "6b70bdf3861b02841e1f9a9b2c2e7a40b80fb700"
+    },
+    {
+      "formerPath": "benchmarks/baselines/oracle-public-blit/rust-half_sampler.rs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.reviewed",
+      "bytes": 7341,
+      "sha256": "475b5f269358914ec3c214af29cfaf1362fbfc465fcb535bac74209a2ae1163e",
+      "gitBlob": "6173d96aef392a22da226a624b94d0b1a19971ae"
+    },
+    {
+      "formerPath": "benchmarks/baselines/resolved-filter/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-index.mjs.reviewed",
+      "bytes": 36298,
+      "sha256": "4a1aa35db6864f779684c2b63b78e410486729281a242023e5db5adc5d6745d7",
+      "gitBlob": "8df6061e0224a6a27268f821b8551d8a23f66b88"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-supplements/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/automatic-material/rust-lib.rs.reviewed",
+      "bytes": 28369,
+      "sha256": "502958e10fcc2242075741127318d5cf4e37ab83566d6370d4023bb4a3b3d768",
+      "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573"
+    },
+    {
+      "formerPath": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/rust-half_sampler.rs.reviewed",
+      "bytes": 7236,
+      "sha256": "59189a6400c3399a8a71b6370cb7fa6be13241202bba47d7ce066d5d07ac3b95",
+      "gitBlob": "ec88f1b4e0f7c650fc9dfc6b1e6247bccb1d13db"
+    },
+    {
+      "formerPath": "benchmarks/baselines/oracle-clock-binding/rust-native_filter.rs.prior",
+      "retainedPath": "benchmarks/baselines/resolved-filter/rust-native_filter.rs.reviewed",
+      "bytes": 10068,
+      "sha256": "5cbc323a516510c00a4071f927778c5fbdd3759c6f9e19a7447f78885e969ef9",
+      "gitBlob": "d26a6ad055320510e60402e282b906f418e134a9"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-ticks/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-switch-dispatch/web-native-controls.mjs.reviewed",
+      "bytes": 56499,
+      "sha256": "5e777f8fbb581a5542698708fd32e9d563d4519b665d71caeb739e0540021554",
+      "gitBlob": "bc753b93c6d1da0daad78a93ac33573cb334e062"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-integrated/web-shell-native-material.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-vibrancy/web-shell-native-material.mjs.reviewed",
+      "bytes": 13979,
+      "sha256": "620b0e0bf2a774b732c9ff5c650fdd754106f513234de8906c2d1c28b62d2b5d",
+      "gitBlob": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-foreground/web-shell-layout.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-supplements/web-shell-layout.mjs.reviewed",
+      "bytes": 12286,
+      "sha256": "6728d5c8efd570d89bd4e6ec2ffe3ebfbde82e5c27c7a7c4c82578bd6169d282",
+      "gitBlob": "ad4b12730f13b0b187d80933e7aa609eefc70196"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-keys/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-release/rust-native_controls.rs.reviewed",
+      "bytes": 89111,
+      "sha256": "6d0e9068a8dde68cd404ea917d4a185daa4e2f9e1b0b75e553185daedef1fc63",
+      "gitBlob": "f88d6a8ce3bd7a3431c6aec59947e5a0eabc229e"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-vibrancy/rust-shell_native_material.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/rust-shell_native_material.rs.reviewed",
+      "bytes": 11862,
+      "sha256": "7245b97d83171884adcb7007eafb6d31fe304dc1a8f02b51614855d07f71bfb8",
+      "gitBlob": "ebf420ac863fa192ec52beab81d7d656d3aec399"
+    },
+    {
+      "formerPath": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-air-optics.wgsl.reviewed",
+      "bytes": 11270,
+      "sha256": "760eb180ec61e23101dafc6d6c0de64c032f01fae5daf730820ba3409a953c7e",
+      "gitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f"
+    },
+    {
+      "formerPath": "benchmarks/baselines/automatic-material/rust-public.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/rust-public.rs.reviewed",
+      "bytes": 58022,
+      "sha256": "7b2c37483307054e500b3412e81c8ffeb81abdb3d3356cbd94885416e1e5410e",
+      "gitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-switch-dispatch/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-interrupted-motion/rust-native_controls.rs.reviewed",
+      "bytes": 86554,
+      "sha256": "7d87810bc7e7906797f58260ea9e48e2039b450b2d55ada75d02d9ff0ad870e2",
+      "gitBlob": "0cf9d0cf91aa48eb48ddeab4c972587b74afb9be"
+    },
+    {
+      "formerPath": "benchmarks/baselines/bgra8-source/rust-main.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/rust-main.rs.reviewed",
+      "bytes": 27347,
+      "sha256": "812db199067de1673aa7fb1f4335486618253d47ed9abbe29f98ec5668c7cedc",
+      "gitBlob": "14aec4e500d31e719273b71efafaabd2626073ec"
+    },
+    {
+      "formerPath": "benchmarks/baselines/oracle-cache-scale/rust-public.rs.prior",
+      "retainedPath": "benchmarks/baselines/window-activation/rust-public.rs.reviewed",
+      "bytes": 64030,
+      "sha256": "813450d18bc3920f6216eb11fbcf6ebd2d3972e8b091f52f2fd22e3f4ec17a56",
+      "gitBlob": "1541b2b2b8b3962f82c4d72a7d41f339926a6b09"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/rust-public.rs.prior",
+      "retainedPath": "benchmarks/baselines/offgrid-material/rust-public.rs.reviewed",
+      "bytes": 63880,
+      "sha256": "8964b3a25ac64bc1c369f557e4cf5f3b4ee320b44f56d59ffeae3d394f1c69f6",
+      "gitBlob": "e76c933d6ecf01354fb0f9ba573875105f2b239f"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-materials/rust-shell.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-foreground/rust-shell.rs.reviewed",
+      "bytes": 32851,
+      "sha256": "8c5fe0d6a7541a6105e807d2b8fd65fb664eb8410f9c2d962126c74bb040e502",
+      "gitBlob": "35ea1588e7a7de74f0e7387a0d08617673e56906"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-increment/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-keys/rust-native_controls.rs.reviewed",
+      "bytes": 89254,
+      "sha256": "8e6e438af38c4721d1fbf12679b5d32ac1295ecf7e515926d221827c037f721e",
+      "gitBlob": "cf50a64c1da67d452a7a408b65ef113354455362"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/rust-window_appearance.rs.reviewed",
+      "retainedPath": "benchmarks/baselines/oracle-window-scale/rust-window_appearance.rs.prior",
+      "bytes": 19041,
+      "sha256": "8eae15cde7d3c669f5145c880a39627b9689c9b457b4064ca53fd231e4398960",
+      "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-integrated/rust-shell_native_material.rs.prior",
+      "retainedPath": "benchmarks/baselines/shell-vibrancy/rust-shell_native_material.rs.reviewed",
+      "bytes": 15863,
+      "sha256": "93847b53b0c3b3a36d9b61c432d31077f404a96cf6d8cbfa503307850f795d24",
+      "gitBlob": "7ccc8bf31568197a36654b6628595eb50cbd6584"
+    },
+    {
+      "formerPath": "benchmarks/baselines/offgrid-material/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/automatic-material/web-index.mjs.reviewed",
+      "bytes": 39682,
+      "sha256": "948ce1c5b01b1b1569901f500f96071f71050a5b697c95803770ee0f781ad314",
+      "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-focused-keys/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-increment/web-native-controls.mjs.reviewed",
+      "bytes": 57882,
+      "sha256": "966760b9a196955f4b7a160a70e4a8e48b409e0e515a4b80140bcd8fff3f9796",
+      "gitBlob": "f03356d3733472b2073eaae141f5f371a4ac41b1"
+    },
+    {
+      "formerPath": "benchmarks/baselines/resolved-filter/rust-air_optics.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/rust-air_optics.rs.reviewed",
+      "bytes": 15366,
+      "sha256": "9c4c7a7a18b1e13e151f1a552ea40e335858941f1b1898136befbdedb10d1f00",
+      "gitBlob": "6e82243fb9f78eecd49f4fafc4cfbf35a3c5e1dd"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-controls/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/window-activation/rust-lib.rs.reviewed",
+      "bytes": 28464,
+      "sha256": "9eb8246199b33569ddf4f6deb370c6fd1a83da9543388ca2aeb015c6785e329b",
+      "gitBlob": "a6420aff25480aff32730f53ced42b288c0d7058"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-vibrancy/web-shell-native-material.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-materials/web-shell-native-material.mjs.reviewed",
+      "bytes": 10249,
+      "sha256": "a1c0cc1e12d708ddaabb0b990b63e73db75f47c6790691e6d2355b13003de5f2",
+      "gitBlob": "36c857700dc8cc4dd613ec1ab601bc80cfc46ee0"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/rust-air_optics.rs.reviewed",
+      "retainedPath": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.prior",
+      "bytes": 19411,
+      "sha256": "a938d9a36b9be39307cb15cc88ba5be09b8531af3117186e1adbf90b8852b2b4",
+      "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d"
+    },
+    {
+      "formerPath": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-air-optics-gpu.mjs.reviewed",
+      "bytes": 6096,
+      "sha256": "b283088f3cbb8b7fd25d27f8fd80b2f6b8cffc69bc58a10aa196753abc493dd9",
+      "gitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-materials/web-shell-layout.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-foreground/web-shell-layout.mjs.reviewed",
+      "bytes": 13882,
+      "sha256": "b5d72cc34fe693498f18d0c69e6940e0e5dfdb26b75340182749fb93e15a1d09",
+      "gitBlob": "98efc71a942bf39540642017d18035d19cdffe25"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-interrupted-motion/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-switch-motion/rust-native_controls.rs.reviewed",
+      "bytes": 81958,
+      "sha256": "ba6af860ddfe8d12627a546a86636ca97351b7ca82816b7ce46cfc0b9558a285",
+      "gitBlob": "3101bdf41c1a10e3974dd816d1606ef0d0c1cefd"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/rust-air_optics.rs.prior",
+      "retainedPath": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.reviewed",
+      "bytes": 18902,
+      "sha256": "c59fadde7cdb5e683aafbab38891f5d06d97be7f6af13b66a9f483ca3339815d",
+      "gitBlob": "750adb5b8fc31a4b81d7a929a1786f6e05c7190b"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-slider-focused-keys/rust-native_controls.rs.prior",
+      "retainedPath": "benchmarks/baselines/native-slider-increment/rust-native_controls.rs.reviewed",
+      "bytes": 89519,
+      "sha256": "c70d2dc97768ddc3ccbe514a208cc76b479e64ee57fdf207b9a40eb6aaf33664",
+      "gitBlob": "01effedf32daf67d132f6fa82f687b63955d6114"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-materials/web-shell-notifications.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-supplements/web-shell-notifications.mjs.reviewed",
+      "bytes": 7451,
+      "sha256": "d1231c6cae240f030f6e9a9116cdf142b8adb56f5a01222e28ac6b572f3517a2",
+      "gitBlob": "0846bca91d04522e482a54ad08806e4f22d61510"
+    },
+    {
+      "formerPath": "benchmarks/baselines/shell-integrated/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-vibrancy/web-index.mjs.reviewed",
+      "bytes": 42247,
+      "sha256": "d72ec61bc82d8d49e2efb3ea9ef178070803ee09e23adb920d0b1a172423c09d",
+      "gitBlob": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a"
+    },
+    {
+      "formerPath": "benchmarks/baselines/native-switch-dispatch/web-native-controls.mjs.prior",
+      "retainedPath": "benchmarks/baselines/native-interrupted-motion/web-native-controls.mjs.reviewed",
+      "bytes": 56073,
+      "sha256": "dee591c231cab4488a11c47ca1170a02ffdc71c52a2d3d1f29f63148bb2aacdb",
+      "gitBlob": "cb1b9eca27353daf6dd77820cea43165b9ad0971"
+    },
+    {
+      "formerPath": "benchmarks/baselines/resolved-filter/web-air-mip-source.mjs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-air-mip-source.mjs.reviewed",
+      "bytes": 3872,
+      "sha256": "df05110f2ea51b1a1deb8ade0f0f2fe0e3d7ad35a0be1f76695b41b25279e6d8",
+      "gitBlob": "860dda4e327f6cbefe28fd13c2238aca6d0dcaec"
+    },
+    {
+      "formerPath": "benchmarks/baselines/window-activation/web-index.mjs.prior",
+      "retainedPath": "benchmarks/baselines/shell-integrated/web-index.mjs.reviewed",
+      "bytes": 42274,
+      "sha256": "e9405add062d1a1179fe69fd88d250512f282810b34b21244874e519ed2be643",
+      "gitBlob": "ca635016a938792823d4404cb712c1d05682c8ca"
+    },
+    {
+      "formerPath": "benchmarks/baselines/oracle-clock-binding/web-air-uniforms.mjs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/web-air-uniforms.mjs.reviewed",
+      "bytes": 3310,
+      "sha256": "f4183ea82e4f9bcfa7c6eb26b745aa1e77149ce4e74910a12eab4d9883c09667",
+      "gitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222"
+    },
+    {
+      "formerPath": "benchmarks/baselines/resolved-filter/rust-lib.rs.prior",
+      "retainedPath": "benchmarks/baselines/oracle-integration/rust-lib.rs.reviewed",
+      "bytes": 27982,
+      "sha256": "f999c57092223a0311496d3661a7d8a93cb9a4d91b3ba28846881b238aef7e67",
+      "gitBlob": "2eff52ce3212c70ec813c30afed9b7a20e489eed"
+    },
+    {
+      "formerPath": "benchmarks/baselines/offgrid-material/rust-public.rs.prior",
+      "retainedPath": "benchmarks/baselines/automatic-material/rust-public.rs.reviewed",
+      "bytes": 60601,
+      "sha256": "ffde59b9f5342553cc8134835f3d23ebcf4843bbdbcc8b8e74636b5157bbae13",
+      "gitBlob": "91babe717a4df454e410ed27a977648924d5d053"
+    }
+  ]
+}

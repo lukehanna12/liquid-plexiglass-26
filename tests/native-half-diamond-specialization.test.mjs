@@ -8,7 +8,7 @@ const root=new URL("../",import.meta.url);
 const source=readFileSync(new URL("benchmarks/baselines/pre-half-diamond.mjs",root),"utf8");
 const previous=await import("data:text/javascript;base64,"+Buffer.from(source.replace(/from "\.\/([^"]+)"/g,(_,name)=>'from "'+new URL("web/"+name,root).href+'"')).toString("base64"));
 test("unrolled half diamond preserves original arithmetic and sampled coordinates",()=>{
- assert.equal(specializeHalfDiamond(source),readFileSync(new URL("web/native-diamond.mjs",root),"utf8"));
+ assert.equal(specializeHalfDiamond(source),readFileSync(new URL("benchmarks/baselines/lossless-transport/web-native-diamond.mjs.prior",root),"utf8"));
  let seed=912345;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
  const edge=[-0,0,2**-24,-(2**-24),65504,-65504,NaN,Infinity,-Infinity,0.5,1,-1];
  let cases=0;

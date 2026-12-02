@@ -54,6 +54,7 @@ export function axisTerms(n,lo,hi){
  return result;
 }
 const sharedScene=Symbol("immutable source storage");
+export const pointInto=Symbol("internal logical point scratch");
 export class ContinuousScene{
  #rgba; #integral;
  constructor(width,height,rgba,{origin=[0,0],step=[1,1]}={},internal){
@@ -65,6 +66,22 @@ export class ContinuousScene{
  }
  // Source snapshots are immutable; callers receive defensive copies. No GPU/CPU divergence from mutations.
  get rgba(){return this.#rgba.slice();}
+ // Internal scratch destination; never exposed by the public package API.
+ [pointInto](x,y,out){
+  if(!Number.isFinite(x)||!Number.isFinite(y))throw new RangeError("Invalid box");
+  const X=(x-this.origin[0])/this.step[0],Y=(y-this.origin[1])/this.step[1];
+  if(!Number.isFinite(X)||!Number.isFinite(Y))throw new RangeError("Source lattice coordinates overflow");
+  return this.#point(X,Y,out);
+ }
+ #point(X,Y,out){
+  const u=clamp(X,0,this.width-1),v=clamp(Y,0,this.height-1);
+  const i=Math.floor(u),j=Math.min(i+1,this.width-1),k=Math.floor(v),l=Math.min(k+1,this.height-1);
+  const tx=u-i,ty=v-k;
+  const aa=(k*this.width+i)*4,bb=(l*this.width+i)*4,cc=(k*this.width+j)*4,dd=(l*this.width+j)*4;
+  const w00=(1-tx)*(1-ty),w01=(1-tx)*ty,w10=tx*(1-ty),w11=tx*ty;
+  for(let c=0;c<4;c++)out[c]=w00*this.#rgba[aa+c]+w01*this.#rgba[bb+c]+w10*this.#rgba[cc+c]+w11*this.#rgba[dd+c];
+  return out;
+ }
  // Exact uniform opaque source recognition, cached with immutable storage.
  // No spatial luminance estimate or output-resolution dependence.
  get uniformGray(){
@@ -111,13 +128,7 @@ export class ContinuousScene{
   // Point reconstruction is the zero-footprint case of the same hat integral.
   // Constant-size support avoids constructing sparse ranges for every diamond tap.
   if(a===0&&b===0){
-   const u=clamp(X,0,this.width-1),v=clamp(Y,0,this.height-1);
-   const i=Math.floor(u),j=Math.min(i+1,this.width-1),k=Math.floor(v),l=Math.min(k+1,this.height-1);
-   const tx=u-i,ty=v-k,out=[0,0,0,0];
-   const aa=(k*this.width+i)*4,bb=(l*this.width+i)*4,cc=(k*this.width+j)*4,dd=(l*this.width+j)*4;
-   const w00=(1-tx)*(1-ty),w01=(1-tx)*ty,w10=tx*(1-ty),w11=tx*ty;
-   for(let c=0;c<4;c++)out[c]=w00*this.#rgba[aa+c]+w01*this.#rgba[bb+c]+w10*this.#rgba[cc+c]+w11*this.#rgba[dd+c];
-   return out;
+   return this.#point(X,Y,[0,0,0,0]);
   }
   const xs=axisTerms(this.width,X-a,X+a),ys=axisTerms(this.height,Y-b,Y+b),out=[0,0,0,0];
   for(const [i,j,wx] of xs)for(const [k,l,wy] of ys)for(let c=0;c<4;c++)out[c]+=wx*wy*this.rect(i,j,k,l,c);

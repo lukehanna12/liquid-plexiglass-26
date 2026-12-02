@@ -1,5 +1,5 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
-import {AirMipSource} from "./air-mip-source.mjs";
+import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
 import {validateAirUniforms,validateAirBleed,windowBlurStep} from "./air-optics.mjs";
 import {foregroundQueryLanes} from "./air-foreground.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
@@ -36,7 +36,7 @@ export async function createAirOpticsEvaluator(source){
   const module=device.createShaderModule({code:await response.text()});
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
-  const {texels,meta,words}=source.transport(),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
+  const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
   check();
   const dispatch=async(points,makeQuery)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");

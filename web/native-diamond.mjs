@@ -1,6 +1,8 @@
 // Recovered finite G14G variable-blur diamond. Logical reconstruction is real arithmetic;
 // the separate dyadic compatibility evaluator preserves observed half operation boundaries.
 import {half} from "./native-field.mjs";
+import {ContinuousScene,pointInto} from "./sampling.mjs";
+const originalBox=ContinuousScene.prototype.box;
 import {NativeHalfTexture} from "./half-sampler.mjs";
 import {sampleBGRA8,unormByte} from "./bgra8-sampler.mjs";
 export const GROUPS=Object.freeze([[[0,-2],[-2,0],[2,0],[0,2]],[[-1,-1],[1,-1],[-1,1],[1,1]],[[0,-1],[-1,0],[1,0],[0,1]],[[0,0]]].map(g=>Object.freeze(g.map(Object.freeze))));
@@ -8,8 +10,11 @@ export const WEIGHTS=Object.freeze([.05633544921875,.07708740234375,.09020996093
 export function diamond(scene,x,y,sx=scene.step[0],sy=scene.step[1]){
  if(![x,y,sx,sy].every(Number.isFinite)||sx<=0||sy<=0)throw new RangeError("Positive logical stage pitch required");
  const out=[0,0,0,0];
+ // Only ordinary immutable scenes use scratch storage; custom samplers keep their box calls.
+ const scratch=Object.getPrototypeOf(scene)===ContinuousScene.prototype&&scene.box===originalBox?[0,0,0,0]:null;
  for(let i=0;i<GROUPS.length;i++)for(const [a,b] of GROUPS[i]){
-  const v=scene.box(x+2*a*sx,y+2*b*sy);
+  const px=x+2*a*sx,py=y+2*b*sy;
+  const v=scratch?scene[pointInto](px,py,scratch):scene.box(px,py);
   for(let c=0;c<4;c++)out[c]+=WEIGHTS[i]*v[c];
  }
  return out;

@@ -295,10 +295,10 @@
     },
     {
       "path": "web/sampling.mjs",
-      "line": 57,
+      "line": 58,
       "anchor": "export class ContinuousScene",
       "scope": "Bilinear reconstruction, hat/box integration, edge extension and prefix storage are portable choices.",
-      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -327,10 +327,10 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "line": 40,
+      "line": 46,
       "anchor": "Split each f64 sum",
       "scope": "High/low f32 transport and GPU dispatch are portable implementation choices.",
-      "gitBlob": "19f81a1c78827e5bf0848f2d9664d7723653b5e4",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -506,7 +506,7 @@
       "line": 20,
       "anchor": "export function nativeHalfBlendBits",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -514,7 +514,7 @@
       "line": 48,
       "anchor": "export function nativeHalfTrilinearBits",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -522,23 +522,23 @@
       "line": 53,
       "anchor": "export function nativeHalfAxis",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/half-sampler.mjs",
-      "line": 59,
+      "line": 60,
       "anchor": "export class NativeHalfTexture",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/half-sampler.mjs",
-      "line": 79,
+      "line": 85,
       "anchor": "export class NativeHalfMipTexture",
       "scope": "Finite texture compatibility arithmetic, not unrestricted GPU or continuous sampler proof.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -703,10 +703,10 @@
     },
     {
       "path": "web/native-diamond.mjs",
-      "line": 18,
+      "line": 23,
       "anchor": "Fixed tap order and binary16 operation boundaries are unchanged.",
       "scope": "Portable sparse finite CPU half-diamond evaluation. Preserves recovered compatibility arithmetic; no claim of native full GPU implementation or automatic mip selection.",
-      "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "gitBlob": "38fa207a256b0a180f0b7b3bea310d0d7db31781",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -714,7 +714,7 @@
       "line": 25,
       "anchor": "Scalar lanes retain the finite G14G alignment and truncation order.",
       "scope": "Portable finite CPU sampler arithmetic, exact sparse transformation; no new general G14G semantics, automatic source selection or display equivalence claim.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -770,7 +770,7 @@
       "line": 8,
       "anchor": "Host availability is distinct from shader, device and validation failures.",
       "scope": "Portable GPU host availability classification and failure-safe mapped-buffer lifecycle. Not a native optical law.",
-      "gitBlob": "19f81a1c78827e5bf0848f2d9664d7723653b5e4",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -786,7 +786,7 @@
       "line": 22,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -832,9 +832,9 @@
     {
       "path": "web/gpu-evaluator.mjs",
       "line": 20,
-      "anchor": "const dim=Math.min(w,h),reach=",
+      "anchor": "const dim=Math.min(w,h),baseReach=",
       "scope": "Authored hover and press reach, shift, rim, lighting and tint match the Rust presentation approximation, not measured native feedback.",
-      "gitBlob": "19f81a1c78827e5bf0848f2d9664d7723653b5e4",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -895,18 +895,18 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "line": 10,
+      "line": 11,
       "anchor": "export class AirMipSource",
       "scope": "Explicit immutable logical mip lattice and bounded resource policy; capture and native automatic mip production are not inferred.",
-      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/native-diamond.mjs",
-      "line": 8,
+      "line": 10,
       "anchor": "export function diamond",
       "scope": "Continuous reconstruction extends recovered finite weights in logical units; native half rounding is handled separately and no automatic pitch selection is claimed.",
-      "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "gitBlob": "38fa207a256b0a180f0b7b3bea310d0d7db31781",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1122,7 +1122,7 @@
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "scope": "Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices.",
-      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1330,7 +1330,7 @@
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "scope": "Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency.",
-      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1362,15 +1362,15 @@
       "line": 1,
       "anchor": "// Independent real-arithmetic sampled-scene operator; no framebuffer dependence.",
       "scope": "Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage.",
-      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/sampling.mjs",
-      "line": 70,
+      "line": 87,
       "anchor": "get uniformGray",
       "scope": "Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage.",
-      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1463,10 +1463,10 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "line": 45,
+      "line": 56,
       "anchor": "static fromBGRA8Bytes",
       "scope": "Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection.",
-      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1474,7 +1474,7 @@
       "line": 43,
       "anchor": "q[69]=source.sampling",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
-      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2275,7 +2275,7 @@
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "scope": "Strict f32 transport collapse check except exact observed native active-window terminal step.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9"
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540"
     },
     {
       "path": "web/air-optics.wgsl",
@@ -2487,10 +2487,10 @@
     },
     {
       "path": "web/half-sampler.mjs",
-      "line": 97,
+      "line": 103,
       "anchor": "export function nativePublicBlitHalfDownsample",
       "scope": "Finite public Metal blit mip witness; nearest-even spatial tie convention and numeric signed zero, no general private blur producer claim.",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2868,6 +2868,54 @@
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
       "gitBlob": "7479b9ef160891568328f298abf4873fb44210b5",
       "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/sampling.mjs",
+      "line": 1,
+      "anchor": "// Independent real-arithmetic sampled-scene operator; no framebuffer dependence.",
+      "scope": "Scratch point sampling preserves exact bilinear operation order, finite validation and logical coordinates.",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-diamond.mjs",
+      "line": 1,
+      "anchor": "// Recovered finite G14G variable-blur diamond. Logical reconstruction is real arithmetic;",
+      "scope": "Reuse one four-channel scratch array for ordinary immutable scenes; retain tap weights/order and custom sampler path.",
+      "gitBlob": "38fa207a256b0a180f0b7b3bea310d0d7db31781",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "line": 1,
+      "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
+      "scope": "Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order.",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "line": 1,
+      "anchor": "// M2/G14G finite RGBA16Float sampler arithmetic. Not native Glass shader closure.",
+      "scope": "Internal defensive transport copies exact finite binary16 words without returning private storage.",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-mip-source.mjs",
+      "line": 1,
+      "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
+      "scope": "Store finite half texels only as original binary16 words; exact f32 public copies remain available; omit redundant native GPU transport arrays.",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "line": 1,
+      "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
+      "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle.",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "classification": "non-native-or-bounded-native"
     }
   ],
   "reviewedChanges": [
@@ -3100,7 +3148,7 @@
     {
       "path": "rust/window_appearance.rs",
       "gitBlob": "7566d8a263949bd8d0a4ec6238bae83881db9657",
-      "reviewedSource": "benchmarks/baselines/window-activation/rust-window_appearance.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/oracle-window-scale/rust-window_appearance.rs.prior",
       "scope": "Independent Rust implementation of captured native window endpoints, inactive profiles, host transaction and authored premultiplied endpoint blending. Bounded default adaptive selection and host-resolved foreground coverage are explicitly documented."
     },
     {
@@ -3326,7 +3374,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "8df6061e0224a6a27268f821b8551d8a23f66b88",
       "gitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
-      "baselineSource": "benchmarks/baselines/resolved-filter/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/resolved-filter/web-index.mjs.reviewed",
       "scope": "Resolved-filter frame route uses current supplied native CAFilter scalar state, captures source dimensions, preserves explicit shadow mapping. No automatic adaptive, tint or interaction parameter producer inferred."
     },
@@ -3334,7 +3382,7 @@
       "path": "rust/lib.rs",
       "priorGitBlob": "2eff52ce3212c70ec813c30afed9b7a20e489eed",
       "gitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
-      "baselineSource": "benchmarks/baselines/resolved-filter/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/resolved-filter/rust-lib.rs.reviewed",
       "scope": "Exports the resolved-filter module; no optical arithmetic change."
     },
@@ -3342,7 +3390,7 @@
       "path": "web/air-mip-source.mjs",
       "priorGitBlob": "860dda4e327f6cbefe28fd13c2238aca6d0dcaec",
       "gitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
-      "baselineSource": "benchmarks/baselines/resolved-filter/web-air-mip-source.mjs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-air-mip-source.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/resolved-filter/web-air-mip-source.mjs.reviewed",
       "scope": "Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency."
     },
@@ -3350,7 +3398,7 @@
       "path": "rust/air_optics.rs",
       "priorGitBlob": "6e82243fb9f78eecd49f4fafc4cfbf35a3c5e1dd",
       "gitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
-      "baselineSource": "benchmarks/baselines/resolved-filter/rust-air_optics.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/rust-air_optics.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/resolved-filter/rust-air_optics.rs.reviewed",
       "scope": "Exposes base source dimensions; no optical arithmetic changes."
     },
@@ -3358,7 +3406,7 @@
       "path": "rust/half_sampler.rs",
       "priorGitBlob": "ec88f1b4e0f7c650fc9dfc6b1e6247bccb1d13db",
       "gitBlob": "6173d96aef392a22da226a624b94d0b1a19971ae",
-      "baselineSource": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/rust-half_sampler.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.reviewed",
       "scope": "Exposes base source dimensions; no finite sampling kernel changes."
     }
@@ -3376,7 +3424,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "913401fd93c0731913b389dcb0a43f42da8fade6",
       "gitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
-      "baselineSource": "benchmarks/baselines/automatic-material/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/automatic-material/web-index.mjs.reviewed",
       "scope": "Finite automatic material selection from linear RGB source on measured uniform sRGB lattice and realized capsule geometry. Exact decoded/f32 or two f64 ULP libm transport allowance; explicit bindings and unresolved states preserve prior route. AIR background projection is continuous, not native output proof."
     },
@@ -3392,7 +3440,7 @@
       "path": "rust/lib.rs",
       "priorGitBlob": "50402e872a1fbd4be20306c4115092a3189597f1",
       "gitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
-      "baselineSource": "benchmarks/baselines/automatic-material/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/automatic-material/rust-lib.rs.reviewed",
       "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred."
     },
@@ -3400,7 +3448,7 @@
       "path": "rust/public.rs",
       "priorGitBlob": "d77301c435e490a5af444c8999e50f5c7ee88b70",
       "gitBlob": "91babe717a4df454e410ed27a977648924d5d053",
-      "baselineSource": "benchmarks/baselines/automatic-material/rust-public.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/rust-public.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/automatic-material/rust-public.rs.reviewed",
       "scope": "Independent finite automatic native-derived face selection for measured uniform grayscale capsule controls, singletons only; no unsupported merged, tinted, interaction or adaptive source reduction. Two f64 ULP transport allowance is portable."
     }
@@ -3410,7 +3458,7 @@
       "path": "web/air-mip-source.mjs",
       "priorGitBlob": "b27c181b340e7458651036d8a5f94d8ea42e530a",
       "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
-      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/web-air-mip-source.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.reviewed",
       "scope": "Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection."
     },
@@ -3418,7 +3466,7 @@
       "path": "web/air-optics-gpu.mjs",
       "priorGitBlob": "92661e0a495843d02d2ca580aeea0591d02c4bce",
       "gitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
-      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-air-optics-gpu.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.reviewed",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference."
     },
@@ -3426,7 +3474,7 @@
       "path": "web/air-optics.wgsl",
       "priorGitBlob": "c5eea31b61bcb2705740ddf68e4c40e1a4de386f",
       "gitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
-      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-air-optics.wgsl.reviewed",
       "reviewedSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.reviewed",
       "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection. Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation."
     },
@@ -3434,7 +3482,7 @@
       "path": "rust/air_optics.rs",
       "priorGitBlob": "ffd546dae6e3e6198752e5dc4ddcc69534eff7fd",
       "gitBlob": "750adb5b8fc31a4b81d7a929a1786f6e05c7190b",
-      "baselineSource": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/rust-air_optics.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.reviewed",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster."
     },
@@ -3442,7 +3490,7 @@
       "path": "rust/main.rs",
       "priorGitBlob": "14aec4e500d31e719273b71efafaabd2626073ec",
       "gitBlob": "56016ccd0faac2308b0f50a1719d008ae449c280",
-      "baselineSource": "benchmarks/baselines/bgra8-source/rust-main.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/rust-main.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/bgra8-source/rust-main.rs.reviewed",
       "scope": "Authored deterministic parity CLI input transport and fixture generation; native hashes remain external retained measurements."
     }
@@ -3452,7 +3500,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "5b77b260a7cebaca15dc8d74eaa455fac3415d87",
       "gitBlob": "9272396adb2e2fb2e7215f6ff5f120bc771192b0",
-      "baselineSource": "benchmarks/baselines/offgrid-material/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/offgrid-material/web-index.mjs.reviewed",
       "scope": "Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection."
     },
@@ -3460,7 +3508,7 @@
       "path": "rust/public.rs",
       "priorGitBlob": "91babe717a4df454e410ed27a977648924d5d053",
       "gitBlob": "e76c933d6ecf01354fb0f9ba573875105f2b239f",
-      "baselineSource": "benchmarks/baselines/offgrid-material/rust-public.rs.prior",
+      "baselineSource": "benchmarks/baselines/automatic-material/rust-public.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/offgrid-material/rust-public.rs.reviewed",
       "scope": "Exact finite observed settled 320x64 Regular capsule off-grid sRGB source-to-native material lattice selection. No interpolation, general reduction, timing, pixel-derived geometry, or unobserved state inference. Same exact decoded/f32 or two f64 ULP transport allowance as lattice selection."
     }
@@ -3470,7 +3518,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "9272396adb2e2fb2e7215f6ff5f120bc771192b0",
       "gitBlob": "d597c05f8dcdaa8ef8ff6f238f5d7afd2a0a7c5e",
-      "baselineSource": "benchmarks/baselines/shell-supplements/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/offgrid-material/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-supplements/web-index.mjs.reviewed",
       "scope": "Additional optional shell and host font entry points only; existing renderer behavior unchanged."
     },
@@ -3478,7 +3526,7 @@
       "path": "rust/lib.rs",
       "priorGitBlob": "fcd4077da12f4b33873e8d17555d6cfa16c6c573",
       "gitBlob": "35dcea75075fcdb8b5893b234dc450a9e9087d57",
-      "baselineSource": "benchmarks/baselines/shell-supplements/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/automatic-material/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-supplements/rust-lib.rs.reviewed",
       "scope": "Additional optional shell and host font modules only; existing renderer behavior unchanged."
     }
@@ -3488,7 +3536,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "d597c05f8dcdaa8ef8ff6f238f5d7afd2a0a7c5e",
       "gitBlob": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2",
-      "baselineSource": "benchmarks/baselines/shell-foreground/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-supplements/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-foreground/web-index.mjs.reviewed",
       "scope": "Optional analytic annulus export; existing core unchanged."
     },
@@ -3496,7 +3544,7 @@
       "path": "web/shell-layout.mjs",
       "priorGitBlob": "ad4b12730f13b0b187d80933e7aa609eefc70196",
       "gitBlob": "98efc71a942bf39540642017d18035d19cdffe25",
-      "baselineSource": "benchmarks/baselines/shell-foreground/web-shell-layout.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-supplements/web-shell-layout.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-foreground/web-shell-layout.mjs.reviewed",
       "scope": "Observed Apps control roles and bounds; authored Back, Search and More vector marks, text region and finite shell work budget; not native symbol or material equivalence."
     },
@@ -3504,7 +3552,7 @@
       "path": "rust/shell.rs",
       "priorGitBlob": "e25f291ac8e000bf2a0d264461898fb683c01b06",
       "gitBlob": "35ea1588e7a7de74f0e7387a0d08617673e56906",
-      "baselineSource": "benchmarks/baselines/shell-foreground/rust-shell.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-supplements/rust-shell.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-foreground/rust-shell.rs.reviewed",
       "scope": "Independent portable Apps control marks, annulus, matching logical composition and finite work budget."
     }
@@ -3514,7 +3562,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "3fcb04bb7bf5a528c99c97e4b9903688cf8574d2",
       "gitBlob": "10ab0a823dbf2934c3b42d18dc999d8922e8fd37",
-      "baselineSource": "benchmarks/baselines/shell-materials/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-foreground/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-materials/web-index.mjs.reviewed",
       "scope": "Additional explicit shell native material API exports, core unchanged."
     },
@@ -3522,7 +3570,7 @@
       "path": "rust/lib.rs",
       "priorGitBlob": "35dcea75075fcdb8b5893b234dc450a9e9087d57",
       "gitBlob": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc",
-      "baselineSource": "benchmarks/baselines/shell-materials/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-supplements/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-materials/rust-lib.rs.reviewed",
       "scope": "Additional native shell material module routing, core unchanged."
     },
@@ -3530,7 +3578,7 @@
       "path": "web/shell-layout.mjs",
       "priorGitBlob": "98efc71a942bf39540642017d18035d19cdffe25",
       "gitBlob": "293878d0111719d59b12b3c33c75b351d4fee08e",
-      "baselineSource": "benchmarks/baselines/shell-materials/web-shell-layout.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-foreground/web-shell-layout.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-materials/web-shell-layout.mjs.reviewed",
       "scope": "Captured native shell background profile selection and explicit host source mapping, fixed input mip adapter, analytic portable geometry and foreground; no private live shell compositing claim."
     },
@@ -3538,7 +3586,7 @@
       "path": "web/shell-notifications.mjs",
       "priorGitBlob": "0846bca91d04522e482a54ad08806e4f22d61510",
       "gitBlob": "c186b336ff723acb6e222def27009888d3bdf83a",
-      "baselineSource": "benchmarks/baselines/shell-materials/web-shell-notifications.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-supplements/web-shell-notifications.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-materials/web-shell-notifications.mjs.reviewed",
       "scope": "Captured native normal/subdued background selection, preserved across portable notification pose; native motion and state producer remain unresolved."
     },
@@ -3546,7 +3594,7 @@
       "path": "rust/shell.rs",
       "priorGitBlob": "35ea1588e7a7de74f0e7387a0d08617673e56906",
       "gitBlob": "723c5566ec6ec6035257b84fa123ebbbf88784a8",
-      "baselineSource": "benchmarks/baselines/shell-materials/rust-shell.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-foreground/rust-shell.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-materials/rust-shell.rs.reviewed",
       "scope": "Independent native shell background binding selection, explicit source and portable geometry/composition; private state and timing laws remain unresolved."
     }
@@ -3556,7 +3604,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "10ab0a823dbf2934c3b42d18dc999d8922e8fd37",
       "gitBlob": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
-      "baselineSource": "benchmarks/baselines/shell-vibrancy/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-vibrancy/web-index.mjs.reviewed",
       "scope": "Additional exact shell graph vibrancy API exports; no change to core or default shell rendering."
     },
@@ -3564,7 +3612,7 @@
       "path": "web/shell-native-material.mjs",
       "priorGitBlob": "36c857700dc8cc4dd613ec1ab601bc80cfc46ee0",
       "gitBlob": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d",
-      "baselineSource": "benchmarks/baselines/shell-vibrancy/web-shell-native-material.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/web-shell-native-material.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-vibrancy/web-shell-native-material.mjs.reviewed",
       "scope": "Twelve observed shell CAColorMatrix graph bindings, six unique matrices. Exact float32 bytes; explicit sampled color, coverage, destination and hue policy for the existing continuous appearance operator. No inferred foreground mask or native composition order."
     },
@@ -3572,7 +3620,7 @@
       "path": "rust/shell_native_material.rs",
       "priorGitBlob": "ebf420ac863fa192ec52beab81d7d656d3aec399",
       "gitBlob": "7ccc8bf31568197a36654b6628595eb50cbd6584",
-      "baselineSource": "benchmarks/baselines/shell-vibrancy/rust-shell_native_material.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/rust-shell_native_material.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-vibrancy/rust-shell_native_material.rs.reviewed",
       "scope": "Independent typed exact shell graph vibrancy word decoding and explicit host-resolved appearance evaluation; no inferred native foreground topology or private ordering."
     }
@@ -3582,7 +3630,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "2e6275fe787ab2c06f677973ab8c56ab8ac3cb2a",
       "gitBlob": "ca635016a938792823d4404cb712c1d05682c8ca",
-      "baselineSource": "benchmarks/baselines/shell-integrated/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-vibrancy/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-integrated/web-index.mjs.reviewed",
       "scope": "Additional captured-map export, original core unchanged."
     },
@@ -3590,7 +3638,7 @@
       "path": "web/shell-layout.mjs",
       "priorGitBlob": "293878d0111719d59b12b3c33c75b351d4fee08e",
       "gitBlob": "577f6deb88eceb9dbc71ef1a2be4132291606c81",
-      "baselineSource": "benchmarks/baselines/shell-integrated/web-shell-layout.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/web-shell-layout.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-integrated/web-shell-layout.mjs.reviewed",
       "scope": "Integrated explicit captured vibrancy and original or host source mapping, ordered final-sample composition, analytic or host vector coverage, explicit source/LOD/opacity/hue selection and bounded path controls. No native shell foreground or source producer inferred."
     },
@@ -3598,7 +3646,7 @@
       "path": "web/shell-native-material.mjs",
       "priorGitBlob": "fb2bda01c0b6561f02befebf2b6b43f4119ad77d",
       "gitBlob": "7c1c00eaf506c7c1fc3c021d3299cbfbbb46e2b9",
-      "baselineSource": "benchmarks/baselines/shell-integrated/web-shell-native-material.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-vibrancy/web-shell-native-material.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-integrated/web-shell-native-material.mjs.reviewed",
       "scope": "Direct original displacement map replay and observed capture geometry/scale, no automatic native extent producer; host remapped fallback remains separate."
     },
@@ -3606,7 +3654,7 @@
       "path": "rust/shell.rs",
       "priorGitBlob": "723c5566ec6ec6035257b84fa123ebbbf88784a8",
       "gitBlob": "749f0a867af79e736578a6833594ab27f6707684",
-      "baselineSource": "benchmarks/baselines/shell-integrated/rust-shell.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/rust-shell.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-integrated/rust-shell.rs.reviewed",
       "scope": "Independent ordered shell-frame foreground composition with explicit native graph, sample source, geometry, LOD, opacity and hue policy; captured source mapping optional. No private mask or layer order inferred."
     },
@@ -3614,7 +3662,7 @@
       "path": "rust/shell_native_material.rs",
       "priorGitBlob": "7ccc8bf31568197a36654b6628595eb50cbd6584",
       "gitBlob": "4ad809a5908b1cc33baf2af610694660024efe39",
-      "baselineSource": "benchmarks/baselines/shell-integrated/rust-shell_native_material.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-vibrancy/rust-shell_native_material.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/shell-integrated/rust-shell_native_material.rs.reviewed",
       "scope": "Exact captured map replay and finite native geometry/scale; only inactive singular words normalized, host capture extent remains explicit."
     },
@@ -3632,15 +3680,15 @@
       "path": "web/air-optics.mjs",
       "priorGitBlob": "3a7f41e9673ce8d30c399a2fb6913ae0764c114d",
       "gitBlob": "cd8f8e5000fa91ee19fde77407ab3422a7374062",
-      "baselineSource": "benchmarks/baselines/window-activation/web-air-optics.mjs.prior",
-      "reviewedSource": "benchmarks/baselines/window-activation/web-air-optics.mjs.reviewed",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-air-optics.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/web-air-optics.mjs.prior",
       "scope": "Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected."
     },
     {
       "path": "web/air-optics-gpu.mjs",
       "priorGitBlob": "3b03526caeedda92d5a0e16fc5893f33b485a9b7",
       "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
-      "baselineSource": "benchmarks/baselines/window-activation/web-air-optics-gpu.mjs.prior",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics-gpu.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/window-activation/web-air-optics-gpu.mjs.reviewed",
       "scope": "Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only."
     },
@@ -3648,7 +3696,7 @@
       "path": "web/air-optics.wgsl",
       "priorGitBlob": "d5efddddc60f08739db4eacbf56b75c5d93deed9",
       "gitBlob": "131924b4b7b0b59330a638ae80237b5f1ec3456e",
-      "baselineSource": "benchmarks/baselines/window-activation/web-air-optics.wgsl.prior",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-optics.wgsl.reviewed",
       "reviewedSource": "benchmarks/baselines/window-activation/web-air-optics.wgsl.reviewed",
       "scope": "Evaluates observed terminal blur ramp as limiting step, left-side equality convention is an assumption."
     },
@@ -3656,15 +3704,15 @@
       "path": "rust/air_optics.rs",
       "priorGitBlob": "750adb5b8fc31a4b81d7a929a1786f6e05c7190b",
       "gitBlob": "3766749e9576d3439f616f33c8844589b6ac0a1d",
-      "baselineSource": "benchmarks/baselines/window-activation/rust-air_optics.rs.prior",
-      "reviewedSource": "benchmarks/baselines/window-activation/rust-air_optics.rs.reviewed",
+      "baselineSource": "benchmarks/baselines/bgra8-source/rust-air_optics.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.prior",
       "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception."
     },
     {
       "path": "rust/lib.rs",
       "priorGitBlob": "f07fb2c3d350676ed2c8ada8ae50e6cb045e1dfc",
       "gitBlob": "a6420aff25480aff32730f53ced42b288c0d7058",
-      "baselineSource": "benchmarks/baselines/window-activation/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/shell-materials/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/window-activation/rust-lib.rs.reviewed",
       "scope": "Exports independent Rust window appearance implementation without changing existing defaults."
     },
@@ -3672,7 +3720,7 @@
       "path": "rust/public.rs",
       "priorGitBlob": "e76c933d6ecf01354fb0f9ba573875105f2b239f",
       "gitBlob": "1541b2b2b8b3962f82c4d72a7d41f339926a6b09",
-      "baselineSource": "benchmarks/baselines/window-activation/rust-public.rs.prior",
+      "baselineSource": "benchmarks/baselines/offgrid-material/rust-public.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/window-activation/rust-public.rs.reviewed",
       "scope": "Exposes existing glass descriptor for use by window appearance helpers."
     },
@@ -3680,7 +3728,7 @@
       "path": "web/index.mjs",
       "priorGitBlob": "ca635016a938792823d4404cb712c1d05682c8ca",
       "gitBlob": "edb299ade4f460afdd5dc5fa17315c96d7621fa8",
-      "baselineSource": "benchmarks/baselines/window-activation/web-index.mjs.prior",
+      "baselineSource": "benchmarks/baselines/shell-integrated/web-index.mjs.reviewed",
       "reviewedSource": "benchmarks/baselines/window-activation/web-index.mjs.reviewed",
       "scope": "Exports window appearance helpers without changing existing defaults."
     }
@@ -3690,15 +3738,15 @@
       "path": "web/index.mjs",
       "priorGitBlob": "edb299ade4f460afdd5dc5fa17315c96d7621fa8",
       "gitBlob": "fb05b1e070fdbf9e8a3554ef4cacef482d15e7cc",
-      "baselineSource": "benchmarks/baselines/native-controls/web-index.mjs.prior",
-      "reviewedSource": "benchmarks/baselines/native-controls/web-index.mjs.reviewed",
+      "baselineSource": "benchmarks/baselines/window-activation/web-index.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/oracle-public-blit/web-index.mjs.prior",
       "scope": "Additive native control public exports; existing functions unchanged."
     },
     {
       "path": "rust/lib.rs",
       "priorGitBlob": "a6420aff25480aff32730f53ced42b288c0d7058",
       "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
-      "baselineSource": "benchmarks/baselines/native-controls/rust-lib.rs.prior",
+      "baselineSource": "benchmarks/baselines/window-activation/rust-lib.rs.reviewed",
       "reviewedSource": "benchmarks/baselines/native-controls/rust-lib.rs.reviewed",
       "scope": "Additive native control module exports; existing functions unchanged."
     }
@@ -3795,7 +3843,7 @@
       "priorGitBlob": "c04433763046881a80d4b72c98e06f900d743f60",
       "baselineSource": "benchmarks/baselines/native-controls-interaction/web-native-controls.mjs.reviewed",
       "gitBlob": "d3e043745b77e7e6526c96947e695bc8122c2813",
-      "reviewedSource": "benchmarks/baselines/native-controls-glass/web-native-controls.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/native-switch-motion/web-native-controls.mjs.prior",
       "scope": "Owned native toolbar geometry, wrapped Picker graph and switch lift endpoints; continuous fitted timing, host source and private displacement/mask projections remain bounded."
     },
     {
@@ -3803,7 +3851,7 @@
       "priorGitBlob": "0cb04f697ded1d987f45d09c656307038b919629",
       "baselineSource": "benchmarks/baselines/native-controls-interaction/rust-native_controls.rs.reviewed",
       "gitBlob": "bb9cf39349851b0a3477b50667d30bb02c4b59fc",
-      "reviewedSource": "benchmarks/baselines/native-controls-glass/rust-native_controls.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/native-switch-motion/rust-native_controls.rs.prior",
       "scope": "Owned native toolbar geometry, wrapped Picker graph and switch lift endpoints; continuous fitted timing, host source and private displacement/mask projections remain bounded."
     }
   ],
@@ -3827,7 +3875,7 @@
     {
       "path": "web/air-uniforms.mjs",
       "priorGitBlob": "3b1d765ea47c6333acadb5bed0a1dcdebf7e8222",
-      "baselineSource": "benchmarks/baselines/oracle-clock-binding/web-air-uniforms.mjs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-integration/web-air-uniforms.mjs.reviewed",
       "gitBlob": "55c83619e35923d8169c0e46e2149f54c6bfb7c2",
       "reviewedSource": "benchmarks/baselines/oracle-clock-binding/web-air-uniforms.mjs.reviewed",
       "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
@@ -3835,7 +3883,7 @@
     {
       "path": "rust/native_filter.rs",
       "priorGitBlob": "d26a6ad055320510e60402e282b906f418e134a9",
-      "baselineSource": "benchmarks/baselines/oracle-clock-binding/rust-native_filter.rs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/rust-native_filter.rs.reviewed",
       "gitBlob": "61b5b071569da7be6d6a2194c0d86fff2db89bda",
       "reviewedSource": "benchmarks/baselines/oracle-clock-binding/rust-native_filter.rs.reviewed",
       "scope": "Retained 25F80 LoginUIKit matching-scalar clock binding: exact terminal blur-ramp operands and inactive +Inf shadow-scale normalization only; portable equality convention, no native dispatch, SDF producer or framebuffer equivalence claim."
@@ -3853,7 +3901,7 @@
     {
       "path": "rust/half_sampler.rs",
       "priorGitBlob": "6173d96aef392a22da226a624b94d0b1a19971ae",
-      "baselineSource": "benchmarks/baselines/oracle-public-blit/rust-half_sampler.rs.prior",
+      "baselineSource": "benchmarks/baselines/resolved-filter/rust-half_sampler.rs.reviewed",
       "gitBlob": "55df989cefc81b1266b7fe9d83b5ad8a8bdb28da",
       "reviewedSource": "benchmarks/baselines/oracle-public-blit/rust-half_sampler.rs.reviewed",
       "scope": "Explicit finite public Metal blit source mip generation, separate from private Glass diamond and output-density-independent. Exact dyadic arithmetic with nearest-even Q8 spatial tie convention and half-away output; signed zero compared numerically."
@@ -3871,7 +3919,7 @@
     {
       "path": "rust/public.rs",
       "priorGitBlob": "1541b2b2b8b3962f82c4d72a7d41f339926a6b09",
-      "baselineSource": "benchmarks/baselines/oracle-cache-scale/rust-public.rs.prior",
+      "baselineSource": "benchmarks/baselines/window-activation/rust-public.rs.reviewed",
       "gitBlob": "325e52c67fd462ebf578d55dc65740178b691278",
       "reviewedSource": "benchmarks/baselines/oracle-cache-scale/rust-public.rs.reviewed",
       "scope": "Explicit native Float32 cache word widened before Double transform multiplication, followed by Float32 Surface bit7 halving. Positive scales that exhaust native transport are rejected. No unrestricted scale producer inferred."
@@ -3899,7 +3947,7 @@
     {
       "path": "rust/air_optics.rs",
       "priorGitBlob": "d149183c2783564eb175a6b500cb33dcf85f6669",
-      "baselineSource": "benchmarks/baselines/oracle-bgra-lod/rust-air_optics.rs.prior",
+      "baselineSource": "benchmarks/baselines/oracle-clock-binding/rust-air_optics.rs.reviewed",
       "gitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "reviewedSource": "benchmarks/baselines/oracle-bgra-lod/rust-air_optics.rs.reviewed",
       "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer."
@@ -3935,7 +3983,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "fe40df46c96d5e781bed2c24304790ebd09548f9",
-      "baselineSource": "benchmarks/baselines/native-interrupted-motion/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-switch-motion/web-native-controls.mjs.reviewed",
       "gitBlob": "cb1b9eca27353daf6dd77820cea43165b9ad0971",
       "reviewedSource": "benchmarks/baselines/native-interrupted-motion/web-native-controls.mjs.reviewed",
       "scope": "Measured native switch phase recurrence and interruption trajectories; continuous momentum-preserving position retarget and early pure-lift release overlap, calibrated dark and validated separate light traces. Private integrator, event scheduling and unmeasured interruption modes remain bounded."
@@ -3943,7 +3991,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "3101bdf41c1a10e3974dd816d1606ef0d0c1cefd",
-      "baselineSource": "benchmarks/baselines/native-interrupted-motion/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-switch-motion/rust-native_controls.rs.reviewed",
       "gitBlob": "0cf9d0cf91aa48eb48ddeab4c972587b74afb9be",
       "reviewedSource": "benchmarks/baselines/native-interrupted-motion/rust-native_controls.rs.reviewed",
       "scope": "Measured native switch phase recurrence and interruption trajectories; continuous momentum-preserving position retarget and early pure-lift release overlap, calibrated dark and validated separate light traces. Private integrator, event scheduling and unmeasured interruption modes remain bounded."
@@ -3953,7 +4001,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "cb1b9eca27353daf6dd77820cea43165b9ad0971",
-      "baselineSource": "benchmarks/baselines/native-switch-dispatch/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-interrupted-motion/web-native-controls.mjs.reviewed",
       "gitBlob": "bc753b93c6d1da0daad78a93ac33573cb334e062",
       "reviewedSource": "benchmarks/baselines/native-switch-dispatch/web-native-controls.mjs.reviewed",
       "scope": "Native Solarium NSSwitch continuous and deferred tracking, action delivery on changed committed value, initial state retained through drag, and half-open track boundary. Host cancellation and generic pointer dispatch remain explicit policies."
@@ -3961,7 +4009,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "0cf9d0cf91aa48eb48ddeab4c972587b74afb9be",
-      "baselineSource": "benchmarks/baselines/native-switch-dispatch/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-interrupted-motion/rust-native_controls.rs.reviewed",
       "gitBlob": "6575b190602bb0000557026c29b02302b5f8c778",
       "reviewedSource": "benchmarks/baselines/native-switch-dispatch/rust-native_controls.rs.reviewed",
       "scope": "Native Solarium NSSwitch continuous and deferred tracking, action delivery on changed committed value, initial state retained through drag, and half-open track boundary. Host cancellation and generic pointer dispatch remain explicit policies."
@@ -3971,7 +4019,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "bc753b93c6d1da0daad78a93ac33573cb334e062",
-      "baselineSource": "benchmarks/baselines/native-slider-ticks/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-switch-dispatch/web-native-controls.mjs.reviewed",
       "gitBlob": "1941fb332ef8c7f89b1e3663c726b2c8919437ea",
       "reviewedSource": "benchmarks/baselines/native-slider-ticks/web-native-controls.mjs.reviewed",
       "scope": "Native NSSlider normalized tick-value spacing and adjacent binary64 distance comparison, ties selecting the lower tick. 28,350 native midpoint/adjacent-value and set-value observations; arbitrary ranges and tick-mark drawing not certified."
@@ -3979,7 +4027,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "6575b190602bb0000557026c29b02302b5f8c778",
-      "baselineSource": "benchmarks/baselines/native-slider-ticks/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-switch-dispatch/rust-native_controls.rs.reviewed",
       "gitBlob": "6b70bdf3861b02841e1f9a9b2c2e7a40b80fb700",
       "reviewedSource": "benchmarks/baselines/native-slider-ticks/rust-native_controls.rs.reviewed",
       "scope": "Native NSSlider normalized tick-value spacing and adjacent binary64 distance comparison, ties selecting the lower tick. 28,350 native midpoint/adjacent-value and set-value observations; arbitrary ranges and tick-mark drawing not certified."
@@ -3989,7 +4037,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "1941fb332ef8c7f89b1e3663c726b2c8919437ea",
-      "baselineSource": "benchmarks/baselines/native-slider-release/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-ticks/web-native-controls.mjs.reviewed",
       "gitBlob": "385bed8b1889cde7ae80cacd85ac9211741c37e4",
       "reviewedSource": "benchmarks/baselines/native-slider-release/web-native-controls.mjs.reviewed",
       "scope": "Slider native phase recurrence and bounded interrupted optical material retarget, fit on initial dark observations and verified on independent light and repeated captures. Geometry, host scheduling, and private integrator remain separately bounded."
@@ -3997,7 +4045,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "6b70bdf3861b02841e1f9a9b2c2e7a40b80fb700",
-      "baselineSource": "benchmarks/baselines/native-slider-release/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-ticks/rust-native_controls.rs.reviewed",
       "gitBlob": "f88d6a8ce3bd7a3431c6aec59947e5a0eabc229e",
       "reviewedSource": "benchmarks/baselines/native-slider-release/rust-native_controls.rs.reviewed",
       "scope": "Slider native phase recurrence and bounded interrupted optical material retarget, fit on initial dark observations and verified on independent light and repeated captures. Geometry, host scheduling, and private integrator remain separately bounded."
@@ -4007,7 +4055,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "385bed8b1889cde7ae80cacd85ac9211741c37e4",
-      "baselineSource": "benchmarks/baselines/native-slider-keys/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-release/web-native-controls.mjs.reviewed",
       "gitBlob": "905e3fc475617760c48874fe67cf56d14bed1df7",
       "reviewedSource": "benchmarks/baselines/native-slider-keys/web-native-controls.mjs.reviewed",
       "scope": "Native default normalized slider arrow increment 0.05, tick interval increments, RTL direction, one action even at clamped endpoint, immediate logical presentation rather than slider tap animation. Home/end and event delivery remain portable policies."
@@ -4015,7 +4063,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "f88d6a8ce3bd7a3431c6aec59947e5a0eabc229e",
-      "baselineSource": "benchmarks/baselines/native-slider-keys/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-release/rust-native_controls.rs.reviewed",
       "gitBlob": "cf50a64c1da67d452a7a408b65ef113354455362",
       "reviewedSource": "benchmarks/baselines/native-slider-keys/rust-native_controls.rs.reviewed",
       "scope": "Native default normalized slider arrow increment 0.05, tick interval increments, RTL direction, one action even at clamped endpoint, immediate logical presentation rather than slider tap animation. Home/end and event delivery remain portable policies."
@@ -4025,7 +4073,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "905e3fc475617760c48874fe67cf56d14bed1df7",
-      "baselineSource": "benchmarks/baselines/native-slider-increment/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-keys/web-native-controls.mjs.reviewed",
       "gitBlob": "f03356d3733472b2073eaae141f5f371a4ac41b1",
       "reviewedSource": "benchmarks/baselines/native-slider-increment/web-native-controls.mjs.reviewed",
       "scope": "Native normalized configured slider keyboard increment; positive values <=1 effective, finite out-of-range values fall back to 5%, tick interval precedence. 3,600 native command observations; actual OS modifier delivery not identified."
@@ -4033,7 +4081,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "cf50a64c1da67d452a7a408b65ef113354455362",
-      "baselineSource": "benchmarks/baselines/native-slider-increment/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-keys/rust-native_controls.rs.reviewed",
       "gitBlob": "01effedf32daf67d132f6fa82f687b63955d6114",
       "reviewedSource": "benchmarks/baselines/native-slider-increment/rust-native_controls.rs.reviewed",
       "scope": "Native normalized configured slider keyboard increment; positive values <=1 effective, finite out-of-range values fall back to 5%, tick interval precedence. 3,600 native command observations; actual OS modifier delivery not identified."
@@ -4043,7 +4091,7 @@
     {
       "path": "web/native-controls.mjs",
       "priorGitBlob": "f03356d3733472b2073eaae141f5f371a4ac41b1",
-      "baselineSource": "benchmarks/baselines/native-slider-focused-keys/web-native-controls.mjs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-increment/web-native-controls.mjs.reviewed",
       "gitBlob": "0e9e6d2385a41fdd63566919b28834bdbdbc4c9e",
       "reviewedSource": "benchmarks/baselines/native-slider-focused-keys/web-native-controls.mjs.reviewed",
       "scope": "Focused SwiftUI-hosted slider command replay: ordinary/Option/Shift arrow equivalence for default and custom continuous increments, Home/End leave bound value unchanged. 84 qualified commands from 108 captured; dynamic tick mutation not qualified."
@@ -4051,7 +4099,7 @@
     {
       "path": "rust/native_controls.rs",
       "priorGitBlob": "01effedf32daf67d132f6fa82f687b63955d6114",
-      "baselineSource": "benchmarks/baselines/native-slider-focused-keys/rust-native_controls.rs.prior",
+      "baselineSource": "benchmarks/baselines/native-slider-increment/rust-native_controls.rs.reviewed",
       "gitBlob": "5f01d80b6b008d31c3f3686329cea2282ee3e059",
       "reviewedSource": "benchmarks/baselines/native-slider-focused-keys/rust-native_controls.rs.reviewed",
       "scope": "Focused SwiftUI-hosted slider command replay: ordinary/Option/Shift arrow equivalence for default and custom continuous increments, Home/End leave bound value unchanged. 84 qualified commands from 108 captured; dynamic tick mutation not qualified."
@@ -4217,6 +4265,56 @@
       "priorGitBlob": "13eb25565f21c631c0061af6342777f701fd8cf5",
       "gitBlob": "7479b9ef160891568328f298abf4873fb44210b5",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved."
+    }
+  ],
+  "losslessTransportChanges": [
+    {
+      "path": "web/sampling.mjs",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-sampling.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-sampling.mjs.reviewed",
+      "priorGitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
+      "scope": "Scratch point sampling preserves exact bilinear operation order, finite validation and logical coordinates."
+    },
+    {
+      "path": "web/native-diamond.mjs",
+      "baselineSource": "benchmarks/baselines/lossless-transport/web-native-diamond.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-native-diamond.mjs.reviewed",
+      "priorGitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "gitBlob": "38fa207a256b0a180f0b7b3bea310d0d7db31781",
+      "scope": "Reuse one four-channel scratch array for ordinary immutable scenes; retain tap weights/order and custom sampler path."
+    },
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "baselineSource": "benchmarks/baselines/lossless-transport/web-gpu-evaluator.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-gpu-evaluator.mjs.reviewed",
+      "priorGitBlob": "19f81a1c78827e5bf0848f2d9664d7723653b5e4",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "scope": "Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order. Scalar logical interaction and face evaluation preserve left-to-right arithmetic, including leading zero; direct typed lane construction avoids a temporary array."
+    },
+    {
+      "path": "web/half-sampler.mjs",
+      "baselineSource": "benchmarks/baselines/oracle-public-blit/web-half-sampler.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-half-sampler.mjs.reviewed",
+      "priorGitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
+      "scope": "Internal defensive transport copies exact finite binary16 words without returning private storage. Ordinary Uint16Array validation avoids a boxed intermediate array; generic iterables keep the previous path."
+    },
+    {
+      "path": "web/air-mip-source.mjs",
+      "baselineSource": "benchmarks/baselines/bgra8-source/web-air-mip-source.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-air-mip-source.mjs.reviewed",
+      "priorGitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
+      "scope": "Store finite half texels only as original binary16 words; exact f32 public copies remain available; omit redundant native GPU transport arrays. Direct native-word constructor validates alpha on exact bits, avoiding decode/re-encode and Float64 staging. Typed half-word inputs use a validated bulk copy."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "baselineSource": "benchmarks/baselines/window-activation/web-air-optics-gpu.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-transport/web-air-optics-gpu.mjs.reviewed",
+      "priorGitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle."
     }
   ]
 }

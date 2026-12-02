@@ -284,19 +284,19 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "gitBlob": "c70aa16a4ac7895f297a223d922f2689748f3559",
+      "gitBlob": "9ed160aebe84a8fb1d90fe14f8ee93500627454d",
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "classification": "portable",
-      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices. Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency. Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection."
+      "scope": "Host-provided immutable mip lattice, normalized coordinates, clamped interpolation and resource bounds; not native automatic capture or mip producer. Explicit host-owned immutable source lattice. Native-half mode transports finite binary16 texels and retained sampler arithmetic; mip production and continuous source remain host choices. Exposes immutable base dimensions for explicit source consistency checks; no additional mip producer or density dependency. Host-owned encoded BGRA8 byte storage, immutable copy and channel transport; finite retained sampler arithmetic, no native capture or format selection. Store finite half texels only as original binary16 words; exact f32 public copies remain available; omit redundant native GPU transport arrays. Direct native-word constructor validates alpha on exact bits, avoiding decode/re-encode and Float64 staging. Typed half-word inputs use a validated bulk copy."
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
+      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference. Window activation review: Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only."
+      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference. Window activation review: Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only. Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle."
     },
     {
       "path": "web/air-optics.mjs",
@@ -452,11 +452,11 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "gitBlob": "19f81a1c78827e5bf0848f2d9664d7723653b5e4",
+      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
       "line": 1,
       "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
       "classification": "mixed",
-      "scope": "Independent continuous native-derived operators; authored interaction reach, shift, lighting, rim/tint, box/diamond choice, f32 transport, query bounds, prefix storage and device dispatch are portable."
+      "scope": "Independent continuous native-derived operators; authored interaction reach, shift, lighting, rim/tint, box/diamond choice, f32 transport, query bounds, prefix storage and device dispatch are portable. Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order. Scalar logical interaction and face evaluation preserve left-to-right arithmetic, including leading zero; direct typed lane construction avoids a temporary array."
     },
     {
       "path": "web/half-sampler-gpu.mjs",
@@ -468,11 +468,11 @@
     },
     {
       "path": "web/half-sampler.mjs",
-      "gitBlob": "ab7ab544163f04a57e6e26fdb39c916e197513bc",
+      "gitBlob": "9ce1b3a56b8aa488db14dd01581ae9632b68a7c1",
       "line": 1,
       "anchor": "// M2/G14G finite RGBA16Float sampler arithmetic. Not native Glass shader closure.",
       "classification": "bounded-native",
-      "scope": "Finite half blend, lattice alignment and trilinear arithmetic; explicit texture reconstruction, coordinate transport and supported domain, not full native execution. Explicit finite public Metal blit half mip model, distinct from private Glass blur; fixed input lattice only, no inferred format selection or output-density dependence."
+      "scope": "Finite half blend, lattice alignment and trilinear arithmetic; explicit texture reconstruction, coordinate transport and supported domain, not full native execution. Explicit finite public Metal blit half mip model, distinct from private Glass blur; fixed input lattice only, no inferred format selection or output-density dependence. Internal defensive transport copies exact finite binary16 words without returning private storage. Ordinary Uint16Array validation avoids a boxed intermediate array; generic iterables keep the previous path."
     },
     {
       "path": "web/half-sampler.wgsl",
@@ -548,11 +548,11 @@
     },
     {
       "path": "web/native-diamond.mjs",
-      "gitBlob": "88fa08dbdfd5f6bdb4db5c35bcd86388f785e837",
+      "gitBlob": "38fa207a256b0a180f0b7b3bea310d0d7db31781",
       "line": 1,
       "anchor": "// Recovered finite G14G variable-blur diamond. Logical reconstruction is real arithmetic;",
       "classification": "mixed",
-      "scope": "Recovered weights and finite half compatibility paths; continuous real-arithmetic reconstruction, host pitch, finite texture inputs and sparse optimizations are distinct from native shader execution."
+      "scope": "Recovered weights and finite half compatibility paths; continuous real-arithmetic reconstruction, host pitch, finite texture inputs and sparse optimizations are distinct from native shader execution. Reuse one four-channel scratch array for ordinary immutable scenes; retain tap weights/order and custom sampler path."
     },
     {
       "path": "web/native-field.mjs",
@@ -628,11 +628,11 @@
     },
     {
       "path": "web/sampling.mjs",
-      "gitBlob": "8bafd15f528defec41f266061c9c5ebd1800495f",
+      "gitBlob": "c097a757e1d45a263877a45ded5400c7d2980514",
       "line": 1,
       "anchor": "// Independent real-arithmetic sampled-scene operator; no framebuffer dependence.",
       "classification": "mixed",
-      "scope": "Immutable logical source, bilinear reconstruction, edge extension, prefix/box integration and continuous mip interpolation are mathematical; separate finite native sampling diagnostics do not infer full Apple sampler. Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage."
+      "scope": "Immutable logical source, bilinear reconstruction, edge extension, prefix/box integration and continuous mip interpolation are mathematical; separate finite native sampling diagnostics do not infer full Apple sampler. Exact immutable uniform opaque grayscale detection, no spatial reduction or screen-resolution dependency. Cached with source storage. Scratch point sampling preserves exact bilinear operation order, finite validation and logical coordinates."
     },
     {
       "path": "web/shell-layout.mjs",
@@ -678,7 +678,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },

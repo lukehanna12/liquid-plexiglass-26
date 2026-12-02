@@ -1,33 +1,36 @@
 // A fixed, explicit mip lattice. Continuous normalized sampling is independent
 // of display pixels. No implicit GPU-generated mipmaps or optical field cache.
-import {NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
-import {decodeBinary16,binary16Bits} from "./binary16.mjs";
+import {NativeHalfTexture,NativeHalfMipTexture,copyHalfTransport} from "./half-sampler.mjs";
 import {sampleBGRA8Mip} from "./bgra8-sampler.mjs";
 const MAX_TEXELS=16_777_216;
+export const gpuTransport=Symbol("internal AIR GPU transport");
+const halfInput=Symbol("validated native half input");
 const finite=(a,n)=>a?.length===n&&Array.from(a).every(Number.isFinite);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
 export class AirMipSource{
  #levels;
  #half;
- constructor(levels,{sampling="continuous"}={}){
+ constructor(levels,{sampling="continuous"}={},internal){
   if(!["continuous","native-half","native-bgra8"].includes(sampling))throw RangeError("Unknown AIR sampling mode");
   if(!Array.isArray(levels)||!levels.length||levels.length>12)throw RangeError("Invalid AIR mip count");
   let count=0;
   this.#levels=levels.map((l,i)=>{
-   if(!l||![l.width,l.height].every(v=>Number.isSafeInteger(v)&&v>0&&v<=4096)||l.values?.length!==l.width*l.height*4)throw RangeError("Invalid AIR mip shape");
+   if(!l||![l.width,l.height].every(v=>Number.isSafeInteger(v)&&v>0&&v<=4096)||(internal===halfInput?!(l instanceof NativeHalfTexture):l.values?.length!==l.width*l.height*4))throw RangeError("Invalid AIR mip shape");
    if(i&&(l.width!==Math.max(1,Math.floor(levels[i-1].width/2))||l.height!==Math.max(1,Math.floor(levels[i-1].height/2))))throw RangeError("Inconsistent mip dimensions");
    count+=l.width*l.height;if(count>MAX_TEXELS)throw RangeError("AIR source budget exceeded");
+   if(internal===halfInput)return l;
    if(sampling==="native-bgra8"){
     for(let j=0;j<l.values.length;j++)if(!Number.isInteger(l.values[j])||l.values[j]<0||l.values[j]>255)throw RangeError("Invalid native BGRA8 byte");
     return {width:l.width,height:l.height,values:Uint8Array.from(l.values)};
    }
    const values=Float64Array.from(l.values);
    if(!values.every((v,k)=>Number.isFinite(v)&&(k%4!==3||v>=0&&v<=1)))throw RangeError("Invalid source channel");
-   return {width:l.width,height:l.height,values};
+   // Native-half values are exactly representable; retain their original words only.
+   return sampling==="native-half"?NativeHalfTexture.fromValues(l.width,l.height,values):{width:l.width,height:l.height,values};
   });
   this.sampling=sampling;
-  this.#half=sampling==="native-half"?new NativeHalfMipTexture(this.#levels.map(l=>NativeHalfTexture.fromValues(l.width,l.height,l.values))):null;
+  this.#half=sampling==="native-half"?new NativeHalfMipTexture(this.#levels):null;
   this.count=this.#levels.length;this.texels=count;this.width=this.#levels[0].width;this.height=this.#levels[0].height;Object.freeze(this);
  }
  // Explicit native RGBA16Float source words, not generated optical samples.
@@ -37,9 +40,17 @@ export class AirMipSource{
   return new AirMipSource(levels.map(l=>{
    if(!l||![l.width,l.height].every(v=>Number.isSafeInteger(v)&&v>0&&v<=4096)||l.words?.length!==l.width*l.height*4)throw RangeError("Invalid AIR half level");
    count+=l.width*l.height;if(count>MAX_TEXELS)throw RangeError("AIR source budget exceeded");
-   const values=Float64Array.from(l.words,b=>{if(!Number.isInteger(b)||b<0||b>65535||(b&0x7c00)===0x7c00)throw RangeError("Nonfinite or invalid half word");return decodeBinary16(b);});
-   return {width:l.width,height:l.height,values};
-  }),{sampling:"native-half"});
+   // An ordinary Uint16Array already enforces the word domain; use a bulk
+   // copy, while retaining generic iterable validation for other inputs.
+   const typed=Object.getPrototypeOf(l.words)===Uint16Array.prototype&&l.words[Symbol.iterator]===Uint16Array.prototype[Symbol.iterator];
+   const words=typed?new Uint16Array(l.words):Uint16Array.from(l.words,b=>{if(!Number.isInteger(b)||b<0||b>65535||(b&0x7c00)===0x7c00)throw RangeError("Nonfinite or invalid half word");return b;});
+   if(typed&&!words.every(b=>(b&0x7c00)!==0x7c00))throw RangeError("Nonfinite or invalid half word");
+   // Every finite binary16 value is exactly representable as f32/f64; validate
+   // alpha directly on the original bits (including signed zero).
+   if(words.length!==l.width*l.height*4)throw RangeError("Invalid AIR mip shape");
+   for(let i=3;i<words.length;i+=4)if(words[i]>0x3c00&&words[i]!==0x8000)throw RangeError("Invalid source channel");
+   return new NativeHalfTexture(l.width,l.height,words);
+  }),{sampling:"native-half"},halfInput);
  }
  // Explicit encoded BGRA8Unorm bytes. No transfer or mip generation is inferred.
  static fromBGRA8Bytes(levels){return new AirMipSource(levels,{sampling:"native-bgra8"});}
@@ -58,19 +69,28 @@ export class AirMipSource{
   };
   const x=sampleLevel(a);if(a===b||t===0)return x;const y=sampleLevel(b);return x.map((v,i)=>mix(v,y[i],t));
  }
- transport(){
-  const texels=new Float32Array(this.texels*4),meta=new Uint32Array(this.count*4);let offset=0;
-  const bgra=this.sampling==="native-bgra8"?new Uint32Array(this.texels*4):null;
+ // The public transport retains both defensive arrays. GPU upload needs only
+ // the actual shader operand, so native routes need not materialize unused f32 texels.
+ transport(){return this.#transport(true);}
+ [gpuTransport](){return this.#transport(false);}
+ #transport(publicCopy){
+  const native=this.sampling!=="continuous",texels=publicCopy||!native?new Float32Array(this.texels*4):null;
+  const meta=new Uint32Array(this.count*4),words=native?new Uint32Array(this.texels*4):null;
+  let offset=0;
   this.#levels.forEach((l,i)=>{
    meta.set([l.width,l.height,offset,0],4*i);
-   if(bgra){
-    bgra.set(l.values,offset*4);
-    for(let j=0;j<l.values.length;j+=4)for(let c=0;c<4;c++)texels[offset*4+j+c]=l.values[j+[2,1,0,3][c]]/255;
-   }else texels.set(l.values,offset*4);
+   const start=offset*4;
+   if(this.#half)l[copyHalfTransport](words,texels,start);
+   else if(words){
+    words.set(l.values,start);
+    if(texels)for(let j=0;j<l.values.length;j+=4){
+     texels[start+j]=l.values[j+2]/255;texels[start+j+1]=l.values[j+1]/255;
+     texels[start+j+2]=l.values[j]/255;texels[start+j+3]=l.values[j+3]/255;
+    }
+   }else texels.set(l.values,start);
    offset+=l.width*l.height;
   });
-  if(!texels.every(Number.isFinite))throw RangeError("Source outside f32 transport");
-  const words=bgra??(this.#half?Uint32Array.from(texels,binary16Bits):null);
+  if(texels&&!texels.every(Number.isFinite))throw RangeError("Source outside f32 transport");
   return {texels,meta,words};
  }
 }

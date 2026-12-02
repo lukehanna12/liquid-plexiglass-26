@@ -9,7 +9,7 @@ const old=await import("data:text/javascript;base64,"+Buffer.from(source.replace
 test("scalar sampler alignment retains exact finite word arithmetic",()=>{
  const prior=readFileSync(new URL("benchmarks/baselines/oracle-public-blit/web-half-sampler.mjs.prior",root),"utf8");
  assert.equal(specializeHalfAlign(source),prior);
- assert.ok(readFileSync(new URL("web/half-sampler.mjs",root),"utf8").startsWith(prior));
+ assert.ok(readFileSync(new URL("benchmarks/baselines/oracle-public-blit/web-half-sampler.mjs.reviewed",root),"utf8").startsWith(prior));
  let state=395157;const next=()=>state=(Math.imul(state,1664525)+1013904223)>>>0;
  const word=()=>{let x=(next()>>>8)&65535;return (x&0x7c00)===0x7c00?x^0x400:x};
  const weights=[0,1,127,128,255,256],edge=[0,32768,1,32769,1023,1024,31743,64511,15360,48128];

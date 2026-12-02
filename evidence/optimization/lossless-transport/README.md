@@ -1,0 +1,11 @@
+# Lossless runtime and source-storage optimization
+
+Prior runtime: ef61abb050d334889922c1b0a6914e1e2cafe875.
+
+The six reviewed runtime modules retain identical logical arithmetic, tap and accumulation order, native half words, f32 transport values, public APIs, precision routing and resource disposal behavior. Internal scratch buffers and native-word-only transport are host execution optimizations, not changes to optical geometry, source reconstruction or native evidence. The Rust half source already stores original words directly; its independent implementation and numerical contracts remain unchanged. Native GPU upload staging no longer constructs unused float arrays. Public transport still returns defensive float and word copies.
+
+The ordered quadrature test covers a GPU batch boundary within an output pixel. The finite half transport test covers all 63,488 finite binary16 encodings (including signed zero), and compares the old public transport arithmetic and the actual native GPU operand. The scalar optical test replays 8,192 logical/transport query evaluations against the previous exact source. All prior native compatibility and production-hardening tests remain, and the previous source-bound historical receipts are checked against their actual tested bytes, not rewritten as new native measurements.
+
+The 67 historical baseline aliases record SHA-256, Git blob SHA-1, size and retained path. Only exact duplicate copies whose paths were referenced solely by the baseline registry are removed. The original immutable baseline records, the chronological verification layers and all distinct native evidence are preserved. Git already deduplicated identical blobs; these savings concern checked-out source payload, not Git object database size.
+
+Run `node benchmarks/lossless-transport-performance.mjs` for paired timings on the current machine. The retained receipt is diagnostic, not a global latency or throughput claim. The browser bundle can grow slightly due to additional internal validation and scratch helpers; no native evidence, shaders, documentation or API was removed from consumer packages. The GPU upload preparation timing excludes shader compilation, adapter startup, actual upload and final frame rendering.

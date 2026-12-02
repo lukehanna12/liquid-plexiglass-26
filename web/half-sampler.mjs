@@ -56,16 +56,22 @@ export function nativeHalfAxis(u,n){
  if(!Number.isFinite(z))throw RangeError("Half coordinate transport overflow");
  const i=Math.floor(z);return [i,Math.min(i+1,n-1),Math.round((z-i)*256)];
 }
+export const copyHalfTransport=Symbol("internal half texture transport");
 export class NativeHalfTexture{
  #words;
  constructor(width,height,words){
-  if(![width,height].every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||width*height>16_777_216||words?.length!==width*height*4||!Array.from(words).every(validWord))throw RangeError("Invalid finite RGBA16Float texture");
+  if(![width,height].every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||width*height>16_777_216||words?.length!==width*height*4||!(Object.getPrototypeOf(words)===Uint16Array.prototype&&words[Symbol.iterator]===Uint16Array.prototype[Symbol.iterator]?Uint16Array.prototype.every.call(words,validWord):Array.from(words).every(validWord)))throw RangeError("Invalid finite RGBA16Float texture");
   this.width=width;this.height=height;this.#words=Uint16Array.from(words);Object.freeze(this);
  }
  static fromValues(width,height,values){
   if(values?.length!==width*height*4)throw RangeError("Invalid half texture values");
   const words=Uint16Array.from(values,v=>{const b=binary16Bits(v);if(!validWord(b)||decodeBinary16(b)!==v)throw RangeError("Source must contain finite binary16 values");return b;});
   return new NativeHalfTexture(width,height,words);
+ }
+ // Only copies immutable words; callers cannot obtain the backing array.
+ [copyHalfTransport](words,texels,offset){
+  words.set(this.#words,offset);
+  if(texels)for(let i=0;i<this.#words.length;i++)texels[offset+i]=decodeBinary16(this.#words[i]);
  }
  taps(u,v,c){
   if(!Number.isInteger(c)||c<0||c>3)throw RangeError("Invalid half channel");

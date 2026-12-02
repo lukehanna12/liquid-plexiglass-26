@@ -10,26 +10,32 @@ export class WebGPUUnavailableError extends Error {
  constructor(message="WebGPU unavailable"){super(message);this.name="WebGPUUnavailableError";}
 }
 export const LANES=56,OUTPUT=16;
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dot=(a,b)=>a.reduce((z,x,i)=>z+x*b[i],0);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function pointReference(a,scene,{kernel="box",lod=null,field=null,precision="transport"}={}){
  if(precision==="logical"){const exact=a.logical?.lanes;if(!exact)throw RangeError("Missing logical parameters");const logical=a.logical;a=exact;Object.defineProperty(a,"logical",{value:logical,configurable:true});}
  else if(precision!=="transport")throw RangeError("Unknown query precision");
- const [x,y,w,h,r]=a.logical?.geometry??a;const [, , , , ,mode,amount,depth]=a;
+ const geometry=a.logical?.geometry??a,x=geometry[0],y=geometry[1],w=geometry[2],h=geometry[3],r=geometry[4],mode=a[5],amount=a[6],depth=a[7];
  const g=field??(mode===4?mode4Field(x,y,w,h,r):mode===5?mode5Field(x,y,w,h,Array.from(a.slice(8,12))):roundedBoxField(x,y,w,h,r));
  const n=g.opticalNormal??g.gradient??[0,0],d=g.distance,disp=refractionEnvelope(d,amount,depth).displacement;
- const dim=Math.min(w,h),reach=[w,h].map(z=>Math.max(24,dim*.8)*clamp(z/Math.max(dim,1),1,2.4));
- const rel=[a[20]/reach[0],a[21]/reach[1]],prox=Math.exp(-dot(rel,rel)),hover=a[40],press=a[41];
- const shift=rel.map((v,i)=>prox*(v*(hover*.55+press*1.1)+a[22+i]*(hover*.42+press*.65)));
- const [sx,sy]=a.logical?.source??[a[12],a[13]];const center=[sx+n[0]*disp+shift[0],sy+n[1]*disp+shift[1]];const src=kernel==="diamond"?diamond(scene,...center,...stagePitch(a)):kernel==="mip-continuous"?scene.continuous(...center,lod,a[14],a[15]):kernel==="mip-native"?scene.native(...center,lod):scene.box(...center,a[14],a[15]);
+ const dim=Math.min(w,h),baseReach=Math.max(24,dim*.8),denom=Math.max(dim,1);
+ const rx=a[20]/(baseReach*clamp(w/denom,1,2.4)),ry=a[21]/(baseReach*clamp(h/denom,1,2.4)),prox=Math.exp(-(0+rx*rx+ry*ry)),hover=a[40],press=a[41];
+ const displacement=hover*.55+press*1.1,velocity=hover*.42+press*.65;
+ const shiftX=prox*(rx*displacement+a[22]*velocity),shiftY=prox*(ry*displacement+a[23]*velocity);
+ const [sx,sy]=a.logical?.source??[a[12],a[13]];const center=[sx+n[0]*disp+shiftX,sy+n[1]*disp+shiftY];const src=kernel==="diamond"?diamond(scene,...center,...stagePitch(a)):kernel==="mip-continuous"?scene.continuous(...center,lod,a[14],a[15]):kernel==="mip-native"?scene.native(...center,lod):scene.box(...center,a[14],a[15]);
  if(a[42]===1){return [d,...n,disp,...src,...airLPHBackground(src,a.slice(28,40)).slice(0,3),d<=0?1:0];}
  const rim=Math.exp(-Math.abs(d)*1.16),edge=clamp(rim*.28,0,.28),light=prox*(hover*.075+press*.06)+rim*prox*press*.035;
- const color=src.slice(0,3).map((v,i)=>a[16]===1?clamp(dot(src.slice(0,3),a.slice(28+4*i,31+4*i))+a[31+4*i]+(edge+light)*.75,0,1):a[17]+clamp(v+edge+light,0,1)*(a[18]-a[17]));
- const tint=clamp(a[27],0,1)*a[19];
- return [d,...n,disp,...src,...color.map((c,i)=>c+(a[24+i]-c)*tint),d<=0?1:0];
+ const tint=clamp(a[27],0,1)*a[19],color=[0,0,0];
+ for(let i=0;i<3;i++){
+  const j=28+4*i;
+  // Preserve the original dot reduction's leading +0 and left-to-right order.
+  const c=a[16]===1?clamp((0+src[0]*a[j]+src[1]*a[j+1]+src[2]*a[j+2])+a[j+3]+(edge+light)*.75,0,1):a[17]+clamp(src[i]+edge+light,0,1)*(a[18]-a[17]);
+  color[i]=c+(a[24+i]-c)*tint;
+ }
+ return [d,...n,disp,...src,...color,d<=0?1:0];
 }
 function stagePitch(a){const s=a.logical?.diamondStep;if(!s||s.length!==2||!s.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Explicit logical diamondStep required");return s;}
 export function query({x,y,w,h,r,mode=4,radii=[-r,-r,-r,-r],amount=-60,depth=20,sceneX=x,sceneY=y,blur=[4,4],diamondStep=null,regular=false,airBackground=false,face=[.05,.8],tint=[0,0,0,0],film=.25,pointer=[0,0,0,0],hover=0,press=0,rows=[1,0,0,0,0,1,0,0,0,0,1,0]}){
- const lanes=Float64Array.from([x,y,w,h,r,mode,amount,depth,...radii,sceneX,sceneY,...blur,regular?1:0,...face,film,x-pointer[0],y-pointer[1],pointer[2],pointer[3],...tint,...rows,hover,press,airBackground?1:0,0,x-w/2,-x-w/2,y-h/2,-y-h/2,0,0,0,0,0,0,0,0]);
+ const lanes=Float64Array.of(x,y,w,h,r,mode,amount,depth,...radii,sceneX,sceneY,...blur,regular?1:0,...face,film,x-pointer[0],y-pointer[1],pointer[2],pointer[3],...tint,...rows,hover,press,airBackground?1:0,0,x-w/2,-x-w/2,y-h/2,-y-h/2,0,0,0,0,0,0,0,0);
  const a=Float32Array.from(lanes);
  Object.defineProperty(a,"logical",{value:{geometry:[x,y,w,h,r],source:[sceneX,sceneY],diamondStep,lanes}});
  if(a.length!==LANES||!a.every(Number.isFinite)||w<=0||h<=0||depth<=0||blur.some(v=>v<0)||![4,5,6,7].includes(mode)||r<0||(mode===4&&r===0)||(mode===5&&radii.some(v=>v===0))||(mode===6&&r>Math.min(w,h)/2))throw new RangeError("Invalid experimental query");
@@ -104,11 +110,11 @@ export async function renderTile(evaluator,{width,height,origin=[0,0],density=1,
  validateViewport({width,height,origin,density,magnification,samples});if(typeof makeQuery!=="function")throw TypeError("Query factory required");
  const out=new Float32Array(width*height*4),rate=density*magnification;
  const spp=samples*samples;
- let rows=[],indices=[];
- const flush=async()=>{if(!rows.length)return;const result=await evaluator.evaluate(rows);indices.forEach((k,j)=>{const a=result[j*OUTPUT+11];if(a<0)throw new Error("Unresolved vector path sample; refine or fail closed");out[k*4]+=result[j*OUTPUT+8]*a/spp;out[k*4+1]+=result[j*OUTPUT+9]*a/spp;out[k*4+2]+=result[j*OUTPUT+10]*a/spp;out[k*4+3]+=a/spp;});rows=[];indices=[];};
+ let rows=[],base=0;
+ const flush=async()=>{if(!rows.length)return;const count=rows.length,result=await evaluator.evaluate(rows);for(let j=0;j<count;j++){const k=Math.floor((base+j)/spp),a=result[j*OUTPUT+11];if(a<0)throw new Error("Unresolved vector path sample; refine or fail closed");out[k*4]+=result[j*OUTPUT+8]*a/spp;out[k*4+1]+=result[j*OUTPUT+9]*a/spp;out[k*4+2]+=result[j*OUTPUT+10]*a/spp;out[k*4+3]+=a/spp;}base+=count;rows=[];};
  for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate;
-  rows.push(makeQuery(px,py));indices.push(y*width+x);if(rows.length===8192)await flush();
+  rows.push(makeQuery(px,py));if(rows.length===8192)await flush();
  }
  await flush();return out; // premultiplied linear RGBA, not display-encoded.
 }

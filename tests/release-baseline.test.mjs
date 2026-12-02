@@ -90,8 +90,11 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(nativeSwitchMotion.size,(record.nativeSwitchMotionChanges??[]).length);
  const bgraLod=new Map((record.oracleBgraLodChanges??[]).map(r=>[r.path,r]));
  assert.equal(bgraLod.size,(record.oracleBgraLodChanges??[]).length);
+ const transport=new Map((record.losslessTransportChanges??[]).map(r=>[r.path,r]));
+ assert.equal(transport.size,(record.losslessTransportChanges??[]).length);
+ for(const path of transport.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
