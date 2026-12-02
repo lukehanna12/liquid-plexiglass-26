@@ -56,6 +56,8 @@ export interface PreparedPath {
   readonly fillRule: "nonzero" | "evenodd";
 }
 export interface BlurContext { helperWidth: number; helperHeight: number; otherRadius: number; transformScale?: number; globalMipGate?: number }
+export interface ResolvedBlurContext { readonly readbackAffine: Vec4; readonly preMipmapScale: number; readonly surfaceFlags: number }
+export interface ResolvedBlurResult { readonly transformScale:number; readonly captureScale:number; readonly selectedSurfaceScale:number; readonly surfaceFlags:number; readonly blurWord:number }
 export interface SurfaceOptions {
   rect: Rect;
   id?: Key | null;
@@ -66,7 +68,7 @@ export interface SurfaceOptions {
   union?: Key | null;
   namespace?: Key;
   unionNamespace?: Key | null;
-  blurContext?: BlurContext | null;
+  blurContext?: BlurContext | ResolvedBlurContext | null;
   projection?: "presentation" | "air-background";
   nativeFaceBinding?: string | null;
 }
@@ -223,6 +225,8 @@ export interface PublicFilterScalars {readonly minDimension:number;readonly inne
 export interface MipSelection {readonly available:number;readonly maximum:number;readonly level:number;readonly logLevel:number;readonly alignment:number;readonly product:number;readonly otherProduct:number;readonly surfaceFlags:number}
 export interface BlurCallerResult extends MipSelection {readonly globalMipGate:number;readonly factor:number;readonly radiusOperand:number;readonly otherOperand:number;readonly captureScale:number;readonly selectedSurfaceScale:number;readonly transformScale:number;readonly blurWord:number}
 export function nativePublicBlurRadius(style:OpticalStyle,width:number,height:number):number;
+export function nativeReadbackTransformScale(affine:Vec4):number;
+export function nativeResolvedBlur(radius:number,context:ResolvedBlurContext):ResolvedBlurResult;
 export function observedBlurWord(radius:number,transformScale?:number,surfaceScale?:number):number;
 export function airTextureMipLOD(blurWord:number,distribution:number):number;
 export function publicFilterScalars(style:OpticalStyle,width:number,height:number,options?:{selectedSurfaceScale?:number;transformScale?:number}):PublicFilterScalars;

@@ -21,7 +21,7 @@ export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
 export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
-export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags} from "./public-scalars.mjs";
+export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur} from "./public-scalars.mjs";
 import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint} from "./native-tint.mjs";
 export {nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
@@ -30,7 +30,7 @@ export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.m
 import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial,resolveClearFace,decodeFaceHalfRows} from "./dashboard-glass-material.js";
-import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction} from "./public-scalars.mjs";
+import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction,nativeResolvedBlur} from "./public-scalars.mjs";
 import {mode4Field,mode5Field} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
@@ -254,7 +254,8 @@ const freezeData=value=>{
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
  a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
- a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].every(k=>a.blurContext?.[k]===b.blurContext?.[k]);
+ a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate","preMipmapScale","surfaceFlags"].every(k=>a.blurContext?.[k]===b.blurContext?.[k])&&
+ (a.blurContext?.readbackAffine??[]).length===(b.blurContext?.readbackAffine??[]).length&&(a.blurContext?.readbackAffine??[]).every((v,i)=>v===b.blurContext?.readbackAffine?.[i]);
 export class Glass {
  constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
   if(!["regular","clear","identity"].includes(style)||tint!==null&&(!finite(tint)||tint.length!==4||!tint.every(unit))||typeof interactive!=="boolean"||!["dark","light"].includes(scheme))throw RangeError("Invalid glass state");
@@ -281,7 +282,18 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
   if(glass.style!=="regular"||glass.isInteractive||glass.hasTint)throw RangeError("Native face binding requires static untinted Regular");
   decodeFaceHalfRows(nativeFaceBinding);
  }
- const context=blurContext===null?null:Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});if(context&&glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+ let context=null;
+ if(blurContext!==null){
+  if("readbackAffine" in blurContext){
+   if(["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate"].some(k=>k in blurContext))throw RangeError("Ambiguous blur context");
+   nativeResolvedBlur(0,blurContext);
+   context=Object.freeze({readbackAffine:Object.freeze(blurContext.readbackAffine.slice()),preMipmapScale:blurContext.preMipmapScale,surfaceFlags:blurContext.surfaceFlags});
+  }else{
+   if("preMipmapScale" in blurContext||"surfaceFlags" in blurContext)throw RangeError("Resolved blur context requires read-back affine");
+   context=Object.freeze({helperWidth:blurContext.helperWidth,helperHeight:blurContext.helperHeight,otherRadius:blurContext.otherRadius,transformScale:blurContext.transformScale??1,globalMipGate:blurContext.globalMipGate??0});
+   if(glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
+  }
+ }
  return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
@@ -306,7 +318,7 @@ export function material(surface){
  const {glass,rect}=surface;const [, ,w,h]=rect;
  if(glass.style==="identity")return null;
  const m=glass.style==="regular"?resolveRegularMaterial({width:w,height:h,scheme:glass.scheme}):projectFiniteNativeClearGlass(w,h);
- const selected=surface.blurContext?nativeBlurContext(glass.style,w,h,surface.blurContext):null;
+ const selected=surface.blurContext?("readbackAffine" in surface.blurContext?nativeResolvedBlur(nativePublicBlurRadius(glass.style,w,h),surface.blurContext):nativeBlurContext(glass.style,w,h,surface.blurContext)):null;
  const filter=publicFilterScalars(glass.style,w,h,selected??{});
  // Continuous footprint extension of the retained diamond weights. The
  // selected Surface operand, unlike initial backdrop scale, is .25 on the

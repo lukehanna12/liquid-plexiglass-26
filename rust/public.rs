@@ -36,6 +36,58 @@ pub struct BlurContext {
     /// Explicit renderer byte; zero is the observed public offscreen default.
     pub global_mip_gate: u8,
 }
+/// Explicit read-back layer affine and actual native pre-mipmap cache/flags.
+/// Not a model of the unresolved upstream public producer.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedBlurContext {
+    pub readback_affine: [f64; 4],
+    pub pre_mipmap_scale: f64,
+    pub surface_flags: u16,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedBlurResult {
+    pub transform_scale: f64,
+    pub capture_scale: f32,
+    pub selected_surface_scale: f64,
+    pub surface_flags: u16,
+    pub blur_word: f32,
+}
+/// Finite target relation: larger axis-image norm, not largest singular value.
+pub fn native_readback_transform_scale(affine: [f64; 4]) -> Result<f64> {
+    if !finite(&affine) {
+        return Err(Error("invalid read-back affine"));
+    }
+    let [a, b, c, d] = affine;
+    let scale = a.hypot(b).max(c.hypot(d));
+    if !(scale.is_finite() && scale > 0.) {
+        return Err(Error("invalid read-back transform scale"));
+    }
+    Ok(scale)
+}
+pub fn native_resolved_blur(radius: f64, c: ResolvedBlurContext) -> Result<ResolvedBlurResult> {
+    if !radius.is_finite() || radius < 0. || !(c.pre_mipmap_scale > 0. && c.pre_mipmap_scale <= 1.)
+    {
+        return Err(Error("invalid resolved blur operands"));
+    }
+    let transform_scale = native_readback_transform_scale(c.readback_affine)?;
+    let capture_scale = c.pre_mipmap_scale as f32;
+    let selected = capture_scale * if c.surface_flags & 128 != 0 { 0.5 } else { 1. };
+    if selected <= 0. {
+        return Err(Error("native selected scale transport exhausted"));
+    }
+    let selected_surface_scale = f64::from(selected);
+    let blur_word = radius as f32 * ((transform_scale * selected_surface_scale) as f32 * 1.6f32);
+    if !blur_word.is_finite() {
+        return Err(Error("invalid blur word"));
+    }
+    Ok(ResolvedBlurResult {
+        transform_scale,
+        capture_scale,
+        selected_surface_scale,
+        surface_flags: c.surface_flags,
+        blur_word,
+    })
+}
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct MipSelection {
     pub available: u32,
@@ -913,6 +965,7 @@ pub struct Effect {
     shape: PublicShape,
     path: Option<std::sync::Arc<crate::vector::Path>>,
     context: Option<BlurContext>,
+    resolved_blur: Option<ResolvedBlurContext>,
     air_background: bool,
     native_face_binding: Option<[[u16; 4]; 3]>,
 }
@@ -933,6 +986,7 @@ impl Effect {
             shape,
             path: None,
             context: None,
+            resolved_blur: None,
             air_background: false,
             native_face_binding: None,
         };
@@ -992,6 +1046,15 @@ impl Effect {
     }
     pub fn with_context(mut self, context: BlurContext) -> Result<Self> {
         self.context = Some(context);
+        self.resolved_blur = None;
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
+    /// Use actual read-back affine and selected native mip branch.
+    pub fn with_resolved_blur(mut self, context: ResolvedBlurContext) -> Result<Self> {
+        native_resolved_blur(0., context)?;
+        self.context = None;
+        self.resolved_blur = Some(context);
         self.resolve(Interaction::default())?;
         Ok(self)
     }
@@ -1035,18 +1098,26 @@ impl Effect {
         &self.id
     }
     pub fn resolve(&self, interaction: Interaction) -> Result<Surface> {
-        if let Some(words) = self.native_face_binding {
-            return self.glass.surface_with_native_face_binding(
+        let mut s = if let Some(words) = self.native_face_binding {
+            self.glass.surface_with_native_face_binding(
                 self.rect,
                 self.shape,
                 self.context,
                 words,
                 self.air_background,
-            );
-        }
-        let mut s =
+            )?
+        } else {
             self.glass
-                .surface_with_context(self.rect, self.shape, interaction, self.context)?;
+                .surface_with_context(self.rect, self.shape, interaction, self.context)?
+        };
+        if let Some(c) = self.resolved_blur {
+            if self.glass.style != Style::Identity {
+                let radius = native_public_blur_radius(self.glass.style == Style::Regular, s.size)?;
+                let word = native_resolved_blur(radius, c)?.blur_word;
+                let pitch = (2f64.powf(blur_lod(word, 1.)?) / 4.).max(0.125);
+                s.material.kernel = Kernel::Diamond { pitch: [pitch; 2] };
+            }
+        }
         if self.air_background {
             if self.glass.interactive || self.glass.has_tint {
                 return Err(Error("AIR background requires static untinted material"));
@@ -1068,6 +1139,7 @@ impl Effect {
             || self.shape != PublicShape::Capsule
             || self.path.is_some()
             || self.context.is_some()
+            || self.resolved_blur.is_some()
             || self.union.is_some()
         {
             return Ok(None);
@@ -1286,6 +1358,7 @@ impl Effect {
     fn compatible(&self, other: &Self) -> bool {
         self.glass == other.glass
             && self.context == other.context
+            && self.resolved_blur == other.resolved_blur
             && self.air_background == other.air_background
             && self.native_face_binding == other.native_face_binding
     }
@@ -1558,7 +1631,11 @@ pub fn native_container_filter_scalars(
     })
 }
 fn native_container_eligible(e: &Effect) -> bool {
-    e.path.is_none() && e.context.is_none() && !e.air_background && e.native_face_binding.is_none()
+    e.path.is_none()
+        && e.context.is_none()
+        && e.resolved_blur.is_none()
+        && !e.air_background
+        && e.native_face_binding.is_none()
 }
 pub fn container_batch_filter_scalars(group: &[Effect]) -> Result<ContainerFilterScalars> {
     if group.is_empty()

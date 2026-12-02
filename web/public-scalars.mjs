@@ -9,6 +9,26 @@ export function observedBlurWord(radius,transformScale=1,surfaceScale=.25){
  if(![radius,transformScale,surfaceScale].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid explicit blur inputs");
  const f=Math.fround;return f(f(radius)*f(f(transformScale*surfaceScale)*f(1.6)));
 }
+// Finite native read-back affine relation. Columns are axis images, not
+// singular values. Use the effective layer transform, not a requested pose
+// or viewport/device magnification.
+export function nativeReadbackTransformScale(affine){
+ if(!Array.isArray(affine)||affine.length!==4||!affine.every(Number.isFinite))throw RangeError("Invalid read-back affine");
+ const [a,b,c,d]=affine,scale=Math.max(Math.hypot(a,b),Math.hypot(c,d));
+ if(!(scale>0)||!Number.isFinite(scale))throw RangeError("Invalid read-back transform scale");
+ return scale;
+}
+// Explicit observed branch: caller supplies the cache word before mipmap
+// selection and the actual Surface flags. No inference of upstream writers.
+export function nativeResolvedBlur(radius,{readbackAffine,preMipmapScale,surfaceFlags}){
+ if(!Number.isFinite(radius)||radius<0||!Number.isFinite(preMipmapScale)||preMipmapScale<=0||preMipmapScale>1||!Number.isInteger(surfaceFlags)||surfaceFlags<0||surfaceFlags>65535)throw RangeError("Invalid resolved blur operands");
+ const f=Math.fround,transformScale=nativeReadbackTransformScale(readbackAffine),captureScale=f(preMipmapScale);
+ const selectedSurfaceScale=f(captureScale*((surfaceFlags&128)!==0?.5:1));
+ if(!(selectedSurfaceScale>0))throw RangeError("Native selected scale transport exhausted");
+ const blurWord=observedBlurWord(radius,transformScale,selectedSurfaceScale);
+ if(!Number.isFinite(blurWord))throw RangeError("Invalid blur word");
+ return Object.freeze({transformScale,captureScale,selectedSurfaceScale,surfaceFlags,blurWord});
+}
 export function airTextureMipLOD(blurWord,distribution){
  if(![blurWord,distribution].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid blur distribution");
  const f=Math.fround,t=f(f(blurWord)*f(distribution));return Math.max(0,Math.log2(t<2?f(f(.5*t)+1):t));

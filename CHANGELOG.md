@@ -1,5 +1,10 @@
 # Changelog
 
+### Resolved affine blur fidelity
+
+- Consume effective affine axis-image lengths and actual Surface bit-7 cache selection in the continuous Rust and WebGPU surface path.
+- Reproduce all 80 new held-out native blur words without changing viewport-density semantics or inferring unresolved private producers.
+
 ### Automatic material selection
 
 - Apply the verified finite Regular capsule selector directly in ordinary Rust and WebGPU rendering.

@@ -309,3 +309,8 @@ snapping is not reproduced in the continuous renderer.
 See evidence/qualification/native-transition-control-closure: 1,336 active/key
 window observations, including 496 materialization, 256 stable geometry and
 120 control-size detailed replays, with raw captures and seven probe sources.
+
+
+## Resolved native blur state
+
+`glassEffect({rect,glass,blurContext:{readbackAffine:[a,b,c,d],preMipmapScale,surfaceFlags}})` and Rust `Effect::with_resolved_blur(ResolvedBlurContext)` consume the explicit effective layer affine and actual pre-mipmap cache/flag state. These alter the continuous blur footprint, not the geometry or output-density policy. The host must refresh resolved state rather than assume that a requested affine is already active. The earlier helper-based context remains supported unchanged. See [BLUR_HELPER.md](BLUR_HELPER.md) for the finite native evidence and unresolved boundaries.
