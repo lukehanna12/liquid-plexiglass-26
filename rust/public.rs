@@ -973,6 +973,7 @@ pub struct Effect {
     resolved_blur: Option<ResolvedBlurContext>,
     air_background: bool,
     native_face_binding: Option<[[u16; 4]; 3]>,
+    native_uniform_srgb: Option<[u8; 3]>,
 }
 impl Effect {
     pub fn new(
@@ -994,6 +995,7 @@ impl Effect {
             resolved_blur: None,
             air_background: false,
             native_face_binding: None,
+            native_uniform_srgb: None,
         };
         if effect.id.is_empty() {
             return Err(Error("empty identity"));
@@ -1093,6 +1095,22 @@ impl Effect {
         self.with_native_face_binding(Some(words))?
             .with_air_background(true)
     }
+    /// Explicit resolved opaque uniform native BGRA8 sRGB source operands.
+    /// Source validation occurs when the effect is evaluated against a Scene.
+    pub fn with_native_uniform_srgb(mut self, codes: [u8; 3]) -> Result<Self> {
+        if !self.air_background
+            || self.glass.style == Style::Identity
+            || self.glass.interactive
+            || self.glass.has_tint
+        {
+            return Err(Error(
+                "resolved native sRGB source requires static AIR background",
+            ));
+        }
+        self.native_uniform_srgb = Some(codes);
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
     pub fn native_face_binding(&self) -> Option<[[u16; 4]; 3]> {
         self.native_face_binding
     }
@@ -1131,14 +1149,42 @@ impl Effect {
                 s.material.face = Face::AirBackground { rows }
             }
         }
+        if let Some(codes) = self.native_uniform_srgb {
+            if let Face::AirBackground { rows } = s.material.face {
+                let c = codes.map(|v| f64::from(v) / 255.);
+                let mut render_rows = [[0.; 4]; 3];
+                for i in 0..3 {
+                    let encoded =
+                        (rows[i][0] * c[0] + rows[i][1] * c[1] + rows[i][2] * c[2] + rows[i][3])
+                            .clamp(0., 1.);
+                    render_rows[i][3] = crate::output_color::decode_srgb(encoded)?;
+                }
+                s.material.face = Face::AirBackground { rows: render_rows };
+            } else {
+                return Err(Error("resolved native sRGB source requires AIR background"));
+            }
+        }
         Ok(s)
     }
     /// Bind the measured settled native grayscale lattice only on the exact
     /// observed source/geometry domain; no arbitrary source reduction.
     pub fn resolve_scene_material(&self, scene: &Scene) -> Result<Option<Self>> {
+        if let Some(codes) = self.native_uniform_srgb {
+            let rgb = scene
+                .uniform_rgb()
+                .ok_or(Error("resolved native uniform source does not match scene"))?;
+            for i in 0..3 {
+                if (255. * crate::output_color::encode_srgb(rgb[i])? - f64::from(codes[i])).abs()
+                    > 0.50001
+                {
+                    return Err(Error("resolved native uniform source does not match scene"));
+                }
+            }
+            return Ok(None);
+        }
         if self.native_face_binding.is_some()
             || self.air_background
-            || self.glass.style != Style::Regular
+            || self.glass.style == Style::Identity
             || self.glass.has_tint
             || self.glass.interactive
             || self.shape != PublicShape::Capsule
@@ -1147,6 +1193,28 @@ impl Effect {
             || self.resolved_blur.is_some()
             || self.union.is_some()
         {
+            return Ok(None);
+        }
+        if self.glass.style == Style::Clear {
+            let [_, _, w, h] = self.rect;
+            if w == 220. && [32., 64., 95., 128.].contains(&h) {
+                if let Some(rgb) = scene.uniform_rgb() {
+                    let mut matched = true;
+                    for (v, encoded) in rgb.into_iter().zip([0.25, 0.5, 0.75]) {
+                        let d = crate::output_color::decode_srgb(encoded)?;
+                        matched &= v == d
+                            || v == f64::from(d as f32)
+                            || v.to_bits().abs_diff(d.to_bits()) <= 2;
+                    }
+                    if matched {
+                        return Ok(Some(
+                            self.clone()
+                                .with_air_background(true)?
+                                .with_native_uniform_srgb([64, 128, 191])?,
+                        ));
+                    }
+                }
+            }
             return Ok(None);
         }
         let Some(v) = scene.uniform_gray() else {
@@ -1181,7 +1249,8 @@ impl Effect {
                 if matched {
                     return Ok(Some(
                         self.clone()
-                            .with_resolved_native_luma(f32::from(level) / 32.)?,
+                            .with_resolved_native_luma(f32::from(level) / 32.)?
+                            .with_native_uniform_srgb(encoded.map(|v| (v * 255.).round() as u8))?,
                     ));
                 }
             }
@@ -1401,6 +1470,7 @@ impl Effect {
             && self.resolved_blur == other.resolved_blur
             && self.air_background == other.air_background
             && self.native_face_binding == other.native_face_binding
+            && self.native_uniform_srgb == other.native_uniform_srgb
     }
 }
 fn normalized_radii(r: [f64; 4], w: f64, h: f64) -> [f64; 4] {

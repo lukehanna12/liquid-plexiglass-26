@@ -223,11 +223,11 @@ function uniformLatticeLevel(scene){
 const observedColoredLevels=Object.freeze([
  [[1,0,0],11],[[0,1,0],27],[[0,0,1],2],[[1,1,0],31],
  [[0,1,1],28],[[1,0,1],13],[[.25,.5,.75],15],[[.75,.25,.5],13]
-].map(([rgb,k])=>Object.freeze([Object.freeze(rgb.map(decodeSRGB)),k])));
-function observedColoredLevel(scene){
+].map(([rgb,k])=>Object.freeze([Object.freeze(rgb.map(decodeSRGB)),k,Object.freeze(rgb.map(x=>Math.round(x*255)))])));
+function observedColoredState(scene){
  const rgb=scene.uniformRGB;
  if(!rgb||rgb[0]===rgb[1]&&rgb[1]===rgb[2])return null;
- return observedColoredLevels.find(([linear])=>linear.every((d,i)=>decodedGrayMatches(rgb[i],d)))?.[1]??null;
+ return observedColoredLevels.find(([linear])=>linear.every((d,i)=>decodedGrayMatches(rgb[i],d)))??null;
 }
 function observedCapsuleGeometry(w,h,k,scheme){
  if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
@@ -240,12 +240,28 @@ const sceneMaterials=new WeakMap();
 // sources retain the existing portable path. No general native luma producer.
 export function resolveSceneMaterial(surface,scene){
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
- if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style!=="regular"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="capsule"||surface.path||surface.blurContext||surface.union!==null)return surface;
+ if(surface.nativeUniformSRGB!==undefined){
+  const rgb=scene.uniformRGB;
+  if(!rgb||!rgb.every((v,i)=>Math.abs(255*encodeSRGB(v)-surface.nativeUniformSRGB[i])<=.50001))throw RangeError("Resolved native uniform source does not match scene");
+  return surface;
+ }
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="capsule"||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
  const [, ,w,h]=surface.rect;
- const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme)??observedColoredLevel(scene):null);
- const result=k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme)?nativeRegularCapsuleEffect(surface,k/32):surface;
+ const colored=observedColoredState(scene);
+ let result=surface;
+ if(surface.glass.style==="clear"){
+  // Mounted Clear graph and center readback: the measured mixed source,
+  // four exact capsule heights, both schemes; no authored rim.
+  if(w===220&&[32,64,95,128].includes(h)&&colored?.[2].every((v,i)=>v===[64,128,191][i]))
+   result=glassEffect({...surface,projection:"air-background",nativeUniformSRGB:colored[2]});
+ }else if(w===320&&h===64&&colored){
+  result=glassEffect({...nativeRegularCapsuleEffect(surface,colored[1]/32),nativeUniformSRGB:colored[2]});
+ }else{
+  const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme):null);
+  if(k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme))result=nativeRegularCapsuleEffect(surface,k/32);
+ }
  cache.set(surface,result);return result;
 }
 
@@ -265,7 +281,7 @@ const freezeData=value=>{
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
  a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
- a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate","preMipmapScale","surfaceFlags"].every(k=>a.blurContext?.[k]===b.blurContext?.[k])&&
+ a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&String(a.nativeUniformSRGB)===String(b.nativeUniformSRGB)&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate","preMipmapScale","surfaceFlags"].every(k=>a.blurContext?.[k]===b.blurContext?.[k])&&
  (a.blurContext?.readbackAffine??[]).length===(b.blurContext?.readbackAffine??[]).length&&(a.blurContext?.readbackAffine??[]).every((v,i)=>v===b.blurContext?.readbackAffine?.[i]);
 export class Glass {
  constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
@@ -280,7 +296,7 @@ export class Glass {
  interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
 }
-export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null}){
+export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null,nativeUniformSRGB=null}){
  if(!optionalKey(id)||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||!key(namespace)||!optionalKey(union)||!optionalKey(unionNamespace))throw RangeError("Invalid surface");
  // SwiftUI Circle is centered in its rectangular layout proposal.
  if(shape==="circle"){const [x,y,w,h]=rect,d=Math.min(w,h);rect=[x+(w-d)/2,y+(h-d)/2,d,d];}
@@ -289,6 +305,7 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
  // Explicit host-supplied half rows, not a recovered automatic adaptive producer.
+ if(nativeUniformSRGB!==null&&(!Array.isArray(nativeUniformSRGB)||nativeUniformSRGB.length!==3||!nativeUniformSRGB.every(v=>Number.isInteger(v)&&v>=0&&v<=255)||projection!=="air-background"||glass.style==="identity"))throw RangeError("Resolved native sRGB source codes require static AIR background");
  if(nativeFaceBinding!==null){
   if(glass.style!=="regular"||glass.isInteractive||glass.hasTint)throw RangeError("Native face binding requires static untinted Regular");
   decodeFaceHalfRows(nativeFaceBinding);
@@ -305,7 +322,7 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
    if(glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
   }
  }
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding})});
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding}),...(nativeUniformSRGB===null?{}:{nativeUniformSRGB:Object.freeze(nativeUniformSRGB.slice())})});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
 export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
@@ -336,7 +353,16 @@ export function material(surface){
  // finite public offscreen route. The general producer remains open.
  const pitch=Math.max(.125,2**airTextureMipLOD(filter.blurWord,1)/4);
  const rows=surface.nativeFaceBinding===undefined?m.faceRows??resolveClearFace(glass.scheme):decodeFaceHalfRows(surface.nativeFaceBinding);
- const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
+ // The measured opaque uniform BGRA8 source is encoded sRGB. Evaluate the
+ // preserved native matrix on those code operands and transport the result
+ // back to the renderer's linear working space. Constant affine rows are
+ // exact for this uniform-source domain and do not depend on raster size.
+ const renderRows=surface.nativeUniformSRGB===undefined?rows:[0,1,2].flatMap(i=>{
+  const c=surface.nativeUniformSRGB.map(v=>v/255);
+  const encoded=Math.max(0,Math.min(1,rows[4*i]*c[0]+rows[4*i+1]*c[1]+rows[4*i+2]*c[2]+rows[4*i+3]));
+  return [0,0,0,decodeSRGB(encoded)];
+ });
+ const resolved=freezeData({amount:filter.innerAmount,depth:filter.innerHeight,regular:glass.style==="regular",useFaceMatrix:true,airBackground:surface.projection==="air-background",rows,renderRows,face:glass.style==="clear"?[0,1]:[m.faceBlack,m.faceWhite],film:1,pitch,filter,
   faceScope:surface.nativeFaceBinding!==undefined?"Explicit host-resolved native half rows; selection and material dynamics are host responsibility":m.faceScope??"measured Clear half4 rows at 220x95; constant scheme-specific extension outside observed size",
   scope:SCOPE});
  if(Object.isFrozen(surface))materials.set(surface,resolved);
@@ -352,7 +378,7 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
  const m=material(surface);if(!m)throw RangeError("Identity has no optical query");
  if(!finite(pointer)||pointer.length!==4||!unit(hover)||!unit(press))throw RangeError("Invalid interaction");
  const [left,top,w,h]=surface.rect,g=surface.geometry,px=x-left-w/2,py=y-top-h/2;
- return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.rows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
+ return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.renderRows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
 }
 export function sample(surface,scene,x,y,state){
  if(!(scene instanceof ContinuousScene)||![x,y].every(Number.isFinite))throw RangeError("Finite logical point and fixed source required");

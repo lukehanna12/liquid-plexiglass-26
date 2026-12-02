@@ -71,9 +71,11 @@ export interface SurfaceOptions {
   blurContext?: BlurContext | ResolvedBlurContext | null;
   projection?: "presentation" | "air-background";
   nativeFaceBinding?: string | null;
+  nativeUniformSRGB?: readonly [number,number,number] | null;
 }
-export interface Surface extends Readonly<Required<Omit<SurfaceOptions,"nativeFaceBinding">>> {
+export interface Surface extends Readonly<Required<Omit<SurfaceOptions,"nativeFaceBinding"|"nativeUniformSRGB">>> {
   readonly nativeFaceBinding?: string;
+  readonly nativeUniformSRGB?: readonly [number,number,number];
   readonly geometry: Readonly<{ shape:Exclude<Shape,"path"|"auto">;minDimension:number;layer:number;backdrop:string;content:string;material:OpticalStyle;source:string;geometryScope:string;radius: number; radii: Vec4; cornerLanes: Vec4; renderMode: number; nativeMode: number; width: number; height: number }>;
 }
 export function glassEffect(options: SurfaceOptions): Surface;

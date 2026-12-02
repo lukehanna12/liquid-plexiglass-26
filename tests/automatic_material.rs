@@ -137,9 +137,12 @@ fn automatic_colored_materials_match_retained_native_words() {
             PublicShape::Capsule,
         )
         .unwrap();
+        let codes = [1, 2, 3].map(|i| (parts[i].parse::<f64>().unwrap() * 255.).round() as u8);
         let direct = effect
             .clone()
             .with_resolved_native_luma(f32::from(level) / 32.)
+            .unwrap()
+            .with_native_uniform_srgb(codes)
             .unwrap();
         for rgb in [rgb, rgb.map(|v| f64::from(v as f32))] {
             let scene = Scene::new(
@@ -184,5 +187,50 @@ fn automatic_colored_materials_match_retained_native_words() {
     for c in [[0.2, 0.4, 0.6, 1.], [1., 0., 0., 0.5]] {
         let scene = Scene::new(1, 1, vec![c], [0., 0.], [1., 1.]).unwrap();
         assert!(s.resolve_scene_material(&scene).unwrap().is_none());
+    }
+}
+
+#[test]
+fn native_uniform_working_space_reproduces_actual_native_center_codes() {
+    use liquid_plexiglass_26::output_color::encode_srgb;
+    for row in
+        include_str!("../evidence/qualification/native-uniform-working-space/center-rows.txt")
+            .lines()
+    {
+        let p: Vec<_> = row.split_whitespace().collect();
+        let glass = if p[0] == "regular" {
+            Glass::REGULAR
+        } else {
+            Glass::CLEAR
+        };
+        let scheme = if p[1] == "light" {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let size = [p[2].parse::<f64>().unwrap(), p[3].parse::<f64>().unwrap()];
+        let source = [4, 5, 6].map(|i| decode_srgb(p[i].parse::<f64>().unwrap()).unwrap());
+        let expected = [10, 11, 12].map(|i| p[i].parse::<u8>().unwrap());
+        let s = Effect::new(
+            "native-space",
+            [0., 0., size[0], size[1]],
+            glass.appearance(scheme),
+            PublicShape::Capsule,
+        )
+        .unwrap();
+        for rgb in [source, source.map(|v| f64::from(v as f32))] {
+            let scene =
+                Scene::new(1, 1, vec![[rgb[0], rgb[1], rgb[2], 1.]], [0., 0.], [1., 1.]).unwrap();
+            let resolved = s.resolve_scene_material(&scene).unwrap().unwrap();
+            let center = [size[0] / 2., size[1] / 2.];
+            let value = s.sample(&scene, center, Interaction::default()).unwrap();
+            let codes = [0, 1, 2]
+                .map(|i| (encode_srgb(value[i]).unwrap().clamp(0., 1.) * 255.).round() as u8);
+            assert_eq!(codes, expected);
+            let stale = Scene::new(1, 1, vec![[0., 0., 0., 1.]], [0., 0.], [1., 1.]).unwrap();
+            assert!(resolved
+                .sample(&stale, center, Interaction::default())
+                .is_err());
+        }
     }
 }

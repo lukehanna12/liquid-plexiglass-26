@@ -22,7 +22,7 @@ test("native colored materials: repeated native filter words, exact source recog
   for(const cast of [x=>x,Math.fround]){
    const c=rgb.map(x=>cast(decodeSRGB(x))),scene=new ContinuousScene(2,2,Array.from({length:4},()=>[...c,1]).flat());
    assert.deepEqual(scene.uniformRGB,c);assert.equal(scene.uniformGray,null);assert.ok(Object.isFrozen(scene.uniformRGB));assert.equal(scene.withOrigin([9,3]).uniformRGB,scene.uniformRGB);
-   const s=effect(o.scheme),selected=resolveSceneMaterial(s,scene),direct=nativeRegularCapsuleEffect(s,r.level/32);
+   const s=effect(o.scheme),selected=resolveSceneMaterial(s,scene),direct=glassEffect({...nativeRegularCapsuleEffect(s,r.level/32),nativeUniformSRGB:rgb.map(v=>Math.round(v*255))});
    assert.equal(selected.nativeFaceBinding,expected);assert.equal(selected.projection,"air-background");
    assert.deepEqual(sample(s,scene,160,32),sample(direct,scene,160,32));
    for(const [density,magnification] of [[1,1],[2,8],[8,125000]]){
