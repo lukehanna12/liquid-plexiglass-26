@@ -180,11 +180,11 @@
     },
     {
       "path": "rust/output_color.rs",
-      "gitBlob": "8d48bf3cc5c22469cef50237acd417bae959061b",
+      "gitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
       "line": 1,
       "anchor": "//! Standalone output-stage models; not the runtime native display compositor.",
       "classification": "bounded-native",
-      "scope": "Explicit standalone transfer/ColorSync and fixed encoding candidates with retained residuals; no inferred display profile, tone map, EDR or final output chain. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
+      "scope": "Explicit standalone transfer/ColorSync and fixed encoding candidates with retained residuals; no inferred display profile, tone map, EDR or final output chain. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified. Direct repeated 25F80/M2 standalone Metal BGRA8 sRGB output quantizer: 255 native positive Float32 code transitions; verified exact threshold neighbors, signed finite half and Float32 controls, and independent mixed inputs. Alpha remains linear. This is a bounded render-target operation, not recovered active-display Glass lineage or unrestricted internal hardware arithmetic."
     },
     {
       "path": "rust/public.rs",
@@ -596,11 +596,11 @@
     },
     {
       "path": "web/output-color.mjs",
-      "gitBlob": "7a5106ba2007e47ffff351be4ef3fb1e76b7ba39",
+      "gitBlob": "15dbcb867797180a6df5d494439941a2914be1d4",
       "line": 1,
       "anchor": "// Explicit standalone color operations. Not a recovered runtime compositor chain.",
       "classification": "bounded-native",
-      "scope": "Standalone measured conversion/encoding models and residuals, not native active-display transfer, tone map, EDR, dither or quantization order. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified."
+      "scope": "Standalone measured conversion/encoding models and residuals, not native active-display transfer, tone map, EDR, dither or quantization order. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified. Direct repeated 25F80/M2 standalone Metal BGRA8 sRGB output quantizer: 255 native positive Float32 code transitions; verified exact threshold neighbors, signed finite half and Float32 controls, and independent mixed inputs. Alpha remains linear. This is a bounded render-target operation, not recovered active-display Glass lineage or unrestricted internal hardware arithmetic."
     },
     {
       "path": "web/precision.mjs",

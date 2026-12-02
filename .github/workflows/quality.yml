@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/public-parity.mjs
       - run: node scripts/output-parity.mjs
       - run: node scripts/xr-frontier-parity.mjs
+      - run: node scripts/bgra8-output-frontier-parity.mjs
       - run: node scripts/compositor-parity.mjs
       - run: node scripts/native-appearance-parity.mjs
       - run: node scripts/air-optics-parity.mjs

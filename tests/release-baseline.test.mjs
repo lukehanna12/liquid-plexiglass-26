@@ -105,8 +105,11 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const xrFrontier=new Map((record.nativeXrFrontierChanges??[]).map(r=>[r.path,r]));
  assert.equal(xrFrontier.size,(record.nativeXrFrontierChanges??[]).length);
  for(const path of xrFrontier.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const bgra8OutputFrontier=new Map((record.nativeBgra8OutputFrontierChanges??[]).map(r=>[r.path,r]));
+ assert.equal(bgra8OutputFrontier.size,(record.nativeBgra8OutputFrontierChanges??[]).length);
+ for(const path of bgra8OutputFrontier.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
