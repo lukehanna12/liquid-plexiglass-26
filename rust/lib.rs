@@ -934,3 +934,331 @@ pub mod window_appearance;
 
 mod control_evidence;
 pub mod native_controls;
+
+pub mod geometry {
+    pub mod field {
+        pub use crate::native_controls::Rect as ControlRect;
+        pub use crate::public::native_sdf_union_pair;
+        pub use crate::public::union_field;
+        pub use crate::public::PublicShape;
+        pub use crate::shell::Rect;
+        pub use crate::vector::FillRule;
+        pub use crate::vector::Path;
+        pub use crate::Field;
+        pub use crate::Shape;
+        pub use crate::Vec2;
+    }
+}
+pub mod compositing {
+    pub mod color {
+        pub use crate::output_color::decode_srgb;
+        pub use crate::output_color::encode_fixed_output;
+        pub use crate::output_color::encode_srgb;
+        pub use crate::output_color::standalone_display_conversion;
+        pub use crate::output_color::Format;
+        pub use crate::Color;
+    }
+    pub mod operators {
+        pub use crate::compositor::first_successor;
+        pub use crate::compositor::second_successor;
+        pub use crate::compositor::HalfColor;
+    }
+}
+pub mod optics {
+    pub mod refraction {
+        pub use crate::envelope;
+    }
+    pub mod blur {
+        pub use crate::blur_lod;
+        pub use crate::native_public_blur_radius;
+        pub use crate::observed_blur_word;
+        pub use crate::public::native_blur_caller;
+        pub use crate::public::native_blur_caller_with_gate;
+        pub use crate::public::native_blur_context;
+        pub use crate::public::native_readback_transform_scale;
+        pub use crate::public::native_resolved_blur;
+        pub use crate::public::BlurCaller;
+        pub use crate::public::BlurCallerResult;
+        pub use crate::public::BlurContext;
+        pub use crate::public::ResolvedBlurContext;
+        pub use crate::public::ResolvedBlurResult;
+    }
+    pub mod bindings {
+        pub use crate::native_filter::decode;
+        pub use crate::native_filter::resolve;
+        pub use crate::native_filter::resolve_container_batch;
+        pub use crate::native_filter::resolve_materialization_filter;
+        pub use crate::native_filter::resolve_materialization_phases;
+        pub use crate::native_filter::Binding;
+        pub use crate::native_filter::Inputs;
+        pub use crate::native_filter::Layout;
+        pub use crate::native_filter::Matrix;
+        pub use crate::public::container_batch_filter_scalars;
+        pub use crate::public::native_container_filter_scalars;
+        pub use crate::public::native_luma_notification;
+        pub use crate::public::native_regular_capsule_lattice_binding;
+        pub use crate::public::native_regular_capsule_notification_binding;
+        pub use crate::public::native_regular_capsule_resolved_binding;
+        pub use crate::public::ContainerFilterScalars;
+    }
+    pub mod rendering {
+        pub use crate::public::render_air_union_frame;
+        pub use crate::public::render_air_union_with_tint;
+    }
+    pub mod background {
+        pub use crate::air_material::background;
+        pub use crate::air_material::composite;
+        pub use crate::air_material::face;
+        pub use crate::air_material::Composite;
+        pub use crate::air_material::EPSILON;
+        pub use crate::air_optics::continuous_lod;
+        pub use crate::air_optics::coverage;
+        pub use crate::air_optics::evaluate;
+        pub use crate::air_optics::evaluate_background;
+        pub use crate::air_optics::Bleed;
+        pub use crate::air_optics::Evaluation;
+        pub use crate::air_optics::Point;
+        pub use crate::air_optics::Uniforms;
+    }
+    pub mod foreground {
+        pub use crate::air_foreground::evaluate;
+        pub use crate::air_foreground::validate;
+        pub use crate::air_foreground::Point;
+        pub use crate::air_foreground::Uniforms;
+    }
+}
+pub mod sampling {
+    pub mod scene {
+        pub use crate::axis_weights;
+        pub use crate::Kernel;
+        pub use crate::Scene;
+    }
+    pub mod mipmaps {
+        pub use crate::air_optics::MipSource;
+        pub use crate::half_sampler::public_blit_half_downsample;
+        pub use crate::public::native_mip_capture_bounds;
+        pub use crate::public::native_mip_selection;
+        pub use crate::public::native_mip_surface_flags;
+        pub use crate::public::MipCaptureBounds;
+        pub use crate::public::MipSelection;
+    }
+    pub mod half {
+        pub use crate::half_sampler::axis;
+        pub use crate::half_sampler::blend_bits;
+        pub use crate::half_sampler::mip_weights;
+        pub use crate::half_sampler::trilinear_bits;
+        pub use crate::half_sampler::MipTexture;
+        pub use crate::half_sampler::Texture;
+        pub use crate::output_color::half_toward_zero_bits;
+    }
+}
+pub mod glass {
+    pub mod material {
+        pub use crate::public::Glass;
+        pub use crate::public::Scheme;
+        pub use crate::public::Style;
+        pub use crate::Face;
+        pub use crate::Material;
+    }
+    pub mod effect {
+        pub use crate::public::default_glass_shape_size;
+        pub use crate::public::glass_effect_view;
+        pub use crate::public::Effect;
+        pub use crate::public::NamedSurface;
+        pub use crate::Interaction;
+        pub use crate::Surface;
+    }
+    pub mod transition {
+        pub use crate::public::interaction_step;
+        pub use crate::public::native_materialization_phases;
+        pub use crate::public::native_materialization_pose;
+        pub use crate::public::transition;
+        pub use crate::public::transition_effect;
+        pub use crate::public::transition_presence;
+        pub use crate::public::MaterializationPose;
+        pub use crate::public::Transition;
+    }
+    pub mod container {
+        pub use crate::public::EffectContainer;
+    }
+}
+pub mod rendering {
+    pub mod precision {
+        pub use crate::Viewport;
+    }
+    pub mod reference {
+        pub use crate::public::sample_effect_group;
+        pub use crate::public::sample_union;
+    }
+}
+pub mod appearance {
+    pub mod matrices {
+        pub use crate::native_appearance::matrix_rows;
+        pub use crate::public::native_affine_matrix;
+        pub use crate::public::native_face_matrix;
+        pub use crate::public::native_face_words;
+    }
+    pub mod tint {
+        pub use crate::native_appearance::tint_vibrant_layer;
+        pub use crate::native_tint::container_tint_matrix;
+        pub use crate::native_tint::container_tint_weight;
+        pub use crate::native_tint::static_tint_graph;
+        pub use crate::native_tint::StaticTintGraph;
+        pub use crate::native_tint::CONTAINER_TINT_CURVE;
+        pub use crate::public::container_appearance_plan;
+        pub use crate::public::ContainerTintLayer;
+    }
+    pub mod vibrancy {
+        pub use crate::native_appearance::button_vibrant_layer;
+        pub use crate::native_appearance::vibrant_color_matrix;
+        pub use crate::native_appearance::Vibrant;
+    }
+    pub mod highlight {
+        pub use crate::native_appearance::key_fill_highlight;
+        pub use crate::native_appearance::Highlight;
+        pub use crate::native_appearance::HighlightResult;
+    }
+}
+pub mod components {
+    pub mod controls {
+        pub use crate::native_controls::button_matrix;
+        pub use crate::native_controls::button_size_optics;
+        pub use crate::native_controls::button_text_matrix;
+        pub use crate::native_controls::control_shadow_mask;
+        pub use crate::native_controls::control_wrapper_optics;
+        pub use crate::native_controls::glass_segment_layer_matrix;
+        pub use crate::native_controls::hit_test;
+        pub use crate::native_controls::layout;
+        pub use crate::native_controls::menu_filter_scalars;
+        pub use crate::native_controls::menu_optics;
+        pub use crate::native_controls::menu_replay_bytes;
+        pub use crate::native_controls::native_button_radius;
+        pub use crate::native_controls::optics;
+        pub use crate::native_controls::render_frame;
+        pub use crate::native_controls::slider_thumb_matrix;
+        pub use crate::native_controls::slider_thumb_optics;
+        pub use crate::native_controls::timing;
+        pub use crate::native_controls::toolbar_wrapper_optics;
+        pub use crate::native_controls::wrapped_control_matrix;
+        pub use crate::native_controls::ControlLayout;
+        pub use crate::native_controls::Event;
+        pub use crate::native_controls::Input;
+        pub use crate::native_controls::Key;
+        pub use crate::native_controls::Kind;
+        pub use crate::native_controls::LayoutOptions;
+        pub use crate::native_controls::MenuFilterScalars;
+        pub use crate::native_controls::Motion;
+        pub use crate::native_controls::OpticalLayer;
+        pub use crate::native_controls::Phase;
+        pub use crate::native_controls::Pose;
+        pub use crate::native_controls::State;
+        pub use crate::native_controls::Style;
+        pub use crate::native_controls::DEFAULT_ACCENT;
+        pub use crate::native_interaction::appearance;
+        pub use crate::native_interaction::ButtonAppearance;
+        pub use crate::native_interaction::ButtonEvent;
+        pub use crate::native_interaction::ButtonState;
+        pub use crate::public::glass_button_style;
+        pub use crate::public::glass_button_style_for;
+        pub use crate::public::glass_prominent_button_style;
+    }
+    pub mod clock {
+        pub use crate::clock_font::clock_content_lanes;
+        pub use crate::clock_font::clock_font_paths;
+        pub use crate::clock_font::clock_glass_plan;
+        pub use crate::clock_font::clock_glass_union_path;
+        pub use crate::clock_font::clock_gradient_progress;
+        pub use crate::clock_font::clock_optical_master_weight;
+        pub use crate::clock_font::interpret_native_clock_content_word;
+        pub use crate::clock_font::native_clock_content_format;
+        pub use crate::clock_font::native_clock_glass_profile;
+        pub use crate::clock_font::native_clock_glass_vibrant_layer;
+        pub use crate::clock_font::native_clock_gradient_control_points;
+        pub use crate::clock_font::validate_clock_request;
+        pub use crate::clock_font::ClockContentFormat;
+        pub use crate::clock_font::ClockGlassPlan;
+        pub use crate::clock_font::ClockGlassProfile;
+        pub use crate::clock_font::ClockGlassVariant;
+        pub use crate::clock_font::ClockGlyph;
+        pub use crate::clock_font::ClockOpticalMasters;
+        pub use crate::clock_font::ClockRun;
+        pub use crate::clock_font::Contours;
+        pub use crate::clock_font::CLOCK_GRADIENT_CONTROL_POINTS;
+        pub use crate::clock_font::NATIVE_CLOCK_FONT;
+    }
+    pub mod widgets {
+        pub use crate::shell::desktop_widget;
+        pub use crate::shell::WidgetLayout;
+        pub use crate::shell::WidgetStyle;
+        pub use crate::shell::WIDGET_CONTENT_SIZE;
+        pub use crate::shell::WIDGET_HOST_SIZE;
+    }
+    pub mod apps {
+        pub use crate::shell::apps_gallery;
+        pub use crate::shell::search_apps;
+        pub use crate::shell::AppRecord;
+        pub use crate::shell::AppSlot;
+        pub use crate::shell::AppsLayout;
+        pub use crate::shell::AppsOptions;
+        pub use crate::shell::APPS_SIZE;
+    }
+    pub mod dock {
+        pub use crate::shell::dock_layout;
+        pub use crate::shell::dock_magnification;
+        pub use crate::shell::dock_resize;
+        pub use crate::shell::DockLayout;
+        pub use crate::shell::DockOrientation;
+        pub use crate::shell::DockSeparator;
+        pub use crate::shell::DOCK_SEPARATOR_HIT;
+        pub use crate::shell::DOCK_THICKNESS;
+        pub use crate::shell::DOCK_TILE_SIZE;
+    }
+    pub mod notifications {
+        pub use crate::shell::apply_notification_pose;
+        pub use crate::shell::notification_drag_pose;
+        pub use crate::shell::notification_duration;
+        pub use crate::shell::notification_hit_test;
+        pub use crate::shell::notification_layout;
+        pub use crate::shell::notification_pose;
+        pub use crate::shell::NotificationCause;
+        pub use crate::shell::NotificationEvent;
+        pub use crate::shell::NotificationLayout;
+        pub use crate::shell::NotificationOptions;
+        pub use crate::shell::NotificationPhase;
+        pub use crate::shell::NotificationPose;
+        pub use crate::shell::NotificationState;
+        pub use crate::shell::NotificationStyle;
+    }
+    pub mod layers {
+        pub use crate::shell::render_layers;
+        pub use crate::shell::render_layers_captured;
+        pub use crate::shell::render_layers_foreground;
+        pub use crate::shell::render_layers_native;
+        pub use crate::shell::render_layers_native_foreground;
+        pub use crate::shell::render_layers_with;
+        pub use crate::shell::render_layers_with_foreground;
+        pub use crate::shell::Layer;
+        pub use crate::shell::LayerKind;
+        pub use crate::shell::ShellForegroundBinding;
+        pub use crate::shell_native_material::source_from_scene;
+        pub use crate::shell_native_material::ShellMaterial;
+        pub use crate::shell_native_material::ShellVibrancy;
+    }
+    pub mod window {
+        pub use crate::window_appearance::inactive_window_profile;
+        pub use crate::window_appearance::inactive_window_uniforms;
+        pub use crate::window_appearance::native_window_capture_bytes;
+        pub use crate::window_appearance::native_window_captured_binding;
+        pub use crate::window_appearance::render_inactive_window_frame;
+        pub use crate::window_appearance::render_window_glass_frame;
+        pub use crate::window_appearance::window_appearance_weight;
+        pub use crate::window_appearance::window_glass_foreground;
+        pub use crate::window_appearance::window_glass_foreground_layer;
+        pub use crate::window_appearance::window_glass_foreground_query;
+        pub use crate::window_appearance::InactiveOptions;
+        pub use crate::window_appearance::InactiveProfile;
+        pub use crate::window_appearance::WindowActivation;
+        pub use crate::window_appearance::WindowForeground;
+        pub use crate::window_appearance::WindowTransition;
+    }
+}

@@ -71,7 +71,7 @@ test("finite SwiftUI value semantics and explicit default shape counterpart",asy
 
 test("high-level diamond presentation does not allocate a redundant GPU prefix",async()=>{
  const {readFileSync}=await import("node:fs");
- const index=readFileSync(new URL("../web/index.mjs",import.meta.url),"utf8");
+ const index=readFileSync(new URL("../web/api-core.mjs",import.meta.url),"utf8");
  const canvas=readFileSync(new URL("../web/canvas.mjs",import.meta.url),"utf8");
  assert.match(index,/createEvaluator\(scene,\{path:surface.path,kernel:"diamond",integrator:"direct"\}\)/);
  assert.match(index,/createEvaluator\(scene,\{kernel:"diamond",integrator:"direct"\}\)/);

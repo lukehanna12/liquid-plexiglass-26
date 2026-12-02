@@ -43,6 +43,8 @@ jobs:
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check
       - run: npm run check:package
+      - run: node scripts/build-browser.mjs dist/stable-interface-all all
+      - run: node scripts/build-browser.mjs dist/stable-interface-clock components/clock
       - run: npm run check:rust-package
       - run: cargo doc --offline --no-deps
       - run: python3 -m py_compile native/qualify.py

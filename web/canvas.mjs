@@ -1,6 +1,6 @@
 import {packPrefix,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {ContinuousScene} from "./sampling.mjs";
-import * as sdk from "./index.mjs";
+import * as sdk from "./api-core.mjs";
 const makeQuery=(...a)=>sdk.makeQuery(...a),sample=(...a)=>sdk.sample(...a);
 import {precisionPlan,renderCPU} from "./precision.mjs";
 

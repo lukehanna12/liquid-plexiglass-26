@@ -1,6 +1,6 @@
 // Logical macOS shell geometry. Native AX observations establish bounds only;
 // captured background optics are native; corner radii, foreground colors and reflow are portable.
-import {Glass,glassEffect,render,renderResolvedFilterFrame,renderAirFrame,validateViewport,contourField,createNativeAppearanceEvaluator,WebGPUUnavailableError} from "./index.mjs";
+import {Glass,glassEffect,render,renderResolvedFilterFrame,renderAirFrame,validateViewport,contourField,createNativeAppearanceEvaluator,WebGPUUnavailableError} from "./api-core.mjs";
 import {nativeShellBinding,nativeShellCapturedBinding,nativeShellMaterial,shellSourceFromScene,nativeShellVibrancy} from "./shell-native-material.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";

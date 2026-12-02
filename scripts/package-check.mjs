@@ -26,6 +26,9 @@ try{
   assert.ok(entry.types&&entry.import,key);assert.ok(readFileSync(join(installed,entry.types)).length>0,key);
  }
  assert.equal(Object.keys(metadata.dependencies??{}).length,0);
+ const installedExports=Object.entries(metadata.exports).map(([key])=>metadata.name+(key==="."?"":key.slice(1)));
+ writeFileSync(join(consumer,"exports.mjs"),`import assert from "node:assert/strict";const root={...await import(${JSON.stringify(metadata.name)}),...await import(${JSON.stringify(metadata.name+"/reference")}),...await import(${JSON.stringify(metadata.name+"/webgpu")})};for(const path of ${JSON.stringify(installedExports)}){const mod=await import(path);for(const [name,value] of Object.entries(mod))assert.equal(value,root[name],path+" "+name);}`);
+ exec(process.execPath,["exports.mjs"],consumer);
 
  const smoke=`
 import assert from "node:assert/strict";
@@ -85,5 +88,5 @@ await createCanvasRenderer({width:2,height:2},scene);
 `;
  writeFileSync(join(consumer,"consumer.mts"),typed);
  exec(process.execPath,[join(root,"node_modules/typescript/bin/tsc"),"--strict","--noEmit","--module","nodenext","--target","es2022","consumer.mts"],consumer);
- console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:4,installedConsumer:"passed",typedConsumer:"passed",shaderServing:"passed"}));
+ console.log(JSON.stringify({version:metadata.version,private:metadata.private,files:pack.files.length,unpackedSize:pack.unpackedSize,entrypoints:Object.keys(metadata.exports).length,installedConsumer:"passed",typedConsumer:"passed",shaderServing:"passed"}));
 }finally{rmSync(temp,{recursive:true,force:true});}

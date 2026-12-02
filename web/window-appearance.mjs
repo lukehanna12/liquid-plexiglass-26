@@ -1,6 +1,6 @@
 // Target 25F80/M2 owned-window observations; see docs/INACTIVE_WINDOW.md.
 // Native endpoints are distinct from portable source mapping and host scheduling.
-import {nativeFaceMatrix,renderAirFrame} from "./index.mjs";
+import {nativeFaceMatrix,renderAirFrame} from "./api-core.mjs";
 import {decodeFaceHalfRows} from "./dashboard-glass-material.js";
 import {nativePublicBlurRadius,observedBlurWord,publicFilterScalars} from "./public-scalars.mjs";
 import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
