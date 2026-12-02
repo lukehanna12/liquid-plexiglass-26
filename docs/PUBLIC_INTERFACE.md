@@ -271,3 +271,41 @@ The new portable backdrop/tint frame fixtures supersede the previous
 portable merger fixtures without changing original captured evidence.
 No native framebuffer equivalence is claimed. Native animated topology,
 highlight composition, and final GPU dispatch qualification remain open.
+
+### Mounted transition refinement (25F80)
+
+For a static, untinted Regular or Clear rounded rectangle, materialization
+expands each axis by min(8 pt, 10% of that axis) times the remaining geometry
+phase, preserving the original corner radius. Optical lengths and opacities
+use the instantaneous expanded dimensions and the independent optical phase.
+The measured blur opacity knots are p, b, b, 2b, 2b, where b=p(0.2+0.3p).
+The coincident terminal blur interval is evaluated as a limiting step. Content
+blur radius is 10(1-g); foreground aberration amount, angle, refraction height,
+offset and edge opacity are -5(1-p), pi/2(1-p), 16(1-p), -3.3(1-p), 1-p.
+These foreground/content operands are exposed, not a complete native content
+compositor.
+
+`nativeMaterializationPose(surface,p,g=p)` / Rust
+`native_materialization_phases` expose the separate phases. The explicit
+`resolveMaterializationFilter` / `resolve_materialization_phases` projects
+measured scalars onto a host-resolved LPH binding. The host retains control
+of color matrices, source and Context. Zero opacity does not require a
+binding. Phase progress is not wall time: repeated insertion captured
+different geometry and optical phases even with a linear host transaction.
+Unsupported shapes, material transitions and tint/interaction changes retain
+the existing portable paths. No native clock or scheduling is claimed.
+
+`glassEffectPresence` / `transition_presence` distinguish insertion and
+removal from stable matched layout: unmatched matchedGeometry falls back to
+materialization; identity commits immediately. Stable same-view layout
+interpolates rect and corner radius in the host-supplied phase regardless of
+the presence-transition choice. The existing matched-layout API is used for
+that case. In mounted conditional replacement with the same ID, only endpoint
+geometry was exposed; a generalized matched replacement morph is not
+established. A moving two-element stable container retains a shared batch and
+reselects min/max optical dimensions each phase. Native half-point layout
+snapping is not reproduced in the continuous renderer.
+
+See evidence/qualification/native-transition-control-closure: 1,336 active/key
+window observations, including 496 materialization, 256 stable geometry and
+120 control-size detailed replays, with raw captures and seven probe sources.

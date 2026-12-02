@@ -82,10 +82,17 @@ try{
     for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind:"slider-interrupted-release",scheme,time,j,e}));max=Math.max(max,e);channels++;}frames++;
    }
   }
+  for(const scheme of ["dark","light"])for(const [kind,style,h,enabled] of [["button","regular",13,true],["button","clear",20,true],["button","prominent",28,false],["glass-segmented","regular",36,true]]){
+   if(!selected())continue;
+   const l=layout(state(kind,{scheme,style,enabled,selected:1}),{rect:[0,0,kind==="button"?68.5:205.5,h]});
+   const v={width:4,height:3,origin:[2.125,h/2-1.5],samples:2};
+   const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
+   for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,style,h,j,e}));max=Math.max(max,e);channels++;}frames++;
+  }
   return {adapter,frames,channels,frameIds,totalFrames:ordinal,shard,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
  },shard);
- assert.equal(result.totalFrames,90);assert.equal(result.frames,result.frameIds.length);
- if(shard===null){assert.equal(result.frames,90);assert.equal(result.channels,72064);}else assert.deepEqual(result.frameIds,Array.from({length:90},(_,i)=>i).filter(i=>i%4===shard));
+ assert.equal(result.totalFrames,98);assert.equal(result.frames,result.frameIds.length);
+ if(shard===null){assert.equal(result.frames,98);assert.equal(result.channels,72448);}else assert.deepEqual(result.frameIds,Array.from({length:98},(_,i)=>i).filter(i=>i%4===shard));
  if(native){assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);}
  const report={native,...result};await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/native-controls-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}

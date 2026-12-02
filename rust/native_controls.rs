@@ -1243,6 +1243,26 @@ fn neutral(s: Scheme, a: f64) -> Color {
     let c = if s == Scheme::Dark { 1. } else { 0. };
     [c, c, c, a]
 }
+pub fn native_button_radius(h: f64) -> Result<f64> {
+    if !h.is_finite() || h <= 0. {
+        return Err(Error("invalid button height"));
+    }
+    let a = [(13., 4.), (20., 5.), (24., 6.), (28., 14.), (36., 18.)];
+    if h <= 13. {
+        return Ok(4. * h / 13.);
+    }
+    if h >= 36. {
+        return Ok(h / 2.);
+    }
+    for pair in a.windows(2) {
+        let (x, y) = pair[0];
+        let (u, v) = pair[1];
+        if h <= u {
+            return Ok(y + (v - y) * (h - x) / (u - x));
+        }
+    }
+    unreachable!()
+}
 pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
     let p = s.pose(t)?;
     if !rect_ok(o.rect)
@@ -1300,6 +1320,25 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
     let a = |alpha: f64| [o.accent[0], o.accent[1], o.accent[2], alpha * o.accent[3]];
     let n = |alpha| neutral(s.scheme, alpha);
     let oa = 0.09803921729326248;
+    let seg_r = if s.kind == Kind::GlassSegmented {
+        if h <= 24. {
+            h / 4.
+        } else {
+            native_button_radius(h)?
+        }
+    } else {
+        6. * k
+    };
+    let seg_inset = if s.kind == Kind::GlassSegmented {
+        1.
+    } else {
+        k
+    };
+    let seg_alpha = if s.kind == Kind::GlassSegmented {
+        0.08
+    } else {
+        oa
+    };
     if matches!(
         s.kind,
         Kind::Segmented | Kind::GlassSegmented | Kind::Dropdown
@@ -1309,8 +1348,22 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         } else {
             1.
         };
-        q("base", o.rect, 6. * k, n(0.0470588244497776), z)?;
-        q("base-2", o.rect, 6. * k, n(0.03), z)?;
+        q(
+            "base",
+            o.rect,
+            seg_r,
+            n(if s.kind == Kind::GlassSegmented {
+                if s.scheme == Scheme::Dark {
+                    0.08
+                } else {
+                    0.04
+                }
+            } else {
+                0.0470588244497776
+            }),
+            z,
+        )?;
+        q("base-2", o.rect, seg_r, n(0.03), z)?;
     }
     match s.kind {
         Kind::ToolbarSegmented => {
@@ -1379,18 +1432,25 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
             let inset_rect = |i: usize| {
                 let b = l.items[i];
                 let j = if s.rtl { s.count - 1 - i } else { i };
-                let v = if j == 0 { 0. } else { k.min(b[2] * 0.1) };
+                let v = if j == 0 {
+                    0.
+                } else {
+                    seg_inset.min(b[2] * 0.1)
+                };
                 [b[0] + v, b[1], b[2] - v, b[3]]
             };
             let r = inset_rect(s.selected);
             let z = if s.enabled { 1. } else { 0.25 };
-            for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
-                q(&format!("selected-{i}"), r, 6. * k, c, z)?;
+            for (i, c) in [a(1.), n(seg_alpha), a(0.5), a(0.5)]
+                .into_iter()
+                .enumerate()
+            {
+                q(&format!("selected-{i}"), r, seg_r, c, z)?;
             }
             if let Some(i) = s.highlight.filter(|&i| i != s.selected && s.tracking) {
                 let r = inset_rect(i);
-                q("press", r, 6. * k, n(oa), 1.)?;
-                q("press-2", r, 6. * k, n(oa), 1.)?;
+                q("press", r, seg_r, n(seg_alpha), 1.)?;
+                q("press-2", r, seg_r, n(seg_alpha), 1.)?;
             }
             for j in 1..s.count {
                 let (left, right) = if s.rtl {
@@ -1532,8 +1592,12 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         Kind::Button => {
             l.glass = Some(OpticalLayer {
                 rect: o.rect,
-                radius: (6. * k).min(w / 2.),
-                profile: s.style,
+                radius: native_button_radius(h)?.min(w / 2.),
+                profile: if !s.enabled && s.style == Style::Prominent {
+                    Style::Regular
+                } else {
+                    s.style
+                },
                 pressed: s.pressed,
                 opacity: 1.,
             });
@@ -2036,6 +2100,56 @@ pub fn optics(
     b.uniforms.displacement_matrix = [1. / source_rect[2], 0., 0., -1. / source_rect[3]];
     Ok((b, captured))
 }
+/// Project the measured five size profiles onto the normal-size binding.
+pub fn button_size_optics(
+    profile: Style,
+    scheme: Scheme,
+    pressed: bool,
+    size: Vec2,
+    sr: Rect,
+    edr: f64,
+) -> Result<(Binding, bool)> {
+    let (mut b, captured) = optics(profile, scheme, pressed, sr, edr)?;
+    if size.iter().any(|x| !x.is_finite() || *x <= 0.) {
+        return Err(Error("invalid button size"));
+    }
+    let d = size[0].min(size[1]);
+    if d != 24. {
+        b.bytes.clear();
+    }
+    if ![13., 20., 24., 28., 36.].contains(&d) || d == 24. {
+        return Ok((b, captured && d == 24.));
+    }
+    let clear = profile == Style::Clear;
+    let recip = |h: f64| 1. / f64::from((1. / h) as f32);
+    b.uniforms.inner_amount = f64::from(((if clear { -1. } else { -0.8 }) * d) as f32);
+    b.uniforms.inner_height = recip((if clear { 0.36 } else { 0.25 }) * d);
+    b.uniforms.outer_amount = f64::from((0.2 * d) as f32);
+    b.uniforms.outer_height = recip(0.125 * d);
+    b.uniforms.shadow_amount = f64::from((0.625 * d) as f32);
+    b.uniforms.shadow_height = recip(0.4 * d);
+    b.uniforms.blur_distances = [-0.5 * d, -1., 0., 0.];
+    if !clear {
+        b.bleed.amount = f64::from((0.35 * d) as f32);
+        b.bleed.height = recip(0.35 * d);
+    }
+    // Not a captured ABI after modifying the resolved operands.
+    b.bytes.clear();
+    Ok((b, false))
+}
+pub fn glass_segment_layer_matrix(scheme: Scheme, role: &str) -> Result<Option<([f32; 20], f64)>> {
+    let index = match role {
+        "base" => 0,
+        "base-2" => 1,
+        "selected-1" | "press" | "press-2" => 0,
+        _ => return Ok(None),
+    };
+    let (mut m, _, c) = wrapped_control_matrix(Kind::GlassSegmented, scheme, index)?;
+    if matches!(role, "selected-1" | "press" | "press-2") {
+        m[18] = 0.08;
+    }
+    Ok(Some((m, c)))
+}
 /// Captured vibrant-color matrices; exact private masks remain host supplied.
 /// Ordered native baseline CAFilter matrices; host owns their masks and compositing.
 pub fn wrapped_control_matrix(
@@ -2112,8 +2226,17 @@ pub fn button_text_matrix(state: &State) -> Result<([f32; 20], f64)> {
     if state.kind != Kind::Button {
         return Err(Error("button required"));
     }
-    let (mut m, c) = button_matrix(state.style, state.scheme, state.pressed, "text")
-        .ok_or(Error("missing button text matrix"))?;
+    let (mut m, c) = button_matrix(
+        if !state.enabled && state.style == Style::Prominent {
+            Style::Regular
+        } else {
+            state.style
+        },
+        state.scheme,
+        state.pressed,
+        "text",
+    )
+    .ok_or(Error("missing button text matrix"))?;
     if !state.enabled {
         m[18] = if state.scheme == Scheme::Dark {
             0.28
@@ -2329,7 +2452,15 @@ pub fn render_frame(
             } else if g.profile == Style::Menu {
                 menu_optics(l.scheme, [g.rect[2], g.rect[3]], source_rect, 1.)?
             } else {
-                optics(g.profile, l.scheme, g.pressed, source_rect, 1.)?.0
+                button_size_optics(
+                    g.profile,
+                    l.scheme,
+                    g.pressed,
+                    [g.rect[2], g.rect[3]],
+                    source_rect,
+                    1.,
+                )?
+                .0
             })
         } else {
             None
@@ -2425,7 +2556,22 @@ pub fn render_frame(
                     b[i].map(|v| v * l.backdrop.as_ref().unwrap().opacity)
                 });
                 for a in l.solid.iter().filter(|a| a.id != "menu-highlight") {
-                    c = over(c, control_solid_sample(a, p)?, 1.);
+                    let sample = control_solid_sample(a, p)?;
+                    if l.kind == Kind::GlassSegmented && sample[3] > 0. {
+                        if let Some((m, clamp_limit)) = glass_segment_layer_matrix(l.scheme, &a.id)?
+                        {
+                            c = native_appearance::vibrant_color_matrix(Vibrant {
+                                source_alpha: a.opacity,
+                                sampled: c,
+                                destination: c,
+                                matrix: native_appearance::matrix_rows(m),
+                                clamp_limit,
+                                preserve_hue: false,
+                            })?;
+                            continue;
+                        }
+                    }
+                    c = over(c, sample, 1.);
                 }
                 if let (Some(g), Some(f)) = (&l.glass, &optical) {
                     let mut q = f[i];

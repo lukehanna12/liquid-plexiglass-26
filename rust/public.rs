@@ -1301,6 +1301,132 @@ fn normalized_radii(r: [f64; 4], w: f64, h: f64) -> [f64; 4] {
     r.map(|x| x * scale)
 }
 /// Authored host transition, not a recovered native animation law.
+/// Native measured materialization, evaluated at host-resolved progress.
+#[derive(Clone, Debug)]
+pub struct MaterializationPose {
+    pub effect: Effect,
+    pub opacity: f64,
+    pub scalars: ContainerFilterScalars,
+    pub blur_opacities: [f64; 5],
+    pub outer_opacity: f64,
+    pub outer_start: f64,
+    pub outer_end: f64,
+    pub bleed_start: f64,
+    pub holding_white: f64,
+    pub content_blur_radius: f64,
+    pub foreground: [f64; 5],
+}
+pub fn native_materialization_pose(e: &Effect, p: f64) -> Result<MaterializationPose> {
+    native_materialization_phases(e, p, p)
+}
+/// Independent geometry and optical phases observed on a repeated insertion.
+pub fn native_materialization_phases(
+    e: &Effect,
+    p: f64,
+    geometry: f64,
+) -> Result<MaterializationPose> {
+    if !(0. ..=1.).contains(&p)
+        || !(0. ..=1.).contains(&geometry)
+        || !native_container_eligible(e)
+        || e.glass.style == Style::Identity
+        || e.glass.has_tint
+        || e.glass.interactive
+        || !matches!(e.shape, PublicShape::Rounded(_))
+    {
+        return Err(Error("unqualified materialization geometry"));
+    }
+    let mut effect = e.clone();
+    let [x, y, w, h] = e.rect;
+    let dx = (1. - geometry) * (0.1 * w).min(8.);
+    let dy = (1. - geometry) * (0.1 * h).min(8.);
+    effect.rect = [x - dx, y - dy, w + 2. * dx, h + 2. * dy];
+    if geometry < 1. {
+        if let PublicShape::Rounded(r) = e.shape {
+            effect.shape = PublicShape::Rounded(normalized_radii(r, w, h));
+        }
+    }
+    let d = effect.rect[2].min(effect.rect[3]);
+    let mut q = native_container_filter_scalars(e.glass.style, e.glass.scheme, d, d)?;
+    q.blur_radius *= p;
+    q.inner_amount *= p;
+    q.inner_height *= p;
+    q.outer_amount *= p;
+    q.outer_height *= p;
+    q.bleed_amount *= p;
+    q.bleed_height *= p;
+    q.bleed_blur_radius *= p;
+    q.bleed_opacity *= p;
+    q.shadow_amount *= p;
+    q.shadow_height *= p;
+    q.shadow_radius *= p;
+    q.shadow_blur_radius *= p;
+    q.shadow_opacity *= p;
+    q.shadow_vibrancy_contribution *= p;
+    q.sdr_shadow_opacity *= p;
+    q.blur_distance0 *= p;
+    q.blur_distance4 *= p;
+    let b = p * (0.2 + 0.3 * p);
+    Ok(MaterializationPose {
+        effect,
+        opacity: p,
+        scalars: q,
+        blur_opacities: [p, b, b, 2. * b, 2. * b],
+        outer_opacity: if e.glass.style == Style::Regular {
+            0.3 * p
+        } else {
+            0.
+        },
+        outer_start: -p,
+        outer_end: -0.5 * p,
+        bleed_start: p,
+        holding_white: 1. - 0.03 * p,
+        content_blur_radius: 10. * (1. - geometry),
+        foreground: [
+            -5. * (1. - p),
+            std::f64::consts::FRAC_PI_2 * (1. - p),
+            16. * (1. - p),
+            -3.3 * (1. - p),
+            1. - p,
+        ],
+    })
+}
+pub fn transition_presence(
+    e: &Effect,
+    t: f64,
+    kind: Transition,
+    appearing: bool,
+) -> Result<(Effect, f64)> {
+    if !(0. ..=1.).contains(&t) {
+        return Err(Error("invalid transition"));
+    }
+    let p = if appearing { t } else { 1. - t };
+    if kind == Transition::Identity {
+        return Ok((
+            e.clone(),
+            if t == 0. {
+                if appearing {
+                    0.
+                } else {
+                    1.
+                }
+            } else if appearing {
+                1.
+            } else {
+                0.
+            },
+        ));
+    }
+    if native_container_eligible(e)
+        && matches!(e.shape, PublicShape::Rounded(_))
+        && e.glass.style != Style::Identity
+        && !e.glass.has_tint
+        && !e.glass.interactive
+    {
+        let q = native_materialization_pose(e, p)?;
+        return Ok((q.effect, q.opacity));
+    }
+    Ok((e.clone(), p))
+}
 pub fn transition_effect(
     from: &Effect,
     to: &Effect,
@@ -1311,9 +1437,18 @@ pub fn transition_effect(
         return Err(Error("invalid transition"));
     }
     if kind == Transition::Identity {
-        return Ok((if t < 1. { from.clone() } else { to.clone() }, 1.));
+        return Ok((if t == 0. { from.clone() } else { to.clone() }, 1.));
     }
     if kind == Transition::Materialize {
+        if native_container_eligible(to)
+            && matches!(to.shape, PublicShape::Rounded(_))
+            && to.glass.style != Style::Identity
+            && !to.glass.has_tint
+            && !to.glass.interactive
+        {
+            let p = native_materialization_pose(to, t)?;
+            return Ok((p.effect, p.opacity));
+        }
         return Ok((to.clone(), t));
     }
     if from.id.is_empty() || from.id != to.id || from.namespace != to.namespace {

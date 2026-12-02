@@ -326,3 +326,21 @@ an inconsistent result. The independent native tick-command evidence
 remains the source for tick-constrained behavior. This narrows the
 previous Home/End and modifier limitations without claiming global
 keyboard routing or physical event equivalence.
+
+### Five mounted SwiftUI control sizes (25F80)
+
+Button heights 13, 20, 24, 28, 36 pt correspond to native radii 4, 5, 6,
+14, 18 pt. Measured geometry-specific refraction, shadow and bleed lengths
+are projected onto the retained normal-size ABI, not claimed captured ABI at
+other sizes. Disabled prominent buttons use the Regular optical profile and
+no prominent tint. Measured disabled label matrices are retained.
+
+Glass segmented heights 16, 20, 24, 28, 36 pt use inner radii 4, 5, 6,
+14, 18 pt and outer capsule radii h/2. Nonfirst selection has a fixed 1 pt
+leading inset on the measured widths. Selection opacity is 0.25 when disabled.
+Base and selected/pressed neutral layers now use their measured native
+vibrancy matrices in the independent CPU and WGSL renderers. Composed
+logical destination as the sampled backdrop is an explicit portable source
+selection, not native nested compositor proof. Arbitrary sizes, accent
+selection and system event timing remain bounded. All geometry and masks are
+continuous in logical coordinates.

@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({...(executablePath?{executablePath}:{channel:"chromium"}),headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async ({native,t,q})=>{
-  const {Glass,glassEffect,glassEffectUnion,GlassEffectContainer,ContinuousScene,renderContainer,renderContainerReference,prepareVectorPath,rebaseContainer,AirMipSource,renderResolvedContainerBatchFrame}=await import("/web/index.mjs");
+  const {Glass,glassEffect,glassEffectUnion,GlassEffectContainer,ContinuousScene,renderContainer,renderContainerReference,prepareVectorPath,rebaseContainer,AirMipSource,renderResolvedContainerBatchFrame,renderAirFrame,resolveMaterializationFilter}=await import("/web/index.mjs");
   const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error("No GPU");
   const info={vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter};
   if(native&&(info.isFallbackAdapter||!/apple/i.test(JSON.stringify(info))))throw Error("Not Apple GPU");
@@ -46,7 +46,16 @@ try{
   const tg=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,tintView,{...opts,backend:"gpu",tintProjection:true});
   let tintMax=0;for(let i=0;i<tc.rgba.length;i++)tintMax=Math.max(tintMax,Math.abs(tc.rgba[i]-tg.rgba[i]));
   if(tintMax>2e-4||tc.rgba.every((v,i)=>v===tb.rgba[i]))throw Error("Tint projection mismatch "+tintMax);
-  return {max,count,airMax,airChannels:ac.rgba.length,tintMax,tintChannels:tc.rgba.length,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
+  let phaseMax=0,phaseChannels=0;
+  for(const style of ["regular","clear"])for(const [p,geometry] of [[.43,.43],[.88,.48]]){
+   const s=glassEffect({rect:[20,20,100,64],radii:[18,18,18,18],shape:"rounded-rectangle",glass:Glass[style]});
+   const {pose,binding}=resolveMaterializationFilter(s,p,Uint8Array.from(t),q,geometry),v={width:8,height:6,origin:[17,38],samples:2};
+   const opts2={sourceRect:opts.sourceRect,bleed:binding.bleed,shadowOffset:binding.uniforms.shadowOffset};
+   const a=await renderAirFrame(pose.surface,airSource,binding.uniforms,v,{...opts2,backend:"cpu"}),b=await renderAirFrame(pose.surface,airSource,binding.uniforms,v,{...opts2,backend:"gpu"});
+   for(let i=0;i<a.rgba.length;i++){phaseMax=Math.max(phaseMax,Math.abs(a.rgba[i]-b.rgba[i]));phaseChannels++;}
+  }
+  if(!Number.isFinite(phaseMax)||phaseMax>2e-4)throw Error("Materialization AIR mismatch "+phaseMax);
+  return {max,count,phaseMax,phaseChannels,airMax,airChannels:ac.rgba.length,tintMax,tintChannels:tc.rgba.length,adapter:info,deepZoom:1e6,scope:"portable container composition at final subsamples; not native compositor"};
  },{native,t:[...template()],q:filterInputs(0)});
  assert.ok(result.max<.005,JSON.stringify(result));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/container-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));

@@ -363,6 +363,94 @@ pub fn resolve_container_batch(
     q.shadow_blur_radius = p.shadow_blur_radius;
     resolve(&bytes, layout, edr, q)
 }
+/// Native measured materialization geometry/optical scalars projected onto
+/// host-resolved current color and Context inputs. Zero progress has no binding.
+pub fn resolve_materialization_filter(
+    e: &crate::public::Effect,
+    progress: f64,
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    q: Inputs,
+) -> Result<(crate::public::MaterializationPose, Binding)> {
+    resolve_materialization_phases(e, progress, progress, template, layout, edr, q)
+}
+pub fn resolve_materialization_phases(
+    e: &crate::public::Effect,
+    progress: f64,
+    geometry: f64,
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    mut q: Inputs,
+) -> Result<(crate::public::MaterializationPose, Binding)> {
+    let pose = crate::public::native_materialization_phases(e, progress, geometry)?;
+    let p = pose.scalars;
+    if progress == 0. || template.len() != layout.size() {
+        return Err(Error("invalid materialization binding"));
+    }
+    let mut bytes = template.to_vec();
+    let b = &mut bytes[layout.offset()..];
+    for (off, v) in [
+        (16, p.inner_amount),
+        (20, 1. / p.inner_height),
+        (24, p.outer_amount),
+        (28, 1. / p.outer_height),
+        (32, pose.outer_start),
+        (36, pose.outer_end),
+        (48, p.bleed_amount),
+        (
+            52,
+            if p.bleed_height == 0. {
+                0.
+            } else {
+                1. / p.bleed_height
+            },
+        ),
+        (56, p.shadow_amount),
+        (60, 1. / p.shadow_height),
+    ] {
+        put(b, off, v)?;
+    }
+    let a = pose.blur_opacities[1];
+    for (i, v) in [
+        progress,
+        progress - a,
+        0.,
+        -a,
+        p.blur_distance0,
+        -progress,
+        0.,
+        0.,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        put_half(b, 160 + 2 * i, v)?;
+    }
+    for (off, v) in [
+        (176, pose.bleed_start),
+        (178, 0.),
+        (182, pose.opacity),
+        (188, 0.),
+        (192, pose.outer_opacity),
+        (196, pose.outer_start),
+        (198, pose.outer_end),
+        (202, 0.),
+        (204, pose.holding_white),
+        (208, 1.),
+    ] {
+        put_half(b, off, v)?;
+    }
+    q.blur_radius = p.blur_radius;
+    q.bleed_opacity = p.bleed_opacity;
+    q.bleed_blur_radius = p.bleed_blur_radius;
+    q.shadow_opacity = p.shadow_opacity;
+    q.shadow_blur_radius = p.shadow_blur_radius;
+    q.holding_tone_enabled = true;
+    q.bleed_darken = e.glass().scheme == crate::public::Scheme::Light;
+    Ok((pose, resolve(&bytes, layout, edr, q)?))
+}
 impl Binding {
     pub fn render_container_batch_with_tint(
         &self,

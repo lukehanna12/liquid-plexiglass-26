@@ -75,6 +75,24 @@ fn matrix(rows: [[f64; 4]; 3], rgb: [f64; 3], scale: f64) -> [f64; 3] {
 // The measured active-window and clock-text terminal ramps are limiting steps.
 // Exact equality uses the portable left-side convention.
 fn window_blur_step(u: &Uniforms) -> bool {
+    let p = u.face_opacity;
+    let [a, b, c, d] = u.blur_weights;
+    let [x, y, z, w] = u.blur_distances;
+    let k = p * (0.2 + 0.3 * p);
+    if p > 0.
+        && a == p
+        && x < y
+        && y == -p
+        && z == 0.
+        && w == 0.
+        && c == 0.
+        && b > 0.
+        && d < 0.
+        && (b - (p - k)).abs() <= 0.002 * p
+        && (d + k).abs() <= 0.002 * p
+    {
+        return true;
+    }
     u.blur_distances[1..] == [-1., 0., 0.]
         && ((u.blur_distances[0] < -1. && u.blur_weights == [1., 0.5, 0., -0.5])
             || (u.blur_distances[0] == -24. && u.blur_weights == [0.5, -0.5, 0.5, -0.5]))

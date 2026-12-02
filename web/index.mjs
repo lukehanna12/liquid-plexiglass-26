@@ -451,10 +451,33 @@ export class GlassEffectContainer {
 }
 export function glassEffectID(surface,id,namespace=surface.namespace){return glassEffect({...surface,id,namespace,radii:surface.radii});}
 export function glassEffectUnion(surface,union,namespace=surface.namespace){return glassEffect({...surface,union,unionNamespace:namespace,radii:surface.radii});}
+// Mounted native insertion/removal: progress is the host animation value,
+// not wall time. Restrict the geometry law to the measured rounded rects.
+export function nativeMaterializationPose(surface,progress,geometryProgress=progress){
+ if(!unit(progress)||!unit(geometryProgress)||!nativeContainerEligible(surface)||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||surface.shape!=="rounded-rectangle")throw RangeError("Unqualified materialization geometry");
+ const [x,y,w,h]=surface.rect,dx=(1-geometryProgress)*Math.min(8,.1*w),dy=(1-geometryProgress)*Math.min(8,.1*h);
+ const expanded=geometryProgress===1?surface:glassEffect({...surface,rect:[x-dx,y-dy,w+2*dx,h+2*dy],radii:surface.geometry.radii});
+ const d=shortDimension(expanded),q=nativeContainerFilterScalars(surface.glass.style,d,d,surface.glass.scheme);
+ const b=progress*(.2+.3*progress);
+ const scalars=Object.fromEntries(Object.entries(q).map(([k,v])=>[k,k==="minDimension"||k==="maxDimension"?v:v*progress]));
+ return freezeData({surface:expanded,opacity:progress,contentBlurRadius:10*(1-geometryProgress),foreground:{aberrationAmount:-5*(1-progress),aberrationAngle:Math.PI/2*(1-progress),refractionHeight:16*(1-progress),refractionOffset:-3.3*(1-progress),edgeOpacityEnd:1-progress},scalars:{...scalars,faceOpacity:progress,outerOpacity:surface.glass.style==="regular"?.3*progress:0,outerStart:-progress,outerEnd:-.5*progress,bleedStart:progress,holdingWhite:1-.03*progress,blurOpacities:[progress,b,b,2*b,2*b],blurDistances:[scalars.blurDistance0,-progress,0,0,scalars.blurDistance4]}});
+}
+// Presence is distinct from a stable layout animation. Matched geometry
+// without a counterpart uses materialization; identity commits immediately.
+export function glassEffectPresence(surface,t,{appearing=true,style="matchedGeometry"}={}){
+ if(!unit(t)||typeof appearing!=="boolean"||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid presence transition");
+ const p=appearing?t:1-t;
+ if(style==="identity")return {surface,opacity:t===0?Number(!appearing):Number(appearing)};
+ if(nativeContainerEligible(surface)&&surface.shape==="rounded-rectangle"&&surface.glass.style!=="identity"&&!surface.glass.hasTint&&!surface.glass.isInteractive){const q=nativeMaterializationPose(surface,p);return {surface:q.surface,opacity:q.opacity};}
+ return {surface,opacity:p};
+}
 export function glassEffectTransition(from,to,t,style="matchedGeometry"){
  if(!unit(t)||!["matchedGeometry","materialize","identity"].includes(style))throw RangeError("Invalid transition");
- if(style==="identity")return {surface:t<1?from:to,opacity:1};
- if(style==="materialize")return {surface:to,opacity:t};
+ if(style==="identity")return {surface:t===0?from:to,opacity:1};
+ if(style==="materialize"){
+  if(nativeContainerEligible(to)&&to.shape==="rounded-rectangle"&&to.glass.style!=="identity"&&!to.glass.hasTint&&!to.glass.isInteractive){const p=nativeMaterializationPose(to,t);return {surface:p.surface,opacity:p.opacity};}
+  return {surface:to,opacity:t};
+ }
  if(from.id===null||from.id!==to.id||from.namespace!==to.namespace)throw Error("Matched geometry requires matching identity");
  if(t===0)return {surface:from,opacity:1};
  if(t===1)return {surface:to,opacity:1};
@@ -547,6 +570,18 @@ export function resolveContainerBatchFilter(group,template,inputs){
  for(const [i,v] of [1,.5,0,-.5,p.blurDistance0,-1,0,0].entries())d.setUint16(160+2*i,binary16Bits(Math.fround(v)),true);
  for(const [i,v] of [[176,1],[178,0],[182,1],[188,0],[192,group[0].glass.style==="regular"?.3:0],[196,-1],[198,-.5],[202,0],[204,.97],[208,1]])d.setUint16(i,binary16Bits(Math.fround(v)),true);
  return resolveNativeFilter(bytes,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:true,bleedDarken:group[0].glass.style==="clear"||group[0].glass.scheme==="light"});
+}
+export function resolveMaterializationFilter(surface,progress,template,inputs,geometryProgress=progress){
+ const pose=nativeMaterializationPose(surface,progress,geometryProgress),p=pose.scalars;
+ if(progress===0)throw RangeError("Zero-opacity materialization has no optical binding");
+ const bytes=Uint8Array.from(template),size={base224:224,sdf264:264,sdf272:272}[inputs?.layout];
+ if(!(template instanceof Uint8Array)||!size||bytes.length!==size)throw RangeError("Invalid materialization template");
+ const d=new DataView(bytes.buffer,inputs.layout==="base224"?0:48);
+ for(const [off,v] of [[16,p.innerAmount],[20,1/p.innerHeight],[24,p.outerAmount],[28,1/p.outerHeight],[32,p.outerStart],[36,p.outerEnd],[48,p.bleedAmount],[52,p.bleedHeight===0?0:1/p.bleedHeight],[56,p.shadowAmount],[60,1/p.shadowHeight]]){if(!Number.isFinite(Math.fround(v)))throw RangeError("Materialization f32 exhausted");d.setFloat32(off,v,true);}
+ const b=p.blurOpacities[1];
+ for(const [i,v] of [progress,progress-b,0,-b,p.blurDistance0,-progress,0,0].entries())d.setUint16(160+2*i,binary16Bits(Math.fround(v)),true);
+ for(const [i,v] of [[176,p.bleedStart],[178,0],[182,p.faceOpacity],[188,0],[192,p.outerOpacity],[196,p.outerStart],[198,p.outerEnd],[202,0],[204,p.holdingWhite],[208,1]])d.setUint16(i,binary16Bits(Math.fround(v)),true);
+ return {pose,binding:resolveNativeFilter(bytes,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:true,bleedDarken:surface.glass.scheme==="light"})};
 }
 export async function renderResolvedContainerBatchFrame(group,spacing,source,template,inputs,viewport,options){
  if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
@@ -699,4 +734,4 @@ export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mj
 export {nativeShellMaterial,nativeShellBinding,nativeShellCapturedBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "./shell-native-material.mjs";
 export {inactiveWindowProfile,inactiveWindowUniforms,windowActivationState,requestWindowActivation,commitWindowActivation,windowAppearanceWeight,windowGlassForeground,renderInactiveWindowFrame,renderWindowGlassFrame,nativeWindowCapturedBinding,windowGlassForegroundQuery,windowGlassForegroundLayer} from "./window-appearance.mjs";
 
-export {CONTROL_EVIDENCE,nativeControlTiming,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlOptics,nativeControlMatrix,nativeControlForegroundQuery,renderNativeControlFrame} from "./native-controls.mjs";
+export {CONTROL_EVIDENCE,nativeControlTiming,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlOptics,nativeControlMatrix,nativeControlForegroundQuery,renderNativeControlFrame,nativeButtonRadius,glassSegmentLayerMatrix} from "./native-controls.mjs";

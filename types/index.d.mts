@@ -81,6 +81,9 @@ export function glassEffectID(surface: Surface,id: Key|null,namespace?: Key): Su
 export function glassEffectUnion(surface: Surface,union: Key|null,namespace?: Key): Surface;
 export type Transition = "matchedGeometry"|"materialize"|"identity";
 export const GlassEffectTransition: Readonly<Record<Transition,Transition>>;
+export function glassEffectPresence(surface:Surface,t:number,options?:{appearing?:boolean;style?:"matchedGeometry"|"materialize"|"identity"}):{surface:Surface;opacity:number};
+export function nativeMaterializationPose(surface:Surface,progress:number,geometryProgress?:number):Readonly<{surface:Surface;opacity:number;contentBlurRadius:number;foreground:Readonly<{aberrationAmount:number;aberrationAngle:number;refractionHeight:number;refractionOffset:number;edgeOpacityEnd:number}>;scalars:ContainerFilterScalars&Readonly<{faceOpacity:number;outerOpacity:number;outerStart:number;outerEnd:number;bleedStart:number;holdingWhite:number;blurOpacities:readonly number[];blurDistances:readonly number[]}>}>;
+export function resolveMaterializationFilter(surface:Surface,progress:number,template:Uint8Array,inputs:ResolvedFilterInputs,geometryProgress?:number):{pose:ReturnType<typeof nativeMaterializationPose>;binding:ReturnType<typeof resolveNativeFilter>};
 export function glassEffectTransition(from: Surface,to: Surface,t: number,style?: Transition): {surface: Surface; opacity: number};
 export function glassButtonStyle(prominent?: boolean|Glass,tint?: Vec4|null): Glass;
 export function glassProminentButtonStyle(tint?: Vec4|null): Glass;
@@ -329,6 +332,8 @@ export function nativeControlTiming(kind:NativeControlMotion,elapsed:number):num
 export function nativeControlState(kind:NativeControlKind,options?:NativeControlOptions):NativeControlState;
 export function nativeControlPose(state:NativeControlState,time?:number):NativeControlPose;
 export function advanceNativeControl(state:NativeControlState,event:NativeControlEvent,time:number,options?:NativeControlInput):NativeControlState;
+export function nativeButtonRadius(height:number):number;
+export function glassSegmentLayerMatrix(scheme:Scheme,role:string):NativeControlMatrix|null;
 export function nativeControlLayout(state:NativeControlState,options:{rect:Rect;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number}):NativeControlLayout;
 export function nativeControlHitTest(layout:NativeControlLayout,point:Vec2):Readonly<{inside:boolean;index:number|null;thumb:boolean;position:number|null;travel:number|null}>;
 export function nativeControlOptics(profile:NativeControlStyle|"menu"|"slider-thumb"|"control-wrapper"|"toolbar-wrapper",scheme:Scheme,options:{sourceRect:Rect;pressed?:boolean;edr?:number;face?:{white:number;black:number;saturation:number;fill:Vec4}|null;selectedSurfaceScale?:number|null;captured?:boolean;size?:Vec2|null}):NativeControlBinding;
