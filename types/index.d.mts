@@ -131,6 +131,7 @@ export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
   addView(view:GlassView):this;
 }
 export interface UnionOptions extends BackendOptions {spacing?:number;state?:Interaction}
+export function nativeSDFUnionPair(a:{distance:number;opticalNormal:Vec2},b:{distance:number;opticalNormal:Vec2},spacing:number):{distance:number;opticalNormal:Vec2};
 export function unionField(group:readonly Surface[],x:number,y:number,spacing?:number,tolerance?:number): {distance:number;opticalNormal:Vec2};
 export function sampleUnion(group:readonly Surface[],scene:ContinuousScene,x:number,y:number,options?:Omit<UnionOptions,"backend">):RGBA;
 export function renderUnion(group:readonly Surface[],scene:ContinuousScene,viewport:Viewport,options?:UnionOptions):Promise<Float32Array>;

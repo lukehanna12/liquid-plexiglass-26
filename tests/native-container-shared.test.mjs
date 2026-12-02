@@ -49,7 +49,7 @@ test("resolved AIR union binds measured geometry operands and preserves single s
  const view={width:16,height:8,origin:[17,7],samples:2},opt={sourceRect:[-8,-8,128,128],backend:"cpu"};
  const frame=await renderResolvedContainerBatchFrame(g,c.spacing,source,t,q,view,opt);
  const explicit=await renderAirUnionFrame(g,c.spacing,source,b.uniforms,view,{...opt,bleed:b.bleed,shadowOffset:b.uniforms.shadowOffset});
- assert.deepEqual(frame.rgba,explicit.rgba);assert.deepEqual(Buffer.from(frame.rgba.buffer),readFileSync(new URL("portable-frame.bin",dir)));assert.ok(frame.rgba.some(v=>v>0));
+ assert.deepEqual(frame.rgba,explicit.rgba);assert.deepEqual(Buffer.from(frame.rgba.buffer),readFileSync(new URL("../native-container-union/portable-frame.bin",dir)));assert.ok(frame.rgba.some(v=>v>0));
  const a=await renderAirFrame(g[0],source,b.uniforms,view,{...opt,bleed:b.bleed}),single=await renderAirUnionFrame([g[0]],16,source,b.uniforms,view,{...opt,bleed:b.bleed});assert.deepEqual(a.rgba,single.rgba);
  await assert.rejects(renderResolvedContainerBatchFrame(g,16,source,t,{...q,sourceDimensions:[128,64]},view,opt),/dimensions mismatch/);
 });

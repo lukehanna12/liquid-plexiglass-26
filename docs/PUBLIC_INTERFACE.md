@@ -130,9 +130,9 @@ word; the remaining raw operands are not a claim of a fully native compositor.
 
 The static qualification excludes tinted, interactive, custom-path and
 explicit material-override cases from native batching; they retain the
-legacy rendering plan. Continuous smooth-min blending between independent
-elements remains an approximation; exact native SDF merger and animated
-topology/compositor behavior are not established. No output-resolution
+legacy rendering plan in this original static qualification. Later evidence below
+recovers the angular SDF merger; native scene-order/scale and animated
+topology/compositor behavior remain open. No output-resolution
 dependent geometry or intermediate raster is introduced.
 
 Evidence: `evidence/qualification/native-container/`, seven compressed raw
@@ -183,8 +183,8 @@ to every member. Independent Rust and JS replay the same generated 272-byte
 projected binding and 512-channel portable frame; those fixtures are not
 native framebuffer measurements.
 
-The exact native ordinary smooth merger and animated topology/appearance
-producer are still unresolved, and the separate native tint gradient and
+The native angular merger is recovered in the subsequent section; animated
+topology/appearance and exact host scale producers remain unresolved, and the separate native tint gradient and
 interactive highlight compositor is not reproduced by this backdrop-only
 route. Default presentation still uses the portable appearance projection.
 The original static corpus remains unchanged; new raw evidence and probe
@@ -235,7 +235,39 @@ The 25F80 QuartzCore AIR extraction also identifies the native
 hashes and a reproducible local extractor are retained. These stages
 consume intermediate textures; their presence does not identify the
 upstream smoothness-to-boundary selection, and copying them into the
-portable geometry would violate resolution independence. Ordinary
-smooth-min remains explicitly approximate. Animated topology,
+portable geometry would violate resolution independence. The separate analytic SDF union operation is recovered below. Animated topology,
 native highlight composition and unrestricted hue/color adaptation
 are not qualified.
+
+### Native angular SDF union
+
+The directly executed QuartzCore software blend on 25F80 takes a
+normal-dependent width, k = spacing * clamp((1 - dot(nA,nB))/2, 0, 1),
+and h = clamp(0.5 + 0.5*(dA-dB)/k, 0, 1).
+The resulting distance is mix(dA,dB,h) - k*h*(1-h);
+the resulting normal is mix(nA,nB,h), **without normalization**.
+Three extracted native fixed-fragment AIR variants independently confirm
+this real-arithmetic equation, with different finite transport precision.
+The textured glass-background shaders forward the raw normal to the
+optical displacement matrix, so the portable renderer no longer normalizes
+it between union pairs or at the final backdrop.
+
+The public `nativeSDFUnionPair` / Rust `native_sdf_union_pair` expose the
+continuous pair law. All existing union, container, resolved AIR and
+tint-mask routes use it. Fold order remains host order, not a claim of
+the native internal spatial grouping/order. Spacing remains a logical
+point parameter; exact unrestricted native internal scale conversion is
+not inferred. The zero-width limit uses hard minimum and first-member
+tie selection, with no undefined arithmetic. Native packed execution
+and continuous arithmetic are deliberately separate contracts.
+
+The owned direct software routine probe yielded 68,607 cases;
+67,704 defined cases match all 203,112 packed components exactly.
+The 903 zero-width zero-numerator cases remain in the corpus but are
+excluded from defined arithmetic replay. The retained corpus, source,
+offset-relative disassembly, exact local AIR extraction receipts and
+replay script are in `evidence/qualification/native-container-union/`.
+The new portable backdrop/tint frame fixtures supersede the previous
+portable merger fixtures without changing original captured evidence.
+No native framebuffer equivalence is claimed. Native animated topology,
+highlight composition, and final GPU dispatch qualification remain open.

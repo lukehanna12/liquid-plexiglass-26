@@ -1,0 +1,21 @@
+{
+  "target": "25F80 / Apple M2",
+  "nativeSymbol": "CA::OGL::SW::Blend::Mode<CA::OGL::SW::Blend::SDFUnion, false>::blend",
+  "unslidAddress": "0x18a7c16d8",
+  "observations": 68607,
+  "defined": 67704,
+  "undefined": 903,
+  "exactDefinedChannels": 203112,
+  "rawSHA256": "cd4db8198cc468d0470e7b02cf5145482fda36203d1555f6246d1836fcbd7fe2",
+  "scope": "Continuous counterpart of directly executed QuartzCore packed SW SDFUnion and three fixed-fragment AIR helpers: angle-dependent smoothing, unnormalized sequential normal mix and textured backdrop normal forwarding. Defined finite packed replay exact; zero-width tie hard-min limit. Native scene ordering and smoothing scale producer remain open.",
+  "files": {
+    "SDFUnionProbe.m": "78e7d9fe51e4ba200c7380eeb66968c2fc472807495e7f18639e2bd275a3dd5c",
+    "cases.tsv.gz": "c651c4a4210c37dd6182e090644451deeb5200060f0f504a8322c41b84b5de6e",
+    "extract-air.py": "ab117fb286e2b8c1db6b66d892221cb9b94ea00450701962cc2d9e572ca8abca",
+    "native-air.json": "669d0d6f4a6b377f61718ff795354ccacd05e5c15c61f4d5ecdb74194fb98366",
+    "native-blend-disasm.txt": "4caa02be60430722fadc1804f056178260e7c63ad4c34bfe44263abd68d70287",
+    "portable-frame.bin": "16e93848681fb4d73894a6e6f1c50e59e28e15fc8524cbcfe8bade5ef4d7a32a",
+    "portable-tint-frame.bin": "7b0d996ac8c1c05dc086f2405a1ec56683c7001e36ccf9ebdf3da8e5c5002ad0",
+    "replay.py": "7788ba0d3726930ff48118b180d1d1ec51e6895ac4b2ba9ea915db22a7166427"
+  }
+}

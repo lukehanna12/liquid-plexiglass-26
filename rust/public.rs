@@ -766,6 +766,38 @@ pub struct NamedSurface {
     pub union: Option<String>,
     pub surface: Surface,
 }
+/// Continuous counterpart of QuartzCore SW SDFUnion on the retained target.
+/// Native textured glass_background consumes the nonunit blended normal
+/// directly; do not normalize it between pairs or at the final backdrop.
+pub fn native_sdf_union_pair(a: Field, b: Field, spacing: f64) -> Result<Field> {
+    if !spacing.is_finite()
+        || spacing < 0.
+        || !a.distance.is_finite()
+        || !b.distance.is_finite()
+        || !finite(&a.normal)
+        || !finite(&b.normal)
+    {
+        return Err(Error("invalid SDF union operands"));
+    }
+    let k = spacing * sat(0.5 - 0.5 * (a.normal[0] * b.normal[0] + a.normal[1] * b.normal[1]));
+    if k == 0. {
+        return Ok(if b.distance < a.distance { b } else { a });
+    }
+    let h = sat(0.5 + 0.5 * (a.distance - b.distance) / k);
+    if h == 0. {
+        return Ok(a);
+    }
+    if h == 1. {
+        return Ok(b);
+    }
+    Ok(Field {
+        distance: a.distance + (b.distance - a.distance) * h - k * h * (1. - h),
+        normal: [
+            a.normal[0] + (b.normal[0] - a.normal[0]) * h,
+            a.normal[1] + (b.normal[1] - a.normal[1]) * h,
+        ],
+    })
+}
 pub fn union_field(surfaces: &[Surface], p: Vec2, spacing: f64) -> Result<Field> {
     if surfaces.is_empty() || !spacing.is_finite() || spacing < 0. {
         return Err(Error("invalid union"));
@@ -776,27 +808,7 @@ pub fn union_field(surfaces: &[Surface], p: Vec2, spacing: f64) -> Result<Field>
     };
     let mut a = field(&surfaces[0])?;
     for s in &surfaces[1..] {
-        let b = field(s)?;
-        if spacing == 0. {
-            if b.distance < a.distance {
-                a = b
-            }
-            continue;
-        }
-        let h = sat(0.5 + 0.5 * (b.distance - a.distance) / spacing);
-        let n = [
-            mix(b.normal[0], a.normal[0], h),
-            mix(b.normal[1], a.normal[1], h),
-        ];
-        let l = len(n);
-        a = Field {
-            distance: mix(b.distance, a.distance, h) - spacing * h * (1. - h),
-            normal: if l > 0. {
-                [n[0] / l, n[1] / l]
-            } else {
-                [0.; 2]
-            },
-        }
+        a = native_sdf_union_pair(a, field(s)?, spacing)?;
     }
     Ok(a)
 }
@@ -1686,27 +1698,7 @@ fn resolved_union_field<E: std::borrow::Borrow<Effect>>(
     };
     let mut a = field(0)?;
     for i in 1..effects.len() {
-        let b = field(i)?;
-        if spacing == 0. {
-            if b.distance < a.distance {
-                a = b;
-            }
-            continue;
-        }
-        let h = sat(0.5 + 0.5 * (b.distance - a.distance) / spacing);
-        let n = [
-            mix(b.normal[0], a.normal[0], h),
-            mix(b.normal[1], a.normal[1], h),
-        ];
-        let l = len(n);
-        a = Field {
-            distance: mix(b.distance, a.distance, h) - spacing * h * (1. - h),
-            normal: if l > 0. {
-                [n[0] / l, n[1] / l]
-            } else {
-                [0.; 2]
-            },
-        };
+        a = native_sdf_union_pair(a, field(i)?, spacing)?;
     }
     Ok(a)
 }

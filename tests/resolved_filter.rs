@@ -220,7 +220,7 @@ fn resolved_container_batch_binding_and_render() {
         .render_container_batch(g, 16., &source, &view, [-8., -8., 128., 128.])
         .unwrap();
     let reference =
-        include_bytes!("../evidence/qualification/native-container-shared/portable-frame.bin");
+        include_bytes!("../evidence/qualification/native-container-union/portable-frame.bin");
     for (a, bb) in frame.iter().flatten().zip(reference.chunks_exact(4)) {
         let v = f32::from_le_bytes(bb.try_into().unwrap()) as f64;
         assert!((a - v).abs() < 2e-6, "{a} != {v}");
@@ -276,9 +276,8 @@ fn projected_container_tint_frame_matches_js_fixture() {
         .render_container_batch(g, 16., &source, &view, [-8., -8., 128., 128.])
         .unwrap();
     assert_ne!(frame, base);
-    let reference = include_bytes!(
-        "../evidence/qualification/native-container-appearance/portable-tint-frame.bin"
-    );
+    let reference =
+        include_bytes!("../evidence/qualification/native-container-union/portable-tint-frame.bin");
     assert_eq!(reference.len(), frame.len() * 16);
     for (a, bb) in frame.iter().flatten().zip(reference.chunks_exact(4)) {
         let v = f32::from_le_bytes(bb.try_into().unwrap()) as f64;

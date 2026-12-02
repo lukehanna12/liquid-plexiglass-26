@@ -474,12 +474,25 @@ export function stepInteraction(value,velocity,target,dt,rate=26){if(![value,vel
 
 export {createCanvasRenderer} from "./canvas.mjs";
 
-// Smooth minimum is a portable container behavior, NOT an identified native merger.
-// At spacing=0 this is the pointwise union field (not exact Euclidean distance in overlap).
+// Real-arithmetic counterpart of QuartzCore SW SDFUnion on 25F80.
+// The native packed blend computes k = spacing * saturate((1-dot(nA,nB))/2).
+// Keep the unnormalized blended normal through the fold, as the native
+// pair operator does. Native textured glass_background consumes it directly.
+export function nativeSDFUnionPair(a,b,spacing){
+ if(![a?.distance,b?.distance,spacing,...(a?.opticalNormal??[]),...(b?.opticalNormal??[])].every(Number.isFinite)||spacing<0||a?.opticalNormal?.length!==2||b?.opticalNormal?.length!==2)throw RangeError("Invalid SDF union operands");
+ const na=a.opticalNormal,nb=b.opticalNormal;
+ const k=spacing*Math.max(0,Math.min(1,.5-.5*(na[0]*nb[0]+na[1]*nb[1])));
+ if(k===0)return b.distance<a.distance?b:a;
+ const h=Math.max(0,Math.min(1,.5+.5*(a.distance-b.distance)/k));
+ if(h===0)return a;if(h===1)return b;
+ return {distance:a.distance+(b.distance-a.distance)*h-k*h*(1-h),opticalNormal:na.map((v,i)=>v+(nb[i]-v)*h)};
+}
 export function unionField(group,x,y,spacing=0,tolerance){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid union");
- let g=field(group[0],x,y,{tolerance}),a={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};
- for(const s of group.slice(1)){g=field(s,x,y,{tolerance});const b={distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};if(!spacing){if(b.distance<a.distance)a=b;continue;}const h=Math.max(0,Math.min(1,.5+.5*(b.distance-a.distance)/spacing));const n=[b.opticalNormal[0]*(1-h)+a.opticalNormal[0]*h,b.opticalNormal[1]*(1-h)+a.opticalNormal[1]*h];const l=Math.hypot(...n);a={distance:b.distance*(1-h)+a.distance*h-spacing*h*(1-h),opticalNormal:l?n.map(v=>v/l):[0,0]};}return a;
+ const get=s=>{const g=field(s,x,y,{tolerance});return {distance:g.distance,opticalNormal:g.opticalNormal??g.gradient??[0,0]};};
+ let a=get(group[0]);
+ for(let i=1;i<group.length;i++)a=nativeSDFUnionPair(a,get(group[i]),spacing);
+ return a;
 }
 function groupQuery(group,x,y,spacing,state,computed,nativeBatch=false){
  if(!Array.isArray(group)||!group.length||group.some(s=>!sameMaterial(s,group[0])||s.glass.style==="identity"))throw Error("Union requires nonidentity matching materials");

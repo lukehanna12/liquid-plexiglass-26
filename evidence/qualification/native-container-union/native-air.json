@@ -1,0 +1,37 @@
+{
+  "build": "25F80",
+  "librarySHA256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a",
+  "modules": {
+    "fixed_frag_lph_cpf": {
+      "airSHA256": "6b7faca3db50fcdaca0726ade4fda57871d57c25706145fa96b37e402bf66d5a",
+      "bytes": 113584,
+      "helperSHA256": "914cc8ad08b9eaf3774b428fbd37e8e58bc217c3455cc47f3af2f1991d992dcf"
+    },
+    "fixed_frag_lph_cph": {
+      "airSHA256": "6f328ee8283bb47a8fbcbd781813f25d96b40fb33df04ef7eba1fa29067f4dd5",
+      "bytes": 113920,
+      "helperSHA256": "eeb6b1ffef89c7ae5b4b083843c75c4a55aa5f5b04698995ea1621bd959d5c57"
+    },
+    "fixed_frag_lpf_cpf": {
+      "airSHA256": "c77984f2896c6fa779f7277e5ba178ae6d1757eb97f5b632218a05dcf0c4e437",
+      "bytes": 111040,
+      "helperSHA256": "a22d0ddde2f042ed86dc9c4fd43964708f9c537d294f28fbe0c299e7b1dab63c"
+    },
+    "glass_background_lph": {
+      "airSHA256": "e680e1d5f27320caa21937cd8aab57c970131afff73cc6683c199e9adb1b90a9",
+      "bytes": 14240,
+      "helperSHA256": "ce30a445aa39bbdcd8a97bec7d0d1bce311b7c11b820e2c0a44c0ce4acea0db0"
+    },
+    "glass_background_no_bleed_lph": {
+      "airSHA256": "5e4b648b9d8ebc29991e8886f6afc4b6d29efea1d4905a5285500025b47f8258",
+      "bytes": 13440,
+      "helperSHA256": "af4f3a2a87ba10254304ababf17775d6392d3ec232f91b5ef045e6ca6dc04d93"
+    },
+    "glass_foreground_lph": {
+      "airSHA256": "cb99a8591410af8ffca7dc3d550f02313188aaaca291afcde3a4ee828e5586cc",
+      "bytes": 7872,
+      "helperSHA256": "3debf16baf72b093ad1b76402aa262ff668a4a129868a041ff065da57b1a69c0"
+    }
+  },
+  "scope": "Three specialized GPU fixed-fragment variants confirm angular smoothing and linear normal interpolation; textured glass backdrop forwards raw normal lanes and distance to optical base without normalization. Not a live GPU execution or proof of complete renderer dispatch."
+}

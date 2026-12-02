@@ -68,7 +68,7 @@ test("resolved shared backdrop uses measured tint masks with continuous projecte
  const source=AirMipSource.fromHalfWords([{width:64,height:64,words:Array.from({length:4096},()=>[0x3400,0x3800,0x3a00,0x3c00]).flat()}]),q=filterInputs(0),t=template(),view={width:24,height:8,origin:[10,8],samples:2},opt={sourceRect:[-8,-8,128,128],backend:"cpu"};
  const base=await renderResolvedContainerBatchFrame(g,16,source,t,q,view,opt);
  const tinted=await renderResolvedContainerBatchFrame(g,16,source,t,q,view,{...opt,tintProjection:true});
- assert.notDeepEqual(base.rgba,tinted.rgba);assert.deepEqual(Buffer.from(tinted.rgba.buffer),readFileSync(new URL("portable-tint-frame.bin",dir)));
+ assert.notDeepEqual(base.rgba,tinted.rgba);assert.deepEqual(Buffer.from(tinted.rgba.buffer),readFileSync(new URL("../native-container-union/portable-tint-frame.bin",dir)));
  for(let i=3;i<base.rgba.length;i+=4)assert.equal(base.rgba[i],tinted.rgba[i]);
  assert.deepEqual(tinted.rgba.slice(0,4),base.rgba.slice(0,4));
  const unknown=[g[0],glassEffect({...g[1],glass:Glass.regular.tint([0,1,0,1])})];
