@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "target": "macOS 26.5.1 / 25F80 / Apple M2",
+  "files": {
+    "ClockAppearanceProbe.m": {
+      "sha256": "47b1c2bbd9681e0d166ef832aa017732dd84e36681f3035c5e4a5aeebb4f7ec5",
+      "bytes": 10796
+    },
+    "ClockScaleProbe.m": {
+      "sha256": "4995b16ba300d956a0f226cde530ca421e114f0106fd2315ad632b82cfc089fc",
+      "bytes": 10566
+    },
+    "OpticalInterpolationProbe.m": {
+      "sha256": "8a23e07175139cd0df0994ec045bcd9b5e83b02e74e77d7b4b0ec48685d06075",
+      "bytes": 4375
+    },
+    "dark.json": {
+      "sha256": "18cf75eb314c87d230347046ab10f3f94685af095e7a9e666ac4bfaabaf04b93",
+      "bytes": 55684
+    },
+    "font-axis-probe.py": {
+      "sha256": "c745b379c98fda98445dfcb54472cd2fbbefd6a2f85825f1c44bd4f4d9b86f34",
+      "bytes": 2972
+    },
+    "font-axis.json": {
+      "sha256": "54cd3110432f579675f65388c5ab3b0f36f9b917874a9c7d0badd8abf5c8706a",
+      "bytes": 2156
+    },
+    "host-scale.json": {
+      "sha256": "12e21a6890ecb4ad91e7ddf9a087ce3991b9eb874c2714ba501e7a010555d257",
+      "bytes": 2935
+    },
+    "interpolation.json": {
+      "sha256": "3aa96e303384b4039dc4d7fcf34d9a1b1c2ca10f52635df856f6548baa984bd6",
+      "bytes": 21653
+    },
+    "light.json": {
+      "sha256": "90edd12076c9732c981c828d3c8ce949cc28f7c7c2726a211ebea96c0ab8f1be",
+      "bytes": 55520
+    },
+    "receipt.json": {
+      "sha256": "3d0cee15613fda3e2c750c5d3999947f0662488d0d8e572f70410d0ada599e2d",
+      "bytes": 68443
+    },
+    "repeat.json": {
+      "sha256": "41c00e89b6c6b4c82d23890f9b6bdaa4a42d8c48301ba5cd1a82d4879b591ad0",
+      "bytes": 68434
+    },
+    "scalars.txt": {
+      "sha256": "1b9d0ea23001af8fe133739db4dbe1311a7361e91c10ba8b003ad5d2409d7395",
+      "bytes": 10465
+    },
+    "webgpu-apple.json": {
+      "sha256": "97bf1be2936fc5483457796dd084f424d65631591a056f3abd278e27c59b5a24",
+      "bytes": 318
+    }
+  },
+  "scope": "Owned clock layer graph, native font metadata, aggregate control errors and explicit host paths; no font bytes, private shader dispatch or full output equivalence."
+}

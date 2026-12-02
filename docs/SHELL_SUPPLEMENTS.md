@@ -27,6 +27,8 @@ Official behavior references:
 
 ## Pure clock text
 
+See [Native clock scale](NATIVE_CLOCK_SCALE.md) for the expanded small-size geometry and optical graph qualification, strict current-size plan, and optional bounded two-master path. The original seven-control qualification below is preserved as historical evidence.
+
 Use the included host tool on the target Mac:
 
 ```sh

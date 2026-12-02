@@ -85,3 +85,529 @@ pub fn clock_font_paths(run: &ClockRun, origin: Vec2) -> Result<Vec<Contours>> {
         })
         .collect()
 }
+
+/// Native 25F80 fvar/avar optical axis metadata. The host supplies the resolved
+/// optical size rather than assuming CoreText's fractional size rounding.
+pub fn clock_optical_master_weight(optical_size: f64) -> Result<f64> {
+    if !(17. ..=96.).contains(&optical_size) {
+        return Err(Error("invalid resolved clock optical size"));
+    }
+    let x = (optical_size - 28.) / if optical_size < 28. { 11. } else { 68. } * 16384.;
+    let map = [
+        (-16384., -16384.),
+        (-13405., -14895.),
+        (-5958., -2979.),
+        (0., 0.),
+        (16384., 16384.),
+    ];
+    for pair in map.windows(2) {
+        let (a, b) = pair[0];
+        let (c, d) = pair[1];
+        if x <= c {
+            return Ok((-(b + (x - a) / (c - a) * (d - b)) / 16384_f64).max(0.));
+        }
+    }
+    Ok(0.)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClockGlassVariant {
+    Settled,
+    Alternate,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct ClockGlassProfile {
+    pub variant: ClockGlassVariant,
+    /// Exact graph numeric inputs. Boolean graph values are 0/1; contentsScale
+    /// describes the observed Retina producer, not a portable rendering scale.
+    pub scalars: &'static [(&'static str, f64)],
+    pub matrices: [[f32; 20]; 2],
+    pub gradient_interpolations: [&'static str; 2],
+    pub element_mode: &'static str,
+    pub element_operation: &'static str,
+    pub source_sublayer_name: &'static str,
+    pub gradient_backdrop_aware: bool,
+    pub highlight_backdrop_aware: Option<bool>,
+    pub gradient_clamp: Option<f64>,
+    pub highlight_clamp: f64,
+    pub preserve_hue: Option<bool>,
+}
+const CLOCK_SCALARS_0: &[(&str, f64)] = &[
+    ("background.inputBleedAmount", 64.0),
+    ("background.inputBleedBlurRadius", 40.0),
+    ("background.inputBleedColorMatrixBlack", 0.0),
+    ("background.inputBleedColorMatrixFillColor.0", 1.0),
+    ("background.inputBleedColorMatrixFillColor.1", 1.0),
+    ("background.inputBleedColorMatrixFillColor.2", 1.0),
+    ("background.inputBleedColorMatrixFillColor.3", 0.0),
+    ("background.inputBleedColorMatrixSaturation", 1.0),
+    ("background.inputBleedColorMatrixWhite", 1.0),
+    ("background.inputBleedDarkenBlend", 0.0),
+    ("background.inputBleedDistance0", 1.0),
+    ("background.inputBleedDistance1", 0.0),
+    ("background.inputBleedHeight", 8.0),
+    ("background.inputBleedOpacity", 1.0),
+    ("background.inputBlurDistance0", -24.0),
+    ("background.inputBlurDistance1", -1.0),
+    ("background.inputBlurDistance2", 0.0),
+    ("background.inputBlurDistance3", 0.0),
+    ("background.inputBlurDistance4", 0.0),
+    ("background.inputBlurOpacity0", 0.5),
+    ("background.inputBlurOpacity1", 1.0),
+    ("background.inputBlurOpacity2", 0.5),
+    ("background.inputBlurOpacity3", 1.0),
+    ("background.inputBlurOpacity4", 1.0),
+    ("background.inputBlurRadius", 3.0),
+    ("background.inputClamp", 1.0),
+    ("background.inputClampPreserveHue", 0.0),
+    ("background.inputFaceColorMatrixBlack", 0.5),
+    ("background.inputFaceColorMatrixSaturation", 1.0),
+    ("background.inputFaceColorMatrixWhite", 1.0),
+    ("background.inputFaceOpacity", 0.0),
+    ("background.inputInnerRefractionAmount", -60.0),
+    ("background.inputInnerRefractionHeight", 6.0),
+    ("background.inputMaxHeadroom", 1.2000000476837158),
+    ("background.inputOuterRefractionAmount", 0.0),
+    ("background.inputOuterRefractionHeight", 0.0),
+    ("background.inputRefractionDistance0", -1.0),
+    ("background.inputRefractionDistance1", 10.0),
+    ("background.inputRefractionOpacity", 0.0),
+    ("background.inputSDRGradientDistance0", -1.0),
+    ("background.inputSDRGradientDistance1", -0.5),
+    ("background.inputSDRHoldingToneEnabled", 1.0),
+    ("background.inputSDRHoldingToneWhite", 0.9700000286102295),
+    ("background.inputSDRShadowOpacity", 0.07999999821186066),
+    ("background.inputShadowAmount", 0.0),
+    ("background.inputShadowBlurRadius", 0.0),
+    ("background.inputShadowColorMatrixBlack", 0.0),
+    ("background.inputShadowColorMatrixSaturation", 1.0),
+    ("background.inputShadowColorMatrixWhite", 1.0),
+    ("background.inputShadowDistanceOffset", 0.0),
+    ("background.inputShadowHeight", 0.0),
+    ("background.inputShadowOpacity", 0.0),
+    ("background.inputShadowRadius", 0.0),
+    ("background.inputShadowVibrancyContribution", 0.0),
+    ("capture.marginWidth", 64.0),
+    ("capture.scale", 0.25),
+    ("output.maximum", 1.0),
+    ("output.minimum", -10000.0),
+    ("element.contentsOneValueDistance", -24.0),
+    ("element.contentsScale", 2.0),
+    ("element.contentsZeroValueDistance", 1.0),
+    ("gradient.colors.0.0", 1.0),
+    ("gradient.colors.0.1", 1.0),
+    ("gradient.colors.0.2", 1.0),
+    ("gradient.colors.0.3", 1.0),
+    ("gradient.colors.1.0", 1.0),
+    ("gradient.colors.1.1", 1.0),
+    ("gradient.colors.1.2", 1.0),
+    ("gradient.colors.1.3", 1.0),
+    ("gradient.colors.2.0", 1.0),
+    ("gradient.colors.2.1", 1.0),
+    ("gradient.colors.2.2", 1.0),
+    ("gradient.colors.2.3", 0.0),
+    ("gradient.distances.0", -1.0),
+    ("gradient.distances.1", 0.0),
+    ("gradient.distances.2", 0.0),
+    ("gradient.premultiplied", 1.0),
+    ("highlight.curvature", 0.7),
+    ("highlight.fillAmount", 0.5),
+    ("highlight.fillAngle", 2.356194490192345),
+    ("highlight.fillColor.0", 1.0),
+    ("highlight.fillColor.1", 1.0),
+    ("highlight.fillColor.2", 1.0),
+    ("highlight.fillColor.3", 1.0),
+    ("highlight.fillHeight", 0.75),
+    ("highlight.fillHeightOffset", 0.0),
+    ("highlight.fillHeightScale", 1.0),
+    ("highlight.fillSpread", 0.8726646259971648),
+    ("highlight.fillSpreadOffset", 0.0),
+    ("highlight.fillSpreadScale", 1.0),
+    ("highlight.global", 0.0),
+    ("highlight.keyAmount", 0.5),
+    ("highlight.keyAngle", -0.7853981633974483),
+    ("highlight.keyColor.0", 1.0),
+    ("highlight.keyColor.1", 1.0),
+    ("highlight.keyColor.2", 1.0),
+    ("highlight.keyColor.3", 1.0),
+    ("highlight.keyHeight", 0.75),
+    ("highlight.keyHeightOffset", 0.0),
+    ("highlight.keyHeightScale", 1.0),
+    ("highlight.keySpread", 0.8726646259971648),
+    ("highlight.keySpreadOffset", 0.0),
+    ("highlight.keySpreadScale", 1.0),
+    ("highlightFilter.inputClamp", 1.2000000476837158),
+];
+const CLOCK_MATRICES_0: [[f32; 20]; 2] = [
+    [
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3e800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3e800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3e800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+    ],
+    [
+        f32::from_bits(0x3fcd3261),
+        f32::from_bits(0xbfaae7d5),
+        f32::from_bits(0xbe09d495),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f999999),
+        f32::from_bits(0xbecb295e),
+        f32::from_bits(0x3f2a3d70),
+        f32::from_bits(0xbe0a0903),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f999999),
+        f32::from_bits(0xbecb4395),
+        f32::from_bits(0xbfaade01),
+        f32::from_bits(0x3feebedf),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f999999),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+    ],
+];
+const CLOCK_SCALARS_1: &[(&str, f64)] = &[
+    ("background.inputBleedAmount", 64.0),
+    ("background.inputBleedBlurRadius", 40.0),
+    ("background.inputBleedColorMatrixBlack", 0.0),
+    ("background.inputBleedColorMatrixFillColor.0", 1.0),
+    ("background.inputBleedColorMatrixFillColor.1", 1.0),
+    ("background.inputBleedColorMatrixFillColor.2", 1.0),
+    ("background.inputBleedColorMatrixFillColor.3", 0.0),
+    ("background.inputBleedColorMatrixSaturation", 1.0),
+    ("background.inputBleedColorMatrixWhite", 1.0),
+    ("background.inputBleedDarkenBlend", 0.0),
+    ("background.inputBleedDistance0", 1.0),
+    ("background.inputBleedDistance1", 0.0),
+    ("background.inputBleedHeight", 8.0),
+    ("background.inputBleedOpacity", 1.0),
+    ("background.inputBlurDistance0", -24.0),
+    ("background.inputBlurDistance1", -1.0),
+    ("background.inputBlurDistance2", 0.0),
+    ("background.inputBlurDistance3", 0.0),
+    ("background.inputBlurDistance4", 0.0),
+    ("background.inputBlurOpacity0", 0.5),
+    ("background.inputBlurOpacity1", 1.0),
+    ("background.inputBlurOpacity2", 0.5),
+    ("background.inputBlurOpacity3", 1.0),
+    ("background.inputBlurOpacity4", 1.0),
+    ("background.inputBlurRadius", 3.0),
+    ("background.inputClamp", 1.0),
+    ("background.inputClampPreserveHue", 0.0),
+    ("background.inputFaceColorMatrixBlack", 0.0),
+    ("background.inputFaceColorMatrixSaturation", 1.0),
+    ("background.inputFaceColorMatrixWhite", 0.800000011920929),
+    ("background.inputFaceOpacity", 0.0),
+    ("background.inputInnerRefractionAmount", -60.0),
+    ("background.inputInnerRefractionHeight", 6.0),
+    ("background.inputMaxHeadroom", 1.2000000476837158),
+    ("background.inputOuterRefractionAmount", 0.0),
+    ("background.inputOuterRefractionHeight", 0.0),
+    ("background.inputRefractionDistance0", -1.0),
+    ("background.inputRefractionDistance1", 10.0),
+    ("background.inputRefractionOpacity", 0.0),
+    ("background.inputSDRGradientDistance0", -1.0),
+    ("background.inputSDRGradientDistance1", -0.5),
+    ("background.inputSDRHoldingToneEnabled", 1.0),
+    ("background.inputSDRHoldingToneWhite", 0.9700000286102295),
+    ("background.inputSDRShadowOpacity", 0.07999999821186066),
+    ("background.inputShadowAmount", 0.0),
+    ("background.inputShadowBlurRadius", 0.0),
+    ("background.inputShadowColorMatrixBlack", 0.0),
+    ("background.inputShadowColorMatrixSaturation", 1.0),
+    ("background.inputShadowColorMatrixWhite", 1.0),
+    ("background.inputShadowDistanceOffset", 0.0),
+    ("background.inputShadowHeight", 0.0),
+    ("background.inputShadowOpacity", 0.0),
+    ("background.inputShadowRadius", 0.0),
+    ("background.inputShadowVibrancyContribution", 0.0),
+    ("capture.marginWidth", 64.0),
+    ("capture.scale", 0.25),
+    ("output.maximum", 1.0),
+    ("output.minimum", -10000.0),
+    ("element.contentsOneValueDistance", -24.0),
+    ("element.contentsScale", 2.0),
+    ("element.contentsZeroValueDistance", 1.0),
+    ("gradient.colors.0.0", 1.0),
+    ("gradient.colors.0.1", 1.0),
+    ("gradient.colors.0.2", 1.0),
+    ("gradient.colors.0.3", 1.0),
+    ("gradient.colors.1.0", 1.0),
+    ("gradient.colors.1.1", 1.0),
+    ("gradient.colors.1.2", 1.0),
+    ("gradient.colors.1.3", 1.0),
+    ("gradient.colors.2.0", 1.0),
+    ("gradient.colors.2.1", 1.0),
+    ("gradient.colors.2.2", 1.0),
+    ("gradient.colors.2.3", 0.0),
+    ("gradient.distances.0", -1.0),
+    ("gradient.distances.1", 0.0),
+    ("gradient.distances.2", 0.0),
+    ("gradient.premultiplied", 1.0),
+    ("highlight.curvature", 0.7),
+    ("highlight.fillAmount", 0.5),
+    ("highlight.fillAngle", 2.356194490192345),
+    ("highlight.fillColor.0", 1.0),
+    ("highlight.fillColor.1", 1.0),
+    ("highlight.fillColor.2", 1.0),
+    ("highlight.fillColor.3", 1.0),
+    ("highlight.fillHeight", 0.75),
+    ("highlight.fillHeightOffset", 0.0),
+    ("highlight.fillHeightScale", 1.0),
+    ("highlight.fillSpread", 0.8726646259971648),
+    ("highlight.fillSpreadOffset", 0.0),
+    ("highlight.fillSpreadScale", 1.0),
+    ("highlight.global", 0.0),
+    ("highlight.keyAmount", 0.5),
+    ("highlight.keyAngle", -0.7853981633974483),
+    ("highlight.keyColor.0", 1.0),
+    ("highlight.keyColor.1", 1.0),
+    ("highlight.keyColor.2", 1.0),
+    ("highlight.keyColor.3", 1.0),
+    ("highlight.keyHeight", 0.75),
+    ("highlight.keyHeightOffset", 0.0),
+    ("highlight.keyHeightScale", 1.0),
+    ("highlight.keySpread", 0.8726646259971648),
+    ("highlight.keySpreadOffset", 0.0),
+    ("highlight.keySpreadScale", 1.0),
+    ("highlightFilter.inputClamp", 1.2000000476837158),
+];
+const CLOCK_MATRICES_1: [[f32; 20]; 2] = [
+    [
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0xbe800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0xbe800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0xbe800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+    ],
+    [
+        f32::from_bits(0x4043c84b),
+        f32::from_bits(0xc014c7e2),
+        f32::from_bits(0xbe70068d),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0xbf30ded2),
+        f32::from_bits(0x3fb67a0f),
+        f32::from_bits(0xbe705532),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0xbf30ebee),
+        f32::from_bits(0xc014bfb1),
+        f32::from_bits(0x4060fc50),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x00000000),
+        f32::from_bits(0x3f800000),
+        f32::from_bits(0x00000000),
+    ],
+];
+
+/// Two observed graphs; selection of the alternate is host-resolved, never size-derived.
+pub fn native_clock_glass_profile(variant: ClockGlassVariant) -> ClockGlassProfile {
+    let (scalars, matrices) = match variant {
+        ClockGlassVariant::Settled => (CLOCK_SCALARS_0, CLOCK_MATRICES_0),
+        ClockGlassVariant::Alternate => (CLOCK_SCALARS_1, CLOCK_MATRICES_1),
+    };
+    ClockGlassProfile {
+        variant,
+        scalars,
+        matrices,
+        gradient_interpolations: ["linear", "(0.60938 0.00663; 0.47124 0.99115)"],
+        element_mode: "contents",
+        element_operation: "union",
+        source_sublayer_name: "@0",
+        gradient_backdrop_aware: true,
+        highlight_backdrop_aware: None,
+        gradient_clamp: None,
+        highlight_clamp: f64::from(f32::from_bits(0x3f99999a)),
+        preserve_hue: None,
+    }
+}
+fn validate_clock_scale(size: f64, optical_size: f64) -> Result<f64> {
+    if !size.is_finite() || size <= 0. || size > 1e6 {
+        return Err(Error("invalid clock size"));
+    }
+    let w = clock_optical_master_weight(optical_size)?;
+    if (size <= 17. && optical_size != 17.)
+        || (size >= 96. && optical_size != 96.)
+        || (size > 17. && size < 96. && (size - optical_size).abs() > 0.001)
+    {
+        return Err(Error("optical axis does not match requested size"));
+    }
+    Ok(w)
+}
+#[derive(Clone, Debug)]
+pub struct ClockGlassPlan {
+    pub size: f64,
+    pub optical_size: f64,
+    pub glyphs: Vec<Contours>,
+    pub profile: ClockGlassProfile,
+}
+/// Strict size-specific original controls; no font rescaling or optical bitmap.
+pub fn clock_glass_plan(
+    run: &ClockRun,
+    requested_size: f64,
+    optical_size: f64,
+    variant: ClockGlassVariant,
+    origin: Vec2,
+) -> Result<ClockGlassPlan> {
+    if run.size != requested_size {
+        return Err(Error("clock run must be resolved at requested size"));
+    }
+    validate_clock_scale(requested_size, optical_size)?;
+    Ok(ClockGlassPlan {
+        size: requested_size,
+        optical_size,
+        glyphs: clock_font_paths(run, origin)?,
+        profile: native_clock_glass_profile(variant),
+    })
+}
+#[derive(Clone, Debug)]
+pub struct ClockOpticalMasters {
+    base: Vec<Contours>,
+    delta: Vec<Contours>,
+}
+impl ClockOpticalMasters {
+    /// Bounded two-master model. Native glyph identities must be provided;
+    /// positions are separately shaped at the current size.
+    pub fn prepare(
+        low: &ClockRun,
+        high: &ClockRun,
+        low_ids: &[u16],
+        high_ids: &[u16],
+    ) -> Result<Self> {
+        if low.size != 17.
+            || high.size != 28.
+            || low.glyphs.len() != high.glyphs.len()
+            || low_ids != high_ids
+            || low_ids.len() != low.glyphs.len()
+        {
+            return Err(Error("native 17/28 optical master runs required"));
+        }
+        clock_font_paths(low, [0., 0.])?;
+        clock_font_paths(high, [0., 0.])?;
+        let mut base = Vec::new();
+        let mut delta = Vec::new();
+        for (a, b) in low.glyphs.iter().zip(&high.glyphs) {
+            if a.font != NATIVE_CLOCK_FONT
+                || b.font != a.font
+                || a.contours.len() != b.contours.len()
+            {
+                return Err(Error("clock master glyph identity mismatch"));
+            }
+            let mut bc = Vec::new();
+            let mut dc = Vec::new();
+            for (c, d) in a.contours.iter().zip(&b.contours) {
+                if c.len() != d.len() {
+                    return Err(Error("clock master topology mismatch"));
+                }
+                let mut bs = Vec::new();
+                let mut ds = Vec::new();
+                for (s, t) in c.iter().zip(d) {
+                    if s.len() != t.len() {
+                        return Err(Error("clock master topology mismatch"));
+                    }
+                    let mut bp = Vec::new();
+                    let mut dp = Vec::new();
+                    for (p, q) in s.iter().zip(t) {
+                        let v = [q[0] / 28., q[1] / 28.];
+                        bp.push(v);
+                        dp.push([p[0] / 17. - v[0], p[1] / 17. - v[1]]);
+                    }
+                    bs.push(bp);
+                    ds.push(dp);
+                }
+                bc.push(bs);
+                dc.push(ds);
+            }
+            base.push(bc);
+            delta.push(dc);
+        }
+        Ok(Self { base, delta })
+    }
+    pub fn paths(
+        &self,
+        size: f64,
+        optical_size: f64,
+        positions: &[Vec2],
+        origin: Vec2,
+    ) -> Result<Vec<Contours>> {
+        if !size.is_finite()
+            || size <= 0.
+            || size > 1e6
+            || positions.len() != self.base.len()
+            || !origin
+                .iter()
+                .chain(positions.iter().flatten())
+                .all(|x| x.is_finite())
+        {
+            return Err(Error("invalid clock master projection"));
+        }
+        let w = validate_clock_scale(size, optical_size)?;
+        let mut out = self.base.clone();
+        for (i, (glyph, dg)) in out.iter_mut().zip(&self.delta).enumerate() {
+            for (c, dc) in glyph.iter_mut().zip(dg) {
+                for (s, ds) in c.iter_mut().zip(dc) {
+                    for (p, dp) in s.iter_mut().zip(ds) {
+                        for k in 0..2 {
+                            p[k] = (p[k] + w * dp[k]) * size + positions[i][k] + origin[k];
+                            if !p[k].is_finite() {
+                                return Err(Error("clock coordinate overflow"));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+/// Numerical consumer of the two captured matrix words. Hue policy and first
+/// clamp are explicit host operands; no private uniform packing is inferred.
+pub fn native_clock_glass_vibrant_layer(
+    variant: ClockGlassVariant,
+    highlight: bool,
+    mut q: crate::native_appearance::Vibrant,
+) -> Result<crate::Color> {
+    let p = native_clock_glass_profile(variant);
+    q.matrix = crate::native_appearance::matrix_rows(p.matrices[usize::from(highlight)]);
+    if highlight {
+        q.clamp_limit = p.highlight_clamp;
+    }
+    crate::native_appearance::vibrant_color_matrix(q)
+}

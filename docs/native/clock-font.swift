@@ -5,9 +5,10 @@ import AppKit
 import CoreText
 import CoreGraphics
 
-guard CommandLine.arguments.count == 2,
+let raw = CommandLine.arguments.count == 3 && CommandLine.arguments[2] == "--raw"
+guard (CommandLine.arguments.count == 2 || raw),
       let size = Double(CommandLine.arguments[1]), size.isFinite, size > 0, size <= 1e6
-else { fatalError("Usage: swift clock-font.swift POINT_SIZE < text.txt") }
+else { fatalError("Usage: swift clock-font.swift POINT_SIZE [--raw] < text.txt") }
 let input = FileHandle.standardInput.readDataToEndOfFile()
 guard input.count <= 16384, let text = String(data: input, encoding: .utf8),
       text.utf16.count <= 4096 else { fatalError("Invalid text") }
@@ -32,7 +33,7 @@ func contours(_ path: CGPath) -> [[[[Double]]]] {
         switch e.type {
         case .moveToPoint: finish(); start = xy(e.points[0]); p = start
         case .addLineToPoint:
-            let q = xy(e.points[0]); if p != q { current.append([p, q]) }; p = q
+            let q = xy(e.points[0]); if raw || p != q { current.append([p, q]) }; p = q
         case .addQuadCurveToPoint:
             let q = xy(e.points[1]); current.append([p, xy(e.points[0]), q]); p = q
         case .addCurveToPoint:
@@ -58,15 +59,15 @@ for run in CTLineGetGlyphRuns(line) as! [CTRun] {
         if path == nil && CTFontGetSymbolicTraits(f).contains(.traitColorGlyphs) {
             fatalError("Color glyph requires a non-outline renderer")
         }
-        glyphs.append(["font": CTFontCopyPostScriptName(f) as String,
+        glyphs.append(["glyphId": Int(ids[i]), "font": CTFontCopyPostScriptName(f) as String,
                        "position": [Double(positions[i].x), -Double(positions[i].y)],
-                       "contours": path.map { contours($0.normalized(using: .winding)) } ?? []])
+                       "contours": path.map { contours(raw ? $0 : $0.normalized(using: .winding)) } ?? []])
     }
 }
 var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
 let advance = CTLineGetTypographicBounds(line, &ascent, &descent, &leading)
 let variation = CTFontCopyVariation(font) as? [NSNumber: NSNumber] ?? [:]
 let optical = variation[NSNumber(value: 0x6f70737a)]?.doubleValue ?? 28
-let output: [String: Any] = ["schema": 1, "font": name, "size": size, "opticalSize": optical,
+let output: [String: Any] = ["schema": 1, "font": name, "size": size, "opticalSize": optical, "pathMode": raw ? "raw-nonzero" : "normalized-winding",
                              "metrics": [advance, Double(ascent), Double(descent)], "glyphs": glyphs]
 FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject: output, options: [.sortedKeys]))

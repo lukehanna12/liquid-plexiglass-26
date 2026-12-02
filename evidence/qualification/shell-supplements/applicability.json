@@ -11,7 +11,14 @@
       "id": "clock-font",
       "evidence": [
         "clock-oracle.json",
-        "target.json"
+        "target.json",
+        "../native-clock-scale/receipt.json",
+        "../native-clock-scale/repeat.json",
+        "../native-clock-scale/light.json",
+        "../native-clock-scale/dark.json",
+        "../native-clock-scale/font-axis.json",
+        "../native-clock-scale/interpolation.json",
+        "../native-clock-scale/host-scale.json"
       ],
       "operations": [
         {
@@ -32,10 +39,20 @@
             "rust/clock_font.rs"
           ],
           "domain": "Seven native point-size controls, original logical outlines."
+        },
+        {
+          "name": "explicit native clock scale and graph profile",
+          "consumer": [
+            "web/clock-font.mjs",
+            "rust/clock_font.rs",
+            "native/verify-clock-scale.mjs"
+          ],
+          "domain": "Exact host current-size curves and explicit observed graph operands; 120 owned graph cases, 63 all-glyph interpolation cases and 42 full shaped host-run controls. Optional optical master path explicitly bounded."
         }
       ],
       "portableOrHost": [
-        "Host-native text shaping/fallback, not an embedded font file or unobserved LoginUIKit appearance."
+        "Host-native text shaping/fallback, not an embedded font file or unobserved LoginUIKit appearance.",
+        "Alternate graph selection, private SDF generation and packing, backdrop source/dispatch, downstream gradient/key-fill projection and display output remain unresolved. No arbitrary-text LoginUIKit hover/press or CSS weight 550 equivalence claimed."
       ]
     },
     {
@@ -184,6 +201,9 @@
     "scripts/native-appearance-parity.mjs",
     "scripts/native-appearance-gpu-check.mjs",
     "tests/source-provenance.test.mjs",
-    "tests/release-baseline.test.mjs"
+    "tests/release-baseline.test.mjs",
+    "tests/native-clock-scale.test.mjs",
+    "tests/native_clock_scale.rs",
+    "native/verify-clock-scale.mjs"
   ]
 }

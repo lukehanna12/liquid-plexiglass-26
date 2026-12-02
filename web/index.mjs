@@ -839,7 +839,7 @@ export {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";
 export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";
 export {SHELL_EVIDENCE,desktopWidget,appsGallery,searchApps,dockLayout,dockResize,dockMagnification,shellGlassSurface,shellSolidSample,renderShellFrame,shellLayer,shellLayout,shellStroke,shellRing,shellNativeLayer} from "./shell-layout.mjs";
 export {notificationState,advanceNotification,notificationLayout,notificationDuration,notificationPose,applyNotificationPose,notificationDragPose,notificationHitTest} from "./shell-notifications.mjs";
-export {clockFontRequest,clockFontPaths,clockFontSVGPaths} from "./clock-font.mjs";
+export {clockFontRequest,clockFontPaths,clockFontSVGPaths,clockOpticalMasterWeight,nativeClockGlassProfile,clockGlassPlan,prepareClockOpticalMasters,clockOpticalPaths,nativeClockGlassVibrancyQuery,nativeClockGlassVibrantLayer} from "./clock-font.mjs";
 
 export {nativeShellMaterial,nativeShellBinding,nativeShellCapturedBinding,shellSourceFromScene,nativeShellVibrancy,nativeShellVibrancyQuery,nativeShellVibrantLayer} from "./shell-native-material.mjs";
 export {inactiveWindowProfile,inactiveWindowUniforms,windowActivationState,requestWindowActivation,commitWindowActivation,windowAppearanceWeight,windowGlassForeground,renderInactiveWindowFrame,renderWindowGlassFrame,nativeWindowCapturedBinding,windowGlassForegroundQuery,windowGlassForegroundLayer} from "./window-appearance.mjs";

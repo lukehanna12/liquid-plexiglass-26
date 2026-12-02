@@ -1,0 +1,12 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "cases": 200,
+  "channels": 800,
+  "maxAbsoluteError": 2.145767210581795e-7,
+  "scope": "Explicit captured clock matrix operands; continuous WGSL parity, not native compositor equivalence"
+}

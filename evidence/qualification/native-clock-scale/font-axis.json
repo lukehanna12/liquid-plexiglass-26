@@ -1,0 +1,143 @@
+{
+  "axisMetadata": [
+    {
+      "default": 100.0,
+      "flags": 0,
+      "mapF2DOT14": [
+        [
+          -16384,
+          -16384
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          16384,
+          16384
+        ]
+      ],
+      "maximum": 150.0,
+      "minimum": 30.0,
+      "tag": "wdth"
+    },
+    {
+      "default": 28.0,
+      "flags": 0,
+      "mapF2DOT14": [
+        [
+          -16384,
+          -16384
+        ],
+        [
+          -13405,
+          -14895
+        ],
+        [
+          -5958,
+          -2979
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          16384,
+          16384
+        ]
+      ],
+      "maximum": 96.0,
+      "minimum": 17.0,
+      "tag": "opsz"
+    },
+    {
+      "default": 400.0,
+      "flags": 1,
+      "mapF2DOT14": [
+        [
+          -16384,
+          -16384
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          16384,
+          16384
+        ]
+      ],
+      "maximum": 1000.0,
+      "minimum": 400.0,
+      "tag": "GRAD"
+    },
+    {
+      "default": 400.0,
+      "flags": 0,
+      "mapF2DOT14": [
+        [
+          -16384,
+          -16384
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          16384,
+          16384
+        ]
+      ],
+      "maximum": 1000.0,
+      "minimum": 1.0,
+      "tag": "wght"
+    }
+  ],
+  "gvarGlyphCount": 2943,
+  "opticalRegions": [
+    {
+      "glyphs": 2543,
+      "optical": [
+        -16384,
+        -16384,
+        0
+      ],
+      "tuples": 2543,
+      "weight": [
+        -16384,
+        -16384,
+        0
+      ]
+    },
+    {
+      "glyphs": 2541,
+      "optical": [
+        -16384,
+        -16384,
+        0
+      ],
+      "tuples": 2541,
+      "weight": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "glyphs": 2542,
+      "optical": [
+        -16384,
+        -16384,
+        0
+      ],
+      "tuples": 2542,
+      "weight": [
+        0,
+        16384,
+        16384
+      ]
+    }
+  ],
+  "schema": 1,
+  "scope": "Only axis and aggregate tuple-region headers at default width and grade; no glyph coordinates, deltas or glyph identifiers retained."
+}

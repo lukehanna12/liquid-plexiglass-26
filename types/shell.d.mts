@@ -30,8 +30,8 @@ export function notificationLayout(state:NotificationState,options?:{screen?:Rec
 export function notificationDuration(reason:NotificationCause|null):number;
 export function notificationPose(state:NotificationState,progress:number,width:number,height:number):NotificationPose;
 export function applyNotificationPose(shell:NotificationLayout,pose:NotificationPose):NotificationLayout;
-export interface ClockGlyph {readonly font:string;readonly position:Vec2;readonly contours:readonly (readonly (readonly Vec2[])[])[]}
-export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[]}
+export interface ClockGlyph {readonly glyphId?:number;readonly font:string;readonly position:Vec2;readonly contours:readonly (readonly (readonly Vec2[])[])[]}
+export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly pathMode?:"raw-nonzero"|"normalized-winding";readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[]}
 export function clockFontRequest(text:string,size:number):Readonly<{text:string;size:number;family:".SFNS";weight:0;host:string}>;
 export function clockFontPaths(run:ClockRun,origin?:Vec2):readonly Readonly<{font:string;contours:ClockGlyph["contours"]}>[];
 export function clockFontSVGPaths(run:ClockRun,origin?:Vec2):readonly string[];
@@ -59,3 +59,15 @@ export function nativeShellVibrancyQuery(kind:ShellMaterialKind,scheme:Scheme,op
 export function nativeShellVibrantLayer(kind:ShellMaterialKind,scheme:Scheme,operands:ShellVibrancyOperands):RGBA;
 
 export interface ShellForegroundBinding {profile:ShellMaterialKind;source:AirMipSource;sourceRect:Rect;lod:number;opacity:number;preserveHue:boolean;path?:PreparedPath|null}
+
+export type ClockGlassVariant="settled"|"alternate";
+export interface ClockGlassProfile {readonly variant:ClockGlassVariant;readonly scalars:Readonly<Record<string,number>>;readonly matrices:readonly (readonly number[])[];readonly gradientInterpolations:readonly string[];readonly elementMode:"contents";readonly elementOperation:"union";readonly sourceSublayerName:"@0";readonly gradientBackdropAware:true;readonly highlightBackdropAware:null;readonly gradientClamp:null;readonly highlightClamp:number;readonly preserveHue:null}
+export function clockOpticalMasterWeight(opticalSize:number):number;
+export function nativeClockGlassProfile(variant:ClockGlassVariant):ClockGlassProfile;
+export function clockGlassPlan(run:ClockRun,requestedSize:number,variant:ClockGlassVariant,origin?:Vec2):Readonly<{size:number;opticalSize:number;geometry:"direct-native-host";glyphs:ReturnType<typeof clockFontPaths>;profile:ClockGlassProfile}>;
+export interface ClockOpticalMasters {readonly schema:1;readonly geometry:"bounded-native-masters";readonly fillRule:"nonzero";readonly glyphs:readonly Readonly<{font:string;glyphId:number;contours:readonly (readonly (readonly Readonly<{base:Vec2;delta:Vec2}>[])[])[]}>[]}
+export function prepareClockOpticalMasters(low:ClockRun,high:ClockRun):ClockOpticalMasters;
+export function clockOpticalPaths(model:ClockOpticalMasters,size:number,opticalSize:number,positions:readonly Vec2[],origin?:Vec2):readonly Readonly<{font:string;glyphId:number;contours:ClockGlyph["contours"]}>[];
+export interface ClockGlassVibrancyOperands {sourceAlpha:number;sampled:Vec4;destination:Vec4;preserveHue:boolean;clampLimit?:number}
+export function nativeClockGlassVibrancyQuery(variant:ClockGlassVariant,layer:"gradient"|"highlight",operands:ClockGlassVibrancyOperands):Readonly<VibrantQuery>;
+export function nativeClockGlassVibrantLayer(variant:ClockGlassVariant,layer:"gradient"|"highlight",operands:ClockGlassVibrancyOperands):RGBA;
