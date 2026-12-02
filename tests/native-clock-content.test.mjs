@@ -32,6 +32,7 @@ test("native RGB101010 producer and packed field witnesses are source bound",()=
   }
   assert.equal(words,633016);assert.equal(stencils,145879);
  }
+ const u=json("union-host.json");assert.equal(u.requests,24);assert.equal(u.samples,228);assert.equal(u.skipped,0);assert.ok(u.inside>0&&u.maxSegments<=1024);
  assert.equal(nativeClockGlassProfile("settled").contentFormat,format);
  assert.equal(nativeClockGlassProfile("alternate").contentFormat,format);
 });
