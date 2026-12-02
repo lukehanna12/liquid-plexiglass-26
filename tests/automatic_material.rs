@@ -87,9 +87,19 @@ fn automatic_offgrid_matches_retained_source_states() {
             PublicShape::Capsule,
         )
         .unwrap();
+        let source_code =
+            include_str!("../evidence/qualification/native-gray-working-space/source-codes.txt")
+                .lines()
+                .find_map(|line| {
+                    let p: Vec<_> = line.split_whitespace().collect();
+                    (p[0].parse::<f64>().unwrap() == gray).then(|| p[1].parse::<u8>().unwrap())
+                })
+                .unwrap();
         let direct = effect
             .clone()
             .with_resolved_native_luma(f32::from(level) / 32.)
+            .unwrap()
+            .with_native_uniform_srgb([source_code; 3])
             .unwrap();
         let value = decode_srgb(gray).unwrap();
         for v in [value, f64::from(value as f32)] {
@@ -231,6 +241,40 @@ fn native_uniform_working_space_reproduces_actual_native_center_codes() {
             assert!(resolved
                 .sample(&stale, center, Interaction::default())
                 .is_err());
+        }
+    }
+}
+
+#[test]
+fn native_gray_working_space_matches_native_center_codes() {
+    use liquid_plexiglass_26::output_color::encode_srgb;
+    for line in
+        include_str!("../evidence/qualification/native-gray-working-space/center-rows.txt").lines()
+    {
+        let p: Vec<_> = line.split_whitespace().collect();
+        let scheme = if p[0] == "light" {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let size = [p[1].parse::<f64>().unwrap(), p[2].parse::<f64>().unwrap()];
+        let x = decode_srgb(p[3].parse::<f64>().unwrap()).unwrap();
+        let expected = [7, 8, 9].map(|i| p[i].parse::<u8>().unwrap());
+        let s = Effect::new(
+            "gray-native-space",
+            [0., 0., size[0], size[1]],
+            Glass::REGULAR.appearance(scheme),
+            PublicShape::Capsule,
+        )
+        .unwrap();
+        for v in [x, f64::from(x as f32)] {
+            let scene = Scene::new(1, 1, vec![[v, v, v, 1.]], [0., 0.], [1., 1.]).unwrap();
+            let value = s
+                .sample(&scene, [size[0] / 2., size[1] / 2.], Interaction::default())
+                .unwrap();
+            let codes = [0, 1, 2]
+                .map(|i| (255. * encode_srgb(value[i]).unwrap().clamp(0., 1.)).round() as u8);
+            assert_eq!(codes, expected);
         }
     }
 }

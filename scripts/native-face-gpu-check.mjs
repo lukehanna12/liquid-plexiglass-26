@@ -7,6 +7,7 @@ const receipt=JSON.parse(await readFile("evidence/qualification/adaptive-face-bi
 const bindings=receipt.runs.filter(x=>x.trace.rows.length).map(x=>({scheme:x.scheme,hex:x.trace.rows[0].faceHalfLE,gray:x.gray}));
 const colored=(await readFile("evidence/qualification/native-colored-material/half-rows.txt","utf8")).trim().split("\n").map(line=>{const [scheme,r,g,b,k,hex]=line.split(" ");return {scheme,rgb:[r,g,b].map(Number),k:Number(k),hex};});
 const working=JSON.parse(await readFile("evidence/qualification/native-uniform-working-space/witness.json","utf8")).runs.map(({style,scheme,size,source,centerRGBA})=>({style,scheme,size,source,centerRGBA}));
+working.push(...JSON.parse(await readFile("evidence/qualification/native-gray-working-space/witness.json","utf8")).runs.map(({scheme,size,gray,centerRGBA})=>({style:"regular",scheme,size,source:[gray,gray,gray],centerRGBA})));
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
@@ -118,7 +119,7 @@ try{
  assert.ok(result.maxReferenceError<=.001,JSON.stringify(result));assert.ok(result.maxCanvasCodeError<=1,JSON.stringify(result));
  assert.equal(result.automaticCases,10);assert.equal(result.offgridCases,4);assert.equal(result.automaticCanvasBytes,10240);assert.ok(result.automaticMaxError<=.001,JSON.stringify(result));
  assert.equal(result.coloredCases,16);assert.equal(result.coloredCanvasBytes,16384);assert.ok(result.coloredMaxError<=.001,JSON.stringify(result));
- assert.equal(result.workingCases,24);assert.equal(result.workingCanvasBytes,24576);assert.ok(result.workingMaxError<=.001,JSON.stringify(result));
+ assert.equal(result.workingCases,44);assert.equal(result.workingCanvasBytes,45056);assert.ok(result.workingMaxError<=.001,JSON.stringify(result));
  const report={native,...result,scope:"Explicit native half-row transport compared with direct query injection, CPU and offscreen canvas. Automatic finite grayscale lattice, off-grid and colored source selection also checked. Native uniform center pixel codes match the retained native sRGB readback; not unrestricted material selection or whole-native-output equivalence."};
  await mkdir("benchmark-output",{recursive:true});
  await writeFile("benchmark-output/native-face-binding-"+(native?"apple":"swiftshader")+".json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));

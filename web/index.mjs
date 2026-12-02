@@ -229,6 +229,27 @@ function observedColoredState(scene){
  if(!rgb||rgb[0]===rgb[1]&&rgb[1]===rgb[2])return null;
  return observedColoredLevels.find(([linear])=>linear.every((d,i)=>decodedGrayMatches(rgb[i],d)))??null;
 }
+// Two direct native SwiftUI/CARenderer source captures across every
+// already qualified grayscale stimulus. Encoded source byte operands,
+// not an inferred arbitrary-color quantizer or sampled optical field.
+const observedGraySourceCodes=Object.freeze([
+ [0.0,0],[0.00390625,1],[0.0078125,2],[0.01171875,3],[0.015625,4],[0.03125,8],[0.046875,12],
+ [0.0625,16],[0.06640625,17],[0.0703125,18],[0.07421875,19],[0.09375,24],[0.1,25],[0.109375,28],
+ [0.125,32],[0.15625,40],[0.171875,44],[0.1875,48],[0.19140625,49],[0.1953125,50],[0.19921875,51],
+ [0.2,51],[0.203125,52],[0.21875,56],[0.234375,60],[0.25,64],[0.265625,68],[0.28125,72],
+ [0.3,77],[0.3125,80],[0.31640625,81],[0.3203125,82],[0.32421875,83],[0.34375,88],[0.359375,92],
+ [0.375,96],[0.4,102],[0.40625,104],[0.4375,112],[0.46875,120],[0.47265625,121],[0.4765625,122],
+ [0.48046875,123],[0.484375,124],[0.5,128],[0.515625,131],[0.53125,135],[0.5625,143],[0.59375,151],
+ [0.6,153],[0.625,159],[0.640625,163],[0.65625,167],[0.6875,175],[0.69140625,176],[0.6953125,177],
+ [0.69921875,178],[0.71875,183],[0.734375,187],[0.75,191],[0.78125,199],[0.8,204],[0.8125,207],
+ [0.84375,215],[0.859375,219],[0.875,223],[0.87890625,224],[0.8828125,225],[0.88671875,226],[0.890625,227],
+ [0.9,229],[0.90625,231],[0.921875,235],[0.9375,239],[0.94140625,240],[0.9453125,241],[0.94921875,242],
+ [0.95,242],[0.96875,247],[0.97265625,248],[0.9765625,249],[0.98046875,250],[0.984375,251],[1.0,255]
+].map(([v,c])=>Object.freeze([decodeSRGB(v),c])));
+function observedGraySourceCode(v){
+ if(v===null)return null;
+ return observedGraySourceCodes.find(([linear])=>decodedGrayMatches(v,linear))?.[1]??null;
+}
 function observedCapsuleGeometry(w,h,k,scheme){
  if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
  if(k!==(scheme==="light"?12:20))return false;
@@ -260,7 +281,10 @@ export function resolveSceneMaterial(surface,scene){
   result=glassEffect({...nativeRegularCapsuleEffect(surface,colored[1]/32),nativeUniformSRGB:colored[2]});
  }else{
   const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme):null);
-  if(k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme))result=nativeRegularCapsuleEffect(surface,k/32);
+  if(k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme)){
+   const code=observedGraySourceCode(scene.uniformGray);
+   result=code===null?nativeRegularCapsuleEffect(surface,k/32):glassEffect({...nativeRegularCapsuleEffect(surface,k/32),nativeUniformSRGB:[code,code,code]});
+  }
  }
  cache.set(surface,result);return result;
 }

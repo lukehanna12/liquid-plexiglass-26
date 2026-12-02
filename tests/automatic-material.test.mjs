@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {Glass,glassEffect,ContinuousScene,decodeSRGB,resolveSceneMaterial,nativeRegularCapsuleEffect,nativeFaceMatrix,renderReference,renderRebasedReference,sample,GlassEffectContainer,renderContainerReference} from "../web/index.mjs";
 const rows=readFileSync(new URL("../evidence/qualification/adaptive-lattice/half-rows.txt",import.meta.url),"utf8").trim().split("\n");
+const grayCodes=new Map(readFileSync(new URL("../evidence/qualification/native-gray-working-space/source-codes.txt",import.meta.url),"utf8").trim().split("\n").map(line=>{const [v,r]=line.split(" ").map(Number);return [v,r];}));
+const nativeGray=(s,k,v)=>{const c=grayCodes.get(v);assert.notEqual(c,undefined);return glassEffect({...nativeRegularCapsuleEffect(s,k/32),nativeUniformSRGB:[c,c,c]});};
 const geometry=JSON.parse(readFileSync(new URL("../evidence/qualification/adaptive-geometry/receipt.json",import.meta.url))).observations;
 const scene=(k,f32=false)=>{const v=(f32?Math.fround:x=>x)(decodeSRGB(k/32));return new ContinuousScene(2,2,Array.from({length:4},()=>[v,v,v,1]).flat());};
 const surface=(scheme,rect=[0,0,320,64],extra={})=>glassEffect({rect,shape:"capsule",glass:Glass.regular.appearance(scheme),...extra});
@@ -13,7 +15,7 @@ test("all 66 observed grayscale material bindings selected automatically on deco
    const a=scene(k,f32),resolved=resolveSceneMaterial(s,a);
    assert.equal(resolved.nativeFaceBinding,hex);assert.equal(resolved.projection,"air-background");
    assert.equal(resolveSceneMaterial(s,a),resolved);
-   const direct=nativeRegularCapsuleEffect(s,k/32);
+   const direct=nativeGray(s,k,k/32);
    assert.deepEqual(sample(s,a,160,32),sample(direct,a,160,32));
    for(const [density,magnification] of [[1,1],[2,8],[8,125000]]){
     const view={width:1,height:1,origin:[160,32],density,magnification,samples:1};
@@ -59,7 +61,7 @@ test("all 79 settled off-grid native controls use their observed matrix state wi
    const a=scene(r.gray*32,f32),selected=resolveSceneMaterial(s,a);
    assert.equal(selected.nativeFaceBinding,expected,JSON.stringify({scheme:r.scheme,gray:r.gray,f32}));
    assert.equal(selected.projection,"air-background");
-   assert.deepEqual(sample(s,a,160,32),sample(nativeRegularCapsuleEffect(s,k[0]/32),a,160,32));
+   assert.deepEqual(sample(s,a,160,32),sample(nativeGray(s,k[0],r.gray),a,160,32));
    for(const [density,magnification] of [[1,1],[2,8],[8,125000]]){
     const view={width:1,height:1,origin:[160,32],density,magnification,samples:1};
     assert.deepEqual(renderReference(s,a,view),renderReference(selected,a,view));
