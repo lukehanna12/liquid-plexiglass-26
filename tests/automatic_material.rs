@@ -107,3 +107,82 @@ fn automatic_offgrid_matches_retained_source_states() {
         }
     }
 }
+
+#[test]
+fn automatic_colored_materials_match_retained_native_words() {
+    for row in
+        include_str!("../evidence/qualification/native-colored-material/half-rows.txt").lines()
+    {
+        let parts: Vec<_> = row.split_whitespace().collect();
+        let scheme = if parts[0] == "light" {
+            Scheme::Light
+        } else {
+            Scheme::Dark
+        };
+        let rgb = [1, 2, 3].map(|i| decode_srgb(parts[i].parse().unwrap()).unwrap());
+        let level: u8 = parts[4].parse().unwrap();
+        let expected: [[u16; 4]; 3] = std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                let p = (i * 4 + j) * 4;
+                u16::from_le_bytes([
+                    u8::from_str_radix(&parts[5][p..p + 2], 16).unwrap(),
+                    u8::from_str_radix(&parts[5][p + 2..p + 4], 16).unwrap(),
+                ])
+            })
+        });
+        let effect = Effect::new(
+            "colored",
+            [0., 0., 320., 64.],
+            Glass::REGULAR.appearance(scheme),
+            PublicShape::Capsule,
+        )
+        .unwrap();
+        let direct = effect
+            .clone()
+            .with_resolved_native_luma(f32::from(level) / 32.)
+            .unwrap();
+        for rgb in [rgb, rgb.map(|v| f64::from(v as f32))] {
+            let scene = Scene::new(
+                2,
+                2,
+                vec![[rgb[0], rgb[1], rgb[2], 1.]; 4],
+                [0., 0.],
+                [1., 1.],
+            )
+            .unwrap();
+            assert_eq!(scene.uniform_rgb(), Some(rgb));
+            assert_eq!(scene.uniform_gray(), None);
+            let selected = effect.resolve_scene_material(&scene).unwrap().unwrap();
+            assert_eq!(selected.native_face_binding(), Some(expected));
+            for (density, magnification) in [(1., 1.), (2., 8.), (8., 125000.)] {
+                let view = Viewport {
+                    width: 1,
+                    height: 1,
+                    origin: [160., 32.],
+                    density,
+                    magnification,
+                    samples: 1,
+                };
+                assert_eq!(
+                    effect
+                        .render(&scene, &view, Interaction::default())
+                        .unwrap(),
+                    direct
+                        .render(&scene, &view, Interaction::default())
+                        .unwrap()
+                );
+            }
+        }
+    }
+    let s = Effect::new(
+        "fallback",
+        [0., 0., 320., 64.],
+        Glass::REGULAR.appearance(Scheme::Light),
+        PublicShape::Capsule,
+    )
+    .unwrap();
+    for c in [[0.2, 0.4, 0.6, 1.], [1., 0., 0., 0.5]] {
+        let scene = Scene::new(1, 1, vec![c], [0., 0.], [1., 1.]).unwrap();
+        assert!(s.resolve_scene_material(&scene).unwrap().is_none());
+    }
+}

@@ -218,6 +218,17 @@ function uniformLatticeLevel(scene){
  const k=Math.round(32*encodeSRGB(v)),d=decodeSRGB(k/32);
  return decodedGrayMatches(v,d)?k:null;
 }
+// Fresh-process 25F80/M2 settled colored sources; both schemes agree on
+// these observed lattice indices. Never infer a general luma reducer.
+const observedColoredLevels=Object.freeze([
+ [[1,0,0],11],[[0,1,0],27],[[0,0,1],2],[[1,1,0],31],
+ [[0,1,1],28],[[1,0,1],13],[[.25,.5,.75],15],[[.75,.25,.5],13]
+].map(([rgb,k])=>Object.freeze([Object.freeze(rgb.map(decodeSRGB)),k])));
+function observedColoredLevel(scene){
+ const rgb=scene.uniformRGB;
+ if(!rgb||rgb[0]===rgb[1]&&rgb[1]===rgb[2])return null;
+ return observedColoredLevels.find(([linear])=>linear.every((d,i)=>decodedGrayMatches(rgb[i],d)))?.[1]??null;
+}
 function observedCapsuleGeometry(w,h,k,scheme){
  if(w===320&&h===64)return true; // complete 33-level lattice, both appearances
  if(k!==(scheme==="light"?12:20))return false;
@@ -233,7 +244,7 @@ export function resolveSceneMaterial(surface,scene){
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
  const [, ,w,h]=surface.rect;
- const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme):null);
+ const k=uniformLatticeLevel(scene)??(w===320&&h===64?observedOffgridLevel(scene.uniformGray,surface.glass.scheme)??observedColoredLevel(scene):null);
  const result=k!==null&&observedCapsuleGeometry(w,h,k,surface.glass.scheme)?nativeRegularCapsuleEffect(surface,k/32):surface;
  cache.set(surface,result);return result;
 }

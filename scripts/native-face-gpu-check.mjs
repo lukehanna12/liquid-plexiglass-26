@@ -5,12 +5,13 @@ import {startServer} from "./serve.mjs";
 const native=process.env.LP_NATIVE==="1";
 const receipt=JSON.parse(await readFile("evidence/qualification/adaptive-face-binding/receipt.json","utf8"));
 const bindings=receipt.runs.filter(x=>x.trace.rows.length).map(x=>({scheme:x.scheme,hex:x.trace.rows[0].faceHalfLE,gray:x.gray}));
+const colored=(await readFile("evidence/qualification/native-colored-material/half-rows.txt","utf8")).trim().split("\n").map(line=>{const [scheme,r,g,b,k,hex]=line.split(" ");return {scheme,rgb:[r,g,b].map(Number),k:Number(k),hex};});
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();
  await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async bindings=>{
+ const result=await page.evaluate(async ({bindings,colored})=>{
   const {Glass,glassEffect,ContinuousScene,createEvaluator,createCanvasRenderer,makeQuery,renderReference,resolveSceneMaterial,decodeSRGB,render,nativeRegularCapsuleEffect}=await import("/web/index.mjs");
   const {decodeFaceHalfRows}=await import("/web/dashboard-glass-material.js");
   const {pointReference}=await import("/web/gpu-evaluator.mjs");
@@ -53,7 +54,7 @@ try{
     }
    }finally{renderer.dispose();compute.dispose();}
   }
-  let automaticCases=0,automaticCanvasBytes=0,automaticMaxError=0,offgridCases=0;
+  let automaticCases=0,automaticCanvasBytes=0,automaticMaxError=0,offgridCases=0,coloredCases=0,coloredCanvasBytes=0,coloredMaxError=0;
   const makeSource=gray=>{const v=decodeSRGB(gray);return new ContinuousScene(2,2,Array.from({length:4},()=>[v,v,v,1]).flat());};
   const autoCanvas=await createCanvasRenderer(canvas,makeSource(0),{offscreen:true});
   try{
@@ -77,15 +78,30 @@ try{
     for(let i=0;i<gpu.length;i++)automaticMaxError=Math.max(automaticMaxError,Math.abs(gpu[i]-ref[i]));
     automaticCases++;
    }
+   for(const {scheme,rgb,k,hex} of colored){
+    const values=rgb.map(decodeSRGB),source=new ContinuousScene(2,2,Array.from({length:4},()=>[...values,1]).flat());
+    autoCanvas.updateScene(source);
+    const surface=glassEffect({rect:[0,0,320,64],shape:"capsule",glass:Glass.regular.appearance(scheme)});
+    const explicit=resolveSceneMaterial(surface,source);
+    if(explicit===surface||explicit.nativeFaceBinding!==hex||nativeRegularCapsuleEffect(surface,k/32).nativeFaceBinding!==hex)throw Error("Incorrect observed colored binding");
+    const view={width:16,height:16,origin:[152,24],samples:1};
+    autoCanvas.draw(surface,view);const a=await autoCanvas.readPixels();
+    autoCanvas.draw(explicit,view);const b=await autoCanvas.readPixels();
+    for(let i=0;i<a.length;i++){if(a[i]!==b[i])throw Error("Colored canvas binding mismatch");coloredCanvasBytes++;}
+    const gpu=await render(surface,source,view,{}, {backend:"gpu"}),ref=renderReference(explicit,source,view);
+    for(let i=0;i<gpu.length;i++)coloredMaxError=Math.max(coloredMaxError,Math.abs(gpu[i]-ref[i]));
+    coloredCases++;
+   }
   }finally{autoCanvas.dispose();}
-  return {adapter,controls,words,mismatches,maxReferenceError,canvasBytes,maxCanvasCodeError,changedDefaultBytes,automaticCases,automaticCanvasBytes,automaticMaxError,offgridCases};
- },bindings);
+  return {adapter,controls,words,mismatches,maxReferenceError,canvasBytes,maxCanvasCodeError,changedDefaultBytes,automaticCases,automaticCanvasBytes,automaticMaxError,offgridCases,coloredCases,coloredCanvasBytes,coloredMaxError};
+ },{bindings,colored});
  if(native)assert.ok(result.adapter.vendor==="apple"&&!result.adapter.isFallbackAdapter);
  assert.equal(result.controls,6);assert.equal(result.words,11616);assert.equal(result.mismatches,0);
  assert.equal(result.canvasBytes,6144);assert.ok(result.changedDefaultBytes>0);
  assert.ok(result.maxReferenceError<=.001,JSON.stringify(result));assert.ok(result.maxCanvasCodeError<=1,JSON.stringify(result));
  assert.equal(result.automaticCases,10);assert.equal(result.offgridCases,4);assert.equal(result.automaticCanvasBytes,10240);assert.ok(result.automaticMaxError<=.001,JSON.stringify(result));
- const report={native,...result,scope:"Explicit native half-row transport compared with direct query injection, CPU and offscreen canvas. Automatic finite grayscale lattice and off-grid selection also checked. Not unrestricted material selection or whole-native-output equivalence."};
+ assert.equal(result.coloredCases,16);assert.equal(result.coloredCanvasBytes,16384);assert.ok(result.coloredMaxError<=.001,JSON.stringify(result));
+ const report={native,...result,scope:"Explicit native half-row transport compared with direct query injection, CPU and offscreen canvas. Automatic finite grayscale lattice, off-grid and colored source selection also checked. Not unrestricted material selection or whole-native-output equivalence."};
  await mkdir("benchmark-output",{recursive:true});
  await writeFile("benchmark-output/native-face-binding-"+(native?"apple":"swiftshader")+".json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}

@@ -93,7 +93,7 @@ export function stepInteraction(value: number,velocity: number,target: number,dt
 
 export class ContinuousScene {
   constructor(width: number,height: number,rgba: ArrayLike<number>,options?: {origin?: Vec2; step?: Vec2});
-  readonly width: number; readonly height: number; readonly origin: Vec2; readonly step: Vec2; readonly rgba: Float64Array; readonly uniformGray:number|null;
+  readonly width: number; readonly height: number; readonly origin: Vec2; readonly step: Vec2; readonly rgba: Float64Array; readonly uniformGray:number|null; readonly uniformRGB:readonly [number,number,number]|null;
   withOrigin(origin: Vec2): ContinuousScene;
   toFloat32(): Float32Array;
   rect(a:number,b:number,c:number,d:number,channel:number): number;

@@ -1150,6 +1150,41 @@ impl Effect {
             return Ok(None);
         }
         let Some(v) = scene.uniform_gray() else {
+            // Fresh-process settled color controls, both appearance schemes.
+            // Only the exact observed uniform source and realized geometry.
+            let [_, _, w, h] = self.rect;
+            if w != 320. || h != 64. {
+                return Ok(None);
+            }
+            let Some(rgb) = scene.uniform_rgb() else {
+                return Ok(None);
+            };
+            const COLORS: [([f64; 3], u8); 8] = [
+                ([1., 0., 0.], 11),
+                ([0., 1., 0.], 27),
+                ([0., 0., 1.], 2),
+                ([1., 1., 0.], 31),
+                ([0., 1., 1.], 28),
+                ([1., 0., 1.], 13),
+                ([0.25, 0.5, 0.75], 15),
+                ([0.75, 0.25, 0.5], 13),
+            ];
+            for (encoded, level) in COLORS {
+                let mut matched = true;
+                for i in 0..3 {
+                    let d = crate::output_color::decode_srgb(encoded[i])?;
+                    let v = rgb[i];
+                    matched &= v == d
+                        || v == f64::from(d as f32)
+                        || v.to_bits().abs_diff(d.to_bits()) <= 2;
+                }
+                if matched {
+                    return Ok(Some(
+                        self.clone()
+                            .with_resolved_native_luma(f32::from(level) / 32.)?,
+                    ));
+                }
+            }
             return Ok(None);
         };
         let k = (32. * crate::output_color::encode_srgb(v)?).round() as u8;
