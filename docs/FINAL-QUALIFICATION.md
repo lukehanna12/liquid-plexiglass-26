@@ -97,3 +97,7 @@ The intake test now checks every capability ID and evidence ID against
 the pinned Oracle STATUS inventory, including all unresolved proof IDs.
 This verifies inventory completeness, not independent proof of every
 underlying observation or maximal possible native fidelity.
+
+## Adaptive button backdrop
+
+The paired owned-window verifier now tests all original button sequences and matched no-event controls, preserving exact text, press, layer, click and non-face scalar controls. Native face endpoint variation is retained, including in no-event runs. A live luminance-to-descriptor join reproduces the bounded settled material equation. Explicit host-resolved face updates preserve the captured button template across Rust and WebGPU; the upstream private adaptive producer and timing remain documented research limits. See [NATIVE_INTERACTION.md](NATIVE_INTERACTION.md).

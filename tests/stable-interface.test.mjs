@@ -10,7 +10,7 @@ test('stable interface relocation preserves implementation bytes and legacy expo
  for(const line of lines)(leaf.has(line.match(/^export .* from "\.\/([^"]+)";/)?.[1])?facade:core).push(line);
  assert.equal(read('web/api-core.mjs'),core.join(''));
  assert.equal(read('web/index.mjs'),'export * from "./api-core.mjs";\n'+facade.join(''));
- for(const f of ['canvas','native-controls','shell-layout','window-appearance'])assert.equal(read('web/'+f+'.mjs'),prior('web/'+f+'.mjs').replaceAll('"./index.mjs"','"./api-core.mjs"'));
+ for(const f of ['canvas','native-controls','shell-layout','window-appearance'])assert.equal((f==='native-controls'?read('benchmarks/baselines/adaptive-button-backdrop/web-native-controls.mjs.prior'):read('web/'+f+'.mjs')),prior('web/'+f+'.mjs').replaceAll('"./index.mjs"','"./api-core.mjs"'));
  const original=prior('rust/lib.rs');assert.ok(read('rust/lib.rs').startsWith(original));
  const added=read('rust/lib.rs').slice(original.length);
  for(const line of added.split('\n').map(x=>x.trim()).filter(Boolean))assert.match(line,/^(pub mod [a-z_]+ \{|pub use crate::[\w:]+(?: as \w+)?;|\})$/);

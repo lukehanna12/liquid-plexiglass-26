@@ -2137,6 +2137,45 @@ pub fn button_size_optics(
     b.bytes.clear();
     Ok((b, false))
 }
+/// Apply a current host-resolved adaptive face to the captured button template.
+/// No automatic native feedback or interpolation is inferred. Other operands
+/// retain the original button_size_optics geometry and source contract.
+pub fn button_resolved_face_optics(
+    profile: Style,
+    scheme: Scheme,
+    pressed: bool,
+    size: Vec2,
+    sr: Rect,
+    edr: f64,
+    face: native_filter::Matrix,
+) -> Result<Binding> {
+    if !matches!(profile, Style::Regular | Style::Clear | Style::Prominent) {
+        return Err(Error("expected button material"));
+    }
+    let (mut b, _) = button_size_optics(profile, scheme, pressed, size, sr, edr)?;
+    let words = crate::public::native_face_words(
+        face.white,
+        face.black,
+        face.saturation,
+        face.premultiplied_fill,
+    )?;
+    // The captured template has already been decoded. Decode the native half
+    // transport exactly, including subnormal and signed zero values.
+    let half = |w: u16| {
+        let sign = if w & 0x8000 != 0 { -1. } else { 1. };
+        let e = (w >> 10) & 31;
+        let m = w & 1023;
+        sign * if e == 0 {
+            f64::from(m) * 2f64.powi(-24)
+        } else {
+            f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
+        }
+    };
+    b.uniforms.face_rows = words.map(|row| row.map(half));
+    // Resolved fields no longer represent an unmodified captured ABI.
+    b.bytes.clear();
+    Ok(b)
+}
 pub fn glass_segment_layer_matrix(scheme: Scheme, role: &str) -> Result<Option<([f32; 20], f64)>> {
     let index = match role {
         "base" => 0,
@@ -2644,4 +2683,72 @@ pub fn render_frame(
         }
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod adaptive_button_face_tests {
+    use super::*;
+
+    #[test]
+    fn resolved_face_preserves_all_other_captured_operands() {
+        let face = native_filter::Matrix {
+            white: 0.9625,
+            black: 0.3625,
+            saturation: 1.,
+            premultiplied_fill: [0.46875; 4],
+        };
+        let expected = [
+            [
+                0.486083984375,
+                -0.1519775390625,
+                -0.0153045654296875,
+                0.6611328125,
+            ],
+            [
+                -0.045166015625,
+                0.37939453125,
+                -0.015350341796875,
+                0.6611328125,
+            ],
+            [
+                -0.045196533203125,
+                -0.1519775390625,
+                0.51611328125,
+                0.6611328125,
+            ],
+        ];
+        for profile in [Style::Regular, Style::Clear, Style::Prominent] {
+            for scheme in [Scheme::Dark, Scheme::Light] {
+                for pressed in [false, true] {
+                    for size in [[68.5, 24.], [120., 36.]] {
+                        let sr = [0., 0., 128., 64.];
+                        let (mut a, _) =
+                            button_size_optics(profile, scheme, pressed, size, sr, 1.).unwrap();
+                        let b = button_resolved_face_optics(
+                            profile, scheme, pressed, size, sr, 1., face,
+                        )
+                        .unwrap();
+                        assert_eq!(b.uniforms.face_rows, expected);
+                        a.uniforms.face_rows = expected;
+                        a.bytes.clear();
+                        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+                    }
+                }
+            }
+        }
+        let invalid = native_filter::Matrix {
+            black: f32::NAN,
+            ..face
+        };
+        assert!(button_resolved_face_optics(
+            Style::Regular,
+            Scheme::Light,
+            true,
+            [68.5, 24.],
+            [0., 0., 128., 64.],
+            1.,
+            invalid
+        )
+        .is_err());
+    }
 }

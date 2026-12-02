@@ -345,10 +345,16 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
   return freeze({uniforms:{...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed:b.bleed,sourceRect:sourceRect.slice(),scope:"Menu scalar family and owned same-input native shader replays; explicit logical source remap, offscreen context and general-size extension",captured:false});
  }
 
- if(captured&&hex&&face===null&&selectedSurfaceScale===null){
+ if(captured&&hex&&selectedSurfaceScale===null&&(face===null||Number.isFinite(face.white)&&face.white<=1)){
   const bytes=Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer,48);
   if(d.getUint16(180,true)===0&&!Number.isFinite(d.getFloat32(52,true)))d.setFloat32(52,1,true);
   if(d.getUint16(190,true)===0&&!Number.isFinite(d.getFloat32(76,true)))d.setFloat32(76,0,true);
+  // A host-resolved adaptive face patches only its twelve half words.
+  // All other captured optical operands remain authoritative.
+  if(face!==null){
+   const m=nativeFaceMatrix({white:face.white,black:face.black,saturation:face.saturation,premultipliedFill:face.fill});
+   bytes.set(Uint8Array.from(m.nativeFaceBinding.match(/../g),v=>parseInt(v,16)),128);
+  }
   const b=decodeAirBackgroundUniforms(bytes,{layout:"sdf264",edr});
   const u={...b.uniforms,displacementMatrix:[1/sourceRect[2],0,0,-1/sourceRect[3]]},bleed={...b.bleed};
   if(size!==null&&size!==undefined&&(!vec(size,2)||size.some(x=>x<=0)))throw RangeError("Invalid button size");
@@ -358,7 +364,7 @@ export function nativeControlOptics(profile,scheme,{sourceRect,pressed=false,edr
    Object.assign(u,{innerAmount:Math.fround((clear?-1:-.8)*dim),innerHeight:reciprocal((clear?.36:.25)*dim),outerAmount:Math.fround(.2*dim),outerHeight:reciprocal(.125*dim),shadowAmount:Math.fround(.625*dim),shadowHeight:reciprocal(.4*dim),blurDistances:[-.5*dim,-1,0,0]});
    if(!clear)Object.assign(bleed,{amount:Math.fround(.35*dim),height:reciprocal(.35*dim)});
   }
-  return freeze({uniforms:u,bleed,sourceRect:sourceRect.slice(),scope:dim===24?"Native owned button binding, host source extent remapped":qualified?"Native mounted button size geometry projected onto retained binding; adaptive state/scale unresolved":"Normal-size portable fallback; unqualified dimensions",captured:dim===24});
+  return freeze({uniforms:u,bleed,sourceRect:sourceRect.slice(),scope:face!==null?"Captured button template with explicit host-resolved native face; no automatic feedback or timing claim":dim===24?"Native owned button binding, host source extent remapped":qualified?"Native mounted button size geometry projected onto retained binding; adaptive state/scale unresolved":"Normal-size portable fallback; unqualified dimensions",captured:dim===24&&face===null});
  }
  // Explicit non-menu graph fallback projected into the existing continuous AIR ABI.
  // Source scale, clamp gamma, auxiliary blur, shadow contribution and extended-white

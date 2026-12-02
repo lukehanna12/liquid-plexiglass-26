@@ -58,3 +58,61 @@ adaptive producer or dynamic timing law.
 The portable `nativeButtonAppearance` descriptor reports `backdropScalarsUnchanged: null` (Rust `backdrop_scalars_unchanged: None`). The exact text/press matrices remain unchanged. Both invariant and changing backdrop observations are retained, so neither a universal static nor a universal changing law is asserted. Hosts may apply the measured layer endpoints, but must not treat the descriptor as a proof of private adaptive behavior.
 
 The explicit vibrant and backdrop-aware matrix operators now execute the recovered fixed_frag_lph_cph algebra for the supplied measured button matrices. The existing host spring remains labelled portable. Native graph order, runtime program and uniform packing are not inferred. See NATIVE_APPEARANCE.md.
+## Adaptive button backdrop handoff | exact-target correction
+
+The invariant-scalar assertion in the original strict probe is not an
+invariant of the native system. It is kept unchanged as a historical
+diagnostic (including its passing and failing receipts), not silently
+retried until it passes. The target qualification now runs
+`native/verify_adaptive_button.py` with the independently retained
+`AdaptiveButtonProbe.swift`. All seven original event sequences are
+tested with seven same-cadence no-event controls. Text matrix words,
+press-overlay matrix words, click count, layer topology, scalar keys,
+and every non-face-black/white scalar word remain exact requirements.
+The current face fill color is captured too. Only the empirically
+variable face endpoints and fill may vary within the validated domains;
+all variations are recorded, including in controls. This is stronger
+coverage of the actual native contract, not a universal claim that
+events cause the feedback.
+
+The new 25F80/M2 receipt retains 14 processes, 72 observations and
+seven processes with adaptive changes (including controls). Separate
+owned-process LLDB traces capture the QuartzCore luminance notification
+and DesignLibrary descriptor words; no other processes were attached.
+A Regular light button received notification 0.5625 and moved from
+black 0.8, white 0.97, white fill alpha 0.25 to black 0.3625, white
+0.9625, white fill alpha 0.46875 (native Float32 words). The latter
+endpoint agrees exactly with the existing bounded Regular capsule
+notification-to-face constructor. Intermediate descriptor values and
+the notification are retained, not converted into a fitted timing law.
+Debugger perturbation makes those times unsuitable as native timing
+evidence. Neither the upstream WindowServer reduction nor the general
+private animation/feedback producer is established.
+
+The JS `components/controls` interface's existing
+`nativeControlOptics(..., {face, ...})` option now preserves the captured
+button template when the host supplies a unit-domain resolved face and
+does not request a different Surface scale. Only the twelve packed
+half words at the face matrix slot change, via the existing native face
+constructor. Other captured operands and existing geometry projection
+are unchanged. `captured:false` identifies the edited template. The
+existing noncaptured and extended-white fallback routes are retained.
+Rust exposes the matching
+`components::controls::button_resolved_face_optics` using
+`native_filter::Matrix`; the returned binding clears its original
+packed bytes to avoid claiming an unmodified capture. It can be passed
+to the existing control frame renderer. The face fill input is
+premultiplied RGBA, not raw CGColor components. Supply updated resolved
+values from the host on each frame; do not infer them solely from the
+pressed flag. Defaults remain the existing explicitly bounded capture
+route. This closes the loss of captured optical operands when using
+current resolved face state, not automatic private scalar generation.
+
+Portable regressions cover all twelve captured button styles,
+appearances and press states, two dimensions, and the retained
+notification-to-descriptor join. Six full adaptive-face frames on Apple
+Metal 3 agree with CPU to 1.1920928955078125e-7 across 2,304 channels;
+each differs from the fixed-face baseline. These are cross-backend
+render tests on a captured template, not native final-display pixel
+equivalence. All raw observation words and probe identities are in
+`evidence/qualification/adaptive-button-backdrop`.

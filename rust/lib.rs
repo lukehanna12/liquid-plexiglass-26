@@ -1122,6 +1122,7 @@ pub mod appearance {
 pub mod components {
     pub mod controls {
         pub use crate::native_controls::button_matrix;
+        pub use crate::native_controls::button_resolved_face_optics;
         pub use crate::native_controls::button_size_optics;
         pub use crate::native_controls::button_text_matrix;
         pub use crate::native_controls::control_shadow_mask;
