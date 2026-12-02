@@ -124,11 +124,11 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged. Window activation review: Exports independent Rust window appearance implementation without changing existing defaults."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged. Window activation review: Exports independent Rust window appearance implementation without changing existing defaults. Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged. Small exact support uses stack-local weights up to 16 entries, with unchanged heap path for wider support."
     },
     {
       "path": "rust/main.rs",
@@ -292,11 +292,11 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference. Window activation review: Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only. Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle."
+      "scope": "WGSL query transport, GPU buffer lifetime, errors and explicit operands; no native capture, GPU instruction equivalence or private dispatch law. GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred. Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference. Window activation review: Retains f32 interval-collapse guard with the exact observed terminal active-window ramp exception only. Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle. Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     },
     {
       "path": "web/air-optics.mjs",
@@ -364,11 +364,11 @@
     },
     {
       "path": "web/canvas.mjs",
-      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
       "line": 1,
       "anchor": "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
-      "scope": "GPU context, resource allocation, fixed source replacement, device lifetime, fragment/CPU route, final sRGB encoding and readback are portable presentation choices. Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing."
+      "scope": "GPU context, resource allocation, fixed source replacement, device lifetime, fragment/CPU route, final sRGB encoding and readback are portable presentation choices. Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing. Reuse only host uniform scratch and the offscreen texture view until resize; unchanged texture dimensions, clear and draw semantics, precision and pixel encoding."
     },
     {
       "path": "web/canvas.wgsl",
@@ -452,19 +452,19 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
       "line": 1,
       "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
       "classification": "mixed",
-      "scope": "Independent continuous native-derived operators; authored interaction reach, shift, lighting, rim/tint, box/diamond choice, f32 transport, query bounds, prefix storage and device dispatch are portable. Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order. Scalar logical interaction and face evaluation preserve left-to-right arithmetic, including leading zero; direct typed lane construction avoids a temporary array."
+      "scope": "Independent continuous native-derived operators; authored interaction reach, shift, lighting, rim/tint, box/diamond choice, f32 transport, query bounds, prefix storage and device dispatch are portable. Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order. Scalar logical interaction and face evaluation preserve left-to-right arithmetic, including leading zero; direct typed lane construction avoids a temporary array. Exact-size bounded device-owned compute scratch reuse, including binding groups, preserves every query lane, output length, dispatch and validation; concurrent batches use separate scratch and failures destroy it. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     },
     {
       "path": "web/half-sampler-gpu.mjs",
-      "gitBlob": "4f74a446cfd0f66d7471ac68fdc5a591d26d568d",
+      "gitBlob": "f9057cc28ebce15949914c9a678fbde065e4e402",
       "line": 1,
       "anchor": "// Standalone integer half compatibility compute; continuous optical rendering is separate.",
       "classification": "host",
-      "scope": "Standalone finite integer sampler dispatch and GPU resource lifecycle, not native GPU instruction or optical field."
+      "scope": "Standalone finite integer sampler dispatch and GPU resource lifecycle, not native GPU instruction or optical field. Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     },
     {
       "path": "web/half-sampler.mjs",
@@ -500,11 +500,11 @@
     },
     {
       "path": "web/native-appearance-gpu.mjs",
-      "gitBlob": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+      "gitBlob": "497492b6bd3d760fe7663058266a1044b48e4f99",
       "line": 1,
       "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
       "classification": "host",
-      "scope": "Owned WebGPU resource and query transport policy, explicit f32 conversion and rejection. No automatic native appearance selection."
+      "scope": "Owned WebGPU resource and query transport policy, explicit f32 conversion and rejection. No automatic native appearance selection. Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     },
     {
       "path": "web/native-appearance.mjs",
@@ -524,11 +524,11 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "gitBlob": "887a3d9529bad695cf2773d4cf76abd651fcab4c",
+      "gitBlob": "4c67d46749c544600d777dc079c837db3c01f662",
       "line": 1,
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "classification": "host",
-      "scope": "Explicit finite half-word transport and unit-alpha validation, GPU allocation and resource lifetime. Source, destination, secondary attachment, mask and coverage are host-supplied; no native ordering or mask producer inferred."
+      "scope": "Explicit finite half-word transport and unit-alpha validation, GPU allocation and resource lifetime. Source, destination, secondary attachment, mask and coverage are host-supplied; no native ordering or mask producer inferred. Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     },
     {
       "path": "web/native-compositor.wgsl",
@@ -697,6 +697,14 @@
       "scope": "Captured native window endpoints, native-derived inactive profiles, analytic rendering, host activation transaction, and explicitly authored optional continuous premultiplied endpoint blending. Default adaptive selection and foreground coverage are bounded assumptions; exact native binding and face inputs supported.",
       "classification": "mixed",
       "gitBlob": "85f8e759a934cbd45c40f9736a1f2e16f812ff1a"
+    },
+    {
+      "path": "web/gpu-batch.mjs",
+      "gitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "line": 1,
+      "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
+      "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources.",
+      "classification": "host"
     }
   ]
 }

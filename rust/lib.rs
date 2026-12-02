@@ -213,47 +213,103 @@ pub fn blur_lod(word: f32, distribution: f32) -> Result<f64> {
 /// Analytic integral of the clamped, piecewise-linear basis along one axis.
 /// Fixed source grid is independent of output sample density.
 pub fn axis_weights(n: usize, lo: f64, hi: f64) -> Result<Vec<f64>> {
+    check_footprint(n, lo, hi)?;
+    let mut weights = vec![0.; n];
+    axis_weights_range(n, lo, hi, 0, &mut weights)?;
+    Ok(weights)
+}
+fn check_footprint(n: usize, lo: f64, hi: f64) -> Result<()> {
     if n == 0 || !finite(&[lo, hi]) || hi < lo {
         return Err(Error("invalid source footprint"));
     }
-    let mut w = vec![0.; n];
+    Ok(())
+}
+// The exact nonzero support is a contiguous clamped range. The dense public
+// API and sparse integration share the original ordered weight arithmetic.
+enum SparseWeights {
+    Inline { values: [f64; 16], len: usize },
+    Heap(Vec<f64>),
+}
+impl SparseWeights {
+    fn new(len: usize) -> Self {
+        if len <= 16 {
+            Self::Inline {
+                values: [0.; 16],
+                len,
+            }
+        } else {
+            Self::Heap(vec![0.; len])
+        }
+    }
+    fn as_mut_slice(&mut self) -> &mut [f64] {
+        match self {
+            Self::Inline { values, len } => &mut values[..*len],
+            Self::Heap(values) => values,
+        }
+    }
+    fn as_slice(&self) -> &[f64] {
+        match self {
+            Self::Inline { values, len } => &values[..*len],
+            Self::Heap(values) => values,
+        }
+    }
+}
+fn sparse_axis_weights(n: usize, lo: f64, hi: f64) -> Result<(usize, SparseWeights)> {
+    check_footprint(n, lo, hi)?;
+    let last = (n - 1) as f64;
+    let start = lo.clamp(0., last).floor() as usize;
+    let end = if hi == lo {
+        (start + 1).min(n - 1)
+    } else {
+        hi.clamp(0., last).ceil() as usize
+    };
+    let mut weights = SparseWeights::new(end - start + 1);
+    axis_weights_range(n, lo, hi, start, weights.as_mut_slice())?;
+    Ok((start, weights))
+}
+fn axis_weights_range(n: usize, lo: f64, hi: f64, start: usize, w: &mut [f64]) -> Result<()> {
+    let end = start + w.len() - 1;
     if n == 1 {
         w[0] = 1.;
-        return Ok(w);
+        return Ok(());
     }
     let last = (n - 1) as f64;
     if hi == lo {
         let p = lo.clamp(0., last);
         let i = p.floor() as usize;
         let t = p - i as f64;
-        w[i] += 1. - t;
-        w[(i + 1).min(n - 1)] += t;
-        return Ok(w);
+        w[i - start] += 1. - t;
+        w[(i + 1).min(n - 1) - start] += t;
+        return Ok(());
     }
     let width = hi - lo;
     if !width.is_finite() {
         return Err(Error("source footprint too large"));
     }
-    w[0] += (hi.min(0.) - lo).max(0.);
-    w[n - 1] += (hi - lo.max(last)).max(0.);
-    let start = lo.max(0.);
-    let end = hi.min(last);
-    if start < end {
-        for i in (start.floor() as usize)..(end.ceil() as usize) {
-            let a = start.max(i as f64) - i as f64;
-            let b = end.min((i + 1) as f64) - i as f64;
+    if start == 0 {
+        w[0] += (hi.min(0.) - lo).max(0.);
+    }
+    if end == n - 1 {
+        w[end - start] += (hi - lo.max(last)).max(0.);
+    }
+    let a0 = lo.max(0.);
+    let b0 = hi.min(last);
+    if a0 < b0 {
+        for i in (a0.floor() as usize)..(b0.ceil() as usize) {
+            let a = a0.max(i as f64) - i as f64;
+            let b = b0.min((i + 1) as f64) - i as f64;
             let d = b - a;
             if d > 0. {
                 let m = (a + b) / 2.;
-                w[i] += d * (1. - m);
-                w[i + 1] += d * m
+                w[i - start] += d * (1. - m);
+                w[i + 1 - start] += d * m
             }
         }
     }
-    for v in &mut w {
+    for v in w {
         *v /= width
     }
-    Ok(w)
+    Ok(())
 }
 #[derive(Clone, Debug)]
 pub struct Scene {
@@ -354,13 +410,19 @@ impl Scene {
         let y = (p[1] - self.origin[1]) / self.step[1];
         let rx = r[0] / self.step[0];
         let ry = r[1] / self.step[1];
-        let wx = axis_weights(self.width, x - rx, x + rx)?;
-        let wy = axis_weights(self.height, y - ry, y + ry)?;
+        let (x0, wx) = sparse_axis_weights(self.width, x - rx, x + rx)?;
+        let (y0, wy) = sparse_axis_weights(self.height, y - ry, y + ry)?;
         let mut out = [0.; 4];
-        for (j, b) in wy.into_iter().enumerate().filter(|(_, b)| *b != 0.) {
-            for (i, a) in wx.iter().enumerate().filter(|(_, a)| **a != 0.) {
+        for (j, b) in wy
+            .as_slice()
+            .iter()
+            .copied()
+            .enumerate()
+            .filter(|(_, b)| *b != 0.)
+        {
+            for (i, a) in wx.as_slice().iter().enumerate().filter(|(_, a)| **a != 0.) {
                 for (k, v) in out.iter_mut().enumerate() {
-                    *v += self.rgba[j * self.width + i][k] * a * b
+                    *v += self.rgba[(y0 + j) * self.width + x0 + i][k] * a * b
                 }
             }
         }

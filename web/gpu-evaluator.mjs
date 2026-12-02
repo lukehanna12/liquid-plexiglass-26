@@ -5,6 +5,7 @@ import {validateViewport} from "./precision.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import {diamond} from "./native-diamond.mjs";
 import {airLPHBackground} from "./air-material.mjs";
+import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 // Host availability is distinct from shader, device and validation failures.
 export class WebGPUUnavailableError extends Error {
  constructor(message="WebGPU unavailable"){super(message);this.name="WebGPUUnavailableError";}
@@ -61,15 +62,16 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
  if(!(scene instanceof ContinuousScene))throw new TypeError("Fixed source required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
+ const shaderSource=startShaderLoad(()=>Promise.all(["./vector-path.wgsl","./continuous.wgsl"].map(async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error("Shader unavailable: "+name);return r.text();})));
  const device=await adapter.requestDevice();
- const owned=[],errors=[];let disposed=false,lost=false;
+ const owned=[],errors=[];let disposed=false,lost=false,batch=null;
  const onError=e=>errors.push(e.error?.message??"Uncaptured GPU error");
  device.addEventListener("uncapturederror",onError);
  device.lost.then(info=>{lost=true;if(!disposed)errors.push(info.message||"Device lost");});
  const alive=()=>{if(disposed)throw Error("Evaluator disposed");if(lost||errors.length)throw Error(errors.join("; ")||"Device lost");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);for(const b of owned)b.destroy();device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();for(const b of owned)b.destroy();device.destroy();}};
  try{
- const chunks=await Promise.all(["./vector-path.wgsl","./continuous.wgsl"].map(async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error("Shader unavailable: "+name);return r.text();}));
+ const chunks=await shaderSource();
  const shader=device.createShaderModule({code:chunks.join("\n")});
  const info=await shader.getCompilationInfo();const compilationErrors=info.messages.filter(x=>x.type==="error");
  if(compilationErrors.length)throw new Error(compilationErrors.map(e=>e.lineNum+":"+e.linePos+" "+e.message).join("\n"));
@@ -83,6 +85,7 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
  const prefix=make(integrator==="prefix"?packPrefix(scene.width,scene.height,source):new Float32Array(4),GPUBufferUsage.STORAGE);
  const meta=make(Float32Array.from([scene.width,scene.height,0,0,...scene.step,integrator==="prefix"?1:0,kernel==="diamond"?1:0]),GPUBufferUsage.UNIFORM);
  const vector=make(path?.curves??new Float32Array(12),GPUBufferUsage.STORAGE);
+ batch=createBatchExecutor(device,pipeline,(input,out)=>[input,src,meta,out,vector,prefix],alive);
  alive();
  return {adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,device:adapter.info.device,description:adapter.info.description,isFallbackAdapter:adapter.info.isFallbackAdapter},
  async evaluate(rows){
@@ -92,15 +95,9 @@ export async function createEvaluator(scene,{path=null,integrator="prefix",kerne
    if(![ix,iy].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1048576))throw new RangeError("Source cell outside experimental transport range");
    data[i*LANES+12]=gx-ix;data[i*LANES+13]=gy-iy;data[i*LANES+52]=ix;data[i*LANES+53]=iy;if(a[5]===7){if(!path)throw new RangeError("Vector query requires prepared path");const [px,py]=a.logical?.geometry??a;data.set([(px-path.origin[0])/path.scale,(py-path.origin[1])/path.scale,path.normalizedTolerance,path.scale],i*LANES+48);}});
   if(!data.every(Number.isFinite)||data.byteLength>limit)throw RangeError("Query batch exceeds GPU binding or f32 domain");
-  let input,out,read;const size=rows.length*OUTPUT*4;
-  try{
-   input=make(data,GPUBufferUsage.STORAGE,false);
-   out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});
-   read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
-   const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[input,src,meta,out,vector,prefix].map((buffer,binding)=>({binding,resource:{buffer}}))});
-   const encoder=device.createCommandEncoder(),pass=encoder.beginComputePass();pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(Math.ceil(rows.length/64));pass.end();encoder.copyBufferToBuffer(out,0,read,0,size);device.queue.submit([encoder.finish()]);
-   await read.mapAsync(GPUMapMode.READ);const values=new Float32Array(read.getMappedRange()).slice();read.unmap();alive();if(!values.every(Number.isFinite))throw Error("Nonfinite GPU result");return values;
-  }finally{input?.destroy();out?.destroy();read?.destroy();}
+  return batch.run(data,rows.length*OUTPUT*4,Math.ceil(rows.length/64),mapped=>{
+   const values=new Float32Array(mapped).slice();if(!values.every(Number.isFinite))throw Error("Nonfinite GPU result");return values;
+  });
  },
  dispose
  };

@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createBatchExecutor,startShaderLoad} from "../web/gpu-batch.mjs";
+
+function fixture(){
+ const buffers=[],binds=[],writes=[],pending=[];
+ let held=false,failMap=false,failAlloc=0,closed=false;
+ const device={
+  limits:{maxBufferSize:32*1024*1024,maxStorageBufferBindingSize:32*1024*1024},
+  createBuffer({size,mappedAtCreation=false}){
+   if(failAlloc&&--failAlloc===0)throw Error("allocation failure");
+   const b={data:new ArrayBuffer(size),mapped:mappedAtCreation,destroyed:0,
+    getMappedRange(){assert.ok(this.mapped&&!this.destroyed);return this.data;},
+    unmap(){assert.ok(this.mapped);this.mapped=false;},
+    async mapAsync(){if(failMap)throw Error("mapping failure");if(held)await new Promise(r=>pending.push(r));if(this.destroyed)throw Error("destroyed");this.mapped=true;},
+    destroy(){this.destroyed++;assert.equal(this.destroyed,1);this.mapped=false;}
+   };buffers.push(b);return b;
+  },
+  createBindGroup({entries}){const b=entries.map(e=>e.resource.buffer);binds.push(b);return b;},
+  createCommandEncoder(){let bound;return {beginComputePass(){return {setPipeline(){},setBindGroup(_,b){bound=b;},dispatchWorkgroups(){new Uint8Array(bound[1].data).set(new Uint8Array(bound[0].data).subarray(0,bound[1].data.byteLength));},end(){}};},copyBufferToBuffer(a,ao,b,bo,size){new Uint8Array(b.data,bo,size).set(new Uint8Array(a.data,ao,size));},finish(){return {};}};},
+  queue:{writeBuffer(b,offset,view){assert.ok(!b.destroyed&&!b.mapped);writes.push(b);new Uint8Array(b.data,offset,view.byteLength).set(new Uint8Array(view.buffer,view.byteOffset,view.byteLength));},submit(){}}
+ };
+ const exec=createBatchExecutor(device,{getBindGroupLayout:()=>({})},(a,b)=>[a,b],()=>{if(closed)throw Error("closed");});
+ const run=a=>exec.run(Uint32Array.from(a),a.length*4,1,m=>new Uint32Array(m).slice());
+ return {buffers,binds,writes,pending,exec,run,hold:()=>held=true,release(){held=false;pending.splice(0).forEach(r=>r());},failMap:v=>failMap=v,failAlloc:v=>failAlloc=v,close(){closed=true;exec.dispose();}};
+}
+test("GPU exact-size scratch reuse preserves results and bounds ownership",async()=>{
+ const saved=[globalThis.GPUBufferUsage,globalThis.GPUMapMode];
+ globalThis.GPUBufferUsage={STORAGE:1,COPY_DST:2,COPY_SRC:4,MAP_READ:8};globalThis.GPUMapMode={READ:1};
+ try{
+  const f=fixture(),a=await f.run([1,2,3]);assert.deepEqual(a,Uint32Array.of(1,2,3));
+  const b=await f.run([8,9,10]);assert.deepEqual(b,Uint32Array.of(8,9,10));assert.deepEqual(a,Uint32Array.of(1,2,3));
+  assert.equal(f.buffers.length,3);assert.equal(f.binds.length,1);assert.equal(f.writes.length,1);
+  f.hold();const p=f.run([11,12,13]),q=f.run([21,22,23]);assert.equal(f.buffers.length,6);assert.notEqual(f.binds[0][0],f.binds[1][0]);f.release();
+  assert.deepEqual(await p,Uint32Array.of(11,12,13));assert.deepEqual(await q,Uint32Array.of(21,22,23));assert.equal(f.buffers.filter(b=>!b.destroyed).length,3);
+  await f.run([7]);assert.equal(f.buffers.filter(b=>!b.destroyed).length,3);
+  f.failMap(true);await assert.rejects(f.run([9]),/mapping failure/);assert.equal(f.buffers.filter(b=>!b.destroyed).length,0);f.failMap(false);
+  f.failAlloc(2);await assert.rejects(f.run([9]),/allocation failure/);assert.equal(f.buffers.filter(b=>!b.destroyed).length,0);
+  await assert.rejects(f.exec.run(Uint32Array.of(1),4,1,()=>{throw Error("decode failure");}),/decode failure/);assert.equal(f.buffers.filter(b=>!b.destroyed).length,0);
+  const large=new Uint32Array(400000);await f.exec.run(large,large.byteLength,1,m=>new Uint32Array(m).slice());assert.equal(f.buffers.filter(b=>!b.destroyed).length,0);
+  await f.run([9]);f.hold();const r=f.run([10]);f.close();f.release();await assert.rejects(r,/closed/);assert.equal(f.buffers.filter(b=>!b.destroyed).length,0);
+  await assert.rejects(f.run([1]),/closed/);f.close();
+ }finally{for(const [i,k] of ["GPUBufferUsage","GPUMapMode"].entries()){if(saved[i]===undefined)delete globalThis[k];else globalThis[k]=saved[i];}}
+});
+
+test("shader source retrieval overlaps device creation; failure is observed exactly",async()=>{
+ let release,started=false;
+ const get=startShaderLoad(()=>{started=true;return new Promise(r=>release=r);});
+ await Promise.resolve();assert.equal(started,true);
+ release("shader");assert.equal(await get(),"shader");
+ const failure=Error("shader fetch failed"),bad=startShaderLoad(()=>{throw failure;});
+ await Promise.resolve();await assert.rejects(bad,e=>e===failure);
+});
+
+test("dispatch and sparse integration receipts bind the reviewed source",async()=>{
+ const {readFile}=await import("node:fs/promises"),root=new URL("../",import.meta.url);
+ const d=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root)));
+ const a=JSON.parse(await readFile(new URL("evidence/optimization/lossless-dispatch/apple.json",root)));
+ const r=JSON.parse(await readFile(new URL("evidence/optimization/lossless-dispatch/rust.json",root)));
+ const blobs=d.losslessDispatchChanges.map(({path,priorGitBlob,gitBlob})=>({path,priorGitBlob,gitBlob}));
+ assert.deepEqual(a.sourceBlobs,blobs);assert.deepEqual(r.sourceBlobs,blobs.filter(x=>x.path==="rust/lib.rs"));
+ assert.equal(a.helperGitBlob,d.addedRuntime.find(x=>x.path==="web/gpu-batch.mjs").gitBlob);
+ assert.equal(a.adapter.vendor,"apple");assert.equal(a.adapter.isFallbackAdapter,false);assert.equal(a.exact,true);assert.equal(a.canvasBytes,86284);
+ assert.equal(a.results.length,5);for(const q of a.results){assert.equal(q.oldSamples.length,9);assert.equal(q.newSamples.length,9);}
+ assert.equal(r.queries,8192);assert.equal(r.oldNs.length,9);assert.equal(r.newNs.length,9);
+});

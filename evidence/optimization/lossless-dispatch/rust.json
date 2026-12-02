@@ -1,0 +1,38 @@
+{
+  "queries": 8192,
+  "width": 1024,
+  "height": 1024,
+  "oldNs": [
+    41134959,
+    41053750,
+    41017542,
+    41245292,
+    40969542,
+    41025541,
+    41050334,
+    41085875,
+    41100750
+  ],
+  "newNs": [
+    1045667,
+    1043125,
+    1045459,
+    1052500,
+    1074542,
+    1063333,
+    1073959,
+    1042625,
+    1071209
+  ],
+  "oldMedianNs": 41053750,
+  "newMedianNs": 1052500,
+  "schema": 1,
+  "scope": "Paired release-mode Rust benchmark; narrow logical box footprints on a 1024x1024 fixed source. Bit-identical output against original dense weight arithmetic. Timing diagnostic only.",
+  "sourceBlobs": [
+    {
+      "path": "rust/lib.rs",
+      "priorGitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383"
+    }
+  ]
+}

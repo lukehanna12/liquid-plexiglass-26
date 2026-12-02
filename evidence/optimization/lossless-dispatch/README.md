@@ -1,0 +1,11 @@
+# Exact dispatch and sparse CPU integration optimization
+
+Prior revision: 7fd0bad0b0ffdabcccce0950ef34bef2a092190a.
+
+Five compute evaluators use a single device-owned exact-size idle scratch set (input, output, readback and bind group). The idle cap is 4 MiB per evaluator, not a new input-size limit. Concurrent dispatches own distinct sets; failed or oversized batches release their allocations, and disposal destroys any idle set. No live devices, rendered pixels, source imagery or logical fields are shared or cached. All shader bytes, dispatch counts, bindings and native numerical operands are unchanged. Shader source retrieval overlaps the device request after successful adapter discovery, with failure settled immediately and propagated by the owning factory. Canvas reuses uniform scratch and its offscreen texture view only until resize.
+
+Rust box integration computes only the exact clamped contiguous support of the original piecewise-linear basis. Up to 16 weights are stack-local; wider footprints use a vector. The public dense weight API is retained. The original accumulation order, division, clamped tails and floating-point operations remain intact. The independent old dense implementation in tests/sparse_box.rs supplies 10,240 bitwise integration comparisons; the ignored paired release-mode benchmark is reproducible and does not set a noisy timing gate.
+
+The Apple hardware A/B receipt compares all five evaluator results for same-size, size-changing and concurrent batches and 86,284 canvas bytes, with exact equality. Nine warmed 4096-row dispatch timings per evaluator and single startup timings are diagnostic only; the latter are confounded by process and shader cache warming. No global startup or frame latency claim is made. Software GPU A/B runs in the existing WebGPU job in addition to all pre-existing tests. Old source-bound receipts continue to use their exact tested bytes rather than being rewritten.
+
+The scratch pool trades bounded idle GPU memory for fewer allocation and bind-group operations; retained slots are disposed with the evaluator. No numerical thresholds or release gates were relaxed. The source history adds distinct reviewed baselines and new qualification receipts. Consumer package size is separate from the repository evidence payload.

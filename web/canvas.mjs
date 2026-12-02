@@ -20,7 +20,8 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
  const device=await adapter.requestDevice();
  let context=null;
  const buffers=[],errors=[];
- let disposed=false,lost=false,target=null,lastFrame=null,reading=false;
+ let disposed=false,lost=false,target=null,targetView=null,lastFrame=null,reading=false;
+ const uniformData=new Float32Array(72);
  const onError=e=>errors.push(e.error?.message??"Uncaptured WebGPU error");
  device.addEventListener("uncapturederror",onError);
  const deviceLost=device.lost.then(info=>{
@@ -42,7 +43,7 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
  function dispose(){
   if(disposed)return;
   disposed=true;lastFrame=null;device.removeEventListener("uncapturederror",onError);
-  try{context?.unconfigure();}finally{try{target?.destroy();target=null;for(const b of buffers)b.destroy();}finally{device.destroy();}}
+  try{context?.unconfigure();}finally{try{target?.destroy();target=null;targetView=null;for(const b of buffers)b.destroy();}finally{device.destroy();}}
  }
  try{
   context=offscreen?null:canvas.getContext("webgpu");
@@ -109,7 +110,8 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
      lastFrame={width,height,route};return;
     }
     if(!identity){
-     const q=makeQuery(surface,...origin,state),data=new Float32Array(72);
+     const q=makeQuery(surface,...origin,state),data=uniformData;
+     data.fill(0);
      data.set(q);data.set(q.logical.diamondStep,14);
      const gx=(origin[0]-scene.origin[0])/scene.step[0],gy=(origin[1]-scene.origin[1])/scene.step[1],ix=Math.floor(gx),iy=Math.floor(gy);
      if(![ix,iy].every(x=>Number.isSafeInteger(x)&&Math.abs(x)<=1048576))throw RangeError("Source origin outside transport range");
@@ -119,12 +121,13 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
      if(path)data.set([...path.origin,path.normalizedTolerance,path.scale],68);
      device.queue.writeBuffer(uniform,0,data);
     }
-    if(offscreen&&(!target||target.width!==width||target.height!==height)){
-     target?.destroy();
+    if(offscreen&&(!target||!targetView||target.width!==width||target.height!==height)){
+     target?.destroy();target=null;targetView=null;
      target=device.createTexture({size:[width,height],format,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
+     targetView=target.createView();
     }
     const encoder=device.createCommandEncoder();
-    const pass=encoder.beginRenderPass({colorAttachments:[{view:(offscreen?target:context.getCurrentTexture()).createView(),clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}]});
+    const pass=encoder.beginRenderPass({colorAttachments:[{view:offscreen?targetView:context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}]});
     if(!identity){pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);}
     pass.end();device.queue.submit([encoder.finish()]);
     lastFrame={width,height,route};

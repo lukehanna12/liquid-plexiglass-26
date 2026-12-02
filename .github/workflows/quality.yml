@@ -83,6 +83,7 @@ jobs:
       - run: node scripts/native-appearance-gpu-check.mjs
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs
+      - run: node scripts/lossless-dispatch-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

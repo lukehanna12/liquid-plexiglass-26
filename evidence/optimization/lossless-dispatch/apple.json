@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "scope": "Exact prior/current evaluator results, repeated/concurrent and size-changing dispatches; canvas resize bytes exact. Single cold-start measurement and nine warmed dispatch timings per evaluator are diagnostic.",
+  "sourceBlobs": [
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "priorGitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80"
+    },
+    {
+      "path": "web/half-sampler-gpu.mjs",
+      "priorGitBlob": "4f74a446cfd0f66d7471ac68fdc5a591d26d568d",
+      "gitBlob": "f9057cc28ebce15949914c9a678fbde065e4e402"
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "priorGitBlob": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+      "gitBlob": "497492b6bd3d760fe7663058266a1044b48e4f99"
+    },
+    {
+      "path": "web/native-compositor-gpu.mjs",
+      "priorGitBlob": "887a3d9529bad695cf2773d4cf76abd651fcab4c",
+      "gitBlob": "4c67d46749c544600d777dc079c837db3c01f662"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "priorGitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f"
+    },
+    {
+      "path": "rust/lib.rs",
+      "priorGitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383"
+    }
+  ],
+  "helperGitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+  "results": [
+    {
+      "name": "presentation",
+      "oldMedianMs": 11.09999942779541,
+      "newMedianMs": 10.100000381469727,
+      "oldSamples": [
+        6.699999809265137,
+        11.09999942779541,
+        11,
+        28.90000057220459,
+        14.899999618530273,
+        10.600000381469727,
+        8,
+        34.39999961853027,
+        14.699999809265137
+      ],
+      "newSamples": [
+        12.09999942779541,
+        7.100000381469727,
+        6.399999618530273,
+        10.300000190734863,
+        7.199999809265137,
+        10.100000381469727,
+        14.199999809265137,
+        9,
+        10.5
+      ],
+      "oldStartupMs": 38.39999961853027,
+      "newStartupMs": 14.59999942779541
+    },
+    {
+      "name": "air",
+      "oldMedianMs": 16.59999942779541,
+      "newMedianMs": 16.59999942779541,
+      "oldSamples": [
+        14.300000190734863,
+        15.59999942779541,
+        17.40000057220459,
+        16.799999237060547,
+        16.200000762939453,
+        16.59999942779541,
+        17.100000381469727,
+        16.59999942779541,
+        15.700000762939453
+      ],
+      "newSamples": [
+        17.699999809265137,
+        17.600000381469727,
+        15.899999618530273,
+        12.200000762939453,
+        15.5,
+        16.59999942779541,
+        18.100000381469727,
+        39.09999942779541,
+        15.600000381469727
+      ],
+      "oldStartupMs": 16.600000381469727,
+      "newStartupMs": 14.700000762939453
+    },
+    {
+      "name": "half",
+      "oldMedianMs": 7.199999809265137,
+      "newMedianMs": 5.5,
+      "oldSamples": [
+        11.40000057220459,
+        6.300000190734863,
+        4.5,
+        7.199999809265137,
+        9.5,
+        7.300000190734863,
+        5,
+        8,
+        3.59999942779541
+      ],
+      "newSamples": [
+        10.699999809265137,
+        4.09999942779541,
+        5.40000057220459,
+        7.09999942779541,
+        5.5,
+        5,
+        4.600000381469727,
+        8.100000381469727,
+        9.399999618530273
+      ],
+      "oldStartupMs": 6.09999942779541,
+      "newStartupMs": 9
+    },
+    {
+      "name": "appearance",
+      "oldMedianMs": 16.600000381469727,
+      "newMedianMs": 16.600000381469727,
+      "oldSamples": [
+        16.800000190734863,
+        16.600000381469727,
+        16.59999942779541,
+        16.600000381469727,
+        16.699999809265137,
+        16.600000381469727,
+        16.59999942779541,
+        16.699999809265137,
+        16.600000381469727
+      ],
+      "newSamples": [
+        20.59999942779541,
+        16.5,
+        16.5,
+        19.40000057220459,
+        13.899999618530273,
+        16.699999809265137,
+        16.600000381469727,
+        16.699999809265137,
+        16.600000381469727
+      ],
+      "oldStartupMs": 13.40000057220459,
+      "newStartupMs": 13.199999809265137
+    },
+    {
+      "name": "compositor",
+      "oldMedianMs": 10.199999809265137,
+      "newMedianMs": 10.800000190734863,
+      "oldSamples": [
+        11.699999809265137,
+        5.100000381469727,
+        6.300000190734863,
+        10.199999809265137,
+        6,
+        10.800000190734863,
+        6.59999942779541,
+        10.300000190734863,
+        13.100000381469727
+      ],
+      "newSamples": [
+        5.800000190734863,
+        10.800000190734863,
+        12.699999809265137,
+        11,
+        13,
+        10.5,
+        7.600000381469727,
+        12.09999942779541,
+        7.90000057220459
+      ],
+      "oldStartupMs": 9.800000190734863,
+      "newStartupMs": 10.800000190734863
+    }
+  ],
+  "exact": true,
+  "canvasBytes": 86284
+}

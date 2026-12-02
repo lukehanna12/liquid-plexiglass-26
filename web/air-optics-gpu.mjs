@@ -1,4 +1,5 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
 import {validateAirUniforms,validateAirBleed,windowBlurStep} from "./air-optics.mjs";
 import {foregroundQueryLanes} from "./air-foreground.mjs";
@@ -20,11 +21,12 @@ export async function createAirOpticsEvaluator(source){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError();
- const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false;
+ const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});
+ const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false,batch=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();device.destroy();}};
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
@@ -32,27 +34,22 @@ export async function createAirOpticsEvaluator(source){
   try{new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();}catch(e){b.destroy();throw e;}if(track)owned.push(b);return b;
  }
  try{
-  const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");
-  const module=device.createShaderModule({code:await response.text()});
+  const module=device.createShaderModule({code:await shaderSource()});
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
   const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
+  batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);
   check();
   const dispatch=async(points,makeQuery)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
     const packed=new Float32Array(points.length*92);points.forEach((p,i)=>{const q=makeQuery(p);q[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");packed.set(q,i*92);});
-    let input,out,read;const size=points.length*12*4;
-    try{
-     input=buffer(packed,GPUBufferUsage.STORAGE,false);
-     out=device.createBuffer({size,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_SRC});
-     read=device.createBuffer({size,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
-     const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[input,values,levels,out].map((buffer,binding)=>({binding,resource:{buffer}}))});
-     const e=device.createCommandEncoder(),pass=e.beginComputePass();pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(Math.ceil(points.length/64));pass.end();e.copyBufferToBuffer(out,0,read,0,size);device.queue.submit([e.finish()]);
-     await read.mapAsync(GPUMapMode.READ);const data=new Float32Array(read.getMappedRange()).slice();read.unmap();check();
+    if(packed.byteLength>limit)throw RangeError("AIR GPU buffer budget");
+    return batch.run(packed,points.length*12*4,Math.ceil(points.length/64),mapped=>{
+     const data=new Float32Array(mapped);
      if(!data.every(Number.isFinite))throw Error("Nonfinite AIR GPU result");
      const nullable=v=>v<0?null:v;
-     return Array.from({length:points.length},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.slice(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
-    }finally{input?.destroy();out?.destroy();read?.destroy();}
+     return Array.from({length:points.length},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.subarray(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
+    });
   };
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null){

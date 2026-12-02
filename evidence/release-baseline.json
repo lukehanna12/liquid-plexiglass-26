@@ -327,18 +327,18 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "line": 46,
+      "line": 47,
       "anchor": "Split each f64 sum",
       "scope": "High/low f32 transport and GPU dispatch are portable implementation choices.",
-      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/canvas.mjs",
-      "line": 100,
+      "line": 101,
       "anchor": "A fragment cannot return",
       "scope": "Canvas, final quadrature, CPU fallback, sRGB output and device lifetime are portable; active-display color is not recovered.",
-      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -447,10 +447,10 @@
     },
     {
       "path": "rust/lib.rs",
-      "line": 612,
+      "line": 674,
       "anchor": "dispatch guard",
       "scope": "Finite coordinate guard and final sampling are not formal native optical bounds.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -767,10 +767,10 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "line": 8,
+      "line": 9,
       "anchor": "Host availability is distinct from shader, device and validation failures.",
       "scope": "Portable GPU host availability classification and failure-safe mapped-buffer lifecycle. Not a native optical law.",
-      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -778,23 +778,23 @@
       "line": 21,
       "anchor": "let context=null;",
       "scope": "Portable context acquisition and resource teardown hardening; not native display composition.",
-      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 22,
+      "line": 23,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/half-sampler-gpu.mjs",
-      "line": 5,
+      "line": 6,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError",
       "scope": "Portable host availability error; integer half sampler arithmetic unchanged.",
-      "gitBlob": "4f74a446cfd0f66d7471ac68fdc5a591d26d568d",
+      "gitBlob": "f9057cc28ebce15949914c9a678fbde065e4e402",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -823,18 +823,18 @@
     },
     {
       "path": "rust/lib.rs",
-      "line": 478,
+      "line": 540,
       "anchor": "let reach = self",
       "scope": "Authored interaction reach, exponential proximity, shift, rim, lighting, tint and film are portable approximations; not recovered native optical feedback.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "line": 20,
+      "line": 21,
       "anchor": "const dim=Math.min(w,h),baseReach=",
       "scope": "Authored hover and press reach, shift, rim, lighting and tint match the Rust presentation approximation, not measured native feedback.",
-      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1063,10 +1063,10 @@
     },
     {
       "path": "web/native-appearance-gpu.mjs",
-      "line": 4,
+      "line": 5,
       "anchor": "export async function createNativeAppearanceEvaluator",
       "scope": "Host-owned GPU dispatch, resource lifetime, f32 transport and numerical validation; no native GPU selection.",
-      "gitBlob": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+      "gitBlob": "497492b6bd3d760fe7663058266a1044b48e4f99",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1111,10 +1111,10 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "line": 6,
+      "line": 7,
       "anchor": "export async function createNativeCompositorEvaluator",
       "scope": "Portable GPU transport and resource policy; unit alpha and finite half input; no inferred native capture or graph.",
-      "gitBlob": "887a3d9529bad695cf2773d4cf76abd651fcab4c",
+      "gitBlob": "4c67d46749c544600d777dc079c837db3c01f662",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1186,7 +1186,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports independent foreground operator; module routing only.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1322,7 +1322,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports the resolved-filter module; no optical arithmetic change.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1410,15 +1410,15 @@
       "line": 1,
       "anchor": "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing.",
-      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/canvas.mjs",
-      "line": 95,
+      "line": 96,
       "anchor": "surface=sdk.resolveSceneMaterial",
       "scope": "Canvas resolves the same finite material selection before query packing, including updated sources. Historical baseline module compatibility is portable test plumbing.",
-      "gitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1426,7 +1426,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1471,10 +1471,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 43,
+      "line": 45,
       "anchor": "q[69]=source.sampling",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1543,10 +1543,10 @@
     },
     {
       "path": "rust/lib.rs",
-      "line": 861,
+      "line": 923,
       "anchor": "pub mod shell;",
       "scope": "Additional optional shell and host font modules only; existing renderer behavior unchanged.",
-      "gitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2271,11 +2271,11 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 16,
+      "line": 17,
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "scope": "Strict f32 transport collapse check except exact observed native active-window terminal step.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540"
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80"
     },
     {
       "path": "web/air-optics.wgsl",
@@ -2890,7 +2890,7 @@
       "line": 1,
       "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
       "scope": "Infer output index from sequential quadrature ordinal instead of storing redundant indices; unchanged dispatch and accumulation order.",
-      "gitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2914,7 +2914,71 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle.",
-      "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "line": 1,
+      "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
+      "scope": "Exact-size bounded device-owned compute scratch reuse, including binding groups, preserves every query lane, output length, dispatch and validation; concurrent batches use separate scratch and failures destroy it.",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "line": 1,
+      "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
+      "scope": "Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle.",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/half-sampler-gpu.mjs",
+      "line": 1,
+      "anchor": "// Standalone integer half compatibility compute; continuous optical rendering is separate.",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks.",
+      "gitBlob": "f9057cc28ebce15949914c9a678fbde065e4e402",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "line": 1,
+      "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks.",
+      "gitBlob": "497492b6bd3d760fe7663058266a1044b48e4f99",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-compositor-gpu.mjs",
+      "line": 1,
+      "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks.",
+      "gitBlob": "4c67d46749c544600d777dc079c837db3c01f662",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/canvas.mjs",
+      "line": 1,
+      "anchor": "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
+      "scope": "Reuse only host uniform scratch and the offscreen texture view until resize; unchanged texture dimensions, clear and draw semantics, precision and pixel encoding.",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/gpu-batch.mjs",
+      "gitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "line": 1,
+      "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
+      "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction.",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/lib.rs",
+      "line": 257,
+      "anchor": "fn sparse_axis_weights",
+      "scope": "Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged.",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -3192,6 +3256,12 @@
       "gitBlob": "5c246c8d275592b34925c37737532c17b0795d45",
       "reviewedSource": "benchmarks/baselines/native-controls/rust-control_evidence.rs.reviewed",
       "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection."
+    },
+    {
+      "path": "web/gpu-batch.mjs",
+      "gitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-gpu-batch.mjs.reviewed",
+      "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
     }
   ],
   "productionChanges": [
@@ -4315,6 +4385,64 @@
       "priorGitBlob": "12dcc348da54f3260ff0c3cf04fd8c6c4bee14b9",
       "gitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
       "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle."
+    }
+  ],
+  "losslessDispatchChanges": [
+    {
+      "path": "web/gpu-evaluator.mjs",
+      "baselineSource": "benchmarks/baselines/lossless-transport/web-gpu-evaluator.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-gpu-evaluator.mjs.reviewed",
+      "priorGitBlob": "a3d413b63a494a345fa21aaceef3d91ba1a50e54",
+      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
+      "scope": "Exact-size bounded device-owned compute scratch reuse, including binding groups, preserves every query lane, output length, dispatch and validation; concurrent batches use separate scratch and failures destroy it. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "baselineSource": "benchmarks/baselines/lossless-transport/web-air-optics-gpu.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-air-optics-gpu.mjs.reviewed",
+      "priorGitBlob": "f0ae3345f63ffb6478e3a06cf8c8ac548a70d540",
+      "gitBlob": "a93a9201e806529b4e986766d3a99a91d8c4bf80",
+      "scope": "Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
+    },
+    {
+      "path": "web/half-sampler-gpu.mjs",
+      "baselineSource": "benchmarks/baselines/lossless-dispatch/web-half-sampler-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-half-sampler-gpu.mjs.reviewed",
+      "priorGitBlob": "4f74a446cfd0f66d7471ac68fdc5a591d26d568d",
+      "gitBlob": "f9057cc28ebce15949914c9a678fbde065e4e402",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "baselineSource": "benchmarks/baselines/appearance/web-native-appearance-gpu.mjs",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-native-appearance-gpu.mjs.reviewed",
+      "priorGitBlob": "c747e56b4b54a3fabea9aaf5ce4f936521bd2b1c",
+      "gitBlob": "497492b6bd3d760fe7663058266a1044b48e4f99",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
+    },
+    {
+      "path": "web/native-compositor-gpu.mjs",
+      "baselineSource": "benchmarks/baselines/appearance/web-native-compositor-gpu.mjs",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-native-compositor-gpu.mjs.reviewed",
+      "priorGitBlob": "887a3d9529bad695cf2773d4cf76abd651fcab4c",
+      "gitBlob": "4c67d46749c544600d777dc079c837db3c01f662",
+      "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources."
+    },
+    {
+      "path": "web/canvas.mjs",
+      "baselineSource": "benchmarks/baselines/automatic-material/web-canvas.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/web-canvas.mjs.reviewed",
+      "priorGitBlob": "c9d8264298ffc8661430d444c19aa65f3b559bd1",
+      "gitBlob": "a144b6771a76f308f22a39f132ef149e03f6f10f",
+      "scope": "Reuse only host uniform scratch and the offscreen texture view until resize; unchanged texture dimensions, clear and draw semantics, precision and pixel encoding."
+    },
+    {
+      "path": "rust/lib.rs",
+      "baselineSource": "benchmarks/baselines/native-controls/rust-lib.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/lossless-dispatch/rust-lib.rs.reviewed",
+      "priorGitBlob": "600d07a1b6e7da0342b9630bda04d4097981d77a",
+      "gitBlob": "f6e7b966576cf4d2f388efb5ff55b56771c9c383",
+      "scope": "Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged. Small exact support uses stack-local weights up to 16 entries, with unchanged heap path for wider support."
     }
   ]
 }
