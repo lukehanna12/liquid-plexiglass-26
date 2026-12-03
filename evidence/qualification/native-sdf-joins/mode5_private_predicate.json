@@ -1,0 +1,284 @@
+{
+  "schema": "liquid-plexiglass-mode5-private-predicate-v1",
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G"
+  },
+  "function": "CA::OGL::emit_sdf_bounds_internal(CA::OGL::Context&, CA::OGL::Layer const*, float, float, float, CA::Vec2<float>, CA::OGL::Surface*, float, float, bool)",
+  "body": {
+    "path": "model/primary_evidence/sdf_bridge/emit_sdf_bounds_internal.bin",
+    "bytes": 2932,
+    "sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42"
+  },
+  "layer_argument_binding": {
+    "argument_register": "x1",
+    "retained_register": "x22",
+    "move_offset": 76,
+    "instruction_word": "0xaa0103f6"
+  },
+  "representation_selector": {
+    "layer_flag_byte_offset": 37,
+    "bit": 1,
+    "set_target_offset": 1120,
+    "exact_tests": [
+      {
+        "offset": 884,
+        "instruction_word": "0x394096cb",
+        "meaning": "load Layer byte +0x25"
+      },
+      {
+        "offset": 888,
+        "instruction_word": "0x3708074b",
+        "meaning": "if bit 1 set branch to cached-lane path"
+      },
+      {
+        "offset": 1000,
+        "instruction_word": "0x394096cc",
+        "meaning": "reload Layer byte +0x25"
+      },
+      {
+        "offset": 1004,
+        "instruction_word": "0x370803ac",
+        "meaning": "if bit 1 set branch to cached-lane path"
+      }
+    ]
+  },
+  "cached_lane_path": {
+    "condition": "Layer.u8[0x25] bit 1 is set",
+    "lane_sources": [
+      {
+        "offset": 1132,
+        "instruction_word": "0xfd404ac4",
+        "source": "8 bytes at Layer+0x90 interpreted by following .2s operations"
+      },
+      {
+        "offset": 1148,
+        "instruction_word": "0x2d531ac4",
+        "source": "two float32 lanes at Layer+0x98"
+      }
+    ],
+    "first_pair_floor_bits": "0x3c23d70a",
+    "first_pair_floor_f32": 0.009999999776482582,
+    "second_pair_floor_source": "target static float loaded before the equality gate; its exact pointed data bytes are not retained by this witness",
+    "gate": [
+      {
+        "compare_offset": 1172,
+        "branch_offset": 1176,
+        "lhs": "lane0",
+        "rhs": "lane1",
+        "failure_target": 1324
+      },
+      {
+        "compare_offset": 1180,
+        "branch_offset": 1184,
+        "lhs": "lane1",
+        "rhs": "lane2",
+        "failure_target": 1324
+      },
+      {
+        "compare_offset": 1188,
+        "branch_offset": 1192,
+        "lhs": "lane2",
+        "rhs": "lane3",
+        "failure_target": 1324
+      }
+    ],
+    "exact_semantics": "Mode 4 is reached only if all three ordered floating-point equality comparisons report EQ after the retained normalization instructions. Any not-equal or unordered comparison branches to the mode-5 block."
+  },
+  "indirect_lane_path": {
+    "condition": "Layer.u8[0x25] bit 1 is clear and both nested pointers are nonnull",
+    "pointer_chain": [
+      {
+        "offset": 764,
+        "instruction_word": "0xf9400ecc",
+        "meaning": "x12 = *(Layer+0x18)"
+      },
+      {
+        "offset": 836,
+        "instruction_word": "0xf940458b",
+        "meaning": "x11 = *(x12+0x88)"
+      },
+      {
+        "offset": 1012,
+        "instruction_word": "0xf940256a",
+        "meaning": "x10 = *(x11+0x48)"
+      }
+    ],
+    "null_pointer_mode4_edges": [
+      {
+        "offset": 1008,
+        "instruction_word": "0xb400060b",
+        "target_offset": 1200
+      },
+      {
+        "offset": 1016,
+        "instruction_word": "0xb40005ca",
+        "target_offset": 1200
+      }
+    ],
+    "normalized_lane_sources": [
+      "double at x10+0x18",
+      "double at x10+0x28",
+      "double at x10+0x38",
+      "double at x10+0x48"
+    ],
+    "equality_chain": [
+      {
+        "offset": 1100,
+        "instruction_word": "0x1e262040",
+        "operation": "fcmp s2,s6"
+      },
+      {
+        "offset": 1104,
+        "instruction_word": "0x1e2404c0",
+        "operation": "fccmp s6,s4,#0,eq"
+      },
+      {
+        "offset": 1108,
+        "instruction_word": "0x1e250480",
+        "operation": "fccmp s4,s5,#0,eq"
+      },
+      {
+        "offset": 1112,
+        "instruction_word": "0x540002a0",
+        "operation": "b.eq",
+        "success_target_offset": 1196
+      },
+      {
+        "offset": 1116,
+        "instruction_word": "0x14000034",
+        "operation": "b",
+        "failure_target_offset": 1324
+      }
+    ],
+    "exact_semantics": "The chained FCMP/FCCMP sequence reaches the mode-4 block only if all three equality relations hold. If any equality fails, FCCMP's fallback flags prevent final EQ and execution reaches the mode-5 block."
+  },
+  "common_outcome": {
+    "mode4_materialization": {
+      "offset": 1208,
+      "instruction_word": "0x1e221006",
+      "value_f32": 4
+    },
+    "mode5_block_offset": 1324,
+    "mode5_materialization": {
+      "offset": 1368,
+      "instruction_word": "0x1e229006",
+      "value_f32": 5
+    },
+    "mode_store": {
+      "offset": 1488,
+      "instruction_word": "0xbd019906",
+      "operation": "str s6,[x8,#0x198]"
+    }
+  },
+  "proved": {
+    "exact_function_body_retained": true,
+    "layer_argument_identity": true,
+    "private_four_lane_equality_predicate_structurally_established": true,
+    "inequality_or_unordered_routes_to_mode5_block": true,
+    "mode4_and_mode5_materializers_identified": true,
+    "private_lane_normalization_instruction_semantics_established": true,
+    "finite_live_mode5_materialization_and_same_event_bridge": true
+  },
+  "not_proved": {
+    "public_state_producer_for_layer_private_lanes": true,
+    "static_floor_data_semantics_complete": true,
+    "live_mode5_materialization_observed": false,
+    "live_mode5_cpu_to_fragment_binding_join": false
+  },
+  "consequence": "The mode-5 trigger is no longer an undirected geometry hypothesis. On the retained 25F80 body, mode selection is structurally controlled by numerical equality of four normalized private scalar lanes obtained either from cached Layer fields or an indirect private representation. The immediate floor for the first two lanes is exactly 0.009999999776482582 (0x3c23d70a as f32; equivalently 0x3f847ae140000000 as f64 before narrowing); the last two lanes are clamped against unretained static floor values that remain symbolic. This narrows the target experiment to finding public/private state that makes the normalized lanes unequal; it does not close LG-P2S-SDF without repeated causal live mode-5 CPU-state\u2192binding-1 joins. The retained live-mode witness now supplies two distinct private cornerRadii mode5 states, each observed twice on the required analytic route with causal CPU48\u2192binding1 equality; LG-P2S-SDF is closed within that recorded scope. A universal public-state formula remains unproved.",
+  "verifier": "model/test_sdf_mode5_private_predicate.py",
+  "normalization_semantics": {
+    "comparison_domain": "The final gate compares the four normalized float32 lanes numerically with AArch64 FCMP/FCCMP equality. +0 and -0 compare equal; any NaN makes the relevant comparison unordered and therefore cannot reach the all-equal mode-4 path.",
+    "cached_representation": {
+      "raw_lanes": [
+        {
+          "lane": 0,
+          "source": "float32 Layer+0x90"
+        },
+        {
+          "lane": 1,
+          "source": "float32 Layer+0x94"
+        },
+        {
+          "lane": 2,
+          "source": "float32 Layer+0x98"
+        },
+        {
+          "lane": 3,
+          "source": "float32 Layer+0x9c"
+        }
+      ],
+      "lanes_0_1": {
+        "floor_bits_f32": "0x3c23d70a",
+        "floor_value": 0.009999999776482582,
+        "exact_sequence": [
+          "mov/movk materialize 0x3c23d70a",
+          "dup v2.2s",
+          "fcmgt v5.2s,v2.2s,v4.2s",
+          "bif v2.8b,v4.8b,v5.8b"
+        ],
+        "ordered_formula": "n_i = max(raw_i, 0x3c23d70a-as-f32) for i in {0,1}",
+        "unordered_behavior": "If raw_i is NaN, FCMGT is false and BIF carries the raw NaN into the normalized lane; the later FCMP is unordered and enters mode 5."
+      },
+      "lanes_2_3": {
+        "floor_source": "float32 static load [x10,#0x12c]",
+        "floor_value_retained": false,
+        "exact_sequence": [
+          "fcmp raw,floor",
+          "fcsel normalized,floor,raw,mi"
+        ],
+        "ordered_formula": "n_i = floor when raw_i < floor, otherwise raw_i, for i in {2,3}",
+        "unordered_behavior": "If raw_i is NaN, MI is false and FCSEL carries the raw NaN; the later FCMP is unordered and enters mode 5."
+      }
+    },
+    "indirect_representation": {
+      "raw_lanes": [
+        {
+          "lane": 0,
+          "source": "float64 *(x10+0x18)"
+        },
+        {
+          "lane": 1,
+          "source": "float64 *(x10+0x28)"
+        },
+        {
+          "lane": 2,
+          "source": "float64 *(x10+0x38)"
+        },
+        {
+          "lane": 3,
+          "source": "float64 *(x10+0x48)"
+        }
+      ],
+      "lanes_0_1": {
+        "floor_bits_f64": "0x3f847ae140000000",
+        "floor_value": 0.009999999776482582,
+        "relation_to_cached_floor": "This binary64 value is exactly the real value represented by cached floor bits 0x3c23d70a before float64-to-float32 narrowing.",
+        "exact_sequence": [
+          "mov/movk materialize 0x3f847ae140000000",
+          "dup v4.2d",
+          "fcmge v5.2d,v4.2d,v2.2d",
+          "bit v2.16b,v4.16b,v5.16b",
+          "fcvtn v2.2s,v2.2d"
+        ],
+        "ordered_formula": "n_i = f32(max(raw_i, 0x3f847ae140000000-as-f64)) for i in {0,1}",
+        "unordered_behavior": "If raw_i is NaN, FCMGE is false and BIT leaves the raw NaN before FCVTN; the final equality gate cannot report EQ for that lane."
+      },
+      "lanes_2_3": {
+        "floor_source": "float64 static load [x9,#0x350]",
+        "floor_value_retained": false,
+        "exact_sequence": [
+          "fcmp raw,floor",
+          "fcsel clamped,floor,raw,ls",
+          "fcvt normalized_f32,clamped_f64"
+        ],
+        "ordered_formula": "n_i = f32(floor) when raw_i <= floor, otherwise f32(raw_i), for i in {2,3}",
+        "unordered_behavior": "If raw_i is NaN, LS is false and FCSEL carries the raw NaN before FCVT; the final equality gate cannot report EQ for that lane."
+      }
+    },
+    "mode_selection_formula": "mode = 4.0f iff FCMP/FCCMP reports EQ for n0==n1, n1==n2, and n2==n3; otherwise mode = 5.0f. The two unretained static floor values are left symbolic and no equality between them or the immediate 0.01 floor is inferred."
+  },
+  "live_mode_join_witness": "model/primary_evidence/sdf_bridge/live_mode_joins.json.xz"
+}
