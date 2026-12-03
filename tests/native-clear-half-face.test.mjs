@@ -51,7 +51,7 @@ test("Clear byte transport remains bounded and does not round arbitrary sources 
  const src=new ContinuousScene(1,1,[...([17,49,201].map(v=>decodeSRGB(v/255))),1]);
  assert.notEqual(resolveSceneMaterial(s,src),s);
  for(const source of [new ContinuousScene(1,1,[.123456,.234567,.345678,1]),new ContinuousScene(1,1,[0,0,0,.5]),new ContinuousScene(2,1,[0,0,0,1,1,1,1,1])])assert.equal(resolveSceneMaterial(s,source),s);
- for(const surface of [glassEffect({...s,rect:[0,0,49,20]}),glassEffect({...s,glass:Glass.clear.interactive()}),glassEffect({...s,glass:Glass.clear.tint([1,0,0,.5])}),glassEffect({...s,union:"u"}),glassEffect({...s,projection:"air-background"})])assert.equal(resolveSceneMaterial(surface,src),surface);
+ for(const surface of [glassEffect({...s,rect:[0,0,50,20]}),glassEffect({...s,glass:Glass.clear.interactive()}),glassEffect({...s,glass:Glass.clear.tint([1,0,0,.5])}),glassEffect({...s,union:"u"}),glassEffect({...s,projection:"air-background"})])assert.equal(resolveSceneMaterial(surface,src),surface);
 });
 test("independent Clear grids confirm every previously observed grayscale source operand",()=>{
  const g=JSON.parse(read("gray-witness.json"));assert.equal(g.lanes,504);assert.equal(g.runs.length,2);

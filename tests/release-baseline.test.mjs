@@ -140,8 +140,14 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const presentation=new Map(record.destinationPresentationChanges.map(r=>[r.path,r]));
  assert.equal(presentation.size,record.destinationPresentationChanges.length);
  for(const path of presentation.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const clearGeometryFrontier=new Map(record.nativeClearGeometryFrontierChanges.map(r=>[r.path,r]));
+ assert.equal(clearGeometryFrontier.size,record.nativeClearGeometryFrontierChanges.length);
+ for(const path of clearGeometryFrontier.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const regularGeometryFrontier=new Map(record.nativeRegularGeometryFrontierChanges.map(r=>[r.path,r]));
+ assert.equal(regularGeometryFrontier.size,record.nativeRegularGeometryFrontierChanges.length);
+ for(const path of regularGeometryFrontier.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

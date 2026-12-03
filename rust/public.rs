@@ -536,6 +536,10 @@ pub fn native_regular_capsule_resolved_binding(
     if d <= 64. {
         return Ok(adaptive);
     }
+    native_static_regular_face_binding(scheme)
+}
+
+fn native_static_regular_face_binding(scheme: Scheme) -> Result<[[u16; 4]; 3]> {
     let light = scheme == Scheme::Light;
     let a = 0.35f32;
     let rgb = if light { a } else { 0. };
@@ -1297,6 +1301,16 @@ impl Effect {
         }
         Ok(s)
     }
+    // Exact realized static Regular controls, not an inferred size threshold.
+    fn observed_static_regular_geometry(&self) -> bool {
+        let [_, _, w, h] = self.rect;
+        match self.shape {
+            PublicShape::Capsule => (w, h) == (128., 128.) || [220., 320.].contains(&w) && h == 95.,
+            PublicShape::Circle => (w, h) == (96., 96.),
+            PublicShape::Rectangle => (w, h) == (120., 96.),
+            PublicShape::Rounded(r) => (w, h) == (240., 96.) && r == [12.; 4],
+        }
+    }
     /// Bind the measured settled native grayscale lattice only on the exact
     /// observed source/geometry domain; no arbitrary source reduction.
     pub fn resolve_scene_material(&self, scene: &Scene) -> Result<Option<Self>> {
@@ -1318,7 +1332,9 @@ impl Effect {
             || self.glass.style == Style::Identity
             || self.glass.has_tint
             || self.glass.interactive
-            || (self.glass.style == Style::Regular && self.shape != PublicShape::Capsule)
+            || (self.glass.style == Style::Regular
+                && self.shape != PublicShape::Capsule
+                && !self.observed_static_regular_geometry())
             || self.path.is_some()
             || self.context.is_some()
             || self.resolved_blur.is_some()
@@ -1326,19 +1342,35 @@ impl Effect {
         {
             return Ok(None);
         }
-        if self.glass.style == Style::Clear {
+        let static_regular =
+            self.glass.style == Style::Regular && self.observed_static_regular_geometry();
+        if self.glass.style == Style::Clear || static_regular {
             let [_, _, w, h] = self.rect;
-            let observed = match self.shape {
-                PublicShape::Capsule => {
-                    w == 220. && [32., 64., 95., 128.].contains(&h)
-                        || (w, h) == (48., 20.)
-                        || (w, h) == (80., 48.)
-                        || (w, h) == (32., 32.)
-                }
-                PublicShape::Rectangle => (w, h) == (120., 64.),
-                PublicShape::Circle => (w, h) == (48., 48.),
-                PublicShape::Rounded(r) => (w, h) == (120., 64.) && r == [12.; 4],
-            };
+            let observed = static_regular
+                || match self.shape {
+                    PublicShape::Capsule => {
+                        w == 220. && [32., 64., 95., 128.].contains(&h)
+                            || (w, h) == (48., 20.)
+                            || (w, h) == (80., 48.)
+                            || (w, h) == (32., 32.)
+                            || [
+                                (49., 20.),
+                                (320., 64.),
+                                (320., 95.),
+                                (64., 64.),
+                                (160., 48.),
+                                (48., 160.),
+                                (240., 48.),
+                                (24., 24.),
+                            ]
+                            .contains(&(w, h))
+                    }
+                    PublicShape::Rectangle => [(120., 64.), (64., 32.)].contains(&(w, h)),
+                    PublicShape::Circle => w == h && [48., 64.].contains(&w),
+                    PublicShape::Rounded(r) => {
+                        [(120., 64.), (240., 48.), (64., 32.)].contains(&(w, h)) && r == [12.; 4]
+                    }
+                };
             if !observed {
                 return Ok(None);
             }
@@ -1380,11 +1412,15 @@ impl Effect {
                     }
                 }
                 if exact {
-                    return Ok(Some(
-                        self.clone()
-                            .with_air_background(true)?
-                            .with_native_uniform_srgb(codes)?,
-                    ));
+                    let effect = self.clone().with_air_background(true)?;
+                    let effect = if static_regular {
+                        effect.with_native_face_binding(Some(
+                            native_static_regular_face_binding(self.glass.scheme)?,
+                        ))?
+                    } else {
+                        effect
+                    };
+                    return Ok(Some(effect.with_native_uniform_srgb(codes)?));
                 }
             }
             return Ok(None);

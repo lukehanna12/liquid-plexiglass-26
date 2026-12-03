@@ -83,6 +83,8 @@ jobs:
       - run: LP_PRODUCTION_BASELINE=1 node scripts/point-specialization-check.mjs
       - run: node scripts/native-face-gpu-check.mjs
       - run: node scripts/native-clear-half-face-gpu-check.mjs
+      - run: node scripts/native-clear-geometry-frontier-gpu-check.mjs
+      - run: node scripts/native-regular-geometry-frontier-gpu-check.mjs
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
       - run: node scripts/vector-gpu-check.mjs
       - run: node scripts/air-optics-gpu-check.mjs

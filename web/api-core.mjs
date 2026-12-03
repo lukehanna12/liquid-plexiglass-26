@@ -101,6 +101,9 @@ export function nativeRegularCapsuleResolvedBinding(size,notification,scheme){
  if(d>65||d>64&&d<64.5)throw RangeError("Unqualified realized capsule boundary");
  const adaptive=nativeRegularCapsuleNotificationBinding(notification,scheme);
  if(d<=64)return adaptive;
+ return nativeStaticRegularFaceBinding(scheme);
+}
+function nativeStaticRegularFaceBinding(scheme){
  const light=scheme==="light",a=Math.fround(.35),rgb=light?a:0;
  return nativeFaceMatrix({white:light?.95:.6,black:light?.5:.2,saturation:1,premultipliedFill:[rgb,rgb,rgb,a]}).nativeFaceBinding;
 }
@@ -271,10 +274,19 @@ function nativeByteRGB(rgb){
 }
 function observedClearGeometry(surface){
  const [,,w,h]=surface.rect;
- if(surface.shape==="capsule")return w===220&&[32,64,95,128].includes(h)||w===48&&h===20||w===80&&h===48||w===32&&h===32;
- if(surface.shape==="rectangle")return w===120&&h===64;
- if(surface.shape==="circle")return w===48&&h===48;
- return surface.shape==="rounded-rectangle"&&w===120&&h===64&&surface.radii.every(v=>v===12);
+ // Exact realized controls from the original half-face and geometry-frontier studies.
+ if(surface.shape==="capsule")return w===220&&[32,64,95,128].includes(h)||w===48&&[20,160].includes(h)||w===80&&h===48||w===32&&h===32||
+  w===49&&h===20||w===320&&[64,95].includes(h)||w===h&&[24,64].includes(w)||[160,240].includes(w)&&h===48;
+ if(surface.shape==="rectangle")return w===120&&h===64||w===64&&h===32;
+ if(surface.shape==="circle")return w===h&&[48,64].includes(w);
+ return surface.shape==="rounded-rectangle"&&(w===120&&h===64||w===240&&h===48||w===64&&h===32)&&surface.radii.every(v=>v===12);
+}
+function observedStaticRegularGeometry(surface){
+ const [,,w,h]=surface.rect;
+ if(surface.shape==="capsule")return w===128&&h===128||[220,320].includes(w)&&h===95;
+ if(surface.shape==="circle")return w===96&&h===96;
+ if(surface.shape==="rectangle")return w===120&&h===96;
+ return surface.shape==="rounded-rectangle"&&w===240&&h===96&&surface.radii.every(v=>v===12);
 }
 const uniformHalf=v=>decodeBinary16(binary16Bits(v));
 function uniformFaceChannel(row,c,hc){
@@ -297,7 +309,7 @@ export function resolveSceneMaterial(surface,scene){
   if(!rgb||!rgb.every((v,i)=>Math.abs(255*encodeSRGB(v)-surface.nativeUniformSRGB[i])<=.50001))throw RangeError("Resolved native uniform source does not match scene");
   return surface;
  }
- if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule")||surface.path||surface.blurContext||surface.union!==null)return surface;
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule"&&!observedStaticRegularGeometry(surface))||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
  const [, ,w,h]=surface.rect;
@@ -311,6 +323,11 @@ export function resolveSceneMaterial(surface,scene){
    const codes=nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
    if(codes)result=glassEffect({...surface,projection:"air-background",nativeUniformSRGB:codes});
   }
+ }else if(observedStaticRegularGeometry(surface)){
+  // Fixed native scheme matrix verified across twelve new owned Regular grids.
+  const gray=observedGraySourceCode(scene.uniformGray);
+  const codes=nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
+  if(codes)result=glassEffect({...surface,projection:"air-background",nativeFaceBinding:nativeStaticRegularFaceBinding(surface.glass.scheme),nativeUniformSRGB:codes});
  }else if(w===320&&h===64&&colored){
   result=glassEffect({...nativeRegularCapsuleEffect(surface,colored[1]/32),nativeUniformSRGB:colored[2]});
  }else{

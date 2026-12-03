@@ -23,7 +23,11 @@
         "scripts/native-controls-gpu-check.mjs",
         "tests/presentation.test.mjs",
         "tests/presentation.rs",
-        "scripts/presentation-gpu-check.mjs"
+        "scripts/presentation-gpu-check.mjs",
+        "tests/native-clear-geometry-frontier.test.mjs",
+        "scripts/native-clear-geometry-frontier-gpu-check.mjs",
+        "tests/native-regular-geometry-frontier.test.mjs",
+        "scripts/native-regular-geometry-frontier-gpu-check.mjs"
       ]
     },
     {
@@ -80,7 +84,11 @@
         "evidence/qualification/native-controls/slider-tracking-words.txt",
         "evidence/qualification/native-controls/interaction/witnesses.json",
         "evidence/qualification/native-controls/interaction/lift-words.txt",
-        "evidence/qualification/native-controls/glass-controls/witnesses.json"
+        "evidence/qualification/native-controls/glass-controls/witnesses.json",
+        "tests/native-clear-geometry-frontier.test.mjs",
+        "scripts/native-clear-geometry-frontier-gpu-check.mjs",
+        "tests/native-regular-geometry-frontier.test.mjs",
+        "scripts/native-regular-geometry-frontier-gpu-check.mjs"
       ]
     },
     {
@@ -170,7 +178,11 @@
         "scripts/native-controls-gpu-check.mjs",
         "tests/extensions/architecture.test.mjs",
         "scripts/check-extensions.mjs",
-        "docs/extensions/README.md"
+        "docs/extensions/README.md",
+        "tests/native-clear-geometry-frontier.test.mjs",
+        "scripts/native-clear-geometry-frontier-gpu-check.mjs",
+        "tests/native-regular-geometry-frontier.test.mjs",
+        "scripts/native-regular-geometry-frontier-gpu-check.mjs"
       ]
     },
     {
