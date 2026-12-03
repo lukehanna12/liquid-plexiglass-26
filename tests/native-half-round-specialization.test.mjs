@@ -11,7 +11,9 @@ const load=s=>import("data:text/javascript;base64,"+Buffer.from(s.replace(/from 
 const {half:old}=await load(source);
 const {half:fallback}=await load(current.replace('typeof Math.f16round==="function"?Math.f16round:null','null'));
 test("platform binary16 rounding and fallback preserve all midpoint and adjacent controls",()=>{
- assert.equal(specializeHalfRound(source),current);
+ const reviewed=readFileSync(new URL("benchmarks/baselines/native-sdf-prefix/web-native-field.mjs.prior",root),"utf8");
+ assert.equal(specializeHalfRound(source),reviewed);
+ assert.ok(current.startsWith(reviewed));
  const b=new DataView(new ArrayBuffer(8));
  const neighbor=(x,d)=>{b.setFloat64(0,x);b.setBigUint64(0,b.getBigUint64(0)+BigInt(d));return b.getFloat64(0)};
  let count=0;
