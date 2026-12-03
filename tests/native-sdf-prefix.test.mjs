@@ -42,3 +42,11 @@ test("continuous asymmetric corners, separate blend and normal matrix operands",
  assert.throws(()=>decodeNativeSdfPrefix(bytes([40,24,0,0,1,0,0,1,0,0,8,0])));
  assert.throws(()=>decodeNativeSdfPrefix(bytes([40,24,5,0,1,0,0,1,0,0,8,0])));
 });
+
+test("indirect equality preserves explicit signed floor; shadow distance does not consume unused normal",()=>{
+ const a=nativeSdfMode([1,1,0,0],{representation:"indirect-f64",secondPairFloor:-0});
+ assert.ok(Object.is(a.normalized[2],-0));assert.ok(Object.is(a.normalized[3],-0));
+ const h=decodeNativeSdfPrefix(bytes([40,24,-4,1,1,0,0,1,0,0,8,0]));
+ const q=nativeSdfAirPoint(h,{position:[1,0],uv:[0,0],fwidth:1,shadowOffset:[-1,0]});
+ assert.equal(q.coverage,0);assert.ok(Number.isFinite(q.shadowDistance));
+});

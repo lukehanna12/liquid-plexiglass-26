@@ -65,3 +65,18 @@ fn asymmetric_mode5_field() {
         }
     }
 }
+
+#[test]
+fn indirect_floor_and_shadow_without_normal() {
+    let (n, _) = native_sdf_mode([1., 1., 0., 0.], NativeSdfRepresentation::IndirectF64, -0.)
+        .unwrap();
+    assert_eq!(n[2].to_bits(), (-0_f32).to_bits());
+    assert_eq!(n[3].to_bits(), (-0_f32).to_bits());
+    let h = NativeSdfPrefix::decode(&bytes([40., 24., -4., 1., 1., 0., 0., 1., 0., 0., 8., 0.]))
+        .unwrap();
+    let q = h
+        .air_point([1., 0.], [0., 0.], 1., [-1., 0.])
+        .unwrap();
+    assert_eq!(q.coverage, 0.);
+    assert!(q.shadow_distance.is_finite());
+}

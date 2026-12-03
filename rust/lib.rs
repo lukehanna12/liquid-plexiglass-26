@@ -1296,9 +1296,6 @@ pub mod components {
 
 pub mod presentation;
 
-#[cfg(feature = "extensions")]
-pub mod extensions;
-
 /// Retained private CPU mode predicate; unresolved static floor is explicit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NativeSdfRepresentation {
@@ -1328,7 +1325,11 @@ pub fn native_sdf_mode(
             raw[i]
         };
         let floor = if i < 2 { first } else { second };
-        (if v < floor { floor } else { v }) as f32
+        (if v < floor || (!cached && v == floor) {
+            floor
+        } else {
+            v
+        }) as f32
     });
     let mode = if normalized.iter().all(|x| *x == normalized[0]) {
         4
@@ -1469,7 +1470,10 @@ impl NativeSdfPrefix {
             (0., [0., 0.], 0.)
         };
         let (shadow_distance, shadow_shape_opacity) = if coverage < 1. {
-            let q = self.field([
+            let mut shadow = *self;
+            shadow.normal_blend = 0.;
+            shadow.normal_matrix = [1., 0., 0., 1.];
+            let q = shadow.field([
                 position[0] + shadow_offset[0],
                 position[1] + shadow_offset[1],
             ])?;
@@ -1487,3 +1491,6 @@ impl NativeSdfPrefix {
         })
     }
 }
+
+#[cfg(feature = "extensions")]
+pub mod extensions;

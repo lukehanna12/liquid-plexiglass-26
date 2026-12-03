@@ -128,13 +128,15 @@ export function nativeSdfMode(raw,{representation,secondPairFloor}={}){
     !["cached-f32","indirect-f64"].includes(representation)||!Number.isFinite(secondPairFloor)||!Number.isFinite(Math.fround(secondPairFloor)))
   throw RangeError("Explicit private radius lanes and static floor required");
  const f=Math.fround,first=f(.01),cached=representation==="cached-f32",floor=cached?f(secondPairFloor):secondPairFloor;
- const normalized=raw.map((x,i)=>{const v=cached?f(x):x,min=i<2?first:floor;return f(v<min?min:v);});
+ const normalized=raw.map((x,i)=>{const v=cached?f(x):x,min=i<2?first:floor;return f(v<min||!cached&&v===min?min:v);});
  return Object.freeze({normalized:Object.freeze(normalized),mode:normalized.every(x=>x===normalized[0])?4:5});
 }
 // AIR 864–1045: native centered coordinates, not public layout coordinates.
-export function nativeSdfField(prefix,point){
+export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
+function boundSdfField(prefix,point,shadow){
  if(!nativeSdfPrefixes.has(prefix)||!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw RangeError("Decoded SDF prefix and finite native position required");
- const {mode,halfExtents:[hw,hh],lanes:[r0,r1,r2,r3],normalBlend,normalMatrix}=prefix,[x,y]=point;
+ const {mode,halfExtents:[hw,hh],lanes:[r0,r1,r2,r3]}=prefix,[x,y]=point;
+ const normalBlend=shadow?0:prefix.normalBlend,normalMatrix=shadow?[1,0,0,1]:prefix.normalMatrix;
  const [a,b,c,d]=normalMatrix;
  const q=Math.abs(mode)===4
   ?mode4Field(x,y,2*hw,2*hh,Math.abs(r2),{blendX:r0,blendY:r1,normalBlend,normalMatrix})
@@ -155,7 +157,7 @@ export function nativeSdfAirPoint(prefix,{position,uv,fwidth,shadowOffset=[0,0]}
  }
  let shadowDistance=0,shadowShapeOpacity=0;
  if(coverage<1){
-  shadowDistance=nativeSdfField(prefix,[position[0]+shadowOffset[0],position[1]+shadowOffset[1]]).distance;
+  shadowDistance=boundSdfField(prefix,[position[0]+shadowOffset[0],position[1]+shadowOffset[1]],true).distance;
   shadowShapeOpacity=1;
  }
  return {uv:[...uv],normal,distance,shadowDistance,coverage,shadowShapeOpacity};

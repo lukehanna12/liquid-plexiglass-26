@@ -450,7 +450,7 @@
       "line": 680,
       "anchor": "dispatch guard",
       "scope": "Finite coordinate guard and final sampling are not formal native optical bounds.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -722,7 +722,7 @@
       "line": 87,
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
       "scope": "Portable standards-based CPU half rounding, exhaustive boundary controls and original fallback. Not a claim about native GPU execution or full optical equivalence.",
-      "gitBlob": "a22ce2f8a3c2a08337246dbacdad67e974c4113b",
+      "gitBlob": "0ea8017525640712a23e5197166a33e86fbfe2ac",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -826,7 +826,7 @@
       "line": 546,
       "anchor": "let reach = self",
       "scope": "Authored interaction reach, exponential proximity, shift, rim, lighting, tint and film are portable approximations; not recovered native optical feedback.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1186,7 +1186,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports independent foreground operator; module routing only.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1322,7 +1322,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports the resolved-filter module; no optical arithmetic change.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1426,7 +1426,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1546,7 +1546,7 @@
       "line": 929,
       "anchor": "pub mod shell;",
       "scope": "Additional optional shell and host font modules only; existing renderer behavior unchanged.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2978,7 +2978,7 @@
       "line": 257,
       "anchor": "fn sparse_axis_weights",
       "scope": "Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3114,7 +3114,7 @@
       "line": 361,
       "anchor": "pub fn uniform_rgb",
       "scope": "Fresh repeated 25F80/M2 native settled Regular capsule face descriptors on eight uniform colored source controls in both appearance schemes. Exact decoded or Float32 RGB transport; bounded 320x64 geometry. No general source brightness producer, spatial reduction or active-display equivalence inferred.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3344,15 +3344,15 @@
       "line": 110,
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
       "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
-      "gitBlob": "a22ce2f8a3c2a08337246dbacdad67e974c4113b",
+      "gitBlob": "0ea8017525640712a23e5197166a33e86fbfe2ac",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/lib.rs",
-      "line": 1302,
+      "line": 1299,
       "anchor": "/// Retained private CPU mode predicate",
       "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
-      "gitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -5717,6 +5717,24 @@
       "baselineSource": "benchmarks/baselines/native-sdf-frame/rust-native_filter.rs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-frame/rust-native_filter.rs.reviewed",
       "scope": "Explicit captured native SDF frame mapping for a single resolved surface; native prefix geometry, mode gate and shifted shadow distance. Caller provides center, native units, axis sign and derivative width. CPU/GPU optical projection; not a private producer or native pixel equivalence claim."
+    }
+  ],
+  "nativeSdfFinalChanges": [
+    {
+      "path": "rust/lib.rs",
+      "priorGitBlob": "59ca802481aecca9546425138876d64100280758",
+      "gitBlob": "d41633c732232eb3dd2ebd5fe23336422b91f0f2",
+      "baselineSource": "benchmarks/baselines/native-sdf-final/rust-lib.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-sdf-final/rust-lib.rs.reviewed",
+      "scope": "Preserve terminal extension guard; exact indirect ordered clamp equality and shifted shadow distance independent of the unused normal. No altered default geometry."
+    },
+    {
+      "path": "web/native-field.mjs",
+      "priorGitBlob": "a22ce2f8a3c2a08337246dbacdad67e974c4113b",
+      "gitBlob": "0ea8017525640712a23e5197166a33e86fbfe2ac",
+      "baselineSource": "benchmarks/baselines/native-sdf-final/web-native-field.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-sdf-final/web-native-field.mjs.reviewed",
+      "scope": "Preserve terminal extension guard; exact indirect ordered clamp equality and shifted shadow distance independent of the unused normal. No altered default geometry."
     }
   ]
 }
