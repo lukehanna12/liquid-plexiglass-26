@@ -75,6 +75,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
+      - run: node scripts/presentation-gpu-check.mjs
       - run: node scripts/point-specialization-check.mjs
       - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
       - run: node scripts/interior-point-edge-check.mjs

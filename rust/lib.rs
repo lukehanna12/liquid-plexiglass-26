@@ -1097,6 +1097,9 @@ pub mod glass {
     }
 }
 pub mod rendering {
+    pub mod frame {
+        pub use crate::presentation::*;
+    }
     pub mod precision {
         pub use crate::Viewport;
     }
@@ -1291,3 +1294,5 @@ pub mod components {
 
 #[cfg(feature = "extensions")]
 pub mod extensions;
+
+pub mod presentation;

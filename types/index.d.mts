@@ -372,3 +372,11 @@ export function appKitGlassButtonEffect(options:{rect:Rect;radii:Vec4;scheme?:Sc
 export function appKitToolbarItemAppearance(options?:Partial<AppKitToolbarItemAppearance>):AppKitToolbarItemAppearance;
 export function toolbarBackgroundPlan(entries:readonly (ToolbarItem|ToolbarSpacer)[]):readonly ToolbarBackgroundGroup[];
 export function toolbarGlassBackground(group:ToolbarBackgroundGroup,options:{rect:Rect;radii:Vec4;scheme?:Scheme;accentColor?:Vec4|null}):Surface|null;
+export interface PresentationPlanOptions {rect:Rect;clip:Rect;origin?:Vec2;logicalWidth:number;pixelRatio?:number;samples?:number;tileSize?:number;maxPixels?:number}
+export interface PresentationTile {readonly pixel:readonly [number,number,number,number];readonly bounds:readonly [number,number,number,number];readonly viewport:Readonly<Viewport>}
+export interface PresentationPlan {readonly rate:number;readonly pixelRatio:number;readonly pixels:number;readonly tiles:readonly PresentationTile[]}
+export type PresentationFrame=Float32Array|Float64Array|Uint8ClampedArray|{rgba:Float32Array|Float64Array|Uint8ClampedArray};
+export function planPresentation(options:PresentationPlanOptions):PresentationPlan;
+export function presentationRGBA8(frame:PresentationFrame,width:number,height:number):Uint8ClampedArray;
+export interface FramePresenter {readonly lastPlan:PresentationPlan|null;draw(options:{logicalWidth:number;origin?:Vec2;samples?:number}):Promise<PresentationPlan>;invalidate():void;dispose():void}
+export function createFramePresenter(host:HTMLElement,provider:(viewport:Readonly<Viewport>,context:{revision:number;isCurrent:()=>boolean})=>PresentationFrame|Promise<PresentationFrame>,options?:{tileSize?:number;maxPixels?:number;onError?:(error:unknown)=>void}):FramePresenter;

@@ -8,3 +8,4 @@ export {inactiveWindowProfile,inactiveWindowUniforms,windowActivationState,reque
 export {CONTROL_EVIDENCE,nativeControlTiming,nativeControlState,nativeControlPose,advanceNativeControl,nativeControlLayout,nativeControlHitTest,nativeControlOptics,nativeControlMatrix,nativeControlForegroundQuery,renderNativeControlFrame,nativeButtonRadius,glassSegmentLayerMatrix} from "./native-controls.mjs";
 export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackdropFace,nativeRegularBackdropFeedback} from "./backdrop-feedback.mjs";
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
+export {planPresentation,presentationRGBA8,createFramePresenter} from "./presentation.mjs";

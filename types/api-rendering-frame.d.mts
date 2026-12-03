@@ -7,3 +7,5 @@ export type {Backend} from "./index.mjs";
 export type {BackendOptions} from "./index.mjs";
 export type {OpticalQuery} from "./index.mjs";
 export type {UnionOptions} from "./index.mjs";
+export {planPresentation,presentationRGBA8,createFramePresenter} from "./index.mjs";
+export type {PresentationPlanOptions,PresentationTile,PresentationPlan,PresentationFrame,FramePresenter} from "./index.mjs";

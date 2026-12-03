@@ -55,3 +55,51 @@ decodeAirForegroundUniforms accepts base80 or sdf128 and an explicit EDR value. 
 When native filter controls and the current captured LPH template are available, use resolveNativeFilter or renderResolvedFilterFrame instead of manually constructing the packed scalar and matrix fields. Rust has native_filter::resolve and Binding::render. Supply the actual source lattice dimensions, selected Surface scale, current resolved color matrices and Context gamma; the adapter intentionally rejects unsupported displacement transforms and requires explicit auxiliary blur words outside the retained scale. See RESOLVED_FILTER.md.
 
 For exact uniform opaque linear-sRGB scenes, the renderer automatically selects the retained settled Regular capsule profile in its measured geometry domain. Use resolveSceneMaterial (Rust Effect::resolve_scene_material) to inspect the selected descriptor. Other source/material combinations retain the documented portable default.
+
+## Destination-pixel presentation for every frame provider
+
+Use the shared `createFramePresenter` browser adapter (from the root or
+`/rendering/frame`) when the host can magnify, resize or pan its display.
+It creates viewport-clipped canvas tiles at the current device-pixel phase,
+not a single texture sized to the entire enlarged object. It responds to
+browser resize, display density changes, visual-viewport pinch/pan and scroll.
+Discrete host/ancestor style and class changes are observed. For continuous CSS animation or externally driven geometry, call `invalidate()` when the host transform changes, or `draw()` with the new logical view. The host
+must be positioned, have a positive size, and have an axis-aligned positive
+uniform transform; rotation, perspective and nonuniform scaling require a
+host-specific mapping.
+
+```js
+import {createFramePresenter, render} from "@dofinances/liquid-plexiglass-26";
+const presenter = createFramePresenter(host, (viewport) =>
+  render(surface, scene, viewport, state)
+);
+await presenter.draw({origin: [0, 0], logicalWidth: 480, samples: 2});
+// On state or source changes, call presenter.draw again or invalidate.
+// On teardown:
+presenter.dispose();
+```
+
+The provider may instead use renderUnion, renderContainer, renderShellFrame
+(including clock/vector outlines, notifications, app gallery, widgets and
+Dock), renderNativeControlFrame, renderWindowGlassFrame, an AIR route, or a
+custom extension's per-sample evaluation. All receive the same destination
+viewport contract. Reuse evaluators when possible; the adapter deliberately
+does not introduce a hidden optical cache or change a native source lattice.
+The browser conversion accepts premultiplied linear-sRGB Float32/Float64 or
+explicitly encoded straight RGBA8 (Uint8ClampedArray). Native working-space
+or EDR output requires an explicit host color conversion before presentation;
+this adapter is SDR, not a native EDR compositor. It will not silently scale
+an old frame while awaiting the latest generation; the glass layer is hidden
+until fresh pixels are ready. Failed frames reject and clear rather than
+soften the previous frame. Rendering full large views or rapidly animated
+complex layers may be expensive; no universal frame-rate guarantee is made.
+
+`planPresentation` provides the pure planner for custom WebGPU or host
+presenters, and Rust's `rendering::frame::plan_presentation` returns the same
+tile viewports for existing Rust renderers. Each tile samples the same
+logical scene and optical functions at a common screen-pixel phase. The
+host supplies a new source if the underlying artwork can be re-rendered at
+greater resolution; a fixed photograph or a captured native mip lattice
+cannot gain information by zooming. Original native floating-point and
+capture semantics remain unchanged. Explicit resource and precision guards
+reject rather than silently reduce the requested resolution.
