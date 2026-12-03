@@ -1292,7 +1292,7 @@ pub mod components {
     }
 }
 
+pub mod presentation;
+
 #[cfg(feature = "extensions")]
 pub mod extensions;
-
-pub mod presentation;
