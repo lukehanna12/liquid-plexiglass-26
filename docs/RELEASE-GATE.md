@@ -18,3 +18,7 @@ The evidence floor is the strongest applicable retained evidence, not the strong
 See the machine-readable scope in evidence/release-scope.json and source annotations in evidence/release-baseline.json and evidence/source-provenance.json. The competitor study remains on the comparison-matrix branch and is not part of this contract.
 
 The final qualification map is [FINAL-QUALIFICATION.md](FINAL-QUALIFICATION.md). The quality workflow is the source-bound executable record; the descriptive map is not a substitute for a passing run.
+
+## Authored-extension qualification
+
+The existing six gates remain unchanged for the native-fidelity model. Explicitly opted-in authored extensions have separate source provenance and mathematical, resolution-independence, parity and performance checks; they must not change native defaults or imply Apple fidelity for original behavior. The workflow checks both default and all-feature Rust builds, the isolated browser graph, and the declared extension checks. See [extension authoring contract](extensions/README.md).

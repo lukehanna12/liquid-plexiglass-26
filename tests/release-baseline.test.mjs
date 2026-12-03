@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
+import {runtimeFiles} from "../scripts/extension-layout.mjs";
+import {fileURLToPath} from "node:url";
 import {finalizePublicParity} from "../benchmarks/public-parity-finalization.mjs";
 import {hardenProduction} from "../benchmarks/production-hardening.mjs";
 import {extendWeb,extendRust} from "../benchmarks/native-face-binding-extension.mjs";
@@ -15,12 +17,7 @@ const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",
 const read=p=>readFile(new URL(p,root));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
- const actual=[];
- for(const dir of ["web","rust","demo"])for(const e of await readdir(new URL(dir+"/",root),{withFileTypes:true})){
-  assert.ok(e.isFile(),"New runtime directory requires review");
-  if(!e.name.endsWith(".test.mjs"))actual.push(dir+"/"+e.name);
- }
- actual.push("Cargo.toml","Cargo.lock");
+ const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
  assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
  const intake=new Map((record.oracleIntegrationChanges??[]).map(r=>[r.path,r]));
  assert.equal(intake.size,(record.oracleIntegrationChanges??[]).length);
@@ -131,8 +128,10 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(adaptiveButtonBackdrop.size,record.adaptiveButtonBackdropChanges.length);
  const backdropFeedback=new Map(record.nativeBackdropFeedbackChanges.map(r=>[r.path,r]));
  assert.equal(backdropFeedback.size,record.nativeBackdropFeedbackChanges.length);
+ const extensionInfrastructure=new Map(record.extensionInfrastructureChanges.map(r=>[r.path,r]));
+ assert.equal(extensionInfrastructure.size,record.extensionInfrastructureChanges.length);
  const previous=async(path,current)=>{
-  for(const layer of [backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

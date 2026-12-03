@@ -26,8 +26,10 @@ try{
   assert.ok(entry.types&&entry.import,key);assert.ok(readFileSync(join(installed,entry.types)).length>0,key);
  }
  assert.equal(Object.keys(metadata.dependencies??{}).length,0);
+ assert.ok(pack.files.some(f=>f.path==="extensions.json"));
+ assert.ok(pack.files.some(f=>f.path==="scripts/extension-layout.mjs"));
  const installedExports=Object.entries(metadata.exports).map(([key])=>metadata.name+(key==="."?"":key.slice(1)));
- writeFileSync(join(consumer,"exports.mjs"),`import assert from "node:assert/strict";const root={...await import(${JSON.stringify(metadata.name)}),...await import(${JSON.stringify(metadata.name+"/reference")}),...await import(${JSON.stringify(metadata.name+"/webgpu")})};for(const path of ${JSON.stringify(installedExports)}){const mod=await import(path);for(const [name,value] of Object.entries(mod))assert.equal(value,root[name],path+" "+name);}`);
+ writeFileSync(join(consumer,"exports.mjs"),`import assert from "node:assert/strict";const root={...await import(${JSON.stringify(metadata.name)}),...await import(${JSON.stringify(metadata.name+"/reference")}),...await import(${JSON.stringify(metadata.name+"/webgpu")})};for(const path of ${JSON.stringify(installedExports)}){const mod=await import(path);if(path===${JSON.stringify(metadata.name+"/extensions")}||path.startsWith(${JSON.stringify(metadata.name+"/extensions/")}))continue;for(const [name,value] of Object.entries(mod))assert.equal(value,root[name],path+" "+name);}`);
  exec(process.execPath,["exports.mjs"],consumer);
 
  const smoke=`

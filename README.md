@@ -95,3 +95,7 @@ General inactive-window Regular/Clear backgrounds, explicit captured active/inac
 ### Native controls
 
 Normal-size segmented controls, Glass buttons, drop-downs and sliders now have an additive native-evidence state/layout/rendering API in both backends. See [Native controls](docs/NATIVE_CONTROLS.md) for measured profiles, timing qualification, host integration and bounded projections.
+
+## Authored extensions
+
+Original custom Liquid Glass features belong to the separately opt-in `extensions` namespace, not the native-fidelity implementation. See the [extension authoring contract](docs/extensions/README.md). No visual extensions are included yet. Native default imports and browser distribution remain unchanged.

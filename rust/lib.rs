@@ -1272,3 +1272,6 @@ pub mod components {
         pub use crate::window_appearance::WindowTransition;
     }
 }
+
+#[cfg(feature = "extensions")]
+pub mod extensions;

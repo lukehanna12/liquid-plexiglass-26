@@ -119,7 +119,10 @@
         "evidence/qualification/native-controls/manifest.json",
         "evidence/qualification/native-controls/receipt.json",
         "evidence/qualification/native-controls/bindings.json",
-        "evidence/qualification/native-controls/glass-controls/witnesses.json"
+        "evidence/qualification/native-controls/glass-controls/witnesses.json",
+        "tests/extensions/architecture.test.mjs",
+        "scripts/check-extensions.mjs",
+        "docs/extensions/README.md"
       ]
     },
     {
@@ -156,7 +159,10 @@
         "tests/native-controls.test.mjs",
         "tests/native_controls.rs",
         "scripts/native-controls-parity.mjs",
-        "scripts/native-controls-gpu-check.mjs"
+        "scripts/native-controls-gpu-check.mjs",
+        "tests/extensions/architecture.test.mjs",
+        "scripts/check-extensions.mjs",
+        "docs/extensions/README.md"
       ]
     },
     {
@@ -171,7 +177,10 @@
         "tests/window-activation.test.mjs",
         "docs/NATIVE_CONTROLS.md",
         "tests/native-controls.test.mjs",
-        "tests/native_controls.rs"
+        "tests/native_controls.rs",
+        "tests/extensions/architecture.test.mjs",
+        "scripts/check-extensions.mjs",
+        "docs/extensions/README.md"
       ]
     }
   ]

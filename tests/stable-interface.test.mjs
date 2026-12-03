@@ -18,7 +18,7 @@ test('stable interface relocation preserves implementation bytes and legacy expo
  assert.equal(Object.keys(root).length,204);assert.equal(Object.keys(expected).length,217);
  const packageJSON=JSON.parse(read('package.json'));const owned=new Set();
  for(const [key,entry] of Object.entries(packageJSON.exports)){
-  if(!key.startsWith('./')||!key.slice(2).includes('/')&&key!=='./metadata')continue;
+  if(key==='./extensions'||key.startsWith('./extensions/')||!key.startsWith('./')||!key.slice(2).includes('/')&&key!=='./metadata')continue;
   const m=await import('../'+entry.import.slice(2));for(const [name,value] of Object.entries(m)){assert.ok(!owned.has(name),name);owned.add(name);assert.equal(value,expected[name],name);}
  }
  assert.deepEqual([...owned].sort(),Object.keys(expected).sort());

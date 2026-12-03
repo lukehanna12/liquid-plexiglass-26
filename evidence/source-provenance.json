@@ -12,11 +12,11 @@
     },
     {
       "path": "Cargo.toml",
-      "gitBlob": "a37ef28c6bd115dff275e955dce38ef2899cce17",
+      "gitBlob": "f59aa7bfa42309e0f4fab1c18c23f633d594edbb",
       "line": 1,
       "anchor": "[package]",
       "classification": "maintenance",
-      "scope": "Rust build/package metadata; no native rendering semantics."
+      "scope": "Rust build/package metadata; no native rendering semantics. Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     },
     {
       "path": "demo/air-fixtures.mjs",
@@ -59,12 +59,20 @@
       "scope": "Isolated browser test host, not native rendering."
     },
     {
-      "path": "package.json",
-      "gitBlob": "2696adb9d169ccb660a864b2efae7e9150bbe2b2",
+      "path": "extensions.json",
+      "gitBlob": "8347a368e9a758f93d23c25af2f0385c8f155476",
       "line": 1,
       "anchor": "{",
       "classification": "maintenance",
-      "scope": "ESM distribution, script wiring and package boundaries are portable host conventions. Stable interface review: static namespace routing only, no new optical arithmetic."
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "d46eefaa22af3266bbd8fd48efc0f669612fd0d2",
+      "line": 1,
+      "anchor": "{",
+      "classification": "maintenance",
+      "scope": "ESM distribution, script wiring and package boundaries are portable host conventions. Stable interface review: static namespace routing only, no new optical arithmetic. Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     },
     {
       "path": "rust/air_foreground.rs",
@@ -123,6 +131,14 @@
       "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection. Retained same-input native menu template bytes alongside original button and timing evidence; not live popup shader transport."
     },
     {
+      "path": "rust/extensions/mod.rs",
+      "gitBlob": "9c58ae1770bca32e148605969b8dae58038c0179",
+      "line": 1,
+      "anchor": "//! Explicit opt-in authored extensions. No features are installed yet.",
+      "classification": "maintenance",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+    },
+    {
       "path": "rust/half_sampler.rs",
       "gitBlob": "55df989cefc81b1266b7fe9d83b5ad8a8bdb28da",
       "line": 1,
@@ -132,11 +148,11 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
-      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged. Window activation review: Exports independent Rust window appearance implementation without changing existing defaults. Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged. Small exact support uses stack-local weights up to 16 entries, with unchanged heap path for wider support. Fresh repeated 25F80/M2 native settled Regular capsule face descriptors on eight uniform colored source controls in both appearance schemes. Exact decoded or Float32 RGB transport; bounded 320x64 geometry. No general source brightness producer, spatial reduction or active-display equivalence inferred. Stable interface review: static namespace routing only, no new optical arithmetic. Button adaptive face: host-supplied current native scalar and premultiplied fill words patch only the captured face rows using the established native constructor; no inferred feedback or timing. Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified."
+      "scope": "Native-derived mode-4/5 and envelope relations in continuous arithmetic. Euclidean shapes, vector/tie handling, bilinear source integration, prefix storage, authored diamond pitch, interaction reach/shift/rim/tint/lighting, output quadrature, coordinate/resource guards and f64 host projection are portable. Export recovered appearance operators, no changes to existing field or optical math. Exports independent foreground operator; module routing only. Exports the resolved-filter module; no optical arithmetic change. Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred. Additional optional shell and host font modules only; existing renderer behavior unchanged. Window activation review: Exports independent Rust window appearance implementation without changing existing defaults. Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged. Small exact support uses stack-local weights up to 16 entries, with unchanged heap path for wider support. Fresh repeated 25F80/M2 native settled Regular capsule face descriptors on eight uniform colored source controls in both appearance schemes. Exact decoded or Float32 RGB transport; bounded 320x64 geometry. No general source brightness producer, spatial reduction or active-display equivalence inferred. Stable interface review: static namespace routing only, no new optical arithmetic. Button adaptive face: host-supplied current native scalar and premultiplied fill words patch only the captured face rows using the established native constructor; no inferred feedback or timing. Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified. Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     },
     {
       "path": "rust/main.rs",
@@ -577,6 +593,14 @@
       "anchor": "export * from \"./api-sampling-scene.mjs\";",
       "classification": "maintenance",
       "scope": "Static public interface re-exports only; defining implementation and established evidence scope remain unchanged."
+    },
+    {
+      "path": "types/extensions/index.d.mts",
+      "gitBlob": "c47f8bfeea216d1c8c9e7b7e3d8e1a78a3dfb05d",
+      "line": 1,
+      "anchor": "/** Explicit opt-in authored extensions. No features are installed yet. */",
+      "classification": "maintenance",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     },
     {
       "path": "types/index.d.mts",
@@ -1161,6 +1185,14 @@
       "anchor": "/*",
       "classification": "mixed",
       "scope": "Finite recovered geometry mode relations and measured Clear projection; CSS radius normalization, Euclidean shapes, mode extensions, seam interpolation and spring parameters are portable."
+    },
+    {
+      "path": "web/extensions/index.mjs",
+      "gitBlob": "01b47ac9a7106d89fe1ded5182430dccd46a763f",
+      "line": 1,
+      "anchor": "// Explicit opt-in authored-extension namespace. No features are installed yet.",
+      "classification": "maintenance",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     },
     {
       "path": "web/gpu-batch.mjs",

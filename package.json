@@ -238,13 +238,18 @@
       "types": "./types/api-components.d.mts",
       "import": "./web/api-components.mjs",
       "default": "./web/api-components.mjs"
+    },
+    "./extensions": {
+      "types": "./types/extensions/index.d.mts",
+      "import": "./web/extensions/index.mjs",
+      "default": "./web/extensions/index.mjs"
     }
   },
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test web/*.test.mjs tests/*.test.mjs",
+    "test": "node --test web/*.test.mjs tests/*.test.mjs tests/extensions/architecture.test.mjs",
     "serve": "node scripts/serve.mjs",
     "bench": "node scripts/bench.mjs",
     "check:package": "node scripts/package-check.mjs",
@@ -252,7 +257,9 @@
     "build:browser": "node scripts/build-browser.mjs",
     "check:types": "node scripts/check-types.mjs",
     "check:rust-package": "python3 scripts/check-rust-package.py",
-    "build:private-release": "python3 scripts/private-distribution.py"
+    "build:private-release": "python3 scripts/private-distribution.py",
+    "check:extensions": "node scripts/check-extensions.mjs",
+    "check:extensions:gpu": "node scripts/check-extensions.mjs gpu"
   },
   "description": "Native-evidence continuous optical field with independent Rust and WebGPU implementations",
   "files": [
@@ -264,7 +271,10 @@
     "scripts/serve.mjs",
     "scripts/build-browser.mjs",
     "types",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "extensions.json",
+    "scripts/extension-layout.mjs",
+    "!web/**/*.test.mjs"
   ],
   "devDependencies": {
     "esbuild": "0.25.12",

@@ -450,7 +450,7 @@
       "line": 680,
       "anchor": "dispatch guard",
       "scope": "Finite coordinate guard and final sampling are not formal native optical bounds.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -826,7 +826,7 @@
       "line": 546,
       "anchor": "let reach = self",
       "scope": "Authored interaction reach, exponential proximity, shift, rim, lighting, tint and film are portable approximations; not recovered native optical feedback.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1186,7 +1186,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports independent foreground operator; module routing only.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1322,7 +1322,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exports the resolved-filter module; no optical arithmetic change.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1426,7 +1426,7 @@
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "scope": "Exact uniform grayscale detection during immutable scene construction and retained across rebase. No private luma law inferred.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1546,7 +1546,7 @@
       "line": 929,
       "anchor": "pub mod shell;",
       "scope": "Additional optional shell and host font modules only; existing renderer behavior unchanged.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2978,7 +2978,7 @@
       "line": 257,
       "anchor": "fn sparse_axis_weights",
       "scope": "Exact contiguous nonzero support for Rust box integration; retain original tail and cell weight arithmetic, division and y/x/channel accumulation order. Public dense weights API remains unchanged.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3114,7 +3114,7 @@
       "line": 361,
       "anchor": "pub fn uniform_rgb",
       "scope": "Fresh repeated 25F80/M2 native settled Regular capsule face descriptors on eight uniform colored source controls in both appearance schemes. Exact decoded or Float32 RGB transport; bounded 320x64 geometry. No general source brightness producer, spatial reduction or active-display equivalence inferred.",
-      "gitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3834,6 +3834,18 @@
       "gitBlob": "1abc23641af7d69dd835fcdf72d077722879e295",
       "reviewedSource": "benchmarks/baselines/native-backdrop-feedback/web-backdrop-feedback.mjs.reviewed",
       "scope": "Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified."
+    },
+    {
+      "path": "web/extensions/index.mjs",
+      "gitBlob": "01b47ac9a7106d89fe1ded5182430dccd46a763f",
+      "reviewedSource": "benchmarks/baselines/extensions-infrastructure/web-extensions-index.mjs.reviewed",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+    },
+    {
+      "path": "rust/extensions/mod.rs",
+      "gitBlob": "9c58ae1770bca32e148605969b8dae58038c0179",
+      "reviewedSource": "benchmarks/baselines/extensions-infrastructure/rust-extensions-mod.rs.reviewed",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
     }
   ],
   "productionChanges": [
@@ -5337,6 +5349,24 @@
       "scope": "Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified.",
       "priorGitBlob": "725b61da5d3a0584fa9d99ab34724489f4ef74d7",
       "baselineSource": "benchmarks/baselines/native-backdrop-feedback/web-api-optics-bindings.mjs.prior"
+    }
+  ],
+  "extensionInfrastructureChanges": [
+    {
+      "path": "Cargo.toml",
+      "gitBlob": "f59aa7bfa42309e0f4fab1c18c23f633d594edbb",
+      "reviewedSource": "benchmarks/baselines/extensions-infrastructure/Cargo.toml.reviewed",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes.",
+      "priorGitBlob": "a37ef28c6bd115dff275e955dce38ef2899cce17",
+      "baselineSource": "benchmarks/baselines/extensions-infrastructure/Cargo.toml.prior"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "3f9d7f8ded348c7569091ca4108ca909527a19bb",
+      "reviewedSource": "benchmarks/baselines/extensions-infrastructure/rust-lib.rs.reviewed",
+      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes.",
+      "priorGitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
+      "baselineSource": "benchmarks/baselines/extensions-infrastructure/rust-lib.rs.prior"
     }
   ]
 }

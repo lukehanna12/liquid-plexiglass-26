@@ -35,6 +35,9 @@ with tempfile.TemporaryDirectory(prefix="lp26-release-", dir=OUT.parent) as tmp:
     shutil.copy2(crate, d / crate.name)
     shutil.rmtree(d / "cargo-target")
     run("node", "scripts/build-browser.mjs", str(d / "browser"))
+    catalog = json.loads((ROOT / "extensions.json").read_text())
+    if any("web" in item["targets"] for item in catalog["features"]):
+        run("node", "scripts/build-browser.mjs", str(d / "browser-extensions"), "all-extensions")
     files = []
     for f in sorted(d.rglob("*")):
         if f.is_file():

@@ -21,6 +21,8 @@ jobs:
       - run: npm test
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
+      - run: cargo test --all-features
+      - run: npm run check:extensions
       - run: node scripts/parity.mjs
       - run: node scripts/optical-parity.mjs
       - run: node scripts/air-parity.mjs
@@ -44,6 +46,7 @@ jobs:
       - run: cargo fmt --all --check
       - run: npm run check:package
       - run: node scripts/build-browser.mjs dist/stable-interface-all all
+      - run: node scripts/build-browser.mjs dist/authored-extensions all-extensions
       - run: node scripts/build-browser.mjs dist/stable-interface-clock components/clock
       - run: npm run check:rust-package
       - run: cargo doc --offline --no-deps
@@ -93,6 +96,7 @@ jobs:
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
+      - run: npm run check:extensions:gpu
       - uses: actions/upload-artifact@v4
         if: always()
         with:

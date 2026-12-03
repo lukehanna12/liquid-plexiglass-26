@@ -15,7 +15,10 @@ def run(args, cwd=ROOT):
 
 with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
     d = Path(temp)
-    package = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]
+    manifest = tomllib.loads((ROOT / "Cargo.toml").read_text())
+    package = manifest["package"]
+    assert manifest["features"]["default"] == []
+    assert manifest["features"]["extensions"] == []
     assert package["publish"] is False
     name, version = package["name"], package["version"]
     run(["cargo", "package", "--offline", "--allow-dirty", "--target-dir", str(d / "target")])
@@ -74,4 +77,8 @@ fn standalone_consumer() {
 }
 """)
     run(["cargo", "test", "--offline", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)
+    assert "rust/extensions/mod.rs" in names
+    with (consumer / "src/lib.rs").open("a") as f:
+        f.write("\n#[test]\nfn opt_in_extensions() { #[allow(unused_imports)] use liquid_plexiglass_26::extensions; }\n")
+    run(["cargo", "test", "--offline", "--features", name + "/extensions", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)
     print(json.dumps({"version":version,"private":True,"files":len(names),"archiveBytes":archive.stat().st_size,"sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"packagedBuild":"passed","externalConsumer":"passed"}))
