@@ -1,0 +1,1644 @@
+{
+  "target": "25F80 Apple M2",
+  "sourceCommit": "521f1c90de9c7eb64ab1a0e8546984da6352b888",
+  "scope": "Owned-process live observer, hysteresis and spring traces; callback arithmetic reconstructed separately, not observed renderer inputs.",
+  "sourceSHA256": {
+    "Probe.swift": "7565028b08431c4a047f30aab1abf161eb9b84144915482eef9a6e21b10c2241",
+    "GrayProbe.swift": "206044d3345750a2ea0e5ec2d7728613a5e6f8a474e91c535e7f9dd4fe3a5ead",
+    "join.py": "f49275693aabeda7a0a3bc90111cf28253345c3e4a3d9dab3191b72a5f2f4769",
+    "spring_join.py": "feb6380f8c4518e235c519fcd3268396f822a1e0b8cc007800f6ac70047dea52",
+    "branch.py": "e3e507f3f8634eeadb858d01da9396e28d1f52ac558b4d7488aeb2e2bb9bc191",
+    "actual_timing.py": "4bdab971177b90b55cd05ea41fbda393e6dd116b253e19a421093ffcf6c2b335"
+  },
+  "join": {
+    "modules": {
+      "QuartzCore": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97"
+    },
+    "quantizerCode": "0850a8520101271e0008211e0040261e0890a7520101271e0808211e",
+    "rows": [
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+      },
+      {
+        "site": "delegate",
+        "word": "0000103f"
+      },
+      {
+        "site": "observer",
+        "word": "0000103f",
+        "optionalTag": 0
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fe3af4b3fec51783f0000803f0000803f0000803f0000803fea1c813e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f360f403fec51783f0000803f0000803f0000803f0000803f97bd8c3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f07452f3fec51783f0000803f0000803f0000803f0000803fc6879d3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f11591e3fec51783f0000803f0000803f0000803f0000803fbc73ae3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f37680f3fec51783f0000803f0000803f0000803f0000803f9664bd3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803ff716033fec51783f0000803f0000803f0000803f0000803fd6b5c93e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f22b2f23eec51783f0000803f0000803f0000803f0000803fbc73d33e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f36b4e33eec51783f0000803f0000803f0000803f0000803fb2f2da3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f6863d83eec51783f0000803f0000803f0000803f0000803f1a9be03e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f7af7cf3eec51783f0000803f0000803f0000803f0000803f10d1e43e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fcac3c93eec51783f0000803f0000803f0000803f0000803fe8eae73e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f063cc53eec51783f0000803f0000803f0000803f0000803fca2eea3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f30f2c13eec51783f0000803f0000803f0000803f0000803fb6d3eb3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f2e92bf3eec51783f0000803f0000803f0000803f0000803fb703ed3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fcadcbd3eec51783f0000803f0000803f0000803f0000803f69deed3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f2ca3bc3e2feb773f0000803f0000803f0000803f0000803f387bee3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fe0c2bb3e097b773f0000803f0000803f0000803f0000803f5eebee3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fce22bb3e002b773f0000803f0000803f0000803f0000803f663bef3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fc2b0ba3efaf1763f0000803f0000803f0000803f0000803f6c74ef3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803fa25fba3e6ac9763f0000803f0000803f0000803f0000803ffd9cef3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803ffa25ba3e96ac763f0000803f0000803f0000803f0000803fd1b9ef3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f0efdb93e2098763f0000803f0000803f0000803f0000803f46ceef3e00"
+      },
+      {
+        "site": "descriptor",
+        "descriptor": "0000803f9a99b93e6666763f0000803f0000803f0000803f0000803f0000f03e00"
+      }
+    ],
+    "errors": []
+  },
+  "springRuns": [
+    {
+      "name": "spring_join.log",
+      "scheme": "light",
+      "initial": 1,
+      "modules": {
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA"
+      },
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "observer",
+          "word": "0x3f100000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0166952916624723,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f242c4a3fec51783f0000803f0000803f0000803f0000803fa9a0823e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.048662333327229135,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f577f3e3fec51783f0000803f0000803f0000803f0000803f764d8e3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.08955979165330064,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f21122a3fec51783f0000803f0000803f0000803f0000803facbaa23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.1467268749984214,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff10d0e3fec51783f0000803f0000803f0000803f0000803fdcbebe3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.18477574999269564,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8bf1003fec51783f0000803f0000803f0000803f0000803f42dbcb3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.23984187499445397,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc261e63eec51783f0000803f0000803f0000803f0000803fec9bd93e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.26834558333212044,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ffe71db3eec51783f0000803f0000803f0000803f0000803fce13df3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3123463333322434,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7af7cf3eec51783f0000803f0000803f0000803f0000803f10d1e43e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3390159166592639,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f12dbca3eec51783f0000803f0000803f0000803f0000803f445fe73e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.38728124999033753,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6022c43eec51783f0000803f0000803f0000803f0000803f9ebbea3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.43117862498911563,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc66dc03eec51783f0000803f0000803f0000803f0000803feb95ec3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.4931607499893289,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803faa52bd3eee42783f0000803f0000803f0000803f0000803f7823ee3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5398450416541891,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe8e9bb3e8d8e773f0000803f0000803f0000803f0000803fdad7ee3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5857534999959171,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcc08bb3eff1d773f0000803f0000803f0000803f0000803f6848ef3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6234405416616937,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff68cba3e14e0763f0000803f0000803f0000803f0000803f5286ef3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6636712499894202,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb43aba3ef3b6763f0000803f0000803f0000803f0000803f74afef3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7081139166548382,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8a00ba3ede99763f0000803f0000803f0000803f0000803f88ccef3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7581454583269078,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9a99b93e6666763f0000803f0000803f0000803f0000803f0000f03e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "spring-dark-0.625.log",
+      "scheme": "dark",
+      "initial": 0,
+      "modules": {
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA"
+      },
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d0000003f0000803f0000000000000000000000000000803e00"
+        },
+        {
+          "site": "observer",
+          "word": "0x3f200000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "spring",
+          "time": 0.016674291662639007,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3df1c0033f0000803f00000000000000000000000063ae823e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.041828541667200625,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3d7509103f0000803f00000000000000000000000078748b3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.07053408333740663,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcccc3dbd38253f0000803f0000000000000000000000003e969a3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.09929895833192859,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ffa98fa3db9ec383f0000803f00000000000000000000000016a9a83e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.12365354166831821,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd9e1463e10524b3f0000803f000000000000000000000000e7ccb53e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.15495345833187457,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5092873ec2625d3f0000803f00000000000000000000000042b4c23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.18537037499481812,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6488a53e6666663f0000803f0000000000000000000000009267cd3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.21873408333340194,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa8febf3e6666663f0000803f000000000000000000000000f3dad63e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.2552362499991432,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd0ffd53e6666663f0000803f000000000000000000000000cab6de3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.2988878333271714,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3477e83e6666663f0000803f000000000000000000000000264fe53e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.33745904166426044,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1c26f43e6666663f0000803f000000000000000000000000547be93e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3711934583261609,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4c0bfb3e6666663f0000803f000000000000000000000000c0f1eb3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.4028891666675918,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9c9fff3e6666663f0000803f0000000000000000000000006f94ed3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.43527800000447314,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fdcae013f6666663f0000803f0000000000000000000000009eeaee3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.46947308332892135,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fda07033f6666663f0000803f0000000000000000000000000ae1ef3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5039719166670693,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff613043f6666663f0000803f0000000000000000000000008ca0f03e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5339653333358001,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803faab0043f6666663f0000803f0000000000000000000000007a10f13e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5622897499997634,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3219053f6666663f0000803f000000000000000000000000245bf13e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5973308749962598,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb281053f6666663f0000803f000000000000000000000000c9a5f13e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6248695416579721,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f92b8053f6666663f0000803f000000000000000000000000fbccf13e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6548422916675918,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd2e6053f6666663f0000803f00000000000000000000000004eef13e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6854252499906579,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fce08063f6666663f0000803f0000000000000000000000004a06f23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7187064166646451,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f1824063f6666663f0000803f000000000000000000000000c819f23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7520766249945154,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7237063f6666663f0000803f0000000000000000000000009b27f23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7854091250046622,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6666063f6666663f0000803f0000000000000000000000002449f23e00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "spring-light-0.35.log",
+      "scheme": "light",
+      "initial": 1,
+      "modules": {
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA"
+      },
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "observer",
+          "word": "0x3eb00000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0166800000006333,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd0db483fec51783f0000803f0000803f0000803f0000803ffdf0833e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.04224437499942724,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f12f63b3fec51783f0000803f0000803f0000803f0000803fbbd6903e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.07210554166522343,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa0b7253fec51783f0000803f0000803f0000803f0000803f2d15a73e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.110801333328709,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f331f073fec51783f0000803f0000803f0000803f0000803f9aadc53e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.1460674583358923,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fda6be13eec51783f0000803f0000803f0000803f0000803fe016dc3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.1671583333372837,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7ab6c63eec51783f0000803f0000803f0000803f0000803f9171e93e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.2004613333265297,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f2a40a73eae396d3f0000803f0000803f0000803f0000803fb82cf93e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.23379520833259448,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff2dd8e3e9208613f0000803f0000803f0000803f0000803feaae023f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.2671740833320655,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f63bc783eb2c8573f0000803f0000803f0000803f0000803fda4e073f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.30046441666490864,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f7b185d3eb8df503f0000803f0000803f0000803f0000803f58c30a3f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.33379887499904726,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9fae483e41c54b3f0000803f0000803f0000803f0000803f93500d3f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3671303750015795,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fbfbc393ec908483f0000803f0000803f0000803f0000803fcf2e0f3f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.40046745832660235,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fdbde2e3e5051453f0000803f0000803f0000803f0000803f8c8a103f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.4352295416611014,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fdb02273e505a433f0000803f0000803f0000803f0000803f0c86113f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.467144541660673,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fdb59213e10f0413f0000803f0000803f0000803f0000803f2c3b123f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5004692916700151,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff3491d3e16ec403f0000803f0000803f0000803f0000803f28bd123f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5346147499949438,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fab611a3e0432403f0000803f0000803f0000803f0000803f321a133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5671356249949895,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f334e183e26ad3f3f0000803f0000803f0000803f0000803fa05c133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6004819166701054,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f63d3163e724e3f3f0000803f0000803f0000803f0000803ffa8b133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6338007500016829,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc7c5153e0b0b3f3f0000803f0000803f0000803f0000803faead133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6671521666721674,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f2306153e22db3e3f0000803f0000803f0000803f0000803fa2c5133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7004621666710591,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f137e143e1eb93e3f0000803f0000803f0000803f0000803fa4d6133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7338184583350085,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f8f1d143efda03e3f0000803f0000803f0000803f0000803fb5e2133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.7671385416615522,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f23d9133ee28f3e3f0000803f0000803f0000803f0000803f42eb133f00"
+        },
+        {
+          "site": "spring",
+          "time": 0.800491999994847,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f3333133e66663e3f0000803f0000803f0000803f0000803f0000143f00"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "spring-light-0.75.log",
+      "scheme": "light",
+      "initial": 1,
+      "modules": {
+        "SwiftUICore": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+        "DesignLibrary": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA"
+      },
+      "rows": [
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc4c3fec51783f0000803f0000803f0000803f0000803f0000803e00"
+        },
+        {
+          "site": "observer",
+          "word": "0x3f400000"
+        },
+        {
+          "site": "spring",
+          "time": 0.0,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "spring",
+          "time": 0.01672112500818912,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f6d4c4b3fec51783f0000803f0000803f0000803f0000803f6080813e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.0447029166680295,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f0985453fec51783f0000803f0000803f0000803f0000803fc447873e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.07156433333875611,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f4ee93d3fec51783f0000803f0000803f0000803f0000803f7fe38e3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.0992850416660076,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb607363fec51783f0000803f0000803f0000803f0000803f17c5963e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.13261749999946915,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f32f62c3fec51783f0000803f0000803f0000803f0000803f9bd69f3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.16600466666568536,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fc94f253fec51783f0000803f0000803f0000803f0000803f047da73e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.1993112083437154,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f612c1f3fec51783f0000803f0000803f0000803f0000803f6ca0ad3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.2326503333315486,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f5f671a3fec51783f0000803f0000803f0000803f0000803f6e65b23e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.26598279166501015,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f59c7163fec51783f0000803f0000803f0000803f0000803f7405b63e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.30003825000312645,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f71d6133fec51783f0000803f0000803f0000803f0000803f5cf6b83e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3326531250058906,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fe10f123fec51783f0000803f0000803f0000803f0000803fecbcba3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.3659930416761199,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd897103fec51783f0000803f0000803f0000803f0000803ff534bc3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.39931970833276864,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f40860f3fec51783f0000803f0000803f0000803f0000803f8e46bd3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.4326291250035865,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f47c00e3fec51783f0000803f0000803f0000803f0000803f860cbe3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.46597654167271685,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fa7310e3fec51783f0000803f0000803f0000803f0000803f269bbe3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.4993067500035977,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f42cb0d3fec51783f0000803f0000803f0000803f0000803f8b01bf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5326350833347533,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803ff5810d3fec51783f0000803f0000803f0000803f0000803fd84abf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5659532083373051,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f9b4d0d3fec51783f0000803f0000803f0000803f0000803f327fbf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.5992915000097128,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803f48280d3fec51783f0000803f0000803f0000803f0000803f86a4bf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6326514583342941,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fb70d0d3fec51783f0000803f0000803f0000803f0000803f16bfbf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6659542083361885,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fd5fa0c3fec51783f0000803f0000803f0000803f0000803ff8d1bf3e00"
+        },
+        {
+          "site": "spring",
+          "time": 0.6993102083361009,
+          "parameters": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "descriptor",
+          "descriptor": "0000803fcdcc0c3fec51783f0000803f0000803f0000803f0000803f0000c03e00"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "branchRuns": [
+    {
+      "context": "light",
+      "stimulus": 0.1,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 0
+        },
+        {
+          "site": "low",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 0
+        },
+        {
+          "site": "low",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 0
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 0
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        }
+      ]
+    },
+    {
+      "context": "light",
+      "stimulus": 0.35,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000b03e",
+          "schemeTag": 0
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000b03e",
+          "schemeTag": 0
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000b03e",
+          "schemeTag": 0
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000b03e",
+          "schemeTag": 0
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        }
+      ]
+    },
+    {
+      "context": "light",
+      "stimulus": 0.8,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000503f",
+          "schemeTag": 0
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000503f",
+          "schemeTag": 0
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000503f",
+          "schemeTag": 0
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "cdcc4c3e",
+            "0000003f"
+          ],
+          "luminance": "0000503f",
+          "schemeTag": 0
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        }
+      ]
+    },
+    {
+      "context": "dark",
+      "stimulus": 0.1,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 1
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 1
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 1
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000c03d",
+          "schemeTag": 1
+        },
+        {
+          "site": "low",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        }
+      ]
+    },
+    {
+      "context": "dark",
+      "stimulus": 0.75,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000403f",
+          "schemeTag": 1
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000403f",
+          "schemeTag": 1
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000403f",
+          "schemeTag": 1
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000403f",
+          "schemeTag": 1
+        },
+        {
+          "site": "return",
+          "schemeByte": "01"
+        }
+      ]
+    },
+    {
+      "context": "dark",
+      "stimulus": 0.95,
+      "module": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000783f",
+          "schemeTag": 1
+        },
+        {
+          "site": "high",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000783f",
+          "schemeTag": 1
+        },
+        {
+          "site": "high",
+          "schemeByte": "01"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000783f",
+          "schemeTag": 1
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        },
+        {
+          "site": "selection",
+          "bounds": [
+            "9a99193f",
+            "6666663f"
+          ],
+          "luminance": "0000783f",
+          "schemeTag": 1
+        },
+        {
+          "site": "high",
+          "schemeByte": "00"
+        },
+        {
+          "site": "return",
+          "schemeByte": "00"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "counts": {
+      "observer": 1,
+      "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>": 2,
+      "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex": 25,
+      "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo": 25
+    },
+    "rows": [
+      {
+        "site": "observer",
+        "frames": [
+          "SwiftUI.GlassEffectBackdropObserver.luminanceDidChange(Swift.Optional<Swift.Float>) -> ()",
+          "function signature specialization <Arg[0] = Dead> of SwiftUI.SDFLayer.backdropLayer(_: __C.CABackdropLayer, didChangeLuma: CoreGraphics.CGFloat) -> ()",
+          "@objc SwiftUI.SDFLayer.backdropLayer(_: __C.CABackdropLayer, didChangeLuma: CoreGraphics.CGFloat) -> ()",
+          "invocation function for block in CABackdropDidChangeLuma(unsigned long long, float)",
+          "_dispatch_call_block_and_release",
+          "_dispatch_client_callout",
+          "_dispatch_main_queue_drain.cold.6"
+        ]
+      },
+      {
+        "site": "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>",
+        "frames": [
+          "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>",
+          "DesignLibrary.GlassMaterialProvider.updateState(_: inout DesignLibrary.GlassMaterialProvider.State, in: inout SwiftUI.Material.StatefulContext) -> ()",
+          "SwiftUI.StatefulMaterialProviderBox.updateState(_: Swift.Optional<SwiftUI.AnyEquatable>, in: inout SwiftUI.Material.StatefulContext) -> Swift.Optional<SwiftUI.AnyEquatable>",
+          "SwiftUI.GlassMaterialContext.updateState(material: Swift.Optional<SwiftUI.Material>, environment: SwiftUI.EnvironmentValues, transaction: () -> SwiftUI.Transaction, updateSeed: () ",
+          "closure #1 () -> Swift.Bool in SwiftUI.GlassEffectContextState.updateValue() -> ()",
+          "SwiftUI.GlassEffectContextState.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassMaterialContext.State, SwiftUI.GlassEffectContextState> of implicit closure #1 (Swift.UnsafeMutableRawPointer, __C.AGAttribute) -> () in closur"
+        ]
+      },
+      {
+        "site": "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>",
+        "frames": [
+          "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>",
+          "DesignLibrary.GlassMaterialProvider.updateState(_: inout DesignLibrary.GlassMaterialProvider.State, in: inout SwiftUI.Material.StatefulContext) -> ()",
+          "SwiftUI.StatefulMaterialProviderBox.updateState(_: Swift.Optional<SwiftUI.AnyEquatable>, in: inout SwiftUI.Material.StatefulContext) -> Swift.Optional<SwiftUI.AnyEquatable>",
+          "SwiftUI.GlassMaterialContext.updateState(material: Swift.Optional<SwiftUI.Material>, environment: SwiftUI.EnvironmentValues, transaction: () -> SwiftUI.Transaction, updateSeed: () ",
+          "closure #1 () -> Swift.Bool in SwiftUI.GlassEffectContextState.updateValue() -> ()",
+          "SwiftUI.GlassEffectContextState.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassMaterialContext.State, SwiftUI.GlassEffectContextState> of implicit closure #1 (Swift.UnsafeMutableRawPointer, __C.AGAttribute) -> () in closur"
+        ]
+      },
+      {
+        "site": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+        "frames": [
+          "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial> of SwiftUI.AnimatableAttribute.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial, SwiftUI.AnimatableAttribute<SwiftUI.GlassContainerCache.UnwrappedMaterial>> of implicit closure #1 (Swift.Uns"
+        ]
+      },
+      {
+        "site": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo",
+        "frames": [
+          "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optiona",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "SwiftUI.Animation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_0_0>",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra"
+        ]
+      },
+      {
+        "site": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+        "frames": [
+          "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial> of SwiftUI.AnimatableAttribute.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial, SwiftUI.AnimatableAttribute<SwiftUI.GlassContainerCache.UnwrappedMaterial>> of implicit closure #1 (Swift.Uns"
+        ]
+      },
+      {
+        "site": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo",
+        "frames": [
+          "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optiona",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "SwiftUI.Animation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_0_0>",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra"
+        ]
+      },
+      {
+        "site": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+        "frames": [
+          "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial> of SwiftUI.AnimatableAttribute.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial, SwiftUI.AnimatableAttribute<SwiftUI.GlassContainerCache.UnwrappedMaterial>> of implicit closure #1 (Swift.Uns"
+        ]
+      },
+      {
+        "site": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo",
+        "frames": [
+          "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optiona",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "SwiftUI.Animation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_0_0>",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra"
+        ]
+      },
+      {
+        "site": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+        "frames": [
+          "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial> of SwiftUI.AnimatableAttribute.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial, SwiftUI.AnimatableAttribute<SwiftUI.GlassContainerCache.UnwrappedMaterial>> of implicit closure #1 (Swift.Uns"
+        ]
+      },
+      {
+        "site": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo",
+        "frames": [
+          "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optiona",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "SwiftUI.Animation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_0_0>",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra"
+        ]
+      },
+      {
+        "site": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+        "frames": [
+          "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial> of SwiftUI.AnimatableAttribute.updateValue() -> ()",
+          "generic specialization <SwiftUI.GlassContainerCache.UnwrappedMaterial, SwiftUI.AnimatableAttribute<SwiftUI.GlassContainerCache.UnwrappedMaterial>> of implicit closure #1 (Swift.Uns"
+        ]
+      },
+      {
+        "site": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo",
+        "frames": [
+          "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optiona",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "SwiftUI.Animation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_0_0>) -> Swift.Optional<\u03c4_0_0>",
+          "protocol witness for SwiftUI.CustomAnimation.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) ",
+          "SwiftUI.AnimationBox.animate<\u03c4_0_0 where \u03c4_1_0: SwiftUI.VectorArithmetic>(value: \u03c4_1_0, time: Swift.Double, context: inout SwiftUI.AnimationContext<\u03c4_1_0>) -> Swift.Optional<\u03c4_1_0>",
+          "generic specialization <SwiftUI._AnyAnimatableData> of SwiftUI.AnimatorState.update(_: inout \u03c4_0_0, at: SwiftUI.Time, environment: Swift.Optional<AttributeGraph.Attribute<SwiftUI.E",
+          "function signature specialization <Arg[3] = [Closure Propagated : $s7SwiftUI25AnimatableAttributeHelperV6update5value16defaultAnimation11environmentyxAE_Sb7changedtz_AA0I0VSg0D5Gra"
+        ]
+      }
+    ],
+    "sites": {
+      "0x22dd026f0": "observer",
+      "0x22dd3d4f0": "materialTransaction",
+      "0x22dd3d544": "contentTransaction",
+      "0x22d61124c": "merged static SwiftUI.CustomEventTrace.animationBegin(attribute: Swift.Optional<__C.AGAttribute>, propertyType: Any.Type, function: SwiftUI.Animation.",
+      "0x22da5a94c": "implicit closure #2 () -> SwiftUI.AnimationSettlingContext<\u03c4_0_0>.Data in SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithm",
+      "0x22da5bbcc": "partial apply forwarder for implicit closure #2 () -> SwiftUI.AnimationSettlingContext<\u03c4_0_0>.Data in SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where",
+      "0x22dc42124": "partial apply forwarder for closure #1 (Swift.Double) -> \u03c4_0_0 in SwiftUI.BezierAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: ",
+      "0x22db676b0": "SwiftUI.Transaction.animation.setter : Swift.Optional<SwiftUI.Animation>",
+      "0x22dc41dd0": "SwiftUI.BezierAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext",
+      "0x22d8687e0": "SwiftUI.SpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContext",
+      "0x22d610d78": "static SwiftUI.CustomEventTrace.animationBegin(attribute: Swift.Optional<__C.AGAttribute>, propertyType: Any.Type, function: SwiftUI.Animation.Functio",
+      "0x22d6111f0": "static SwiftUI.CustomEventTrace.animationRetarget(attribute: Swift.Optional<__C.AGAttribute>, propertyType: Any.Type, function: SwiftUI.Animation.Func",
+      "0x22d2cc1d0": "SwiftUI.DefaultAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationContex",
+      "0x22d419ee4": "SwiftUI.UnitCurveAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCont",
+      "0x22da59e0c": "SwiftUI.FluidSpringAnimation.animate<\u03c4_0_0 where \u03c4_0_0: SwiftUI.VectorArithmetic>(value: \u03c4_0_0, time: Swift.Double, context: inout SwiftUI.AnimationCo"
+    }
+  }
+}

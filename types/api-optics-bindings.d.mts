@@ -9,3 +9,5 @@ export {nativeRegularCapsuleResolvedBinding} from "./index.mjs";
 export type {ContainerFilterScalars} from "./index.mjs";
 export type {ResolvedFilterMatrix} from "./index.mjs";
 export type {ResolvedFilterInputs} from "./index.mjs";
+export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackdropFace,nativeRegularBackdropFeedback} from "./index.mjs";
+export type {BackdropLumaInput,BackdropSpringState} from "./index.mjs";

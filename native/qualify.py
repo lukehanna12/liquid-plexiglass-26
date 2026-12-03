@@ -81,6 +81,8 @@ def main():
         run("apple-container",["node","scripts/container-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-native-compositor",["node","scripts/native-compositor-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-native-appearance",["node","scripts/native-appearance-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
+        run("native-backdrop-arithmetic",[sys.executable,"native/verify-backdrop-arithmetic.py"],limit=120)
+        run("apple-backdrop-feedback",["node","scripts/backdrop-feedback-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-adaptive-button",["node","scripts/adaptive-button-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-half-sampler",["node","scripts/half-sampler-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-bgra8-native-sampler",["node","scripts/bgra8-native-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})

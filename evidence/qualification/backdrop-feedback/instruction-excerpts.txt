@@ -1,0 +1,483 @@
+# functions.log
+CODE QuartzCore 0x18a81871c
+0x18a81871c pacibsp
+0x18a818720 sub sp, sp, #0x70
+0x18a818724 stp d9, d8, [sp, #0x40]
+0x18a818728 stp x20, x19, [sp, #0x50]
+0x18a81872c stp x29, x30, [sp, #0x60]
+0x18a818730 add x29, sp, #0x60
+0x18a818734 mov x19, x0
+0x18a818738 adrp x8, 372978
+0x18a81873c ldr x8, [x8, #0xbe0]
+0x18a818740 ldr x8, [x8]
+0x18a818744 stur x8, [x29, #-0x28]
+0x18a818748 ldp x20, x8, [x0, #0x28]
+0x18a81874c ldr x0, [x8, #0xa8]
+0x18a818750 stur wzr, [x29, #-0x2c]
+0x18a818754 stp xzr, xzr, [sp]
+0x18a818758 str xzr, [sp, #0x10]
+0x18a81875c mov w8, #0x1 =1
+0x18a818760 dup.2d v0, x8
+0x18a818764 stur q0, [sp, #0x18]
+0x18a818768 str x8, [sp, #0x28]
+0x18a81876c sub x2, x29, #0x2c
+0x18a818770 mov x5, sp
+0x18a818774 mov w3, #0x4 =4
+0x18a818778 mov w4, #0x4 =4
+0x18a81877c mov x6, #0x0 =0
+0x18a818780 mov x7, #0x0 =0
+0x18a818784 bl 0x190cf53c0 objc_msgSend$getBytes:bytesPerRow:bytesPerImage:fromRegion:mipmapLevel:slice:
+0x18a818788 ldurb w8, [x29, #-0x29]
+0x18a81878c cbz w8, 0x190b247e4 <+200>
+0x18a818790 ldur b0, [x29, #-0x2a]
+0x18a818794 ucvtf s0, s0
+0x18a818798 adrp x9, 346
+0x18a81879c ldr s1, [x9, #0x1e8]
+0x18a8187a0 fmul s0, s0, s1
+0x18a8187a4 ldur b1, [x29, #-0x2b]
+0x18a8187a8 ucvtf s1, s1
+0x18a8187ac adrp x9, 346
+0x18a8187b0 ldr s2, [x9, #0x200]
+0x18a8187b4 fmadd s0, s1, s2, s0
+0x18a8187b8 ldur b1, [x29, #-0x2c]
+0x18a8187bc ucvtf s1, s1
+0x18a8187c0 adrp x9, 346
+0x18a8187c4 ldr s2, [x9, #0x1f8]
+0x18a8187c8 fmadd s0, s1, s2, s0
+0x18a8187cc ucvtf s1, w8
+0x18a8187d0 fdiv s0, s0, s1
+0x18a8187d4 fmov s1, #1.00000000
+0x18a8187d8 fcmp s0, s1
+0x18a8187dc fcsel s8, s1, s0, gt
+0x18a8187e0 b 0x190b247e8 <+204>
+0x18a8187e4 fmov s8, #-1.00000000
+0x18a8187e8 ldr s9, [x19, #0x38]
+0x18a8187ec ldr x1, [x19, #0x30]
+0x18a8187f0 mov x0, x20
+0x18a8187f4 bl 0x1909a3ad0 CA::OGL::Context::release_surface_async(CA::OGL::Surface*)
+0x18a8187f8 ldr x0, [x19, #0x20]
+0x18a8187fc mov x1, x0
+0x18a818800 ldr x2, [x1, #0x10]!
+CODE QuartzCore 0x18a818a8c
+0x18a818a8c pacibsp
+0x18a818a90 stp x20, x19, [sp, #-0x20]!
+0x18a818a94 stp x29, x30, [sp, #0x10]
+0x18a818a98 add x29, sp, #0x10
+0x18a818a9c mov x19, x0
+0x18a818aa0 ldr x0, [x0, #0x20]
+0x18a818aa4 bl 0x190cf3420 objc_msgSend$contents
+0x18a818aa8 ldr w8, [x19, #0x30]
+0x18a818aac ldr q2, [x0, x8]
+0x18a818ab0 mov s1, v2[3]
+0x18a818ab4 fmov s0, #-1.00000000
+0x18a818ab8 fcmp s1, #0.0
+0x18a818abc b.ls 0x190b24b0c <+128>
+0x18a818ac0 mov s0, v2[1]
+0x18a818ac4 fcvt d0, s0
+0x18a818ac8 ext.16b v3, v2, v2, #0x8
+0x18a818acc zip1.2s v2, v2, v3
+0x18a818ad0 fcvtl v2.2d, v2.2s
+0x18a818ad4 adrp x8, 345
+0x18a818ad8 ldr q3, [x8, #0xbe0]
+0x18a818adc fmul.2d v2, v2, v3
+0x18a818ae0 adrp x8, 344
+0x18a818ae4 ldr d3, [x8, #0xd08]
+0x18a818ae8 fmadd d0, d0, d3, d2
+0x18a818aec mov d2, v2[1]
+0x18a818af0 fadd d0, d0, d2
+0x18a818af4 ldr s2, [x19, #0x34]
+0x18a818af8 fcvt d2, s2
+0x18a818afc fmul d0, d0, d2
+0x18a818b00 fcvt d1, s1
+0x18a818b04 fdiv d0, d0, d1
+0x18a818b08 fcvt s0, d0
+0x18a818b0c ldr x0, [x19, #0x28]
+0x18a818b10 mov x1, x0
+0x18a818b14 ldr x2, [x1, #0x10]!
+0x18a818b18 ldp x29, x30, [sp, #0x10]
+0x18a818b1c ldp x20, x19, [sp], #0x20
+0x18a818b20 autibsp
+0x18a818b24 eor x16, x30, x30, lsl #1
+0x18a818b28 tbz x16, #0x3e, 0x190b24b30 <+164>
+0x18a818b2c brk #0xc471
+0x18a818b30 braa x2, x1
+0x18a818b34 pacibsp
+SYM 0x23ffb5e7c DesignLibrary.GlassMaterialProvider.HysteresisRange.modifyColorScheme(_: inout SwiftUI.ColorScheme, context: DesignLibrary.GlassMaterialProvider.HysteresisRange.Context) -> ()
+CODE DesignLibrary 0x23ffb5e7c
+0x23ffb5e7c pacibsp
+0x23ffb5e80 stp d11, d10, [sp, #-0x80]!
+0x23ffb5e84 stp d9, d8, [sp, #0x10]
+0x23ffb5e88 stp x28, x27, [sp, #0x20]
+0x23ffb5e8c stp x26, x25, [sp, #0x30]
+0x23ffb5e90 stp x24, x23, [sp, #0x40]
+0x23ffb5e94 stp x22, x21, [sp, #0x50]
+0x23ffb5e98 stp x20, x19, [sp, #0x60]
+0x23ffb5e9c stp x29, x30, [sp, #0x70]
+0x23ffb5ea0 add x29, sp, #0x70
+0x23ffb5ea4 mov x22, x1
+0x23ffb5ea8 mov x19, x0
+0x23ffb5eac mov x0, #0x0 =0
+0x23ffb5eb0 bl 0x246352f60
+0x23ffb5eb4 mov x24, x0
+0x23ffb5eb8 mov x9, x0
+0x23ffb5ebc ldr x8, [x9, #-0x8]!
+0x23ffb5ec0 mov x16, x8
+0x23ffb5ec4 mov x17, x9
+0x23ffb5ec8 movk x17, #0x2e3f, lsl #48
+0x23ffb5ecc autda x16, x17
+0x23ffb5ed0 mov x17, x16
+0x23ffb5ed4 xpacd x17
+0x23ffb5ed8 cmp x16, x17
+0x23ffb5edc b.eq 0x2462c1ee4 <+104>
+0x23ffb5ee0 brk #0xc472
+0x23ffb5ee4 mov x21, x16
+0x23ffb5ee8 mov x16, x8
+0x23ffb5eec mov x17, x9
+0x23ffb5ef0 movk x17, #0x2e3f, lsl #48
+0x23ffb5ef4 autda x16, x17
+0x23ffb5ef8 ldr x8, [x16, #0x40]
+0x23ffb5efc mov x9, x8
+0x23ffb5f00 adrp x17, 369359
+0x23ffb5f04 add x17, x17, #0x0
+0x23ffb5f08 ldr x16, [x17]
+0x23ffb5f0c blraa x16, x17
+0x23ffb5f10 mov x9, sp
+0x23ffb5f14 add x8, x8, #0xf
+0x23ffb5f18 and x8, x8, #0xfffffffffffffff0
+0x23ffb5f1c sub x25, x9, x8
+0x23ffb5f20 mov sp, x25
+0x23ffb5f24 ldp s8, s9, [x20]
+0x23ffb5f28 ldp s10, s11, [x20, #0x8]
+0x23ffb5f2c mov x0, #0x0 =0
+0x23ffb5f30 bl 0x2462c3d6c type metadata accessor for DesignLibrary.GlassMaterialProvider.HysteresisRange.Context
+0x23ffb5f34 ldrsw x20, [x0, #0x14]
+0x23ffb5f38 adrp x8, 325197
+0x23ffb5f3c ldr x8, [x8, #0x398]
+0x23ffb5f40 ldr w23, [x8]
+0x23ffb5f44 mov x26, x21
+0x23ffb5f48 ldr x27, [x26, #0x68]!
+0x23ffb5f4c mov x0, x25
+0x23ffb5f50 mov x1, x23
+0x23ffb5f54 mov x2, x24
+0x23ffb5f58 mov x17, x26
+0x23ffb5f5c movk x17, #0xb2e4, lsl #48
+0x23ffb5f60 blraa x27, x17
+0x23ffb5f64 adrp x0, 363430
+0x23ffb5f68 add x0, x0, #0x970 type metadata for DesignLibrary.GlassMaterialProvider.State + 768
+0x23ffb5f6c adrp x16, 325197
+0x23ffb5f70 ldr x16, [x16, #0x3b8]
+0x23ffb5f74 mov x17, #0x2efc =12028
+0x23ffb5f78 pacia x16, x17
+0x23ffb5f7c mov x1, x16
+
+# more.log
+CODE QuartzCore 0x18a81890c
+0x18a81890c pacibsp
+0x18a818910 stp x20, x19, [sp, #-0x20]!
+0x18a818914 stp x29, x30, [sp, #0x10]
+0x18a818918 add x29, sp, #0x10
+0x18a81891c mov x19, x0
+0x18a818920 ldr w20, [x0, #0x30]
+0x18a818924 ldr x0, [x0, #0x20]
+0x18a818928 bl 0x190cf3420 objc_msgSend$contents
+0x18a81892c cmp w20, #0x8
+0x18a818930 b.lt 0x190b24974 <+104>
+0x18a818934 ldr w8, [x19, #0x34]
+0x18a818938 add x8, x0, x8
+0x18a81893c lsr x9, x20, #3
+0x18a818940 movi.2d v1, #0000000000000000
+0x18a818944 movi.2d v0, #0000000000000000
+0x18a818948 movi.2d v2, #0000000000000000
+0x18a81894c movi.2d v3, #0000000000000000
+0x18a818950 ldp q5, q4, [x8, #0x20]
+0x18a818954 ldp q6, q7, [x8], #0x40
+0x18a818958 fadd.4s v0, v7, v0
+0x18a81895c fadd.4s v1, v6, v1
+0x18a818960 fadd.4s v2, v5, v2
+0x18a818964 fadd.4s v3, v4, v3
+0x18a818968 subs x9, x9, #0x1
+0x18a81896c b.ne 0x190b24950 <+68>
+0x18a818970 b 0x190b24984 <+120>
+0x18a818974 movi.2d v1, #0000000000000000
+0x18a818978 movi.2d v0, #0000000000000000
+0x18a81897c movi.2d v2, #0000000000000000
+0x18a818980 movi.2d v3, #0000000000000000
+0x18a818984 ext.16b v5, v0, v0, #0x8
+0x18a818988 uzp2.4s v0, v1, v5
+0x18a81898c uzp2.4s v4, v2, v3
+0x18a818990 rev64.4s v4, v4
+0x18a818994 fadd.4s v0, v0, v4
+0x18a818998 faddp.4s v0, v0, v0
+0x18a81899c faddp.2s s4, v0
+0x18a8189a0 fmov s0, #-1.00000000
+0x18a8189a4 fcmp s4, #0.0
+0x18a8189a8 b.le 0x190b249d0 <+196>
+0x18a8189ac uzp1.4s v0, v1, v5
+0x18a8189b0 uzp1.4s v1, v2, v3
+0x18a8189b4 rev64.4s v1, v1
+0x18a8189b8 fadd.4s v0, v0, v1
+0x18a8189bc faddp.4s v0, v0, v0
+0x18a8189c0 faddp.2s s0, v0
+0x18a8189c4 ldr s1, [x19, #0x38]
+0x18a8189c8 fmul s0, s1, s0
+0x18a8189cc fdiv s0, s0, s4
+0x18a8189d0 ldr x0, [x19, #0x28]
+0x18a8189d4 mov x1, x0
+0x18a8189d8 ldr x2, [x1, #0x10]!
+0x18a8189dc ldp x29, x30, [sp, #0x10]
+0x18a8189e0 ldp x20, x19, [sp], #0x20
+0x18a8189e4 autibsp
+0x18a8189e8 eor x16, x30, x30, lsl #1
+0x18a8189ec tbz x16, #0x3e, 0x190b249f4 <+232>
+0x18a8189f0 brk #0xc471
+0x18a8189f4 braa x2, x1
+0x18a8189f8 pacibsp
+0x18a8189fc stp x20, x19, [sp, #-0x20]!
+0x18a818a00 stp x29, x30, [sp, #0x10]
+0x18a818a04 add x29, sp, #0x10
+0x18a818a08 mov x19, x0
+0x18a818a0c ldr x0, [x0, #0x28]
+0x18a818a10 mov w1, #0x7 =7
+0x18a818a14 bl 0x190c6e6c8 symbol stub for: _Block_object_dispose
+0x18a818a18 ldr x0, [x19, #0x20]
+0x18a818a1c mov w1, #0x3 =3
+0x18a818a20 ldp x29, x30, [sp, #0x10]
+0x18a818a24 ldp x20, x19, [sp], #0x20
+0x18a818a28 autibsp
+0x18a818a2c eor x16, x30, x30, lsl #1
+0x18a818a30 tbz x16, #0x3e, 0x190b24a38 <+64>
+0x18a818a34 brk #0xc471
+0x18a818a38 b 0x190c6e6c8 symbol stub for: _Block_object_dispose
+0x18a818a3c pacibsp
+0x18a818a40 stp x20, x19, [sp, #-0x20]!
+0x18a818a44 stp x29, x30, [sp, #0x10]
+0x18a818a48 add x29, sp, #0x10
+0x18a818a4c mov x19, x1
+0x18a818a50 mov x20, x0
+0x18a818a54 ldr x1, [x1, #0x20]
+0x18a818a58 add x0, x0, #0x20
+0x18a818a5c mov w2, #0x3 =3
+0x18a818a60 bl 0x190c6e6b8 symbol stub for: _Block_object_assign
+0x18a818a64 ldr x1, [x19, #0x28]
+0x18a818a68 add x0, x20, #0x28
+0x18a818a6c mov w2, #0x7 =7
+0x18a818a70 ldp x29, x30, [sp, #0x10]
+0x18a818a74 ldp x20, x19, [sp], #0x20
+0x18a818a78 autibsp
+0x18a818a7c eor x16, x30, x30, lsl #1
+0x18a818a80 tbz x16, #0x3e, 0x190b24a88 <+76>
+0x18a818a84 brk #0xc471
+
+# spring_inspect.log
+0x22da5a25c mov x8, #0x1b4f =6991
+0x22da5a260 movk x8, #0xb4e8, lsl #16
+0x22da5a264 movk x8, #0x4e81, lsl #32
+0x22da5a268 movk x8, #0x3f5b, lsl #48
+0x22da5a26c fmov d11, x8
+0x22da5a270 mov x8, #0x1b4f =6991
+0x22da5a274 movk x8, #0xb4e8, lsl #16
+0x22da5a278 movk x8, #0x4e81, lsl #32
+0x22da5a27c movk x8, #0x3f6b, lsl #48
+0x22da5a280 fmov d12, x8
+0x22da5a284 sub x8, x29, #0x18
+0x22da5a288 ldur x27, [x8, #-0x100]
+0x22da5a28c ldur x8, [x29, #-0xf0]
+0x22da5a290 add x1, x23, x8
+0x22da5a294 mov x0, x24
+0x22da5a298 mov x2, x21
+0x22da5a29c sub x8, x29, #0x20
+0x22da5a2a0 ldur x25, [x8, #-0x100]
+0x22da5a2a4 sub x8, x29, #0x38
+0x22da5a2a8 ldur x22, [x8, #-0x100]
+0x22da5a2ac blraa x25, x22
+0x22da5a2b0 mov.16b v0, v11
+0x22da5a2b4 mov x20, x24
+0x22da5a2b8 mov x0, x21
+0x22da5a2bc mov x1, x27
+0x22da5a2c0 ldur x19, [x29, #-0xe8]
+0x22da5a2c4 ldur x26, [x29, #-0xf8]
+0x22da5a2c8 blraa x19, x26
+0x22da5a2cc ldr x24, [x27, #0x8]
+0x22da5a2d0 ldur x8, [x29, #-0x100]
+0x22da5a2d4 add x1, x23, x8
+0x22da5a2d8 ldur x0, [x29, #-0xc8]
+0x22da5a2dc mov x20, x21
+0x22da5a2e0 mov x2, x21
+0x22da5a2e4 mov x3, x24
+0x22da5a2e8 bl 0x234157220 symbol stub for: protocol witness for Swift.OptionSet.init(rawValue: τ_0_0.RawValue) -> τ_0_0 in conformance SwiftUI.DisplayList.Properties : Swift.OptionSet in SwiftUI
+0x22da5a2ec ldur x20, [x29, #-0xd8]
+0x22da5a2f0 mov x0, x20
+0x22da5a2f4 ldur x1, [x29, #-0xc8]
+0x22da5a2f8 mov x2, x21
+0x22da5a2fc blraa x25, x22
+0x22da5a300 mov.16b v0, v12
+0x22da5a304 mov x0, x21
+0x22da5a308 mov x1, x27
+0x22da5a30c blraa x19, x26
+0x22da5a310 mov x28, x26
+0x22da5a314 mov x0, x23
+0x22da5a318 mov x1, x20
+0x22da5a31c mov x20, x21
+0x22da5a320 mov x2, x21
+0x22da5a324 mov x3, x24
+0x22da5a328 sub x8, x29, #0x8
+0x22da5a32c stur x24, [x8, #-0x100]
+0x22da5a330 bl 0x234157220 symbol stub for: protocol witness for Swift.OptionSet.init(rawValue: τ_0_0.RawValue) -> τ_0_0 in conformance SwiftUI.DisplayList.Properties : Swift.OptionSet in SwiftUI
+0x22da5a334 ldp x20, x1, [x29, #-0xd0]
+0x22da5a338 mov x0, x20
+0x22da5a33c mov x2, x21
+0x22da5a340 blraa x25, x22
+0x22da5a344 mov.16b v0, v10
+0x22da5a348 mov x0, x21
+0x22da5a34c mov x1, x27
+0x22da5a350 blraa x19, x26
+0x22da5a354 mov x26, x23
+0x22da5a358 mov x23, x28
+0x22da5a35c sub x8, x29, #0x10
+0x22da5a360 ldur x28, [x8, #-0x100]
+0x22da5a364 mov x0, x28
+0x22da5a368 ldur x1, [x29, #-0xe0]
+0x22da5a36c mov x2, x21
+0x22da5a370 blraa x25, x22
+0x22da5a374 mov x0, x28
+0x22da5a378 mov x1, x26
+0x22da5a37c mov x20, x21
+0x22da5a380 mov x2, x21
+0x22da5a384 mov x3, x24
+0x22da5a388 bl 0x234157230 symbol stub for: protocol witness for Swift.OptionSet.init(rawValue: τ_0_0.RawValue) -> τ_0_0 in conformance SwiftUI.DisplayList.Properties : Swift.OptionSet in SwiftUI
+0x22da5a38c mov.16b v0, v9
+0x22da5a390 mov x20, x28
+0x22da5a394 mov x0, x21
+0x22da5a398 mov x1, x27
+0x22da5a39c blraa x19, x23
+0x22da5a3a0 mov x23, x26
+0x22da5a3a4 sub x8, x29, #0x28
+0x22da5a3a8 ldur x22, [x8, #-0x100]
+0x22da5a3ac ldr x25, [x22]
+0x22da5a3b0 ldur x24, [x29, #-0xf0]
+0x22da5a3b4 add x0, x26, x24
+0x22da5a3b8 ldur x1, [x29, #-0xd0]
+0x22da5a3bc mov x2, x21
+0x22da5a3c0 mov x17, x22
+0x22da5a3c4 movk x17, #0x8751, lsl #48
+0x22da5a3c8 blraa x25, x17
+0x22da5a3cc add x0, x26, x24
+0x22da5a3d0 mov x1, x28
+0x22da5a3d4 mov x20, x21
+0x22da5a3d8 mov x2, x21
+0x22da5a3dc sub x8, x29, #0x8
+0x22da5a3e0 ldur x26, [x8, #-0x100]
+0x22da5a3e4 mov x3, x26
+0x22da5a3e8 bl 0x234157220 symbol stub for: protocol witness for Swift.OptionSet.init(rawValue: τ_0_0.RawValue) -> τ_0_0 in conformance SwiftUI.DisplayList.Properties : Swift.OptionSet in SwiftUI
+0x22da5a3ec ldur x19, [x29, #-0x100]
+0x22da5a3f0 add x0, x23, x19
+0x22da5a3f4 add x1, x23, x24
+0x22da5a3f8 mov x2, x21
+0x22da5a3fc mov x17, x22
+0x22da5a400 movk x17, #0x8751, lsl #48
+0x22da5a404 blraa x25, x17
+0x22da5a408 ldp x8, x25, [x29, #-0xe8]
+0x22da5a40c add x20, x23, x19
+0x22da5a410 mov.16b v0, v11
+0x22da5a414 mov x0, x21
+0x22da5a418 mov x1, x27
+0x22da5a41c ldur x9, [x29, #-0xf8]
+0x22da5a420 blraa x8, x9
+0x22da5a424 add x0, x23, x19
+0x22da5a428 ldur x1, [x29, #-0xc8]
+0x22da5a42c mov x20, x21
+0x22da5a430 mov x2, x21
+0x22da5a434 mov x3, x26
+0x22da5a438 ldur x24, [x29, #-0xc8]
+0x22da5a43c bl 0x234157220 symbol stub for: protocol witness for Swift.OptionSet.init(rawValue: τ_0_0.RawValue) -> τ_0_0 in conformance SwiftUI.DisplayList.Properties : Swift.OptionSet in SwiftUI
+0x22da5a440 sub x8, x29, #0x30
+0x22da5a444 ldur x19, [x8, #-0x100]
+0x22da5a448 ldr x20, [x19]
+0x22da5a44c mov x0, x28
+0x22da5a450 mov x1, x21
+0x22da5a454 mov x17, x19
+0x22da5a458 movk x17, #0x4f8, lsl #48
+0x22da5a45c blraa x20, x17
+0x22da5a460 ldur x0, [x29, #-0xd0]
+0x22da5a464 mov x1, x21
+0x22da5a468 mov x17, x19
+0x22da5a46c movk x17, #0x4f8, lsl #48
+0x22da5a470 blraa x20, x17
+0x22da5a474 ldur x0, [x29, #-0xd8]
+0x22da5a478 mov x1, x21
+0x22da5a47c mov x17, x19
+0x22da5a480 movk x17, #0x4f8, lsl #48
+0x22da5a484 blraa x20, x17
+0x22da5a488 mov x0, x24
+0x22da5a48c mov x1, x21
+0x22da5a490 mov x17, x19
+0x22da5a494 movk x17, #0x4f8, lsl #48
+0x22da5a498 blraa x20, x17
+0x22da5a49c fadd d14, d14, d12
+0x22da5a4a0 fcmp d14, d8
+0x22da5a4a4 b.mi 0x233d6628c <+1152>
+
+# specific.log
+CODE DesignLibrary 0x23ffb5f80
+0x23ffb5f80 adrp x16, 325197
+0x23ffb5f84 ldr x16, [x16, #0x3c8]
+0x23ffb5f88 mov x17, #0xc6eb =50923
+0x23ffb5f8c pacda x16, x17
+0x23ffb5f90 mov x2, x16
+0x23ffb5f94 bl 0x2462c3d8c ___lldb_unnamed_symbol_23ffb7d8c
+0x23ffb5f98 mov x3, x0
+0x23ffb5f9c add x0, x22, x20
+0x23ffb5fa0 mov x1, x25
+0x23ffb5fa4 mov x20, x24
+0x23ffb5fa8 mov x2, x24
+0x23ffb5fac bl 0x246355250
+0x23ffb5fb0 mov x20, x0
+0x23ffb5fb4 ldr x28, [x21, #0x8]!
+0x23ffb5fb8 mov x0, x25
+0x23ffb5fbc mov x1, x24
+0x23ffb5fc0 mov x17, x21
+0x23ffb5fc4 movk x17, #0x4f8, lsl #48
+0x23ffb5fc8 blraa x28, x17
+0x23ffb5fcc tst w20, #0x1
+0x23ffb5fd0 fcsel s2, s10, s8, ne
+0x23ffb5fd4 fcsel s0, s11, s9, ne
+0x23ffb5fd8 ldr s1, [x22]
+0x23ffb5fdc fcmp s2, s1
+0x23ffb5fe0 fccmp s1, s0, #0x2, ls
+0x23ffb5fe4 b.ls 0x2462c2048 <+460>
+0x23ffb5fe8 fcmp s2, s2
+0x23ffb5fec b.vs 0x2462c2070 <+500>
+0x23ffb5ff0 movk x21, #0x4f8, lsl #48
+0x23ffb5ff4 fcmp s1, s2
+0x23ffb5ff8 b.pl 0x2462c200c <+400>
+0x23ffb5ffc mov x0, x19
+0x23ffb6000 mov x1, x24
+0x23ffb6004 blraa x28, x21
+0x23ffb6008 b 0x2462c2034 <+440>
+0x23ffb600c fcmp s0, s0
+0x23ffb6010 b.vs 0x2462c2074 <+504>
+0x23ffb6014 fcmp s0, s1
+0x23ffb6018 b.hi 0x2462c2048 <+460>
+0x23ffb601c mov x0, x19
+0x23ffb6020 mov x1, x24
+0x23ffb6024 blraa x28, x21
+0x23ffb6028 adrp x8, 325196
+0x23ffb602c ldr x8, [x8, #0x3a8]
+0x23ffb6030 ldr w23, [x8]
+0x23ffb6034 movk x26, #0xb2e4, lsl #48
+0x23ffb6038 mov x0, x19
+0x23ffb603c mov x1, x23
+0x23ffb6040 mov x2, x24
+0x23ffb6044 blraa x27, x26
+0x23ffb6048 sub sp, x29, #0x70
+0x23ffb604c ldp x29, x30, [sp, #0x70]
+0x23ffb6050 ldp x20, x19, [sp, #0x60]
+0x23ffb6054 ldp x22, x21, [sp, #0x50]
+0x23ffb6058 ldp x24, x23, [sp, #0x40]
+0x23ffb605c ldp x26, x25, [sp, #0x30]
+0x23ffb6060 ldp x28, x27, [sp, #0x20]
+0x23ffb6064 ldp d9, d8, [sp, #0x10]
+0x23ffb6068 ldp d11, d10, [sp], #0x80
+0x23ffb606c retab
+0x23ffb6070 brk #0x1
+0x23ffb6074 brk #0x1

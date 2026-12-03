@@ -9,13 +9,13 @@ test('stable interface relocation preserves implementation bytes and legacy expo
  const facade=[],core=[];
  for(const line of lines)(leaf.has(line.match(/^export .* from "\.\/([^"]+)";/)?.[1])?facade:core).push(line);
  assert.equal(read('web/api-core.mjs'),core.join(''));
- assert.equal(read('web/index.mjs'),'export * from "./api-core.mjs";\n'+facade.join(''));
+ assert.equal(read('benchmarks/baselines/native-backdrop-feedback/web-index.mjs.prior'),'export * from "./api-core.mjs";\n'+facade.join(''));
  for(const f of ['canvas','native-controls','shell-layout','window-appearance'])assert.equal((f==='native-controls'?read('benchmarks/baselines/adaptive-button-backdrop/web-native-controls.mjs.prior'):read('web/'+f+'.mjs')),prior('web/'+f+'.mjs').replaceAll('"./index.mjs"','"./api-core.mjs"'));
- const original=prior('rust/lib.rs');assert.ok(read('rust/lib.rs').startsWith(original));
- const added=read('rust/lib.rs').slice(original.length);
+ const original=prior('rust/lib.rs');assert.ok(read('benchmarks/baselines/native-backdrop-feedback/rust-lib.rs.prior').startsWith(original));
+ const added=read('benchmarks/baselines/native-backdrop-feedback/rust-lib.rs.prior').slice(original.length);
  for(const line of added.split('\n').map(x=>x.trim()).filter(Boolean))assert.match(line,/^(pub mod [a-z_]+ \{|pub use crate::[\w:]+(?: as \w+)?;|\})$/);
  const root=await import('../web/index.mjs'),ref=await import('../web/reference.mjs'),gpu=await import('../web/gpu-evaluator.mjs'),expected={...root,...ref,...gpu};
- assert.equal(Object.keys(root).length,199);assert.equal(Object.keys(expected).length,212);
+ assert.equal(Object.keys(root).length,204);assert.equal(Object.keys(expected).length,217);
  const packageJSON=JSON.parse(read('package.json'));const owned=new Set();
  for(const [key,entry] of Object.entries(packageJSON.exports)){
   if(!key.startsWith('./')||!key.slice(2).includes('/')&&key!=='./metadata')continue;

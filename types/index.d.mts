@@ -204,6 +204,14 @@ export function airLPHComposite(shadow:Vec4,face:Vec4,coverage:number,options?:P
 export function nativeAffineMatrix(white:number,black:number,saturation:number):number[];
 export function nativeFaceMatrix(options:{white:number;black:number;saturation:number;premultipliedFill:Vec4}):Readonly<{matrix:readonly number[];nativeFaceBinding:string;scope:string}>;
 export function nativeRegularCapsuleLatticeBinding(level:number,scheme:Scheme):string;
+/** Explicit resolved native callback operands, not automatic source sampling. */
+export type BackdropLumaInput = {kind:"bgra8";bgra:Vec4}|{kind:"rgba-sums";rgba:Vec4;scale:number}|{kind:"luma-alpha-tiles";tiles:readonly Vec2[];scale:number};
+export interface BackdropSpringState {readonly position:number;readonly velocity:number;readonly acceleration:number;readonly time:number;}
+export function nativeBackdropLuma(input:BackdropLumaInput):number;
+export function nativeBackdropScheme(context:Scheme,current:Scheme,luminance:number):Scheme;
+export function nativeBackdropSpring(state:BackdropSpringState,target:number,elapsed:number):BackdropSpringState;
+export function nativeBackdropFace(luminance:number,materialScheme:Scheme):Readonly<{white:number;black:number;saturation:number;fill:Vec4}>;
+export function nativeRegularBackdropFeedback(initial:number,notification:number,scheme:Scheme,elapsed:number):Readonly<{luminance:number;target:number;settled:boolean;face:ReturnType<typeof nativeBackdropFace>}>;
 export function nativeLumaNotification(value:number):number;
 export function nativeRegularCapsuleNotificationBinding(notification:number,scheme:Scheme):string;
 export function nativeHalfBlendBits(taps:ArrayLike<number>,kx:number,ky:number):number;

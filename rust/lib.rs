@@ -932,6 +932,7 @@ pub mod shell_native_material;
 
 pub mod window_appearance;
 
+mod backdrop_feedback;
 mod control_evidence;
 pub mod native_controls;
 
@@ -984,6 +985,14 @@ pub mod optics {
         pub use crate::public::ResolvedBlurResult;
     }
     pub mod bindings {
+        pub use crate::backdrop_feedback::native_backdrop_face;
+        pub use crate::backdrop_feedback::native_backdrop_luma;
+        pub use crate::backdrop_feedback::native_backdrop_scheme;
+        pub use crate::backdrop_feedback::native_backdrop_spring;
+        pub use crate::backdrop_feedback::native_regular_backdrop_feedback;
+        pub use crate::backdrop_feedback::BackdropLumaInput;
+        pub use crate::backdrop_feedback::BackdropSpringState;
+        pub use crate::backdrop_feedback::RegularBackdropFeedback;
         pub use crate::native_filter::decode;
         pub use crate::native_filter::resolve;
         pub use crate::native_filter::resolve_container_batch;
