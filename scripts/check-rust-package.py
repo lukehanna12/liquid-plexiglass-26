@@ -81,4 +81,16 @@ fn standalone_consumer() {
     with (consumer / "src/lib.rs").open("a") as f:
         f.write("\n#[test]\nfn opt_in_extensions() { #[allow(unused_imports)] use liquid_plexiglass_26::extensions; }\n")
     run(["cargo", "test", "--offline", "--features", name + "/extensions", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)
+    assert "rust/extensions/materials/mosaic/mod.rs" in names
+    with (consumer / "src/lib.rs").open("a") as f:
+        f.write("""
+#[test]
+fn mosaic_consumer() {
+    use liquid_plexiglass_26::extensions::materials::mosaic::{MosaicPoint,evaluate};
+    let mut p = MosaicPoint {base:[0.2,0.4,0.6],distance:-3.,normal:[1.,0.],edge_width:1.,size:53.,tint:[0.,0.,0.,1.],strength:1.,gain:0.,backdrop:[1.,0.,0.],untinted:Some([0.5,0.7,0.9])};
+    assert!(evaluate(&p).unwrap().iter().zip(p.untinted.unwrap()).all(|(x,y)|*x<y));
+    p.strength=0.;assert_eq!(evaluate(&p).unwrap(),p.untinted.unwrap());
+}
+""")
+    run(["cargo", "test", "--offline", "--features", name + "/extension-materials-mosaic", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)
     print(json.dumps({"version":version,"private":True,"files":len(names),"archiveBytes":archive.stat().st_size,"sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"packagedBuild":"passed","externalConsumer":"passed"}))

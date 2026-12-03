@@ -98,4 +98,4 @@ Normal-size segmented controls, Glass buttons, drop-downs and sliders now have a
 
 ## Authored extensions
 
-Original custom Liquid Glass features belong to the separately opt-in `extensions` namespace, not the native-fidelity implementation. See the [extension authoring contract](docs/extensions/README.md). No visual extensions are included yet. Native default imports and browser distribution remain unchanged.
+Original custom Liquid Glass features belong to the separately opt-in `extensions` namespace, not the native-fidelity implementation. See the [extension authoring contract](docs/extensions/README.md). [Mosaic](docs/extensions/materials/mosaic.md) is an adaptive RGBA clock-text tint extension, available through the explicit materials namespace in JavaScript, Rust and WebGPU. Native default imports and browser distribution remain unchanged.

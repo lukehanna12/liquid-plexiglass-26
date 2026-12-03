@@ -8,7 +8,7 @@ deliberate new behavior, not a missing native producer or a portable
 approximation intended to reproduce Apple. Do not change GlassStyle or add
 extension cases to existing native render switches.
 
-There are currently no authored features. The empty root is intentional.
+Mosaic is the first authored material extension; see [Mosaic](materials/mosaic.md).
 Use the existing geometry, optical, sampling, compositing, precision and
 rendering primitives when possible. Dependencies must flow from an
 extension to the native library, never in reverse. Do not modify native
@@ -68,7 +68,7 @@ automatic plugin loading, or new runtime dependency is required.
 
 ```js
 import * as Extensions from "@dofinances/liquid-plexiglass-26/extensions";
-// Once implemented, import the specific category/feature subpath.
+import * as Mosaic from "@dofinances/liquid-plexiglass-26/extensions/materials/mosaic";
 ```
 
 Rust: enable Cargo feature "extensions" for the root, or the individual
@@ -81,8 +81,7 @@ Rust code exclude them.
 node scripts/build-browser.mjs dist-native
 node scripts/build-browser.mjs dist-native-all all
 node scripts/build-browser.mjs dist-extensions all-extensions
-# Once a feature exists:
-# node scripts/build-browser.mjs dist-feature extensions/optics/<id>
+node scripts/build-browser.mjs dist-mosaic extensions/materials/mosaic
 ```
 
 `all` preserves its native-only meaning. `all-extensions` builds all

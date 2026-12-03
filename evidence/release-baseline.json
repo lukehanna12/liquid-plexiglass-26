@@ -3846,6 +3846,36 @@
       "gitBlob": "9c58ae1770bca32e148605969b8dae58038c0179",
       "reviewedSource": "benchmarks/baselines/extensions-infrastructure/rust-extensions-mod.rs.reviewed",
       "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+    },
+    {
+      "path": "web/extensions/materials/index.mjs",
+      "gitBlob": "28bd1c17df0edff743a45802d52b93a99cf9ad15",
+      "reviewedSource": "benchmarks/baselines/mosaic/web-extensions-materials-index.mjs.reviewed",
+      "scope": "Authored Mosaic extension, independently opted in; no native equivalence claim."
+    },
+    {
+      "path": "web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl",
+      "gitBlob": "e01631db9dddc8bc64dce62b68f05330632ebf23",
+      "reviewedSource": "benchmarks/baselines/mosaic/web-extensions-materials-mosaic-extension-materials-mosaic-tint.wgsl.reviewed",
+      "scope": "Authored Mosaic extension, independently opted in; no native equivalence claim."
+    },
+    {
+      "path": "web/extensions/materials/mosaic/index.mjs",
+      "gitBlob": "f1c08f641def9daa2a7fc1e76bcb4bb30f01f6f2",
+      "reviewedSource": "benchmarks/baselines/mosaic/web-extensions-materials-mosaic-index.mjs.reviewed",
+      "scope": "Authored Mosaic extension, independently opted in; no native equivalence claim."
+    },
+    {
+      "path": "rust/extensions/materials/mod.rs",
+      "gitBlob": "85efa95dea0b42eaa5582dba703504554bce4df5",
+      "reviewedSource": "benchmarks/baselines/mosaic/rust-extensions-materials-mod.rs.reviewed",
+      "scope": "Authored Mosaic extension, independently opted in; no native equivalence claim."
+    },
+    {
+      "path": "rust/extensions/materials/mosaic/mod.rs",
+      "gitBlob": "a66db2eab5e8197e9c8660fa4518b092bfff96ec",
+      "reviewedSource": "benchmarks/baselines/mosaic/rust-extensions-materials-mosaic-mod.rs.reviewed",
+      "scope": "Authored Mosaic extension, independently opted in; no native equivalence claim."
     }
   ],
   "productionChanges": [
@@ -5367,6 +5397,32 @@
       "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes.",
       "priorGitBlob": "8ef40fcce5908b0ceb3ac5ae16090d908f99a327",
       "baselineSource": "benchmarks/baselines/extensions-infrastructure/rust-lib.rs.prior"
+    }
+  ],
+  "mosaicChanges": [
+    {
+      "path": "Cargo.toml",
+      "gitBlob": "84f78ad7855deb5e7fd274610d98f3043a974f94",
+      "reviewedSource": "benchmarks/baselines/mosaic/Cargo.toml.reviewed",
+      "scope": "Mosaic opt-in extension metadata and namespace only; native default implementation unchanged.",
+      "priorGitBlob": "f59aa7bfa42309e0f4fab1c18c23f633d594edbb",
+      "baselineSource": "benchmarks/baselines/mosaic/Cargo.toml.prior"
+    },
+    {
+      "path": "rust/extensions/mod.rs",
+      "gitBlob": "6df231e9d73bb314c6657e5e2c156ac42dbf2c29",
+      "reviewedSource": "benchmarks/baselines/mosaic/rust-extensions-mod.rs.reviewed",
+      "scope": "Mosaic opt-in extension metadata and namespace only; native default implementation unchanged.",
+      "priorGitBlob": "9c58ae1770bca32e148605969b8dae58038c0179",
+      "baselineSource": "benchmarks/baselines/mosaic/rust-extensions-mod.rs.prior"
+    },
+    {
+      "path": "web/extensions/index.mjs",
+      "gitBlob": "f033fb0d28d4474f0987fd396e96b0ae16a3152f",
+      "reviewedSource": "benchmarks/baselines/mosaic/web-extensions-index.mjs.reviewed",
+      "scope": "Mosaic opt-in extension metadata and namespace only; native default implementation unchanged.",
+      "priorGitBlob": "01b47ac9a7106d89fe1ded5182430dccd46a763f",
+      "baselineSource": "benchmarks/baselines/mosaic/web-extensions-index.mjs.prior"
     }
   ]
 }

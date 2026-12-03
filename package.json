@@ -243,6 +243,16 @@
       "types": "./types/extensions/index.d.mts",
       "import": "./web/extensions/index.mjs",
       "default": "./web/extensions/index.mjs"
+    },
+    "./extensions/materials": {
+      "types": "./types/extensions/materials/index.d.mts",
+      "import": "./web/extensions/materials/index.mjs",
+      "default": "./web/extensions/materials/index.mjs"
+    },
+    "./extensions/materials/mosaic": {
+      "types": "./types/extensions/materials/mosaic/index.d.mts",
+      "import": "./web/extensions/materials/mosaic/index.mjs",
+      "default": "./web/extensions/materials/mosaic/index.mjs"
     }
   },
   "engines": {

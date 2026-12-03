@@ -40,6 +40,13 @@ import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
 import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine";
 assert.equal(nativeAffineMatrix(.75,.25,1).length,20);
 import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
+import {evaluateMosaic,mosaicShaderURL} from "@dofinances/liquid-plexiglass-26/extensions/materials/mosaic";
+import {materials} from "@dofinances/liquid-plexiglass-26/extensions";
+assert.equal(materials.mosaic.evaluateMosaic,evaluateMosaic);
+const mosaicPoint={base:[.2,.4,.6],distance:-3,normal:[1,0],edgeWidth:1,size:53,tint:[0,0,0,1],backdrop:[1,0,0],untinted:[.5,.7,.9]};
+assert.ok(evaluateMosaic(mosaicPoint).every((x,i)=>x<mosaicPoint.untinted[i]));
+assert.deepEqual(evaluateMosaic({...mosaicPoint,strength:0}),mosaicPoint.untinted);
+
 const source=new ContinuousScene(1,1,[.2,.4,.6,1]);
 const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,shape:"capsule"});
 const frame=renderReference(surface,source,{width:2,height:2,origin:[7,7],samples:1});
@@ -59,6 +66,8 @@ try{
  for(const path of ["/","/demo/studio.mjs","/web/index.mjs","/web/continuous.wgsl","/web/vector-path.wgsl","/web/canvas.wgsl","/web/air-optics.wgsl","/web/half-sampler.wgsl","/web/native-appearance.wgsl","/web/native-compositor.wgsl","/web/control-solids.wgsl"]){
   const response=await fetch(server.url+path);assert.equal(response.status,200,path);assert.ok((await response.text()).length>0,path);
  }
+ const mosaicShader=await fetch(server.url+"/web/extensions/materials/mosaic/"+new URL(mosaicShaderURL).pathname.split("/").at(-1));
+ assert.equal(mosaicShader.status,200);assert.match(await mosaicShader.text(),/fn mosaicTint/);
  assert.equal((await fetch(server.url+"/package.json")).status,404);
  assert.equal((await fetch(server.url+"/evidence/provenance.json")).status,404);
 }finally{await server.close();}

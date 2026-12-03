@@ -1,2 +1,2 @@
-/** Explicit opt-in authored extensions. No features are installed yet. */
-export {};
+/** Explicit opt-in authored extensions. */
+export * as materials from "./materials/index.mjs";

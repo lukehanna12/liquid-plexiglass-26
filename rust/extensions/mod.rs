@@ -1,1 +1,2 @@
-//! Explicit opt-in authored extensions. No features are installed yet.
+//! Explicit opt-in authored extensions.
+pub mod materials;

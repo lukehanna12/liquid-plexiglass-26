@@ -1,4 +1,27 @@
 {
   "schema": 1,
-  "features": []
+  "features": [
+    {
+      "category": "materials",
+      "id": "mosaic",
+      "targets": [
+        "web",
+        "rust"
+      ],
+      "shaderAssets": [
+        "extension-materials-mosaic-tint.wgsl"
+      ],
+      "checks": {
+        "portable": [
+          "tests/extensions/materials/mosaic/model.test.mjs"
+        ],
+        "gpu": [
+          "tests/extensions/materials/mosaic/gpu.mjs"
+        ],
+        "benchmarks": [
+          "benchmarks/extensions/materials/mosaic/bench.mjs"
+        ]
+      }
+    }
+  ]
 }

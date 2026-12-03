@@ -1,5 +1,10 @@
 # Changelog
 
+### Mosaic | Authored extension
+
+- Port the full calibrated DoFinances clock-text tint as an opt-in Rust, JavaScript and WebGPU material, with scale/value/hue/backdrop adaptation and exact neutral identity.
+- Keep native defaults and native bundle bytes isolated; add separate extension qualification and distribution checks.
+
 ### Resolved affine blur fidelity
 
 - Consume effective affine axis-image lengths and actual Surface bit-7 cache selection in the continuous Rust and WebGPU surface path.

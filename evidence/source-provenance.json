@@ -12,11 +12,11 @@
     },
     {
       "path": "Cargo.toml",
-      "gitBlob": "f59aa7bfa42309e0f4fab1c18c23f633d594edbb",
+      "gitBlob": "84f78ad7855deb5e7fd274610d98f3043a974f94",
       "line": 1,
       "anchor": "[package]",
       "classification": "maintenance",
-      "scope": "Rust build/package metadata; no native rendering semantics. Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
     },
     {
       "path": "demo/air-fixtures.mjs",
@@ -60,19 +60,19 @@
     },
     {
       "path": "extensions.json",
-      "gitBlob": "8347a368e9a758f93d23c25af2f0385c8f155476",
+      "gitBlob": "4ac47da7b24674bdd83fda899a322c9c89e91d9f",
       "line": 1,
       "anchor": "{",
       "classification": "maintenance",
-      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
     },
     {
       "path": "package.json",
-      "gitBlob": "d46eefaa22af3266bbd8fd48efc0f669612fd0d2",
+      "gitBlob": "695bd1aea82009736523430f345bb9306fa21aa7",
       "line": 1,
       "anchor": "{",
       "classification": "maintenance",
-      "scope": "ESM distribution, script wiring and package boundaries are portable host conventions. Stable interface review: static namespace routing only, no new optical arithmetic. Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
     },
     {
       "path": "rust/air_foreground.rs",
@@ -131,12 +131,28 @@
       "scope": "Shared measured timing knots and button bytes and explicitly projected CAFilter optical defaults, not unrestricted native selection. Retained same-input native menu template bytes alongside original button and timing evidence; not live popup shader transport."
     },
     {
-      "path": "rust/extensions/mod.rs",
-      "gitBlob": "9c58ae1770bca32e148605969b8dae58038c0179",
+      "path": "rust/extensions/materials/mod.rs",
+      "gitBlob": "85efa95dea0b42eaa5582dba703504554bce4df5",
       "line": 1,
-      "anchor": "//! Explicit opt-in authored extensions. No features are installed yet.",
+      "anchor": "//! Authored material extensions.",
       "classification": "maintenance",
-      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
+    },
+    {
+      "path": "rust/extensions/materials/mosaic/mod.rs",
+      "gitBlob": "a66db2eab5e8197e9c8660fa4518b092bfff96ec",
+      "line": 1,
+      "anchor": "//! Mosaic: authored scale-adaptive clock-text tint, independent of native defaults.",
+      "classification": "authored-extension",
+      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+    },
+    {
+      "path": "rust/extensions/mod.rs",
+      "gitBlob": "6df231e9d73bb314c6657e5e2c156ac42dbf2c29",
+      "line": 1,
+      "anchor": "//! Explicit opt-in authored extensions.",
+      "classification": "maintenance",
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
     },
     {
       "path": "rust/half_sampler.rs",
@@ -596,11 +612,27 @@
     },
     {
       "path": "types/extensions/index.d.mts",
-      "gitBlob": "c47f8bfeea216d1c8c9e7b7e3d8e1a78a3dfb05d",
+      "gitBlob": "4ece01c2c51012023cbcdaf2a080710f0405fe2a",
       "line": 1,
-      "anchor": "/** Explicit opt-in authored extensions. No features are installed yet. */",
+      "anchor": "/** Explicit opt-in authored extensions. */",
       "classification": "maintenance",
-      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
+    },
+    {
+      "path": "types/extensions/materials/index.d.mts",
+      "gitBlob": "28bd1c17df0edff743a45802d52b93a99cf9ad15",
+      "line": 1,
+      "anchor": "export * as mosaic from \"./mosaic/index.mjs\";",
+      "classification": "maintenance",
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
+    },
+    {
+      "path": "types/extensions/materials/mosaic/index.d.mts",
+      "gitBlob": "71256fd9583424e47cbbacea985c1e407299ef01",
+      "line": 1,
+      "anchor": "export type MosaicRGB=readonly [number,number,number];",
+      "classification": "authored-extension",
+      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
     },
     {
       "path": "types/index.d.mts",
@@ -1188,11 +1220,35 @@
     },
     {
       "path": "web/extensions/index.mjs",
-      "gitBlob": "01b47ac9a7106d89fe1ded5182430dccd46a763f",
+      "gitBlob": "f033fb0d28d4474f0987fd396e96b0ae16a3152f",
       "line": 1,
-      "anchor": "// Explicit opt-in authored-extension namespace. No features are installed yet.",
+      "anchor": "// Explicit opt-in authored extensions.",
       "classification": "maintenance",
-      "scope": "Opt-in authored-extension infrastructure only; no optical arithmetic, native default routing or native evidence changes."
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
+    },
+    {
+      "path": "web/extensions/materials/index.mjs",
+      "gitBlob": "28bd1c17df0edff743a45802d52b93a99cf9ad15",
+      "line": 1,
+      "anchor": "export * as mosaic from \"./mosaic/index.mjs\";",
+      "classification": "maintenance",
+      "scope": "Explicit opt-in Mosaic namespace or build metadata, with no native rendering semantics or default changes."
+    },
+    {
+      "path": "web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl",
+      "gitBlob": "e01631db9dddc8bc64dce62b68f05330632ebf23",
+      "line": 1,
+      "anchor": "// Mosaic | authored extension. Site calibration f1f4fcc, not native evidence.",
+      "classification": "authored-extension",
+      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+    },
+    {
+      "path": "web/extensions/materials/mosaic/index.mjs",
+      "gitBlob": "f1c08f641def9daa2a7fc1e76bcb4bb30f01f6f2",
+      "line": 1,
+      "anchor": "// Mosaic | authored adaptive clock-text material (display RGB).",
+      "classification": "authored-extension",
+      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
     },
     {
       "path": "web/gpu-batch.mjs",
@@ -1430,7 +1486,7 @@
       "path": "web/vector-field.mjs",
       "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
       "line": 1,
-      "anchor": "// Continuous vector reference: closed line/quadratic/cubic Bézier contours.",
+      "anchor": "// Continuous vector reference: closed line/quadratic/cubic B\u00e9zier contours.",
       "classification": "portable",
       "scope": "Original curves, adaptive closest-point/winding solver, bounded normalized transport, supported topology and tolerances; not native path rasterization."
     },
