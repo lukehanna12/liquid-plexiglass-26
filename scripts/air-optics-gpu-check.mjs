@@ -97,7 +97,7 @@ try{
      compare(a.rgba,b.rgba);bgraFrames++;
     }
    }finally{bgraGPU.dispose();}
-   let resolvedFrames=0,maxResolved=0;
+   let resolvedFrames=0,maxResolved=0,capturedFrames=0,maxCapturedFrame=0;
    for(const q of resolvedInputs){
     const [width,height]=q.sourceDimensions;
     const src=AirMipSource.fromHalfWords([{width,height,words:Array.from({length:width*height},(_,i)=>[0x3400+(i%8),0x3800,0x3a00,0x3c00]).flat()}]);
@@ -106,6 +106,14 @@ try{
     const b=await renderResolvedFilterFrame(target,src,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
     for(let i=0;i<a.rgba.length;i++)maxResolved=Math.max(maxResolved,Math.abs(a.rgba[i]-b.rgba[i]));
     resolvedFrames++;
+    if(q.sourceDimensions[0]===64)for(const row of sdfRows){
+     const t=Uint8Array.from(resolvedTemplate);t.set(row.bytes);
+     const mapping={center:[16,12],unitsPerPoint:2,ySign:-1,fwidth:.5};
+     const c=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"cpu",capturedSdf:mapping});
+     const d=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"gpu",capturedSdf:mapping});
+     for(let k=0;k<c.rgba.length;k++){const e=Math.abs(c.rgba[k]-d.rgba[k]);if(!Number.isFinite(e)||e>2e-4)throw Error("Captured frame parity "+e);maxCapturedFrame=Math.max(maxCapturedFrame,e);}
+     capturedFrames++;
+    }
     const encoded=AirMipSource.fromBGRA8Bytes([{width,height,values:Array.from({length:width*height},()=>[24,68,123,240]).flat()}]);
     const c=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"cpu"});
     const d=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
@@ -135,7 +143,7 @@ try{
     for(let c=0;c<4;c++){const e=Math.abs(a.rgba[c]-b.rgba[c]);maxSdf=Math.max(maxSdf,e);assertSdf(e<=2e-4,"color "+e);}
    }
    function assertSdf(ok,label){if(!ok)throw Error("Captured SDF "+label);}
-   return {sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
+   return {capturedFrames,maxCapturedFrame,sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
  },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding,sdfRows});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
