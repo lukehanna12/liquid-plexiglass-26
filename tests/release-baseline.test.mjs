@@ -132,8 +132,10 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(extensionInfrastructure.size,record.extensionInfrastructureChanges.length);
  const mosaic=new Map(record.mosaicChanges.map(r=>[r.path,r]));
  assert.equal(mosaic.size,record.mosaicChanges.length);
+ const publicSDKCoverage=new Map(record.publicSDKCoverageChanges.map(r=>[r.path,r]));
+ assert.equal(publicSDKCoverage.size,record.publicSDKCoverageChanges.length);
  const previous=async(path,current)=>{
-  for(const layer of [mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

@@ -92,6 +92,7 @@ jobs:
       - run: node scripts/native-appearance-gpu-check.mjs
       - run: node scripts/adaptive-button-gpu-check.mjs
       - run: node scripts/backdrop-feedback-gpu-check.mjs
+      - run: node scripts/public-sdk-gpu-check.mjs
       - run: node scripts/native-clock-scale-gpu-check.mjs
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs

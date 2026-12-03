@@ -120,12 +120,12 @@ export function rebaseFrame(surface:Surface,scene:ContinuousScene,viewport:Viewp
 export function renderRebasedReference(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions): Float32Array;
 export function renderRebased(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions&BackendOptions): Promise<Float32Array>;
 
-export interface GlassView<T=unknown> {readonly contentView:T;readonly style:OpticalStyle;readonly cornerRadius:number;readonly tintColor:Vec4|null;readonly surface:Surface}
-export function glassEffectView<T=unknown>(options:{rect:Rect;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;contentView?:T;id?:Key|null;namespace?:Key}):GlassView<T|null>;
+export interface GlassView<T=unknown> {readonly contentView:T;readonly style:OpticalStyle;readonly cornerRadius:number;readonly tintColor:Vec4|null;readonly effectIsInteractive:boolean;readonly surface:Surface}
+export function glassEffectView<T=unknown>(options:{rect:Rect;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;contentView?:T;id?:Key|null;namespace?:Key;effectIsInteractive?:boolean}):GlassView<T|null>;
 export interface ContainerFilterScalars {readonly minDimension:number;readonly maxDimension:number;readonly blurRadius:number;readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly bleedBlurRadius:number;readonly bleedOpacity:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly shadowRadius:number;readonly shadowBlurRadius:number;readonly shadowOpacity:number;readonly shadowVibrancyContribution:number;readonly sdrShadowOpacity:number;readonly blurDistance0:number;readonly blurDistance4:number}
 export function nativeContainerFilterScalars(style:"regular"|"clear",minDimension:number,maxDimension?:number,scheme?:"dark"|"light"):ContainerFilterScalars;
 export class GlassEffectContainer {
-  constructor(options?:{spacing?:number});
+  constructor(options?:{spacing?:number|null});
   spacing:number; surfaces:Surface[];
   add(surface:Surface):this;
   groups():Surface[][];
@@ -357,3 +357,18 @@ export function renderNativeControlFrame(layout:NativeControlLayout,scene:Contin
 
 /** Finite public Metal blit model; not private Glass blur selection. */
 export function nativePublicBlitHalfDownsample(words:ArrayLike<number>,width:number,height:number):{width:number;height:number;words:Uint16Array};
+
+/** Host-resolved public toolbar controls, independent of private geometry generation. */
+export type ToolbarVisibility = "automatic"|"visible"|"hidden";
+export type ToolbarSpacerSizing = "fixed"|"flexible";
+export interface AppKitToolbarItemAppearance { readonly style:"plain"|"prominent"; readonly backgroundTintColor:Vec4|null; readonly bordered:boolean }
+export interface ToolbarItem { readonly kind:"item";readonly id:string;readonly group:string;readonly visibility?:ToolbarVisibility;readonly eligible:boolean;readonly automaticVisible:boolean;readonly appearance?:Partial<AppKitToolbarItemAppearance> }
+export interface ToolbarSpacer { readonly kind:"spacer";readonly sizing:ToolbarSpacerSizing;readonly placement:string }
+export interface ToolbarBackgroundGroup {readonly group:string;readonly ids:readonly string[];readonly visible:boolean;readonly style:"plain"|"prominent";readonly backgroundTintColor:Vec4|null}
+export function sharedBackgroundVisibility(item:ToolbarItem,value:ToolbarVisibility):Readonly<ToolbarItem>;
+export function toolbarSpacer(sizing?:ToolbarSpacerSizing,placement?:string):ToolbarSpacer;
+export const appKitGlassBezelStyle:16;
+export function appKitGlassButtonEffect(options:{rect:Rect;radii:Vec4;scheme?:Scheme;tintColor?:Vec4|null}):Surface;
+export function appKitToolbarItemAppearance(options?:Partial<AppKitToolbarItemAppearance>):AppKitToolbarItemAppearance;
+export function toolbarBackgroundPlan(entries:readonly (ToolbarItem|ToolbarSpacer)[]):readonly ToolbarBackgroundGroup[];
+export function toolbarGlassBackground(group:ToolbarBackgroundGroup,options:{rect:Rect;radii:Vec4;scheme?:Scheme;accentColor?:Vec4|null}):Surface|null;

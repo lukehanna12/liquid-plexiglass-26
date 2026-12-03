@@ -1,0 +1,1276 @@
+{
+  "sdkVersion": "26.5",
+  "target": "25F80 Apple M2",
+  "scope": "All explicit Glass declarations and directly glass-specific toolbar/bezel controls in reviewed SwiftUI, SwiftUICore, AppKit SDK; host framework protocol witnesses and general redesign APIs excluded as described. Not macOS 27 parity.",
+  "receiptSHA256": "a73489c2f8bb75afcf024eb12557148f8ba5489483f03b36ac586dd50ed13de0",
+  "rows": [
+    {
+      "id": "SwiftUI.Glass.type",
+      "namespace": "glass/material",
+      "web": "Glass",
+      "rust": "Glass",
+      "source": "SwiftUICore",
+      "lines": [
+        5753
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.regular",
+      "namespace": "glass/material",
+      "web": "Glass.regular",
+      "rust": "Glass::REGULAR",
+      "source": "SwiftUICore",
+      "lines": [
+        5754
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.clear",
+      "namespace": "glass/material",
+      "web": "Glass.clear",
+      "rust": "Glass::CLEAR",
+      "source": "SwiftUICore",
+      "lines": [
+        5757
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.identity",
+      "namespace": "glass/material",
+      "web": "Glass.identity",
+      "rust": "Glass::IDENTITY",
+      "source": "SwiftUICore",
+      "lines": [
+        5760
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.tint",
+      "namespace": "glass/material",
+      "web": "Glass.prototype.tint",
+      "rust": "Glass::tint_optional",
+      "source": "SwiftUICore",
+      "lines": [
+        5763
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.interactive",
+      "namespace": "glass/material",
+      "web": "Glass.prototype.interactive",
+      "rust": "Glass::interactive",
+      "source": "SwiftUICore",
+      "lines": [
+        5764
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.Glass.equality",
+      "namespace": "glass/material",
+      "web": "Glass.prototype.equals",
+      "rust": "Glass::eq",
+      "source": "SwiftUICore",
+      "lines": [
+        5765
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.View.glassEffect",
+      "namespace": "glass/effect",
+      "web": "defaultGlassEffect",
+      "rust": "Effect::default_shape",
+      "source": "SwiftUICore",
+      "lines": [
+        2529
+      ],
+      "kind": "portable",
+      "note": "Native default capsule via explicit defaultGlassEffect; legacy glassEffect default remains stable; arbitrary Shape requires host-resolved original vector path.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.type",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape",
+      "rust": "DefaultGlassEffectShape",
+      "source": "SwiftUICore",
+      "lines": [
+        2534
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.init",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape",
+      "rust": "DefaultGlassEffectShape",
+      "source": "SwiftUICore",
+      "lines": [
+        2535
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.path",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape.path",
+      "rust": "DefaultGlassEffectShape::path",
+      "source": "SwiftUICore",
+      "lines": [
+        2536
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.role",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape.role",
+      "rust": "DefaultGlassEffectShape::ROLE",
+      "source": "SwiftUICore",
+      "lines": [
+        2537
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.layoutDirectionBehavior",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape.layoutDirectionBehavior",
+      "rust": "DefaultGlassEffectShape::LAYOUT_DIRECTION_BEHAVIOR",
+      "source": "SwiftUICore",
+      "lines": [
+        2540
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.sizeThatFits",
+      "namespace": "glass/effect",
+      "web": "DefaultGlassEffectShape.sizeThatFits",
+      "rust": "DefaultGlassEffectShape::size_that_fits",
+      "source": "SwiftUICore",
+      "lines": [
+        2543
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.AnimatableData",
+      "namespace": "glass/effect",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUICore",
+      "lines": [
+        2546
+      ],
+      "kind": "host",
+      "note": "Empty animation data / SwiftUI protocol witness, no portable operation.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.DefaultGlassEffectShape.Body",
+      "namespace": "glass/effect",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUICore",
+      "lines": [
+        2549
+      ],
+      "kind": "host",
+      "note": "Host SwiftUI view tree witness.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectTransition.type",
+      "namespace": "glass/transition",
+      "web": "GlassEffectTransition",
+      "rust": "Transition",
+      "source": "SwiftUICore",
+      "lines": [
+        2847
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectTransition.matchedGeometry",
+      "namespace": "glass/transition",
+      "web": "GlassEffectTransition.matchedGeometry",
+      "rust": "Transition::Matched",
+      "source": "SwiftUICore",
+      "lines": [
+        2848
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectTransition.materialize",
+      "namespace": "glass/transition",
+      "web": "GlassEffectTransition.materialize",
+      "rust": "Transition::Materialize",
+      "source": "SwiftUICore",
+      "lines": [
+        2851
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectTransition.identity",
+      "namespace": "glass/transition",
+      "web": "GlassEffectTransition.identity",
+      "rust": "Transition::Identity",
+      "source": "SwiftUICore",
+      "lines": [
+        2854
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.View.glassEffectTransition",
+      "namespace": "glass/transition",
+      "web": "glassEffectTransition",
+      "rust": "transition_effect",
+      "source": "SwiftUICore",
+      "lines": [
+        2861
+      ],
+      "kind": "portable",
+      "note": "Host supplies animation phase and identity; native arbitrary topology/timing not inferred.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.View.glassEffectID",
+      "namespace": "glass/effect",
+      "web": "glassEffectID",
+      "rust": "Effect::with_identity",
+      "source": "SwiftUICore",
+      "lines": [
+        17372
+      ],
+      "kind": "portable",
+      "note": "Nil via without_identity; host encodes arbitrary Swift Hashable keys.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.View.glassEffectUnion",
+      "namespace": "glass/container",
+      "web": "glassEffectUnion",
+      "rust": "Effect::with_union_namespace",
+      "source": "SwiftUICore",
+      "lines": [
+        9880
+      ],
+      "kind": "portable",
+      "note": "Optional key and independent namespace.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectContainer.type",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainer",
+      "rust": "EffectContainer",
+      "source": "SwiftUICore",
+      "lines": [
+        9045
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectContainer.init",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainer",
+      "rust": "swiftui_glass_container",
+      "source": "SwiftUICore",
+      "lines": [
+        9046
+      ],
+      "kind": "portable",
+      "note": "Nil spacing resolves to 8 points; content tree host-owned.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectContainer.body",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainer.prototype.add",
+      "rust": "EffectContainer::add",
+      "source": "SwiftUICore",
+      "lines": [
+        9047
+      ],
+      "kind": "portable",
+      "note": "Content/layout remains host-owned, portable rendering via container render.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassEffectContainer.Body",
+      "namespace": "glass/container",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUICore",
+      "lines": [
+        9052
+      ],
+      "kind": "host",
+      "note": "Generic SwiftUI View witness.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassButtonStyle.type",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        1247
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassButtonStyle.init",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        1248
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassButtonStyle.makeBody",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        1251
+      ],
+      "kind": "portable",
+      "note": "Button material/interaction descriptor and existing native-control renderer; host owns generic configuration and activation.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassButtonStyle.Body",
+      "namespace": "components/controls",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUI",
+      "lines": [
+        1255
+      ],
+      "kind": "host",
+      "note": "Opaque SwiftUI View witness.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassProminentButtonStyle.type",
+      "namespace": "components/controls",
+      "web": "glassProminentButtonStyle",
+      "rust": "glass_prominent_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        3378
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassProminentButtonStyle.init",
+      "namespace": "components/controls",
+      "web": "glassProminentButtonStyle",
+      "rust": "glass_prominent_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        3379
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassProminentButtonStyle.makeBody",
+      "namespace": "components/controls",
+      "web": "glassProminentButtonStyle",
+      "rust": "glass_prominent_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        3380
+      ],
+      "kind": "portable",
+      "note": "Button material/interaction descriptor and existing native-control renderer; host owns generic configuration and activation.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassProminentButtonStyle.Body",
+      "namespace": "components/controls",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUI",
+      "lines": [
+        3384
+      ],
+      "kind": "host",
+      "note": "Opaque SwiftUI View witness.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.GlassButtonStyle.init(Glass)",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style_for",
+      "source": "SwiftUI",
+      "lines": [
+        1250
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.1"
+    },
+    {
+      "id": "SwiftUI.PrimitiveButtonStyle.glass",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        1240
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.PrimitiveButtonStyle.glass(Glass)",
+      "namespace": "components/controls",
+      "web": "glassButtonStyle",
+      "rust": "glass_button_style_for",
+      "source": "SwiftUI",
+      "lines": [
+        1243
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.PrimitiveButtonStyle.glassProminent",
+      "namespace": "components/controls",
+      "web": "glassProminentButtonStyle",
+      "rust": "glass_prominent_button_style",
+      "source": "SwiftUI",
+      "lines": [
+        3372
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.ToolbarContent.sharedBackgroundVisibility",
+      "namespace": "components/controls",
+      "web": "sharedBackgroundVisibility",
+      "rust": "ToolbarItem::shared_background_visibility",
+      "source": "SwiftUI",
+      "lines": [
+        5705
+      ],
+      "kind": "portable",
+      "note": "Explicit visibility and independent grouping; host provides automatic decisions.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.CustomizableToolbarContent.sharedBackgroundVisibility",
+      "namespace": "components/controls",
+      "web": "sharedBackgroundVisibility",
+      "rust": "ToolbarItem::shared_background_visibility",
+      "source": "SwiftUI",
+      "lines": [
+        5713
+      ],
+      "kind": "portable",
+      "note": "Explicit visibility and independent grouping; host provides automatic decisions.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.ToolbarSpacer.type",
+      "namespace": "components/controls",
+      "web": "toolbarSpacer",
+      "rust": "ToolbarEntry::Spacer",
+      "source": "SwiftUI",
+      "lines": [
+        21892
+      ],
+      "kind": "portable",
+      "note": "Host resolves placement and width; breaks logical shared-background group.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.ToolbarSpacer.init",
+      "namespace": "components/controls",
+      "web": "toolbarSpacer",
+      "rust": "ToolbarEntry::Spacer",
+      "source": "SwiftUI",
+      "lines": [
+        21893
+      ],
+      "kind": "portable",
+      "note": "Host resolves placement and width; breaks logical shared-background group.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.ToolbarSpacer._makeToolbar",
+      "namespace": "components/controls",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUI",
+      "lines": [
+        21894
+      ],
+      "kind": "host",
+      "note": "SwiftUI graph plumbing, not portable optical API.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.ToolbarSpacer.Body",
+      "namespace": "components/controls",
+      "web": null,
+      "rust": null,
+      "source": "SwiftUI",
+      "lines": [
+        21900
+      ],
+      "kind": "host",
+      "note": "Never / host protocol witness.",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.SpacerSizing.type",
+      "namespace": "components/controls",
+      "web": "toolbarSpacer",
+      "rust": "ToolbarSpacerSizing",
+      "source": "SwiftUI",
+      "lines": [
+        259
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.SpacerSizing.flexible",
+      "namespace": "components/controls",
+      "web": "toolbarSpacer",
+      "rust": "ToolbarSpacerSizing",
+      "source": "SwiftUI",
+      "lines": [
+        260
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "SwiftUI.SpacerSizing.fixed",
+      "namespace": "components/controls",
+      "web": "toolbarSpacer",
+      "rust": "ToolbarSpacerSizing",
+      "source": "SwiftUI",
+      "lines": [
+        261
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.type",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        24
+      ],
+      "kind": "portable",
+      "note": "Host content retained; observed default radius 8.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.contentView",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::content_view",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        28
+      ],
+      "kind": "portable",
+      "note": "Host content retained; observed default radius 8.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.cornerRadius",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::corner_radius",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        31
+      ],
+      "kind": "portable",
+      "note": "Host content retained; observed default radius 8.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.tintColor",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::tint_color",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        34
+      ],
+      "kind": "portable",
+      "note": "Host content retained; observed default radius 8.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.style",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::style",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        37
+      ],
+      "kind": "portable",
+      "note": "Host content retained; observed default radius 8.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.Style.type",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::style",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        14
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.Style.regular",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::style",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        16
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.Style.clear",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::style",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        18
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectContainerView.type",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainerView",
+      "rust": "AppKitGlassContainerView",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        44
+      ],
+      "kind": "portable",
+      "note": "Host content ownership, spacing default zero, add and render through shared container.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectContainerView.contentView",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainerView",
+      "rust": "AppKitGlassContainerView",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        51
+      ],
+      "kind": "portable",
+      "note": "Host content ownership, spacing default zero, add and render through shared container.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSGlassEffectContainerView.spacing",
+      "namespace": "glass/container",
+      "web": "GlassEffectContainerView",
+      "rust": "AppKitGlassContainerView",
+      "source": "NSGlassEffectView.h",
+      "lines": [
+        56
+      ],
+      "kind": "portable",
+      "note": "Host content ownership, spacing default zero, add and render through shared container.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSButton.BezelStyle.glass",
+      "namespace": "components/controls",
+      "web": "appKitGlassBezelStyle",
+      "rust": "APPKIT_GLASS_BEZEL_STYLE",
+      "source": "NSButtonCell.h",
+      "lines": [
+        67
+      ],
+      "kind": "portable",
+      "note": "Raw value 16; appKitGlassButtonEffect / appkit_glass_button_effect provide explicit host-layout optical counterpart.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.Style.type",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarStyle",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        20
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.Style.plain",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarStyle",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        22
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.Style.prominent",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarStyle",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        24
+      ],
+      "kind": "portable",
+      "note": "",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.style",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarItemAppearance",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        152
+      ],
+      "kind": "portable",
+      "note": "Host resolves accent; prominent group isolated; plain ignores background tint.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.backgroundTintColor",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarItemAppearance",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        142
+      ],
+      "kind": "portable",
+      "note": "Host resolves accent; prominent group isolated; plain ignores background tint.",
+      "availability": "26.0"
+    },
+    {
+      "id": "AppKit.NSToolbarItem.bordered",
+      "namespace": "components/controls",
+      "web": "appKitToolbarItemAppearance",
+      "rust": "AppKitToolbarItemAppearance",
+      "source": "NSToolbarItem.h",
+      "lines": [
+        136
+      ],
+      "kind": "portable",
+      "note": "Host resolves accent; prominent group isolated; plain ignores background tint.",
+      "availability": "10.15"
+    },
+    {
+      "id": "AppKit.NSGlassEffectView.effectIsInteractive",
+      "namespace": "glass/effect",
+      "web": "glassEffectView",
+      "rust": "AppKitGlassView::effect_is_interactive",
+      "source": "Apple online documentation",
+      "lines": [],
+      "kind": "documented-newer",
+      "note": "Absent from 26.5 public header and target selector probe; opt-in portable compatibility, not target-native evidence.",
+      "availability": "newer-than-target"
+    }
+  ],
+  "candidateReview": [
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 259,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 260,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 261,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1239,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1240,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1243,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1247,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1250,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1251,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1255,
+      "review": "host-framework-witness"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 1258,
+      "review": "language-conformance"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3371,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3372,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3378,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3380,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3384,
+      "review": "host-framework-witness"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 3387,
+      "review": "language-conformance"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5705,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5713,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 21892,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 21893,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 21894,
+      "review": "host-framework-witness"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 21902,
+      "review": "language-conformance"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2529,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2534,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2549,
+      "review": "host-framework-witness"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2847,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2848,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2851,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2854,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 2861,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5753,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5754,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5757,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5760,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5763,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5764,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 5765,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 9045,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 9052,
+      "review": "host-framework-witness"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 9880,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 17372,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "line": 20977,
+      "review": "language-conformance"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/AppKit.h",
+      "line": 48,
+      "review": "header-import"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSButtonCell.h",
+      "line": 66,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSButtonCell.h",
+      "line": 67,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 2,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 14,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 15,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 16,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 17,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 18,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 19,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 22,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 24,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 25,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 27,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 30,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 33,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 36,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 37,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 40,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 42,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 44,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 47,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 50,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 53,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSGlassEffectView.h",
+      "line": 55,
+      "review": "documentation"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSavePanel.h",
+      "line": 82,
+      "review": "adjacent-host-metrics"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 20,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 22,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 24,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 142,
+      "review": "direct-or-companion-declaration"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 144,
+      "review": "iOS-only"
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSToolbarItem.h",
+      "line": 152,
+      "review": "direct-or-companion-declaration"
+    }
+  ],
+  "adjacentExcluded": [
+    {
+      "api": "NSBackgroundExtensionView / backgroundExtensionEffect",
+      "reason": "Separate background extension effect, not Liquid Glass material interface."
+    },
+    {
+      "api": "NSScrollEdgeEffect / scrollEdgeEffectStyle / scrollEdgeEffectHidden",
+      "reason": "Separate scroll-edge treatment, not glass material API."
+    },
+    {
+      "api": "toolbarBackgroundVisibility / ToolbarItemPlacement / generic toolbar customization",
+      "reason": "Host general toolbar layout and visibility, not shared glass background control."
+    },
+    {
+      "api": "NSSavePanel.accessoryView / prefersCompactControlSizeMetrics",
+      "reason": "Host dialog/control metric policy rather than glass material."
+    },
+    {
+      "api": "SwiftUI Body, ViewBuilder, SwiftUI Shape, Sendable, NSView and NSColor general APIs",
+      "reason": "Host framework functionality and protocol witnesses; portable descriptors, shapes and resolved colors are explicit."
+    }
+  ]
+}

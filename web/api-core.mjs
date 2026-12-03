@@ -394,10 +394,10 @@ export const DefaultGlassEffectShape=Object.freeze({
 });
 export const GlassEffectTransition=Object.freeze({matchedGeometry:"matchedGeometry",materialize:"materialize",identity:"identity"});
 // AppKit-shaped host descriptors. Content is deliberately opaque to the renderer.
-export function glassEffectView({rect,style="regular",cornerRadius=0,tintColor=null,contentView=null,id=null,namespace="default"}){
+export function glassEffectView({rect,style="regular",cornerRadius=8,tintColor=null,contentView=null,id=null,namespace="default",effectIsInteractive=false}){
  if(!["regular","clear"].includes(style)||!Number.isFinite(cornerRadius)||cornerRadius<0)throw RangeError("Invalid AppKit glass view");
- const glass=new Glass({style,tint:tintColor});
- return Object.freeze({contentView,style,cornerRadius,tintColor:glass.hasTint?glass.rgba:null,surface:glassEffect({id,namespace,rect,glass,radii:Array(4).fill(cornerRadius)})});
+ const glass=new Glass({style,tint:tintColor,interactive:effectIsInteractive});
+ return Object.freeze({contentView,style,cornerRadius,tintColor:glass.hasTint?glass.rgba:null,effectIsInteractive,surface:glassEffect({id,namespace,rect,glass,radii:Array(4).fill(cornerRadius)})});
 }
 export function material(surface){
  if(materials.has(surface))return materials.get(surface);
@@ -519,7 +519,7 @@ function collapseContainerUnion(group){
  return glassEffect({...a,rect:[x,y,w,h]});
 }
 export class GlassEffectContainer {
- constructor({spacing=8}={}){if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
+ constructor({spacing=8}={}){spacing=spacing??8;if(!Number.isFinite(spacing)||spacing<0)throw RangeError("Invalid spacing");this.spacing=spacing;this.surfaces=[];}
  add(surface){if(!surface||!(surface.glass instanceof Glass))throw TypeError("Glass surface required");if(surface.id!==null&&this.surfaces.some(s=>s.id===surface.id&&s.namespace===surface.namespace))throw Error("Duplicate glass identity");this.surfaces.push(surface);return this;}
  groups(){
   const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
@@ -819,7 +819,7 @@ export async function renderContainer(container,scene,viewport,state={}, {backen
  return output;
 }
 export class GlassEffectContainerView extends GlassEffectContainer {
- constructor({spacing=0,contentView=null}={}){super({spacing});this.contentView=contentView;}
+ constructor({spacing=0,contentView=null}={}){if(spacing===null)throw RangeError("Invalid AppKit spacing");super({spacing});this.contentView=contentView;}
  addView(view){if(!view?.surface)throw TypeError("Glass view descriptor required");return this.add(view.surface);}
 }
 export function rebaseContainer(container,scene,viewport,state={},options={}){

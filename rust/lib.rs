@@ -935,6 +935,7 @@ pub mod window_appearance;
 mod backdrop_feedback;
 mod control_evidence;
 pub mod native_controls;
+mod public_sdk;
 
 pub mod geometry {
     pub mod field {
@@ -1074,6 +1075,8 @@ pub mod glass {
         pub use crate::public::glass_effect_view;
         pub use crate::public::Effect;
         pub use crate::public::NamedSurface;
+        pub use crate::public_sdk::AppKitGlassView;
+        pub use crate::public_sdk::DefaultGlassEffectShape;
         pub use crate::Interaction;
         pub use crate::Surface;
     }
@@ -1089,6 +1092,8 @@ pub mod glass {
     }
     pub mod container {
         pub use crate::public::EffectContainer;
+        pub use crate::public_sdk::swiftui_glass_container;
+        pub use crate::public_sdk::AppKitGlassContainerView;
     }
 }
 pub mod rendering {
@@ -1171,6 +1176,17 @@ pub mod components {
         pub use crate::public::glass_button_style;
         pub use crate::public::glass_button_style_for;
         pub use crate::public::glass_prominent_button_style;
+        pub use crate::public_sdk::appkit_glass_button_effect;
+        pub use crate::public_sdk::toolbar_background_plan;
+        pub use crate::public_sdk::toolbar_glass_background;
+        pub use crate::public_sdk::AppKitToolbarItemAppearance;
+        pub use crate::public_sdk::AppKitToolbarStyle;
+        pub use crate::public_sdk::ToolbarBackgroundGroup;
+        pub use crate::public_sdk::ToolbarEntry;
+        pub use crate::public_sdk::ToolbarItem;
+        pub use crate::public_sdk::ToolbarSpacerSizing;
+        pub use crate::public_sdk::ToolbarVisibility;
+        pub use crate::public_sdk::APPKIT_GLASS_BEZEL_STYLE;
     }
     pub mod clock {
         pub use crate::clock_font::clock_content_lanes;

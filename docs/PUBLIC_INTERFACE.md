@@ -314,3 +314,14 @@ window observations, including 496 materialization, 256 stable geometry and
 ## Resolved native blur state
 
 `glassEffect({rect,glass,blurContext:{readbackAffine:[a,b,c,d],preMipmapScale,surfaceFlags}})` and Rust `Effect::with_resolved_blur(ResolvedBlurContext)` consume the explicit effective layer affine and actual pre-mipmap cache/flag state. These alter the continuous blur footprint, not the geometry or output-density policy. The host must refresh resolved state rather than assume that a requested affine is already active. The earlier helper-based context remains supported unchanged. See [BLUR_HELPER.md](BLUR_HELPER.md) for the finite native evidence and unresolved boundaries.
+
+## Declaration-by-declaration SDK audit
+
+The [macOS 26.5 public SDK audit](PUBLIC_SDK_AUDIT.md) supersedes the
+initial inventory's coverage summary. It includes the companion shape
+members, both SwiftUI toolbar visibility modifiers and spacer sizing,
+AppKit glass bezel and prominent toolbar-item properties, native
+AppKit defaults, and a separately identified newer documented
+interaction option. The public descriptor contract remains bounded to
+the target SDK and host responsibilities; the remaining private native
+behavior and compositor gaps are not eliminated by API coverage.
