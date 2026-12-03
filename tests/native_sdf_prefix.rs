@@ -1,0 +1,67 @@
+use liquid_plexiglass_26::{native_sdf_mode, NativeSdfPrefix, NativeSdfRepresentation, Shape};
+
+fn bytes(a: [f32; 12]) -> Vec<u8> {
+    a.into_iter().flat_map(f32::to_le_bytes).collect()
+}
+fn near(a: f64, b: f64) {
+    assert!((a - b).abs() < 1e-10, "{a} != {b}");
+}
+#[test]
+fn private_mode_predicate() {
+    for representation in [
+        NativeSdfRepresentation::CachedF32,
+        NativeSdfRepresentation::IndirectF64,
+    ] {
+        let floor = f64::from(0.01f32);
+        for (raw, expected) in [
+            ([20., 20., 20., 20.], 4),
+            ([20., 3., 20., 36.], 5),
+            ([12., 28., 44., 6.], 5),
+            ([20., 20. + 1e-8, 20., 20.], 4),
+            ([-1., 0., -2., 0.], 4),
+            ([f64::NAN, 20., 20., 20.], 5),
+            ([20., 20., 20., f64::NAN], 5),
+        ] {
+            assert_eq!(
+                native_sdf_mode(raw, representation, floor).unwrap().1,
+                expected
+            );
+        }
+    }
+}
+#[test]
+fn retained_control_header_and_signed_shadow_route() {
+    for mode in [4., -4.] {
+        let b = bytes([34.25, 12., mode, 0., 1., 0., 0., 1., 0., 0., 6., 0.]);
+        let p = NativeSdfPrefix::decode(&b).unwrap();
+        assert_eq!(p.mode(), mode as i32);
+        assert_eq!(p.half_extents(), [34.25, 12.]);
+        let q = p
+            .air_point([34.25, 0.], [0.5, 0.5], 1., [-1., 0.])
+            .unwrap();
+        near(q.coverage, if mode > 0. { 0.5 } else { 0. });
+        near(q.shadow_distance, -1.);
+        assert_eq!(q.shadow_shape_opacity, 1.);
+        if mode < 0. {
+            assert_eq!(q.distance, 0.);
+            assert_eq!(q.normal, [0., 0.]);
+        }
+    }
+}
+#[test]
+fn asymmetric_mode5_field() {
+    let b = bytes([40., 24., 5., 0., 1., 0., 0., 1., 12., 3., 20., 6.]);
+    let p = NativeSdfPrefix::decode(&b).unwrap();
+    let shape = Shape::Mode5 {
+        radii: [12., 3., 20., 6.],
+    };
+    for x in [-42., -30., -1., 1., 30., 42.] {
+        for y in [-25., -10., 1., 10., 25.] {
+            let a = p.field([x, y]).unwrap();
+            let e = shape.field([x, -y], [80., 48.]).unwrap();
+            near(a.distance, e.distance);
+            near(a.normal[0], e.normal[0]);
+            near(a.normal[1], -e.normal[1]);
+        }
+    }
+}

@@ -380,3 +380,10 @@ export function planPresentation(options:PresentationPlanOptions):PresentationPl
 export function presentationRGBA8(frame:PresentationFrame,width:number,height:number):Uint8ClampedArray;
 export interface FramePresenter {readonly lastPlan:PresentationPlan|null;draw(options:{logicalWidth:number;origin?:Vec2;samples?:number}):Promise<PresentationPlan>;invalidate():void;dispose():void}
 export function createFramePresenter(host:HTMLElement,provider:(viewport:Readonly<Viewport>,context:{revision:number;isCurrent:()=>boolean})=>PresentationFrame|Promise<PresentationFrame>,options?:{tileSize?:number;maxPixels?:number;onError?:(error:unknown)=>void}):FramePresenter;
+
+/** Explicit target analytic SDF prefix; positions are native centered coordinates. */
+export interface NativeSdfPrefix {readonly mode:4|-4|5|-5;readonly halfExtents:Vec2;readonly normalBlend:number;readonly normalMatrix:Vec4;readonly lanes:Vec4}
+export function decodeNativeSdfPrefix(bytes:Uint8Array):NativeSdfPrefix;
+export function nativeSdfMode(raw:Vec4,options:{representation:"cached-f32"|"indirect-f64";secondPairFloor:number}):Readonly<{normalized:Vec4;mode:4|5}>;
+export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
+export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;

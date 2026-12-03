@@ -13,3 +13,5 @@ export type {Contours} from "./index.mjs";
 export type {PreparedPath} from "./index.mjs";
 export type {Field} from "./index.mjs";
 export type {ContourResult} from "./index.mjs";
+export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfField,nativeSdfAirPoint} from "./index.mjs";
+export type {NativeSdfPrefix} from "./index.mjs";
