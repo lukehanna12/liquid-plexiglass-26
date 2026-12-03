@@ -1305,10 +1305,15 @@ impl Effect {
     fn observed_static_regular_geometry(&self) -> bool {
         let [_, _, w, h] = self.rect;
         match self.shape {
-            PublicShape::Capsule => (w, h) == (128., 128.) || [220., 320.].contains(&w) && h == 95.,
-            PublicShape::Circle => (w, h) == (96., 96.),
-            PublicShape::Rectangle => (w, h) == (120., 96.),
-            PublicShape::Rounded(r) => (w, h) == (240., 96.) && r == [12.; 4],
+            PublicShape::Capsule => {
+                [(128., 128.), (180., 80.), (240., 120.), (80., 180.)].contains(&(w, h))
+                    || [220., 320.].contains(&w) && h == 95.
+            }
+            PublicShape::Circle => w == h && [80., 96.].contains(&w),
+            PublicShape::Rectangle => [(120., 96.), (180., 80.)].contains(&(w, h)),
+            PublicShape::Rounded(r) => {
+                [(240., 96.), (180., 80.)].contains(&(w, h)) && r == [12.; 4]
+            }
         }
     }
     /// Bind the measured settled native grayscale lattice only on the exact
@@ -1362,13 +1367,19 @@ impl Effect {
                                 (48., 160.),
                                 (240., 48.),
                                 (24., 24.),
+                                (100., 36.),
+                                (180., 60.),
+                                (300., 80.),
                             ]
                             .contains(&(w, h))
                     }
-                    PublicShape::Rectangle => [(120., 64.), (64., 32.)].contains(&(w, h)),
-                    PublicShape::Circle => w == h && [48., 64.].contains(&w),
+                    PublicShape::Rectangle => {
+                        [(120., 64.), (64., 32.), (180., 60.)].contains(&(w, h))
+                    }
+                    PublicShape::Circle => w == h && [48., 64., 80.].contains(&w),
                     PublicShape::Rounded(r) => {
-                        [(120., 64.), (240., 48.), (64., 32.)].contains(&(w, h)) && r == [12.; 4]
+                        [(120., 64.), (240., 48.), (64., 32.), (180., 60.)].contains(&(w, h))
+                            && r == [12.; 4]
                     }
                 };
             if !observed {

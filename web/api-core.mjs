@@ -276,17 +276,17 @@ function observedClearGeometry(surface){
  const [,,w,h]=surface.rect;
  // Exact realized controls from the original half-face and geometry-frontier studies.
  if(surface.shape==="capsule")return w===220&&[32,64,95,128].includes(h)||w===48&&[20,160].includes(h)||w===80&&h===48||w===32&&h===32||
-  w===49&&h===20||w===320&&[64,95].includes(h)||w===h&&[24,64].includes(w)||[160,240].includes(w)&&h===48;
- if(surface.shape==="rectangle")return w===120&&h===64||w===64&&h===32;
- if(surface.shape==="circle")return w===h&&[48,64].includes(w);
- return surface.shape==="rounded-rectangle"&&(w===120&&h===64||w===240&&h===48||w===64&&h===32)&&surface.radii.every(v=>v===12);
+  w===49&&h===20||w===320&&[64,95].includes(h)||w===h&&[24,64].includes(w)||[160,240].includes(w)&&h===48||(w===100&&h===36)||(w===180&&h===60)||(w===300&&h===80);
+ if(surface.shape==="rectangle")return w===120&&h===64||w===64&&h===32||w===180&&h===60;
+ if(surface.shape==="circle")return w===h&&[48,64,80].includes(w);
+ return surface.shape==="rounded-rectangle"&&(w===120&&h===64||w===240&&h===48||w===64&&h===32||w===180&&h===60)&&surface.radii.every(v=>v===12);
 }
 function observedStaticRegularGeometry(surface){
  const [,,w,h]=surface.rect;
- if(surface.shape==="capsule")return w===128&&h===128||[220,320].includes(w)&&h===95;
- if(surface.shape==="circle")return w===96&&h===96;
- if(surface.shape==="rectangle")return w===120&&h===96;
- return surface.shape==="rounded-rectangle"&&w===240&&h===96&&surface.radii.every(v=>v===12);
+ if(surface.shape==="capsule")return w===128&&h===128||[220,320].includes(w)&&h===95||w===180&&h===80||w===240&&h===120||w===80&&h===180;
+ if(surface.shape==="circle")return w===h&&[80,96].includes(w);
+ if(surface.shape==="rectangle")return w===120&&h===96||w===180&&h===80;
+ return surface.shape==="rounded-rectangle"&&(w===240&&h===96||w===180&&h===80)&&surface.radii.every(v=>v===12);
 }
 const uniformHalf=v=>decodeBinary16(binary16Bits(v));
 function uniformFaceChannel(row,c,hc){
