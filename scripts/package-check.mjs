@@ -45,7 +45,7 @@ import {materials} from "@dofinances/liquid-plexiglass-26/extensions";
 assert.equal(materials.mosaic.evaluateMosaic,evaluateMosaic);
 const mosaicPoint={base:[.2,.4,.6],distance:-3,normal:[1,0],edgeWidth:1,size:53,tint:[0,0,0,1],backdrop:[1,0,0],untinted:[.5,.7,.9]};
 assert.ok(evaluateMosaic(mosaicPoint).every((x,i)=>x<mosaicPoint.untinted[i]));
-assert.deepEqual(evaluateMosaic({...mosaicPoint,strength:0}),mosaicPoint.untinted);
+assert.deepEqual(evaluateMosaic({...mosaicPoint,tint:[0,0,0,0]}),mosaicPoint.untinted);
 
 const source=new ContinuousScene(1,1,[.2,.4,.6,1]);
 const surface=glassEffect({id:"consumer",rect:[0,0,16,16],glass:Glass.regular,shape:"capsule"});

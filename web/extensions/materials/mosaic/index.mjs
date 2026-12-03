@@ -27,12 +27,13 @@ function recolor(c,t,a){const y=clamp(lum(c));return blend(c,gamut(add(v(y),mul(
 const atten=(c,d,f)=>mul(c,mix(1,f,clamp(d))),dye=(c,t,f,p)=>mul(c,t.map(x=>f+(1-f)*x**p)),reserve=(c,vv,h)=>blend(c,vv,clamp(h));
 function shaped(c,target){const y=clamp(lum(c));return gamut(add(v(target),mul(sub(c,v(y)),Math.min(1,target/Math.max(y,.001)))),target);}
 const ids=[3,9,11,13,14,15,16,17,19,25,26,27,28,29,30,31,32];
-function candidate(id,x){
+function candidate(id,x,edgeScale){
+ const reserve=(body,target,h)=>add(body,mul(mul(sub(target,body),clamp(h)),edgeScale));
  const {b,c,v:V,t,h,y,rho,mid,tl,A,B,C,bias}=x;
  switch(id){
  case 3:return atten(reserve(A,vibrant(A),h),rho,.075);
  case 9:return reserve(add(dye(b,t,.12,.75),atten(sub(A,b),rho,.20)),V,h*.75);
- case 11:return blend(B,V,h);
+ case 11:return reserve(B,V,h);
  case 13:return reserve(atten(B,rho,.055),V,h);
  case 14:return reserve(atten(B,rho*(.45+.55*mid),.055),V,h*.82);
  case 15:return reserve(atten(B,rho*(.25+.75*Math.sqrt(1-y)),.04),V,h*.76);
@@ -46,7 +47,7 @@ function candidate(id,x){
  case 29:return reserve(add(dye(b,t,.14,.85),mul(bias,mix(1,.08,rho*(.52+.48*mid)))),V,h*.64);
  case 30:return reserve(shaped(C,clamp(lum(C))*mix(1,.13,rho)),V,h*.82);
  case 31:return reserve(add(dye(b,t,.07,1),mul(bias,mix(1,.13,rho))),V,mix(Math.min(1,h*1.25),h*.78,.48));
- case 32:{const b3=atten(A,rho,.075),e3=atten(vibrant(A),rho,.075),b9=add(dye(b,t,.12,.75),atten(sub(A,b),rho,.20));return add(shaped(b3,clamp(lum(b9))),mul(sub(e3,b3),h));}
+ case 32:{const b3=atten(A,rho,.075),e3=atten(vibrant(A),rho,.075),b9=add(dye(b,t,.12,.75),atten(sub(A,b),rho,.20));return add(shaped(b3,clamp(lum(b9))),mul(mul(sub(e3,b3),h),edgeScale));}
  default:throw RangeError("Unknown Mosaic recipe");
  }
 }
@@ -84,20 +85,42 @@ export function sampleMosaicBackdrop(rect,sample){
  if(!finite(rect,4)||rect[2]<=0||rect[3]<=0||typeof sample!=="function")throw RangeError("Mosaic requires a logical rectangle and backdrop sampler");
  return mosaicBackdropWeights(mosaicProbePositions.map(([x,y])=>sample([rect[0]+x*rect[2],rect[1]+y*rect[3]],3)));
 }
+// CSS rgb/rgba use byte RGB and unit alpha; normalized tuples remain supported.
+function normalizeMosaicTint(input=[1,1,1,1]){
+ let a;
+ if(Array.isArray(input)){a=input.length===3?[...input,1]:input.slice();}
+ else if(typeof input==="string"){
+  const raw=input.trim();
+  if(/^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i.test(raw)){const code=raw.slice(1)+(raw.length===7?"ff":"");a=[0,2,4,6].map(i=>parseInt(code.slice(i,i+2),16)/255);}
+  else{
+   const m=/^(rgb|rgba)\(\s*([^()]*)\s*\)$/i.exec(raw);
+   if(!m)throw RangeError("Invalid Mosaic tint");
+   const parts=m[2].split(",").map(x=>x.trim());
+   if(parts.length!==(m[1].toLowerCase()==="rgb"?3:4)||!parts.every(x=>/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(x)))throw RangeError("Invalid Mosaic tint");
+   a=parts.map(Number);a=a.slice(0,3).map(x=>x/255).concat(a[3]??1);
+  }
+ }
+ if(!finite(a,4)||!a.every(unit))throw RangeError("Invalid Mosaic tint");
+ return a;
+}
 function validate(p){
- if(!p||!finite(p.base,3)||p.base.some(x=>x<-.75||x>1)||!finite(p.normal,2)||p.normal.some(x=>Math.abs(x)>2)||!finite(p.tint,4)||!p.tint.every(unit)||!finite(p.backdrop,3)||!p.backdrop.every(unit)||Math.abs(p.backdrop.reduce((a,b)=>a+b,0)-1)>1e-6||!Number.isFinite(p.size)||p.size<=0||!Number.isFinite(p.distance)||Math.abs(p.distance)>1e6||!Number.isFinite(p.edgeWidth)||p.edgeWidth<=0||p.edgeWidth>1e6||!unit(p.strength??1)||!Number.isFinite(p.gain??0)||(p.gain??0)<0||(p.gain??0)>1e4||p.untinted!==undefined&&(!finite(p.untinted,3)||p.untinted.some(x=>x<-.75||x>1.25)))throw RangeError("Invalid Mosaic material operands");
- return p;
+ if(!p||!finite(p.base,3)||p.base.some(x=>x<-.75||x>1)||!finite(p.normal,2)||p.normal.some(x=>Math.abs(x)>2)||!finite(p.backdrop,3)||!p.backdrop.every(unit)||Math.abs(p.backdrop.reduce((a,b)=>a+b,0)-1)>1e-6||!Number.isFinite(p.size)||p.size<=0||!Number.isFinite(p.distance)||Math.abs(p.distance)>1e6||!Number.isFinite(p.edgeWidth)||p.edgeWidth<=0||p.edgeWidth>1e6||Object.hasOwn(p,"strength")||!Number.isFinite(p.gain??0)||(p.gain??0)<0||(p.gain??0)>1e4||p.untinted!==undefined&&(!finite(p.untinted,3)||p.untinted.some(x=>x<-.75||x>1.25)))throw RangeError("Invalid Mosaic material operands");
+ return normalizeMosaicTint(p.tint);
 }
 export function evaluateMosaic(p){
- validate(p);const {base:b,normal,distance,edgeWidth,size,backdrop:bg}=p,t=p.tint.slice(0,3),gain=p.gain??0,eta=p.tint[3]*(p.strength??1);
+ const rgba=validate(p);const {base:b,normal,distance,edgeWidth,size,backdrop:bg}=p,t=rgba.slice(0,3),gain=p.gain??0,eta=rgba[3];
  const c=h3(add(b,v(.25))),V=vibrant(c),h=highlight(distance,normal,edgeWidth);
  const native=p.untinted??h3(blend(c,V,h)).map(x=>gain>0?clamp(x+.075*gain,-.75,1.2):x);
  const white=smooth(.85,1,Math.min(...t));
  if(eta===0||white>=1)return native.slice();
  const value=Math.max(...t),sat=(value-Math.min(...t))/Math.max(value,.000001),tl=clamp(lum(t)),rho=clamp(1-value+.22*value*(1-tl)),bias=add(v(.25),mul(sub(t,v(tl)),.25)),y=clamp(lum(c));
  const x={b,c,v:V,t,h,y,rho,mid:4*y*(1-y),tl,A:chroma(c,t,.5),B:recolor(c,t,.85),C:add(chroma(b,t,.28),bias),bias};
- const w=weights(size,value,bg,hue(t,value,sat),h);let q=[0,0,0];for(let i=0;i<17;i++)if(w[i]>0)q=add(q,mul(candidate(ids[i],x),w[i]));
- q=q.map(z=>clamp(z+.075*gain*mix(1,.20+.80*h,rho),-.75,1.2));
+ // Only the signed edge-minus-body contribution changes. Original h still selects recipes.
+ const darkness=.85*(1-smooth(.10,.95,value))+.15*(1-smooth(.10,.95,tl));
+ const retention=1-.85*darkness*smooth(.15,.55,clamp(lum(b)))*(1-.15*bg[2]);
+ const pigment=.18*(value-Math.min(...t)),edgeScale=t.map(c=>retention*(1-pigment*(1-c/Math.max(value,.000001))));
+ const w=weights(size,value,bg,hue(t,value,sat),h);let q=[0,0,0];for(let i=0;i<17;i++)if(w[i]>0)q=add(q,mul(candidate(ids[i],x,edgeScale),w[i]));
+ q=q.map((z,i)=>clamp(z+.075*gain*(mix(1,.20,rho)+.80*h*rho*edgeScale[i]),-.75,1.2));
  return blend(native,q,eta*(1-white));
 }
 export const mosaicShaderURL=new URL("./extension-materials-mosaic-tint.wgsl",import.meta.url).href;
@@ -127,7 +150,7 @@ export async function createMosaicEvaluator({device:provided,shaderSource}={}){
    async evaluate(points){
     check();if(!Array.isArray(points)||points.length<1||points.length>65536)throw RangeError("Invalid Mosaic batch");
     const data=new Float32Array(points.length*20);
-    points.forEach((p,i)=>{validate(p);data.set([...p.base,p.distance,...p.tint.slice(0,3),p.tint[3]*(p.strength??1),...p.normal,p.edgeWidth,p.gain??0,...p.backdrop,p.size,...(p.untinted??[0,0,0]),Number(p.untinted!==undefined)],i*20);});
+    points.forEach((p,i)=>{const rgba=validate(p);data.set([...p.base,p.distance,...rgba,...p.normal,p.edgeWidth,p.gain??0,...p.backdrop,p.size,...(p.untinted??[0,0,0]),Number(p.untinted!==undefined)],i*20);});
     if(!data.every(Number.isFinite)||points.some((_,i)=>data[i*20+10]<=0||data[i*20+15]<=0))throw RangeError("Mosaic f32 transport exhausted");
     const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize),bytes=points.length*16;
     if(data.byteLength>limit||bytes>limit||Math.ceil(points.length/64)>device.limits.maxComputeWorkgroupsPerDimension)throw RangeError("Mosaic GPU budget");

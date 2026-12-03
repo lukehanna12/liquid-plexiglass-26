@@ -8,12 +8,12 @@ import {evaluateMosaic,mosaicBackdropWeights,sampleMosaicBackdrop,mosaicProbePos
 import {cases} from "./cases.mjs";
 const p={base:[.22,.4,.55],distance:-3,normal:[.707,-.707],edgeWidth:.75,size:53,tint:[0,0,0,1],backdrop:[.4,.3,.3],untinted:[.5,.7,.9]};
 const close=(a,b,eps=1e-10)=>assert.ok(a.every((v,i)=>Math.abs(v-b[i])<=eps),JSON.stringify({a,b,eps}));
-test("Mosaic exact neutral endpoints, black absorption, alpha times strength",()=>{
+test("Mosaic exact neutral endpoints, black absorption, unified alpha",()=>{
  const full=evaluateMosaic(p);assert.ok(full.every((x,i)=>x<p.untinted[i]));
  assert.deepEqual(evaluateMosaic({...p,tint:[1,1,1,1]}),p.untinted);
  assert.deepEqual(evaluateMosaic({...p,tint:[.1,.5,.9,0]}),p.untinted);
- assert.deepEqual(evaluateMosaic({...p,strength:0}),p.untinted);
- for(const a of [0,.1,.25,.5,.75,1])close(evaluateMosaic({...p,tint:[0,0,0,a],strength:.6}),full.map((v,i)=>p.untinted[i]+(v-p.untinted[i])*a*.6));
+ assert.deepEqual(evaluateMosaic({...p,tint:undefined}),p.untinted);
+ for(const a of [0,.1,.25,.5,.75,1])close(evaluateMosaic({...p,tint:[0,0,0,a*.6]}),full.map((v,i)=>p.untinted[i]+(v-p.untinted[i])*a*.6));
 });
 test("Mosaic continuous scale/value/hue and logical backdrop coverage",()=>{
  assert.equal(mosaicProbePositions.length,9);
@@ -37,7 +37,7 @@ test("independent Rust evaluator agrees on all calibration regimes",()=>{
  // feature-gated. No CLI or native runtime namespace is changed.
  const rows=cases().filter((_,i)=>i%5===0);
  const expected=rows.map(evaluateMosaic);
- const input=rows.map(q=>[...q.base,q.distance,...q.normal,q.edgeWidth,q.size,...q.tint,q.strength??1,q.gain??0,...q.backdrop].join(" ")).join("\n");
+ const input=rows.map(q=>[...q.base,q.distance,...q.normal,q.edgeWidth,q.size,...q.tint,q.gain??0,...q.backdrop].join(" ")).join("\n");
  // Use stdin via a temporary file because libtest captures its own stdin.
  const temp=mkdtempSync(join(tmpdir(),"lp26-mosaic-parity-")),file=join(temp,"points.txt");writeFileSync(file,input);
  let output;try{output=execFileSync("cargo",["test","--offline","--features","extension-materials-mosaic","mosaic_parity_fixture","--","--nocapture"],{encoding:"utf8",env:{...process.env,LP_MOSAIC_FIXTURE:file},maxBuffer:4*1024*1024,timeout:120000});}finally{rmSync(temp,{recursive:true,force:true});}
@@ -46,13 +46,29 @@ test("independent Rust evaluator agrees on all calibration regimes",()=>{
  for(let i=0;i<actual.length;i++)close(actual[i],expected[i],1e-8);
 });
 
-test("Mosaic retains every calibrated upstream shader expression",()=>{
- const receipt=JSON.parse(readFileSync(new URL("../../../../evidence/extensions/materials/mosaic/qualification.json",import.meta.url)));
- const site=readFileSync(new URL("../../../../"+receipt.siteSource.excerpt,import.meta.url),"utf8");
+test("Mosaic retains original recipe selection and neutral geometry",()=>{
+ const baseline=readFileSync(new URL("../../../../benchmarks/baselines/mosaic/web-extensions-materials-mosaic-extension-materials-mosaic-tint.wgsl.reviewed",import.meta.url),"utf8");
  const extension=readFileSync(new URL("../../../../web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl",import.meta.url),"utf8");
- const unprefix=extension.replaceAll(/\bmosaic_(\w+)/g,"$1");
- const exactSite=site.slice(0,site.indexOf("fn clockTintBackdrop("));
- assert.ok(unprefix.includes(exactSite),"Every candidate, weight, and native-derived highlight expression remains unchanged");
- const tint=site.slice(site.indexOf("fn adaptiveClockTint(")).trim().replace("fn adaptiveClockTint(","fn mosaicTint(");
- assert.ok(unprefix.replace(" if(tint.a<=0.0){return untinted;}\n","").includes(tint),"Tint stage is exact, except early zero-alpha identity");
+ assert.ok(extension.includes(baseline.slice(baseline.indexOf("// Circular hue"),baseline.indexOf("fn mosaicTint("))));
+ assert.ok(extension.startsWith(baseline.slice(0,baseline.indexOf("fn mosaic_clockTintReserve("))));
+});
+test("Tint syntax and legacy effective alpha",()=>{
+ for(const tint of ["#ff0000","#ff0000ff","rgb(255, 0, 0)","rgba(255,0,0,1)",[1,0,0],[1,0,0,1]])close(evaluateMosaic({...p,tint}),evaluateMosaic({...p,tint:[1,0,0,1]}));
+ close(evaluateMosaic({...p,tint:"#80000080"}),evaluateMosaic({...p,tint:[128/255,0,0,128/255]}));
+ for(const tint of ["#123","rgb(256,0,0)","rgba(0,0,0,1.1)","rgb(1,,2)",[1,0]])assert.throws(()=>evaluateMosaic({...p,tint}),RangeError);
+});
+test("Highlight correction preserves body and responds to tint, exposure and busyness",async()=>{
+ const dir=mkdtempSync(join(tmpdir(),"lp26-mosaic-baseline-"));
+ try{
+  const path=join(dir,"old.mjs");
+  writeFileSync(path,readFileSync(new URL("../../../../benchmarks/baselines/mosaic/web-extensions-materials-mosaic-index.mjs.reviewed",import.meta.url)));
+  const old=(await import("file://"+path)).evaluateMosaic;
+  for(const q of cases().filter(x=>x.distance===-4))close(evaluateMosaic(q),old(q),1e-10);
+  const q={...p,size:96,base:[.65,.65,.65],distance:-.21,normal:[.70710678,-.70710678],tint:[0,0,0,1],backdrop:[0,1,0],gain:0};
+  const flat=evaluateMosaic(q),busy=evaluateMosaic({...q,backdrop:[0,0,1]});
+  assert.ok(flat.every((v,i)=>v<old(q)[i]));
+  assert.ok(busy.every((v,i)=>v>flat[i]&&v<old(q)[i]));
+  const red={...q,tint:[1,0,0,1]},a=evaluateMosaic(red),b=old(red);
+  assert.ok(a[1]<b[1]&&a[2]<b[2]);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

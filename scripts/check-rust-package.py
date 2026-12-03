@@ -86,10 +86,10 @@ fn standalone_consumer() {
         f.write("""
 #[test]
 fn mosaic_consumer() {
-    use liquid_plexiglass_26::extensions::materials::mosaic::{MosaicPoint,evaluate};
-    let mut p = MosaicPoint {base:[0.2,0.4,0.6],distance:-3.,normal:[1.,0.],edge_width:1.,size:53.,tint:[0.,0.,0.,1.],strength:1.,gain:0.,backdrop:[1.,0.,0.],untinted:Some([0.5,0.7,0.9])};
+    use liquid_plexiglass_26::extensions::materials::mosaic::{MosaicPoint,MosaicTint,evaluate};
+    let mut p = MosaicPoint {base:[0.2,0.4,0.6],distance:-3.,normal:[1.,0.],edge_width:1.,size:53.,tint:Some(MosaicTint::rgb([0;3])),gain:0.,backdrop:[1.,0.,0.],untinted:Some([0.5,0.7,0.9])};
     assert!(evaluate(&p).unwrap().iter().zip(p.untinted.unwrap()).all(|(x,y)|*x<y));
-    p.strength=0.;assert_eq!(evaluate(&p).unwrap(),p.untinted.unwrap());
+    p.tint=Some(MosaicTint::rgba([0;3],0.).unwrap());assert_eq!(evaluate(&p).unwrap(),p.untinted.unwrap());
 }
 """)
     run(["cargo", "test", "--offline", "--features", name + "/extension-materials-mosaic", "--manifest-path", str(consumer / "Cargo.toml"), "--target-dir", str(d / "consumer-target")], consumer)

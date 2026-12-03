@@ -1,10 +1,10 @@
 {
   "classification": "authored-extension",
   "model": "Mosaic ports all seventeen production candidate equations, including softened 26 and structure/brightness hybrid 03/09, scale/value/hue interpolation, luminance/density-aware interaction and nine-probe backdrop classification.",
-  "parameters": "Full normalized display RGB, alpha and independent strength, logical signed distance and normal, derivative footprint, actual logical font size and continuous dark/light/mixed backdrop weights. Optional exact neutral color.",
+  "parameters": "Full normalized display RGB, single optional tint alpha, logical signed distance and normal, derivative footprint, actual logical font size and continuous dark/light/mixed backdrop weights. Optional exact neutral color.",
   "limitations": "The model is perceptually calibrated from Round 02, not a recovered native Apple tint operator. Unmeasured intermediate colors and scales are continuous authored interpolations; endpoints outside 10\u201396 logical points clamp to the nearest anchor. Hosts own source, glyph geometry, coverage, and final compositing.",
   "resolutionIndependence": "Logical-distance and logical-size operands, nine normalized rectangle sample positions, no output-resolution textures or raster masks introduced; original field and coverage remain host-owned.",
-  "parity": "Independent Rust and JavaScript evaluation, WGSL exact equations with explicit binary16 conversions. Dense RGB, scale, backdrop, strength and gain comparison; portable Rust/JS tolerance 1e-8, GPU tolerance 0.002, exact representable neutral endpoints.",
+  "parity": "Independent Rust and JavaScript evaluation, WGSL exact equations with explicit binary16 conversions. Dense RGB, scale, backdrop, alpha and gain comparison; portable Rust/JS tolerance 1e-8, GPU tolerance 0.002, exact representable neutral endpoints.",
   "performance": "Single evaluation of each nonzero weighted recipe, at most seventeen per point; no extra render pass or textures when integrated using the composable fragment function. Opt-in point compute evaluator uses bounded buffers. No change to default native bundles.",
   "siteSource": {
     "repository": "lukehanna12/dofinances",
@@ -13,5 +13,10 @@
     "fullSourceSha256": "d2f4270f20a501a80e9b88c6b1332f5a3c4fd5d5adec38379db2e8e520ba1358",
     "excerptSha256": "016d3a2ef23bae1a02596a7f78906d29c3204dd80d591bde7a53a79e95378f59",
     "excerpt": "evidence/extensions/materials/mosaic/site-clock-tint.wgsl.txt"
+  },
+  "edgeRefinement": {
+    "classification": "authored-extension",
+    "priorCommit": "344c5a0a6490669c9d1cc43181a91f4ed93404d7",
+    "scope": "Signed edge contribution only, original mask/weights retained; brightness/value/chroma/mixed-weight response; no claim of visual optimum."
   }
 }

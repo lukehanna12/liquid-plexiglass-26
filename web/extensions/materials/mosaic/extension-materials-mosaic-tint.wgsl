@@ -61,7 +61,7 @@ fn mosaic_clockTintShapedLuma(c:vec3<f32>,targetY:f32)->vec3<f32>{
  let y=clamp(mosaic_clockTintLum(c),0.0,1.0);
  return mosaic_clockTintGamut(vec3<f32>(targetY)+(c-vec3<f32>(y))*min(1.0,targetY/max(y,.001)),targetY);
 }
-fn mosaic_clockTintReserve(c:vec3<f32>,v:vec3<f32>,h:f32)->vec3<f32>{return mix(c,v,clamp(h,0.0,1.0));}
+fn mosaic_clockTintReserve(c:vec3<f32>,v:vec3<f32>,h:f32,edgeScale:vec3<f32>)->vec3<f32>{return c+(v-c)*clamp(h,0.0,1.0)*edgeScale;}
 // Authored adaptive tint fitted to Round 02 perceptual judgments.
 // HSV values use the lab's normalized RGB domain, not linearized HSV.
 struct mosaic_ClockTintState {
@@ -69,27 +69,27 @@ struct mosaic_ClockTintState {
  opponent:vec3<f32>, blend:vec3<f32>, transmission:vec3<f32>, bias:vec3<f32>,
  h:f32, y:f32, rho:f32, mid:f32, tl:f32, value:f32, sat:f32
 };
-fn mosaic_clockTintCandidate(id:u32,x:mosaic_ClockTintState)->vec3<f32>{
+fn mosaic_clockTintCandidate(id:u32,x:mosaic_ClockTintState,edgeScale:vec3<f32>)->vec3<f32>{
  let b=x.b;let c=x.c;let v=x.v;let t=x.t;let h=x.h;let y=x.y;let rho=x.rho;let mid=x.mid;let tl=x.tl;
  let A=x.opponent;let B=x.blend;let C=x.transmission;let bias=x.bias;
  switch id {
- case 3u: {return mosaic_clockTintAtten(mosaic_clockTintReserve(A,mosaic_clockTintVibrant(A),h),rho,.075);}
- case 9u: {let g=mosaic_clockTintDye(b,t,1.0,.12,.75)+mosaic_clockTintAtten(A-b,rho,.20);return mosaic_clockTintReserve(g,v,h*.75);}
- case 11u: {return mix(B,v,h);}
- case 13u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.055),v,h);}
- case 14u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho*(.45+.55*mid),.055),v,h*.82);}
- case 15u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho*(.25+.75*sqrt(1.0-y)),.04),v,h*.76);}
- case 16u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.09),v,pow(h,1.8));}
- case 17u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.08),mix(v,mosaic_clockTintDye(v,t,1.0,.16,1.0),.55),h*.55);}
- case 19u: {let g=mosaic_clockTintChroma(B,t,.08+.22*(1.0-tl));return mosaic_clockTintReserve(mosaic_clockTintAtten(g,rho,.12),v,h*.78);}
- case 25u: {let g=mosaic_clockTintDye(b,t,1.0,.035,1.6)+bias*mix(1.0,.11,rho);return mosaic_clockTintReserve(g,v,h*.78);}
- case 26u: {let g=mosaic_clockTintDye(b,t,1.0,.07,1.0)+bias*mix(1.0,.13,rho);return mosaic_clockTintReserve(g,v,min(1.0,h*1.25));}
- case 27u: {let g=mosaic_clockTintChroma(mosaic_clockTintDye(b,t,1.0,.09,.65)+bias*mix(1.0,.22,rho),t,.22);return mosaic_clockTintReserve(g,v,h*.72);}
- case 28u: {let g=mosaic_clockTintDye(b,t,1.0,.012,2.0)+bias*mix(1.0,.025,rho);return mosaic_clockTintReserve(g,v,h*h*.82);}
- case 29u: {let g=mosaic_clockTintDye(b,t,1.0,.14,.85)+bias*mix(1.0,.08,rho*(.52+.48*mid));return mosaic_clockTintReserve(g,v,h*.64);}
- case 30u: {let targetY=clamp(mosaic_clockTintLum(C),0.0,1.0)*mix(1.0,.13,rho);let g=mosaic_clockTintShapedLuma(C,targetY);return mosaic_clockTintReserve(g,v,h*.82);}
+ case 3u: {return mosaic_clockTintAtten(mosaic_clockTintReserve(A,mosaic_clockTintVibrant(A),h,edgeScale),rho,.075);}
+ case 9u: {let g=mosaic_clockTintDye(b,t,1.0,.12,.75)+mosaic_clockTintAtten(A-b,rho,.20);return mosaic_clockTintReserve(g,v,h*.75,edgeScale);}
+ case 11u: {return mosaic_clockTintReserve(B,v,h,edgeScale);}
+ case 13u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.055),v,h,edgeScale);}
+ case 14u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho*(.45+.55*mid),.055),v,h*.82,edgeScale);}
+ case 15u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho*(.25+.75*sqrt(1.0-y)),.04),v,h*.76,edgeScale);}
+ case 16u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.09),v,pow(h,1.8),edgeScale);}
+ case 17u: {return mosaic_clockTintReserve(mosaic_clockTintAtten(B,rho,.08),mix(v,mosaic_clockTintDye(v,t,1.0,.16,1.0),.55),h*.55,edgeScale);}
+ case 19u: {let g=mosaic_clockTintChroma(B,t,.08+.22*(1.0-tl));return mosaic_clockTintReserve(mosaic_clockTintAtten(g,rho,.12),v,h*.78,edgeScale);}
+ case 25u: {let g=mosaic_clockTintDye(b,t,1.0,.035,1.6)+bias*mix(1.0,.11,rho);return mosaic_clockTintReserve(g,v,h*.78,edgeScale);}
+ case 26u: {let g=mosaic_clockTintDye(b,t,1.0,.07,1.0)+bias*mix(1.0,.13,rho);return mosaic_clockTintReserve(g,v,min(1.0,h*1.25),edgeScale);}
+ case 27u: {let g=mosaic_clockTintChroma(mosaic_clockTintDye(b,t,1.0,.09,.65)+bias*mix(1.0,.22,rho),t,.22);return mosaic_clockTintReserve(g,v,h*.72,edgeScale);}
+ case 28u: {let g=mosaic_clockTintDye(b,t,1.0,.012,2.0)+bias*mix(1.0,.025,rho);return mosaic_clockTintReserve(g,v,h*h*.82,edgeScale);}
+ case 29u: {let g=mosaic_clockTintDye(b,t,1.0,.14,.85)+bias*mix(1.0,.08,rho*(.52+.48*mid));return mosaic_clockTintReserve(g,v,h*.64,edgeScale);}
+ case 30u: {let targetY=clamp(mosaic_clockTintLum(C),0.0,1.0)*mix(1.0,.13,rho);let g=mosaic_clockTintShapedLuma(C,targetY);return mosaic_clockTintReserve(g,v,h*.82,edgeScale);}
  // 26 softened: same body, softer highlight mixture toward 25.
- case 31u: {let g=mosaic_clockTintDye(b,t,1.0,.07,1.0)+bias*mix(1.0,.13,rho);return mosaic_clockTintReserve(g,v,mix(min(1.0,h*1.25),h*.78,.48));}
+ case 31u: {let g=mosaic_clockTintDye(b,t,1.0,.07,1.0)+bias*mix(1.0,.13,rho);return mosaic_clockTintReserve(g,v,mix(min(1.0,h*1.25),h*.78,.48),edgeScale);}
  // 03 structure + 09 brightness: retain 03 edge delta, re-anchor body
  // luminance to 09 without adding an extra rim.
  case 32u: {
@@ -97,9 +97,9 @@ fn mosaic_clockTintCandidate(id:u32,x:mosaic_ClockTintState)->vec3<f32>{
   let edge3=mosaic_clockTintAtten(mosaic_clockTintVibrant(A),rho,.075);
   let body9=mosaic_clockTintDye(b,t,1.0,.12,.75)+mosaic_clockTintAtten(A-b,rho,.20);
   let body=mosaic_clockTintShapedLuma(body3,clamp(mosaic_clockTintLum(body9),0.0,1.0));
-  return body+(edge3-body3)*h;
+  return body+(edge3-body3)*h*edgeScale;
  }
- default: {return mix(c,v,h);}
+ default: {return mosaic_clockTintReserve(c,v,h,edgeScale);}
  }
 }
 // Circular hue coordinates with a continuous achromatic limit.
@@ -209,12 +209,17 @@ fn mosaicTint(base:vec3<f32>,untinted:vec3<f32>,signed:f32,normal:vec2<f32>,poin
  var weights:array<f32,17>;
  mosaic_clockTintAtScale(&weights,lo,1.0-w,x,bg,hue);
  mosaic_clockTintAtScale(&weights,lo+1u,w,x,bg,hue);
+ // Authored highlight-only correction; original mask and recipe weights are retained.
+ let darkness=.85*(1.0-smoothstep(.10,.95,value))+.15*(1.0-smoothstep(.10,.95,tl));
+ let retention=1.0-.85*darkness*smoothstep(.15,.55,clamp(mosaic_clockTintLum(base),0.0,1.0))*(1.0-.15*bg.z);
+ let pigment=.18*(value-min(t.r,min(t.g,t.b)));
+ let edgeScale=retention*(vec3<f32>(1.0)-pigment*(vec3<f32>(1.0)-t/max(value,.000001)));
  var q=vec3<f32>(0.0);
  for(var i=0u;i<17u;i++){
-  if(weights[i]>0.0){q+=weights[i]*mosaic_clockTintCandidate(mosaic_CLOCK_TINT_IDS[i],x);}
+  if(weights[i]>0.0){q+=weights[i]*mosaic_clockTintCandidate(mosaic_CLOCK_TINT_IDS[i],x,edgeScale);}
  }
  // Interaction was not part of the fit. Use R2's dark-body protection.
- q=clamp(q+vec3<f32>(.075*gain*mix(1.0,.20+.80*h,rho)),vec3<f32>(-.75),vec3<f32>(1.2));
+ q=clamp(q+(.075*gain*(vec3<f32>(mix(1.0,.20,rho))+.80*h*rho*edgeScale)),vec3<f32>(-.75),vec3<f32>(1.2));
  return mix(untinted,q,clamp(tint.a,0.0,1.0)*(1.0-white));
 }
 

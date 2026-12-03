@@ -5486,5 +5486,31 @@
       "priorGitBlob": "07bf7e71f667fe221a59b2bceb9523d7e377c465",
       "baselineSource": "benchmarks/baselines/public-sdk-audit/web-api-components-controls.mjs.prior"
     }
+  ],
+  "mosaicEdgeRefinementChanges": [
+    {
+      "path": "web/extensions/materials/mosaic/index.mjs",
+      "priorGitBlob": "f1c08f641def9daa2a7fc1e76bcb4bb30f01f6f2",
+      "gitBlob": "06e773c9c778d0a29811cab5c103a411c6919644",
+      "baselineSource": "benchmarks/baselines/mosaic/web-extensions-materials-mosaic-index.mjs.reviewed",
+      "reviewedSource": "benchmarks/baselines/mosaic-edge-refinement/web-extensions-materials-mosaic-index.mjs.reviewed",
+      "scope": "Authored Mosaic highlight-only adaptation and single tint alpha; native runtime unchanged."
+    },
+    {
+      "path": "rust/extensions/materials/mosaic/mod.rs",
+      "priorGitBlob": "a66db2eab5e8197e9c8660fa4518b092bfff96ec",
+      "gitBlob": "e04ad40ca8338ad72fb1d9e8a65d7a63ddf9337f",
+      "baselineSource": "benchmarks/baselines/mosaic/rust-extensions-materials-mosaic-mod.rs.reviewed",
+      "reviewedSource": "benchmarks/baselines/mosaic-edge-refinement/rust-extensions-materials-mosaic-mod.rs.reviewed",
+      "scope": "Authored Mosaic highlight-only adaptation and single tint alpha; native runtime unchanged."
+    },
+    {
+      "path": "web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl",
+      "priorGitBlob": "e01631db9dddc8bc64dce62b68f05330632ebf23",
+      "gitBlob": "b9f2a59c45f4b9f123d7472e3363aecb2511c893",
+      "baselineSource": "benchmarks/baselines/mosaic/web-extensions-materials-mosaic-extension-materials-mosaic-tint.wgsl.reviewed",
+      "reviewedSource": "benchmarks/baselines/mosaic-edge-refinement/web-extensions-materials-mosaic-extension-materials-mosaic-tint.wgsl.reviewed",
+      "scope": "Authored Mosaic highlight-only adaptation and single tint alpha; native runtime unchanged."
+    }
   ]
 }

@@ -10,8 +10,8 @@ export interface MosaicPoint {
  edgeWidth:number;
  /** Actual presented font size in logical points, including live transform. */
  size:number;
- tint:MosaicRGBA;
- strength?:number;
+ /** Normalized RGB(A) tuple, CSS rgb()/rgba() with byte RGB, or #RRGGBB/#RRGGBBAA. Omitted means opaque white. */
+ tint?:MosaicRGB|MosaicRGBA|string;
  /** Authored light gain: 0 native-only; 1 rest; 1.4 hover; 1.8 press. */
  gain?:number;
  /** Normalized dark, light, mixed weights from mosaicBackdropWeights. */

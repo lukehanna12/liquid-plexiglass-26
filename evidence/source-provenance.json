@@ -140,11 +140,11 @@
     },
     {
       "path": "rust/extensions/materials/mosaic/mod.rs",
-      "gitBlob": "a66db2eab5e8197e9c8660fa4518b092bfff96ec",
+      "gitBlob": "e04ad40ca8338ad72fb1d9e8a65d7a63ddf9337f",
       "line": 1,
       "anchor": "//! Mosaic: authored scale-adaptive clock-text tint, independent of native defaults.",
       "classification": "authored-extension",
-      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+      "scope": "Mosaic authored adaptive tint extension; calibrated body recipes, authored adaptive edge coloration, single optional tint alpha, scale, hue and backdrop. Not native evidence."
     },
     {
       "path": "rust/extensions/mod.rs",
@@ -636,11 +636,11 @@
     },
     {
       "path": "types/extensions/materials/mosaic/index.d.mts",
-      "gitBlob": "71256fd9583424e47cbbacea985c1e407299ef01",
+      "gitBlob": "8bd485acfab58795c5cc975fbc4d0ae3c8a0147b",
       "line": 1,
       "anchor": "export type MosaicRGB=readonly [number,number,number];",
       "classification": "authored-extension",
-      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+      "scope": "Mosaic authored adaptive tint extension; calibrated body recipes, authored adaptive edge coloration, single optional tint alpha, scale, hue and backdrop. Not native evidence."
     },
     {
       "path": "types/index.d.mts",
@@ -1244,19 +1244,19 @@
     },
     {
       "path": "web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl",
-      "gitBlob": "e01631db9dddc8bc64dce62b68f05330632ebf23",
+      "gitBlob": "b9f2a59c45f4b9f123d7472e3363aecb2511c893",
       "line": 1,
       "anchor": "// Mosaic | authored extension. Site calibration f1f4fcc, not native evidence.",
       "classification": "authored-extension",
-      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+      "scope": "Mosaic authored adaptive tint extension; calibrated body recipes, authored adaptive edge coloration, single optional tint alpha, scale, hue and backdrop. Not native evidence."
     },
     {
       "path": "web/extensions/materials/mosaic/index.mjs",
-      "gitBlob": "f1c08f641def9daa2a7fc1e76bcb4bb30f01f6f2",
+      "gitBlob": "06e773c9c778d0a29811cab5c103a411c6919644",
       "line": 1,
       "anchor": "// Mosaic | authored adaptive clock-text material (display RGB).",
       "classification": "authored-extension",
-      "scope": "Mosaic authored adaptive tint extension; user-calibrated display RGB color, scale, hue and backdrop parameters. Not native evidence."
+      "scope": "Mosaic authored adaptive tint extension; calibrated body recipes, authored adaptive edge coloration, single optional tint alpha, scale, hue and backdrop. Not native evidence."
     },
     {
       "path": "web/gpu-batch.mjs",

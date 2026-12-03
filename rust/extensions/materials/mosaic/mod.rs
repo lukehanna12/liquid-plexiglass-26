@@ -9,8 +9,8 @@ pub struct MosaicPoint {
     pub normal: [f64; 2],
     pub edge_width: f64,
     pub size: f64,
-    pub tint: [f64; 4],
-    pub strength: f64,
+    /// Omit for white, full alpha (exact neutral glass).
+    pub tint: Option<MosaicTint>,
     pub gain: f64,
     pub backdrop: [f64; 3],
     /// Optional exact neutral result from the calling compositor.
@@ -24,6 +24,55 @@ impl std::fmt::Display for MosaicError {
     }
 }
 impl std::error::Error for MosaicError {}
+/// Normalized display RGB and a single tint alpha (not glyph opacity).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MosaicTint([f64; 4]);
+impl Default for MosaicTint {
+    fn default() -> Self {
+        Self([1.; 4])
+    }
+}
+impl MosaicTint {
+    pub fn normalized(rgba: [f64; 4]) -> Result<Self, MosaicError> {
+        if rgba.iter().all(|&x| within(x, 0., 1.)) {
+            Ok(Self(rgba))
+        } else {
+            Err(MosaicError)
+        }
+    }
+    pub fn rgb(rgb: [u8; 3]) -> Self {
+        Self([
+            rgb[0] as f64 / 255.,
+            rgb[1] as f64 / 255.,
+            rgb[2] as f64 / 255.,
+            1.,
+        ])
+    }
+    pub fn rgba(rgb: [u8; 3], alpha: f64) -> Result<Self, MosaicError> {
+        let mut c = Self::rgb(rgb).0;
+        c[3] = alpha;
+        Self::normalized(c)
+    }
+    pub fn from_hex(hex: &str) -> Result<Self, MosaicError> {
+        let raw = hex.strip_prefix('#').ok_or(MosaicError)?;
+        if !matches!(raw.len(), 6 | 8) || !raw.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err(MosaicError);
+        }
+        let byte = |i| u8::from_str_radix(&raw[i..i + 2], 16).map_err(|_| MosaicError);
+        Self::rgba(
+            [byte(0)?, byte(2)?, byte(4)?],
+            if raw.len() == 8 {
+                byte(6)? as f64 / 255.
+            } else {
+                1.
+            },
+        )
+    }
+    pub fn components(self) -> [f64; 4] {
+        self.0
+    }
+}
+
 #[derive(Clone, Copy)]
 struct V([f64; 3]);
 impl Add for V {
@@ -141,9 +190,6 @@ fn atten(c: V, d: f64, f: f64) -> V {
 fn dye(c: V, t: V, f: f64, p: f64) -> V {
     c * V(t.0.map(|x| f + (1. - f) * x.powf(p)))
 }
-fn reserve(c: V, vv: V, h: f64) -> V {
-    blend(c, vv, clamp(h))
-}
 fn shaped(c: V, target: f64) -> V {
     let y = clamp(lum(c));
     gamut(
@@ -168,7 +214,8 @@ struct State {
 const IDS: [u32; 17] = [
     3, 9, 11, 13, 14, 15, 16, 17, 19, 25, 26, 27, 28, 29, 30, 31, 32,
 ];
-fn candidate(id: u32, x: &State) -> V {
+fn candidate(id: u32, x: &State, edge_scale: V) -> V {
+    let reserve = |body: V, target: V, h: f64| body + (target - body) * clamp(h) * edge_scale;
     let State {
         b,
         v: vv,
@@ -190,7 +237,7 @@ fn candidate(id: u32, x: &State) -> V {
             vv,
             h * 0.75,
         ),
-        11 => blend(bb, vv, h),
+        11 => reserve(bb, vv, h),
         13 => reserve(atten(bb, rho, 0.055), vv, h),
         14 => reserve(atten(bb, rho * (0.45 + 0.55 * mid), 0.055), vv, h * 0.82),
         15 => reserve(
@@ -244,7 +291,7 @@ fn candidate(id: u32, x: &State) -> V {
             let b3 = atten(a, rho, 0.075);
             let e3 = atten(vibrant(a), rho, 0.075);
             let b9 = dye(b, t, 0.12, 0.75) + atten(a - b, rho, 0.20);
-            shaped(b3, clamp(lum(b9))) + (e3 - b3) * h
+            shaped(b3, clamp(lum(b9))) + (e3 - b3) * h * edge_scale
         }
         _ => unreachable!(),
     }
@@ -376,7 +423,6 @@ pub fn sample_backdrop(
 pub fn evaluate(p: &MosaicPoint) -> Result<[f64; 3], MosaicError> {
     if !p.base.iter().all(|&x| within(x, -0.75, 1.))
         || !p.normal.iter().all(|&x| within(x, -2., 2.))
-        || !p.tint.iter().all(|&x| within(x, 0., 1.))
         || !p.backdrop.iter().all(|&x| within(x, 0., 1.))
         || (p.backdrop.iter().sum::<f64>() - 1.).abs() > 1e-6
         || !p.size.is_finite()
@@ -384,7 +430,6 @@ pub fn evaluate(p: &MosaicPoint) -> Result<[f64; 3], MosaicError> {
         || !within(p.distance, -1e6, 1e6)
         || !within(p.edge_width, 0., 1e6)
         || p.edge_width <= 0.
-        || !within(p.strength, 0., 1.)
         || !within(p.gain, 0., 1e4)
         || p.untinted
             .is_some_and(|c| !c.iter().all(|&x| within(x, -0.75, 1.25)))
@@ -392,8 +437,9 @@ pub fn evaluate(p: &MosaicPoint) -> Result<[f64; 3], MosaicError> {
         return Err(MosaicError);
     }
     let b = V(p.base);
-    let t = V([p.tint[0], p.tint[1], p.tint[2]]);
-    let eta = p.tint[3] * p.strength;
+    let rgba = p.tint.unwrap_or_default().0;
+    let t = V([rgba[0], rgba[1], rgba[2]]);
+    let eta = rgba[3];
     let c = h3(b + v(0.25));
     let vv = vibrant(c);
     let h = highlight(p);
@@ -432,14 +478,22 @@ pub fn evaluate(p: &MosaicPoint) -> Result<[f64; 3], MosaicError> {
         bias,
     };
     let w = weights(p.size, value, p.backdrop, hue(t, value, sat), h);
+    let darkness = 0.85 * (1. - smooth(0.10, 0.95, value)) + 0.15 * (1. - smooth(0.10, 0.95, tl));
+    let retention =
+        1. - 0.85 * darkness * smooth(0.15, 0.55, clamp(lum(b))) * (1. - 0.15 * p.backdrop[2]);
+    let pigment = 0.18 * (value - min);
+    let edge_scale =
+        V(t.0.map(|c| retention * (1. - pigment * (1. - c / value.max(0.000001)))));
     let mut q = v(0.);
     for (i, &a) in w.iter().enumerate() {
         if a > 0. {
-            q = q + candidate(IDS[i], &x) * a;
+            q = q + candidate(IDS[i], &x, edge_scale) * a;
         }
     }
-    q =
-        V(q.0.map(|z| (z + 0.075 * p.gain * mix(1., 0.20 + 0.80 * h, rho)).clamp(-0.75, 1.2)));
+    q = V(std::array::from_fn(|i| {
+        (q.0[i] + 0.075 * p.gain * (mix(1., 0.20, rho) + 0.80 * h * rho * edge_scale.0[i]))
+            .clamp(-0.75, 1.2)
+    }));
     Ok(blend(V(native), q, eta * (1. - white)).0)
 }
 
@@ -462,10 +516,9 @@ mod tests {
                 normal: q[4..6].try_into().unwrap(),
                 edge_width: q[6],
                 size: q[7],
-                tint: q[8..12].try_into().unwrap(),
-                strength: q[12],
-                gain: q[13],
-                backdrop: q[14..17].try_into().unwrap(),
+                tint: Some(MosaicTint::normalized(q[8..12].try_into().unwrap()).unwrap()),
+                gain: q[12],
+                backdrop: q[13..16].try_into().unwrap(),
                 untinted: None,
             };
             let [a, b, c] = evaluate(&p).unwrap();
@@ -480,8 +533,7 @@ mod tests {
             normal: [1., 0.],
             edge_width: 1.,
             size: 53.,
-            tint: [0., 0., 0., 1.],
-            strength: 1.,
+            tint: Some(MosaicTint::rgb([0; 3])),
             gain: 0.,
             backdrop: [1., 0., 0.],
             untinted: Some([0.5, 0.7, 0.9]),
@@ -491,10 +543,9 @@ mod tests {
             .iter()
             .zip(p.untinted.unwrap())
             .all(|(a, b)| *a < b));
-        p.strength = 0.;
+        p.tint = Some(MosaicTint::rgba([0; 3], 0.).unwrap());
         assert_eq!(evaluate(&p).unwrap(), p.untinted.unwrap());
-        p.strength = 1.;
-        p.tint = [1.; 4];
+        p.tint = None;
         assert_eq!(evaluate(&p).unwrap(), p.untinted.unwrap());
         p.size = 0.;
         assert_eq!(evaluate(&p), Err(MosaicError));
