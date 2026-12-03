@@ -525,3 +525,98 @@ impl Binding {
         )
     }
 }
+
+/// Explicit native-centered coordinate mapping. No inferred native capture transform.
+#[derive(Clone, Copy, Debug)]
+pub struct CapturedSdfMapping {
+    pub center: Vec2,
+    pub units_per_point: f64,
+    pub y_sign: f64,
+    pub fwidth: f64,
+}
+
+impl Binding {
+    /// Render the captured analytic geometry rather than reconstruct a public shape.
+    pub fn render_captured_sdf(
+        &self,
+        effect: &crate::public::Effect,
+        source: &crate::air_optics::MipSource,
+        view: &crate::Viewport,
+        source_rect: [f64; 4],
+        mapping: CapturedSdfMapping,
+    ) -> Result<Vec<Color>> {
+        let prefix = crate::NativeSdfPrefix::decode(&self.bytes)?;
+        if self
+            .source_dimensions
+            .is_some_and(|d| source.dimensions() != d.map(|v| v as usize))
+            || !mapping.center.iter().all(|x| x.is_finite())
+            || !mapping.units_per_point.is_finite()
+            || mapping.units_per_point <= 0.
+            || ![1., -1.].contains(&mapping.y_sign)
+            || !mapping.fwidth.is_finite()
+            || mapping.fwidth < 0.
+        {
+            return Err(Error("invalid captured SDF frame mapping"));
+        }
+        let mut surface = effect.resolve(crate::Interaction::default())?;
+        surface.center = mapping.center;
+        surface.size = prefix
+            .half_extents()
+            .map(|v| 2. * (v / mapping.units_per_point));
+        if !surface.size.iter().all(|v| v.is_finite() && *v > 0.) {
+            return Err(Error("invalid captured SDF extents"));
+        }
+        let extent = crate::Scene::new(
+            1,
+            1,
+            vec![[0.; 4]],
+            [source_rect[0], source_rect[1]],
+            [source_rect[2], source_rect[3]],
+        )?;
+        view.validate_precision(&surface, &extent)?;
+        let shift = [
+            self.shadow_offset[0] / mapping.units_per_point,
+            self.shadow_offset[1] / (mapping.units_per_point * mapping.y_sign),
+        ];
+        let shifted = crate::Viewport {
+            origin: [view.origin[0] + shift[0], view.origin[1] + shift[1]],
+            ..*view
+        };
+        shifted.validate_precision(&surface, &extent)?;
+        self.bleed.validate()?;
+        let rate = view.density * view.magnification;
+        let count = (view.samples * view.samples) as f64;
+        let mut out = vec![[0.; 4]; view.width * view.height];
+        for y in 0..view.height {
+            for x in 0..view.width {
+                for sy in 0..view.samples {
+                    for sx in 0..view.samples {
+                        let p = [
+                            view.origin[0] + (x as f64 + (sx as f64 + 0.5) / view.samples as f64) / rate,
+                            view.origin[1] + (y as f64 + (sy as f64 + 0.5) / view.samples as f64) / rate,
+                        ];
+                        let point = prefix.air_point(
+                            [
+                                (p[0] - mapping.center[0]) * mapping.units_per_point,
+                                (p[1] - mapping.center[1]) * mapping.units_per_point * mapping.y_sign,
+                            ],
+                            [
+                                (p[0] - source_rect[0]) / source_rect[2],
+                                (p[1] - source_rect[1]) / source_rect[3],
+                            ],
+                            mapping.fwidth,
+                            self.shadow_offset,
+                        )?;
+                        let rgba = source
+                            .evaluate_background(point, &self.uniforms, Some(&self.bleed))?
+                            .rgba;
+                        for k in 0..4 {
+                            out[y * view.width + x][k] += rgba[k] / count;
+                        }
+                    }
+                }
+            }
+        }
+        Ok(out)
+    }
+}

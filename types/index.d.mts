@@ -303,7 +303,8 @@ export interface ResolvedFilterInputs {
 }
 export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInputs):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;scope:string}>;
 
-export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export interface CapturedSdfFrameMapping {center:Vec2;unitsPerPoint:number;ySign:1|-1;fwidth:number}
+export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;capturedSdf?:CapturedSdfFrameMapping}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
 export function resolveContainerBatchFilter(group:readonly Surface[],template:Uint8Array,inputs:ResolvedFilterInputs):ReturnType<typeof resolveNativeFilter>;
 export function renderResolvedContainerBatchFrame(group:readonly Surface[],spacing:number,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;tintProjection?:boolean}):ReturnType<typeof renderAirFrame>;
