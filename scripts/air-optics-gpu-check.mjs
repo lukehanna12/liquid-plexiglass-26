@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {execFileSync} from "node:child_process";
+const sdfRows=JSON.parse(execFileSync("python3",["scripts/check-native-sdf-joins.py","--prefixes"],{encoding:"utf8"}));
 import {startServer} from "./serve.mjs";
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {bleedCases,foregroundControls} from "./air-recovered-fixtures.mjs";
@@ -11,9 +13,9 @@ const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding})=>{
+ const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding,sdfRows})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms,decodeNativeSdfPrefix,nativeSdfAirPoint}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -122,9 +124,20 @@ try{
     }
     clockCases++;
    });
-   return {clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
+   const sdfPoints=sdfRows.flatMap(r=>{
+    const p=decodeNativeSdfPrefix(Uint8Array.from(r.bytes)),[x,y]=p.halfExtents;
+    return [[x*.7,y*.3],[x*1.1,y*.2],[-x*.9,-y*.75]].map(position=>nativeSdfAirPoint(p,{position,uv:[.5,.5],fwidth:.5,shadowOffset:[0,-1]}));
+   });
+   const sdfActual=await gpu.evaluate(sdfPoints,uniforms[0]);let maxSdf=0;
+   for(let i=0;i<sdfActual.length;i++){
+    const a=sdfActual[i],b=evaluateAirNoBleed(sdfPoints[i],uniforms[0],(uv,lod)=>source.sample(uv,lod));
+    assertSdf(a.discarded===b.discarded,"discard");
+    for(let c=0;c<4;c++){const e=Math.abs(a.rgba[c]-b.rgba[c]);maxSdf=Math.max(maxSdf,e);assertSdf(e<=2e-4,"color "+e);}
+   }
+   function assertSdf(ok,label){if(!ok)throw Error("Captured SDF "+label);}
+   return {sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
- },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding});
+ },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding,sdfRows});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"air-optics-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}
