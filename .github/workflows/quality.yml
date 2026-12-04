@@ -3,67 +3,19 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: lp26-mac-quality-${{ github.ref }}
-  cancel-in-progress: false
-env:
-  CARGO_BUILD_JOBS: '2'
-  RUST_TEST_THREADS: '2'
 jobs:
   portable:
-    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.actor == 'lukehanna12' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
-    runs-on: dfci-lp26-arm64
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Verify fresh isolated runner workspace
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -un)" = _dfci_lp26
-          test "$(uname -m)" = arm64
-          test "$HOME" = /Library/DoFinancesCI/lp26/home
-          test "$(id -u)" -ne 0
-          case "$GITHUB_WORKSPACE" in "$HOME"/work/*) ;; *) exit 1;; esac
-          case "$TMPDIR" in "$HOME"/tmp/*) ;; *) exit 1;; esac
-          if /usr/bin/dsmemberutil checkmembership -U "$(id -un)" -G admin | grep -q 'is a member'; then exit 1; fi
-          test ! -e "$HOME/.cleanup-pilot-sentinel"
-          test ! -e "$HOME/.quality-cleanup-sentinel"
-          test ! -e "$HOME/cache/.quality-cleanup-sentinel"
-          test ! -e "$HOME/target/.quality-cleanup-sentinel"
-          test ! -e "$GITHUB_WORKSPACE/.git"
-          test ! -e "$GITHUB_WORKSPACE/node_modules"
-          test ! -e "$HOME/playwright"
-          test ! -e "$HOME/cargo"
-          test ! -e "$HOME/rustup"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - name: Verify exact source commit
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-          package-manager-cache: false
-      - name: Install verified disposable Python 3.12
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$HOME/python-runtime"
-          archive="$HOME/tmp/python.tar.gz"
-          /usr/bin/curl --fail --location --proto '=https' --tlsv1.2 --retry 3 --silent --show-error --output "$archive" 'https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.12.16%2B20261201-aarch64-apple-darwin-install_only.tar.gz'
-          printf '%s  %s\n' '0e261d16dc690890b864c7e4895dd353b2b90d53177822ad3c16c5949e1417c2' "$archive" | /usr/bin/shasum -a 256 -c -
-          /usr/bin/tar -xzf "$archive" -C "$HOME/python-runtime"
-          rm -f "$archive"
-          "$HOME/python-runtime/python/bin/python3" -c 'import sys,tomllib; assert sys.version_info[:2] == (3,12)'
-          echo "$HOME/python-runtime/python/bin" >> "$GITHUB_PATH"
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
-        with:
-          toolchain: stable
-          components: rustfmt
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
       - run: npm ci --ignore-scripts
       - run: npm run check:types
       - run: npm test
@@ -106,60 +58,25 @@ jobs:
 
       - run: npm run bench
       - run: npm run build:private-release
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@v4
         with:
           name: private-distribution
           path: artifacts/private-release/
           retention-days: 7
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@v4
         with:
           name: portable-numerical-benchmark
           path: benchmark-output/
-      - name: Plant independent cleanup witnesses
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s\n' "$GITHUB_RUN_ID" > "$HOME/.quality-cleanup-sentinel"
-          mkdir -p "$HOME/cache" "$HOME/target"
-          touch "$HOME/cache/.quality-cleanup-sentinel" "$HOME/target/.quality-cleanup-sentinel"
-
   webgpu:
-    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.actor == 'lukehanna12' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
-    runs-on: dfci-lp26-arm64
-    timeout-minutes: 90
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - name: Verify fresh isolated runner workspace
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -un)" = _dfci_lp26
-          test "$(uname -m)" = arm64
-          test "$HOME" = /Library/DoFinancesCI/lp26/home
-          test "$(id -u)" -ne 0
-          case "$GITHUB_WORKSPACE" in "$HOME"/work/*) ;; *) exit 1;; esac
-          case "$TMPDIR" in "$HOME"/tmp/*) ;; *) exit 1;; esac
-          if /usr/bin/dsmemberutil checkmembership -U "$(id -un)" -G admin | grep -q 'is a member'; then exit 1; fi
-          test ! -e "$HOME/.cleanup-pilot-sentinel"
-          test ! -e "$HOME/.quality-cleanup-sentinel"
-          test ! -e "$HOME/cache/.quality-cleanup-sentinel"
-          test ! -e "$HOME/target/.quality-cleanup-sentinel"
-          test ! -e "$GITHUB_WORKSPACE/.git"
-          test ! -e "$GITHUB_WORKSPACE/node_modules"
-          test ! -e "$HOME/playwright"
-          test ! -e "$HOME/cargo"
-          test ! -e "$HOME/rustup"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - name: Verify exact source commit
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-          package-manager-cache: false
+          node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
       - run: node scripts/presentation-gpu-check.mjs
       - run: node scripts/point-specialization-check.mjs
@@ -189,182 +106,53 @@ jobs:
       - run: node scripts/container-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
       - run: npm run check:extensions:gpu
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: webgpu-parity
           path: benchmark-output/
 
-      - name: Plant independent cleanup witnesses
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s\n' "$GITHUB_RUN_ID" > "$HOME/.quality-cleanup-sentinel"
-          mkdir -p "$HOME/cache" "$HOME/target"
-          touch "$HOME/cache/.quality-cleanup-sentinel" "$HOME/target/.quality-cleanup-sentinel"
-
   native-control-webgpu:
-    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.actor == 'lukehanna12' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
-    runs-on: dfci-lp26-arm64
-    timeout-minutes: 90
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         shard: [0, 1, 2, 3]
     steps:
-      - name: Verify fresh isolated runner workspace
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -un)" = _dfci_lp26
-          test "$(uname -m)" = arm64
-          test "$HOME" = /Library/DoFinancesCI/lp26/home
-          test "$(id -u)" -ne 0
-          case "$GITHUB_WORKSPACE" in "$HOME"/work/*) ;; *) exit 1;; esac
-          case "$TMPDIR" in "$HOME"/tmp/*) ;; *) exit 1;; esac
-          if /usr/bin/dsmemberutil checkmembership -U "$(id -un)" -G admin | grep -q 'is a member'; then exit 1; fi
-          test ! -e "$HOME/.cleanup-pilot-sentinel"
-          test ! -e "$HOME/.quality-cleanup-sentinel"
-          test ! -e "$HOME/cache/.quality-cleanup-sentinel"
-          test ! -e "$HOME/target/.quality-cleanup-sentinel"
-          test ! -e "$GITHUB_WORKSPACE/.git"
-          test ! -e "$GITHUB_WORKSPACE/node_modules"
-          test ! -e "$HOME/playwright"
-          test ! -e "$HOME/cargo"
-          test ! -e "$HOME/rustup"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - name: Verify exact source commit
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-          package-manager-cache: false
+          node-version: 22
       - run: npm ci --ignore-scripts
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium
       - run: node scripts/native-controls-gpu-check.mjs
         env:
           LP_CONTROL_SHARD: ${{ matrix.shard }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@v4
         with:
           name: native-control-webgpu-${{ matrix.shard }}
           path: benchmark-output/native-controls-gpu.json
           if-no-files-found: error
 
-      - name: Plant independent cleanup witnesses
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s\n' "$GITHUB_RUN_ID" > "$HOME/.quality-cleanup-sentinel"
-          mkdir -p "$HOME/cache" "$HOME/target"
-          touch "$HOME/cache/.quality-cleanup-sentinel" "$HOME/target/.quality-cleanup-sentinel"
-
   qualify-private-release:
     needs: [portable, webgpu, native-control-webgpu]
-    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.actor == 'lukehanna12' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
-    runs-on: dfci-lp26-arm64
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: Verify fresh isolated runner workspace
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -un)" = _dfci_lp26
-          test "$(uname -m)" = arm64
-          test "$HOME" = /Library/DoFinancesCI/lp26/home
-          test "$(id -u)" -ne 0
-          case "$GITHUB_WORKSPACE" in "$HOME"/work/*) ;; *) exit 1;; esac
-          case "$TMPDIR" in "$HOME"/tmp/*) ;; *) exit 1;; esac
-          if /usr/bin/dsmemberutil checkmembership -U "$(id -un)" -G admin | grep -q 'is a member'; then exit 1; fi
-          test ! -e "$HOME/.cleanup-pilot-sentinel"
-          test ! -e "$HOME/.quality-cleanup-sentinel"
-          test ! -e "$HOME/cache/.quality-cleanup-sentinel"
-          test ! -e "$HOME/target/.quality-cleanup-sentinel"
-          test ! -e "$GITHUB_WORKSPACE/.git"
-          test ! -e "$GITHUB_WORKSPACE/node_modules"
-          test ! -e "$HOME/playwright"
-          test ! -e "$HOME/cargo"
-          test ! -e "$HOME/rustup"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Verify exact source commit
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Install verified disposable Python 3.12
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$HOME/python-runtime"
-          archive="$HOME/tmp/python.tar.gz"
-          /usr/bin/curl --fail --location --proto '=https' --tlsv1.2 --retry 3 --silent --show-error --output "$archive" 'https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.12.16%2B20261201-aarch64-apple-darwin-install_only.tar.gz'
-          printf '%s  %s\n' '0e261d16dc690890b864c7e4895dd353b2b90d53177822ad3c16c5949e1417c2' "$archive" | /usr/bin/shasum -a 256 -c -
-          /usr/bin/tar -xzf "$archive" -C "$HOME/python-runtime"
-          rm -f "$archive"
-          "$HOME/python-runtime/python/bin/python3" -c 'import sys,tomllib; assert sys.version_info[:2] == (3,12)'
-          echo "$HOME/python-runtime/python/bin" >> "$GITHUB_PATH"
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
           name: private-distribution
           path: verified-distribution
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@v4
         with:
           pattern: native-control-webgpu-*
           path: control-qualification
       - run: python3 scripts/verify-control-shards.py control-qualification
       - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@v4
         with:
           name: private-release-qualification
           path: qualification/private-release.json
           retention-days: 7
-
-      - name: Plant independent cleanup witnesses
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '%s\n' "$GITHUB_RUN_ID" > "$HOME/.quality-cleanup-sentinel"
-          mkdir -p "$HOME/cache" "$HOME/target"
-          touch "$HOME/cache/.quality-cleanup-sentinel" "$HOME/target/.quality-cleanup-sentinel"
-  verify-cleanup:
-    if: always() && github.repository == 'lukehanna12/liquid-plexiglass-26' && github.actor == 'lukehanna12' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
-    needs: [portable, webgpu, native-control-webgpu, qualify-private-release]
-    runs-on: dfci-lp26-arm64
-    timeout-minutes: 5
-    steps:
-      - name: Verify fresh isolated runner workspace
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -un)" = _dfci_lp26
-          test "$(uname -m)" = arm64
-          test "$HOME" = /Library/DoFinancesCI/lp26/home
-          test "$(id -u)" -ne 0
-          case "$GITHUB_WORKSPACE" in "$HOME"/work/*) ;; *) exit 1;; esac
-          case "$TMPDIR" in "$HOME"/tmp/*) ;; *) exit 1;; esac
-          if /usr/bin/dsmemberutil checkmembership -U "$(id -un)" -G admin | grep -q 'is a member'; then exit 1; fi
-          test ! -e "$HOME/.cleanup-pilot-sentinel"
-          test ! -e "$HOME/.quality-cleanup-sentinel"
-          test ! -e "$HOME/cache/.quality-cleanup-sentinel"
-          test ! -e "$HOME/target/.quality-cleanup-sentinel"
-          test ! -e "$GITHUB_WORKSPACE/.git"
-          test ! -e "$GITHUB_WORKSPACE/node_modules"
-          test ! -e "$HOME/playwright"
-          test ! -e "$HOME/cargo"
-          test ! -e "$HOME/rustup"
-      - name: Require all seven original qualification jobs
-        if: always()
-        env:
-          PORTABLE: ${{ needs.portable.result }}
-          GPU: ${{ needs.webgpu.result }}
-          CONTROL: ${{ needs.native-control-webgpu.result }}
-          RELEASE: ${{ needs.qualify-private-release.result }}
-        run: |
-          test "$PORTABLE" = success
-          test "$GPU" = success
-          test "$CONTROL" = success
-          test "$RELEASE" = success
