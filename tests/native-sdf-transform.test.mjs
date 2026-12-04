@@ -62,8 +62,12 @@ test("all twelve retained control cases: source layer size/radius to signed pref
  for(const c of Object.values(retained)){
   const observation=c.observations.find(x=>x.stage==="capture");
   const elements=observation.graph.filter(x=>x.class==="CASDFElementLayer");
-  assert.equal(elements.length,1);
+  assert.ok(elements.length>=1);
   const model=elements[0].model;
+  for(const element of elements) {
+   assert.deepEqual(element.model.bounds,model.bounds);
+   assert.equal(element.model.radius,model.radius);
+  }
   const size=model.bounds.slice(2),radius=model.radius;
   const shape=nativeSdfSelectShape({radiusBits:parseInt(word(radius),16)});
   const signs=new Set();
@@ -75,5 +79,5 @@ test("all twelve retained control cases: source layer size/radius to signed pref
   }
   assert.deepEqual([...signs].sort(),[-4,4]);cases++;
  }
- assert.equal(cases,12);assert.ok(headers>=24);
+ assert.equal(cases,12);assert.equal(headers,72);
 });
