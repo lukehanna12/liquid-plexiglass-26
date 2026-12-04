@@ -1,0 +1,50 @@
+{
+  "build": "25F80",
+  "chip": "Apple M2",
+  "runs": [
+    {
+      "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "function_sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42",
+      "rows": [
+        {
+          "adrp_offset": 840,
+          "adrp_word": "0xf000092a",
+          "load_offset": 1144,
+          "load_word": "0xbd412d45",
+          "static_address_relative_to_function": 1205588,
+          "bytes_le": "0ad7233c"
+        },
+        {
+          "adrp_offset": 844,
+          "adrp_word": "0xb0000929",
+          "load_offset": 1064,
+          "load_word": "0xfd41a925",
+          "static_address_relative_to_function": 1197944,
+          "bytes_le": "00000040e17a843f"
+        }
+      ]
+    },
+    {
+      "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+      "function_sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42",
+      "rows": [
+        {
+          "adrp_offset": 840,
+          "adrp_word": "0xf000092a",
+          "load_offset": 1144,
+          "load_word": "0xbd412d45",
+          "static_address_relative_to_function": 1205588,
+          "bytes_le": "0ad7233c"
+        },
+        {
+          "adrp_offset": 844,
+          "adrp_word": "0xb0000929",
+          "load_offset": 1064,
+          "load_word": "0xfd41a925",
+          "static_address_relative_to_function": 1197944,
+          "bytes_le": "00000040e17a843f"
+        }
+      ]
+    }
+  ]
+}

@@ -592,13 +592,17 @@ impl Binding {
                 for sy in 0..view.samples {
                     for sx in 0..view.samples {
                         let p = [
-                            view.origin[0] + (x as f64 + (sx as f64 + 0.5) / view.samples as f64) / rate,
-                            view.origin[1] + (y as f64 + (sy as f64 + 0.5) / view.samples as f64) / rate,
+                            view.origin[0]
+                                + (x as f64 + (sx as f64 + 0.5) / view.samples as f64) / rate,
+                            view.origin[1]
+                                + (y as f64 + (sy as f64 + 0.5) / view.samples as f64) / rate,
                         ];
                         let point = prefix.air_point(
                             [
                                 (p[0] - mapping.center[0]) * mapping.units_per_point,
-                                (p[1] - mapping.center[1]) * mapping.units_per_point * mapping.y_sign,
+                                (p[1] - mapping.center[1])
+                                    * mapping.units_per_point
+                                    * mapping.y_sign,
                             ],
                             [
                                 (p[0] - source_rect[0]) / source_rect[2],

@@ -72,6 +72,7 @@ def main():
         run("native-public-surface",[sys.executable,"native/verify_public_surface.py"],limit=150)
         run("native-public-sdk-audit",[sys.executable,"native/audit_public_sdk.py"],limit=180)
         run("native-button-appearance",[sys.executable,"native/verify_adaptive_button.py"],limit=180)
+        run("native-sdf-floor",[sys.executable,"native/verify-sdf-floor.py","--live"],limit=90)
         run("native-public-paths",[sys.executable,"native/verify_public_paths.py"],limit=150)
         run("native-clear-geometry-frontier",["node","native/verify-clear-geometry-frontier.mjs"],limit=240)
         run("native-regular-geometry-frontier",["node","native/verify-regular-geometry-frontier.mjs"],limit=180)

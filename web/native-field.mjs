@@ -122,11 +122,11 @@ export function decodeNativeSdfPrefix(bytes){
  const p=Object.freeze({mode,halfExtents:Object.freeze(halfExtents),normalBlend,normalMatrix:Object.freeze(normalMatrix),lanes:Object.freeze(lanes)});
  nativeSdfPrefixes.add(p);return p;
 }
-// Exact private CPU predicate; the second-pair static floor remains explicit.
-export function nativeSdfMode(raw,{representation,secondPairFloor}={}){
+// Exact private CPU predicate; both static floors verified on 25F80.
+export function nativeSdfMode(raw,{representation,secondPairFloor=Math.fround(.01)}={}){
  if(!Array.isArray(raw)||raw.length!==4||!raw.every(x=>typeof x==="number")||
     !["cached-f32","indirect-f64"].includes(representation)||!Number.isFinite(secondPairFloor)||!Number.isFinite(Math.fround(secondPairFloor)))
-  throw RangeError("Explicit private radius lanes and static floor required");
+  throw RangeError("Invalid private radius lanes, representation or floor");
  const f=Math.fround,first=f(.01),cached=representation==="cached-f32",floor=cached?f(secondPairFloor):secondPairFloor;
  const normalized=raw.map((x,i)=>{const v=cached?f(x):x,min=i<2?first:floor;return f(v<min||!cached&&v===min?min:v);});
  return Object.freeze({normalized:Object.freeze(normalized),mode:normalized.every(x=>x===normalized[0])?4:5});

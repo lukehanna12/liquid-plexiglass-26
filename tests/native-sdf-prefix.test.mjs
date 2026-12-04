@@ -26,7 +26,12 @@ test("native mode gate after Float32 narrowing, clamping and unordered compariso
   for(const [raw,expected] of [[[20,20,20,20],4],[[20,3,20,36],5],[[12,28,44,6],5],[[20,20+1e-8,20,20],4],[[-1,0,-2,0],4],[[NaN,20,20,20],5],[[20,20,20,NaN],5]])
    assert.equal(nativeSdfMode(raw,options).mode,expected);
  }
- assert.throws(()=>nativeSdfMode([1,1,1,1],{representation:"cached-f32"}));
+ for(const representation of ["cached-f32","indirect-f64"]){
+  const r=nativeSdfMode([-1,0,-2,0],{representation});
+  assert.equal(r.mode,4);assert.deepEqual(r.normalized,Array(4).fill(Math.fround(.01)));
+  assert.equal(nativeSdfMode([0,0,0,.02],{representation}).mode,5);
+ }
+ assert.throws(()=>nativeSdfMode([1,1,1,1],{representation:"cached-f32",secondPairFloor:NaN}));
 });
 test("continuous asymmetric corners, separate blend and normal matrix operands",()=>{
  for(const mode of [4,5,-4,-5]){

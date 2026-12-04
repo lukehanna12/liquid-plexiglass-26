@@ -940,7 +940,6 @@ mod public_sdk;
 pub mod geometry {
     pub mod field {
         pub use crate::native_controls::Rect as ControlRect;
-        pub use crate::native_sdf_mode;
         pub use crate::public::native_sdf_union_pair;
         pub use crate::public::union_field;
         pub use crate::public::PublicShape;
@@ -950,6 +949,7 @@ pub mod geometry {
         pub use crate::Field;
         pub use crate::Shape;
         pub use crate::Vec2;
+        pub use crate::{native_sdf_mode, native_sdf_mode_25f80};
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
@@ -1296,7 +1296,7 @@ pub mod components {
 
 pub mod presentation;
 
-/// Retained private CPU mode predicate; unresolved static floor is explicit.
+/// Retained private CPU mode predicate; both static floors verified on 25F80.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NativeSdfRepresentation {
     CachedF32,
@@ -1339,6 +1339,14 @@ pub fn native_sdf_mode(
     Ok((normalized, mode))
 }
 
+/// Target-specific private CPU mode predicate with recovered static operands.
+pub fn native_sdf_mode_25f80(
+    raw: [f64; 4],
+    representation: NativeSdfRepresentation,
+) -> Result<([f32; 4], i32)> {
+    native_sdf_mode(raw, representation, f64::from_bits(0x3f847ae140000000))
+}
+
 /// Explicit retained analytic SDF binding; no inferred public producer.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct NativeSdfPrefix {
@@ -1354,7 +1362,9 @@ impl NativeSdfPrefix {
             return Err(Error("invalid analytic SDF prefix size"));
         }
         let a: [f64; 12] = std::array::from_fn(|i| {
-            f64::from(f32::from_le_bytes(bytes[4 * i..4 * i + 4].try_into().unwrap()))
+            f64::from(f32::from_le_bytes(
+                bytes[4 * i..4 * i + 4].try_into().unwrap(),
+            ))
         });
         if ![4., -4., 5., -5.].contains(&a[2])
             || !finite(&a[..8])

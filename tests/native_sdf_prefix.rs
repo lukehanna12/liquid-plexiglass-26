@@ -36,9 +36,7 @@ fn retained_control_header_and_signed_shadow_route() {
         let p = NativeSdfPrefix::decode(&b).unwrap();
         assert_eq!(p.mode(), mode as i32);
         assert_eq!(p.half_extents(), [34.25, 12.]);
-        let q = p
-            .air_point([34.25, 0.], [0.5, 0.5], 1., [-1., 0.])
-            .unwrap();
+        let q = p.air_point([34.25, 0.], [0.5, 0.5], 1., [-1., 0.]).unwrap();
         near(q.coverage, if mode > 0. { 0.5 } else { 0. });
         near(q.shadow_distance, -1.);
         assert_eq!(q.shadow_shape_opacity, 1.);
@@ -68,15 +66,33 @@ fn asymmetric_mode5_field() {
 
 #[test]
 fn indirect_floor_and_shadow_without_normal() {
-    let (n, _) = native_sdf_mode([1., 1., 0., 0.], NativeSdfRepresentation::IndirectF64, -0.)
-        .unwrap();
+    let (n, _) =
+        native_sdf_mode([1., 1., 0., 0.], NativeSdfRepresentation::IndirectF64, -0.).unwrap();
     assert_eq!(n[2].to_bits(), (-0_f32).to_bits());
     assert_eq!(n[3].to_bits(), (-0_f32).to_bits());
     let h = NativeSdfPrefix::decode(&bytes([40., 24., -4., 1., 1., 0., 0., 1., 0., 0., 8., 0.]))
         .unwrap();
-    let q = h
-        .air_point([1., 0.], [0., 0.], 1., [-1., 0.])
-        .unwrap();
+    let q = h.air_point([1., 0.], [0., 0.], 1., [-1., 0.]).unwrap();
     assert_eq!(q.coverage, 0.);
     assert!(q.shadow_distance.is_finite());
+}
+
+#[test]
+fn recovered_static_floor_25f80() {
+    for representation in [
+        NativeSdfRepresentation::CachedF32,
+        NativeSdfRepresentation::IndirectF64,
+    ] {
+        let (lanes, mode) =
+            liquid_plexiglass_26::native_sdf_mode_25f80([-1., 0., -2., 0.], representation)
+                .unwrap();
+        assert_eq!(lanes.map(f32::to_bits), [0x3c23d70a; 4]);
+        assert_eq!(mode, 4);
+        assert_eq!(
+            liquid_plexiglass_26::native_sdf_mode_25f80([0., 0., 0., 0.02], representation)
+                .unwrap()
+                .1,
+            5
+        );
+    }
 }
