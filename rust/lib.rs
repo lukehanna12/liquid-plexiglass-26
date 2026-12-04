@@ -950,12 +950,12 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_bounds, native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
-            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_scissor,
-            native_sdf_select_shape, native_sdf_transform, NativeSdfBounds, NativeSdfBoundsInput,
-            NativeSdfMaterializer, NativeSdfPrivateShape, NativeSdfResolvedGeometry,
-            NativeSdfTransform,
+            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
+            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
+            native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
+            NativeSdfResolvedGeometry, NativeSdfTransform,
         };
+        pub use crate::{native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput};
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
@@ -1583,7 +1583,11 @@ pub fn native_sdf_bounds(input: NativeSdfBoundsInput) -> Result<NativeSdfBounds>
     );
     let empty = |r: [f64; 4]| r[2] <= 0. || r[3] <= 0.;
     let union = if empty(face) {
-        if empty(shifted) { face } else { shifted }
+        if empty(shifted) {
+            face
+        } else {
+            shifted
+        }
     } else if empty(shifted) {
         face
     } else {
@@ -1596,7 +1600,12 @@ pub fn native_sdf_bounds(input: NativeSdfBoundsInput) -> Result<NativeSdfBounds>
             (face[1] + face[3]).max(shifted[1] + shifted[3]) - t,
         ]
     };
-    if !face.iter().chain(&shifted).chain(&union).all(|x| x.is_finite()) {
+    if !face
+        .iter()
+        .chain(&shifted)
+        .chain(&union)
+        .all(|x| x.is_finite())
+    {
         return Err(Error("SDF rectangle transport exhausted"));
     }
     Ok(NativeSdfBounds {
