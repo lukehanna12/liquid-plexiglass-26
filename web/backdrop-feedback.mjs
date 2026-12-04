@@ -120,6 +120,30 @@ export function resolvedMaterialHDRNorm(orderedColors){
  if(!Number.isFinite(total))throw RangeError("HDR norm overflow");
  return total;
 }
+// Resolved default native HDR animation color-space branch (signed
+// cube-root LMS). The actual color-space selector is not inferred.
+const hdrLMS=[.4122214615345001,.21190349757671356,.5363325476646423,.6806995272636414,.05144599452614784,.10739696025848389,1.2684379816055298,3.307711601257324,4.076741695404053,2.609757423400879,.23096993565559387,.34131938219070435,-.004196086432784796,.7034186124801636];
+const hdrWord=w=>{const b=new DataView(new ArrayBuffer(4));b.setUint32(0,w);return b.getFloat32(0);};
+const hdrS=[hdrWord(0x3db4d7ec),hdrWord(0x3e903d74),hdrWord(0x3f214649)],hdrInvB=hdrWord(0x3fda931e);
+export function resolvedMaterialHDREncode(linearRGBA,headroom=null){
+ if(!finiteVector(linearRGBA,4)||!linearRGBA.every(x=>Math.fround(x)===x)||!(headroom===null||Number.isFinite(headroom)&&Math.fround(headroom)===headroom))throw RangeError("Invalid resolved HDR color");
+ const f=Math.fround,[r,g,b,a]=linearRGBA,c=hdrLMS;
+ const x=f(f(f(r*c[0])+f(g*c[2]))+f(b*c[4])),y=f(f(f(r*c[1])+f(g*c[3]))+f(b*c[5])),z=f(f(f(r*hdrS[0])+f(g*hdrS[1]))+f(b*hdrS[2]));
+ const root=t=>{const v=f(Math.pow(Math.abs(t),f(1/3)));return t<0||Object.is(t,-0)?-v:v;};
+ const result=[x,y,z].map(t=>f(f(root(t)*a)*128));result.push(f(a*128),headroom??0);
+ if(!result.every(Number.isFinite))throw RangeError("HDR encoding overflow");
+ return Object.freeze(result);
+}
+export function resolvedMaterialHDRDecode(payload){
+ materialHDR(payload);
+ const f=Math.fround,c=hdrLMS,a=f(payload[3]/128);
+ let v=payload.slice(0,3).map(x=>f(x/128));
+ if(a!==0){const reciprocal=f(1/a);if(!Number.isFinite(reciprocal))throw RangeError("HDR reciprocal overflow");v=v.map(x=>f(x*reciprocal));}
+ const [x,y,z]=v.map(t=>f(t*f(t*t)));
+ const r=f(f(f(x*c[8])-f(y*c[7]))+f(z*c[10])),g=f(f(f(y*c[9])-f(x*c[6]))-f(z*c[11])),b=f(f(z*hdrInvB)+f(f(x*c[12])-f(y*c[13])));
+ if(![r,g,b,a].every(Number.isFinite))throw RangeError("HDR decoding overflow");
+ return Object.freeze({linearRGBA:Object.freeze([r,g,b,a]),headroom:payload[4]>0?payload[4]:null});
+}
 // Native delay/speed/logical wrapper clock. The caller supplies the
 // explicit wrapper stack in construction order (inner to outer).
 // Logical completion is resolved AFTER child execution; the outermost

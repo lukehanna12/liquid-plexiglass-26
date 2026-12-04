@@ -413,9 +413,11 @@
         "material-tint-graph"
       ],
       "evidence": [
-        "docs/NATIVE_APPEARANCE.md"
+        "docs/NATIVE_APPEARANCE.md",
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py"
       ],
-      "limitation": "Native hue-dependent material/graph producer and dynamic tint composition."
+      "limitation": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open."
     },
     {
       "id": "material-bind-layout",
@@ -616,7 +618,9 @@
         "time-material-mixed-norm-join",
         "time-material-hdr-arithmetic-resolved",
         "time-material-hdr-norm-resolved",
-        "time-material-extra-norm-reduction"
+        "time-material-extra-norm-reduction",
+        "time-material-hdr-encode-resolved",
+        "time-material-hdr-decode-resolved"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
@@ -624,9 +628,11 @@
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "evidence/qualification/native-material-vector/receipt.json",
-        "native/verify-native-material-vector.py"
+        "native/verify-native-material-vector.py",
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py"
       ],
-      "limitation": "Private scalar, opaque sparse and concrete HDR color arithmetic causally joined through actual Regular/Clear tint/geometry animations. 178 sparse add/sub, 80 sparse scale, 30 mixed norm, 360 HDR arithmetic and 72 complete HDR norm joins plus 44 extra aggregation calls. Semantic material keys, table allocation/order, nonzero private pair, differing metadata and automatic payload production remain open.",
+      "limitation": "Private scalar, opaque sparse and concrete HDR arithmetic plus default resolved HDR color producer and inverse causally joined through actual mounted tint animation. Differing public metadata arithmetic is now verified. Semantic keys, table allocation/order, nonzero private pair, automatic color-space/metadata selection and full private payload production remain open.",
       "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
     },
     {
@@ -2049,16 +2055,19 @@
       "family": "time",
       "status": "bounded-native",
       "dependencies": [
-        "numeric-cpu"
+        "numeric-cpu",
+        "time-material-hdr-metadata-resolved"
       ],
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py"
       ],
-      "limitation": "Resolved four Float32 HDR arithmetic lanes: add/subtract round per lane, scale narrows factor first, fifth metadata lane unchanged by scale and selects finite max in add/sub. All observed fifth-lane values equal; differing metadata max instruction-derived only. Arbitrary key selection and private producer remain open.",
-      "qualification": "360 causal native concrete HDR arithmetic calls including 180 held-out, exact Float32 operands/results; nine pinned arithmetic instruction bodies; independent Python/Rust/JS replay."
+      "limitation": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open.",
+      "qualification": "360 causal native concrete HDR arithmetic calls including 180 held-out, exact Float32 operands/results; nine pinned arithmetic instruction bodies; independent Python/Rust/JS replay. Public HDR batch expands coverage by 15360 exact arithmetic calls and differing metadata operands."
     },
     {
       "id": "time-material-hdr-norm-resolved",
@@ -2091,6 +2100,54 @@
       ],
       "limitation": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified.",
       "qualification": "Pinned native extra norm reduction body, direct observed component/partial/return joins; independent native resolved HDR and mixed norm composition."
+    },
+    {
+      "id": "time-material-hdr-encode-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "limitation": "Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded.",
+      "qualification": "Pinned getter and conversion instruction bodies/constants; 10281 native encode inputs including 41 actual mounted glass getter joins, 51223/51405 exact output lanes in Python, independent bounded Rust/JS replay."
+    },
+    {
+      "id": "time-material-hdr-decode-resolved",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "limitation": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted.",
+      "qualification": "Pinned setter and conversion instructions/constants; 20513 native decode inputs including 33 actual mounted glass setter joins, 102565 exact output fields including headroom sentinel in independent Python/Rust/JS."
+    },
+    {
+      "id": "time-material-hdr-metadata-resolved",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "limitation": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
+      "qualification": "5120 public native contexts including 4392 differing metadata pairs, exact 10240 add/sub and 5120 scale joins, exact sentinel decode, pinned getter/setter and prior arithmetic bodies. Independent Python/Rust/JS."
     }
   ],
   "closureEvents": [
@@ -2189,6 +2246,30 @@
       "check": "native/verify-native-material-vector.py",
       "proofScope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope.",
       "independentVerification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded."
+    },
+    {
+      "id": "time-material-hdr-decode-resolved-25f80-batch",
+      "operation": "time-material-hdr-decode-resolved",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json",
+      "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e",
+      "check": "native/verify-native-hdr-producer.py",
+      "proofScope": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted.",
+      "independentVerification": "Pinned setter and conversion instructions/constants; 20513 native decode inputs including 33 actual mounted glass setter joins, 102565 exact output fields including headroom sentinel in independent Python/Rust/JS."
+    },
+    {
+      "id": "time-material-hdr-metadata-resolved-25f80-batch",
+      "operation": "time-material-hdr-metadata-resolved",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json",
+      "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e",
+      "check": "native/verify-native-hdr-producer.py",
+      "proofScope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
+      "independentVerification": "5120 public native contexts including 4392 differing metadata pairs, exact 10240 add/sub and 5120 scale joins, exact sentinel decode, pinned getter/setter and prior arithmetic bodies. Independent Python/Rust/JS."
     }
   ],
   "sourceCoverage": [
@@ -2305,7 +2386,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "be1a3f7d2e270c5500bb1bb1e65c0868aaa90f60",
+      "gitBlob": "c78abd998621159973dae39506947b3e5aa853f3",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2326,6 +2407,9 @@
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
         "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-decode-resolved",
+        "time-material-hdr-encode-resolved",
+        "time-material-hdr-metadata-resolved",
         "time-material-hdr-norm-resolved",
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
@@ -2424,7 +2508,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "d9883a63f92861b49d57254abf2fd679d9504d10",
+      "gitBlob": "1a9081f25868e2f7b30634d9c8ff83e6c55629b6",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2821,7 +2905,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "398b9c6bd1520b0eeba513c32e4d01e01e59584e",
+      "gitBlob": "bf491f82b8884ee64c1034f126e65f87f99a9264",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2947,7 +3031,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "b5094ac28c7014c18696a6cac4a749cc55d55eae",
+      "gitBlob": "46a2b110ad3e9a770297a9ef55d0f9ca4d687516",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3329,7 +3413,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "7da1da874bc2d0634a8a8a4aa41979a098abcc95",
+      "gitBlob": "c1bff9e4c6603b55a2eacc6fb4705dfa4f26bf0e",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3434,7 +3518,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "d7fed2d11865b40c2905d6a6f0fa811fb6960fb6",
+      "gitBlob": "045430dfadd3e8483c0dc0a10f03b5ef4737e11f",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3455,6 +3539,9 @@
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
         "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-decode-resolved",
+        "time-material-hdr-encode-resolved",
+        "time-material-hdr-metadata-resolved",
         "time-material-hdr-norm-resolved",
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
@@ -3803,7 +3890,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "8fe960f3c0580c3cd02c2bee5f3a445cf15230c9",
+      "gitBlob": "3896eae508c8f6256ea7f6719a771f1d15319f0c",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4721,7 +4808,7 @@
       ]
     },
     {
-      "annotationSHA256": "0820bc0e0ceff467e8a63882ccd09290bf65f8847f20a26d8926ed8626a24d50",
+      "annotationSHA256": "c66aee1a949d4e505c61bab733bb3a3b5f6100087eec7d39829b004ef066c104",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5463,7 +5550,7 @@
       ]
     },
     {
-      "annotationSHA256": "bb72d0dd6d13b5b3bf25fc37d612942798d075342bcff2431753c400d3265eee",
+      "annotationSHA256": "8a941c833977eaa8bb94efec8f8375e0f846004fdb726f57f44341843f35e447",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6110,7 +6197,7 @@
       ]
     },
     {
-      "annotationSHA256": "3a6d811a491e25d323e5fbceff87fa4db8c4356f3c69da0584bb57e7c9c1905f",
+      "annotationSHA256": "27ce74efbcc22fe3825b87840866713f4efe1a7c280f72ea806707c59d173335",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6164,7 +6251,7 @@
       ]
     },
     {
-      "annotationSHA256": "a458558d567d079ad81d6d7df3bb4cb300cee05cdc132ea0f2d8d39505e61458",
+      "annotationSHA256": "a3569ae4b7661890900a5651a71eb44470d4f06cb636b1da729daa34eac02d6b",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6328,7 +6415,7 @@
       ]
     },
     {
-      "annotationSHA256": "f4b40126eccb132cb1e960a818d15ca3f6f67115d4be26839cbd2bdb7a88051d",
+      "annotationSHA256": "b4f5a87ebeffa3fb25ee2ef7cd8ead2c5c8a4d4e421a5c105b1e495948a7553c",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6390,7 +6477,7 @@
       ]
     },
     {
-      "annotationSHA256": "3da5fb7ca0a859a42479620966851d3f074098690df3ac6939fa22cbc379108c",
+      "annotationSHA256": "b9ce85c4859cdeddb0f807d295e81ecffa1a8d3388981717ee6e549656d43f24",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6548,7 +6635,7 @@
       ]
     },
     {
-      "annotationSHA256": "7a33532e6476572f10728cbefd57bec0cd5e3469d8454dd6dc8b5f6037de6f8d",
+      "annotationSHA256": "8261a8741866b33c20eaacf6b518a45a98e580608ce54fb2ea5dc992be5791e6",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6641,7 +6728,7 @@
       ]
     },
     {
-      "annotationSHA256": "b080ebd5a050b87cb64dfe3a296b010648451a1d28b31a7885e9207b050a0dbe",
+      "annotationSHA256": "35bfa5dfa20275d4928fdbc7239aa808e5b91acc015c357eb354a3e182095fe0",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6724,7 +6811,7 @@
       ]
     },
     {
-      "annotationSHA256": "f306b1e41458dcad5199a8f1325552e28e8f591fa519de7aaf6b17ea359c40ed",
+      "annotationSHA256": "4ed277741f22efa591748860f1bfc2bb04e62d287bcdef8580b50660863ad3c4",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6799,7 +6886,7 @@
       ]
     },
     {
-      "annotationSHA256": "6440526a85bf43aff32c44c65a557365320e0c63d9476f3e9310244795d32feb",
+      "annotationSHA256": "b2533c1e231c97133ad0f68db79c9f13488e85bcf707da7e4ccad56fd1da5959",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6808,7 +6895,7 @@
       ]
     },
     {
-      "annotationSHA256": "911fa0940a2e8d6cac50689b5efb238608b9bf2605599968cf09da786db3291d",
+      "annotationSHA256": "893ea5251f099430c32027c7dd81e63267d2910e61af0bba1ac4407061364605",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6829,7 +6916,7 @@
       ]
     },
     {
-      "annotationSHA256": "a2ff73b18bc31cf3ac8750fe48bb5a2308690b834778277933b4e93369375092",
+      "annotationSHA256": "d019eb028291dab679e794006d6a338fa057f95b6a2f5cf0e97ec140a260baf5",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9478,7 +9565,7 @@
       ]
     },
     {
-      "annotationSHA256": "ebe35cf0c5cf44c9a3dc72f30e67f219ac528c3bd79863c07965e1ddc07dee52",
+      "annotationSHA256": "58492ae27f99f9408f4fc9affd7191034feb7fc070262a1aa5092cb4fe998d8c",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9776,7 +9863,7 @@
       ]
     },
     {
-      "annotationSHA256": "0b52b816c09921d3248e3e649d391b71fc3fd23e50ef6cea05d106886d385de6",
+      "annotationSHA256": "b42bcd9ea539fbcbc91ba0d87392b5389fc42aa44d0326fb220f84cab46d37e5",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10047,7 +10134,7 @@
       ]
     },
     {
-      "annotationSHA256": "2344dc49b97865d157cf7a5163ad3068ddb165ed147a9186dd38e4441d0f322e",
+      "annotationSHA256": "f8172b8d506f06c50f919ccb011e306de4908ec1619effea48de0d987b6286cc",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -10069,6 +10156,9 @@
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
         "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-decode-resolved",
+        "time-material-hdr-encode-resolved",
+        "time-material-hdr-metadata-resolved",
         "time-material-hdr-norm-resolved",
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
@@ -10090,7 +10180,7 @@
       ]
     },
     {
-      "annotationSHA256": "285f91bbeb3d4e0ddf2a8ba8a1fe46ed1d1a27a1ff6297bf03b53ee3e78eac09",
+      "annotationSHA256": "b458ba40507eb2c3e2464fd7d3eb8c6aee61d2cbcfe13eb92464928b4a022df2",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -10112,6 +10202,9 @@
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
         "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-decode-resolved",
+        "time-material-hdr-encode-resolved",
+        "time-material-hdr-metadata-resolved",
         "time-material-hdr-norm-resolved",
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
@@ -10322,7 +10415,7 @@
       ]
     },
     {
-      "annotationSHA256": "51f42d8f5c4000fe37fe4717c9b4f4a10fe5e739c0008ff4a63b7a537092dfc4",
+      "annotationSHA256": "3b75b34ce278d0205d7fdb752b11266b5a328f6f938c3ee28911ac641fcf9d82",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10343,7 +10436,7 @@
       ]
     },
     {
-      "annotationSHA256": "b38712eb573acf9f253958dd118c70b37c7c77ddf395fa425144ed4674a2c7e7",
+      "annotationSHA256": "85244ddff5027ae061803445db954c8d43317220316cc77b35d84966f5746efe",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10406,7 +10499,7 @@
       ]
     },
     {
-      "annotationSHA256": "274da4cfc9eee099df2374efbbf47afff7f494e2b972b7a4d7969829ebeacf0b",
+      "annotationSHA256": "76b3cb8caaf6158c42af13a554ee4a7a7f0a677a509b81cbb51c7e38abd076cf",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10448,7 +10541,7 @@
       ]
     },
     {
-      "annotationSHA256": "e8dd5d44a23c392ebe9da49e8600fda4bc24c93b0e003f9fff113db6bdcb11b8",
+      "annotationSHA256": "049392f6ef9784e150b3b8f4c439052fe78bdb5ff613ed78c88a4e5ef200de59",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10490,7 +10583,7 @@
       ]
     },
     {
-      "annotationSHA256": "89338158a7fb593f4f9d6cacbdfc0b150c82a0d40cb65c1b7425d52d7ec41042",
+      "annotationSHA256": "6babf9aabdf1845f533168ebebd5f53459b4025d76a98ea5b5cc2d79d0561675",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10532,7 +10625,7 @@
       ]
     },
     {
-      "annotationSHA256": "5f9d9a507976cdc6c93e218d9114b7af9c26cad4cf062a588a0a9b3151c8f1e8",
+      "annotationSHA256": "ecd7b8a74bbaee90dc38a1e097aaa964f100d6bf36a35e5d6139dccb4f4edc55",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10574,7 +10667,7 @@
       ]
     },
     {
-      "annotationSHA256": "615992920b0da7f04bd768f3f195165068ffddddc32eb3b60e852d162e8a69e1",
+      "annotationSHA256": "3eae8e813bc52c52b8b78f87b986a95d95a29757e167a4e00e0423d8f4ae4d56",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11772,6 +11865,17 @@
       "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
       "check": "native/verify-native-material-vector.py",
       "remaining": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
+    },
+    {
+      "id": "time-material-hdr-encode-resolved-25f80-batch",
+      "operation": "time-material-hdr-encode-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json",
+      "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e",
+      "check": "native/verify-native-hdr-producer.py",
+      "remaining": "Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded."
     }
   ],
   "inventoryAdmissions": [
@@ -11930,6 +12034,24 @@
       "status": "open",
       "reason": "New proper resolved HDR private payload sub-operation; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-hdr-encode-resolved",
+      "status": "open",
+      "reason": "New proper resolved color-animation producer sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json"
+    },
+    {
+      "operation": "time-material-hdr-decode-resolved",
+      "status": "open",
+      "reason": "New proper resolved color-animation producer sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json"
+    },
+    {
+      "operation": "time-material-hdr-metadata-resolved",
+      "status": "open",
+      "reason": "New proper resolved color-animation producer sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-hdr-producer/receipt.json"
     }
   ]
 }

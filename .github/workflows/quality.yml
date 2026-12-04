@@ -36,6 +36,7 @@ jobs:
       - run: python3 native/verify-native-circular-analytic.py
       - run: python3 native/verify-native-wrapper-transaction.py
       - run: python3 native/verify-native-material-vector.py
+      - run: python3 native/verify-native-hdr-producer.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test

@@ -325,6 +325,77 @@ pub fn resolved_material_hdr_norm(ordered_colors: &[[f32; 5]]) -> Result<f64> {
     Ok(total)
 }
 
+// Default observed signed cube-root LMS color-animation branch.
+// Exact native Float32 constants; the platform powf result is bounded.
+const HDR_LMS: [f32; 14] = [
+    f32::from_bits(0x3ed30eb1),
+    f32::from_bits(0x3e58fd3b),
+    f32::from_bits(0x3f094d17),
+    f32::from_bits(0x3f2e4253),
+    f32::from_bits(0x3d52b909),
+    f32::from_bits(0x3ddbf2f0),
+    f32::from_bits(0x3fa25c2d),
+    f32::from_bits(0x4053b18c),
+    f32::from_bits(0x408274ab),
+    f32::from_bits(0x40270644),
+    f32::from_bits(0x3e6c8362),
+    f32::from_bits(0x3eaec16a),
+    f32::from_bits(0xbb897f53),
+    f32::from_bits(0x3f34133e),
+];
+pub fn resolved_material_hdr_encode(
+    linear_rgba: [f32; 4],
+    headroom: Option<f32>,
+) -> Result<[f32; 5]> {
+    if !linear_rgba.into_iter().all(f32::is_finite) || headroom.is_some_and(|h| !h.is_finite()) {
+        return Err(Error("invalid resolved HDR color"));
+    }
+    let [r, g, b, a] = linear_rgba;
+    let c = HDR_LMS;
+    let x = (r * c[0] + g * c[2]) + b * c[4];
+    let y = (r * c[1] + g * c[3]) + b * c[5];
+    let z = (r * f32::from_bits(0x3db4d7ec) + g * f32::from_bits(0x3e903d74))
+        + b * f32::from_bits(0x3f214649);
+    let root = |t: f32| (t.abs().powf(f32::from_bits(0x3eaaaaab)).copysign(t) * a) * 128.;
+    let result = [root(x), root(y), root(z), a * 128., headroom.unwrap_or(0.)];
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR encoding overflow"));
+    }
+    Ok(result)
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedMaterialHDRColor {
+    pub linear_rgba: [f32; 4],
+    pub headroom: Option<f32>,
+}
+pub fn resolved_material_hdr_decode(payload: [f32; 5]) -> Result<ResolvedMaterialHDRColor> {
+    if !payload.into_iter().all(f32::is_finite) {
+        return Err(Error("invalid resolved HDR payload"));
+    }
+    let a = payload[3] / 128.;
+    let mut v = [payload[0] / 128., payload[1] / 128., payload[2] / 128.];
+    if a != 0. {
+        let reciprocal = 1. / a;
+        if !reciprocal.is_finite() {
+            return Err(Error("HDR reciprocal overflow"));
+        }
+        v = v.map(|x| x * reciprocal);
+    }
+    let [x, y, z] = v.map(|t| t * (t * t));
+    let c = HDR_LMS;
+    let r = (x * c[8] - y * c[7]) + z * c[10];
+    let g = (y * c[9] - x * c[6]) - z * c[11];
+    let b = z * f32::from_bits(0x3fda931e) + (x * c[12] - y * c[13]);
+    let linear_rgba = [r, g, b, a];
+    if !linear_rgba.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR decoding overflow"));
+    }
+    Ok(ResolvedMaterialHDRColor {
+        linear_rgba,
+        headroom: (payload[4] > 0.).then_some(payload[4]),
+    })
+}
+
 /// Native resolved wrapper clock, in construction order (inner to outer).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ResolvedAnimationWrapper {
