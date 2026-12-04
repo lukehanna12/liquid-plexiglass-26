@@ -1,9 +1,25 @@
 // Direct finite public relations from DoFinances' sidebar-glass-oracle.js.
-// The general final blur scale is open in the Oracle.
+// 25F80 DesignLibrary selected branch: flags +0x20=0, +0x30=1, +0x40=1.
+// Squared norm, square root, signed normalized distance and clamped linear mix.
+// The caller's public min-dimension and style selection are still bounded.
+function selectedRadiusInterpolation(x,lo,hi,ylo,yhi){
+ const t=hi-lo,divisor=Math.sqrt(t*t);
+ let u=0;
+ if(divisor>2**-26){
+  const delta=x-lo;
+  u=Math.sqrt(delta*delta);
+  if(x<lo)u=-u;
+  u=u/divisor;
+ }
+ const weight=Math.min(1,Math.max(0,u));
+ return ylo+(yhi-ylo)*weight;
+}
 export function nativePublicBlurRadius(style,width,height){
  if(!["regular","clear"].includes(style)||![width,height].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid public dimensions/material");
- const m=Math.min(width,height);
- return style==="regular"?Math.min(4,Math.max(2,2+((m-48)/112)*2)):Math.min(10,Math.max(5,5+((m-48)/72)*5));
+ const m=Math.min(width,height),hi=style==="regular"?160:120;
+ // Mathematical endpoint extension for extreme finite public sizes; do not
+ // let squared norm overflow outside the observed ordinary input domain.
+ return style==="regular"?selectedRadiusInterpolation(Math.min(m,hi),48,hi,2,4):selectedRadiusInterpolation(Math.min(m,hi),48,hi,5,10);
 }
 export function observedBlurWord(radius,transformScale=1,surfaceScale=.25){
  if(![radius,transformScale,surfaceScale].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid explicit blur inputs");

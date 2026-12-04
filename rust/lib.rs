@@ -178,15 +178,33 @@ pub fn envelope(distance: f64, amount: f64, height: f64) -> Result<f64> {
     let u = 1. - t;
     Ok(amount * u * u / (1. + (t * (2. - t)).sqrt()))
 }
+// 25F80 selected DesignLibrary branch; flags +0x20=0, +0x30=1, +0x40=1.
+// The source of those flags and arbitrary environment selection remain open.
+fn selected_radius_interpolation(x: f64, lo: f64, hi: f64, ylo: f64, yhi: f64) -> f64 {
+    let t = hi - lo;
+    let divisor = (t * t).sqrt();
+    let mut u = 0.;
+    if divisor > 2f64.powi(-26) {
+        let delta = x - lo;
+        u = (delta * delta).sqrt();
+        if x < lo {
+            u = -u;
+        }
+        u /= divisor;
+    }
+    ylo + (yhi - ylo) * u.clamp(0., 1.)
+}
+
 pub fn native_public_blur_radius(regular: bool, size: Vec2) -> Result<f64> {
     if !finite(&size) || size.iter().any(|x| *x < 0.) {
         return Err(Error("invalid public dimensions"));
     }
     let m = size[0].min(size[1]);
+    // Preserve the mathematical endpoint for extreme finite public sizes.
     Ok(if regular {
-        (2. + ((m - 48.) / 112.) * 2.).clamp(2., 4.)
+        selected_radius_interpolation(m.min(160.), 48., 160., 2., 4.)
     } else {
-        (5. + ((m - 48.) / 72.) * 5.).clamp(5., 10.)
+        selected_radius_interpolation(m.min(120.), 48., 120., 5., 10.)
     })
 }
 pub fn observed_blur_word(radius: f32, transform: f32, surface: f32) -> Result<f32> {
@@ -1744,10 +1762,7 @@ pub struct NativeSdfDrawPass {
     pub local_mode: i32,
 }
 
-fn native_sdf_draw_passes(
-    route: NativeSdfDrawRoute,
-    mode: i32,
-) -> [Option<NativeSdfDrawPass>; 3] {
+fn native_sdf_draw_passes(route: NativeSdfDrawRoute, mode: i32) -> [Option<NativeSdfDrawPass>; 3] {
     let indexed = |return_offset, argument3, argument4, local_mode| {
         Some(NativeSdfDrawPass {
             indexed: true,

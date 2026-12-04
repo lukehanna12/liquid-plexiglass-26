@@ -30,7 +30,8 @@ fn retained_causal_joins_and_public_radius_transfer() {
         assert_eq!(&binding[48..], &template[48..]);
     }
     assert_eq!(counts, [90, 8, 2]);
-    let text = std::fs::read_to_string(std::env::var("LP_SDF_PUBLIC_RADIUS_CASES").unwrap()).unwrap();
+    let text =
+        std::fs::read_to_string(std::env::var("LP_SDF_PUBLIC_RADIUS_CASES").unwrap()).unwrap();
     let mut n = 0;
     for line in text.lines() {
         let a = line.split_whitespace().collect::<Vec<_>>();
