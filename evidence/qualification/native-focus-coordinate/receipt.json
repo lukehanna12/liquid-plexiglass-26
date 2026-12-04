@@ -1,0 +1,31 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Public UnitPoint coordinate getter/setter and vector arithmetic in finite observed domains; private focusOffset thunk identity from prior style-key receipt. No event or private focus producer inferred. Direct native public UnitPoint spring trajectories, including composed coordinate encoding, position, velocity, normal/logical finish and decoded point, matched with zero-padded resolved pair64 state. No private mixed-material spring finish inferred.",
+  "sources": {
+    "Focus.swift": "88f12a362186dc6e2122efa3f58122b310c2eea1c5a690bf02dfb40334ad6ba1",
+    "FocusHeld.swift": "3a9929dcdc1358a7ae47fe5c2518c84c7f87199e5881ef38028f7669db0587b0",
+    "FocusSpring.swift": "6a57133c9b17e9dd872139402b31ccf592026e2d147fdf98d3ec534bd6a124c4"
+  },
+  "batches": [
+    {
+      "path": "discovery.jsonl.gz",
+      "sha256": "83b78d38e5c9b603370c537cf1f85dd6d70d3fc6f100ba909df7992e74f17aa4"
+    },
+    {
+      "path": "heldOut.jsonl.gz",
+      "sha256": "ff54b3ab8de12ebc96033ce363c8fe20bc308eb126e022fa18a93253e18ea8f4"
+    }
+  ],
+  "privateLink": {
+    "path": "evidence/qualification/native-style-keys/receipt.json",
+    "sha256": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07"
+  },
+  "spring": {
+    "path": "spring.jsonl.gz",
+    "sha256": "cf8c4bc9981cb8ceb5530eb6ade422ee3803019c329166740a9d3427e49330f4"
+  },
+  "springReference": {
+    "path": "native/verify-native-spring-batch.py",
+    "sha256": "76ce2980753f85bc2e6ae9005460d2d5726474eee71999b8453a90d6d2652b18"
+  }
+}

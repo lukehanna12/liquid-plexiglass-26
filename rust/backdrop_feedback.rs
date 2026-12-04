@@ -465,6 +465,24 @@ pub fn resolved_material_style_combine(
     Ok(a.into_iter().collect())
 }
 
+/// Explicit UnitPoint animation coordinates, scaled by 128.
+pub fn resolved_material_focus_encode(point: [f64; 2]) -> Result<[f64; 2]> {
+    if !point.into_iter().all(f64::is_finite) {
+        return Err(Error("invalid resolved focus point"));
+    }
+    let out = point.map(|x| x * 128.);
+    if !out.into_iter().all(f64::is_finite) {
+        return Err(Error("focus coordinate overflow"));
+    }
+    Ok(out)
+}
+pub fn resolved_material_focus_decode(payload: [f64; 2]) -> Result<[f64; 2]> {
+    if !payload.into_iter().all(f64::is_finite) {
+        return Err(Error("invalid resolved focus payload"));
+    }
+    Ok(payload.map(|x| x / 128.))
+}
+
 /// Native resolved wrapper clock, in construction order (inner to outer).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ResolvedAnimationWrapper {

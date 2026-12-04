@@ -622,7 +622,9 @@
         "time-material-hdr-encode-resolved",
         "time-material-hdr-decode-resolved",
         "time-material-style-key-layout",
-        "time-material-style-key-mix"
+        "time-material-style-key-mix",
+        "time-material-focus-coordinate",
+        "time-material-focus-spring"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
@@ -634,9 +636,11 @@
         "evidence/qualification/native-hdr-producer/receipt.json",
         "native/verify-native-hdr-producer.py",
         "evidence/qualification/native-style-keys/receipt.json",
-        "native/verify-native-style-keys.py"
+        "native/verify-native-style-keys.py",
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "native/verify-native-focus-coordinate.py"
       ],
-      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer and inverse. Sparse key type and nine configuration fields identified, native Regular/Clear light/dark style-key mixtures replay exactly. Reflection identifies focusOffset as UnitPoint, but nonzero private focus state, automatic key assembly, interaction-state production, table hashing/allocation and material-to-filter generation remain open.",
+      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open.",
       "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
     },
     {
@@ -2187,6 +2191,40 @@
       ],
       "limitation": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open.",
       "qualification": "Two independent mounted style/tint/scheme transition batches, 1168 sparse coefficient entries, 11 exact cancellations, bit-exact independent Python/Rust/JS replay of all 200 joins."
+    },
+    {
+      "id": "time-material-focus-coordinate",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu",
+        "time-material-style-key-layout"
+      ],
+      "evidence": [
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "native/verify-native-focus-coordinate.py",
+        "tests/native-focus-coordinate.test.mjs",
+        "tests/native_focus_coordinate.rs"
+      ],
+      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, extreme and nonfinite inputs remain unqualified.",
+      "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt."
+    },
+    {
+      "id": "time-material-focus-spring",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-material-focus-coordinate",
+        "time-spring-recurrence"
+      ],
+      "evidence": [
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "native/verify-native-focus-coordinate.py",
+        "tests/native-focus-coordinate.test.mjs",
+        "tests/native_focus_coordinate.rs"
+      ],
+      "limitation": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved.",
+      "qualification": "512 direct native public animation contexts, 7853 native sampled frames, 62170 exact fields (including state flags), 327 normal terminal states; independent Python/Rust/JS replay."
     }
   ],
   "closureEvents": [
@@ -2437,7 +2475,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "a9a2875a0c6c4cae6b52b14651f1d3d8cf23f71c",
+      "gitBlob": "20d4d8758d29dd5dfb93970460607416905bd13a",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2457,6 +2495,8 @@
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
+        "time-material-focus-coordinate",
+        "time-material-focus-spring",
         "time-material-hdr-arithmetic-resolved",
         "time-material-hdr-decode-resolved",
         "time-material-hdr-encode-resolved",
@@ -2561,7 +2601,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "bfd446a0a2b780d672791189830a8b4ca19c95df",
+      "gitBlob": "9885f2eae566d688982a78cf3ec05efd576de412",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2958,7 +2998,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "a8f9b20539c634f9a1209f6811361a99f4105db2",
+      "gitBlob": "fb95516243aa4ed0f32ef469d7ca8fcfb405de4e",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3084,7 +3124,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "6f176b6f9e517916016cc3c89b1ea442bfb72f58",
+      "gitBlob": "14ef95eb4cc5ae096d4111a5b225192fb008c864",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3466,7 +3506,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "c84024693292d9b1cba9389e4c262a32a01b9871",
+      "gitBlob": "db8ab0745a6df88c78bf6d86d051e49026192116",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3571,7 +3611,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "e3fe03e6edf0b10a13cffe20406de6b53e310b4f",
+      "gitBlob": "be2d6bf6035289d7933bdc153d39a68472b833e3",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3591,6 +3631,8 @@
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
+        "time-material-focus-coordinate",
+        "time-material-focus-spring",
         "time-material-hdr-arithmetic-resolved",
         "time-material-hdr-decode-resolved",
         "time-material-hdr-encode-resolved",
@@ -3945,7 +3987,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "47ed1b74a910f45b1dcd634f9c3211cbda3b398f",
+      "gitBlob": "ef2985466ead12053750a44e501ea4a599af2ba3",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4863,7 +4905,7 @@
       ]
     },
     {
-      "annotationSHA256": "27591e361e3a89b3fb1d38720f2365d44358763b4b798fa77880f12c158fd316",
+      "annotationSHA256": "e98d63355b3ad28134655575ade6b38e628b9d82b57c23a0fde3812d59105a54",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5605,7 +5647,7 @@
       ]
     },
     {
-      "annotationSHA256": "9386e52e2672dc734f777c5b69abaa07ffb1334d482109ecd073420101b0f7a1",
+      "annotationSHA256": "182c01df0dc980258aab85f66ce34468511591e4ec596189907337de167c0c59",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6252,7 +6294,7 @@
       ]
     },
     {
-      "annotationSHA256": "f15edd8c125ea6399cb79af20a92c39580972a5b9bb87b0761f0770fedc9d860",
+      "annotationSHA256": "b449e3aee699a4b35f78607f1478acc08df9fcc2a755dde97985c797d4eadc96",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6306,7 +6348,7 @@
       ]
     },
     {
-      "annotationSHA256": "a68bb81e15956189370cfea7ad4855d185bc485d9bc17acb877162d535db41ec",
+      "annotationSHA256": "75c0523e37ffc96ae17fa8b09bf36aeb3c86bd1940d9068427fe58a29e153b49",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6470,7 +6512,7 @@
       ]
     },
     {
-      "annotationSHA256": "b0d4e1bb311df5b3e2d83a783ab19e5c959b087cbb5817c4526b5553186a93c7",
+      "annotationSHA256": "7f4ad38865ca110976b7021c175eeb11364bc2a4a73d78e99232d14a327c1135",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6532,7 +6574,7 @@
       ]
     },
     {
-      "annotationSHA256": "c6bece5542dc7015ecc71343fb200d6f7453f9643e1b843866e02c477487573c",
+      "annotationSHA256": "b7c4d21687db2755a14b39860d596e3475bcf1701de2964c46a7579e11d3a72a",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6690,7 +6732,7 @@
       ]
     },
     {
-      "annotationSHA256": "4eaf0fb2c3705d2fb414881d5db5c684de45105616cc48aae2eb977297e07dca",
+      "annotationSHA256": "2439bc08ba5ca3c08aa23d3bd81c5c88e443ee768c357383c34a8762c2b3828a",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6783,7 +6825,7 @@
       ]
     },
     {
-      "annotationSHA256": "2a78363297e20532a6afae5d99a9a0af7eb8b29089d2fca691473617af51d5a4",
+      "annotationSHA256": "0e71ddd4d7c7e4f6668ed167bab37057abbd898e4fc89f5d0b8f33f7e3322e8a",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6866,7 +6908,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e89b179555cac5690cafdbdaa535faea03aff95af745193075b1aaae7d5a0d2",
+      "annotationSHA256": "70f9daaaf49b2f28d8f54e37652d986366acc6ac82cd85b62a29480b0f0a1ba6",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6941,7 +6983,7 @@
       ]
     },
     {
-      "annotationSHA256": "c83513a30b19472a2d1df90e45d1d0f481ab903a93b689036f1bc76adc34339b",
+      "annotationSHA256": "088ed3d05d928feba43ca17632b78a64b8e837a172db1cb07dcfb1c92b89cfed",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6950,7 +6992,7 @@
       ]
     },
     {
-      "annotationSHA256": "6e2258fbfaace0903f104b487ddb573407fb753353aef6b83ef12a440e897848",
+      "annotationSHA256": "edc32d1cede9ca0ae538e04c6b93566ca17080468e149a0957d7a1d982875872",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6971,7 +7013,7 @@
       ]
     },
     {
-      "annotationSHA256": "3cba79f2dd7e9794fc5753852e4337178148ac116280f0b1daaa65cb657db4dd",
+      "annotationSHA256": "8edcc1378551d9dc30db4699b7901709e58dfb20827d599cfa52c24788f9da1e",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9620,7 +9662,7 @@
       ]
     },
     {
-      "annotationSHA256": "32075519762604da4ccfdab8392762e468794d00d701e1e101213ac04cadd4b1",
+      "annotationSHA256": "c95cae2daa4c810783f167395688ccc2557a6dbd296548476e3828daac9a1883",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9918,7 +9960,7 @@
       ]
     },
     {
-      "annotationSHA256": "0a2e21829bf03b5700fbdeb4fa0fb31596cfcfec03d4c608330e35a103ee56bd",
+      "annotationSHA256": "0d8182237d079dea8fbd7eeeaea58148c008e8d123e11783216618398dba9b32",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10189,7 +10231,7 @@
       ]
     },
     {
-      "annotationSHA256": "e48f2517d50a85c519d0b4731217be510f92a6d492b50b6312fdff60fc859510",
+      "annotationSHA256": "37a0923bb82604b9cc86421dded4e15ed434f0a97daf6b71bf80bb08eaa4c7ac",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -10210,6 +10252,8 @@
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
+        "time-material-focus-coordinate",
+        "time-material-focus-spring",
         "time-material-hdr-arithmetic-resolved",
         "time-material-hdr-decode-resolved",
         "time-material-hdr-encode-resolved",
@@ -10237,7 +10281,7 @@
       ]
     },
     {
-      "annotationSHA256": "a21aa41413bef042a8c4f395813e7a53c8c1d7d34f2cb0159fd2b521e223f6d6",
+      "annotationSHA256": "f53b25bb95087d9e5a68b64fcc6ed3c658c1b41728072b7d91e37a8fade62e09",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -10258,6 +10302,8 @@
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
         "time-material-extra-norm-reduction",
+        "time-material-focus-coordinate",
+        "time-material-focus-spring",
         "time-material-hdr-arithmetic-resolved",
         "time-material-hdr-decode-resolved",
         "time-material-hdr-encode-resolved",
@@ -10474,7 +10520,7 @@
       ]
     },
     {
-      "annotationSHA256": "f15070ac0356990b56d9b34c8ea13e35796279a210f62bc41086d73a5dfe6436",
+      "annotationSHA256": "791468fa8ea13d0187efd0b8b48001d610ef924f874ffad513bcffd1a6266a21",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10495,7 +10541,7 @@
       ]
     },
     {
-      "annotationSHA256": "e5a37fa50dd572d2b7150c7209004fed12bdf148f625d386efff34808d996404",
+      "annotationSHA256": "fcc108d2484ec9cf5b9eb442f9a26545ed2d0acf8a5c836f941b53eb6294725f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10558,7 +10604,7 @@
       ]
     },
     {
-      "annotationSHA256": "b5714a656582b7922ad5ec3235a7e9ef7a9b5248f6a4021f415d30f56b85d3bd",
+      "annotationSHA256": "fedc6be514ab0738743c8bf633b02342ff1d8e4b4bddfab3df23c458a6899b06",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10600,7 +10646,7 @@
       ]
     },
     {
-      "annotationSHA256": "697441f06acb4383048e3b5fc3ddc01d9c11d320db7b4ba34b161c1815898562",
+      "annotationSHA256": "1f6a97bb03bc1e29c14e1dd767663a8b3e882b6e8c0fce6005f110cf507eb12d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10642,7 +10688,7 @@
       ]
     },
     {
-      "annotationSHA256": "7eb14e88f05c16158ee6f948506c5d36bf37fd82e76d33af509b4a9e4c34e363",
+      "annotationSHA256": "4c3ffb9721d218023759763b480f8b82200045a7748a30f1bdc587a5ab06b394",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10684,7 +10730,7 @@
       ]
     },
     {
-      "annotationSHA256": "2205806e517ffd99dba5b5f41ff3c730328393e883a59c65727ec73aea99e46c",
+      "annotationSHA256": "a7f0cac9fcc8b8a9fc46320f13aec80a98257b8fa1c56f03641e09f152032bc3",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10726,7 +10772,7 @@
       ]
     },
     {
-      "annotationSHA256": "56147bd7eb434df6bca7aa59e1d1665bd47da8a43d7d07f275e261ac09adb00f",
+      "annotationSHA256": "be04f27d4af44f829062a6cbed463e75fd1f6a4fe8c7544230748c7b34394049",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11946,6 +11992,28 @@
       "sha256": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07",
       "check": "native/verify-native-style-keys.py",
       "remaining": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
+    },
+    {
+      "id": "time-material-focus-coordinate-25f80-batch",
+      "operation": "time-material-focus-coordinate",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-focus-coordinate/receipt.json",
+      "sha256": "6e2682e3ba8643195fda2c33d7ef43f1b319593cb87489cf1744a4361921cc60",
+      "check": "native/verify-native-focus-coordinate.py",
+      "remaining": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, extreme and nonfinite inputs remain unqualified."
+    },
+    {
+      "id": "time-material-focus-spring-25f80-batch",
+      "operation": "time-material-focus-spring",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-focus-coordinate/receipt.json",
+      "sha256": "6e2682e3ba8643195fda2c33d7ef43f1b319593cb87489cf1744a4361921cc60",
+      "check": "native/verify-native-focus-coordinate.py",
+      "remaining": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
     }
   ],
   "inventoryAdmissions": [
@@ -12134,6 +12202,18 @@
       "status": "open",
       "reason": "New proper private material style-key sub-operation; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-style-keys/receipt.json"
+    },
+    {
+      "operation": "time-material-focus-coordinate",
+      "status": "open",
+      "reason": "New proper resolved focus-coordinate sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-focus-coordinate/receipt.json"
+    },
+    {
+      "operation": "time-material-focus-spring",
+      "status": "open",
+      "reason": "New proper resolved focus-coordinate sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-focus-coordinate/receipt.json"
     }
   ]
 }

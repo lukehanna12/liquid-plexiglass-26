@@ -180,6 +180,18 @@ export function resolvedMaterialStyleCombine(lhs,rhs,subtract=false){
  if(a.size>4096)throw RangeError("Style mix extent overflow");
  return Object.freeze(Array.from(a).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0).map(e=>Object.freeze(e)));
 }
+// The native UnitPoint animation lanes use a scale of 128, not raw
+// unit coordinates. Caller supplies the point; no native event is inferred.
+export function resolvedMaterialFocusEncode(point){
+ if(!finiteVector(point,2))throw RangeError("Invalid resolved focus point");
+ const out=point.map(x=>x*128);
+ if(!out.every(Number.isFinite))throw RangeError("Focus coordinate overflow");
+ return Object.freeze(out);
+}
+export function resolvedMaterialFocusDecode(payload){
+ if(!finiteVector(payload,2))throw RangeError("Invalid resolved focus payload");
+ return Object.freeze(payload.map(x=>x/128));
+}
 // Native delay/speed/logical wrapper clock. The caller supplies the
 // explicit wrapper stack in construction order (inner to outer).
 // Logical completion is resolved AFTER child execution; the outermost

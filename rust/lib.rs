@@ -1012,6 +1012,7 @@ pub mod optics {
             resolved_animation_clock, resolved_animation_clock_complete,
             resolved_animation_transaction, resolved_circular_animation, resolved_circular_curve,
             resolved_cubic_animation, resolved_cubic_curve, resolved_interpolating_spring,
+            resolved_material_focus_decode, resolved_material_focus_encode,
             resolved_material_hdr_combine, resolved_material_hdr_decode,
             resolved_material_hdr_encode, resolved_material_hdr_norm, resolved_material_hdr_scale,
             resolved_material_norm, resolved_material_sparse_combine,
