@@ -180,6 +180,42 @@ pub struct ResolvedSpringParameters {
     pub damping_fraction: f64,
     pub blend_duration: f64,
 }
+/// Native public duration/bounce constructor (interactive uses extra bounce).
+/// Rejects the native infinite-damping sentinel outside the finite solver.
+pub fn resolved_spring_parameters(
+    duration: f64,
+    bounce: f64,
+    blend_duration: f64,
+    interactive: bool,
+) -> Result<ResolvedSpringParameters> {
+    if ![duration, bounce, blend_duration]
+        .into_iter()
+        .all(f64::is_finite)
+        || duration < 0.
+        || blend_duration < 0.
+    {
+        return Err(Error("invalid native spring parameters"));
+    }
+    let b = if interactive { 0.15 + bounce } else { bounce };
+    let damping_fraction = if b <= -1. {
+        f64::INFINITY
+    } else if b < 0. {
+        1. / (b + 1.)
+    } else if b == 0. {
+        1.
+    } else {
+        1. - b.min(1.)
+    };
+    if !damping_fraction.is_finite() {
+        return Err(Error("nonfinite native damping fraction"));
+    }
+    Ok(ResolvedSpringParameters {
+        response: duration,
+        damping_fraction,
+        blend_duration,
+    })
+}
+
 /// Native integrated state. time can overshoot a sampled clock by one tick.
 /// finished is the normal nil-result gate; logical_complete is a sticky
 /// separate transaction flag. Early-finish context delegation is excluded.
@@ -212,6 +248,32 @@ pub fn resolved_spring_zero<const N: usize>(
         logical_complete: false,
         finished: false,
     })
+}
+/// Enter a resolved fluid spring from a non-fluid animation's sampled
+/// position (or old target if it returned nil), with zero momentum.
+/// The previous evaluator and logical completion are host-resolved inputs.
+pub fn resolved_spring_from_sample<const N: usize>(
+    kind: ResolvedSpringKind,
+    position: [f64; N],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedSpringState<N>> {
+    let mut state = resolved_spring_zero(kind)?;
+    state.position = position;
+    state.time = elapsed;
+    state.start = elapsed;
+    state.logical_complete = logical_complete;
+    spring_inputs(
+        &state,
+        ResolvedSpringParameters {
+            response: 0.,
+            damping_fraction: 0.,
+            blend_duration: 0.,
+        },
+        position,
+        elapsed,
+    )?;
+    Ok(state)
 }
 fn spring_inputs<const N: usize>(
     s: &ResolvedSpringState<N>,
@@ -332,11 +394,6 @@ pub fn resolved_spring_retarget<const N: usize>(
     next_params: ResolvedSpringParameters,
     elapsed: f64,
 ) -> Result<ResolvedSpringState<N>> {
-    if state.kind != ResolvedSpringKind::Scalar64 {
-        return Err(Error(
-            "only resolved Float64 scalar native merges are qualified",
-        ));
-    }
     let sampled = resolved_spring_advance(state, previous_params, previous_target, elapsed)?;
     state.position = if sampled.finished {
         previous_target

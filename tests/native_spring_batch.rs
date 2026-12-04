@@ -1,5 +1,6 @@
 use liquid_plexiglass_26::optics::bindings::{
-    resolved_spring_advance as advance, resolved_spring_retarget as retarget,
+    resolved_spring_advance as advance, resolved_spring_from_sample as from_sample,
+    resolved_spring_parameters as parameters, resolved_spring_retarget as retarget,
     resolved_spring_zero as zero, ResolvedSpringKind as Kind, ResolvedSpringParameters as Params,
     ResolvedSpringState as State,
 };
@@ -24,6 +25,20 @@ fn replay<const N: usize>(lines: &[&str], kind: Kind) -> (usize, usize, usize) {
     let (mut matched, mut merges, mut rejected) = (0, 0, 0);
     for line in lines {
         let a: Vec<_> = line.split_whitespace().collect();
+        if a[0] == "I" {
+            let pos: Vec<f64> = a[1]
+                .split(',')
+                .map(|x| {
+                    if kind == Kind::Scalar32 {
+                        f64::from(f32::from_bits(u32::from_str_radix(x, 16).unwrap()))
+                    } else {
+                        d(x)
+                    }
+                })
+                .collect();
+            s = from_sample(kind, pos.try_into().unwrap(), d(a[2]), a[3] == "1").unwrap();
+            continue;
+        }
         let p = Params {
             response: d(a[1]),
             damping_fraction: d(a[2]),
@@ -66,9 +81,7 @@ fn replay<const N: usize>(lines: &[&str], kind: Kind) -> (usize, usize, usize) {
     }
     (matched, merges, rejected)
 }
-#[test]
-fn native_resolved_spring_batch() {
-    let fixture = include_str!("../evidence/qualification/native-spring-batch/replay.tsv");
+fn replay_fixture(fixture: &str, expected: (usize, usize, usize, usize)) {
     let mut sum = (0, 0, 0, 0);
     for run in fixture.split("Z ").filter(|x| !x.is_empty()) {
         let mut lines = run.lines();
@@ -85,7 +98,28 @@ fn native_resolved_spring_batch() {
         sum.2 += result.1;
         sum.3 += result.2;
     }
-    assert_eq!(sum, (532, 6196, 198, 8));
+    assert_eq!(sum, expected);
+}
+#[test]
+fn native_resolved_spring_batch() {
+    replay_fixture(
+        include_str!("../evidence/qualification/native-spring-batch/replay.tsv"),
+        (532, 6196, 198, 8),
+    );
+}
+#[test]
+fn native_generic_vector_merge() {
+    replay_fixture(
+        include_str!("../evidence/qualification/native-vector-merge/replay.tsv"),
+        (432, 5509, 864, 0),
+    );
+}
+#[test]
+fn native_cross_family_sample_handoff() {
+    replay_fixture(
+        include_str!("../evidence/qualification/native-cross-merge/replay.tsv"),
+        (810, 5712, 0, 0),
+    );
 }
 #[test]
 fn resolved_spring_invalid_inputs() {
@@ -99,4 +133,27 @@ fn resolved_spring_invalid_inputs() {
     assert!(advance(s, p, [0.1], 0.01).is_err());
     assert!(advance(s, p, [1.], f64::INFINITY).is_err());
     assert!(advance(s, p, [1.], -1.).is_err());
+}
+
+#[test]
+fn native_duration_bounce_parameters() {
+    let mut valid = 0;
+    let mut rejected = 0;
+    for line in
+        include_str!("../evidence/qualification/native-spring-parameters/replay.tsv").lines()
+    {
+        let a: Vec<_> = line.split_whitespace().collect();
+        let result = parameters(d(a[0]), d(a[1]), d(a[2]), a[3] == "1");
+        if a[4] == "-" {
+            assert!(result.is_err());
+            rejected += 1;
+            continue;
+        }
+        let p = result.unwrap();
+        assert_eq!(w(p.response, Kind::Scalar64), a[0]);
+        assert_eq!(w(p.blend_duration, Kind::Scalar64), a[2]);
+        assert_eq!(w(p.damping_fraction, Kind::Scalar64), a[4]);
+        valid += 1;
+    }
+    assert_eq!((valid, rejected), (1224, 144));
 }

@@ -548,9 +548,12 @@
         "time-transaction"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "native/verify-native-cross-merge.py"
       ],
-      "limitation": "Observed DefaultAnimation/FluidSpring route and parameters; all control animation selections unknown."
+      "limitation": "Native family dispatch tested across eight configurations and 960 decisions; automatic selection, wrappers, arbitrary custom families and private material routing remain open.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations."
     },
     {
       "id": "time-spring-parameters",
@@ -558,15 +561,18 @@
       "status": "bounded-native",
       "dependencies": [
         "time-animation-selection",
-        "time-response-blend-resolved"
+        "time-response-blend-resolved",
+        "time-spring-public-parameters"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-spring-parameters/receipt.json",
+        "native/verify-native-spring-parameters.py"
       ],
-      "limitation": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open.",
+      "limitation": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open.",
       "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
@@ -616,10 +622,12 @@
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "native/verify-native-cross-merge.py"
       ],
-      "limitation": "Fresh explicit scalar and four-lane pair contexts reproduce zero position, velocity and acceleration; private context initialization and automatic parameter selection remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+      "limitation": "Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations."
     },
     {
       "id": "time-finish",
@@ -649,16 +657,20 @@
         "time-spring-recurrence",
         "time-transaction",
         "time-response-blend-resolved",
-        "time-spring-resolved-merge"
+        "time-spring-resolved-merge",
+        "time-spring-cross-family-handoff",
+        "time-animation-merge-dispatch"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-vector-merge/receipt.json",
+        "native/verify-native-vector-merge.py"
       ],
-      "limitation": "198 exact resolved Float64 spring-to-spring merge operations, including off-frame and repeated interruption. Private material vector handoff, other vector domains and automatic transaction selection remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+      "limitation": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations."
     },
     {
       "id": "time-nonspring",
@@ -1688,10 +1700,61 @@
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs",
+        "evidence/qualification/native-vector-merge/receipt.json",
+        "native/verify-native-vector-merge.py"
+      ],
+      "limitation": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations."
+    },
+    {
+      "id": "time-spring-cross-family-handoff",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-spring-resolved-recurrence",
+        "time-spring-resolved-clock"
+      ],
+      "evidence": [
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "tests/native-spring-batch.test.mjs",
         "tests/native_spring_batch.rs"
       ],
-      "limitation": "Native resolved Float64 scalar spring-to-spring merges including off-frame and repeated interruptions; no other vector merge, cancellation, non-spring or private producer equivalence.",
-      "qualification": "198 direct native shouldMerge operations with exact subsequent position/velocity and finish flags; sampled old position or old target on nil, pre-merge velocity/acceleration preserved, reset tick/start and response blend delta."
+      "limitation": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state.",
+      "qualification": "810 native contexts with independently sampled old position, 5712 bit-exact outputs in Python, Rust and JS."
+    },
+    {
+      "id": "time-animation-merge-dispatch",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-animation-selection"
+      ],
+      "evidence": [
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "limitation": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim.",
+      "qualification": "All 64 ordered family pairs at five times and three context states: tested fluid springs accept; tested timing/interpolating families reject."
+    },
+    {
+      "id": "time-spring-public-parameters",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-parameters/receipt.json",
+        "native/verify-native-spring-parameters.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "limitation": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim.",
+      "qualification": "macOS 26.5 SDK inline constructor branch arithmetic and direct 25F80 Animation.base words for 1368 triples; independent Python, JavaScript and Rust replay of 1224 finite triples plus 144 native infinite damping rejections."
     }
   ],
   "closureEvents": [
@@ -1730,6 +1793,18 @@
       "check": "native/verify-native-spring-batch.py",
       "proofScope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim.",
       "independentVerification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays."
+    },
+    {
+      "id": "time-spring-public-parameters-25f80-proof",
+      "operation": "time-spring-public-parameters",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-spring-parameters/receipt.json",
+      "sha256": "ba89f24a369f0d561c91fa86e9b1ee11bef4726df8ef9ab7d197d474274eaf4c",
+      "check": "native/verify-native-spring-parameters.py",
+      "proofScope": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim.",
+      "independentVerification": "macOS 26.5 SDK inline constructor branch arithmetic and direct 25F80 Animation.base words for 1368 triples; independent Python, JavaScript and Rust replay of 1224 finite triples plus 144 native infinite damping rejections."
     }
   ],
   "sourceCoverage": [
@@ -1846,7 +1921,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "851532f5979c6f7c9edce347efd32cfd5d193b3c",
+      "gitBlob": "bca2bea1859211f524eb1de14e07053400ddeab4",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -1854,11 +1929,14 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "time-animation-merge-dispatch",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
         "time-retarget",
+        "time-spring-cross-family-handoff",
         "time-spring-parameters",
+        "time-spring-public-parameters",
         "time-spring-recurrence",
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
@@ -1944,7 +2022,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "4505708db30feacc96353eea484b1c6e83f08b0d",
+      "gitBlob": "eabfafb7becfc3c24bfa7d7523629e5e68de5096",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2341,7 +2419,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "a5d206e0edc0427140d7c531ba870220b179817e",
+      "gitBlob": "f1caba300fa934a0612662b5d95c8899c69e5070",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2467,7 +2545,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "2164efba6f3e5454a6eb19f5b9e9e2a8c640b24d",
+      "gitBlob": "97a85e2a44d4275e8fa5566bbb01ee623bd22458",
       "classification": "host",
       "operations": [
         "env-public",
@@ -2849,7 +2927,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "137e13ef32dbfb16c690bc52be6cc57eb8890355",
+      "gitBlob": "8702b31f74517d64819e38b31de73503c475a7fc",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2954,7 +3032,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "0de681bdcb3086e06ea15c8c8001385186cefc9e",
+      "gitBlob": "8df950edc4e7f2177826b7872c25af3cdbc8ffb3",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2962,11 +3040,14 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "time-animation-merge-dispatch",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
         "time-retarget",
+        "time-spring-cross-family-handoff",
         "time-spring-parameters",
+        "time-spring-public-parameters",
         "time-spring-recurrence",
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
@@ -3302,7 +3383,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "3985c9007ec74d8268ea80a10655a03812aef8e9",
+      "gitBlob": "34d9c844c413ccae86234b25e8e987ec3bfd05d9",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4220,7 +4301,7 @@
       ]
     },
     {
-      "annotationSHA256": "37041de484c8be66cf7dcbf8b4bd4165117912f65fe1aee03cce3bd1d3052496",
+      "annotationSHA256": "36dc3ddcd9aed31dc9d2a5b5247741db3c31733157395ebdb0ddafc58ba31b19",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -4962,7 +5043,7 @@
       ]
     },
     {
-      "annotationSHA256": "1207191506020eff60607c37263d6492b912db5c1e2c0b3dfed19a26f7629a9e",
+      "annotationSHA256": "73ab3e99dd6c4dbd08fc03434fc6a581b1744a84a59d1b88640191ade1cbb05d",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5609,7 +5690,7 @@
       ]
     },
     {
-      "annotationSHA256": "5a0185b2b67ca3c5b53cc532495ecd1e41196effc707ffff647cc251c6135464",
+      "annotationSHA256": "ab0890b9f21226387d82af70c1740d1c40be60a04bef91c64c924ebdeb6af2b9",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5663,7 +5744,7 @@
       ]
     },
     {
-      "annotationSHA256": "bf70b19d674757beaf352c80bb1be340293dd32ead0889fb8f2511e76fcf9082",
+      "annotationSHA256": "471dd338934f154ff4d8939bee11e7b5459320defebb83402d91cc15822380f6",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -5827,7 +5908,7 @@
       ]
     },
     {
-      "annotationSHA256": "72e89c2058b866d27ef58e46f007f12d8f2efaf4e9bd1ff33f9234790ca6b918",
+      "annotationSHA256": "4e14aa726b159450dbeae9fa861125b965d5e636d82a25130083f3d4ff763b36",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5889,7 +5970,7 @@
       ]
     },
     {
-      "annotationSHA256": "01deaa57715baca0d7b67e438082b83f45497418599b89b263d641d4fee89c48",
+      "annotationSHA256": "0d13a38abceb6ab543c24392b08351e940b88b9501c948316284255f8c1c7a25",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6047,7 +6128,7 @@
       ]
     },
     {
-      "annotationSHA256": "025979941f58afe4221e90a2811a2b2ffde635e8429ba6e990a06e6f5d65f6a3",
+      "annotationSHA256": "036b7368d76e529b4869d711e0704e002738cec425c46190c292a32fe47d9be4",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6140,7 +6221,7 @@
       ]
     },
     {
-      "annotationSHA256": "8499e3d64c96b328d01851fcbc0952e0b1ca745f254ee1c376f90de1c3bdd3c6",
+      "annotationSHA256": "7027a231ce1e0882d9d28a033fe1610b45356cedf8c7f20c9e83753edef7cb03",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6223,7 +6304,7 @@
       ]
     },
     {
-      "annotationSHA256": "2caaf068a8b3950cc03a693666759f42b5f756c51853d2e7e2e73f0e8c690b9a",
+      "annotationSHA256": "7a0b1f425e9bfb28baa6f9081b43d48369d801bf5bdaf45084b8646ba2f7d9f5",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6298,7 +6379,7 @@
       ]
     },
     {
-      "annotationSHA256": "a79b9fd7e30e864c8ad9c7b6f2f4b6c0665335cd66681adf99602c0c8728436d",
+      "annotationSHA256": "a7c894fde100acb37a12509d5f6a7f6fa7318bbef8c2c8704afe83faf7390721",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6307,7 +6388,7 @@
       ]
     },
     {
-      "annotationSHA256": "24e99cbbb8017baa42ee8fdf5b4614c580a842663d1a73c2dfb716e05183d045",
+      "annotationSHA256": "fc39c6023bf809ffc06ed1fd3da3abfa2e22b58e66f55b928a438c0b0c5d4729",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6328,7 +6409,7 @@
       ]
     },
     {
-      "annotationSHA256": "de704eab422dd6a3a5363a8ed290f61508d60af892112b8a2a429dd303f0df09",
+      "annotationSHA256": "7bd6a8cf1141de404ebfe8cad1006ecdd19ecf466b63c2ffb820dace75dfefe6",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -8977,7 +9058,7 @@
       ]
     },
     {
-      "annotationSHA256": "45eae102a8aeea114110e9bdb74c4b13ca3aefde6adeba5f060bbc6e7b60c341",
+      "annotationSHA256": "1c7ea7cbc5f5c315525e83377347b884336d8152fc541a1ec498e4001e6b7442",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9275,7 +9356,7 @@
       ]
     },
     {
-      "annotationSHA256": "1e09b892977ac748e9a9f6e4473bd63bdc67ae86f04299285d7b7704dd5edfc0",
+      "annotationSHA256": "a9495625e3286aa5ad5c465acf0e550e5d27e01c8ae3307f60e6414c1bcc1983",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9546,7 +9627,7 @@
       ]
     },
     {
-      "annotationSHA256": "cf76f2d195c8df43bfa9879cd193bcf45d0faee586fba572bc14474a1486cfc8",
+      "annotationSHA256": "f076a55b8fa8b6bc10b4f8b99e53d0bd117e467d070fbfdd7a125b44210921df",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9555,11 +9636,14 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "time-animation-merge-dispatch",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
         "time-retarget",
+        "time-spring-cross-family-handoff",
         "time-spring-parameters",
+        "time-spring-public-parameters",
         "time-spring-recurrence",
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
@@ -9568,7 +9652,7 @@
       ]
     },
     {
-      "annotationSHA256": "45fe837553d2526c5152d46bda1d0f5c921a46de4e0d4bd2738a393e6dff13fb",
+      "annotationSHA256": "603b9da82579b05279e99e29a5db3273d0042de78aac9a5e65c176174144ee45",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9577,11 +9661,14 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "time-animation-merge-dispatch",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
         "time-retarget",
+        "time-spring-cross-family-handoff",
         "time-spring-parameters",
+        "time-spring-public-parameters",
         "time-spring-recurrence",
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
@@ -9779,7 +9866,7 @@
       ]
     },
     {
-      "annotationSHA256": "60cccac649f8742c939e59f0ce04dc83ece28a050f9711b944b633a87407dbbc",
+      "annotationSHA256": "a43d370f56eaf4cf3e3b2ca424740181cd5f35d41060f66f48372e51bc94d669",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -9800,7 +9887,7 @@
       ]
     },
     {
-      "annotationSHA256": "de74d44473b1b57b1eea8ca5bd0443cfd370af0fc36bb0d6d8cc5b063e8df26d",
+      "annotationSHA256": "0eab093152d645ca71f0a7836acd4aa5c2946f7c3445307f585a091cf39c107a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -9863,7 +9950,7 @@
       ]
     },
     {
-      "annotationSHA256": "c27380de66f7e73ea59e7d2e3c47134d4b6094c7232276a2a19aeebe6637984d",
+      "annotationSHA256": "cef0f62b4a126aa92d618a13133abdea32835a9371140ee40e05e9fa9b92e8d8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -9905,7 +9992,7 @@
       ]
     },
     {
-      "annotationSHA256": "69829a08d37764efa75a1724dd7d37ac2d6b5aea4eb0f41c747e44e80f61ac77",
+      "annotationSHA256": "a7778e40e0c88fa91ced6859eb7ca0a0e7bd7bd20bf91f567dd829ba968b4471",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -9947,7 +10034,7 @@
       ]
     },
     {
-      "annotationSHA256": "5b894406fa7340e14858b7f1a0ab180297f979ecb48f985c3c516971303bd985",
+      "annotationSHA256": "a8f85ac45d25bb38c31480e3f15b38b285d1fa5ce96dcb61728fefa48e8dec7e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -9989,7 +10076,7 @@
       ]
     },
     {
-      "annotationSHA256": "2f16d53891311c76321a4f9205548c649dcd5544549d650fdb205e7f5e73fb9b",
+      "annotationSHA256": "3818d863b8543ce545f99b180e297d7b0b27f7a70804cad5276d4cdd86331dca",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10031,7 +10118,7 @@
       ]
     },
     {
-      "annotationSHA256": "82eecb52b5fa31dad9b924127af939181373d9fee3a113541b788983434b4fd5",
+      "annotationSHA256": "92afca261d393558836991b3ccd2de860e4b1236babd981a4307ca62148dfad1",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11031,6 +11118,28 @@
       "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
       "check": "native/verify-native-spring-batch.py",
       "remaining": "Fresh explicit scalar and four-lane pair contexts reproduce zero position, velocity and acceleration; private context initialization and automatic parameter selection remain open."
+    },
+    {
+      "id": "time-spring-cross-family-handoff-25f80-batch",
+      "operation": "time-spring-cross-family-handoff",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-cross-merge/receipt.json",
+      "sha256": "37c2a8d0e7300f2f6494e289e807280a05631087ba5215c45e866a4e59d39887",
+      "check": "native/verify-native-cross-merge.py",
+      "remaining": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state."
+    },
+    {
+      "id": "time-animation-merge-dispatch-25f80-batch",
+      "operation": "time-animation-merge-dispatch",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-cross-merge/receipt.json",
+      "sha256": "37c2a8d0e7300f2f6494e289e807280a05631087ba5215c45e866a4e59d39887",
+      "check": "native/verify-native-cross-merge.py",
+      "remaining": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim."
     }
   ],
   "inventoryAdmissions": [
@@ -11063,6 +11172,24 @@
       "status": "open",
       "reason": "New proper sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-spring-batch/receipt.json"
+    },
+    {
+      "operation": "time-spring-cross-family-handoff",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-cross-merge/receipt.json"
+    },
+    {
+      "operation": "time-animation-merge-dispatch",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-cross-merge/receipt.json"
+    },
+    {
+      "operation": "time-spring-public-parameters",
+      "status": "open",
+      "reason": "New proper sub-operation of the public parameter mapping; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-parameters/receipt.json"
     }
   ]
 }

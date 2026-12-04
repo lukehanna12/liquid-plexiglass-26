@@ -15,6 +15,14 @@ export function resolvedSpringCoefficients(response,dampingFraction,blendDuratio
  if(!Number.isFinite(effective)||!Number.isFinite(c))throw RangeError("Resolved spring coefficient overflow");
  return {response:effective,stiffness:k,damping:c};
 }
+// SwiftUI duration/bounce and interactive duration/extraBounce constructors.
+export function resolvedSpringParameters(duration,bounce,blendDuration,interactive=false){
+ if(![duration,bounce,blendDuration].every(Number.isFinite)||duration<0||blendDuration<0||typeof interactive!=="boolean")throw RangeError("Invalid native spring parameters");
+ const b=interactive?.15+bounce:bounce;
+ const dampingFraction=b<=-1?Infinity:b<0?1/(b+1):b===0?1:1-Math.min(b,1);
+ if(!Number.isFinite(dampingFraction))throw RangeError("Nonfinite native damping fraction");
+ return Object.freeze({response:duration,dampingFraction,blendDuration});
+}
 const {stiffness,damping}=resolvedSpringCoefficients(.5,1);
 // Concrete DesignLibrary active Float32 lane; no inferred generic-vector early finish.
 export function resolvedScalarSpringFinished(delta,position,velocity,acceleration){
@@ -33,6 +41,15 @@ const freezeSpring=s=>Object.freeze({...s,position:Object.freeze(s.position),vel
 export function resolvedSpringZero(kind){
  const n=vectorWidth(kind);if(!n)throw RangeError("Unsupported resolved spring vector");
  return freezeSpring({kind,position:Array(n).fill(0),velocity:Array(n).fill(0),acceleration:Array(n).fill(0),time:0,start:0,blendDelta:0,logicalComplete:false,finished:false});
+}
+// A previous non-fluid animation is sampled by its own evaluator. Its
+// resolved position and logical-completion flag are inputs, not inferred.
+export function resolvedSpringFromSample(kind,position,elapsed,logicalComplete){
+ const s=resolvedSpringZero(kind);
+ if(!finiteVector(position,vectorWidth(kind)))throw RangeError("Invalid previous animation sample");
+ const next={...s,position:position.slice(),time:elapsed,start:elapsed,logicalComplete};
+ springInputs(next,{response:0,dampingFraction:0,blendDuration:0},position,elapsed);
+ return freezeSpring(next);
 }
 function springNorm(kind,x){
  const q=springRound(kind);
@@ -75,7 +92,7 @@ export function resolvedSpringAdvance(state,params,target,elapsed){
  return freezeSpring({kind,position,velocity,acceleration,time,start,blendDelta,logicalComplete:state.logicalComplete||elapsed-start>=response,finished});
 }
 export function resolvedSpringRetarget(state,previousParams,previousTarget,nextParams,elapsed){
- if(state?.kind!=="scalar64"||!nextParams)throw RangeError("Only resolved Float64 scalar native merges are qualified");
+ if(!nextParams)throw RangeError("Expected resolved spring parameters");
  const sampled=resolvedSpringAdvance(state,previousParams,previousTarget,elapsed);
  // The native merge takes the previous animation's sampled position (or
  // its target on nil), but retains pre-merge velocity and acceleration.

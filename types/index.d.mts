@@ -214,6 +214,8 @@ export type ResolvedSpringKind="scalar32"|"scalar64"|"pair64";
 export interface ResolvedSpringParameters {readonly response:number;readonly dampingFraction:number;readonly blendDuration:number;}
 export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly position:readonly number[];readonly velocity:readonly number[];readonly acceleration:readonly number[];readonly time:number;readonly start:number;readonly blendDelta:number;readonly logicalComplete:boolean;readonly finished:boolean;}
 export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
+export function resolvedSpringParameters(duration:number,bounce:number,blendDuration:number,interactive?:boolean):ResolvedSpringParameters;
+export function resolvedSpringFromSample(kind:ResolvedSpringKind,position:readonly number[],elapsed:number,logicalComplete:boolean):ResolvedSpringState;
 export function resolvedSpringAdvance(state:ResolvedSpringState,params:ResolvedSpringParameters,target:readonly number[],elapsed:number):ResolvedSpringState;
 export function resolvedSpringRetarget(state:ResolvedSpringState,previousParams:ResolvedSpringParameters,previousTarget:readonly number[],nextParams:ResolvedSpringParameters,elapsed:number):ResolvedSpringState;
 

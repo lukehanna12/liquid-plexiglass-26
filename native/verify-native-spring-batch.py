@@ -54,7 +54,7 @@ def replay(d):
     counts=collections.Counter();fixture=[]
     kinds={'double':'scalar64','float':'scalar32','pair':'pair64'}
     for run in d['runs']:
-        kind=run['kind'];vector=kind if kind in kinds else 'double'
+        kind=run['kind'];vector=kind if kind in kinds else {'float-merge':'float','pair-merge':'pair'}.get(kind,'double')
         n=4 if vector=='pair' else 1
         s=zero(n);fixture.append('Z '+kinds[vector]);counts['contexts']+=1
         if kind in kinds:
@@ -65,7 +65,7 @@ def replay(d):
                 {'response':run['oldResponse'],'damping':W(.65),'blend':W(0.),'delta':run['oldDelta'],'rows':run['before']},
                 {'response':run['response'],'damping':W(1.),'blend':run['blend'],'delta':run['delta'],'rows':run['after'],'merged':True}]
         else:
-            assert kind=='multi-merge';stages=run['stages']
+            assert kind in ('multi-merge','float-merge','pair-merge');stages=run['stages']
         rejected=False
         for i,stage in enumerate(stages):
             params=tuple(D(stage[k]) for k in ('response','damping','blend'))
