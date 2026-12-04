@@ -950,9 +950,8 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
-            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
-            native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
+            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80,
+            native_sdf_resolved_prefix, native_sdf_transform, NativeSdfMaterializer,
             NativeSdfResolvedGeometry, NativeSdfTransform,
         };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
@@ -1475,62 +1474,6 @@ pub fn native_sdf_half_extents(size: Vec2, area_scale: f32, inset: f32) -> Resul
         return Err(Error("SDF extent transport exhausted"));
     }
     Ok(out)
-}
-
-/// Resolved private radius descriptor and optional cached/indirect lanes.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct NativeSdfPrivateShape {
-    pub radius_bits: Option<u32>,
-    pub source_size: Option<Vec2>,
-    pub cached_radii: Option<[f64; 4]>,
-    pub indirect_radii: Option<[f64; 4]>,
-}
-
-/// Resolved 25F80 private shape selection; raw NaN payload is significant.
-pub fn native_sdf_select_shape(input: NativeSdfPrivateShape) -> Result<NativeSdfMaterializer> {
-    let lanes = if let Some(raw) = input.cached_radii {
-        Some((raw, NativeSdfRepresentation::CachedF32))
-    } else if let Some(raw) = input.indirect_radii {
-        if input.radius_bits.is_none() {
-            return Err(Error("indirect lanes require a radius descriptor"));
-        }
-        Some((raw, NativeSdfRepresentation::IndirectF64))
-    } else {
-        None
-    };
-    if let Some((raw, representation)) = lanes {
-        let (normalized, mode) = native_sdf_mode_25f80(raw, representation)?;
-        if !normalized.iter().all(|x| x.is_finite() && *x > 0.) {
-            return Err(Error("untransportable private corner lanes"));
-        }
-        return Ok(if mode == 4 {
-            NativeSdfMaterializer::Mode4 {
-                radius: f64::from(normalized[0]),
-            }
-        } else {
-            NativeSdfMaterializer::Mode5 { normalized }
-        });
-    }
-    let floor = f32::from_bits(0x3c23d70a);
-    let radius = match input.radius_bits {
-        Some(0x7fe00000) => {
-            let size = input.source_size.ok_or(Error(
-                "automatic radius requires resolved source dimensions",
-            ))?;
-            if !size.iter().all(|x| x.is_finite() && *x > 0.) {
-                return Err(Error("invalid resolved source dimensions"));
-            }
-            floor.max((size[0].min(size[1]) * 0.5) as f32)
-        }
-        Some(bits) => floor.max(f32::from_bits(bits)),
-        None => floor,
-    };
-    if !radius.is_finite() {
-        return Err(Error("untransportable private radius"));
-    }
-    Ok(NativeSdfMaterializer::Mode4 {
-        radius: f64::from(radius),
-    })
 }
 
 /// Host-resolved geometry; no public-to-private state inference.

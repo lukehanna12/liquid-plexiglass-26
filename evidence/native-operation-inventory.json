@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "scope": "QuartzCore 25F80 / M2 SDF producer only; not global library fidelity",
+  "bodies": [
+    {
+      "id": "emit-sdf",
+      "path": "evidence/qualification/native-sdf-joins/emit_sdf_bounds_internal.bin",
+      "bytes": 2932,
+      "sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42"
+    }
+  ],
+  "operations": [
+    {
+      "id": "transform-source",
+      "status": "open",
+      "dependencies": [],
+      "limitation": "Selection of native private transform object and caller operands from arbitrary public state."
+    },
+    {
+      "id": "transform",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          164,
+          292
+        ]
+      ],
+      "dependencies": [
+        "transform-source"
+      ],
+      "checks": [
+        "native/verify-sdf-transform.py"
+      ],
+      "limitation": "Nonidentity live branch not certified; identity fallback separately observed in prior trace."
+    },
+    {
+      "id": "bounds-source",
+      "status": "open",
+      "dependencies": [],
+      "limitation": "Full source bounds selection, public face/shadow outsets and offset producers."
+    },
+    {
+      "id": "rectangle-expansion-union",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          292,
+          608
+        ]
+      ],
+      "dependencies": [
+        "transform",
+        "bounds-source"
+      ],
+      "checks": [
+        "native/verify-sdf-bounds.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "limitation": "Bounded finite operands only; external clip excluded."
+    },
+    {
+      "id": "clip",
+      "status": "open",
+      "dependencies": [
+        "rectangle-expansion-union"
+      ],
+      "limitation": "External call at 0x26c and target-space selection are not recovered."
+    },
+    {
+      "id": "scissor",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          624,
+          740
+        ]
+      ],
+      "dependencies": [
+        "clip"
+      ],
+      "checks": [
+        "native/verify-sdf-bounds.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "limitation": "Explicit finite clipped rect; reject disjoint clamp transport."
+    },
+    {
+      "id": "half-extents",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          796,
+          836
+        ]
+      ],
+      "dependencies": [
+        "rectangle-expansion-union",
+        "transform"
+      ],
+      "checks": [
+        "native/verify-sdf-transform.py"
+      ],
+      "limitation": "Native Float32 transport; upstream inputs not fully identified."
+    },
+    {
+      "id": "radius-source",
+      "status": "open",
+      "dependencies": [],
+      "limitation": "Public descriptor selection, private cached and indirect representation presence."
+    },
+    {
+      "id": "scalar-radius-selection",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          836,
+          1008
+        ]
+      ],
+      "dependencies": [
+        "radius-source"
+      ],
+      "checks": [
+        "native/verify-sdf-transform.py"
+      ],
+      "limitation": "Raw sentinel and finite domain; no live all-branch reachability."
+    },
+    {
+      "id": "corner-mode-selection",
+      "status": "bounded-native",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1008,
+          1200
+        ]
+      ],
+      "dependencies": [
+        "radius-source"
+      ],
+      "checks": [
+        "scripts/check-native-sdf-joins.py",
+        "native/verify-sdf-floor.py"
+      ],
+      "limitation": "Eight causal joins and static floors, not universal public state."
+    },
+    {
+      "id": "shape-materialization",
+      "status": "bounded-native",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1200,
+          1416
+        ]
+      ],
+      "dependencies": [
+        "scalar-radius-selection",
+        "corner-mode-selection",
+        "half-extents"
+      ],
+      "checks": [
+        "native/verify-sdf-materializer.py"
+      ],
+      "limitation": "24 repeated register joins, resolved inputs only."
+    },
+    {
+      "id": "prefix-assembly",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1476,
+          1544
+        ],
+        [
+          1548,
+          1592
+        ]
+      ],
+      "dependencies": [
+        "shape-materialization",
+        "transform"
+      ],
+      "checks": [
+        "native/verify-sdf-transform.py",
+        "scripts/check-native-sdf-joins.py"
+      ],
+      "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+    },
+    {
+      "id": "gpu-finite-execution",
+      "status": "open",
+      "dependencies": [
+        "prefix-assembly"
+      ],
+      "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open."
+    }
+  ]
+}

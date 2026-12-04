@@ -55,3 +55,25 @@ test("private radius sentinel and normalized-lane precedence",()=>{
  const out=nativeSdfResolvedPrefix({...select({radiusBits:0x40c00000}),size:[68.5,24],inset:0,normalBlend:0,shapeFlags:1,faceEnabled:true});
  assert.equal(Buffer.from(out).toString("hex"),"000009420000404100008040000000000000803f00000000000000000000803f00000000000000000000c04000000000");
 });
+
+test("all twelve retained control cases: source layer size/radius to signed prefix",()=>{
+ const retained=JSON.parse(readFileSync(new URL("../evidence/qualification/native-controls/bindings.json",import.meta.url)));
+ let cases=0,headers=0;
+ for(const c of Object.values(retained)){
+  const observation=c.observations.find(x=>x.stage==="capture");
+  const elements=observation.graph.filter(x=>x.class==="CASDFElementLayer");
+  assert.equal(elements.length,1);
+  const model=elements[0].model;
+  const size=model.bounds.slice(2),radius=model.radius;
+  const shape=nativeSdfSelectShape({radiusBits:parseInt(word(radius),16)});
+  const signs=new Set();
+  for(const row of c.trace.rows.filter(x=>[264,272].includes(x.size))){
+   const b=Buffer.from(row.hex,"hex"),mode=b.readFloatLE(8);
+   if(![4,-4].includes(mode))continue;
+   const out=nativeSdfResolvedPrefix({...shape,size,inset:0,normalBlend:0,shapeFlags:1,faceEnabled:mode===4});
+   assert.deepEqual(Buffer.from(out),b.subarray(0,48));headers++;signs.add(mode);
+  }
+  assert.deepEqual([...signs].sort(),[-4,4]);cases++;
+ }
+ assert.equal(cases,12);assert.ok(headers>=24);
+});

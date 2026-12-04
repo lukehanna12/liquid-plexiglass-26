@@ -149,6 +149,9 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const geometryExpansion=new Map(record.nativeGeometryExpansionChanges.map(r=>[r.path,r]));
  assert.equal(geometryExpansion.size,record.nativeGeometryExpansionChanges.length);
  for(const path of geometryExpansion.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const sdfBounds=new Map(record.nativeSdfBoundsChanges.map(r=>[r.path,r]));
+ assert.equal(sdfBounds.size,record.nativeSdfBoundsChanges.length);
+ for(const path of sdfBounds.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const sdfShapeSelector=new Map(record.nativeSdfShapeSelectorChanges.map(r=>[r.path,r]));
  assert.equal(sdfShapeSelector.size,record.nativeSdfShapeSelectorChanges.length);
  for(const path of sdfShapeSelector.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
@@ -171,7 +174,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(sdfPrefix.size,record.nativeSdfPrefixChanges.length);
  for(const path of sdfPrefix.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

@@ -91,7 +91,10 @@
         "scripts/native-regular-geometry-frontier-gpu-check.mjs",
         "native/verify-sdf-transform.py",
         "tests/native-sdf-transform.test.mjs",
-        "tests/native_sdf_transform.rs"
+        "tests/native_sdf_transform.rs",
+        "native/verify-sdf-bounds.py",
+        "native/verify-operation-inventory.py",
+        "evidence/native-operation-inventory.json"
       ]
     },
     {
