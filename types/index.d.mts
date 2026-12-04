@@ -390,6 +390,8 @@ export function nativeSdfMaterialize(options:({mode:4;radius:number}|{mode:5;nor
 export function nativeSdfTransform(transform?:Vec4|null):Readonly<{normalMatrix:Vec4;areaScale:number;reciprocalAxisScale:number}>;
 export function nativeSdfHalfExtents(size:Vec2,areaScale:number,inset:number):Vec2;
 export function nativeSdfSelectShape(options?:{radiusBits?:number|null;sourceSize?:Vec2|null;cachedRadii?:Vec4|null;indirectRadii?:Vec4|null}):Readonly<{mode:4;radius:number}|{mode:5;normalized:Vec4}>;
+export function nativeSdfBounds(options:{bounds:Vec4;offset:Vec2;areaScale:number;faceOutset:number;shiftedOutset:number}):Readonly<{faceBounds:Vec4;shiftedBounds:Vec4;unionBounds:Vec4}>;
+export function nativeSdfScissor(clippedBounds:Vec4):Vec4;
 export function nativeSdfResolvedPrefix(options:({mode:4;radius:number}|{mode:5;normalized:Vec4})&{transform?:Vec4|null;size:Vec2;inset:number;shapeFlags:number;normalBlend:number;faceEnabled:boolean}):Uint8Array;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;

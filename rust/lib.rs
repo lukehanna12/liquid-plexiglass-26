@@ -950,10 +950,11 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
-            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
-            native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
-            NativeSdfResolvedGeometry, NativeSdfTransform,
+            native_sdf_bounds, native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
+            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_scissor,
+            native_sdf_select_shape, native_sdf_transform, NativeSdfBounds, NativeSdfBoundsInput,
+            NativeSdfMaterializer, NativeSdfPrivateShape, NativeSdfResolvedGeometry,
+            NativeSdfTransform,
         };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
@@ -1531,6 +1532,97 @@ pub fn native_sdf_select_shape(input: NativeSdfPrivateShape) -> Result<NativeSdf
     Ok(NativeSdfMaterializer::Mode4 {
         radius: f64::from(radius),
     })
+}
+
+/// Explicit resolved rectangle operands; external clipping remains caller-owned.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfBoundsInput {
+    pub bounds: [f64; 4],
+    pub offset: [f32; 2],
+    pub area_scale: f32,
+    pub face_outset: f32,
+    pub shifted_outset: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfBounds {
+    pub face_bounds: [f64; 4],
+    pub shifted_bounds: [f64; 4],
+    pub union_bounds: [f64; 4],
+}
+
+/// Finite rectangle expansion and union, 25F80 offsets 0x124..0x260.
+pub fn native_sdf_bounds(input: NativeSdfBoundsInput) -> Result<NativeSdfBounds> {
+    let [x, y, w, h] = input.bounds;
+    if !input.bounds.iter().all(|x| x.is_finite())
+        || w < 0.
+        || h < 0.
+        || w.max(h) == f64::MAX
+        || !input.offset.iter().all(|x| x.is_finite())
+        || !input.area_scale.is_finite()
+        || input.area_scale <= 0.
+        || !input.face_outset.is_finite()
+        || !input.shifted_outset.is_finite()
+    {
+        return Err(Error("invalid resolved SDF bounds"));
+    }
+    let expand = |r: [f64; 4], outset: f32| {
+        if w == 0. || h == 0. {
+            return r;
+        }
+        let k = f64::from(-outset / input.area_scale);
+        let ww = w - 2. * k;
+        let hh = h - 2. * k;
+        let size = if ww > 0. && hh > 0. { [ww, hh] } else { [0., 0.] };
+        [r[0] + k, r[1] + k, size[0], size[1]]
+    };
+    let face = expand([x, y, w, h], input.face_outset);
+    let shifted = expand(
+        [x + f64::from(input.offset[0]), y + f64::from(input.offset[1]), w, h],
+        input.shifted_outset,
+    );
+    let empty = |r: [f64; 4]| r[2] <= 0. || r[3] <= 0.;
+    let union = if empty(face) {
+        if empty(shifted) { face } else { shifted }
+    } else if empty(shifted) {
+        face
+    } else {
+        let l = face[0].min(shifted[0]);
+        let t = face[1].min(shifted[1]);
+        [
+            l,
+            t,
+            (face[0] + face[2]).max(shifted[0] + shifted[2]) - l,
+            (face[1] + face[3]).max(shifted[1] + shifted[3]) - t,
+        ]
+    };
+    if !face.iter().chain(&shifted).chain(&union).all(|x| x.is_finite()) {
+        return Err(Error("SDF rectangle transport exhausted"));
+    }
+    Ok(NativeSdfBounds {
+        face_bounds: face,
+        shifted_bounds: shifted,
+        union_bounds: union,
+    })
+}
+
+/// Integer coverage of explicitly clipped finite bounds; 25F80 0x270..0x2e4.
+pub fn native_sdf_scissor(clipped: [f64; 4]) -> Result<[i32; 4]> {
+    let [x, y, w, h] = clipped;
+    if !clipped.iter().all(|x| x.is_finite()) || w < 0. || h < 0. {
+        return Err(Error("expected finite resolved clipped bounds"));
+    }
+    if w == 0. || h == 0. {
+        return Ok([0; 4]);
+    }
+    let l = x.max(-536870911.).floor();
+    let t = y.max(-536870911.).floor();
+    let r = (x + w).min(536870912.).ceil();
+    let b = (y + h).min(536870912.).ceil();
+    if r < l || b < t {
+        return Err(Error("SDF clipped region exceeds supported integer transport"));
+    }
+    Ok([l as i32, t as i32, (r - l) as i32, (b - t) as i32])
 }
 
 /// Host-resolved geometry; no public-to-private state inference.

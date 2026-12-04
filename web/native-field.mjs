@@ -208,6 +208,42 @@ export function nativeSdfSelectShape({radiusBits=null,sourceSize=null,cachedRadi
  return Object.freeze({mode:4,radius});
 }
 
+// Resolved rectangle producer, 25F80 offsets 0x124..0x260.
+// The external clipping call at 0x26c is deliberately not modeled here.
+export function nativeSdfBounds({bounds,offset,areaScale,faceOutset,shiftedOutset}={}){
+ const f=Math.fround,vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(v=>typeof v==="number"&&Number.isFinite(v));
+ if(!vec(bounds,4)||bounds[2]<0||bounds[3]<0||!vec(offset,2)||![...offset,areaScale,faceOutset,shiftedOutset].every(v=>typeof v==="number"&&Number.isFinite(f(v)))||f(areaScale)<=0)
+  throw RangeError("Invalid resolved SDF bounds");
+ const [x,y,w,h]=bounds;
+ if(Math.max(w,h)===Number.MAX_VALUE)throw RangeError("Native infinite-bounds sentinel is outside the finite route");
+ const expand=(a,outset)=>{
+  if(w===0||h===0)return a;
+  const k=f(-f(outset)/f(areaScale)),ww=w-2*k,hh=h-2*k;
+  return [a[0]+k,a[1]+k,...(ww>0&&hh>0?[ww,hh]:[0,0])];
+ };
+ const face=expand([x,y,w,h],faceOutset),shifted=expand([x+f(offset[0]),y+f(offset[1]),w,h],shiftedOutset);
+ const empty=r=>r[2]<=0||r[3]<=0;
+ let union=face.slice();
+ if(empty(face)){if(!empty(shifted))union=shifted.slice();}
+ else if(!empty(shifted)){
+  const left=Math.min(face[0],shifted[0]),top=Math.min(face[1],shifted[1]);
+  union=[left,top,Math.max(face[0]+face[2],shifted[0]+shifted[2])-left,Math.max(face[1]+face[3],shifted[1]+shifted[3])-top];
+ }
+ if(![...face,...shifted,...union].every(Number.isFinite))throw RangeError("SDF rectangle transport exhausted");
+ return Object.freeze({faceBounds:Object.freeze(face),shiftedBounds:Object.freeze(shifted),unionBounds:Object.freeze(union)});
+}
+// Integer coverage conversion after the unresolved external clip call.
+// Native endpoint clamps are asymmetric and unrelated to display density.
+export function nativeSdfScissor(clippedBounds){
+ if(!Array.isArray(clippedBounds)||clippedBounds.length!==4||!clippedBounds.every(x=>typeof x==="number"&&Number.isFinite(x))||clippedBounds[2]<0||clippedBounds[3]<0)
+  throw RangeError("Expected finite resolved clipped bounds");
+ const [x,y,w,h]=clippedBounds;
+ if(w===0||h===0)return Object.freeze([0,0,0,0]);
+ const l=Math.floor(Math.max(x,-536870911)),t=Math.floor(Math.max(y,-536870911)),r=Math.ceil(Math.min(x+w,536870912)),b=Math.ceil(Math.min(y+h,536870912));
+ if(![l,t,r,b].every(Number.isSafeInteger)||r<l||b<t)throw RangeError("SDF clipped region exceeds supported integer transport");
+ return Object.freeze([l||0,t||0,r-l,b-t]);
+}
+
 // Canonical prefix for one already-resolved positive-scale surface.
 export function nativeSdfResolvedPrefix(options){
  if(!options||typeof options.faceEnabled!=="boolean"||!Number.isFinite(options.normalBlend)||options.normalBlend<0||options.normalBlend>1)throw RangeError("Explicit SDF face and normal blend required");
