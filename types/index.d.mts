@@ -216,6 +216,13 @@ export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly 
 export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
 export interface ResolvedCubicCurve {readonly value:number;readonly velocity:number|null;}
 export interface ResolvedCubicAnimation {readonly position:readonly number[]|null;readonly velocity:null;readonly logicalComplete:false;readonly finished:boolean;}
+export type ResolvedCircularKind="in"|"out"|"inOut";
+export interface ResolvedCircularAnimation {readonly position:readonly number[]|null;readonly velocity:readonly number[]|null;readonly logicalComplete:false;readonly finished:boolean;readonly velocitySingular:boolean;}
+export interface ResolvedInterpolatingSpringParameters {readonly mass:number;readonly stiffness:number;readonly damping:number;readonly initialVelocity:number;}
+export interface ResolvedInterpolatingSpring {readonly position:readonly number[]|null;readonly velocity:null;readonly logicalComplete:boolean;readonly finished:boolean;readonly settlingTime:number|null;}
+export function resolvedCircularCurve(kind:ResolvedCircularKind,progress:number):ResolvedCubicCurve;
+export function resolvedCircularAnimation(kind:ResolvedSpringKind,curve:ResolvedCircularKind,duration:number,target:readonly number[],elapsed:number):ResolvedCircularAnimation;
+export function resolvedInterpolatingSpring(kind:ResolvedSpringKind,params:ResolvedInterpolatingSpringParameters,target:readonly number[],elapsed:number,logicalComplete?:boolean):ResolvedInterpolatingSpring;
 export function resolvedCubicCurve(controls:readonly [number,number,number,number],progress:number):ResolvedCubicCurve;
 export function resolvedCubicAnimation(kind:ResolvedSpringKind,controls:readonly [number,number,number,number],duration:number,target:readonly number[],elapsed:number):ResolvedCubicAnimation;
 export function resolvedSpringParameters(duration:number,bounce:number,blendDuration:number,interactive?:boolean):ResolvedSpringParameters;

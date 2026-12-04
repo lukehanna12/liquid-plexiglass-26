@@ -679,15 +679,20 @@
       "dependencies": [
         "time-animation-selection",
         "time-clock",
-        "time-cubic-animation-resolved"
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock"
       ],
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "evidence/qualification/native-cubic-timing/receipt.json",
-        "native/verify-native-cubic-timing.py"
+        "native/verify-native-cubic-timing.py",
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py"
       ],
-      "limitation": "Public cubic UnitCurve/timing evaluation reconstructed and exact across retained finite controls, including integrated timing-to-spring trajectories. Native circular curves, interpolating spring, wrappers and early-finish delegation remain open.",
-      "qualification": "Direct native numerical batches and independent production replay."
+      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open.",
+      "qualification": "Direct native discovery and held-out numerical batches, retained instruction arithmetic and independent production replay."
     },
     {
       "id": "time-transition",
@@ -1725,9 +1730,11 @@
         "tests/native-spring-batch.test.mjs",
         "tests/native_spring_batch.rs",
         "evidence/qualification/native-cubic-timing/receipt.json",
-        "native/verify-native-cubic-timing.py"
+        "native/verify-native-cubic-timing.py",
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py"
       ],
-      "limitation": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved.",
+      "limitation": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence.",
       "qualification": "810 native contexts with independently sampled old position, 5712 bit-exact outputs in Python, Rust and JS."
     },
     {
@@ -1811,6 +1818,89 @@
       ],
       "limitation": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open.",
       "qualification": "13,870 direct native animation samples in both scalar lanes plus 675 reused native timing-to-fluid contexts with 4,758 exact subsequent samples and independently calculated prior position."
+    },
+    {
+      "id": "time-circular-value-resolved",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs",
+        "evidence/qualification/native-cubic-timing/receipt.json"
+      ],
+      "limitation": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded.",
+      "qualification": "Retained 25F80 SwiftUICore UnitCurve value and velocity instruction ranges with pinned arithmetic words; 6201 direct native curve samples exactly replayed in Python, Rust and JavaScript."
+    },
+    {
+      "id": "time-circular-animation-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-circular-value-resolved",
+        "time-spring-cross-family-handoff"
+      ],
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "limitation": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved.",
+      "qualification": "363 native direct duration/target/time samples in three vector domains, including 40 singular animation velocity samples, exact finite native position and velocity replay."
+    },
+    {
+      "id": "time-interpolating-factor-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "limitation": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance.",
+      "qualification": "768 native contexts, 15360 observations, 8556 nonterminal samples. Retained initial and held-out native samples, independent Python/Rust/JS."
+    },
+    {
+      "id": "time-interpolating-settling-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-interpolating-factor-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "limitation": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven.",
+      "qualification": "1536 target-magnitude repeated native terminal boundary observations, 384 parameter contexts; exact sampled completion decisions across 15360 trajectory samples, bounded end-time replay."
+    },
+    {
+      "id": "time-interpolating-logical-clock",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "limitation": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded.",
+      "qualification": "4608 direct before/at/after threshold checks and all 15360 sampled sticky flags; independent Python, Rust and JS replay."
     }
   ],
   "closureEvents": [
@@ -1873,6 +1963,18 @@
       "check": "native/verify-native-cubic-timing.py",
       "proofScope": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof.",
       "independentVerification": "Native ARM instruction sequence for cubic output (0x22d41876c through 0x22d41877c; same sequence in BezierAnimation.animate); 25,832 exact UnitCurve values and 13,870 native animation samples independently replayed."
+    },
+    {
+      "id": "time-circular-value-resolved-25f80-batch",
+      "operation": "time-circular-value-resolved",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+      "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+      "check": "native/verify-native-circular-analytic.py",
+      "proofScope": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded.",
+      "independentVerification": "Retained 25F80 SwiftUICore UnitCurve value and velocity instruction ranges with pinned arithmetic words; 6201 direct native curve samples exactly replayed in Python, Rust and JavaScript."
     }
   ],
   "sourceCoverage": [
@@ -1989,7 +2091,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "03fee80c464e1e767bc696fd7fb0d4aa185673d5",
+      "gitBlob": "199990054a630ac92810d60173a0f5abf05ccb8d",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -1998,11 +2100,16 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-circular-animation-resolved",
+        "time-circular-value-resolved",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-logical-clock",
+        "time-interpolating-settling-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -2093,7 +2200,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "b0f16e7b66aa157062f4d9a5d6aa67bb2586e7fa",
+      "gitBlob": "fe184be3e2f97b18103c9b66a3d67dd708838358",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2490,7 +2597,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "b75b98316b1b84db386ddc69b3eff22cbe3df923",
+      "gitBlob": "601ea5b30c8e0872fb3760540c85cfdc9bfcf2ff",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2616,7 +2723,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "137e4b0dcd82710d963ac8c754ee9d7de23acb6c",
+      "gitBlob": "086574def10a17d595bd7557604553b688c68b82",
       "classification": "host",
       "operations": [
         "env-public",
@@ -2998,7 +3105,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "60f2b14433153aab4ef675e588d2074078851fdf",
+      "gitBlob": "9651f7ebc44f8203f2d86d7ea818380d6c0f8c71",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3103,7 +3210,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "9df3651298fdba625c467569a496dc375db1a2e6",
+      "gitBlob": "4dbd38b196e64cdec296758b36cdc3b6388e5820",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3112,11 +3219,16 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-circular-animation-resolved",
+        "time-circular-value-resolved",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-logical-clock",
+        "time-interpolating-settling-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -3457,7 +3569,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "3c1232d8ced6f183066060fd40f6ed269c35a100",
+      "gitBlob": "1a86cffd794537a99a9eb6b3cbf6c94032180e7c",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4375,7 +4487,7 @@
       ]
     },
     {
-      "annotationSHA256": "95f1997eeaa3280935cfadac786fa5a49e82ec401cca0ffbe40321527a7d7e2a",
+      "annotationSHA256": "edf36f94ded1ba355120441d0cf8c1355deb566db32aef9508ed04aafc6111ae",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5117,7 +5229,7 @@
       ]
     },
     {
-      "annotationSHA256": "252e5a79919e805c82d73527c611721ddb5cee7be4d1d17721bf73e29043a841",
+      "annotationSHA256": "5af91272558f102d8eb16d7f9c4570a8dcf2ac68f342f95affe9690d9a3ce840",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5764,7 +5876,7 @@
       ]
     },
     {
-      "annotationSHA256": "599a8377c1e50967e8b910fdedc764c72430e0cac399b23ee1763911b661533b",
+      "annotationSHA256": "51fd36f6cbda9d1686911362dea9db564dd3c23db897f2f76e4f7598383e3954",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5818,7 +5930,7 @@
       ]
     },
     {
-      "annotationSHA256": "3ac548ad61c2238b8710818bd56acdb72d8a6130727cfe7a6d0a420983382059",
+      "annotationSHA256": "061040bef574b7ccffef682a94888ccb23caae693cd40190ec0d16584d439fd0",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -5982,7 +6094,7 @@
       ]
     },
     {
-      "annotationSHA256": "5b8001cab4c5e2911ad6860ba6de0848bb5f8bfc4e8c6a237dc60cf2dab2450f",
+      "annotationSHA256": "693f2f10ec3334abb356b733f5b13101651d28e218f8f1675630d360f0e585c4",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6044,7 +6156,7 @@
       ]
     },
     {
-      "annotationSHA256": "01fe9b2dfd123213c3abe14b08b49609b76018788d6c90823e5a9369c526b19f",
+      "annotationSHA256": "2c836f5db6b059eb2c487f7f845dc8d774e8a32fe35535d88692fdddc67420e0",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6202,7 +6314,7 @@
       ]
     },
     {
-      "annotationSHA256": "ca4b3d5941ff00774dbc12faf75e38dec679f2fb9a0e1dff7c20b797eac2a854",
+      "annotationSHA256": "16d753348c7cae9754c02d847a7a321e59d3a5e819281371cbeefa9a11ff1edd",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6295,7 +6407,7 @@
       ]
     },
     {
-      "annotationSHA256": "94246329e04850ed701c85490a84c8e8bc3cd604aa4aadf4c341ed6f66f7db7c",
+      "annotationSHA256": "41730d029c1436ccf5a537539e0921129a1cb16b184e8db8e44710214e0d7368",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6378,7 +6490,7 @@
       ]
     },
     {
-      "annotationSHA256": "863dd790368aecbe3f4c1a1964cfebec2c996e12ab84f11a8d4fadff4d7a4456",
+      "annotationSHA256": "e5abd526a0ca76448b71ecf6630d85c6bf1f2391aa8dbaebcc87ed5ab54698fa",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6453,7 +6565,7 @@
       ]
     },
     {
-      "annotationSHA256": "97bc47e51b451bf1367c4b586be7551ce22afc88b634a582c10ac704307a8274",
+      "annotationSHA256": "74b784b970404140a2caae206a5438c3be6a06dd8739e39c37bb3533fcc551d8",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6462,7 +6574,7 @@
       ]
     },
     {
-      "annotationSHA256": "1aabbf752b392e2e744faec3278e2d38f24afe1374dc0a4c1fe1c6ae896e83b5",
+      "annotationSHA256": "811e92f1ccfebd7812cfa00bfa5bc0058cb35648f4166afbb528ac29c89d9e39",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6483,7 +6595,7 @@
       ]
     },
     {
-      "annotationSHA256": "207d1683c26494b23e4a0959525cc2f19eb509de00186b256679a7fb785b201f",
+      "annotationSHA256": "a96c63a2a675355b3ba3464b276be3446e89127143b10f80cbb48bf7e6f15c0a",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9132,7 +9244,7 @@
       ]
     },
     {
-      "annotationSHA256": "fe2ff3a19cf1320c787792fc5cc24f874e4a2191d76b2135912beb3fda96232e",
+      "annotationSHA256": "a20babd34d439db6dee3d7ec4201cae60939d145019b9dff71f0b65d940bfc52",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9430,7 +9542,7 @@
       ]
     },
     {
-      "annotationSHA256": "e2bc6ae991d489deba3ea42d7f3c0cf7e1f9fa2a68ffb08d718a0e2574713dfb",
+      "annotationSHA256": "5b6cdbe759757eb54db80f61e1ef2bcb33359560be5c287a8e37b79040d3b6fc",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9701,7 +9813,7 @@
       ]
     },
     {
-      "annotationSHA256": "faf82474bf5cc8596de6a99ec88c1bedbcd26d30bea22ce3c9e0ea97529bbcd5",
+      "annotationSHA256": "09732287a55d1687b1ca6dbe4a55064735dfe8dad7ede2d2ca210f588fbd78a5",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9711,11 +9823,16 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-circular-animation-resolved",
+        "time-circular-value-resolved",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-logical-clock",
+        "time-interpolating-settling-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -9729,7 +9846,7 @@
       ]
     },
     {
-      "annotationSHA256": "b96272298608289ae8fd09a09369cff54028cd277fa283e9e33e5556091ee3fd",
+      "annotationSHA256": "2782dba7e1dc3abca92f01f007c695f591ef195be8c26c809adf3a69cabb7b39",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9739,11 +9856,16 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-circular-animation-resolved",
+        "time-circular-value-resolved",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-logical-clock",
+        "time-interpolating-settling-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -9946,7 +10068,7 @@
       ]
     },
     {
-      "annotationSHA256": "781212853d17c09fb3ea87124ba67ee0ee226fbc50548da1191ee328ebe5473c",
+      "annotationSHA256": "6ca17cda2d3cf3ea6c2ec883cc22d8696df04b0a5f12ad41624cd055dc9cdebc",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -9967,7 +10089,7 @@
       ]
     },
     {
-      "annotationSHA256": "2fc76e5f487d3759bafd8672ff9bf2913bca750ef2d439dfa6dd475848ca3165",
+      "annotationSHA256": "1faa27ab09b148b7d6eed292dd5c04638a10b69a1f7aaaba93c8713b280c2af0",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10030,7 +10152,7 @@
       ]
     },
     {
-      "annotationSHA256": "22d75eb5ed3ad8618b1b82a99e2919687253d530f57216763582722093cce747",
+      "annotationSHA256": "1ce9d4f01a5092d6689b09ca4dd57b6cf2211bef453a74f81527c6416a39d866",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10072,7 +10194,7 @@
       ]
     },
     {
-      "annotationSHA256": "6b351a14a9cc44efa25ef68ffa076d45124d2ab4e6d2acd5255f597efbc6b6ab",
+      "annotationSHA256": "3e775921251d6a6b26928991380485de8ee3893a5115b08447223532f788940d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10114,7 +10236,7 @@
       ]
     },
     {
-      "annotationSHA256": "90e97ddf7820cd02f82a09c40b156eba1490c4c7c150b82c73e3e4577a4c030a",
+      "annotationSHA256": "6363f9290f4171bbb1472c166a09401f1a41cb5d27e40276b702d2ddd97355b4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10156,7 +10278,7 @@
       ]
     },
     {
-      "annotationSHA256": "7efde2ff366087477b0de3ca7a030c1832f60fba459845b0552389405ad22d64",
+      "annotationSHA256": "c56ef2055cdeaa02aa8c7a088b9d0d44468b9874d9207f7d8e28746be82ee3d5",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10198,7 +10320,7 @@
       ]
     },
     {
-      "annotationSHA256": "1ee98a26f2d849170c25b218fcd31a42adb287f973a8859d724663d33107978d",
+      "annotationSHA256": "37c984fe6d66b03bda3e72336e83a490963673d5a5f0b6df8dc8017ebed772eb",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11253,6 +11375,50 @@
       "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
       "check": "native/verify-native-cubic-timing.py",
       "remaining": "Public cubic UnitCurve/timing evaluation reconstructed and exact across retained finite controls, including integrated timing-to-spring trajectories. Native circular curves, interpolating spring, wrappers and early-finish delegation remain open."
+    },
+    {
+      "id": "time-circular-animation-resolved-25f80-batch",
+      "operation": "time-circular-animation-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+      "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+      "check": "native/verify-native-circular-analytic.py",
+      "remaining": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved."
+    },
+    {
+      "id": "time-interpolating-factor-resolved-25f80-batch",
+      "operation": "time-interpolating-factor-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+      "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+      "check": "native/verify-native-circular-analytic.py",
+      "remaining": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance."
+    },
+    {
+      "id": "time-interpolating-settling-resolved-25f80-batch",
+      "operation": "time-interpolating-settling-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+      "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+      "check": "native/verify-native-circular-analytic.py",
+      "remaining": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven."
+    },
+    {
+      "id": "time-interpolating-logical-clock-25f80-batch",
+      "operation": "time-interpolating-logical-clock",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json",
+      "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+      "check": "native/verify-native-circular-analytic.py",
+      "remaining": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded."
     }
   ],
   "inventoryAdmissions": [
@@ -11321,6 +11487,36 @@
       "status": "open",
       "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-cubic-timing/receipt.json"
+    },
+    {
+      "operation": "time-circular-value-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
+    },
+    {
+      "operation": "time-circular-animation-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
+    },
+    {
+      "operation": "time-interpolating-factor-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
+    },
+    {
+      "operation": "time-interpolating-settling-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
+    },
+    {
+      "operation": "time-interpolating-logical-clock",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
     }
   ]
 }

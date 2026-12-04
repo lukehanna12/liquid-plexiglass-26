@@ -87,6 +87,71 @@ export function resolvedCubicAnimation(kind,controls,duration,target,elapsed){
  if(!position.every(Number.isFinite))throw RangeError("Nonfinite resolved cubic animation");
  return Object.freeze({position:Object.freeze(position),velocity:null,logicalComplete:false,finished:false});
 }
+// Circular UnitCurve paths use square roots without cubic quantization.
+// Native singular derivatives are retained in evidence and exposed as null.
+function circularValue(kind,x){
+ if(kind==="in"){const r=Math.sqrt(1-x*x);return [1-r,Math.abs(x/r)];}
+ if(kind==="out"){const d=x-1;return [Math.sqrt(1-d*d),Math.abs(d/Math.sqrt(-(x-2)*x))];}
+ if(kind==="inOut"){
+  if(x<.5)return [(1-Math.sqrt(1-x*(4*x)))*.5,Math.abs((x+x)/Math.sqrt(1+x*(-4*x)))];
+  return [(Math.sqrt(x*(8-4*x)-3)+1)*.5,Math.abs((x+x-2)/Math.sqrt(x*(-4*x+8)-3))];
+ }
+ throw RangeError("Invalid resolved circular curve kind");
+}
+export function resolvedCircularCurve(kind,progress){
+ if(!Number.isFinite(progress)||progress<0||progress>1)throw RangeError("Invalid circular progress");
+ const [value,v]=circularValue(kind,progress);
+ return Object.freeze({value,velocity:Number.isFinite(v)?v:null});
+}
+export function resolvedCircularAnimation(kind,curve,duration,target,elapsed){
+ const n=vectorWidth(kind),q=springRound(kind);
+ if(!n||!finiteVector(target,n)||!target.every(x=>Number.isFinite(q(x))&&q(x)===x)||!Number.isFinite(duration)||duration<0||!Number.isFinite(elapsed))throw RangeError("Invalid circular animation");
+ const [factor,slope]=circularValue(curve,duration===0||elapsed<=0?0:elapsed>=duration?1:elapsed/duration);
+ if(duration===0||elapsed>duration)return Object.freeze({position:null,velocity:null,logicalComplete:false,finished:true,velocitySingular:false});
+ const position=target.map(x=>q(x*q(factor)));
+ // The specialized scalar divides by duration; generic vectors scale
+ // by its reciprocal and then by the curve derivative.
+ const velocity=Number.isFinite(slope)?target.map(x=>q((kind==="scalar64"?x/duration:q(x*q(1/duration)))*q(slope))):null;
+ if(!position.every(Number.isFinite)||velocity?.some(x=>!Number.isFinite(x)))throw RangeError("Circular animation overflow");
+ return Object.freeze({position:Object.freeze(position),velocity:velocity===null?null:Object.freeze(velocity),logicalComplete:false,finished:false,velocitySingular:velocity===null});
+}
+// Resolved analytic interpolating spring, not the fixed-tick FluidSpring.
+// Native constructor stores damping; its evaluator clamps the damping ratio.
+// Finite domain and bounded terminal search prevent unbounded work.
+function interpolatingCoefficients(params){
+ const {mass,stiffness,damping,initialVelocity:iv}=params??{};
+ if(![mass,stiffness,damping,iv].every(Number.isFinite)||mass<.125||mass>4||stiffness<1||stiffness>500||damping<0||Math.abs(iv)>6)throw RangeError("Invalid resolved interpolating spring parameters");
+ const w=Math.sqrt(stiffness/mass),z=Math.min(damping/(2*Math.sqrt(mass*stiffness)),1),a=z*w;
+ let end=Infinity,b=0;
+ if(z<1){
+  b=w*Math.sqrt(1-z*z);
+  if(z>0)end=Math.log((1+Math.abs((a-iv)/b))/.001)/a;
+ }else{
+  const residual=t=>Math.abs(Math.exp(-w*t)*(1+(w-iv)*t));
+  let start=iv>w?1/w+1/(iv-w):0;
+  if(residual(start)<=.001)start=0;
+  end=0;
+  for(let i=0;end<start||residual(end)>.001;i++){
+   if(i>=10000)throw RangeError("Unresolved critical settling search");
+   end+=.1;
+  }
+ }
+ if(z!==0&&!Number.isFinite(end))throw RangeError("Nonfinite interpolating settling time");
+ return {w,z,a,b,end,iv,logical:2*Math.PI/Math.sqrt(stiffness)};
+}
+export function resolvedInterpolatingSpring(kind,params,target,elapsed,logicalComplete=false){
+ const n=vectorWidth(kind),q=springRound(kind);
+ if(!n||!finiteVector(target,n)||!target.every(x=>Number.isFinite(q(x))&&q(x)===x)||!Number.isFinite(elapsed)||elapsed<0||elapsed>1e6||typeof logicalComplete!=="boolean")throw RangeError("Invalid interpolating spring sample");
+ const {w,z,a,b,end,iv,logical}=interpolatingCoefficients(params);
+ // The recovered underdamped log boundary has observed one-ULP native
+ // residuals; do not silently decide inside this conservative guard.
+ if(z>0&&z<1&&Math.abs(elapsed-end)<=16*Number.EPSILON*Math.max(1,Math.abs(end)))throw RangeError("Unqualified interpolating settling boundary");
+ const finished=elapsed>=end;
+ const factor=z<1?1-Math.exp(-a*elapsed)*(Math.cos(b*elapsed)+(a-iv)/b*Math.sin(b*elapsed)):1-Math.exp(-w*elapsed)*(1+(w-iv)*elapsed);
+ const position=finished?null:target.map(x=>q(x*q(factor)));
+ if(position?.some(x=>!Number.isFinite(x)))throw RangeError("Interpolating spring overflow");
+ return Object.freeze({position:position===null?null:Object.freeze(position),velocity:null,logicalComplete:logicalComplete||(!finished&&elapsed>=logical),finished,settlingTime:Number.isFinite(end)?end:null});
+}
 const freezeSpring=s=>Object.freeze({...s,position:Object.freeze(s.position),velocity:Object.freeze(s.velocity),acceleration:Object.freeze(s.acceleration)});
 export function resolvedSpringZero(kind){
  const n=vectorWidth(kind);if(!n)throw RangeError("Unsupported resolved spring vector");

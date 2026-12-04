@@ -324,6 +324,226 @@ pub fn resolved_cubic_animation<const N: usize>(
     })
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedCircularKind {
+    In,
+    Out,
+    InOut,
+}
+fn circular_value(kind: ResolvedCircularKind, x: f64) -> (f64, f64) {
+    match kind {
+        ResolvedCircularKind::In => {
+            let r = (1. - x * x).sqrt();
+            (1. - r, (x / r).abs())
+        }
+        ResolvedCircularKind::Out => {
+            let d = x - 1.;
+            ((1. - d * d).sqrt(), (d / (-(x - 2.) * x).sqrt()).abs())
+        }
+        ResolvedCircularKind::InOut => {
+            if x < 0.5 {
+                (
+                    (1. - (1. - x * (4. * x)).sqrt()) * 0.5,
+                    ((x + x) / (1. + x * (-4. * x)).sqrt()).abs(),
+                )
+            } else {
+                (
+                    ((x * (8. - 4. * x) - 3.).sqrt() + 1.) * 0.5,
+                    ((x + x - 2.) / (x * (-4. * x + 8.) - 3.).sqrt()).abs(),
+                )
+            }
+        }
+    }
+}
+pub fn resolved_circular_curve(
+    kind: ResolvedCircularKind,
+    progress: f64,
+) -> Result<ResolvedCubicCurve> {
+    if !progress.is_finite() || !(0. ..=1.).contains(&progress) {
+        return Err(Error("invalid circular progress"));
+    }
+    let (value, v) = circular_value(kind, progress);
+    Ok(ResolvedCubicCurve {
+        value,
+        velocity: v.is_finite().then_some(v),
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCircularAnimation<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+    pub velocity_singular: bool,
+}
+pub fn resolved_circular_animation<const N: usize>(
+    kind: ResolvedSpringKind,
+    curve: ResolvedCircularKind,
+    duration: f64,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedCircularAnimation<N>> {
+    if N != kind.width()
+        || !duration.is_finite()
+        || duration < 0.
+        || !elapsed.is_finite()
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid circular animation"));
+    }
+    if duration == 0. || elapsed > duration {
+        return Ok(ResolvedCircularAnimation {
+            position: None,
+            velocity: None,
+            logical_complete: false,
+            finished: true,
+            velocity_singular: false,
+        });
+    }
+    let (factor, slope) = circular_value(
+        curve,
+        if elapsed <= 0. {
+            0.
+        } else if elapsed >= duration {
+            1.
+        } else {
+            elapsed / duration
+        },
+    );
+    let position = target.map(|x| kind.round(x * kind.round(factor)));
+    let velocity = if slope.is_finite() {
+        Some(target.map(|x| {
+            kind.round(
+                (if kind == ResolvedSpringKind::Scalar64 {
+                    x / duration
+                } else {
+                    kind.round(x * kind.round(1. / duration))
+                }) * kind.round(slope),
+            )
+        }))
+    } else {
+        None
+    };
+    if !position.into_iter().all(f64::is_finite)
+        || velocity.is_some_and(|v| !v.into_iter().all(f64::is_finite))
+    {
+        return Err(Error("circular animation overflow"));
+    }
+    Ok(ResolvedCircularAnimation {
+        position: Some(position),
+        velocity,
+        logical_complete: false,
+        finished: false,
+        velocity_singular: velocity.is_none(),
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedInterpolatingSpringParameters {
+    pub mass: f64,
+    pub stiffness: f64,
+    pub damping: f64,
+    pub initial_velocity: f64,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedInterpolatingSpring<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+    pub settling_time: Option<f64>,
+}
+/// Bounded finite resolved native analytic spring; not the FluidSpring
+/// recurrence. Transcendental boundary residuals are explicitly guarded.
+pub fn resolved_interpolating_spring<const N: usize>(
+    kind: ResolvedSpringKind,
+    params: ResolvedInterpolatingSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedInterpolatingSpring<N>> {
+    let ResolvedInterpolatingSpringParameters {
+        mass,
+        stiffness,
+        damping,
+        initial_velocity: iv,
+    } = params;
+    if N != kind.width()
+        || ![mass, stiffness, damping, iv, elapsed]
+            .into_iter()
+            .all(f64::is_finite)
+        || !(0.125..=4.).contains(&mass)
+        || !(1. ..=500.).contains(&stiffness)
+        || damping < 0.
+        || iv.abs() > 6.
+        || !(0. ..=1e6).contains(&elapsed)
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid interpolating spring sample"));
+    }
+    let w = (stiffness / mass).sqrt();
+    let z = (damping / (2. * (mass * stiffness).sqrt())).min(1.);
+    let a = z * w;
+    let (b, end) = if z < 1. {
+        let b = w * (1. - z * z).sqrt();
+        (
+            b,
+            if z == 0. {
+                f64::INFINITY
+            } else {
+                ((1. + ((a - iv) / b).abs()) / 0.001).ln() / a
+            },
+        )
+    } else {
+        let residual = |t: f64| ((-w * t).exp() * (1. + (w - iv) * t)).abs();
+        let mut start = if iv > w { 1. / w + 1. / (iv - w) } else { 0. };
+        if residual(start) <= 0.001 {
+            start = 0.;
+        }
+        let mut end = 0.;
+        let mut i = 0;
+        while end < start || residual(end) > 0.001 {
+            if i >= 10000 {
+                return Err(Error("unresolved critical settling search"));
+            }
+            end += 0.1;
+            i += 1;
+        }
+        (0., end)
+    };
+    if z != 0. && !end.is_finite() {
+        return Err(Error("nonfinite interpolating settling time"));
+    }
+    if z > 0. && z < 1. && (elapsed - end).abs() <= 16. * f64::EPSILON * end.abs().max(1.) {
+        return Err(Error("unqualified interpolating settling boundary"));
+    }
+    let finished = elapsed >= end;
+    let factor = if z < 1. {
+        1. - (-a * elapsed).exp() * ((b * elapsed).cos() + (a - iv) / b * (b * elapsed).sin())
+    } else {
+        1. - (-w * elapsed).exp() * (1. + (w - iv) * elapsed)
+    };
+    let position = if finished {
+        None
+    } else {
+        Some(target.map(|x| kind.round(x * kind.round(factor))))
+    };
+    if position.is_some_and(|p| !p.into_iter().all(f64::is_finite)) {
+        return Err(Error("interpolating spring overflow"));
+    }
+    Ok(ResolvedInterpolatingSpring {
+        position,
+        velocity: None,
+        logical_complete: logical_complete
+            || (!finished && elapsed >= 2. * std::f64::consts::PI / stiffness.sqrt()),
+        finished,
+        settling_time: end.is_finite().then_some(end),
+    })
+}
+
 /// Native public duration/bounce constructor (interactive uses extra bounce).
 /// Rejects the native infinite-damping sentinel outside the finite solver.
 pub fn resolved_spring_parameters(

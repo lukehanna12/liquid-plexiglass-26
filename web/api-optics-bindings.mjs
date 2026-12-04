@@ -6,4 +6,4 @@ export {nativeRegularCapsuleLatticeBinding} from "./api-core.mjs";
 export {nativeLumaNotification} from "./api-core.mjs";
 export {nativeRegularCapsuleNotificationBinding} from "./api-core.mjs";
 export {nativeRegularCapsuleResolvedBinding} from "./api-core.mjs";
-export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackdropFace,nativeRegularBackdropFeedback,resolvedSpringZero,resolvedSpringAdvance,resolvedSpringRetarget,resolvedSpringFromSample,resolvedSpringParameters,resolvedCubicCurve,resolvedCubicAnimation} from "./backdrop-feedback.mjs";
+export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackdropFace,nativeRegularBackdropFeedback,resolvedSpringZero,resolvedSpringAdvance,resolvedSpringRetarget,resolvedSpringFromSample,resolvedSpringParameters,resolvedCubicCurve,resolvedCubicAnimation,resolvedCircularCurve,resolvedCircularAnimation,resolvedInterpolatingSpring} from "./backdrop-feedback.mjs";
