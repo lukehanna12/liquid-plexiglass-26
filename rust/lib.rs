@@ -195,6 +195,70 @@ fn selected_radius_interpolation(x: f64, lo: f64, hi: f64, ylo: f64, yhi: f64) -
     ylo + (yhi - ylo) * u.clamp(0., 1.)
 }
 
+/// Finite operands for the retained DesignLibrary radius-interpolator fragment.
+/// flags are bytes +0x20, +0x30 and +0x40, in that order. Tail is span/value.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeRadiusInterpolationInput {
+    pub coordinate: f64,
+    pub domain: Vec2,
+    pub values: Vec2,
+    pub flags: [u8; 3],
+    pub tail: Option<Vec2>,
+}
+
+/// Reproduce the retained linear/reversed and bounded smooth-tail paths.
+/// Branches outside the 316-byte fragment are rejected, not extrapolated.
+pub fn native_resolved_radius_interpolation(q: NativeRadiusInterpolationInput) -> Result<f64> {
+    let [lo, hi] = q.domain;
+    let [ylo, yhi] = q.values;
+    let [direction, clamp30, clamp40] = q.flags;
+    if !q.coordinate.is_finite() || !finite(&q.domain) || !finite(&q.values) || lo > hi {
+        return Err(Error("invalid resolved radius interpolation operands"));
+    }
+    let norm = |x: f64, a: f64, b: f64, tail: bool| -> Result<f64> {
+        let d = b - a;
+        let length = (d * d).sqrt();
+        if !length.is_finite() {
+            return Err(Error("radius interpolation norm exhausted"));
+        }
+        if length <= 2f64.powi(-26) {
+            if tail {
+                return Err(Error("unretained degenerate radius tail branch"));
+            }
+            return Ok(0.);
+        }
+        let delta = x - a;
+        let magnitude = (delta * delta).sqrt();
+        let u = if x < a { -magnitude } else { magnitude } / length;
+        if !u.is_finite() {
+            return Err(Error("radius interpolation coordinate exhausted"));
+        }
+        Ok(u)
+    };
+    let clamp = |u: f64| u.clamp(0., 1.);
+    let mix = |a: f64, b: f64, t: f64| -> Result<f64> {
+        let value = a + (b - a) * t;
+        if !value.is_finite() {
+            return Err(Error("radius interpolation value exhausted"));
+        }
+        Ok(value)
+    };
+    let u = norm(q.coordinate, lo, hi, false)?;
+    if clamp40 == 1 || clamp30 == 1 || u <= 1. {
+        return mix(ylo, yhi, clamp(if direction & 1 != 0 { 1. - u } else { u }));
+    }
+    let [span, last] = q.tail.ok_or(Error("unretained radius tail branch"))?;
+    if !span.is_finite() || !last.is_finite() || direction & 1 != 0 {
+        return Err(Error("unretained radius tail branch"));
+    }
+    let end = hi + span;
+    if !end.is_finite() || end < hi || last < yhi {
+        return Err(Error("unretained radius tail ordering branch"));
+    }
+    let t = clamp(norm(q.coordinate, hi, end, true)?);
+    mix(yhi, last, (t * t) * (3. - (t + t)))
+}
+
 pub fn native_public_blur_radius(regular: bool, size: Vec2) -> Result<f64> {
     if !finite(&size) || size.iter().any(|x| *x < 0.) {
         return Err(Error("invalid public dimensions"));
@@ -1006,6 +1070,7 @@ pub mod optics {
     pub mod blur {
         pub use crate::blur_lod;
         pub use crate::native_public_blur_radius;
+        pub use crate::{native_resolved_radius_interpolation, NativeRadiusInterpolationInput};
         pub use crate::observed_blur_word;
         pub use crate::public::native_blur_caller;
         pub use crate::public::native_blur_caller_with_gate;

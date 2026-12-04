@@ -14,6 +14,34 @@ function selectedRadiusInterpolation(x,lo,hi,ylo,yhi){
  const weight=Math.min(1,Math.max(0,u));
  return ylo+(yhi-ylo)*weight;
 }
+// Additional finite paths in the same 316-byte retained fragment.
+// The actual private state is caller-owned. Never take an unretained branch.
+export function nativeResolvedRadiusInterpolation({coordinate,domain,values,flags,tail=null}={}){
+ const pair=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite);
+ if(!Number.isFinite(coordinate)||!pair(domain)||!pair(values)||domain[0]>domain[1]||!Array.isArray(flags)||flags.length!==3||!flags.every(x=>Number.isInteger(x)&&x>=0&&x<=255))
+  throw RangeError("Invalid resolved radius interpolation operands");
+ const [lo,hi]=domain,[ylo,yhi]=values,[direction,clamp30,clamp40]=flags;
+ const norm=(x,a,b,tailRoute=false)=>{
+  const d=b-a,length=Math.sqrt(d*d);
+  if(!Number.isFinite(length))throw RangeError("Radius interpolation norm exhausted");
+  if(length<=2**-26){
+   if(tailRoute)throw RangeError("Unretained degenerate radius tail branch");
+   return 0;
+  }
+  const delta=x-a,magnitude=Math.sqrt(delta*delta),u=(x<a?-magnitude:magnitude)/length;
+  if(!Number.isFinite(u))throw RangeError("Radius interpolation coordinate exhausted");
+  return u;
+ };
+ const clamp=u=>u>=0?(u>1?1:u):0;
+ const mix=(a,b,t)=>{const value=a+(b-a)*t;if(!Number.isFinite(value))throw RangeError("Radius interpolation value exhausted");return value;};
+ const u=norm(coordinate,lo,hi);
+ if(clamp40===1||clamp30===1||u<=1)return mix(ylo,yhi,clamp(direction&1?1-u:u));
+ if(!pair(tail)||direction&1)throw RangeError("Unretained radius tail branch");
+ const end=hi+tail[0],last=tail[1];
+ if(!Number.isFinite(end)||end<hi||last<yhi)throw RangeError("Unretained radius tail ordering branch");
+ const t=clamp(norm(coordinate,hi,end,true));
+ return mix(yhi,last,(t*t)*(3-(t+t)));
+}
 export function nativePublicBlurRadius(style,width,height){
  if(!["regular","clear"].includes(style)||![width,height].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid public dimensions/material");
  const m=Math.min(width,height),hi=style==="regular"?160:120;

@@ -1,4 +1,4 @@
-export {nativePublicBlurRadius} from "./public-scalars.mjs";
+export {nativePublicBlurRadius,nativeResolvedRadiusInterpolation} from "./public-scalars.mjs";
 export {nativeReadbackTransformScale} from "./public-scalars.mjs";
 export {nativeResolvedBlur} from "./public-scalars.mjs";
 export {observedBlurWord} from "./public-scalars.mjs";

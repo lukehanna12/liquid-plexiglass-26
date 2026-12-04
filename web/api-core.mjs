@@ -21,7 +21,7 @@ export {airCoverage,continuousAirLOD} from "./air-optics.mjs";
 export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
-export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur} from "./public-scalars.mjs";
+export {nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur,nativeResolvedRadiusInterpolation} from "./public-scalars.mjs";
 import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint} from "./native-tint.mjs";
 export {nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";

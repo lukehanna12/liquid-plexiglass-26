@@ -234,6 +234,8 @@ export function nativeHalfDownsample(src:ArrayLike<number>,w:number,h:number):{w
 export interface PublicFilterScalars {readonly minDimension:number;readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly backdropScale:number;readonly radius:number;readonly selectedSurfaceScale:number;readonly transformScale:number;readonly blurWord:number;readonly scope:string}
 export interface MipSelection {readonly available:number;readonly maximum:number;readonly level:number;readonly logLevel:number;readonly alignment:number;readonly product:number;readonly otherProduct:number;readonly surfaceFlags:number}
 export interface BlurCallerResult extends MipSelection {readonly globalMipGate:number;readonly factor:number;readonly radiusOperand:number;readonly otherOperand:number;readonly captureScale:number;readonly selectedSurfaceScale:number;readonly transformScale:number;readonly blurWord:number}
+export interface NativeRadiusInterpolationInput {coordinate:number;domain:Vec2;values:Vec2;flags:readonly [number,number,number];tail?:Vec2|null}
+export function nativeResolvedRadiusInterpolation(input:NativeRadiusInterpolationInput):number;
 export function nativePublicBlurRadius(style:OpticalStyle,width:number,height:number):number;
 export function nativeReadbackTransformScale(affine:Vec4):number;
 export function nativeResolvedBlur(radius:number,context:ResolvedBlurContext):ResolvedBlurResult;

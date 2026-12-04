@@ -15,7 +15,7 @@ try{
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding,sdfRows})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms,decodeNativeSdfPrefix,nativeSdfAirPoint}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms,decodeNativeSdfPrefix,nativeSdfAirPoint,nativeSdfPrepare}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -119,6 +119,25 @@ try{
     const d=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
     compare(c.rgba,d.rgba);bgraFrames++;
    }
+   let preparedFrames=0,maxPreparedFrame=0;
+   {
+    const q=resolvedInputs[0],t=Uint8Array.from(resolvedTemplate);
+    const src=AirMipSource.fromHalfWords([{width:64,height:64,words:Array.from({length:4096},(_,i)=>[0x3400+(i%8),0x3800,0x3a00,0x3c00]).flat()}]);
+    const target=glassEffect({rect:[0,0,32,24],glass:Glass.regular,shape:"capsule"});
+    const base={layerFlagsHigh:0,layerFlagsByte:0,shapeFlagsWord:1,descriptorBounds:[0,0,32,24],offset:[0,1],faceOutset:0,shiftedOutset:1,clipAccepted:true,clippedBounds:[0,0,40,32],surfacePresent:true,radiusBits:0x40000000,normalBlend:0};
+    for(const geometry of [nativeSdfPrepare(base),nativeSdfPrepare({...base,layerFlagsByte:2,cachedRadii:[2,3,4,5],transform:[1.25,.25,-.125,.75]})]){
+     for(const passIndex of [0,1]){
+      const options={sourceRect:[0,0,64,48],capturedSdf:{center:[16,12],unitsPerPoint:1,ySign:1,fwidth:1},preparedSdf:{geometry,passIndex}};
+      const view={width:3,height:4,origin:[29,10],samples:1};
+      const a=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"cpu"});
+      const b=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"gpu"});
+      for(let i=0;i<a.rgba.length;i++){
+       const e=Math.abs(a.rgba[i]-b.rgba[i]);if(!Number.isFinite(e)||e>2e-4)throw Error("Prepared SDF parity "+e);maxPreparedFrame=Math.max(maxPreparedFrame,e);
+      }
+      preparedFrames++;
+     }
+    }
+   }
    if(maxResolved>2e-4)throw Error("Resolved filter frame mismatch "+maxResolved);
    // Real captured clock material, evaluated over host-owned logical points.
    const clock=decodeAirBackgroundUniforms(Uint8Array.from(clockBinding.slice(0,224)),{layout:"base224",edr:1});
@@ -143,7 +162,7 @@ try{
     for(let c=0;c<4;c++){const e=Math.abs(a.rgba[c]-b.rgba[c]);maxSdf=Math.max(maxSdf,e);assertSdf(e<=2e-4,"color "+e);}
    }
    function assertSdf(ok,label){if(!ok)throw Error("Captured SDF "+label);}
-   return {capturedFrames,maxCapturedFrame,sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
+   return {preparedFrames,maxPreparedFrame,capturedFrames,maxCapturedFrame,sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
  },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding,sdfRows});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
