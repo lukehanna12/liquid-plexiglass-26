@@ -255,6 +255,51 @@ export function nativeSdfResolvedPrefix(options){
  return bytes;
 }
 
+// Exact finite binary64 fused multiply/add with a single nearest-even rounding.
+// Used once per resolved grid boundary, never per output pixel.
+const sdfDoubleWord=new DataView(new ArrayBuffer(8));
+function sdfDyad(x){
+ sdfDoubleWord.setFloat64(0,x);const w=sdfDoubleWord.getBigUint64(0),e=Number((w>>52n)&2047n);
+ const n=(w&0xfffffffffffffn)|(e?0x10000000000000n:0n);
+ return [(w>>63n)?-n:n,e?e-1075:-1074];
+}
+function sdfFma64(a,b,c){
+ if(![a,b,c].every(Number.isFinite))throw RangeError("SDF grid fused transport exhausted");
+ const [an,ae]=sdfDyad(a),[bn,be]=sdfDyad(b),[cn,ce]=sdfDyad(c);
+ const pe=ae+be,e=Math.min(pe,ce);
+ let n=(an*bn<<BigInt(pe-e))+(cn<<BigInt(ce-e));
+ if(n===0n)return 0;
+ const sign=n<0n?-1:1;n=n<0n?-n:n;
+ const shift=Math.max(0,n.toString(2).length-53,-1074-e);
+ if(shift===0)return sign*Number(n)*2**e;
+ const s=BigInt(shift),q=n>>s,rem=n-(q<<s),half=1n<<(s-1n);
+ const rounded=q+((rem>half||rem===half&&(q&1n)!==0n)?1n:0n);
+ return sign*Number(rounded)*2**(e+shift);
+}
+// Logical grid coordinates and parallel SDF coordinates immediately before
+// the external native mesh helper; grid topology is independent of output density.
+function sdfResolvedGrid(bounds,scale,half,threshold,route){
+ if(route==="direct")return null;
+ const f=Math.fround,split=route.startsWith("split"),shifted=route.endsWith("shifted");
+ const axis=i=>{
+  const start=bounds.faceBounds[i],end=start+bounds.faceBounds[2+i],h=half[i];
+  const cut=split?f(Math.min(threshold,h)):0,step=split?f(cut/scale):0;
+  const positions=split?[start,start+step,end-step,end]:[start,end];
+  const coords=split?[-h,f(-h+cut),f(h-cut),h]:[-h,h];
+  if(shifted){
+   const other=bounds.shiftedBounds[i],otherEnd=other+bounds.shiftedBounds[2+i];
+   const low=f(Math.min(start,other)),high=f(Math.max(end,otherEnd));
+   positions.unshift(low);positions.push(high);
+   coords.unshift(f(sdfFma64(low-start,scale,-h)));
+   coords.push(f(sdfFma64(high-end,scale,h)));
+  }
+  if(![...positions,...coords].every(Number.isFinite))throw RangeError("SDF grid coordinate transport exhausted");
+  return [Object.freeze(positions),Object.freeze(coords)];
+ };
+ const [x,sdfX]=axis(0),[y,sdfY]=axis(1);
+ return Object.freeze({x,y,sdfX,sdfY});
+}
+
 // 25F80 resolved dispatch: original descriptor vs override, then guarded clip,
 // private shape selection, materialization and grid topology. No upstream inference.
 // layerFlagsHigh carries bits 32..63 of the native 64-bit layer word.
@@ -286,8 +331,9 @@ export function nativeSdfPrepare(q){
  const split=threshold<Math.max(...unInsetHalfExtents);
  const route=split?(shifted?"split-shifted":"split-face"):!q.surfacePresent?"direct":shifted?"whole-shifted":"whole-face";
  const gridSize=route==="split-shifted"?6:route==="split-face"||route==="whole-shifted"?4:route==="whole-face"?2:0;
+ const grid=sdfResolvedGrid(bounds,t.areaScale,unInsetHalfExtents,threshold,route);
  const prefix=nativeSdfResolvedPrefix({...shape,transform:q.transform??null,size,inset:q.faceOutset,shapeFlags,normalBlend:q.normalBlend,faceEnabled:true});
- return Object.freeze({status:"ready",bounds,scissor,transform:t,shapeFlags,halfExtents,unInsetHalfExtents,materialExtent:m.extent,threshold,shifted,route,gridSize,prefix});
+ return Object.freeze({status:"ready",bounds,scissor,transform:t,shapeFlags,halfExtents,unInsetHalfExtents,materialExtent:m.extent,threshold,shifted,route,gridSize,grid,prefix});
 }
 // Patch only the analytic geometry prefix into an explicitly resolved LPH layout.
 // This is transport, not a claim that the selected geometry implies the optical lanes.

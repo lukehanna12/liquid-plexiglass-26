@@ -950,6 +950,10 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
+            native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
+            NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared, NativeSdfReady,
+        };
+        pub use crate::{
             native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput,
         };
         pub use crate::{
@@ -957,10 +961,6 @@ pub mod geometry {
             native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
             native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
             NativeSdfResolvedGeometry, NativeSdfTransform,
-        };
-        pub use crate::{
-            native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
-            NativeSdfDrawRoute, NativeSdfPrepared, NativeSdfReady,
         };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
@@ -1733,6 +1733,76 @@ pub enum NativeSdfDrawRoute {
     Direct,
 }
 
+/// Only the first count coordinates are populated; unused capacity is zero.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfGrid {
+    pub count: u8,
+    pub x: [f64; 6],
+    pub y: [f64; 6],
+    pub sdf_x: [f32; 6],
+    pub sdf_y: [f32; 6],
+}
+
+fn native_sdf_grid(
+    bounds: NativeSdfBounds,
+    scale: f32,
+    half: [f32; 2],
+    threshold: f64,
+    route: NativeSdfDrawRoute,
+) -> Result<Option<NativeSdfGrid>> {
+    use NativeSdfDrawRoute::*;
+    if route == Direct {
+        return Ok(None);
+    }
+    let split = matches!(route, SplitShifted | SplitFace);
+    let shifted = matches!(route, SplitShifted | WholeShifted);
+    let count = if split { 4 } else { 2 } + if shifted { 2 } else { 0 };
+    let axis = |i: usize| -> Result<([f64; 6], [f32; 6])> {
+        let start = bounds.face_bounds[i];
+        let end = start + bounds.face_bounds[2 + i];
+        let h = half[i];
+        let cut = threshold.min(f64::from(h)) as f32;
+        let step = f64::from(cut / scale);
+        let mut positions = [0.; 6];
+        let mut coords = [0.; 6];
+        let k = usize::from(shifted);
+        positions[k] = start;
+        coords[k] = -h;
+        if split {
+            positions[k + 1] = start + step;
+            positions[k + 2] = end - step;
+            coords[k + 1] = -h + cut;
+            coords[k + 2] = h - cut;
+        }
+        let j = k + if split { 3 } else { 1 };
+        positions[j] = end;
+        coords[j] = h;
+        if shifted {
+            let other = bounds.shifted_bounds[i];
+            let other_end = other + bounds.shifted_bounds[2 + i];
+            let low = f64::from(start.min(other) as f32);
+            let high = f64::from(end.max(other_end) as f32);
+            positions[0] = low;
+            positions[j + 1] = high;
+            coords[0] = (low - start).mul_add(f64::from(scale), -f64::from(h)) as f32;
+            coords[j + 1] = (high - end).mul_add(f64::from(scale), f64::from(h)) as f32;
+        }
+        if !positions.iter().all(|x| x.is_finite()) || !coords.iter().all(|x| x.is_finite()) {
+            return Err(Error("SDF grid coordinate transport exhausted"));
+        }
+        Ok((positions, coords))
+    };
+    let (x, sdf_x) = axis(0)?;
+    let (y, sdf_y) = axis(1)?;
+    Ok(Some(NativeSdfGrid {
+        count,
+        x,
+        y,
+        sdf_x,
+        sdf_y,
+    }))
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct NativeSdfReady {
     pub bounds: NativeSdfBounds,
@@ -1746,6 +1816,7 @@ pub struct NativeSdfReady {
     pub shifted: bool,
     pub route: NativeSdfDrawRoute,
     pub grid_size: u8,
+    pub grid: Option<NativeSdfGrid>,
     pub prefix: [u8; 48],
 }
 
@@ -1767,7 +1838,8 @@ pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepar
         return Ok(NativeSdfPrepared::Alternate);
     }
     let source = if override_bounds {
-        q.layer_bounds.ok_or(Error("missing resolved layer bounds"))?
+        q.layer_bounds
+            .ok_or(Error("missing resolved layer bounds"))?
     } else {
         q.descriptor_bounds
     };
@@ -1819,6 +1891,13 @@ pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepar
         (false, true, true) => (WholeShifted, 4),
         (false, false, true) => (WholeFace, 2),
     };
+    let grid = native_sdf_grid(
+        bounds,
+        transform.area_scale,
+        un_inset_half_extents,
+        threshold,
+        route,
+    )?;
     let prefix = native_sdf_resolved_prefix(NativeSdfResolvedGeometry {
         transform: q.transform,
         size,
@@ -1840,6 +1919,7 @@ pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepar
         shifted,
         route,
         grid_size,
+        grid,
         prefix,
     }))
 }

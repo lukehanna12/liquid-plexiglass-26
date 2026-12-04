@@ -398,7 +398,8 @@ export interface NativeSdfDescriptorInput {
  transform?:Vec4|null;offset:Vec2;faceOutset:number;shiftedOutset:number;clipAccepted:boolean;clippedBounds?:Vec4;
  surfacePresent:boolean;radiusBits?:number|null;cachedRadii?:Vec4|null;indirectRadii?:Vec4|null;normalBlend:number;
 }
-export type NativeSdfPrepared = Readonly<{status:"alternate"}|{status:"culled";bounds:ReturnType<typeof nativeSdfBounds>}|{status:"ready";bounds:ReturnType<typeof nativeSdfBounds>;scissor:Vec4;transform:ReturnType<typeof nativeSdfTransform>;shapeFlags:number;halfExtents:Vec2;unInsetHalfExtents:Vec2;materialExtent:number;threshold:number;shifted:boolean;route:"split-shifted"|"split-face"|"whole-shifted"|"whole-face"|"direct";gridSize:0|2|4|6;prefix:Uint8Array}>;
+export interface NativeSdfGrid {readonly x:readonly number[];readonly y:readonly number[];readonly sdfX:readonly number[];readonly sdfY:readonly number[]}
+export type NativeSdfPrepared = Readonly<{status:"alternate"}|{status:"culled";bounds:ReturnType<typeof nativeSdfBounds>}|{status:"ready";bounds:ReturnType<typeof nativeSdfBounds>;scissor:Vec4;transform:ReturnType<typeof nativeSdfTransform>;shapeFlags:number;halfExtents:Vec2;unInsetHalfExtents:Vec2;materialExtent:number;threshold:number;shifted:boolean;route:"split-shifted"|"split-face"|"whole-shifted"|"whole-face"|"direct";gridSize:0|2|4|6;grid:NativeSdfGrid|null;prefix:Uint8Array}>;
 export function nativeSdfPrepare(input:NativeSdfDescriptorInput):NativeSdfPrepared;
 export function nativeSdfBindPrefix(template:Uint8Array,prefix:Uint8Array):Uint8Array;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
