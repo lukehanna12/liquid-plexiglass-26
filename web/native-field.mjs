@@ -184,6 +184,30 @@ export function nativeSdfHalfExtents(size,areaScale,inset){
  if(!out.every(x=>Number.isFinite(x)&&x>0))throw RangeError("SDF extent transport exhausted");
  return Object.freeze(out);
 }
+// Private resolved radius selector: 25F80 offsets 0x344..0x4b0.
+// Source dimensions are the original descriptor dimensions, not final bounds.
+export function nativeSdfSelectShape({radiusBits=null,sourceSize=null,cachedRadii=null,indirectRadii=null}={}){
+ if(radiusBits!==null&&(!Number.isInteger(radiusBits)||radiusBits<0||radiusBits>0xffffffff))throw RangeError("Expected raw radius word");
+ if(cachedRadii!==null||indirectRadii!==null&&radiusBits!==null){
+  const cached=cachedRadii!==null,raw=cached?cachedRadii:indirectRadii;
+  const n=nativeSdfMode(raw,{representation:cached?"cached-f32":"indirect-f64"});
+  if(!n.normalized.every(x=>Number.isFinite(x)&&x>0))throw RangeError("Untransportable private corner lanes");
+  return n.mode===4?Object.freeze({mode:4,radius:n.normalized[0]}):Object.freeze({mode:5,normalized:n.normalized});
+ }
+ if(indirectRadii!==null)throw RangeError("Indirect lanes require a radius descriptor");
+ const floor=Math.fround(.01);
+ let radius=floor;
+ if(radiusBits!==null){
+  sdfWord.setUint32(0,radiusBits);const raw=sdfWord.getFloat32(0);
+  if(radiusBits===0x7fe00000){
+   if(!Array.isArray(sourceSize)||sourceSize.length!==2||!sourceSize.every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0))throw RangeError("Automatic radius requires resolved source dimensions");
+   radius=Math.max(floor,Math.fround(Math.min(...sourceSize)*.5));
+  }else if(!Number.isNaN(raw))radius=Math.max(floor,raw);
+ }
+ if(!Number.isFinite(radius))throw RangeError("Untransportable private radius");
+ return Object.freeze({mode:4,radius});
+}
+
 // Canonical prefix for one already-resolved positive-scale surface.
 export function nativeSdfResolvedPrefix(options){
  if(!options||typeof options.faceEnabled!=="boolean"||!Number.isFinite(options.normalBlend)||options.normalBlend<0||options.normalBlend>1)throw RangeError("Explicit SDF face and normal blend required");
