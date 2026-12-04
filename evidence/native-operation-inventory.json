@@ -1,12 +1,23 @@
 {
   "schema": 1,
-  "scope": "QuartzCore 25F80 / M2 SDF producer only; not global library fidelity",
+  "scope": "QuartzCore 25F80 / M2 SDF producer and bounded DesignLibrary public blur handoff; not global library fidelity",
   "bodies": [
     {
       "id": "emit-sdf",
       "path": "evidence/qualification/native-sdf-joins/emit_sdf_bounds_internal.bin",
       "bytes": 2932,
       "sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42"
+    },
+    {
+      "id": "sdfstyle-ca-filter",
+      "path": "evidence/qualification/public-radius/designlibrary_sdfstyle_ca_filter_local_cfg.json",
+      "encoding": "json-hex",
+      "jsonPath": [
+        "function",
+        "body_hex"
+      ],
+      "bytes": 2592,
+      "sha256": "de50f34aaad71c0978c6ab2cff4be88af6731ae8eaf22f4302ac322d5799bbd2"
     }
   ],
   "operations": [
@@ -343,6 +354,125 @@
         "mesh-helper-execution"
       ],
       "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open."
+    },
+    {
+      "id": "signed-indexed-pass-schedule",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1984,
+          2080
+        ],
+        [
+          2364,
+          2412
+        ],
+        [
+          2572,
+          2584
+        ],
+        [
+          2660,
+          2684
+        ],
+        [
+          2772,
+          2792
+        ],
+        [
+          2836,
+          2852
+        ]
+      ],
+      "dependencies": [
+        "draw-topology",
+        "grid-helper-inputs"
+      ],
+      "checks": [
+        "native/verify-sdf-pass.py"
+      ],
+      "limitation": "Local mode writes and ABI arguments; negative/auxiliary native GPU consumption not certified."
+    },
+    {
+      "id": "mode4-indexed-upload-join",
+      "status": "bounded-native",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1992,
+          1996
+        ],
+        [
+          2372,
+          2376
+        ],
+        [
+          2580,
+          2584
+        ]
+      ],
+      "dependencies": [
+        "signed-indexed-pass-schedule",
+        "prefix-assembly"
+      ],
+      "checks": [
+        "native/verify-sdf-pass.py"
+      ],
+      "limitation": "100 retained positive mode-4 joins across 48 case IDs and three indexed return sites."
+    },
+    {
+      "id": "selected-analytic-optical-handoff",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1996,
+          2016
+        ],
+        [
+          2040,
+          2056
+        ],
+        [
+          2376,
+          2392
+        ]
+      ],
+      "dependencies": [
+        "signed-indexed-pass-schedule",
+        "resolved-prefix-handoff"
+      ],
+      "checks": [
+        "native/verify-sdf-pass.py",
+        "tests/resolved-filter.test.mjs",
+        "tests/resolved_filter.rs"
+      ],
+      "limitation": "Explicit selected analytic pass only; mapping and optical inputs resolved by host."
+    },
+    {
+      "id": "public-radius-writer",
+      "status": "open",
+      "dependencies": [],
+      "limitation": "Full upstream source writer and arbitrary public environment remain unidentified."
+    },
+    {
+      "id": "public-radius-provider-transfer",
+      "status": "bounded-native",
+      "body": "sdfstyle-ca-filter",
+      "ranges": [
+        [
+          700,
+          764
+        ]
+      ],
+      "dependencies": [
+        "public-radius-writer"
+      ],
+      "checks": [
+        "native/verify-sdf-pass.py"
+      ],
+      "limitation": "Exact local normal-return path, four aggregate joins and eight source cases; not all public-state producers."
     }
   ]
 }
