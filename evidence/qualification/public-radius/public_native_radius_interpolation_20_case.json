@@ -1,0 +1,610 @@
+{
+  "authority": "EXACT_TARGET_ARM64_BOUNDED_BRANCH_AND_20_FINITE_PUBLIC_CASES",
+  "exact_native_words": {
+    "0x23ffbaa8c": "daa40094",
+    "0x23ffbaa90": "0028601e",
+    "0x23ffe3df4": "830a406d",
+    "0x23ffe3e30": "2118641e",
+    "0x23ffe3ef4": "88824039",
+    "0x23ffe3f2c": "c0035fd6",
+    "0x23ffea584": "1ce6ff97",
+    "0x23ffea588": "0028601e"
+  },
+  "helper_body": {
+    "bytes": 316,
+    "end_exclusive_unslid": "0x23ffe3f30",
+    "hex": "830a406d4138631e2108611e24c0611e01e4006f08cae7d20501679e8020651e0d0100540138631e2108611e21c0611e2540611e0020631ea14c611e2118641e880241391f050071c005005488c240391f0500716005005403106e1e2020631e0d050054811e40fd4328611e4020631ec8080054811640fd6338621e6308631e63c0611e08cae7d20401679e6020641e6d0500540438621e8408641e84c0611e8540611e0020621ea04c641e0018631e88824039a8040037820e40fd4020611e6806005403106e1e0020631e63cc601e0820601e00e4006f60ac601e0308601e0028601e0410611e8038601e6008601e2138621e2008601e4028601ec0035fd68882403900106e1e0238611e1f010072411c611e2020601e00cc611e2820601e01e4006f00ac611e810a416d4238611e4008601e2028601ec0035fd6",
+    "sha256": "c8016fc6509d61e13bcdd3fba0a4ba37fadc8bfceaf3671d08999694d73a6f77",
+    "start_unslid": "0x23ffe3df4"
+  },
+  "known_native_calls": {
+    "clear": {
+      "call": "0x23ffbaa8c",
+      "double": "0x23ffbaa90",
+      "return": "0x23ffbaa90"
+    },
+    "regular": {
+      "call": "0x23ffea584",
+      "double": "0x23ffea588",
+      "return": "0x23ffea588"
+    }
+  },
+  "native_counts": {
+    "after_call": 20,
+    "after_double": 20,
+    "before_call": 20,
+    "clear_before": 10,
+    "clear_doubled": 10,
+    "clear_return": 10,
+    "inside": 50
+  },
+  "not_proved": [
+    "Global public-state source selection and all environment-dependent producers",
+    "General bit-exact interpolation for all possible Float64 values (underflow, NaN, infinities, exceptional path)",
+    "Renderer cache/downsample/reciprocal universal selection",
+    "Global LG-P-SCALARS closure"
+  ],
+  "reproducer": {
+    "lldb_source": "model/probes/target_public_native_interpolation_trace.py",
+    "public_source": "model/probes/target_public_native_interpolation_grid.m"
+  },
+  "schema": "liquid-plexiglass-public-native-radius-interpolation-v1",
+  "style_cases": [
+    {
+      "case_index": 0,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "3333333333f34740",
+      "min_dimension": 47.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "0000000000001040",
+      "native_event_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_radius_f64_le": "0000000000000040",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "2",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 1,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "3333333333f34740",
+      "min_dimension": 47.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000002440",
+      "native_event_order": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "native_radius_f64_le": "0000000000001440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "5",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 2,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000004840",
+      "min_dimension": 48,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "0000000000001040",
+      "native_event_order": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "native_radius_f64_le": "0000000000000040",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "2",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 3,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000004840",
+      "min_dimension": 48,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000002440",
+      "native_event_order": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "native_radius_f64_le": "0000000000001440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "5",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 4,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "cdcccccccc0c4840",
+      "min_dimension": 48.1,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "3ba8833aa8031040",
+      "native_event_order": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "native_radius_f64_le": "3ba8833aa8030040",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "2.001785714285715",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 5,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "cdcccccccc0c4840",
+      "min_dimension": 48.1,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "721cc7711c072440",
+      "native_event_order": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "native_radius_f64_le": "721cc7711c071440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "5.006944444444445",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 6,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000c05240",
+      "min_dimension": 75,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "b76ddbb66ddb1340",
+      "native_event_order": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "native_radius_f64_le": "b76ddbb66ddb0340",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "2.482142857142857",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 7,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000c05240",
+      "min_dimension": 75,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000802b40",
+      "native_event_order": [
+        59,
+        60,
+        61,
+        62
+      ],
+      "native_radius_f64_le": "0000000000801b40",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "6.875",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 8,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000005c40",
+      "min_dimension": 112,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "4992244992241940",
+      "native_event_order": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "native_radius_f64_le": "4992244992240940",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "3.142857142857143",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 9,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000005c40",
+      "min_dimension": 112,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "398ee3388ee33240",
+      "native_event_order": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "native_radius_f64_le": "398ee3388ee32240",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "9.444444444444445",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 10,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "9a99999999f95d40",
+      "min_dimension": 119.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "587cc5577c451a40",
+      "native_event_order": [
+        81,
+        82,
+        83,
+        84
+      ],
+      "native_radius_f64_le": "587cc5577c450a40",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "3.283928571428572",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 11,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "9a99999999f95d40",
+      "min_dimension": 119.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "c8711cc771fc3340",
+      "native_event_order": [
+        91,
+        92,
+        93,
+        94
+      ],
+      "native_radius_f64_le": "c8711cc771fc2340",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "9.993055555555557",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 12,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000005e40",
+      "min_dimension": 120,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "9224499224491a40",
+      "native_event_order": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "native_radius_f64_le": "9224499224490a40",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "3.285714285714286",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 13,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000005e40",
+      "min_dimension": 120,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000003440",
+      "native_event_order": [
+        107,
+        108,
+        109,
+        110
+      ],
+      "native_radius_f64_le": "0000000000002440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "10",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 14,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "cdccccccccfc6340",
+      "min_dimension": 159.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "c6577cc557fc1f40",
+      "native_event_order": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "native_radius_f64_le": "c6577cc557fc0f40",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "3.998214285714286",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 15,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "cdccccccccfc6340",
+      "min_dimension": 159.9,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000003440",
+      "native_event_order": [
+        123,
+        124,
+        125,
+        126
+      ],
+      "native_radius_f64_le": "0000000000002440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "10",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 16,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000006440",
+      "min_dimension": 160,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "0000000000002040",
+      "native_event_order": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "native_radius_f64_le": "0000000000001040",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "4",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 17,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000006440",
+      "min_dimension": 160,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000003440",
+      "native_event_order": [
+        139,
+        140,
+        141,
+        142
+      ],
+      "native_radius_f64_le": "0000000000002440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "10",
+      "style": "clear",
+      "width": 220
+    },
+    {
+      "case_index": 18,
+      "dimension_high_f64_le": "0000000000006440",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000006940",
+      "min_dimension": 200,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffea588",
+      "native_doubled_sdf_f64_le": "0000000000002040",
+      "native_event_order": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "native_radius_f64_le": "0000000000001040",
+      "output_high_f64_le": "0000000000001040",
+      "output_low_f64_le": "0000000000000040",
+      "public_CAFilter_decimal": "4",
+      "style": "regular",
+      "width": 220
+    },
+    {
+      "case_index": 19,
+      "dimension_high_f64_le": "0000000000005e40",
+      "dimension_low_f64_le": "0000000000004840",
+      "input_dimension_f64_le": "0000000000006940",
+      "min_dimension": 200,
+      "mode_flags": {
+        "0x20": "00",
+        "0x30": "01",
+        "0x40": "01"
+      },
+      "native_caller_return": "0x23ffbaa90",
+      "native_doubled_sdf_f64_le": "0000000000003440",
+      "native_event_order": [
+        155,
+        156,
+        157,
+        158
+      ],
+      "native_radius_f64_le": "0000000000002440",
+      "output_high_f64_le": "0000000000002440",
+      "output_low_f64_le": "0000000000001440",
+      "public_CAFilter_decimal": "10",
+      "style": "clear",
+      "width": 220
+    }
+  ],
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G",
+    "native_image": "DesignLibrary"
+  },
+  "verifier": "model/test_public_native_radius_interpolation.py",
+  "independent_process_repetition": {
+    "scope": "Second independent LLDB process running the same 20 public cases on 25F80/M2 with 20 identical ordered native radius return words; process-local addresses not compared.",
+    "process_runs": 2,
+    "cases_per_run": 20,
+    "all_exact_words_equal": true,
+    "second_run_native_radius_f64_le": [
+      "0000000000000040",
+      "0000000000001440",
+      "0000000000000040",
+      "0000000000001440",
+      "3ba8833aa8030040",
+      "721cc7711c071440",
+      "b76ddbb66ddb0340",
+      "0000000000801b40",
+      "4992244992240940",
+      "398ee3388ee32240",
+      "587cc5577c450a40",
+      "c8711cc771fc2340",
+      "9224499224490a40",
+      "0000000000002440",
+      "c6577cc557fc0f40",
+      "0000000000002440",
+      "0000000000001040",
+      "0000000000002440",
+      "0000000000001040",
+      "0000000000002440"
+    ],
+    "ordered_radius_hex_utf8_sha256": "f0dca03b8d14e829761e8fa41fa94ca442216cca3172420b13c4ffc623533ddd"
+  }
+}

@@ -33,3 +33,17 @@ test("retained causal join transport and public radius source values",{skip:!pro
  }
  assert.equal(n,12);
 });
+
+test("selected native radius and downstream Float32 blur words",{skip:!process.env.LP_NATIVE_RADIUS_CASES},async()=>{
+ const {nativeResolvedBlur}=await import("../web/index.mjs");
+ let n=0;
+ for(const line of readFileSync(process.env.LP_NATIVE_RADIUS_CASES,"utf8").trim().split("\n")){
+  const [style,dimension,scale,flags,radiusHex,productHex]=line.split(" "),m=Number(dimension);
+  const radius=nativePublicBlurRadius(style,m,220),r=Buffer.alloc(8),p=Buffer.alloc(4);
+  r.writeDoubleLE(radius);assert.equal(r.toString("hex"),radiusHex);
+  const selected=nativeResolvedBlur(radius,{readbackAffine:[1,0,0,1],preMipmapScale:Number(scale),surfaceFlags:Number(flags)});
+  assert.equal(selected.selectedSurfaceScale,.25);
+  p.writeFloatLE(selected.blurWord);assert.equal(p.toString("hex"),productHex);n++;
+ }
+ assert.equal(n,20);
+});

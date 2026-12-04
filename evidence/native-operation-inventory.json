@@ -18,6 +18,17 @@
       ],
       "bytes": 2592,
       "sha256": "de50f34aaad71c0978c6ab2cff4be88af6731ae8eaf22f4302ac322d5799bbd2"
+    },
+    {
+      "id": "radius-interpolation",
+      "path": "evidence/qualification/public-radius/public_native_radius_interpolation_20_case.json",
+      "encoding": "json-hex",
+      "jsonPath": [
+        "helper_body",
+        "hex"
+      ],
+      "bytes": 316,
+      "sha256": "c8016fc6509d61e13bcdd3fba0a4ba37fadc8bfceaf3671d08999694d73a6f77"
     }
   ],
   "operations": [
@@ -467,12 +478,52 @@
         ]
       ],
       "dependencies": [
-        "public-radius-writer"
+        "selected-radius-interpolation"
       ],
       "checks": [
         "native/verify-sdf-pass.py"
       ],
       "limitation": "Exact local normal-return path, four aggregate joins and eight source cases; not all public-state producers."
+    },
+    {
+      "id": "selected-radius-interpolation",
+      "status": "bounded-native",
+      "body": "radius-interpolation",
+      "ranges": [
+        [
+          0,
+          64
+        ],
+        [
+          256,
+          316
+        ]
+      ],
+      "dependencies": [
+        "public-radius-writer"
+      ],
+      "checks": [
+        "native/verify-radius-interpolation.py"
+      ],
+      "limitation": "Selected flags 0/1/1 and 20 public cases repeated twice; upstream flag and alternate branch selection remain open."
+    },
+    {
+      "id": "public-radius-cache-encoder-join",
+      "status": "bounded-native",
+      "body": "sdfstyle-ca-filter",
+      "ranges": [
+        [
+          700,
+          764
+        ]
+      ],
+      "dependencies": [
+        "public-radius-provider-transfer"
+      ],
+      "checks": [
+        "native/verify-radius-interpolation.py"
+      ],
+      "limitation": "Twenty same-process radius/cache/CPU chains and sixty matched copy/encoder digests; unobserved reciprocal control and arbitrary state remain open."
     }
   ]
 }
