@@ -156,6 +156,45 @@ export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,n
   throw RangeError("Native materializer transport exhausted");
  return Object.freeze({mode,lanes:Object.freeze(lanes),extent});
 }
+// Resolved 25F80 CPU transform and extent arithmetic; no public producer inference.
+const sdfWord=new DataView(new ArrayBuffer(4));
+function sdfNextF32(x,dir){
+ if(x===0)return dir>0?2**-149:-(2**-149);
+ sdfWord.setFloat32(0,x);sdfWord.setUint32(0,sdfWord.getUint32(0)+((x>0)===(dir>0)?1:-1));return sdfWord.getFloat32(0);
+}
+// A binary32 product is exact in binary64; TwoSum resolves double-rounding ties.
+function sdfFma32(a,b,c){
+ const p=a*b,s=p+c,z=s-p,e=(p-(s-z))+(c-z),r=Math.fround(s);
+ if(e===0||!Number.isFinite(r)||s===r||(s-r)*e<0)return r;
+ const n=sdfNextF32(r,e);return s===(r+n)/2?n:r;
+}
+export function nativeSdfTransform(transform=null){
+ const f=Math.fround;
+ if(transform===null)return Object.freeze({normalMatrix:Object.freeze([1,0,0,1]),areaScale:1,reciprocalAxisScale:1});
+ if(!Array.isArray(transform)||transform.length!==4||!transform.every(x=>typeof x==="number"&&Number.isFinite(x)&&Number.isFinite(f(x))))throw RangeError("Invalid resolved SDF transform");
+ const [a,b,c,d]=transform.map(f),m=f(Math.max(f(Math.sqrt(sdfFma32(d,d,f(b*b)))),f(Math.sqrt(sdfFma32(c,c,f(a*a))))));
+ const q=f(1/m),areaScale=f(q*sdfFma32(d,a,-f(c*b))),normalMatrix=[f(q*d),-f(b*q),-f(c*q),f(q*a)];
+ if(!Number.isFinite(q)||q<=0||!Number.isFinite(areaScale)||areaScale===0||!normalMatrix.every(Number.isFinite))throw RangeError("SDF transform transport exhausted");
+ return Object.freeze({normalMatrix:Object.freeze(normalMatrix),areaScale,reciprocalAxisScale:q});
+}
+export function nativeSdfHalfExtents(size,areaScale,inset){
+ const f=Math.fround;
+ if(!Array.isArray(size)||size.length!==2||!size.every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0)||!Number.isFinite(areaScale)||!Number.isFinite(f(areaScale))||f(areaScale)<=0||!Number.isFinite(inset)||!Number.isFinite(f(inset)))throw RangeError("Invalid resolved SDF extent");
+ const out=size.map(x=>sdfFma32(.5,f(x*f(areaScale)),-f(inset)));
+ if(!out.every(x=>Number.isFinite(x)&&x>0))throw RangeError("SDF extent transport exhausted");
+ return Object.freeze(out);
+}
+// Canonical prefix for one already-resolved positive-scale surface.
+export function nativeSdfResolvedPrefix(options){
+ if(!options||typeof options.faceEnabled!=="boolean"||!Number.isFinite(options.normalBlend)||options.normalBlend<0||options.normalBlend>1)throw RangeError("Explicit SDF face and normal blend required");
+ const t=nativeSdfTransform(options.transform??null),halfExtents=nativeSdfHalfExtents(options.size,t.areaScale,options.inset);
+ const m=nativeSdfMaterialize({...options,scale:t.areaScale,halfExtents});
+ const bytes=new Uint8Array(48),v=new DataView(bytes.buffer);
+ [...halfExtents,options.faceEnabled?m.mode:-m.mode,options.normalBlend,...t.normalMatrix,...m.lanes].forEach((x,i)=>v.setFloat32(i*4,x,true));
+ decodeNativeSdfPrefix(bytes);
+ return bytes;
+}
+
 // AIR 864–1045: native centered coordinates, not public layout coordinates.
 export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
 function boundSdfField(prefix,point,shadow){

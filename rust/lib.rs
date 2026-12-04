@@ -950,7 +950,9 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80, NativeSdfMaterializer,
+            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80,
+            native_sdf_resolved_prefix, native_sdf_transform, NativeSdfMaterializer,
+            NativeSdfResolvedGeometry, NativeSdfTransform,
         };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
@@ -1416,6 +1418,114 @@ pub fn native_sdf_materialize(
         return Err(Error("native materializer transport exhausted"));
     }
     Ok((lanes, extent))
+}
+
+/// Resolved transform arithmetic from QuartzCore 25F80.
+/// Nonidentity live producer selection and GPU equivalence remain open.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfTransform {
+    pub normal_matrix: [f32; 4],
+    pub area_scale: f32,
+    pub reciprocal_axis_scale: f32,
+}
+
+pub fn native_sdf_transform(transform: Option<[f64; 4]>) -> Result<NativeSdfTransform> {
+    let Some(raw) = transform else {
+        return Ok(NativeSdfTransform {
+            normal_matrix: [1., 0., 0., 1.],
+            area_scale: 1.,
+            reciprocal_axis_scale: 1.,
+        });
+    };
+    let [a, b, c, d] = raw.map(|x| x as f32);
+    if ![a, b, c, d].iter().all(|x| x.is_finite()) {
+        return Err(Error("invalid resolved SDF transform"));
+    }
+    let m = d.mul_add(d, b * b).sqrt().max(c.mul_add(c, a * a).sqrt());
+    let q = 1. / m;
+    let area_scale = q * d.mul_add(a, -(c * b));
+    let normal_matrix = [q * d, -(b * q), -(c * q), q * a];
+    if !q.is_finite()
+        || q <= 0.
+        || !area_scale.is_finite()
+        || area_scale == 0.
+        || !normal_matrix.iter().all(|x| x.is_finite())
+    {
+        return Err(Error("SDF transform transport exhausted"));
+    }
+    Ok(NativeSdfTransform {
+        normal_matrix,
+        area_scale,
+        reciprocal_axis_scale: q,
+    })
+}
+
+/// Final bounds dimensions, area scale, and resolved Float32 inset.
+pub fn native_sdf_half_extents(size: Vec2, area_scale: f32, inset: f32) -> Result<[f32; 2]> {
+    if !size.iter().all(|x| x.is_finite() && *x > 0.)
+        || !area_scale.is_finite()
+        || area_scale <= 0.
+        || !inset.is_finite()
+    {
+        return Err(Error("invalid resolved SDF extent"));
+    }
+    let out = size.map(|x| 0.5_f32.mul_add((x * f64::from(area_scale)) as f32, -inset));
+    if !out.iter().all(|x| x.is_finite() && *x > 0.) {
+        return Err(Error("SDF extent transport exhausted"));
+    }
+    Ok(out)
+}
+
+/// Host-resolved geometry; no public-to-private state inference.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfResolvedGeometry {
+    pub transform: Option<[f64; 4]>,
+    pub size: Vec2,
+    pub inset: f32,
+    pub normal_blend: f32,
+    pub shape_flags: u8,
+    pub face_enabled: bool,
+    pub materializer: NativeSdfMaterializer,
+}
+
+/// Canonical prefix consumed by the existing captured-frame renderer.
+pub fn native_sdf_resolved_prefix(input: NativeSdfResolvedGeometry) -> Result<[u8; 48]> {
+    if !input.normal_blend.is_finite() || !(0. ..=1.).contains(&input.normal_blend) {
+        return Err(Error("invalid resolved SDF normal blend"));
+    }
+    let transform = native_sdf_transform(input.transform)?;
+    let half = native_sdf_half_extents(input.size, transform.area_scale, input.inset)?;
+    let (lanes, _) = native_sdf_materialize(
+        input.materializer,
+        input.shape_flags,
+        transform.area_scale,
+        half,
+    )?;
+    let mode = match input.materializer {
+        NativeSdfMaterializer::Mode4 { .. } => 4.,
+        NativeSdfMaterializer::Mode5 { .. } => 5.,
+    };
+    let mode = if input.face_enabled { mode } else { -mode };
+    let values = [
+        half[0],
+        half[1],
+        mode,
+        input.normal_blend,
+        transform.normal_matrix[0],
+        transform.normal_matrix[1],
+        transform.normal_matrix[2],
+        transform.normal_matrix[3],
+        lanes[0],
+        lanes[1],
+        lanes[2],
+        lanes[3],
+    ];
+    let mut bytes = [0_u8; 48];
+    for (i, value) in values.into_iter().enumerate() {
+        bytes[4 * i..4 * i + 4].copy_from_slice(&value.to_le_bytes());
+    }
+    NativeSdfPrefix::decode(&bytes)?;
+    Ok(bytes)
 }
 
 /// Explicit retained analytic SDF binding; no inferred public producer.
