@@ -524,6 +524,55 @@
         "native/verify-radius-interpolation.py"
       ],
       "limitation": "Twenty same-process radius/cache/CPU chains and sixty matched copy/encoder digests; unobserved reciprocal control and arbitrary state remain open."
+    },
+    {
+      "id": "reversed-linear-interpolation",
+      "status": "instruction-derived",
+      "body": "radius-interpolation",
+      "ranges": [
+        [
+          0,
+          100
+        ],
+        [
+          256,
+          316
+        ]
+      ],
+      "dependencies": [
+        "public-radius-writer"
+      ],
+      "checks": [
+        "native/verify-radius-branches.py"
+      ],
+      "limitation": "Explicit flag bytes and finite inputs; no observed new native reverse-state reachability."
+    },
+    {
+      "id": "monotone-smooth-tail-interpolation",
+      "status": "instruction-derived",
+      "body": "radius-interpolation",
+      "ranges": [
+        [
+          100,
+          256
+        ]
+      ],
+      "dependencies": [
+        "public-radius-writer"
+      ],
+      "checks": [
+        "native/verify-radius-branches.py"
+      ],
+      "limitation": "Only retained monotone non-reversed nondegenerate tail; remaining paths exit retained bytes."
+    },
+    {
+      "id": "unretained-interpolator-branches",
+      "status": "open",
+      "dependencies": [
+        "reversed-linear-interpolation",
+        "monotone-smooth-tail-interpolation"
+      ],
+      "limitation": "Four conditional destinations beyond retained fragment are not available and deliberately rejected."
     }
   ]
 }
