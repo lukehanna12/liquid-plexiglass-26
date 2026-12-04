@@ -24,6 +24,7 @@ jobs:
       - run: python3 native/verify-sdf-materializer.py
       - run: python3 native/verify-sdf-transform.py
       - run: python3 native/verify-sdf-bounds.py
+      - run: python3 native/verify-sdf-descriptor.py
       - run: python3 native/verify-operation-inventory.py
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test

@@ -41,6 +41,24 @@
       "limitation": "Full source bounds selection, public face/shadow outsets and offset producers."
     },
     {
+      "id": "descriptor-bound-selection",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          100,
+          152
+        ]
+      ],
+      "dependencies": [
+        "bounds-source"
+      ],
+      "checks": [
+        "native/verify-sdf-descriptor.py"
+      ],
+      "limitation": "Resolved upper flag word and both possible bounds sources; full caller selection remains open."
+    },
+    {
       "id": "rectangle-expansion-union",
       "status": "instruction-derived",
       "body": "emit-sdf",
@@ -52,7 +70,7 @@
       ],
       "dependencies": [
         "transform",
-        "bounds-source"
+        "descriptor-bound-selection"
       ],
       "checks": [
         "native/verify-sdf-bounds.py",
@@ -150,6 +168,32 @@
       "limitation": "Eight causal joins and static floors, not universal public state."
     },
     {
+      "id": "shape-word-and-cache-dispatch",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          760,
+          772
+        ],
+        [
+          884,
+          896
+        ],
+        [
+          1000,
+          1016
+        ]
+      ],
+      "dependencies": [
+        "radius-source"
+      ],
+      "checks": [
+        "native/verify-sdf-descriptor.py"
+      ],
+      "limitation": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags."
+    },
+    {
       "id": "shape-materialization",
       "status": "bounded-native",
       "body": "emit-sdf",
@@ -162,7 +206,8 @@
       "dependencies": [
         "scalar-radius-selection",
         "corner-mode-selection",
-        "half-extents"
+        "half-extents",
+        "shape-word-and-cache-dispatch"
       ],
       "checks": [
         "native/verify-sdf-materializer.py"
@@ -192,6 +237,63 @@
         "scripts/check-native-sdf-joins.py"
       ],
       "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+    },
+    {
+      "id": "draw-topology",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1444,
+          1460
+        ],
+        [
+          1592,
+          1656
+        ],
+        [
+          2080,
+          2092
+        ],
+        [
+          2428,
+          2436
+        ],
+        [
+          2660,
+          2708
+        ]
+      ],
+      "dependencies": [
+        "shape-materialization",
+        "rectangle-expansion-union"
+      ],
+      "checks": [
+        "native/verify-sdf-descriptor.py"
+      ],
+      "limitation": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
+    },
+    {
+      "id": "resolved-prefix-handoff",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1476,
+          1544
+        ],
+        [
+          1548,
+          1592
+        ]
+      ],
+      "dependencies": [
+        "prefix-assembly"
+      ],
+      "checks": [
+        "native/verify-sdf-descriptor.py"
+      ],
+      "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
     },
     {
       "id": "gpu-finite-execution",
