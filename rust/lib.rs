@@ -950,10 +950,10 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80,
-            native_sdf_resolved_prefix, native_sdf_select_shape, native_sdf_transform,
-            NativeSdfMaterializer, NativeSdfPrivateShape, NativeSdfResolvedGeometry,
-            NativeSdfTransform,
+            native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
+            native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
+            native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
+            NativeSdfResolvedGeometry, NativeSdfTransform,
         };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
@@ -1514,9 +1514,9 @@ pub fn native_sdf_select_shape(input: NativeSdfPrivateShape) -> Result<NativeSdf
     let floor = f32::from_bits(0x3c23d70a);
     let radius = match input.radius_bits {
         Some(0x7fe00000) => {
-            let size = input
-                .source_size
-                .ok_or(Error("automatic radius requires resolved source dimensions"))?;
+            let size = input.source_size.ok_or(Error(
+                "automatic radius requires resolved source dimensions",
+            ))?;
             if !size.iter().all(|x| x.is_finite() && *x > 0.) {
                 return Err(Error("invalid resolved source dimensions"));
             }
