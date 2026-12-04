@@ -4,6 +4,7 @@ import {binary16Bits} from "./binary16.mjs";
 import {nativeAffineMatrix} from "./native-affine.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {observedBlurWord} from "./public-scalars.mjs";
+import {nativeSdfBindPrefix,nativeSdfPassPrefix} from "./native-field.mjs";
 const f=Math.fround;
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
@@ -41,4 +42,16 @@ export function resolveNativeFilter(template,{layout,edr,sourceDimensions,transf
  half(200,f((f(debugClampOverride)||f(clamp))**f(1/f(gamma))));
  const decoded=decodeAirBackgroundUniforms(bytes,{layout,edr});
  return Object.freeze({...decoded,bytes,scope:"Resolved selected-input LPH CPU handoff; diagonal finite target path; no automatic native producer or timing law"});
+}
+
+// Explicit selected analytic pass from a ready descriptor. No mesh execution,
+// clip inference or automatic selection of auxiliary mode 0/1.
+export function resolvePreparedSdfFilter(template,inputs,prepared,passIndex){
+ if(prepared?.status!=="ready"||!Number.isSafeInteger(passIndex)||passIndex<0||!Array.isArray(prepared.passes))
+  throw RangeError("Expected ready SDF and explicit pass index");
+ const pass=prepared.passes[passIndex];
+ if(!pass||pass.kind!=="indexed"||![4,-4,5,-5].includes(pass.localMode))
+  throw RangeError("Selected pass has no supported analytic binding");
+ if(!["sdf264","sdf272"].includes(inputs?.layout))throw RangeError("Expected analytic filter layout");
+ return resolveNativeFilter(nativeSdfBindPrefix(template,nativeSdfPassPrefix(prepared.prefix,pass.localMode)),inputs);
 }

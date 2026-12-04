@@ -9,4 +9,4 @@ export {CONTROL_EVIDENCE,nativeControlTiming,nativeControlState,nativeControlPos
 export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackdropFace,nativeRegularBackdropFeedback} from "./backdrop-feedback.mjs";
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
 export {planPresentation,presentationRGBA8,createFramePresenter} from "./presentation.mjs";
-export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";
+export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfPassPrefix,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";

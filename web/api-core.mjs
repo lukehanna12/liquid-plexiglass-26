@@ -2,10 +2,10 @@ import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} 
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
-import {resolveNativeFilter} from "./native-filter.mjs";
+import {resolveNativeFilter,resolvePreparedSdfFilter} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
-export {resolveNativeFilter};
+export {resolveNativeFilter,resolvePreparedSdfFilter};
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {evaluateAirBackground,validateAirBleed} from "./air-optics.mjs";
@@ -674,7 +674,9 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
 // Bind the current resolved filter state on every frame, including during
 // interaction. The supplied native template is authoritative for other lanes.
 export async function renderResolvedFilterFrame(surface,source,template,inputs,viewport,options){
- const {uniforms,bleed,bytes}=resolveNativeFilter(template,inputs);
+ const p=options?.preparedSdf;
+ if(p!==undefined&&options?.capturedSdf===undefined)throw RangeError("Prepared SDF requires explicit captured mapping");
+ const {uniforms,bleed,bytes}=p===undefined?resolveNativeFilter(template,inputs):resolvePreparedSdfFilter(template,inputs,p.geometry,p.passIndex);
  if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
  const mapping=options?.capturedSdf;
  const capturedSdf=mapping===undefined?undefined:{...mapping,prefix:decodeNativeSdfPrefix(bytes)};

@@ -300,6 +300,32 @@ function sdfResolvedGrid(bounds,scale,half,threshold,route){
  return Object.freeze({x,y,sdfX,sdfY});
 }
 
+// Local mode writes and exact indexed-draw ABI arguments from 25F80.
+// These are call sites, not a claim of native GPU consumption of each local write.
+function sdfDrawPasses(route,mode){
+ const indexed=(returnOffset,argument3,argument4,localMode)=>Object.freeze({kind:"indexed",returnOffset,argument3,argument4,localMode});
+ let p;
+ switch(route){
+  case "split-shifted":p=[indexed(1996,16,36,mode),indexed(2040,64,36,-mode),indexed(2852,20,36,mode-4)];break;
+  case "split-face":p=[indexed(2584,16,16,mode)];break;
+  case "whole-shifted":p=[indexed(2376,4,16,mode),indexed(2852,32,16,-mode)];break;
+  case "whole-face":p=[indexed(2852,4,4,mode)];break;
+  case "direct":p=[Object.freeze({kind:"direct",returnOffset:2684,argument3:0,argument4:0,localMode:mode})];break;
+  default:throw RangeError("Unknown resolved SDF draw route");
+ }
+ return Object.freeze(p);
+}
+// Modify only the signed analytic mode word. Do not interpret 0/1 auxiliary modes.
+export function nativeSdfPassPrefix(prefix,mode){
+ if(!(prefix instanceof Uint8Array)||prefix.length!==48)throw RangeError("Expected exact SDF prefix");
+ const original=decodeNativeSdfPrefix(prefix);
+ if(![4,-4,5,-5].includes(mode)||Math.abs(mode)!==Math.abs(original.mode))
+  throw RangeError("Expected same analytic mode magnitude");
+ const result=Uint8Array.from(prefix);
+ new DataView(result.buffer).setFloat32(8,mode,true);
+ decodeNativeSdfPrefix(result);return result;
+}
+
 // 25F80 resolved dispatch: original descriptor vs override, then guarded clip,
 // private shape selection, materialization and grid topology. No upstream inference.
 // layerFlagsHigh carries bits 32..63 of the native 64-bit layer word.
@@ -333,7 +359,7 @@ export function nativeSdfPrepare(q){
  const gridSize=route==="split-shifted"?6:route==="split-face"||route==="whole-shifted"?4:route==="whole-face"?2:0;
  const grid=sdfResolvedGrid(bounds,t.areaScale,unInsetHalfExtents,threshold,route);
  const prefix=nativeSdfResolvedPrefix({...shape,transform:q.transform??null,size,inset:q.faceOutset,shapeFlags,normalBlend:q.normalBlend,faceEnabled:true});
- return Object.freeze({status:"ready",bounds,scissor,transform:t,shapeFlags,halfExtents,unInsetHalfExtents,materialExtent:m.extent,threshold,shifted,route,gridSize,grid,prefix});
+ return Object.freeze({status:"ready",bounds,scissor,transform:t,shapeFlags,halfExtents,unInsetHalfExtents,materialExtent:m.extent,threshold,shifted,route,gridSize,grid,prefix,passes:sdfDrawPasses(route,shape.mode)});
 }
 // Patch only the analytic geometry prefix into an explicitly resolved LPH layout.
 // This is transport, not a claim that the selected geometry implies the optical lanes.

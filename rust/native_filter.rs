@@ -289,6 +289,35 @@ pub fn resolve(template: &[u8], layout: Layout, edr: f64, q: Inputs) -> Result<B
     binding.source_dimensions = Some(q.source_dimensions);
     Ok(binding)
 }
+/// Resolve a single explicit indexed analytic pass; auxiliary modes and direct
+/// mesh calls are not inferred to have a captured analytic binding.
+pub fn resolve_prepared_sdf(
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    q: Inputs,
+    prepared: &crate::NativeSdfPrepared,
+    pass_index: usize,
+) -> Result<Binding> {
+    let crate::NativeSdfPrepared::Ready(ready) = prepared else {
+        return Err(Error("expected ready SDF"));
+    };
+    let pass = ready
+        .passes
+        .get(pass_index)
+        .and_then(|p| *p)
+        .ok_or(Error("missing selected SDF pass"))?;
+    if !pass.indexed || !matches!(pass.local_mode, 4 | -4 | 5 | -5) {
+        return Err(Error("selected pass has no supported analytic binding"));
+    }
+    if matches!(layout, Layout::Base224) {
+        return Err(Error("expected analytic filter layout"));
+    }
+    let prefix = crate::native_sdf_pass_prefix(&ready.prefix, pass.local_mode)?;
+    let bytes = crate::native_sdf_bind_prefix(template, &prefix)?;
+    resolve(&bytes, layout, edr, q)
+}
+
 /// Bind observed container geometry and opacity inputs to an explicit host
 /// template. Unrecovered Context and capture operands remain host-supplied.
 pub fn resolve_container_batch(

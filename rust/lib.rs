@@ -950,8 +950,9 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
-            NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared, NativeSdfReady,
+            native_sdf_bind_prefix, native_sdf_pass_prefix, native_sdf_prepare,
+            NativeSdfDescriptorInput, NativeSdfDrawPass, NativeSdfDrawRoute, NativeSdfGrid,
+            NativeSdfPrepared, NativeSdfReady,
         };
         pub use crate::{
             native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput,
@@ -1733,6 +1734,72 @@ pub enum NativeSdfDrawRoute {
     Direct,
 }
 
+/// Resolved call-site record. Local mode does not certify an actual GPU upload.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NativeSdfDrawPass {
+    pub indexed: bool,
+    pub return_offset: u16,
+    pub argument3: u8,
+    pub argument4: u8,
+    pub local_mode: i32,
+}
+
+fn native_sdf_draw_passes(
+    route: NativeSdfDrawRoute,
+    mode: i32,
+) -> [Option<NativeSdfDrawPass>; 3] {
+    let indexed = |return_offset, argument3, argument4, local_mode| {
+        Some(NativeSdfDrawPass {
+            indexed: true,
+            return_offset,
+            argument3,
+            argument4,
+            local_mode,
+        })
+    };
+    use NativeSdfDrawRoute::*;
+    match route {
+        SplitShifted => [
+            indexed(1996, 16, 36, mode),
+            indexed(2040, 64, 36, -mode),
+            indexed(2852, 20, 36, mode - 4),
+        ],
+        SplitFace => [indexed(2584, 16, 16, mode), None, None],
+        WholeShifted => [
+            indexed(2376, 4, 16, mode),
+            indexed(2852, 32, 16, -mode),
+            None,
+        ],
+        WholeFace => [indexed(2852, 4, 4, mode), None, None],
+        Direct => [
+            Some(NativeSdfDrawPass {
+                indexed: false,
+                return_offset: 2684,
+                argument3: 0,
+                argument4: 0,
+                local_mode: mode,
+            }),
+            None,
+            None,
+        ],
+    }
+}
+
+/// Change only the sign of a validated analytic prefix, never auxiliary modes.
+pub fn native_sdf_pass_prefix(prefix: &[u8], mode: i32) -> Result<[u8; 48]> {
+    if prefix.len() != 48 {
+        return Err(Error("expected exact SDF prefix"));
+    }
+    let original = NativeSdfPrefix::decode(prefix)?;
+    if !matches!(mode, 4 | -4 | 5 | -5) || mode.abs() != original.mode().abs() {
+        return Err(Error("expected same analytic mode magnitude"));
+    }
+    let mut result: [u8; 48] = prefix.try_into().unwrap();
+    result[8..12].copy_from_slice(&(mode as f32).to_le_bytes());
+    NativeSdfPrefix::decode(&result)?;
+    Ok(result)
+}
+
 /// Only the first count coordinates are populated; unused capacity is zero.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct NativeSdfGrid {
@@ -1818,6 +1885,7 @@ pub struct NativeSdfReady {
     pub grid_size: u8,
     pub grid: Option<NativeSdfGrid>,
     pub prefix: [u8; 48],
+    pub passes: [Option<NativeSdfDrawPass>; 3],
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -1921,6 +1989,7 @@ pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepar
         grid_size,
         grid,
         prefix,
+        passes: native_sdf_draw_passes(route, NativeSdfPrefix::decode(&prefix)?.mode()),
     }))
 }
 

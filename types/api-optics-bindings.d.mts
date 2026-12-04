@@ -1,5 +1,5 @@
 export {nativeContainerFilterScalars} from "./index.mjs";
-export {resolveNativeFilter} from "./index.mjs";
+export {resolveNativeFilter,resolvePreparedSdfFilter} from "./index.mjs";
 export {resolveContainerBatchFilter} from "./index.mjs";
 export {resolveMaterializationFilter} from "./index.mjs";
 export {nativeRegularCapsuleLatticeBinding} from "./index.mjs";

@@ -304,7 +304,8 @@ export interface ResolvedFilterInputs {
 export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInputs):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;scope:string}>;
 
 export interface CapturedSdfFrameMapping {center:Vec2;unitsPerPoint:number;ySign:1|-1;fwidth:number}
-export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;capturedSdf?:CapturedSdfFrameMapping}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+export function resolvePreparedSdfFilter(template:Uint8Array,inputs:ResolvedFilterInputs,prepared:NativeSdfPrepared,passIndex:number):ReturnType<typeof resolveNativeFilter>;
+export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;capturedSdf?:CapturedSdfFrameMapping;preparedSdf?:{geometry:NativeSdfPrepared;passIndex:number}}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
 export function resolveContainerBatchFilter(group:readonly Surface[],template:Uint8Array,inputs:ResolvedFilterInputs):ReturnType<typeof resolveNativeFilter>;
 export function renderResolvedContainerBatchFrame(group:readonly Surface[],spacing:number,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;tintProjection?:boolean}):ReturnType<typeof renderAirFrame>;
@@ -399,8 +400,10 @@ export interface NativeSdfDescriptorInput {
  surfacePresent:boolean;radiusBits?:number|null;cachedRadii?:Vec4|null;indirectRadii?:Vec4|null;normalBlend:number;
 }
 export interface NativeSdfGrid {readonly x:readonly number[];readonly y:readonly number[];readonly sdfX:readonly number[];readonly sdfY:readonly number[]}
-export type NativeSdfPrepared = Readonly<{status:"alternate"}|{status:"culled";bounds:ReturnType<typeof nativeSdfBounds>}|{status:"ready";bounds:ReturnType<typeof nativeSdfBounds>;scissor:Vec4;transform:ReturnType<typeof nativeSdfTransform>;shapeFlags:number;halfExtents:Vec2;unInsetHalfExtents:Vec2;materialExtent:number;threshold:number;shifted:boolean;route:"split-shifted"|"split-face"|"whole-shifted"|"whole-face"|"direct";gridSize:0|2|4|6;grid:NativeSdfGrid|null;prefix:Uint8Array}>;
+export interface NativeSdfDrawPass {readonly kind:"indexed"|"direct";readonly returnOffset:number;readonly argument3:number;readonly argument4:number;readonly localMode:number}
+export type NativeSdfPrepared = Readonly<{status:"alternate"}|{status:"culled";bounds:ReturnType<typeof nativeSdfBounds>}|{status:"ready";bounds:ReturnType<typeof nativeSdfBounds>;scissor:Vec4;transform:ReturnType<typeof nativeSdfTransform>;shapeFlags:number;halfExtents:Vec2;unInsetHalfExtents:Vec2;materialExtent:number;threshold:number;shifted:boolean;route:"split-shifted"|"split-face"|"whole-shifted"|"whole-face"|"direct";gridSize:0|2|4|6;grid:NativeSdfGrid|null;prefix:Uint8Array;passes:readonly NativeSdfDrawPass[]}>;
 export function nativeSdfPrepare(input:NativeSdfDescriptorInput):NativeSdfPrepared;
+export function nativeSdfPassPrefix(prefix:Uint8Array,mode:4|-4|5|-5):Uint8Array;
 export function nativeSdfBindPrefix(template:Uint8Array,prefix:Uint8Array):Uint8Array;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;
