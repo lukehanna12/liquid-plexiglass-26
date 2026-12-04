@@ -106,7 +106,10 @@
         "tests/native_spring_batch.rs",
         "native/verify-native-vector-merge.py",
         "native/verify-native-cross-merge.py",
-        "native/verify-native-spring-parameters.py"
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
       ]
     },
     {

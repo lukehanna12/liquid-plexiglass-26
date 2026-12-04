@@ -180,6 +180,150 @@ pub struct ResolvedSpringParameters {
     pub damping_fraction: f64,
     pub blend_duration: f64,
 }
+const CURVE_QUANTUM: f64 = 1. / 1048576.;
+fn curve_coefficients(p: f64, q: f64) -> [f64; 3] {
+    let c = 3. * p;
+    let b = 3. * (q - p) - c;
+    [1. - c - b, b, c]
+}
+fn curve_sample([a, b, c]: [f64; 3], t: f64) -> f64 {
+    ((a * t + b) * t + c) * t
+}
+fn curve_derivative([a, b, c]: [f64; 3], t: f64) -> f64 {
+    (3. * a * t + 2. * b) * t + c
+}
+fn curve_root(c: [f64; 3], x: f64) -> Result<f64> {
+    let mut t = x;
+    for _ in 0..8 {
+        let e = curve_sample(c, t) - x;
+        if e.abs() < CURVE_QUANTUM {
+            return Ok(t);
+        }
+        let d = curve_derivative(c, t);
+        if d.abs() < 1e-6 {
+            break;
+        }
+        t -= e / d;
+    }
+    let (mut lo, mut hi) = (0., 1.);
+    t = x;
+    for _ in 0..128 {
+        let v = curve_sample(c, t);
+        if (v - x).abs() < CURVE_QUANTUM {
+            return Ok(t);
+        }
+        if x > v {
+            lo = t;
+        } else {
+            hi = t;
+        }
+        let z = (hi - lo) * 0.5 + lo;
+        if z == t {
+            return Ok(t);
+        }
+        t = z;
+    }
+    Err(Error("unresolved cubic curve root"))
+}
+fn curve_quantize(v: f64) -> f64 {
+    (v / CURVE_QUANTUM).round() * CURVE_QUANTUM
+}
+/// Resolved native cubic UnitCurve; the derivative is absent for a
+/// nonfinite native slope. Explicit controls, independent of pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCubicCurve {
+    pub value: f64,
+    pub velocity: Option<f64>,
+}
+pub fn resolved_cubic_curve(controls: [f64; 4], progress: f64) -> Result<ResolvedCubicCurve> {
+    let [x1, y1, x2, y2] = controls;
+    if !controls.into_iter().all(f64::is_finite)
+        || !progress.is_finite()
+        || !(0. ..=1.).contains(&x1)
+        || !(0. ..=1.).contains(&x2)
+        || y1.abs() > 4.
+        || y2.abs() > 4.
+    {
+        return Err(Error("invalid resolved cubic curve"));
+    }
+    let a = curve_coefficients(x1, x2);
+    let b = curve_coefficients(y1, y2);
+    let t = curve_root(a, progress.clamp(0., 1.))?;
+    let (dx, dy) = (curve_derivative(a, t), curve_derivative(b, t));
+    let value = curve_quantize(curve_sample(b, t));
+    let slope = if dx == 0. {
+        if dy == 0. {
+            1.
+        } else {
+            f64::INFINITY
+        }
+    } else {
+        curve_quantize(dy / dx)
+    };
+    if !value.is_finite() {
+        return Err(Error("nonfinite resolved cubic value"));
+    }
+    Ok(ResolvedCubicCurve {
+        value,
+        velocity: slope.is_finite().then_some(slope),
+    })
+}
+/// Native timing animation: no animation velocity, endpoint inclusive,
+/// no logical-completion latch of its own.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCubicAnimation<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_cubic_animation<const N: usize>(
+    kind: ResolvedSpringKind,
+    controls: [f64; 4],
+    duration: f64,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedCubicAnimation<N>> {
+    if kind.width() != N
+        || !duration.is_finite()
+        || duration < 0.
+        || !elapsed.is_finite()
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid resolved cubic animation"));
+    }
+    let curve = resolved_cubic_curve(
+        controls,
+        if duration == 0. || elapsed <= 0. {
+            0.
+        } else if elapsed >= duration {
+            1.
+        } else {
+            elapsed / duration
+        },
+    )?;
+    if duration == 0. || elapsed > duration {
+        return Ok(ResolvedCubicAnimation {
+            position: None,
+            velocity: None,
+            logical_complete: false,
+            finished: true,
+        });
+    }
+    let position = target.map(|x| kind.round(x * kind.round(curve.value)));
+    if !position.into_iter().all(f64::is_finite) {
+        return Err(Error("nonfinite resolved cubic animation"));
+    }
+    Ok(ResolvedCubicAnimation {
+        position: Some(position),
+        velocity: None,
+        logical_complete: false,
+        finished: false,
+    })
+}
+
 /// Native public duration/bounce constructor (interactive uses extra bounce).
 /// Rejects the native infinite-damping sentinel outside the finite solver.
 pub fn resolved_spring_parameters(

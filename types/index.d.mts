@@ -214,6 +214,10 @@ export type ResolvedSpringKind="scalar32"|"scalar64"|"pair64";
 export interface ResolvedSpringParameters {readonly response:number;readonly dampingFraction:number;readonly blendDuration:number;}
 export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly position:readonly number[];readonly velocity:readonly number[];readonly acceleration:readonly number[];readonly time:number;readonly start:number;readonly blendDelta:number;readonly logicalComplete:boolean;readonly finished:boolean;}
 export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
+export interface ResolvedCubicCurve {readonly value:number;readonly velocity:number|null;}
+export interface ResolvedCubicAnimation {readonly position:readonly number[]|null;readonly velocity:null;readonly logicalComplete:false;readonly finished:boolean;}
+export function resolvedCubicCurve(controls:readonly [number,number,number,number],progress:number):ResolvedCubicCurve;
+export function resolvedCubicAnimation(kind:ResolvedSpringKind,controls:readonly [number,number,number,number],duration:number,target:readonly number[],elapsed:number):ResolvedCubicAnimation;
 export function resolvedSpringParameters(duration:number,bounce:number,blendDuration:number,interactive?:boolean):ResolvedSpringParameters;
 export function resolvedSpringFromSample(kind:ResolvedSpringKind,position:readonly number[],elapsed:number,logicalComplete:boolean):ResolvedSpringState;
 export function resolvedSpringAdvance(state:ResolvedSpringState,params:ResolvedSpringParameters,target:readonly number[],elapsed:number):ResolvedSpringState;

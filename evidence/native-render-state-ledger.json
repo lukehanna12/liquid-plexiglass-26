@@ -675,15 +675,19 @@
     {
       "id": "time-nonspring",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "time-animation-selection",
-        "time-clock"
+        "time-clock",
+        "time-cubic-animation-resolved"
       ],
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py"
       ],
-      "limitation": "Native cubic/timing functions, duration, clamp, repetition and per-component trajectories."
+      "limitation": "Public cubic UnitCurve/timing evaluation reconstructed and exact across retained finite controls, including integrated timing-to-spring trajectories. Native circular curves, interpolating spring, wrappers and early-finish delegation remain open.",
+      "qualification": "Direct native numerical batches and independent production replay."
     },
     {
       "id": "time-transition",
@@ -1719,9 +1723,11 @@
         "evidence/qualification/native-cross-merge/receipt.json",
         "native/verify-native-cross-merge.py",
         "tests/native-spring-batch.test.mjs",
-        "tests/native_spring_batch.rs"
+        "tests/native_spring_batch.rs",
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py"
       ],
-      "limitation": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state.",
+      "limitation": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved.",
       "qualification": "810 native contexts with independently sampled old position, 5712 bit-exact outputs in Python, Rust and JS."
     },
     {
@@ -1755,6 +1761,56 @@
       ],
       "limitation": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim.",
       "qualification": "macOS 26.5 SDK inline constructor branch arithmetic and direct 25F80 Animation.base words for 1368 triples; independent Python, JavaScript and Rust replay of 1224 finite triples plus 144 native infinite damping rejections."
+    },
+    {
+      "id": "time-cubic-root-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "limitation": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven.",
+      "qualification": "Direct public native discovery and separate randomized held-out batch, independent Python, Rust and JavaScript numerical replay."
+    },
+    {
+      "id": "time-cubic-quantization",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "limitation": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof.",
+      "qualification": "Native ARM instruction sequence for cubic output (0x22d41876c through 0x22d41877c; same sequence in BezierAnimation.animate); 25,832 exact UnitCurve values and 13,870 native animation samples independently replayed."
+    },
+    {
+      "id": "time-cubic-animation-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-cubic-root-resolved",
+        "time-cubic-quantization",
+        "time-spring-cross-family-handoff"
+      ],
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "limitation": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open.",
+      "qualification": "13,870 direct native animation samples in both scalar lanes plus 675 reused native timing-to-fluid contexts with 4,758 exact subsequent samples and independently calculated prior position."
     }
   ],
   "closureEvents": [
@@ -1805,6 +1861,18 @@
       "check": "native/verify-native-spring-parameters.py",
       "proofScope": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim.",
       "independentVerification": "macOS 26.5 SDK inline constructor branch arithmetic and direct 25F80 Animation.base words for 1368 triples; independent Python, JavaScript and Rust replay of 1224 finite triples plus 144 native infinite damping rejections."
+    },
+    {
+      "id": "time-cubic-quantization-25f80-batch",
+      "operation": "time-cubic-quantization",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json",
+      "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+      "check": "native/verify-native-cubic-timing.py",
+      "proofScope": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof.",
+      "independentVerification": "Native ARM instruction sequence for cubic output (0x22d41876c through 0x22d41877c; same sequence in BezierAnimation.animate); 25,832 exact UnitCurve values and 13,870 native animation samples independently replayed."
     }
   ],
   "sourceCoverage": [
@@ -1921,7 +1989,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "bca2bea1859211f524eb1de14e07053400ddeab4",
+      "gitBlob": "03fee80c464e1e767bc696fd7fb0d4aa185673d5",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -1930,6 +1998,9 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-cubic-animation-resolved",
+        "time-cubic-quantization",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
@@ -2022,7 +2093,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "eabfafb7becfc3c24bfa7d7523629e5e68de5096",
+      "gitBlob": "b0f16e7b66aa157062f4d9a5d6aa67bb2586e7fa",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2419,7 +2490,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "f1caba300fa934a0612662b5d95c8899c69e5070",
+      "gitBlob": "b75b98316b1b84db386ddc69b3eff22cbe3df923",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2545,7 +2616,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "97a85e2a44d4275e8fa5566bbb01ee623bd22458",
+      "gitBlob": "137e4b0dcd82710d963ac8c754ee9d7de23acb6c",
       "classification": "host",
       "operations": [
         "env-public",
@@ -2927,7 +2998,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "8702b31f74517d64819e38b31de73503c475a7fc",
+      "gitBlob": "60f2b14433153aab4ef675e588d2074078851fdf",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3032,7 +3103,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "8df950edc4e7f2177826b7872c25af3cdbc8ffb3",
+      "gitBlob": "9df3651298fdba625c467569a496dc375db1a2e6",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3041,6 +3112,9 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-cubic-animation-resolved",
+        "time-cubic-quantization",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
@@ -3383,7 +3457,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "34d9c844c413ccae86234b25e8e987ec3bfd05d9",
+      "gitBlob": "3c1232d8ced6f183066060fd40f6ed269c35a100",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4301,7 +4375,7 @@
       ]
     },
     {
-      "annotationSHA256": "36dc3ddcd9aed31dc9d2a5b5247741db3c31733157395ebdb0ddafc58ba31b19",
+      "annotationSHA256": "95f1997eeaa3280935cfadac786fa5a49e82ec401cca0ffbe40321527a7d7e2a",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5043,7 +5117,7 @@
       ]
     },
     {
-      "annotationSHA256": "73ab3e99dd6c4dbd08fc03434fc6a581b1744a84a59d1b88640191ade1cbb05d",
+      "annotationSHA256": "252e5a79919e805c82d73527c611721ddb5cee7be4d1d17721bf73e29043a841",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5690,7 +5764,7 @@
       ]
     },
     {
-      "annotationSHA256": "ab0890b9f21226387d82af70c1740d1c40be60a04bef91c64c924ebdeb6af2b9",
+      "annotationSHA256": "599a8377c1e50967e8b910fdedc764c72430e0cac399b23ee1763911b661533b",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5744,7 +5818,7 @@
       ]
     },
     {
-      "annotationSHA256": "471dd338934f154ff4d8939bee11e7b5459320defebb83402d91cc15822380f6",
+      "annotationSHA256": "3ac548ad61c2238b8710818bd56acdb72d8a6130727cfe7a6d0a420983382059",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -5908,7 +5982,7 @@
       ]
     },
     {
-      "annotationSHA256": "4e14aa726b159450dbeae9fa861125b965d5e636d82a25130083f3d4ff763b36",
+      "annotationSHA256": "5b8001cab4c5e2911ad6860ba6de0848bb5f8bfc4e8c6a237dc60cf2dab2450f",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5970,7 +6044,7 @@
       ]
     },
     {
-      "annotationSHA256": "0d13a38abceb6ab543c24392b08351e940b88b9501c948316284255f8c1c7a25",
+      "annotationSHA256": "01fe9b2dfd123213c3abe14b08b49609b76018788d6c90823e5a9369c526b19f",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6128,7 +6202,7 @@
       ]
     },
     {
-      "annotationSHA256": "036b7368d76e529b4869d711e0704e002738cec425c46190c292a32fe47d9be4",
+      "annotationSHA256": "ca4b3d5941ff00774dbc12faf75e38dec679f2fb9a0e1dff7c20b797eac2a854",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6221,7 +6295,7 @@
       ]
     },
     {
-      "annotationSHA256": "7027a231ce1e0882d9d28a033fe1610b45356cedf8c7f20c9e83753edef7cb03",
+      "annotationSHA256": "94246329e04850ed701c85490a84c8e8bc3cd604aa4aadf4c341ed6f66f7db7c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6304,7 +6378,7 @@
       ]
     },
     {
-      "annotationSHA256": "7a0b1f425e9bfb28baa6f9081b43d48369d801bf5bdaf45084b8646ba2f7d9f5",
+      "annotationSHA256": "863dd790368aecbe3f4c1a1964cfebec2c996e12ab84f11a8d4fadff4d7a4456",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6379,7 +6453,7 @@
       ]
     },
     {
-      "annotationSHA256": "a7c894fde100acb37a12509d5f6a7f6fa7318bbef8c2c8704afe83faf7390721",
+      "annotationSHA256": "97bc47e51b451bf1367c4b586be7551ce22afc88b634a582c10ac704307a8274",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6388,7 +6462,7 @@
       ]
     },
     {
-      "annotationSHA256": "fc39c6023bf809ffc06ed1fd3da3abfa2e22b58e66f55b928a438c0b0c5d4729",
+      "annotationSHA256": "1aabbf752b392e2e744faec3278e2d38f24afe1374dc0a4c1fe1c6ae896e83b5",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6409,7 +6483,7 @@
       ]
     },
     {
-      "annotationSHA256": "7bd6a8cf1141de404ebfe8cad1006ecdd19ecf466b63c2ffb820dace75dfefe6",
+      "annotationSHA256": "207d1683c26494b23e4a0959525cc2f19eb509de00186b256679a7fb785b201f",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9058,7 +9132,7 @@
       ]
     },
     {
-      "annotationSHA256": "1c7ea7cbc5f5c315525e83377347b884336d8152fc541a1ec498e4001e6b7442",
+      "annotationSHA256": "fe2ff3a19cf1320c787792fc5cc24f874e4a2191d76b2135912beb3fda96232e",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9356,7 +9430,7 @@
       ]
     },
     {
-      "annotationSHA256": "a9495625e3286aa5ad5c465acf0e550e5d27e01c8ae3307f60e6414c1bcc1983",
+      "annotationSHA256": "e2bc6ae991d489deba3ea42d7f3c0cf7e1f9fa2a68ffb08d718a0e2574713dfb",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9627,7 +9701,7 @@
       ]
     },
     {
-      "annotationSHA256": "f076a55b8fa8b6bc10b4f8b99e53d0bd117e467d070fbfdd7a125b44210921df",
+      "annotationSHA256": "faf82474bf5cc8596de6a99ec88c1bedbcd26d30bea22ce3c9e0ea97529bbcd5",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9637,6 +9711,9 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-cubic-animation-resolved",
+        "time-cubic-quantization",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
@@ -9652,7 +9729,7 @@
       ]
     },
     {
-      "annotationSHA256": "603b9da82579b05279e99e29a5db3273d0042de78aac9a5e65c176174144ee45",
+      "annotationSHA256": "b96272298608289ae8fd09a09369cff54028cd277fa283e9e33e5556091ee3fd",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9662,6 +9739,9 @@
         "feedback-reduction",
         "feedback-target",
         "time-animation-merge-dispatch",
+        "time-cubic-animation-resolved",
+        "time-cubic-quantization",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-finish-resolved-scalar",
         "time-response-blend-resolved",
@@ -9866,7 +9946,7 @@
       ]
     },
     {
-      "annotationSHA256": "a43d370f56eaf4cf3e3b2ca424740181cd5f35d41060f66f48372e51bc94d669",
+      "annotationSHA256": "781212853d17c09fb3ea87124ba67ee0ee226fbc50548da1191ee328ebe5473c",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -9887,7 +9967,7 @@
       ]
     },
     {
-      "annotationSHA256": "0eab093152d645ca71f0a7836acd4aa5c2946f7c3445307f585a091cf39c107a",
+      "annotationSHA256": "2fc76e5f487d3759bafd8672ff9bf2913bca750ef2d439dfa6dd475848ca3165",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -9950,7 +10030,7 @@
       ]
     },
     {
-      "annotationSHA256": "cef0f62b4a126aa92d618a13133abdea32835a9371140ee40e05e9fa9b92e8d8",
+      "annotationSHA256": "22d75eb5ed3ad8618b1b82a99e2919687253d530f57216763582722093cce747",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -9992,7 +10072,7 @@
       ]
     },
     {
-      "annotationSHA256": "a7778e40e0c88fa91ced6859eb7ca0a0e7bd7bd20bf91f567dd829ba968b4471",
+      "annotationSHA256": "6b351a14a9cc44efa25ef68ffa076d45124d2ab4e6d2acd5255f597efbc6b6ab",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10034,7 +10114,7 @@
       ]
     },
     {
-      "annotationSHA256": "a8f85ac45d25bb38c31480e3f15b38b285d1fa5ce96dcb61728fefa48e8dec7e",
+      "annotationSHA256": "90e97ddf7820cd02f82a09c40b156eba1490c4c7c150b82c73e3e4577a4c030a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10076,7 +10156,7 @@
       ]
     },
     {
-      "annotationSHA256": "3818d863b8543ce545f99b180e297d7b0b27f7a70804cad5276d4cdd86331dca",
+      "annotationSHA256": "7efde2ff366087477b0de3ca7a030c1832f60fba459845b0552389405ad22d64",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10118,7 +10198,7 @@
       ]
     },
     {
-      "annotationSHA256": "92afca261d393558836991b3ccd2de860e4b1236babd981a4307ca62148dfad1",
+      "annotationSHA256": "1ee98a26f2d849170c25b218fcd31a42adb287f973a8859d724663d33107978d",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11140,6 +11220,39 @@
       "sha256": "37c2a8d0e7300f2f6494e289e807280a05631087ba5215c45e866a4e59d39887",
       "check": "native/verify-native-cross-merge.py",
       "remaining": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim."
+    },
+    {
+      "id": "time-cubic-root-resolved-25f80-batch",
+      "operation": "time-cubic-root-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json",
+      "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+      "check": "native/verify-native-cubic-timing.py",
+      "remaining": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven."
+    },
+    {
+      "id": "time-cubic-animation-resolved-25f80-batch",
+      "operation": "time-cubic-animation-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json",
+      "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+      "check": "native/verify-native-cubic-timing.py",
+      "remaining": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open."
+    },
+    {
+      "id": "time-nonspring-25f80-cubic",
+      "operation": "time-nonspring",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json",
+      "sha256": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+      "check": "native/verify-native-cubic-timing.py",
+      "remaining": "Public cubic UnitCurve/timing evaluation reconstructed and exact across retained finite controls, including integrated timing-to-spring trajectories. Native circular curves, interpolating spring, wrappers and early-finish delegation remain open."
     }
   ],
   "inventoryAdmissions": [
@@ -11190,6 +11303,24 @@
       "status": "open",
       "reason": "New proper sub-operation of the public parameter mapping; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-spring-parameters/receipt.json"
+    },
+    {
+      "operation": "time-cubic-root-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json"
+    },
+    {
+      "operation": "time-cubic-quantization",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json"
+    },
+    {
+      "operation": "time-cubic-animation-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-cubic-timing/receipt.json"
     }
   ]
 }

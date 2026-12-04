@@ -37,6 +37,56 @@ export function resolvedScalarSpringFinished(delta,position,velocity,acceleratio
 const vectorWidth=kind=>kind==="pair64"?4:kind==="scalar32"||kind==="scalar64"?1:0;
 const springRound=kind=>kind==="scalar32"?f:x=>x;
 const finiteVector=(xs,n)=>Array.isArray(xs)&&xs.length===n&&Array.from(xs).every(Number.isFinite);
+// Resolved native cubic UnitCurve. The retained public probe qualifies
+// the numerical root reconstruction, not the inaccessible helper body.
+// Native output is rounded to an exact binary grid, independent of pixels.
+const curveQuantum=2**-20;
+const curveCoefficients=(p,q)=>{const c=3*p,b=3*(q-p)-c;return [1-c-b,b,c];};
+const curveSample=([a,b,c],t)=>((a*t+b)*t+c)*t;
+const curveDerivative=([a,b,c],t)=>(3*a*t+2*b)*t+c;
+function curveRoot(c,x){
+ let t=x;
+ for(let i=0;i<8;i++){
+  const e=curveSample(c,t)-x;
+  if(Math.abs(e)<curveQuantum)return t;
+  const d=curveDerivative(c,t);
+  if(Math.abs(d)<1e-6)break;
+  t-=e/d;
+ }
+ let lo=0,hi=1;t=x;
+ for(let i=0;i<128;i++){
+  const v=curveSample(c,t);
+  if(Math.abs(v-x)<curveQuantum)return t;
+  if(x>v)lo=t;else hi=t;
+  const z=(hi-lo)*.5+lo;
+  if(z===t)return t;t=z;
+ }
+ throw RangeError("Unresolved cubic curve root");
+}
+function curveQuantize(v){
+ const a=Math.abs(v/curveQuantum),n=Math.floor(a);
+ return (v<0||Object.is(v,-0)?-1:1)*(n+Number(a-n>=.5))*curveQuantum;
+}
+export function resolvedCubicCurve(controls,progress){
+ if(!finiteVector(controls,4)||!Number.isFinite(progress)||controls[0]<0||controls[0]>1||controls[2]<0||controls[2]>1||Math.abs(controls[1])>4||Math.abs(controls[3])>4)throw RangeError("Invalid resolved cubic curve");
+ const x=Math.max(0,Math.min(1,progress));
+ const a=curveCoefficients(controls[0],controls[2]),b=curveCoefficients(controls[1],controls[3]);
+ const t=curveRoot(a,x),dx=curveDerivative(a,t),dy=curveDerivative(b,t);
+ const value=curveQuantize(curveSample(b,t)),slope=dx===0?(dy===0?1:null):curveQuantize(dy/dx);
+ if(!Number.isFinite(value))throw RangeError("Nonfinite resolved cubic value");
+ return Object.freeze({value,velocity:Number.isFinite(slope)?slope:null});
+}
+// Animation.timingCurve returns no animation velocity; the UnitCurve
+// derivative above is a distinct quantity. The endpoint is inclusive.
+export function resolvedCubicAnimation(kind,controls,duration,target,elapsed){
+ const n=vectorWidth(kind),q=springRound(kind);
+ if(!n||!finiteVector(target,n)||!target.every(x=>Number.isFinite(q(x))&&q(x)===x)||!Number.isFinite(duration)||duration<0||!Number.isFinite(elapsed))throw RangeError("Invalid resolved cubic animation");
+ const curve=resolvedCubicCurve(controls,duration===0||elapsed<=0?0:elapsed>=duration?1:elapsed/duration);
+ if(duration===0||elapsed>duration)return Object.freeze({position:null,velocity:null,logicalComplete:false,finished:true});
+ const position=target.map(x=>q(x*q(curve.value)));
+ if(!position.every(Number.isFinite))throw RangeError("Nonfinite resolved cubic animation");
+ return Object.freeze({position:Object.freeze(position),velocity:null,logicalComplete:false,finished:false});
+}
 const freezeSpring=s=>Object.freeze({...s,position:Object.freeze(s.position),velocity:Object.freeze(s.velocity),acceleration:Object.freeze(s.acceleration)});
 export function resolvedSpringZero(kind){
  const n=vectorWidth(kind);if(!n)throw RangeError("Unsupported resolved spring vector");
