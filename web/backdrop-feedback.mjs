@@ -144,6 +144,42 @@ export function resolvedMaterialHDRDecode(payload){
  if(![r,g,b,a].every(Number.isFinite))throw RangeError("HDR decoding overflow");
  return Object.freeze({linearRGBA:Object.freeze([r,g,b,a]),headroom:payload[4]>0?payload[4]:null});
 }
+// Resolved native style-key field projection. Input is the 49-byte
+// descriptor in hexadecimal, excluding stride padding. The two observed
+// payloadless Base cases are Regular (1) and Clear (3). Native padding is
+// deliberately excluded from identity; no private table hash is inferred.
+function materialStyleKeyValid(key){
+ if(typeof key!=="string"||!/^[0-9a-f]{62}$/.test(key))return false;
+ const at=i=>parseInt(key.slice(i*2,i*2+2),16);
+ return [1,3].includes(at(0))&&at(1)===0&&at(2)<=2&&at(19)<=4&&at(20)<=2&&at(21)<=2&&at(30)<=1;
+}
+export function resolvedMaterialStyleKey(descriptor){
+ if(typeof descriptor!=="string"||!/^[0-9a-fA-F]{98}$/.test(descriptor))throw RangeError("Invalid native style descriptor");
+ const h=descriptor.toLowerCase();
+ if(h.slice(2,24)!=="0".repeat(22)||h.slice(24,26)!=="c0")throw RangeError("Unsupported native Base payload");
+ const key=h.slice(0,2)+h.slice(26,30)+h.slice(32,70)+h.slice(80,98);
+ if(!materialStyleKeyValid(key))throw RangeError("Unsupported resolved style key fields");
+ return key;
+}
+export function resolvedMaterialStyleCombine(lhs,rhs,subtract=false){
+ if(typeof subtract!=="boolean"||!Array.isArray(lhs)||!Array.isArray(rhs)||lhs.length>4096||rhs.length>4096)throw RangeError("Invalid style mix");
+ const map=entries=>{
+  const m=new Map();
+  for(const e of entries){
+   if(!Array.isArray(e)||e.length!==2||!materialStyleKeyValid(e[0])||!Number.isFinite(e[1])||e[1]===0||m.has(e[0]))throw RangeError("Invalid resolved style entry");
+   m.set(e[0],e[1]);
+  }
+  return m;
+ };
+ const a=map(lhs),b=map(rhs);
+ for(const [key,value] of b){
+  const v=subtract?(a.get(key)??0)-value:(a.get(key)??0)+value;
+  if(!Number.isFinite(v))throw RangeError("Style coefficient overflow");
+  if(v===0)a.delete(key);else a.set(key,v);
+ }
+ if(a.size>4096)throw RangeError("Style mix extent overflow");
+ return Object.freeze(Array.from(a).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0).map(e=>Object.freeze(e)));
+}
 // Native delay/speed/logical wrapper clock. The caller supplies the
 // explicit wrapper stack in construction order (inner to outer).
 // Logical completion is resolved AFTER child execution; the outermost

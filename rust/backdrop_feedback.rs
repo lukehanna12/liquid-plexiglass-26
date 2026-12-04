@@ -396,6 +396,75 @@ pub fn resolved_material_hdr_decode(payload: [f32; 5]) -> Result<ResolvedMateria
     })
 }
 
+/// Canonical style-key field words, not a native hash or table slot.
+pub type ResolvedMaterialStyleKey = [u8; 31];
+fn material_style_key_valid(key: &ResolvedMaterialStyleKey) -> bool {
+    matches!(key[0], 1 | 3)
+        && key[1] == 0
+        && key[2] <= 2
+        && key[19] <= 4
+        && key[20] <= 2
+        && key[21] <= 2
+        && key[30] <= 1
+}
+/// Project the 49-byte resolved style descriptor, ignoring native padding.
+pub fn resolved_material_style_key(descriptor: &[u8; 49]) -> Result<ResolvedMaterialStyleKey> {
+    if descriptor[1..12].iter().any(|&x| x != 0) || descriptor[12] != 192 {
+        return Err(Error("unsupported native Base payload"));
+    }
+    let mut key = [0; 31];
+    key[0] = descriptor[0];
+    key[1..3].copy_from_slice(&descriptor[13..15]);
+    key[3..22].copy_from_slice(&descriptor[16..35]);
+    key[22..31].copy_from_slice(&descriptor[40..49]);
+    if !material_style_key_valid(&key) {
+        return Err(Error("unsupported resolved style key fields"));
+    }
+    Ok(key)
+}
+pub fn resolved_material_style_combine(
+    lhs: &[(ResolvedMaterialStyleKey, f64)],
+    rhs: &[(ResolvedMaterialStyleKey, f64)],
+    subtract: bool,
+) -> Result<Vec<(ResolvedMaterialStyleKey, f64)>> {
+    fn map(
+        entries: &[(ResolvedMaterialStyleKey, f64)],
+    ) -> Result<std::collections::BTreeMap<ResolvedMaterialStyleKey, f64>> {
+        if entries.len() > 4096 {
+            return Err(Error("invalid style mix"));
+        }
+        let mut m = std::collections::BTreeMap::new();
+        for &(key, value) in entries {
+            if !material_style_key_valid(&key)
+                || !value.is_finite()
+                || value == 0.
+                || m.insert(key, value).is_some()
+            {
+                return Err(Error("invalid resolved style entry"));
+            }
+        }
+        Ok(m)
+    }
+    let mut a = map(lhs)?;
+    let b = map(rhs)?;
+    for (key, value) in b {
+        let old = a.get(&key).copied().unwrap_or(0.);
+        let v = if subtract { old - value } else { old + value };
+        if !v.is_finite() {
+            return Err(Error("style coefficient overflow"));
+        }
+        if v == 0. {
+            a.remove(&key);
+        } else {
+            a.insert(key, v);
+        }
+    }
+    if a.len() > 4096 {
+        return Err(Error("style mix extent overflow"));
+    }
+    Ok(a.into_iter().collect())
+}
+
 /// Native resolved wrapper clock, in construction order (inner to outer).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ResolvedAnimationWrapper {

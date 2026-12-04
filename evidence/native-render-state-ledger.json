@@ -620,7 +620,9 @@
         "time-material-hdr-norm-resolved",
         "time-material-extra-norm-reduction",
         "time-material-hdr-encode-resolved",
-        "time-material-hdr-decode-resolved"
+        "time-material-hdr-decode-resolved",
+        "time-material-style-key-layout",
+        "time-material-style-key-mix"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
@@ -630,9 +632,11 @@
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "evidence/qualification/native-hdr-producer/receipt.json",
-        "native/verify-native-hdr-producer.py"
+        "native/verify-native-hdr-producer.py",
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-style-keys.py"
       ],
-      "limitation": "Private scalar, opaque sparse and concrete HDR arithmetic plus default resolved HDR color producer and inverse causally joined through actual mounted tint animation. Differing public metadata arithmetic is now verified. Semantic keys, table allocation/order, nonzero private pair, automatic color-space/metadata selection and full private payload production remain open.",
+      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer and inverse. Sparse key type and nine configuration fields identified, native Regular/Clear light/dark style-key mixtures replay exactly. Reflection identifies focusOffset as UnitPoint, but nonzero private focus state, automatic key assembly, interaction-state production, table hashing/allocation and material-to-filter generation remain open.",
       "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
     },
     {
@@ -2011,9 +2015,11 @@
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
         "tests/native_material_vector.rs",
-        "evidence/qualification/native-spring-batch/receipt.json"
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-style-keys.py"
       ],
-      "limitation": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified.",
+      "limitation": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified.",
       "qualification": "178 direct causal private add/subtract joins (89 held-out Clear), 172 multi-key and ten cancellations, pinned dispatch target and independent exact Python/Rust/JS numerical replay."
     },
     {
@@ -2148,6 +2154,39 @@
       ],
       "limitation": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
       "qualification": "5120 public native contexts including 4392 differing metadata pairs, exact 10240 add/sub and 5120 scale joins, exact sentinel decode, pinned getter/setter and prior arithmetic bodies. Independent Python/Rust/JS."
+    },
+    {
+      "id": "time-material-style-key-layout",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-style-keys.py",
+        "tests/native-style-keys.test.mjs",
+        "tests/native_style_keys.rs"
+      ],
+      "limitation": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred.",
+      "qualification": "Actual native sparse subtraction key metadata causal join at 0x2400278bc, reflected nominal field descriptors, size/stride and offset vectors, retained native tag injection bytes and independent structural verification; live key projection passes production Rust and JS."
+    },
+    {
+      "id": "time-material-style-key-mix",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-material-style-key-layout",
+        "time-material-sparse-add-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-style-keys.py",
+        "tests/native-style-keys.test.mjs",
+        "tests/native_style_keys.rs"
+      ],
+      "limitation": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open.",
+      "qualification": "Two independent mounted style/tint/scheme transition batches, 1168 sparse coefficient entries, 11 exact cancellations, bit-exact independent Python/Rust/JS replay of all 200 joins."
     }
   ],
   "closureEvents": [
@@ -2270,6 +2309,18 @@
       "check": "native/verify-native-hdr-producer.py",
       "proofScope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
       "independentVerification": "5120 public native contexts including 4392 differing metadata pairs, exact 10240 add/sub and 5120 scale joins, exact sentinel decode, pinned getter/setter and prior arithmetic bodies. Independent Python/Rust/JS."
+    },
+    {
+      "id": "time-material-style-key-layout-25f80-batch",
+      "operation": "time-material-style-key-layout",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-style-keys/receipt.json",
+      "sha256": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07",
+      "check": "native/verify-native-style-keys.py",
+      "proofScope": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred.",
+      "independentVerification": "Actual native sparse subtraction key metadata causal join at 0x2400278bc, reflected nominal field descriptors, size/stride and offset vectors, retained native tag injection bytes and independent structural verification; live key projection passes production Rust and JS."
     }
   ],
   "sourceCoverage": [
@@ -2386,7 +2437,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "c78abd998621159973dae39506947b3e5aa853f3",
+      "gitBlob": "a9a2875a0c6c4cae6b52b14651f1d3d8cf23f71c",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2414,6 +2465,8 @@
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
         "time-material-sparse-scale-resolved",
+        "time-material-style-key-layout",
+        "time-material-style-key-mix",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -2508,7 +2561,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "1a9081f25868e2f7b30634d9c8ff83e6c55629b6",
+      "gitBlob": "bfd446a0a2b780d672791189830a8b4ca19c95df",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2905,7 +2958,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "bf491f82b8884ee64c1034f126e65f87f99a9264",
+      "gitBlob": "a8f9b20539c634f9a1209f6811361a99f4105db2",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3031,7 +3084,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "46a2b110ad3e9a770297a9ef55d0f9ca4d687516",
+      "gitBlob": "6f176b6f9e517916016cc3c89b1ea442bfb72f58",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3413,7 +3466,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "c1bff9e4c6603b55a2eacc6fb4705dfa4f26bf0e",
+      "gitBlob": "c84024693292d9b1cba9389e4c262a32a01b9871",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3518,7 +3571,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "045430dfadd3e8483c0dc0a10f03b5ef4737e11f",
+      "gitBlob": "e3fe03e6edf0b10a13cffe20406de6b53e310b4f",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3546,6 +3599,8 @@
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
         "time-material-sparse-scale-resolved",
+        "time-material-style-key-layout",
+        "time-material-style-key-mix",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -3890,7 +3945,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "3896eae508c8f6256ea7f6719a771f1d15319f0c",
+      "gitBlob": "47ed1b74a910f45b1dcd634f9c3211cbda3b398f",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4808,7 +4863,7 @@
       ]
     },
     {
-      "annotationSHA256": "c66aee1a949d4e505c61bab733bb3a3b5f6100087eec7d39829b004ef066c104",
+      "annotationSHA256": "27591e361e3a89b3fb1d38720f2365d44358763b4b798fa77880f12c158fd316",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5550,7 +5605,7 @@
       ]
     },
     {
-      "annotationSHA256": "8a941c833977eaa8bb94efec8f8375e0f846004fdb726f57f44341843f35e447",
+      "annotationSHA256": "9386e52e2672dc734f777c5b69abaa07ffb1334d482109ecd073420101b0f7a1",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6197,7 +6252,7 @@
       ]
     },
     {
-      "annotationSHA256": "27ce74efbcc22fe3825b87840866713f4efe1a7c280f72ea806707c59d173335",
+      "annotationSHA256": "f15edd8c125ea6399cb79af20a92c39580972a5b9bb87b0761f0770fedc9d860",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6251,7 +6306,7 @@
       ]
     },
     {
-      "annotationSHA256": "a3569ae4b7661890900a5651a71eb44470d4f06cb636b1da729daa34eac02d6b",
+      "annotationSHA256": "a68bb81e15956189370cfea7ad4855d185bc485d9bc17acb877162d535db41ec",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6415,7 +6470,7 @@
       ]
     },
     {
-      "annotationSHA256": "b4f5a87ebeffa3fb25ee2ef7cd8ead2c5c8a4d4e421a5c105b1e495948a7553c",
+      "annotationSHA256": "b0d4e1bb311df5b3e2d83a783ab19e5c959b087cbb5817c4526b5553186a93c7",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6477,7 +6532,7 @@
       ]
     },
     {
-      "annotationSHA256": "b9ce85c4859cdeddb0f807d295e81ecffa1a8d3388981717ee6e549656d43f24",
+      "annotationSHA256": "c6bece5542dc7015ecc71343fb200d6f7453f9643e1b843866e02c477487573c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6635,7 +6690,7 @@
       ]
     },
     {
-      "annotationSHA256": "8261a8741866b33c20eaacf6b518a45a98e580608ce54fb2ea5dc992be5791e6",
+      "annotationSHA256": "4eaf0fb2c3705d2fb414881d5db5c684de45105616cc48aae2eb977297e07dca",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6728,7 +6783,7 @@
       ]
     },
     {
-      "annotationSHA256": "35bfa5dfa20275d4928fdbc7239aa808e5b91acc015c357eb354a3e182095fe0",
+      "annotationSHA256": "2a78363297e20532a6afae5d99a9a0af7eb8b29089d2fca691473617af51d5a4",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6811,7 +6866,7 @@
       ]
     },
     {
-      "annotationSHA256": "4ed277741f22efa591748860f1bfc2bb04e62d287bcdef8580b50660863ad3c4",
+      "annotationSHA256": "9e89b179555cac5690cafdbdaa535faea03aff95af745193075b1aaae7d5a0d2",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6886,7 +6941,7 @@
       ]
     },
     {
-      "annotationSHA256": "b2533c1e231c97133ad0f68db79c9f13488e85bcf707da7e4ccad56fd1da5959",
+      "annotationSHA256": "c83513a30b19472a2d1df90e45d1d0f481ab903a93b689036f1bc76adc34339b",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6895,7 +6950,7 @@
       ]
     },
     {
-      "annotationSHA256": "893ea5251f099430c32027c7dd81e63267d2910e61af0bba1ac4407061364605",
+      "annotationSHA256": "6e2258fbfaace0903f104b487ddb573407fb753353aef6b83ef12a440e897848",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6916,7 +6971,7 @@
       ]
     },
     {
-      "annotationSHA256": "d019eb028291dab679e794006d6a338fa057f95b6a2f5cf0e97ec140a260baf5",
+      "annotationSHA256": "3cba79f2dd7e9794fc5753852e4337178148ac116280f0b1daaa65cb657db4dd",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9565,7 +9620,7 @@
       ]
     },
     {
-      "annotationSHA256": "58492ae27f99f9408f4fc9affd7191034feb7fc070262a1aa5092cb4fe998d8c",
+      "annotationSHA256": "32075519762604da4ccfdab8392762e468794d00d701e1e101213ac04cadd4b1",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9863,7 +9918,7 @@
       ]
     },
     {
-      "annotationSHA256": "b42bcd9ea539fbcbc91ba0d87392b5389fc42aa44d0326fb220f84cab46d37e5",
+      "annotationSHA256": "0a2e21829bf03b5700fbdeb4fa0fb31596cfcfec03d4c608330e35a103ee56bd",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10134,7 +10189,7 @@
       ]
     },
     {
-      "annotationSHA256": "f8172b8d506f06c50f919ccb011e306de4908ec1619effea48de0d987b6286cc",
+      "annotationSHA256": "e48f2517d50a85c519d0b4731217be510f92a6d492b50b6312fdff60fc859510",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -10163,6 +10218,8 @@
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
         "time-material-sparse-scale-resolved",
+        "time-material-style-key-layout",
+        "time-material-style-key-mix",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -10180,7 +10237,7 @@
       ]
     },
     {
-      "annotationSHA256": "b458ba40507eb2c3e2464fd7d3eb8c6aee61d2cbcfe13eb92464928b4a022df2",
+      "annotationSHA256": "a21aa41413bef042a8c4f395813e7a53c8c1d7d34f2cb0159fd2b521e223f6d6",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -10209,6 +10266,8 @@
         "time-material-mixed-norm-join",
         "time-material-sparse-add-resolved",
         "time-material-sparse-scale-resolved",
+        "time-material-style-key-layout",
+        "time-material-style-key-mix",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -10415,7 +10474,7 @@
       ]
     },
     {
-      "annotationSHA256": "3b75b34ce278d0205d7fdb752b11266b5a328f6f938c3ee28911ac641fcf9d82",
+      "annotationSHA256": "f15070ac0356990b56d9b34c8ea13e35796279a210f62bc41086d73a5dfe6436",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10436,7 +10495,7 @@
       ]
     },
     {
-      "annotationSHA256": "85244ddff5027ae061803445db954c8d43317220316cc77b35d84966f5746efe",
+      "annotationSHA256": "e5a37fa50dd572d2b7150c7209004fed12bdf148f625d386efff34808d996404",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10499,7 +10558,7 @@
       ]
     },
     {
-      "annotationSHA256": "76b3cb8caaf6158c42af13a554ee4a7a7f0a677a509b81cbb51c7e38abd076cf",
+      "annotationSHA256": "b5714a656582b7922ad5ec3235a7e9ef7a9b5248f6a4021f415d30f56b85d3bd",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10541,7 +10600,7 @@
       ]
     },
     {
-      "annotationSHA256": "049392f6ef9784e150b3b8f4c439052fe78bdb5ff613ed78c88a4e5ef200de59",
+      "annotationSHA256": "697441f06acb4383048e3b5fc3ddc01d9c11d320db7b4ba34b161c1815898562",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10583,7 +10642,7 @@
       ]
     },
     {
-      "annotationSHA256": "6babf9aabdf1845f533168ebebd5f53459b4025d76a98ea5b5cc2d79d0561675",
+      "annotationSHA256": "7eb14e88f05c16158ee6f948506c5d36bf37fd82e76d33af509b4a9e4c34e363",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10625,7 +10684,7 @@
       ]
     },
     {
-      "annotationSHA256": "ecd7b8a74bbaee90dc38a1e097aaa964f100d6bf36a35e5d6139dccb4f4edc55",
+      "annotationSHA256": "2205806e517ffd99dba5b5f41ff3c730328393e883a59c65727ec73aea99e46c",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10667,7 +10726,7 @@
       ]
     },
     {
-      "annotationSHA256": "3eae8e813bc52c52b8b78f87b986a95d95a29757e167a4e00e0423d8f4ae4d56",
+      "annotationSHA256": "56147bd7eb434df6bca7aa59e1d1665bd47da8a43d7d07f275e261ac09adb00f",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11876,6 +11935,17 @@
       "sha256": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e",
       "check": "native/verify-native-hdr-producer.py",
       "remaining": "Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded."
+    },
+    {
+      "id": "time-material-style-key-mix-25f80-batch",
+      "operation": "time-material-style-key-mix",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-style-keys/receipt.json",
+      "sha256": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07",
+      "check": "native/verify-native-style-keys.py",
+      "remaining": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
     }
   ],
   "inventoryAdmissions": [
@@ -12052,6 +12122,18 @@
       "status": "open",
       "reason": "New proper resolved color-animation producer sub-operation; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-hdr-producer/receipt.json"
+    },
+    {
+      "operation": "time-material-style-key-layout",
+      "status": "open",
+      "reason": "New proper private material style-key sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-style-keys/receipt.json"
+    },
+    {
+      "operation": "time-material-style-key-mix",
+      "status": "open",
+      "reason": "New proper private material style-key sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-style-keys/receipt.json"
     }
   ]
 }

@@ -228,6 +228,10 @@ export function resolvedMaterialHDRNorm(orderedColors:readonly ResolvedMaterialH
 export interface ResolvedMaterialHDRColor {readonly linearRGBA:readonly [number,number,number,number];readonly headroom:number|null;}
 export function resolvedMaterialHDREncode(linearRGBA:readonly [number,number,number,number],headroom?:number|null):ResolvedMaterialHDR;
 export function resolvedMaterialHDRDecode(payload:ResolvedMaterialHDR):ResolvedMaterialHDRColor;
+export type ResolvedMaterialStyleKey=string;
+export type ResolvedMaterialStyleEntry=readonly [ResolvedMaterialStyleKey,number];
+export function resolvedMaterialStyleKey(descriptor:string):ResolvedMaterialStyleKey;
+export function resolvedMaterialStyleCombine(lhs:readonly ResolvedMaterialStyleEntry[],rhs:readonly ResolvedMaterialStyleEntry[],subtract?:boolean):readonly ResolvedMaterialStyleEntry[];
 export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;

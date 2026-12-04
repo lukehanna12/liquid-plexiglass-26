@@ -1015,15 +1015,16 @@ pub mod optics {
             resolved_material_hdr_combine, resolved_material_hdr_decode,
             resolved_material_hdr_encode, resolved_material_hdr_norm, resolved_material_hdr_scale,
             resolved_material_norm, resolved_material_sparse_combine,
-            resolved_material_sparse_scale, resolved_repeat_advance, resolved_repeat_clock,
+            resolved_material_sparse_scale, resolved_material_style_combine,
+            resolved_material_style_key, resolved_repeat_advance, resolved_repeat_clock,
             resolved_repeat_zero, resolved_spring_advance, resolved_spring_from_sample,
             resolved_spring_parameters, resolved_spring_retarget, resolved_spring_zero,
             ResolvedAnimationClock, ResolvedAnimationTransaction, ResolvedAnimationWrapper,
             ResolvedCircularAnimation, ResolvedCircularKind, ResolvedCubicAnimation,
             ResolvedCubicCurve, ResolvedInterpolatingSpring, ResolvedInterpolatingSpringParameters,
-            ResolvedMaterialHDRColor, ResolvedMaterialNorm, ResolvedRepeatState,
-            ResolvedRepeatStep, ResolvedSpringKind, ResolvedSpringParameters, ResolvedSpringState,
-            ResolvedTransactionOperation,
+            ResolvedMaterialHDRColor, ResolvedMaterialNorm, ResolvedMaterialStyleKey,
+            ResolvedRepeatState, ResolvedRepeatStep, ResolvedSpringKind, ResolvedSpringParameters,
+            ResolvedSpringState, ResolvedTransactionOperation,
         };
         pub use crate::native_filter::decode;
         pub use crate::native_filter::resolve;
