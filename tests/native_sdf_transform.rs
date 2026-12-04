@@ -1,6 +1,7 @@
 use liquid_plexiglass_26::{
-    native_sdf_half_extents, native_sdf_resolved_prefix, native_sdf_transform, NativeSdfMaterializer,
-    NativeSdfResolvedGeometry, NativeSdfTransform,
+    native_sdf_half_extents, native_sdf_resolved_prefix, native_sdf_select_shape,
+    native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape, NativeSdfResolvedGeometry,
+    NativeSdfTransform,
 };
 
 fn word(s: &str) -> f32 {
@@ -83,4 +84,54 @@ fn independent_compiled_witness() {
         n += 1;
     }
     assert_eq!(n, 30000);
+}
+
+#[test]
+fn private_radius_sentinel_and_precedence() {
+    let floor = f64::from(f32::from_bits(0x3c23d70a));
+    for bits in [0, 0x80000000, 0x7fc00000, 0xffc00000, 0xbf800000, 1] {
+        assert_eq!(
+            native_sdf_select_shape(NativeSdfPrivateShape {
+                radius_bits: Some(bits),
+                ..Default::default()
+            })
+            .unwrap(),
+            NativeSdfMaterializer::Mode4 { radius: floor }
+        );
+    }
+    assert_eq!(
+        native_sdf_select_shape(NativeSdfPrivateShape {
+            radius_bits: Some(0x7fe00000),
+            source_size: Some([17., 29.]),
+            ..Default::default()
+        })
+        .unwrap(),
+        NativeSdfMaterializer::Mode4 { radius: 8.5 }
+    );
+    assert_eq!(
+        native_sdf_select_shape(NativeSdfPrivateShape {
+            radius_bits: Some(0x7fe00000),
+            cached_radii: Some([6.; 4]),
+            indirect_radii: Some([1., 2., 3., 4.]),
+            ..Default::default()
+        })
+        .unwrap(),
+        NativeSdfMaterializer::Mode4 { radius: 6. }
+    );
+    assert_eq!(
+        native_sdf_select_shape(NativeSdfPrivateShape {
+            radius_bits: Some(0x40c00000),
+            indirect_radii: Some([6., 3., 2., 1.]),
+            ..Default::default()
+        })
+        .unwrap(),
+        NativeSdfMaterializer::Mode5 {
+            normalized: [6., 3., 2., 1.]
+        }
+    );
+    assert!(native_sdf_select_shape(NativeSdfPrivateShape {
+        radius_bits: Some(0x7fe00000),
+        ..Default::default()
+    })
+    .is_err());
 }

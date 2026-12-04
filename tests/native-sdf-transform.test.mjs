@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nativeSdfTransform,nativeSdfHalfExtents,nativeSdfResolvedPrefix,decodeNativeSdfPrefix,nativeSdfAirPoint} from "../web/index.mjs";
+import {nativeSdfTransform,nativeSdfHalfExtents,nativeSdfResolvedPrefix,nativeSdfSelectShape,decodeNativeSdfPrefix,nativeSdfAirPoint} from "../web/index.mjs";
 const d=new DataView(new ArrayBuffer(4));
 const val=x=>{d.setUint32(0,parseInt(x,16));return d.getFloat32(0)};
 const word=x=>{d.setFloat32(0,x);return d.getUint32(0).toString(16).padStart(8,"0")};
@@ -36,4 +36,22 @@ test("independent compiled binary32 witness",{skip:!process.env.LP_SDF_TRANSFORM
   assert.deepEqual(nativeSdfHalfExtents(a.slice(10,12).map(Number),Math.abs(r.areaScale),val(a[12])).map(word),a.slice(13,15),line);n++;
  }
  assert.equal(n,30000);
+});
+
+test("private radius sentinel and normalized-lane precedence",()=>{
+ const floor=Math.fround(.01),select=nativeSdfSelectShape;
+ assert.deepEqual(select(),{mode:4,radius:floor});
+ for(const radiusBits of [0,0x80000000,0x7fc00000,0xffc00000,0xbf800000,1])assert.deepEqual(select({radiusBits}),{mode:4,radius:floor});
+ assert.deepEqual(select({radiusBits:0x7fe00000,sourceSize:[17,29]}),{mode:4,radius:8.5});
+ assert.deepEqual(select({radiusBits:0x7fe00000,sourceSize:[.001,.002]}),{mode:4,radius:floor});
+ assert.deepEqual(select({radiusBits:0x40c00000}),{mode:4,radius:6});
+ assert.deepEqual(select({radiusBits:0x7fe00000,cachedRadii:[6,6,6,6],indirectRadii:[1,2,3,4]}),{mode:4,radius:6});
+ assert.deepEqual(select({radiusBits:0x40c00000,indirectRadii:[6,3,2,1]}),{mode:5,normalized:[6,3,2,1]});
+ assert.deepEqual(select({cachedRadii:[0,-1,0,-2]}),{mode:4,radius:floor});
+ assert.throws(()=>select({radiusBits:0x7fe00000}));
+ assert.throws(()=>select({indirectRadii:[1,2,3,4]}));
+ assert.throws(()=>select({radiusBits:0x7f800000}));
+ assert.throws(()=>select({cachedRadii:[NaN,1,1,1]}));
+ const out=nativeSdfResolvedPrefix({...select({radiusBits:0x40c00000}),size:[68.5,24],inset:0,normalBlend:0,shapeFlags:1,faceEnabled:true});
+ assert.equal(Buffer.from(out).toString("hex"),"000009420000404100008040000000000000803f00000000000000000000803f00000000000000000000c04000000000");
 });
