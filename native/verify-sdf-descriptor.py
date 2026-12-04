@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 body = (ROOT / "evidence/qualification/native-sdf-joins/emit_sdf_bounds_internal.bin").read_bytes()
 assert hashlib.sha256(body).hexdigest() == "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42"
 words = {
-    100: 0xa9418d22, 124: 0xb7480068, 128: 0xb64000c8,
+    100: 0xa941a029, 124: 0xb7480068, 128: 0xb64000c8,
     136: 0x6d470ec2, 140: 0x6d0c0fe2,
     764: 0xf9400ecc, 768: 0xb9402d88, 772: 0x12000508,
     884: 0x394096cb, 888: 0x3708074b,

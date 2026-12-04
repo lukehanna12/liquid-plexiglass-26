@@ -24,7 +24,7 @@ int main(void){
   float lanes[4]={radius,radius,radius,radius};
   if(lane_kind==2){lanes[1]=radius+1;lanes[3]=radius+3;}
   unsigned indirect=lane_kind!=0;
-  printf("%u %u %u %u %u %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.9g %.9g %.9g %.9g %08x %u %.9g %.9g %.9g %.9g",flags,cache,shape,surface,accepted,r.x,r.y,r.w,r.h,o.x,o.y,o.w,o.h,(double)dx,(double)dy,(double)a,(double)b,bits,indirect,(double)lanes[0],(double)lanes[1],(double)lanes[2],(double)lanes[3]);
+  printf("%u %u %u %u %u %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %08x %u %.17g %.17g %.17g %.17g",flags,cache,shape,surface,accepted,r.x,r.y,r.w,r.h,o.x,o.y,o.w,o.h,(double)dx,(double)dy,(double)a,(double)b,bits,indirect,(double)lanes[0],(double)lanes[1],(double)lanes[2],(double)lanes[3]);
   if(!(flags&512)&&(flags&256)){puts(" alternate");continue;}
   if(!accepted){puts(" culled");continue;}
   rect s=expand(flags&512?o:r,a);
