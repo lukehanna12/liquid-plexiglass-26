@@ -553,12 +553,14 @@
       "family": "time",
       "status": "bounded-native",
       "dependencies": [
-        "time-animation-selection"
+        "time-animation-selection",
+        "time-response-blend-resolved"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-state/receipt.json"
       ],
-      "limitation": "Default response .5, damping 1, blend 0; arbitrary parameters and solver family selection."
+      "limitation": "Exact bounded resolved response blend and stiffness cap constants; unrestricted solver selection and prior blend-state producer remain open."
     },
     {
       "id": "time-spring-recurrence",
@@ -570,9 +572,10 @@
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/qualification/native-vector-dispatch/receipt.json"
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json"
       ],
-      "limitation": "Recovered drift/kick recurrence and five exact live multiplier sites; eight complete scalar iterations match native words. Generic mixed vectors, settling and time/retarget domain remain open.",
+      "limitation": "Five live scale sites and eight complete early iterations, plus 60 exact sampled internal norm operands over four full noninterrupted scalar trajectories; generic vector, early-finish and timing/retarget remain open.",
       "qualification": "Independent Rust and JavaScript production scalar trajectory replay from native drift increments; finite early steps only."
     },
     {
@@ -606,30 +609,36 @@
     {
       "id": "time-finish",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "time-vector-transport",
-        "time-spring-recurrence"
+        "time-spring-recurrence",
+        "time-finish-resolved-scalar"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-state/receipt.json"
       ],
-      "limitation": "Native vector norm, early finish, threshold and final state commit."
+      "limitation": "Native normal completion for concrete scalar backdrop is recovered; arbitrary mixed vector and nonzero sparse norms, optional early-finish policy and full animation context remain open.",
+      "qualification": "Exact target-native branch/operand joins, scope bounded by explicit retained controls."
     },
     {
       "id": "time-retarget",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "time-initialization",
         "time-vector-transport",
         "time-spring-recurrence",
-        "time-transaction"
+        "time-transaction",
+        "time-response-blend-resolved"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-state/receipt.json"
       ],
-      "limitation": "Interruption merging, velocity continuity, blending, cancellation and new target semantics."
+      "limitation": "Observed FluidSpring merge stores time and previous-minus-new response offset; private vector initialization, merge/cancel decisions and interrupted complete output trajectories remain open.",
+      "qualification": "Exact target-native branch/operand joins, scope bounded by explicit retained controls."
     },
     {
       "id": "time-nonspring",
@@ -1581,9 +1590,50 @@
       ],
       "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open.",
       "legacyOperation": "gpu-finite-execution"
+    },
+    {
+      "id": "time-finish-resolved-scalar",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "time-vector-transport",
+        "time-spring-recurrence"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-spring-state.py"
+      ],
+      "limitation": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof."
+    },
+    {
+      "id": "time-response-blend-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-animation-selection",
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-spring-state.py"
+      ],
+      "limitation": "Two live binary64 blend outputs and 40 stiffness observations; cap and clamp instruction-derived, no unrestricted coefficient or interruption-state selection."
     }
   ],
-  "closureEvents": [],
+  "closureEvents": [
+    {
+      "id": "time-resolved-scalar-gate-25f80-proof",
+      "operation": "time-finish-resolved-scalar",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json",
+      "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
+      "check": "native/verify-native-spring-state.py",
+      "proofScope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof.",
+      "independentVerification": "Exact ARM instruction words for fmul/fcvt, max and inclusive conditional branches; four causal native controls; independent compiled ARM reference on 4102 resolved finite boundary inputs; Python, Rust and JavaScript replay."
+    }
+  ],
   "sourceCoverage": [
     {
       "path": "Cargo.lock",
@@ -1698,7 +1748,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "74d57de63a6aaec8ba6a2a4b3ba7a71131d09c66",
+      "gitBlob": "0250816f85948644ca51ffc0c3999cb6e9f6c512",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -1707,6 +1757,8 @@
         "feedback-reduction",
         "feedback-target",
         "time-finish",
+        "time-finish-resolved-scalar",
+        "time-response-blend-resolved",
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
@@ -2801,7 +2853,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "1abc23641af7d69dd835fcdf72d077722879e295",
+      "gitBlob": "e60b60242357824414d4c289d7ebe0810d2dcafb",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2810,6 +2862,8 @@
         "feedback-reduction",
         "feedback-target",
         "time-finish",
+        "time-finish-resolved-scalar",
+        "time-response-blend-resolved",
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
@@ -9388,7 +9442,7 @@
       ]
     },
     {
-      "annotationSHA256": "c7c43cb263ee23713df2491ae5f02a0912f792293fe950695e569db73f416a7b",
+      "annotationSHA256": "40bed36e04b712a78d88e045313fec40fc6c20a5e28f0215bdd21c88a3031ee0",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9398,6 +9452,8 @@
         "feedback-reduction",
         "feedback-target",
         "time-finish",
+        "time-finish-resolved-scalar",
+        "time-response-blend-resolved",
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
@@ -9405,7 +9461,7 @@
       ]
     },
     {
-      "annotationSHA256": "1269cdbbca1e41f5dfda847173bc9f08e9f796e2f431f63f117d5b37540072e2",
+      "annotationSHA256": "caa4fb0ebfaa5e7a63aaf089cfe324099500162727a3e89336639ee43d7ea19d",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9415,6 +9471,8 @@
         "feedback-reduction",
         "feedback-target",
         "time-finish",
+        "time-finish-resolved-scalar",
+        "time-response-blend-resolved",
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
@@ -10789,6 +10847,61 @@
       "sha256": "8c85e58f5bcc8f00ca9cc41d2ac168f2245efbcd897419abd2ba7d7fcacc904b",
       "check": "native/verify-native-vector-dispatch.py",
       "remaining": "General vectors, native completion, timing and interrupted retarget semantics remain open."
+    },
+    {
+      "id": "time-finish-25f80-state",
+      "operation": "time-finish",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json",
+      "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
+      "check": "native/verify-native-spring-state.py",
+      "remaining": "Native normal completion for concrete scalar backdrop is recovered; arbitrary mixed vector and nonzero sparse norms, optional early-finish policy and full animation context remain open.",
+      "qualifiedSubclaims": [
+        "26 native normal gate evaluations, eight residual comparisons and four terminal branches",
+        "Active Float32 lane multiplication, square/promote, exact 1% tolerance and inclusive comparison"
+      ]
+    },
+    {
+      "id": "time-retarget-25f80-state",
+      "operation": "time-retarget",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json",
+      "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
+      "check": "native/verify-native-spring-state.py",
+      "remaining": "Observed FluidSpring merge stores time and previous-minus-new response offset; private vector initialization, merge/cancel decisions and interrupted complete output trajectories remain open.",
+      "qualifiedSubclaims": [
+        "52 same-call merge clock and response-delta stores",
+        "Two exact native response-blend results on interrupted glass geometry"
+      ]
+    },
+    {
+      "id": "time-response-blend-resolved-25f80",
+      "operation": "time-response-blend-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json",
+      "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
+      "check": "native/verify-native-spring-state.py",
+      "remaining": "Two live binary64 blend outputs and 40 stiffness observations; cap and clamp instruction-derived, no unrestricted coefficient or interruption-state selection."
+    }
+  ],
+  "inventoryAdmissions": [
+    {
+      "operation": "time-finish-resolved-scalar",
+      "status": "open",
+      "reason": "Newly identified proper sub-operation of existing time-finish or spring-parameters scope; baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json"
+    },
+    {
+      "operation": "time-response-blend-resolved",
+      "status": "open",
+      "reason": "Newly identified proper sub-operation of existing time-finish or spring-parameters scope; baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-state/receipt.json"
     }
   ]
 }

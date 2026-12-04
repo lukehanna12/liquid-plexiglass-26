@@ -72,3 +72,37 @@ test('existing Float32 feedback recurrence replays native causal scalar drift in
  }
  assert.equal(lines.length,8);
 });
+
+test('native complete scalar spring state and terminal branch replay',()=>{
+ const text=readFileSync(new URL('../evidence/qualification/native-spring-state/scalar-completion.tsv',import.meta.url),'utf8');
+ let count=0;
+ for(const line of text.trim().split('\n')){
+  const [target,time,expected,settled]=line.split(' ');
+  const q=feedback(1,+target,'light',+time);
+  assert.equal(word(q.luminance),expected,line);assert.equal(q.settled,settled==='1',line);count++;
+ }
+ assert.equal(count,26);
+});
+test('native resolved scalar completion boundary and response coefficient arithmetic',async()=>{
+ const {resolvedScalarSpringFinished:finish,resolvedSpringCoefficients:coeff}=await import('../web/backdrop-feedback.mjs');
+ const root=new URL('../evidence/qualification/native-spring-state/',import.meta.url);
+ const rows=readFileSync(new URL('scalar-boundaries.tsv',root),'utf8').trim().split('\n');
+ for(const line of rows){
+  const [d,p,v,a,e]=line.split(' ');
+  assert.equal(finish(...[d,p,v,a].map(x=>Buffer.from(x,'hex').readFloatBE())),e==='1',line);
+ }
+ assert.equal(rows.length,4102);
+ const cases=readFileSync(new URL('spring-coefficients.tsv',root),'utf8').trim().split('\n');
+ const doubleWord=x=>{const b=Buffer.alloc(8);b.writeDoubleLE(x);return b.toString('hex')};
+ for(const line of cases){
+  const vals=line.split(' '),[response,k]=vals.splice(6);
+  const a=coeff(...vals.map(Number));
+  assert.equal(doubleWord(a.response),response,line);assert.equal(doubleWord(a.stiffness),k,line);
+ }
+ assert.equal(cases.length,42);
+ assert.equal(coeff(.005,.65).stiffness,44999.99999999999);
+ assert.equal(coeff(0,1).stiffness,44999.99999999999);
+ assert.equal(coeff(.3,1,.2,.2,1,0).response,.5);
+ assert.equal(coeff(.3,1,.2,.2,1,2).response,.3);
+ assert.throws(()=>coeff(NaN,1));
+});

@@ -1,0 +1,434 @@
+//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.
+//! Upstream source footprint, vector transport and termination remain separate.
+use crate::{native_filter::Matrix, public::Scheme, Error, Result};
+
+#[derive(Clone, Copy, Debug)]
+pub enum BackdropLumaInput<'a> {
+    Bgra8([u8; 4]),
+    RgbaSums { rgba: [f32; 4], scale: f32 },
+    LumaAlphaTiles { tiles: &'a [[f32; 2]], scale: f32 },
+}
+fn word(v: f32) -> bool {
+    v.is_finite() && v >= 0.
+}
+pub fn native_backdrop_luma(input: BackdropLumaInput<'_>) -> Result<f32> {
+    let out = match input {
+        BackdropLumaInput::Bgra8([b, g, r, a]) => {
+            if a == 0 {
+                return Ok(-1.);
+            }
+            let r = f32::from(r) * 0.2126_f32;
+            let rg = f32::from(g).mul_add(0.7152_f32, r);
+            (f32::from(b).mul_add(0.0722_f32, rg) / f32::from(a)).min(1.)
+        }
+        BackdropLumaInput::RgbaSums { rgba, scale } => {
+            if !rgba.into_iter().all(word) || !word(scale) {
+                return Err(Error("invalid native backdrop sum"));
+            }
+            let [r, g, b, a] = rgba.map(f64::from);
+            if a == 0. {
+                return Ok(-1.);
+            }
+            (((g.mul_add(0.7152, r * 0.2126) + b * 0.0722) * f64::from(scale)) / a) as f32
+        }
+        BackdropLumaInput::LumaAlphaTiles { tiles, scale } => {
+            if tiles.len() % 8 != 0
+                || tiles.len() > 65536
+                || !word(scale)
+                || !tiles.iter().flatten().copied().all(word)
+            {
+                return Err(Error("invalid native backdrop tile groups"));
+            }
+            let mut sums = [[0_f32; 2]; 8];
+            for (i, v) in tiles.iter().enumerate() {
+                sums[i % 8][0] += v[0];
+                sums[i % 8][1] += v[1];
+            }
+            let reduce = |j: usize| {
+                ((sums[0][j] + sums[5][j]) + (sums[1][j] + sums[4][j]))
+                    + ((sums[3][j] + sums[7][j]) + (sums[2][j] + sums[6][j]))
+            };
+            let (l, a) = (reduce(0), reduce(1));
+            if !l.is_finite() || !a.is_finite() {
+                return Err(Error("native backdrop tile overflow"));
+            }
+            if a == 0. {
+                return Ok(-1.);
+            }
+            (scale * l) / a
+        }
+    };
+    if out.is_finite() {
+        Ok(out)
+    } else {
+        Err(Error("native backdrop overflow"))
+    }
+}
+
+pub fn native_backdrop_scheme(context: Scheme, current: Scheme, luminance: f32) -> Result<Scheme> {
+    if !(0. ..=1.).contains(&luminance) {
+        return Err(Error("invalid native backdrop luminance"));
+    }
+    let (lo, hi) = if context == Scheme::Light {
+        (0.2_f32, 0.5_f32)
+    } else {
+        (0.6_f32, 0.9_f32)
+    };
+    Ok(if luminance < lo {
+        Scheme::Dark
+    } else if luminance > hi {
+        Scheme::Light
+    } else {
+        current
+    })
+}
+
+// Resolved coefficient arithmetic, independent of animation selection and vector merging.
+fn resolved_spring_coefficients(
+    response: f64,
+    damping_fraction: f64,
+    blend_duration: f64,
+    blend_delta: f64,
+    blend_start: f64,
+    time: f64,
+) -> Result<(f64, f64, f64)> {
+    if ![
+        response,
+        damping_fraction,
+        blend_duration,
+        blend_delta,
+        blend_start,
+        time,
+    ]
+    .into_iter()
+    .all(f64::is_finite)
+        || response < 0.
+        || damping_fraction < 0.
+        || blend_duration < 0.
+    {
+        return Err(Error("invalid resolved spring coefficients"));
+    }
+    let effective = if blend_duration > 0. && blend_delta != 0. {
+        let t = ((time - blend_start) / blend_duration).clamp(0., 1.);
+        response + blend_delta * (1. - t * t * (3. - (t + t)))
+    } else {
+        response
+    };
+    let w = if effective > 0. {
+        2. * std::f64::consts::PI / effective
+    } else {
+        f64::INFINITY
+    };
+    let k = (w * w).min(f64::from_bits(0x40e5_f8ff_ffff_ffff));
+    let c = -damping_fraction * (2. * k.sqrt());
+    if !effective.is_finite() || !c.is_finite() {
+        return Err(Error("resolved spring coefficient overflow"));
+    }
+    Ok((effective, k, c))
+}
+
+// Native explicit completion gate for the concrete active Float32 scalar lane.
+// Other vector components and AnimationContext.shouldFinishEarly are not inferred.
+fn resolved_scalar_spring_finished(
+    delta: f32,
+    position: f32,
+    velocity: f32,
+    acceleration: f32,
+) -> bool {
+    let norm = |x: f32| f64::from(x * x);
+    if norm(velocity).max(norm(acceleration)) > 0.0036 {
+        return false;
+    }
+    let tolerance = norm(delta * 0.01_f32);
+    tolerance <= 0. || norm(delta - position) <= tolerance
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BackdropSpringState {
+    pub position: f64,
+    pub velocity: f64,
+    pub acceleration: f64,
+    pub time: f64,
+}
+/// Default response .5, damping fraction 1, blend duration 0. Returns
+/// pre-settling state; callers provide animation time and initial conditions.
+pub fn native_backdrop_spring(
+    mut state: BackdropSpringState,
+    target: f64,
+    elapsed: f64,
+) -> Result<BackdropSpringState> {
+    const DT: f64 = 1. / 300.;
+    const HALF_DT: f64 = 1. / 600.;
+    let (_, k, damping) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
+    if ![
+        state.position,
+        state.velocity,
+        state.acceleration,
+        state.time,
+        target,
+        elapsed,
+    ]
+    .into_iter()
+    .all(f64::is_finite)
+        || state.time < 0.
+        || elapsed < 0.
+        || state.position.abs() > 1e6
+        || target.abs() > 1e6
+        || state.velocity.abs() > 1e8
+        || state.acceleration.abs() > 1e10
+        || elapsed > 1e6
+        || state.time > 1e6 + DT
+        || elapsed < state.time - DT - 1e-9
+    {
+        return Err(Error("invalid default backdrop spring operands"));
+    }
+    if elapsed - state.time > 1. {
+        state.time = elapsed - 1. / 60.;
+    }
+    while state.time < elapsed {
+        let mid = state.velocity + state.acceleration * HALF_DT;
+        state.position += mid * DT;
+        state.acceleration = mid * damping + (target - state.position) * k;
+        state.velocity = mid + state.acceleration * HALF_DT;
+        state.time += DT;
+    }
+    Ok(state)
+}
+/// Continuous branch equation, bounded by the observed light trajectory and
+/// settled branch evidence. Does not select a branch or a completion time.
+pub fn native_backdrop_face(luminance: f32, material_scheme: Scheme) -> Result<Matrix> {
+    if !(0. ..=1.).contains(&luminance) {
+        return Err(Error("invalid native backdrop luminance"));
+    }
+    let light = material_scheme == Scheme::Light;
+    let q = f64::from(luminance);
+    let black = ((q - f64::from(if light { 0.2_f32 } else { 0.1_f32 })) as f32).clamp(0.1, 0.8);
+    let white = ((q + f64::from(if light { 0.4_f32 } else { 0.5_f32 })) as f32)
+        .clamp(0.5, if light { 0.97 } else { 0.9 });
+    let alpha = if light {
+        (0.75 - 0.5 * q).clamp(0.25, 0.6)
+    } else {
+        (0.25 + q * 5. / 14.).clamp(0.25, 0.5)
+    } as f32;
+    let rgb = if light { alpha } else { 0. };
+    Ok(Matrix {
+        white,
+        black,
+        saturation: 1.,
+        premultiplied_fill: [rgb, rgb, rgb, alpha],
+    })
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct RegularBackdropFeedback {
+    pub luminance: f32,
+    pub target: f32,
+    pub settled: bool,
+    pub face: Matrix,
+}
+/// Noninterrupted fixed-branch Regular feedback from a resolved native
+/// 1/64 notification. Scalar Float32 transport and termination are bounded
+/// by four joined trajectories, not the general vector animation policy.
+pub fn native_regular_backdrop_feedback(
+    initial: f32,
+    notification: f32,
+    scheme: Scheme,
+    elapsed: f64,
+) -> Result<RegularBackdropFeedback> {
+    if !(0. ..=1.).contains(&initial)
+        || !(0. ..=1.).contains(&notification)
+        || (notification * 64.).fract() != 0.
+        || !(0. ..=1.).contains(&elapsed)
+    {
+        return Err(Error("invalid bounded Regular backdrop feedback"));
+    }
+    let target = (notification * 32.).round() / 32.;
+    let threshold = if scheme == Scheme::Light {
+        7. / 32.
+    } else {
+        29. / 32.
+    };
+    if (initial >= threshold) != (target >= threshold) {
+        return Err(Error("unqualified material branch transition"));
+    }
+    let branch = if initial >= threshold {
+        Scheme::Light
+    } else {
+        Scheme::Dark
+    };
+    let delta = target - initial;
+    let (_, k, c) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
+    let (k, c) = (k as f32, c as f32);
+    let dt = 1. / 300.;
+    let h = dt as f32;
+    let hh = (1. / 600.) as f32;
+    let (mut p, mut v, mut a, mut time) = (0_f32, 0_f32, 0_f32, 0_f64);
+    while time < elapsed {
+        let mid = v + a * hh;
+        p += mid * h;
+        a = mid * c + (delta - p) * k;
+        v = mid + a * hh;
+        time += dt;
+    }
+    let settled = resolved_scalar_spring_finished(delta, p, v, a);
+    let luminance = if settled { target } else { initial + p };
+    Ok(RegularBackdropFeedback {
+        luminance,
+        target,
+        settled,
+        face: native_backdrop_face(luminance, branch)?,
+    })
+}
+
+#[cfg(test)]
+mod spring_state_native_tests {
+    use super::*;
+    #[test]
+    fn resolved_scalar_gate_boundaries() {
+        // Regenerate the independent ARM C witness input stream without
+        // embedding the evidence directory in the consumer crate.
+        let mut hash = 0xcbf29ce484222325_u64;
+        let mut count = 0;
+        let mut emit = |d: f32, p: f32, v: f32, a: f32| {
+            let out = resolved_scalar_spring_finished(d, p, v, a);
+            for byte in [d, p, v, a]
+                .into_iter()
+                .flat_map(|x| x.to_bits().to_le_bytes())
+                .chain([u8::from(out)])
+            {
+                hash = (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3);
+            }
+            count += 1;
+        };
+        emit(0.78125, 0.7734375, 0., 0.);
+        emit(0.78125, 0.7734375_f32.next_down(), 0., 0.);
+        emit(0.78125, 0.7734375_f32.next_up(), 0., 0.);
+        emit(0., 0., 0., 0.);
+        emit(0., 0., 0.07, 0.);
+        emit(0., 0., 0., 0.07);
+        let mut seed = 0x82f61a9d_u32;
+        let mut next = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed
+        };
+        for i in 0..4096 {
+            let d = ((next() >> 8) as i32 - 8388608) as f32 / 8388608.;
+            let mut v =
+                f32::from_bits((0.06_f32.to_bits() as i32 + (next() % 17) as i32 - 8) as u32);
+            let mut a = if i & 1 != 0 {
+                f32::from_bits((0.06_f32.to_bits() as i32 + (next() % 17) as i32 - 8) as u32)
+            } else {
+                0.
+            };
+            if i & 2 != 0 {
+                v = -v;
+            }
+            if i & 4 != 0 {
+                a = -a;
+            }
+            let mut p = d - d * 0.01_f32;
+            for _ in 0..next() % 5 {
+                p = if i & 8 != 0 {
+                    p.next_up()
+                } else {
+                    p.next_down()
+                };
+            }
+            if i & 16 != 0 {
+                v = 0.;
+            }
+            emit(d, p, v, a);
+        }
+        assert_eq!(count, 4102);
+        assert_eq!(hash, 0x9ef84426a44a8d19);
+    }
+    #[test]
+    fn resolved_coefficient_words() {
+        // Distinct exact native inputs and response/stiffness output words.
+        let rows = [
+            [
+                0x3fe0000000000000,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fe0000000000000,
+                0x4063bd3cc9be45de,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fd3333333333333,
+                0x407b6a62a66bd2d2,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x3fc999999999999a,
+                0x3fc999999999999a,
+                0x3fa467de7d400000,
+                0x3fb3cf31de200000,
+                0x3fded138734ad2a5,
+                0x4065488e49579f8a,
+            ],
+            [
+                0x3fded138734ad2a5,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fded138734ad2a5,
+                0x4065488e49579f8a,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x3fc999999999999a,
+                0x3fc999999999999a,
+                0x3fa467de7d400000,
+                0x3feb1b1ee2440000,
+                0x3fd3333333333333,
+                0x407b6a62a66bd2d2,
+            ],
+            [
+                0x3fe6666666666666,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fe6666666666666,
+                0x4054245d60256bdd,
+            ],
+        ];
+        for row in rows {
+            let val = |i: usize| f64::from_bits(row[i]);
+            let (r, k, _) =
+                resolved_spring_coefficients(val(0), val(1), val(2), val(3), val(4), val(5))
+                    .unwrap();
+            assert_eq!(r.to_bits(), row[6]);
+            assert_eq!(k.to_bits(), row[7]);
+        }
+        assert_eq!(
+            resolved_spring_coefficients(0.005, 0.65, 0., 0., 0., 0.)
+                .unwrap()
+                .1
+                .to_bits(),
+            0x40e5_f8ff_ffff_ffff
+        );
+        assert_eq!(
+            resolved_spring_coefficients(0., 1., 0., 0., 0., 0.)
+                .unwrap()
+                .1
+                .to_bits(),
+            0x40e5_f8ff_ffff_ffff
+        );
+        assert!(resolved_spring_coefficients(f64::NAN, 1., 0., 0., 0., 0.).is_err());
+    }
+}

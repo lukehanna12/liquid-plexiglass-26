@@ -92,3 +92,31 @@ fn joined_native_scalar_drift_words() {
     }
     assert_eq!(count, 8);
 }
+
+#[test]
+fn joined_native_scalar_completion_trajectories() {
+    use liquid_plexiglass_26::{
+        optics::bindings::native_regular_backdrop_feedback, public::Scheme,
+    };
+    let mut count = 0;
+    for line in
+        include_str!("../evidence/qualification/native-spring-state/scalar-completion.tsv").lines()
+    {
+        let v: Vec<_> = line.split_whitespace().collect();
+        let a = native_regular_backdrop_feedback(
+            1.,
+            v[0].parse().unwrap(),
+            Scheme::Light,
+            v[1].parse().unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            a.luminance.to_bits(),
+            u32::from_str_radix(v[2], 16).unwrap(),
+            "{line}"
+        );
+        assert_eq!(a.settled, v[3] == "1", "{line}");
+        count += 1;
+    }
+    assert_eq!(count, 26);
+}

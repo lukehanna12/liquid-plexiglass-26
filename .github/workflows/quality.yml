@@ -27,6 +27,7 @@ jobs:
       - run: python3 native/verify-sdf-descriptor.py
       - run: python3 native/verify-operation-inventory.py
       - run: python3 native/verify-native-vector-dispatch.py
+      - run: python3 native/verify-native-spring-state.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test

@@ -1,6 +1,28 @@
 // Native 25F80 callback arithmetic and default FluidSpring step; upstream
 // source selection, interruption, vector transport and settling are separate.
-const f=Math.fround,dt=1/300,halfDt=1/600,stiffness=(2*Math.PI/.5)**2,damping=-2*Math.sqrt(stiffness);
+const f=Math.fround,dt=1/300,halfDt=1/600;
+// Resolved FluidSpring coefficient arithmetic, not automatic animation selection.
+// Exact cap word 0x40e5f8ffffffffff. Preserve native operation order.
+export function resolvedSpringCoefficients(response,dampingFraction,blendDuration=0,blendDelta=0,blendStart=0,time=0){
+ if(![response,dampingFraction,blendDuration,blendDelta,blendStart,time].every(Number.isFinite)||response<0||dampingFraction<0||blendDuration<0)throw RangeError("Invalid resolved spring coefficients");
+ let effective=response;
+ if(blendDuration>0&&blendDelta!==0){
+  const t=Math.max(0,Math.min(1,(time-blendStart)/blendDuration));
+  effective=response+blendDelta*(1-t*t*(3-(t+t)));
+ }
+ const w=effective>0?2*Math.PI/effective:Infinity,k=Math.min(w*w,44999.99999999999);
+ const c=-dampingFraction*(2*Math.sqrt(k));
+ if(!Number.isFinite(effective)||!Number.isFinite(c))throw RangeError("Resolved spring coefficient overflow");
+ return {response:effective,stiffness:k,damping:c};
+}
+const {stiffness,damping}=resolvedSpringCoefficients(.5,1);
+// Concrete DesignLibrary active Float32 lane; no inferred generic-vector early finish.
+export function resolvedScalarSpringFinished(delta,position,velocity,acceleration){
+ const norm=x=>f(f(x)*f(x));
+ if(Math.max(norm(velocity),norm(acceleration))>.0036)return false;
+ const tolerance=norm(f(delta)*f(.01));
+ return tolerance<=0||norm(f(delta-position))<=tolerance;
+}
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const unit=x=>valid(x)&&x>=0&&x<=1;
 const word=x=>valid(x)&&x>=0&&Number.isFinite(f(x));
@@ -103,10 +125,10 @@ export function nativeRegularBackdropFeedback(initial,notification,scheme,elapse
   a=f(f(mid*c)+f(f(delta-p)*k));
   v=f(mid+f(a*hh));time+=dt;
  }
- // Native explicit norm branch: max squared velocity/acceleration <= .0036
- // and residual magnitude squared < magnitude squared of 1% of the delta.
+ // Native explicit norm branch: Float32 squared velocity/acceleration <= .0036
+ // and residual squared <= the rounded Float32 norm of 1% of the delta.
  // The additional vector-dependent shouldFinishEarly path is not reproduced.
- const settled=delta===0||Math.max(v*v,a*a)<=.0036&&(delta-p)**2<(delta*.01)**2;
+ const settled=resolvedScalarSpringFinished(delta,p,v,a);
  const luminance=settled?target:f(initial+p);
  return Object.freeze({luminance,target,settled,face:nativeBackdropFace(luminance,branch)});
 }

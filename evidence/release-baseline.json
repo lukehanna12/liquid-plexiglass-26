@@ -3265,16 +3265,16 @@
       "path": "rust/backdrop_feedback.rs",
       "line": 1,
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
-      "scope": "Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified.",
-      "gitBlob": "74d57de63a6aaec8ba6a2a4b3ba7a71131d09c66",
+      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open.",
+      "gitBlob": "0250816f85948644ca51ffc0c3999cb6e9f6c512",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/backdrop-feedback.mjs",
       "line": 1,
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
-      "scope": "Native callback arithmetic and default fixed-step spring reconstruction with bounded Float32 face progression. Upstream spatial sampling, arbitrary retargeting and full vector completion are not certified.",
-      "gitBlob": "1abc23641af7d69dd835fcdf72d077722879e295",
+      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open.",
+      "gitBlob": "e60b60242357824414d4c289d7ebe0810d2dcafb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3343,7 +3343,7 @@
       "path": "web/native-field.mjs",
       "line": 110,
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
       "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
       "classification": "non-native-or-bounded-native"
     },
@@ -3351,7 +3351,7 @@
       "path": "rust/lib.rs",
       "line": 1311,
       "anchor": "/// Retained private CPU mode predicate",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
       "gitBlob": "9dd4b584c5554b1d40f211032554983f1727d4bc",
       "classification": "non-native-or-bounded-native"
     },
@@ -5770,7 +5770,7 @@
       "gitBlob": "a22ce2f8a3c2a08337246dbacdad67e974c4113b",
       "baselineSource": "benchmarks/baselines/native-sdf-prefix/web-native-field.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-prefix/web-native-field.mjs.reviewed",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
     },
     {
       "path": "web/index.mjs",
@@ -5778,7 +5778,7 @@
       "gitBlob": "b1d6f8c715e69bb0abf0d2eeb394f5cbfc8a5d7b",
       "baselineSource": "benchmarks/baselines/native-sdf-prefix/web-index.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-prefix/web-index.mjs.reviewed",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
     },
     {
       "path": "web/api-geometry-field.mjs",
@@ -5786,7 +5786,7 @@
       "gitBlob": "a12f63c7b34bfcf97e14a704b048f13212ba23e4",
       "baselineSource": "benchmarks/baselines/native-sdf-prefix/web-api-geometry-field.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-prefix/web-api-geometry-field.mjs.reviewed",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
     },
     {
       "path": "rust/lib.rs",
@@ -5794,7 +5794,7 @@
       "gitBlob": "59ca802481aecca9546425138876d64100280758",
       "baselineSource": "benchmarks/baselines/native-sdf-prefix/rust-lib.rs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-prefix/rust-lib.rs.reviewed",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
+      "scope": "Captured analytic SDF 48-byte binding, signed \u00b14/\u00b15 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer."
     }
   ],
   "nativeSdfFrameChanges": [
@@ -6045,6 +6045,24 @@
       "baselineSource": "benchmarks/baselines/native-sdf-grid/web-native-field.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-sdf-grid/web-native-field.mjs.reviewed",
       "scope": "Instruction-derived resolved mesh-helper input grid coordinates, 2/4/6 boundary arguments, native Double positions and Float32 SDF values, shifted endpoint narrowing and fused transport. Independent compiled finite arithmetic including multiple resolved scale values; no native external mesh execution or full GPU equivalence."
+    }
+  ],
+  "nativeSpringStateChanges": [
+    {
+      "path": "rust/backdrop_feedback.rs",
+      "gitBlob": "0250816f85948644ca51ffc0c3999cb6e9f6c512",
+      "priorGitBlob": "74d57de63a6aaec8ba6a2a4b3ba7a71131d09c66",
+      "baselineSource": "benchmarks/baselines/native-spring-state/rust-backdrop_feedback.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-spring-state/rust-backdrop_feedback.rs.reviewed",
+      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open."
+    },
+    {
+      "path": "web/backdrop-feedback.mjs",
+      "gitBlob": "e60b60242357824414d4c289d7ebe0810d2dcafb",
+      "priorGitBlob": "1abc23641af7d69dd835fcdf72d077722879e295",
+      "baselineSource": "benchmarks/baselines/native-spring-state/web-backdrop-feedback.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-spring-state/web-backdrop-feedback.mjs.reviewed",
+      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open."
     }
   ]
 }

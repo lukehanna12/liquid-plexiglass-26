@@ -1,0 +1,5432 @@
+{
+  "target": "macOS 26.5.1 / 25F80 / Apple M2",
+  "scope": "Owned-process four Regular light feedback controls and two interrupted public glass geometry observations. Debugger time perturbation is retained and is not display timing evidence. No generic vector merge, arbitrary early finish, or output-frame closure.",
+  "staticRanges": [
+    {
+      "module": "SwiftUICore",
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "start": "0x22da59e0c",
+      "end": "0x22da5a898",
+      "bytes": "7f2303d5ef3bb66ded33016deb2b026de923036dfc6f04a9fa6705a9f85f06a9f65707a9f44f08a9fd7b09a9fd430291ff0304d1f60303aaf50302aafa0301aa081ca04ef90300aaf30308aae90302aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4aa2301d1500110f8f00308aaf10309aaf1c7e5f2301ac1da082240f9e90308aa514136f031020091300240f9110a3fd7e90300910a3d00914ced7c9238010ccb1f030091e90308aa514136f031020091300240f9110a3fd7e90300913b010ccb7f030091e90308aa514136f031020091300240f9110a3fd7e903009129010ccbaa4300d1490110f83f010091e90308aa514136f031020091300240f9110a3fd7e903009129010ccba90313f83f010091e90308aa514136f031020091300240f9110a3fd7e903009129010ccba98312f83f010091e90308aa514136f031020091300240f9110a3fd7e803009108010ccba88313f81f010091000080d2e10302aae20303aa44020094fc0300aae90300aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4ec0310aaf00308aaf10309aaf1c7e5f2301ac1da092240f9283d009108ed7c92514136f031020091300240f9110a3fd7e9030091370108cbff02009108e130f0088546f9bf0208ebe0040054a84301d10c0110f8a80301d11a0110f8000080d283d0dd97bf0200eb000500548d2a406d8f0a40fd000080d2e10315aae20316aa78e40894e80317aaa9a301d1200110f8a90301d1340150f817020094e821601ea01dad4ecd000054883b80b9e16a68fc2820601ea01dad4e410400540820601e8906005408a385d28888aaf2683fc4f22803e8f20101679e2118601e2108611e2e000014200340fd820e406d840a40fd011da84ee0031aaa77feff97600200f961220039ea0100142007406d220f416d851a406d870a40fda80303d1041da84ea90301d1200150f82efdff97a0077aad600600ada803563868820039dc010014883780b9e06a68fc0039601e00186f1e02106e1e0020621e43cc601e0820601e00e4006f60ac601e0308601e0028601e0410611e8038601e6008601e4038601e2008601ea029601e0820601ec8f9ff5408feefd20101679ea80301d1090150f808e0c092a81ce8f20201679e2020621e49cc611e883380b9e16a68fc0139611e0020611e680000542800805228450039a8c301d1180110f88a2f80b9ee6a6afc00396e1e01106e1e0020611ecd000054e8e300b228f2f7f20001679e0e29601eee6a2afcc021681eb90312f8b88353f8a86301d1130110f8a88301d11c0110f8c5170054a82302d10a0110f8a8e301d11b0110f820c1611e0028601ee90316aaa86300d1160110f82a0d41f8c9e3fef288af4469ab2b31a9a82730a9a82301d11c0150f8880f41f8a98300d1280110f8a80302d10a0110fc4a89601e88230091a9a300d1280110f8882300d1a9c300d1280110f85c77fcf2a8e300d11c0110f8e86983d2089db6f228d0c9f268ebe7f20b01679ee86983d2089db6f228d0c9f268ede7f20c01679ea86300d11b0150f8a80351f8e102088be00318aae20315aaa88300d1190150f8a8e300d1160150f8360b3fd7601dab4ef40318aae00315aae1031baab38351f8ba8350f87a0a3fd7780740f9a80350f8e102088ba08353f8f40315aae20315aae30318aacec30f94b48352f8e00314aaa18353f8e20315aa360b3fd7801dac4ee00315aae1031baa7a0a3fd7fc031aaae00317aae10314aaf40315aae20315aae30318aaa82300d1180110f8bcc30f94b40773a9e00314aae20315aa360b3fd7401daa4ee00315aae1031baa7a0a3fd7fa0317aaf7031caaa84300d11c0150f8e0031caaa10352f8e20315aa360b3fd7e0031caae1031aaaf40315aae20315aae30318aaaac30f94201da94ef4031caae00315aae1031baa770a3fd7f7031aaaa8a300d1160150f8d90240f9b80351f84003188ba10353f8e20315aaf10316aa31eaf0f2310b3fd74003188be1031caaf40315aae20315aaa82300d11a0150f8e3031aaa8ec30f94b30350f8e002138be102188be20315aaf10316aa31eaf0f2310b3fd7a8e771a9f402138b601dab4ee00315aae1031baaa98350f809093fd7e002138ba18353f8f40315aae20315aae3031aaab88353f879c30f94a8c300d1130150f8740240f9e0031caae10315aaf10313aa119fe0f2910a3fd7a00353f8e10315aaf10313aa119fe0f2910a3fd7a08352f8e10315aaf10313aa119fe0f2910a3fd7e00318aae10315aaf10313aa119fe0f2910a3fd7ce296c1ec021681e44efff54a82302d1080150f8ee6a28fca8e301d11b0150f8a86300d1160150f8a80301d1090150f8a80302d10a0150fce00317aaa8a301d11c0150f8e1031caaf80309aaf40309aa91050094a82301d1130150f8fa0313aa480f41f8e0031baae10319aae20315aaa88313f8f1031aaa5177fcf211093fd7c30640f9e0031baae10317aaf40315aae20315aa40c30f94f90317aaf703009109098052514136d031020091300240f9110a3fd7e8030091014101d13f00009115593ca91b653da90d293e6d0f011ffc100000b010322f91f1418ed23002c1dae00310aae2031caaf40318aa1cb20794ff02009100030036e80313aa098d43f8aa6301d1400150f82100805222008052e30315aaf10308aa311af4f231093fd7688e40f8e0031baae10315aaf10313aa119fe0f211093fd7a84301d1090150f8288d40f8e00319aaaa8301d1410150f89c0000145a77fcf2a88301d11c0150f8882780b9f70316aaf88e41f83403088be00315aae10316aaf10317aa71adf2f2110b3fd7081ca04e882b80b93403088be00315aae10316aaf10317aa71adf2f2110b3fd70021601e009c681e487299d2e80fa9f2e8b7cff2a8ede7f20101679e0020611ecd030054a86301d1140150f8e00314aae10319aae20315aaa88353f81a093fd7a82301d1130150f8e80313aa098d43f8e00314aa0100805222008052e30315aaf10308aa311af4f231093fd7688e40f8e0031baae10315aaf10313aa119fe0f211093fd7a84301d1090150f8288d40f8e00319aa61000014b90313f877adf2f2a8c301d1190150f8e00319aaa10352f8e20315aaa88353f81a093fd7e80316aa090d41f86a8f82d2caf5a8f22a5ccff28af0e7f24001679ef40319aae00315aae10316aaf10308aad1e3fef231093fd7e00315aae10316aa170b3fd70820601e6d050054081ca04ef4031baae00315aae10316aa170b3fd7091ca04ea82301d1130150f8e80313aa148d40f8f70308aa179fe0f2e00319aae10315aaf10308aa119fe0f2910a3fd70021691e65040054a86301d1180150f8e00318aab62373a9e10316aae20315aa1a093fd7688e43f8e00318aa0100805222008052e30315aaf10313aa311af4f211093fd7e0031baae10315aa970a3fd7a84301d1090150f8288d40f8e00316aa1c000014a82301d1130150f8e80313aa148d40f8f70308aa179fe0f2e00319aae10315aaf10308aa119fe0f2910a3fd7688e43f8a96301d1200150f82100805222008052e30315aaf10313aa311af4f211093fd7e0031baae10315aa970a3fd7a84301d1090150f8288d40f8a00353f8e1031caaf10309aa119fe0f211093fd7bf4302d1fd7b49a9f44f48a9f65747a9f85f46a9fa6745a9fc6f44a9e923436deb2b426ded33416def3bca6cff0f5fd6",
+      "instructions": [
+        "SwiftUICore[0x22da59e0c]: pacibsp ",
+        "SwiftUICore[0x22da59e10]: stp    d15, d14, [sp, #-0xa0]!",
+        "SwiftUICore[0x22da59e14]: stp    d13, d12, [sp, #0x10]",
+        "SwiftUICore[0x22da59e18]: stp    d11, d10, [sp, #0x20]",
+        "SwiftUICore[0x22da59e1c]: stp    d9, d8, [sp, #0x30]",
+        "SwiftUICore[0x22da59e20]: stp    x28, x27, [sp, #0x40]",
+        "SwiftUICore[0x22da59e24]: stp    x26, x25, [sp, #0x50]",
+        "SwiftUICore[0x22da59e28]: stp    x24, x23, [sp, #0x60]",
+        "SwiftUICore[0x22da59e2c]: stp    x22, x21, [sp, #0x70]",
+        "SwiftUICore[0x22da59e30]: stp    x20, x19, [sp, #0x80]",
+        "SwiftUICore[0x22da59e34]: stp    x29, x30, [sp, #0x90]",
+        "SwiftUICore[0x22da59e38]: add    x29, sp, #0x90",
+        "SwiftUICore[0x22da59e3c]: sub    sp, sp, #0x100",
+        "SwiftUICore[0x22da59e40]: mov    x22, x3",
+        "SwiftUICore[0x22da59e44]: mov    x21, x2",
+        "SwiftUICore[0x22da59e48]: mov    x26, x1",
+        "SwiftUICore[0x22da59e4c]: mov.16b v8, v0",
+        "SwiftUICore[0x22da59e50]: mov    x25, x0",
+        "SwiftUICore[0x22da59e54]: mov    x19, x8",
+        "SwiftUICore[0x22da59e58]: mov    x9, x2",
+        "SwiftUICore[0x22da59e5c]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22da59e60]: mov    x16, x8",
+        "SwiftUICore[0x22da59e64]: mov    x17, x9",
+        "SwiftUICore[0x22da59e68]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da59e6c]: autda  x16, x17",
+        "SwiftUICore[0x22da59e70]: mov    x17, x16",
+        "SwiftUICore[0x22da59e74]: xpacd  x17",
+        "SwiftUICore[0x22da59e78]: cmp    x16, x17",
+        "SwiftUICore[0x22da59e7c]: b.eq   0x22da59e84",
+        "SwiftUICore[0x22da59e80]: brk    #0xc472",
+        "SwiftUICore[0x22da59e84]: sub    x10, x29, #0x48",
+        "SwiftUICore[0x22da59e88]: stur   x16, [x10, #-0x100]",
+        "SwiftUICore[0x22da59e8c]: mov    x16, x8",
+        "SwiftUICore[0x22da59e90]: mov    x17, x9",
+        "SwiftUICore[0x22da59e94]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da59e98]: autda  x16, x17",
+        "SwiftUICore[0x22da59e9c]: ldr    x8, [x16, #0x40]",
+        "SwiftUICore[0x22da59ea0]: mov    x9, x8",
+        "SwiftUICore[0x22da59ea4]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59ea8]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59eac]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59eb0]: blraa  x16, x17",
+        "SwiftUICore[0x22da59eb4]: mov    x9, sp",
+        "SwiftUICore[0x22da59eb8]: add    x10, x8, #0xf",
+        "SwiftUICore[0x22da59ebc]: and    x12, x10, #0xfffffffffffffff0",
+        "SwiftUICore[0x22da59ec0]: sub    x24, x9, x12",
+        "SwiftUICore[0x22da59ec4]: mov    sp, x24",
+        "SwiftUICore[0x22da59ec8]: mov    x9, x8",
+        "SwiftUICore[0x22da59ecc]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59ed0]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59ed4]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59ed8]: blraa  x16, x17",
+        "SwiftUICore[0x22da59edc]: mov    x9, sp",
+        "SwiftUICore[0x22da59ee0]: sub    x27, x9, x12",
+        "SwiftUICore[0x22da59ee4]: mov    sp, x27",
+        "SwiftUICore[0x22da59ee8]: mov    x9, x8",
+        "SwiftUICore[0x22da59eec]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59ef0]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59ef4]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59ef8]: blraa  x16, x17",
+        "SwiftUICore[0x22da59efc]: mov    x9, sp",
+        "SwiftUICore[0x22da59f00]: sub    x9, x9, x12",
+        "SwiftUICore[0x22da59f04]: sub    x10, x29, #0x10",
+        "SwiftUICore[0x22da59f08]: stur   x9, [x10, #-0x100]",
+        "SwiftUICore[0x22da59f0c]: mov    sp, x9",
+        "SwiftUICore[0x22da59f10]: mov    x9, x8",
+        "SwiftUICore[0x22da59f14]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59f18]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59f1c]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59f20]: blraa  x16, x17",
+        "SwiftUICore[0x22da59f24]: mov    x9, sp",
+        "SwiftUICore[0x22da59f28]: sub    x9, x9, x12",
+        "SwiftUICore[0x22da59f2c]: stur   x9, [x29, #-0xd0]",
+        "SwiftUICore[0x22da59f30]: mov    sp, x9",
+        "SwiftUICore[0x22da59f34]: mov    x9, x8",
+        "SwiftUICore[0x22da59f38]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59f3c]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59f40]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59f44]: blraa  x16, x17",
+        "SwiftUICore[0x22da59f48]: mov    x9, sp",
+        "SwiftUICore[0x22da59f4c]: sub    x9, x9, x12",
+        "SwiftUICore[0x22da59f50]: stur   x9, [x29, #-0xd8]",
+        "SwiftUICore[0x22da59f54]: mov    sp, x9",
+        "SwiftUICore[0x22da59f58]: mov    x9, x8",
+        "SwiftUICore[0x22da59f5c]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59f60]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59f64]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59f68]: blraa  x16, x17",
+        "SwiftUICore[0x22da59f6c]: mov    x8, sp",
+        "SwiftUICore[0x22da59f70]: sub    x8, x8, x12",
+        "SwiftUICore[0x22da59f74]: stur   x8, [x29, #-0xc8]",
+        "SwiftUICore[0x22da59f78]: mov    sp, x8",
+        "SwiftUICore[0x22da59f7c]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da59f80]: mov    x1, x2",
+        "SwiftUICore[0x22da59f84]: mov    x2, x3",
+        "SwiftUICore[0x22da59f88]: bl     0x22da5a898",
+        "SwiftUICore[0x22da59f8c]: mov    x28, x0",
+        "SwiftUICore[0x22da59f90]: mov    x9, x0",
+        "SwiftUICore[0x22da59f94]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22da59f98]: mov    x16, x8",
+        "SwiftUICore[0x22da59f9c]: mov    x17, x9",
+        "SwiftUICore[0x22da59fa0]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da59fa4]: autda  x16, x17",
+        "SwiftUICore[0x22da59fa8]: mov    x17, x16",
+        "SwiftUICore[0x22da59fac]: xpacd  x17",
+        "SwiftUICore[0x22da59fb0]: cmp    x16, x17",
+        "SwiftUICore[0x22da59fb4]: b.eq   0x22da59fbc",
+        "SwiftUICore[0x22da59fb8]: brk    #0xc472",
+        "SwiftUICore[0x22da59fbc]: mov    x12, x16",
+        "SwiftUICore[0x22da59fc0]: mov    x16, x8",
+        "SwiftUICore[0x22da59fc4]: mov    x17, x9",
+        "SwiftUICore[0x22da59fc8]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da59fcc]: autda  x16, x17",
+        "SwiftUICore[0x22da59fd0]: ldr    x9, [x16, #0x40]",
+        "SwiftUICore[0x22da59fd4]: add    x8, x9, #0xf",
+        "SwiftUICore[0x22da59fd8]: and    x8, x8, #0xfffffffffffffff0",
+        "SwiftUICore[0x22da59fdc]: adrp   x17, 444459",
+        "SwiftUICore[0x22da59fe0]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da59fe4]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da59fe8]: blraa  x16, x17",
+        "SwiftUICore[0x22da59fec]: mov    x9, sp",
+        "SwiftUICore[0x22da59ff0]: sub    x23, x9, x8",
+        "SwiftUICore[0x22da59ff4]: mov    sp, x23",
+        "SwiftUICore[0x22da59ff8]: adrp   x8, 400419",
+        "SwiftUICore[0x22da59ffc]: ldr    x8, [x8, #0xd08]",
+        "SwiftUICore[0x22da5a000]: cmp    x21, x8",
+        "SwiftUICore[0x22da5a004]: b.eq   0x22da5a0a0",
+        "SwiftUICore[0x22da5a008]: sub    x8, x29, #0x50",
+        "SwiftUICore[0x22da5a00c]: stur   x12, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a010]: sub    x8, x29, #0x40",
+        "SwiftUICore[0x22da5a014]: stur   x26, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a018]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5a01c]: bl     0x22d1ce228",
+        "SwiftUICore[0x22da5a020]: cmp    x21, x0",
+        "SwiftUICore[0x22da5a024]: b.eq   0x22da5a0c4",
+        "SwiftUICore[0x22da5a028]: ldp    d13, d10, [x20]",
+        "SwiftUICore[0x22da5a02c]: ldr    d15, [x20, #0x10]",
+        "SwiftUICore[0x22da5a030]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5a034]: mov    x1, x21",
+        "SwiftUICore[0x22da5a038]: mov    x2, x22",
+        "SwiftUICore[0x22da5a03c]: bl     0x22dc9321c",
+        "SwiftUICore[0x22da5a040]: mov    x8, x23",
+        "SwiftUICore[0x22da5a044]: sub    x9, x29, #0x68",
+        "SwiftUICore[0x22da5a048]: stur   x0, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a04c]: sub    x9, x29, #0x40",
+        "SwiftUICore[0x22da5a050]: ldur   x20, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a054]: bl     0x22da5a8b0",
+        "SwiftUICore[0x22da5a058]: fcmp   d15, #0.0",
+        "SwiftUICore[0x22da5a05c]: mov.16b v0, v13",
+        "SwiftUICore[0x22da5a060]: b.le   0x22da5a078",
+        "SwiftUICore[0x22da5a064]: ldrsw  x8, [x28, #0x38]",
+        "SwiftUICore[0x22da5a068]: ldr    d1, [x23, x8]",
+        "SwiftUICore[0x22da5a06c]: fcmp   d1, #0.0",
+        "SwiftUICore[0x22da5a070]: mov.16b v0, v13",
+        "SwiftUICore[0x22da5a074]: b.ne   0x22da5a0fc",
+        "SwiftUICore[0x22da5a078]: fcmp   d0, #0.0",
+        "SwiftUICore[0x22da5a07c]: b.ls   0x22da5a14c",
+        "SwiftUICore[0x22da5a080]: mov    x8, #0x2d18               ; =11544 ",
+        "SwiftUICore[0x22da5a084]: movk   x8, #0x5444, lsl #16",
+        "SwiftUICore[0x22da5a088]: movk   x8, #0x21fb, lsl #32",
+        "SwiftUICore[0x22da5a08c]: movk   x8, #0x4019, lsl #48",
+        "SwiftUICore[0x22da5a090]: fmov   d1, x8",
+        "SwiftUICore[0x22da5a094]: fdiv   d1, d1, d0",
+        "SwiftUICore[0x22da5a098]: fmul   d1, d1, d1",
+        "SwiftUICore[0x22da5a09c]: b      0x22da5a154",
+        "SwiftUICore[0x22da5a0a0]: ldr    d0, [x25]",
+        "SwiftUICore[0x22da5a0a4]: ldp    d2, d3, [x20]",
+        "SwiftUICore[0x22da5a0a8]: ldr    d4, [x20, #0x10]",
+        "SwiftUICore[0x22da5a0ac]: mov.16b v1, v8",
+        "SwiftUICore[0x22da5a0b0]: mov    x0, x26",
+        "SwiftUICore[0x22da5a0b4]: bl     0x22da59a90",
+        "SwiftUICore[0x22da5a0b8]: str    x0, [x19]",
+        "SwiftUICore[0x22da5a0bc]: strb   w1, [x19, #0x8]",
+        "SwiftUICore[0x22da5a0c0]: b      0x22da5a868",
+        "SwiftUICore[0x22da5a0c4]: ldp    d0, d1, [x25]",
+        "SwiftUICore[0x22da5a0c8]: ldp    d2, d3, [x25, #0x10]",
+        "SwiftUICore[0x22da5a0cc]: ldp    d5, d6, [x20]",
+        "SwiftUICore[0x22da5a0d0]: ldr    d7, [x20, #0x10]",
+        "SwiftUICore[0x22da5a0d4]: sub    x8, x29, #0xc0",
+        "SwiftUICore[0x22da5a0d8]: mov.16b v4, v8",
+        "SwiftUICore[0x22da5a0dc]: sub    x9, x29, #0x40",
+        "SwiftUICore[0x22da5a0e0]: ldur   x0, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a0e4]: bl     0x22da5959c",
+        "SwiftUICore[0x22da5a0e8]: ldp    q0, q1, [x29, #-0xc0]",
+        "SwiftUICore[0x22da5a0ec]: stp    q0, q1, [x19]",
+        "SwiftUICore[0x22da5a0f0]: ldurb  w8, [x29, #-0xa0]",
+        "SwiftUICore[0x22da5a0f4]: strb   w8, [x19, #0x20]",
+        "SwiftUICore[0x22da5a0f8]: b      0x22da5a868",
+        "SwiftUICore[0x22da5a0fc]: ldrsw  x8, [x28, #0x34]",
+        "SwiftUICore[0x22da5a100]: ldr    d0, [x23, x8]",
+        "SwiftUICore[0x22da5a104]: fsub   d0, d8, d0",
+        "SwiftUICore[0x22da5a108]: fdiv   d0, d0, d15",
+        "SwiftUICore[0x22da5a10c]: fmov   d2, #1.00000000",
+        "SwiftUICore[0x22da5a110]: fcmp   d0, d2",
+        "SwiftUICore[0x22da5a114]: fcsel  d3, d2, d0, gt",
+        "SwiftUICore[0x22da5a118]: fcmp   d0, #0.0",
+        "SwiftUICore[0x22da5a11c]: movi.2d v0, #0000000000000000",
+        "SwiftUICore[0x22da5a120]: fcsel  d0, d3, d0, ge",
+        "SwiftUICore[0x22da5a124]: fmul   d3, d0, d0",
+        "SwiftUICore[0x22da5a128]: fadd   d0, d0, d0",
+        "SwiftUICore[0x22da5a12c]: fmov   d4, #3.00000000",
+        "SwiftUICore[0x22da5a130]: fsub   d0, d4, d0",
+        "SwiftUICore[0x22da5a134]: fmul   d0, d3, d0",
+        "SwiftUICore[0x22da5a138]: fsub   d0, d2, d0",
+        "SwiftUICore[0x22da5a13c]: fmul   d0, d1, d0",
+        "SwiftUICore[0x22da5a140]: fadd   d0, d13, d0",
+        "SwiftUICore[0x22da5a144]: fcmp   d0, #0.0",
+        "SwiftUICore[0x22da5a148]: b.hi   0x22da5a080",
+        "SwiftUICore[0x22da5a14c]: mov    x8, #0x7ff0000000000000   ; =9218868437227405312 ",
+        "SwiftUICore[0x22da5a150]: fmov   d1, x8",
+        "SwiftUICore[0x22da5a154]: sub    x8, x29, #0x40",
+        "SwiftUICore[0x22da5a158]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a15c]: mov    x8, #-0x70000000001       ; =-7696581394433 ",
+        "SwiftUICore[0x22da5a160]: movk   x8, #0x40e5, lsl #48",
+        "SwiftUICore[0x22da5a164]: fmov   d2, x8",
+        "SwiftUICore[0x22da5a168]: fcmp   d1, d2",
+        "SwiftUICore[0x22da5a16c]: fcsel  d9, d2, d1, gt",
+        "SwiftUICore[0x22da5a170]: ldrsw  x8, [x28, #0x30]",
+        "SwiftUICore[0x22da5a174]: ldr    d1, [x23, x8]",
+        "SwiftUICore[0x22da5a178]: fsub   d1, d8, d1",
+        "SwiftUICore[0x22da5a17c]: fcmp   d0, d1",
+        "SwiftUICore[0x22da5a180]: b.hi   0x22da5a18c",
+        "SwiftUICore[0x22da5a184]: mov    w8, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a188]: strb   w8, [x9, #0x11]",
+        "SwiftUICore[0x22da5a18c]: sub    x8, x29, #0x70",
+        "SwiftUICore[0x22da5a190]: stur   x24, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a194]: ldrsw  x10, [x28, #0x2c]",
+        "SwiftUICore[0x22da5a198]: ldr    d14, [x23, x10]",
+        "SwiftUICore[0x22da5a19c]: fsub   d0, d8, d14",
+        "SwiftUICore[0x22da5a1a0]: fmov   d1, #1.00000000",
+        "SwiftUICore[0x22da5a1a4]: fcmp   d0, d1",
+        "SwiftUICore[0x22da5a1a8]: b.le   0x22da5a1c0",
+        "SwiftUICore[0x22da5a1ac]: mov    x8, #0x1111111111111111   ; =1229782938247303441 ",
+        "SwiftUICore[0x22da5a1b0]: movk   x8, #0xbf91, lsl #48",
+        "SwiftUICore[0x22da5a1b4]: fmov   d0, x8",
+        "SwiftUICore[0x22da5a1b8]: fadd   d14, d8, d0",
+        "SwiftUICore[0x22da5a1bc]: str    d14, [x23, x10]",
+        "SwiftUICore[0x22da5a1c0]: fcmp   d14, d8",
+        "SwiftUICore[0x22da5a1c4]: stur   x25, [x29, #-0xe0]",
+        "SwiftUICore[0x22da5a1c8]: ldur   x24, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a1cc]: sub    x8, x29, #0x58",
+        "SwiftUICore[0x22da5a1d0]: stur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a1d4]: sub    x8, x29, #0x60",
+        "SwiftUICore[0x22da5a1d8]: stur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a1dc]: b.pl   0x22da5a4d4",
+        "SwiftUICore[0x22da5a1e0]: sub    x8, x29, #0x88",
+        "SwiftUICore[0x22da5a1e4]: stur   x10, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a1e8]: sub    x8, x29, #0x78",
+        "SwiftUICore[0x22da5a1ec]: stur   x27, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a1f0]: fsqrt  d0, d9",
+        "SwiftUICore[0x22da5a1f4]: fadd   d0, d0, d0",
+        "SwiftUICore[0x22da5a1f8]: mov    x9, x22",
+        "SwiftUICore[0x22da5a1fc]: sub    x8, x29, #0x18",
+        "SwiftUICore[0x22da5a200]: stur   x22, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a204]: ldr    x10, [x9, #0x10]!",
+        "SwiftUICore[0x22da5a208]: movk   x9, #0xf71e, lsl #48",
+        "SwiftUICore[0x22da5a20c]: ldpsw  x8, x11, [x28, #0x24]",
+        "SwiftUICore[0x22da5a210]: stp    x11, x10, [x29, #-0xf0]",
+        "SwiftUICore[0x22da5a214]: stp    x8, x9, [x29, #-0x100]",
+        "SwiftUICore[0x22da5a218]: sub    x8, x29, #0x48",
+        "SwiftUICore[0x22da5a21c]: ldur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a220]: ldr    x8, [x28, #0x10]!",
+        "SwiftUICore[0x22da5a224]: sub    x9, x29, #0x20",
+        "SwiftUICore[0x22da5a228]: stur   x8, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a22c]: sub    x8, x29, #0x80",
+        "SwiftUICore[0x22da5a230]: stur   d10, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a234]: fnmul  d10, d10, d0",
+        "SwiftUICore[0x22da5a238]: add    x8, x28, #0x8",
+        "SwiftUICore[0x22da5a23c]: sub    x9, x29, #0x28",
+        "SwiftUICore[0x22da5a240]: stur   x8, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a244]: sub    x8, x28, #0x8",
+        "SwiftUICore[0x22da5a248]: sub    x9, x29, #0x30",
+        "SwiftUICore[0x22da5a24c]: stur   x8, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a250]: movk   x28, #0xe3ba, lsl #48",
+        "SwiftUICore[0x22da5a254]: sub    x8, x29, #0x38",
+        "SwiftUICore[0x22da5a258]: stur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a25c]: mov    x8, #0x1b4f               ; =6991 ",
+        "SwiftUICore[0x22da5a260]: movk   x8, #0xb4e8, lsl #16",
+        "SwiftUICore[0x22da5a264]: movk   x8, #0x4e81, lsl #32",
+        "SwiftUICore[0x22da5a268]: movk   x8, #0x3f5b, lsl #48",
+        "SwiftUICore[0x22da5a26c]: fmov   d11, x8",
+        "SwiftUICore[0x22da5a270]: mov    x8, #0x1b4f               ; =6991 ",
+        "SwiftUICore[0x22da5a274]: movk   x8, #0xb4e8, lsl #16",
+        "SwiftUICore[0x22da5a278]: movk   x8, #0x4e81, lsl #32",
+        "SwiftUICore[0x22da5a27c]: movk   x8, #0x3f6b, lsl #48",
+        "SwiftUICore[0x22da5a280]: fmov   d12, x8",
+        "SwiftUICore[0x22da5a284]: sub    x8, x29, #0x18",
+        "SwiftUICore[0x22da5a288]: ldur   x27, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a28c]: ldur   x8, [x29, #-0xf0]",
+        "SwiftUICore[0x22da5a290]: add    x1, x23, x8",
+        "SwiftUICore[0x22da5a294]: mov    x0, x24",
+        "SwiftUICore[0x22da5a298]: mov    x2, x21",
+        "SwiftUICore[0x22da5a29c]: sub    x8, x29, #0x20",
+        "SwiftUICore[0x22da5a2a0]: ldur   x25, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a2a4]: sub    x8, x29, #0x38",
+        "SwiftUICore[0x22da5a2a8]: ldur   x22, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a2ac]: blraa  x25, x22",
+        "SwiftUICore[0x22da5a2b0]: mov.16b v0, v11",
+        "SwiftUICore[0x22da5a2b4]: mov    x20, x24",
+        "SwiftUICore[0x22da5a2b8]: mov    x0, x21",
+        "SwiftUICore[0x22da5a2bc]: mov    x1, x27",
+        "SwiftUICore[0x22da5a2c0]: ldur   x19, [x29, #-0xe8]",
+        "SwiftUICore[0x22da5a2c4]: ldur   x26, [x29, #-0xf8]",
+        "SwiftUICore[0x22da5a2c8]: blraa  x19, x26",
+        "SwiftUICore[0x22da5a2cc]: ldr    x24, [x27, #0x8]",
+        "SwiftUICore[0x22da5a2d0]: ldur   x8, [x29, #-0x100]",
+        "SwiftUICore[0x22da5a2d4]: add    x1, x23, x8",
+        "SwiftUICore[0x22da5a2d8]: ldur   x0, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a2dc]: mov    x20, x21",
+        "SwiftUICore[0x22da5a2e0]: mov    x2, x21",
+        "SwiftUICore[0x22da5a2e4]: mov    x3, x24",
+        "SwiftUICore[0x22da5a2e8]: bl     0x22de4b220",
+        "SwiftUICore[0x22da5a2ec]: ldur   x20, [x29, #-0xd8]",
+        "SwiftUICore[0x22da5a2f0]: mov    x0, x20",
+        "SwiftUICore[0x22da5a2f4]: ldur   x1, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a2f8]: mov    x2, x21",
+        "SwiftUICore[0x22da5a2fc]: blraa  x25, x22",
+        "SwiftUICore[0x22da5a300]: mov.16b v0, v12",
+        "SwiftUICore[0x22da5a304]: mov    x0, x21",
+        "SwiftUICore[0x22da5a308]: mov    x1, x27",
+        "SwiftUICore[0x22da5a30c]: blraa  x19, x26",
+        "SwiftUICore[0x22da5a310]: mov    x28, x26",
+        "SwiftUICore[0x22da5a314]: mov    x0, x23",
+        "SwiftUICore[0x22da5a318]: mov    x1, x20",
+        "SwiftUICore[0x22da5a31c]: mov    x20, x21",
+        "SwiftUICore[0x22da5a320]: mov    x2, x21",
+        "SwiftUICore[0x22da5a324]: mov    x3, x24",
+        "SwiftUICore[0x22da5a328]: sub    x8, x29, #0x8",
+        "SwiftUICore[0x22da5a32c]: stur   x24, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a330]: bl     0x22de4b220",
+        "SwiftUICore[0x22da5a334]: ldp    x20, x1, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a338]: mov    x0, x20",
+        "SwiftUICore[0x22da5a33c]: mov    x2, x21",
+        "SwiftUICore[0x22da5a340]: blraa  x25, x22",
+        "SwiftUICore[0x22da5a344]: mov.16b v0, v10",
+        "SwiftUICore[0x22da5a348]: mov    x0, x21",
+        "SwiftUICore[0x22da5a34c]: mov    x1, x27",
+        "SwiftUICore[0x22da5a350]: blraa  x19, x26",
+        "SwiftUICore[0x22da5a354]: mov    x26, x23",
+        "SwiftUICore[0x22da5a358]: mov    x23, x28",
+        "SwiftUICore[0x22da5a35c]: sub    x8, x29, #0x10",
+        "SwiftUICore[0x22da5a360]: ldur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a364]: mov    x0, x28",
+        "SwiftUICore[0x22da5a368]: ldur   x1, [x29, #-0xe0]",
+        "SwiftUICore[0x22da5a36c]: mov    x2, x21",
+        "SwiftUICore[0x22da5a370]: blraa  x25, x22",
+        "SwiftUICore[0x22da5a374]: mov    x0, x28",
+        "SwiftUICore[0x22da5a378]: mov    x1, x26",
+        "SwiftUICore[0x22da5a37c]: mov    x20, x21",
+        "SwiftUICore[0x22da5a380]: mov    x2, x21",
+        "SwiftUICore[0x22da5a384]: mov    x3, x24",
+        "SwiftUICore[0x22da5a388]: bl     0x22de4b230",
+        "SwiftUICore[0x22da5a38c]: mov.16b v0, v9",
+        "SwiftUICore[0x22da5a390]: mov    x20, x28",
+        "SwiftUICore[0x22da5a394]: mov    x0, x21",
+        "SwiftUICore[0x22da5a398]: mov    x1, x27",
+        "SwiftUICore[0x22da5a39c]: blraa  x19, x23",
+        "SwiftUICore[0x22da5a3a0]: mov    x23, x26",
+        "SwiftUICore[0x22da5a3a4]: sub    x8, x29, #0x28",
+        "SwiftUICore[0x22da5a3a8]: ldur   x22, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a3ac]: ldr    x25, [x22]",
+        "SwiftUICore[0x22da5a3b0]: ldur   x24, [x29, #-0xf0]",
+        "SwiftUICore[0x22da5a3b4]: add    x0, x26, x24",
+        "SwiftUICore[0x22da5a3b8]: ldur   x1, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a3bc]: mov    x2, x21",
+        "SwiftUICore[0x22da5a3c0]: mov    x17, x22",
+        "SwiftUICore[0x22da5a3c4]: movk   x17, #0x8751, lsl #48",
+        "SwiftUICore[0x22da5a3c8]: blraa  x25, x17",
+        "SwiftUICore[0x22da5a3cc]: add    x0, x26, x24",
+        "SwiftUICore[0x22da5a3d0]: mov    x1, x28",
+        "SwiftUICore[0x22da5a3d4]: mov    x20, x21",
+        "SwiftUICore[0x22da5a3d8]: mov    x2, x21",
+        "SwiftUICore[0x22da5a3dc]: sub    x8, x29, #0x8",
+        "SwiftUICore[0x22da5a3e0]: ldur   x26, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a3e4]: mov    x3, x26",
+        "SwiftUICore[0x22da5a3e8]: bl     0x22de4b220",
+        "SwiftUICore[0x22da5a3ec]: ldur   x19, [x29, #-0x100]",
+        "SwiftUICore[0x22da5a3f0]: add    x0, x23, x19",
+        "SwiftUICore[0x22da5a3f4]: add    x1, x23, x24",
+        "SwiftUICore[0x22da5a3f8]: mov    x2, x21",
+        "SwiftUICore[0x22da5a3fc]: mov    x17, x22",
+        "SwiftUICore[0x22da5a400]: movk   x17, #0x8751, lsl #48",
+        "SwiftUICore[0x22da5a404]: blraa  x25, x17",
+        "SwiftUICore[0x22da5a408]: ldp    x8, x25, [x29, #-0xe8]",
+        "SwiftUICore[0x22da5a40c]: add    x20, x23, x19",
+        "SwiftUICore[0x22da5a410]: mov.16b v0, v11",
+        "SwiftUICore[0x22da5a414]: mov    x0, x21",
+        "SwiftUICore[0x22da5a418]: mov    x1, x27",
+        "SwiftUICore[0x22da5a41c]: ldur   x9, [x29, #-0xf8]",
+        "SwiftUICore[0x22da5a420]: blraa  x8, x9",
+        "SwiftUICore[0x22da5a424]: add    x0, x23, x19",
+        "SwiftUICore[0x22da5a428]: ldur   x1, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a42c]: mov    x20, x21",
+        "SwiftUICore[0x22da5a430]: mov    x2, x21",
+        "SwiftUICore[0x22da5a434]: mov    x3, x26",
+        "SwiftUICore[0x22da5a438]: ldur   x24, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a43c]: bl     0x22de4b220",
+        "SwiftUICore[0x22da5a440]: sub    x8, x29, #0x30",
+        "SwiftUICore[0x22da5a444]: ldur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a448]: ldr    x20, [x19]",
+        "SwiftUICore[0x22da5a44c]: mov    x0, x28",
+        "SwiftUICore[0x22da5a450]: mov    x1, x21",
+        "SwiftUICore[0x22da5a454]: mov    x17, x19",
+        "SwiftUICore[0x22da5a458]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a45c]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a460]: ldur   x0, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a464]: mov    x1, x21",
+        "SwiftUICore[0x22da5a468]: mov    x17, x19",
+        "SwiftUICore[0x22da5a46c]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a470]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a474]: ldur   x0, [x29, #-0xd8]",
+        "SwiftUICore[0x22da5a478]: mov    x1, x21",
+        "SwiftUICore[0x22da5a47c]: mov    x17, x19",
+        "SwiftUICore[0x22da5a480]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a484]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a488]: mov    x0, x24",
+        "SwiftUICore[0x22da5a48c]: mov    x1, x21",
+        "SwiftUICore[0x22da5a490]: mov    x17, x19",
+        "SwiftUICore[0x22da5a494]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a498]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a49c]: fadd   d14, d14, d12",
+        "SwiftUICore[0x22da5a4a0]: fcmp   d14, d8",
+        "SwiftUICore[0x22da5a4a4]: b.mi   0x22da5a28c",
+        "SwiftUICore[0x22da5a4a8]: sub    x8, x29, #0x88",
+        "SwiftUICore[0x22da5a4ac]: ldur   x8, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4b0]: str    d14, [x23, x8]",
+        "SwiftUICore[0x22da5a4b4]: sub    x8, x29, #0x78",
+        "SwiftUICore[0x22da5a4b8]: ldur   x27, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4bc]: sub    x8, x29, #0x18",
+        "SwiftUICore[0x22da5a4c0]: ldur   x22, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4c4]: sub    x8, x29, #0x40",
+        "SwiftUICore[0x22da5a4c8]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4cc]: sub    x8, x29, #0x80",
+        "SwiftUICore[0x22da5a4d0]: ldur   d10, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4d4]: mov    x0, x23",
+        "SwiftUICore[0x22da5a4d8]: sub    x8, x29, #0x68",
+        "SwiftUICore[0x22da5a4dc]: ldur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4e0]: mov    x1, x28",
+        "SwiftUICore[0x22da5a4e4]: mov    x24, x9",
+        "SwiftUICore[0x22da5a4e8]: mov    x20, x9",
+        "SwiftUICore[0x22da5a4ec]: bl     0x22da5bb30",
+        "SwiftUICore[0x22da5a4f0]: sub    x8, x29, #0x48",
+        "SwiftUICore[0x22da5a4f4]: ldur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a4f8]: mov    x26, x19",
+        "SwiftUICore[0x22da5a4fc]: ldr    x8, [x26, #0x10]!",
+        "SwiftUICore[0x22da5a500]: mov    x0, x27",
+        "SwiftUICore[0x22da5a504]: mov    x1, x25",
+        "SwiftUICore[0x22da5a508]: mov    x2, x21",
+        "SwiftUICore[0x22da5a50c]: stur   x8, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a510]: mov    x17, x26",
+        "SwiftUICore[0x22da5a514]: movk   x17, #0xe3ba, lsl #48",
+        "SwiftUICore[0x22da5a518]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a51c]: ldr    x3, [x22, #0x8]",
+        "SwiftUICore[0x22da5a520]: mov    x0, x27",
+        "SwiftUICore[0x22da5a524]: mov    x1, x23",
+        "SwiftUICore[0x22da5a528]: mov    x20, x21",
+        "SwiftUICore[0x22da5a52c]: mov    x2, x21",
+        "SwiftUICore[0x22da5a530]: bl     0x22de4b230",
+        "SwiftUICore[0x22da5a534]: mov    x25, x23",
+        "SwiftUICore[0x22da5a538]: mov    x23, sp",
+        "SwiftUICore[0x22da5a53c]: mov    w9, #0x48                 ; =72 ",
+        "SwiftUICore[0x22da5a540]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5a544]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5a548]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5a54c]: blraa  x16, x17",
+        "SwiftUICore[0x22da5a550]: mov    x8, sp",
+        "SwiftUICore[0x22da5a554]: sub    x1, x8, #0x50",
+        "SwiftUICore[0x22da5a558]: mov    sp, x1",
+        "SwiftUICore[0x22da5a55c]: stp    x21, x22, [x8, #-0x40]",
+        "SwiftUICore[0x22da5a560]: stp    x27, x25, [x8, #-0x30]",
+        "SwiftUICore[0x22da5a564]: stp    d13, d10, [x8, #-0x20]",
+        "SwiftUICore[0x22da5a568]: stur   d15, [x8, #-0x10]",
+        "SwiftUICore[0x22da5a56c]: adrp   x16, 1",
+        "SwiftUICore[0x22da5a570]: add    x16, x16, #0xbcc",
+        "SwiftUICore[0x22da5a574]: mov    x17, #0x720f              ; =29199 ",
+        "SwiftUICore[0x22da5a578]: pacia  x16, x17",
+        "SwiftUICore[0x22da5a57c]: mov    x0, x16",
+        "SwiftUICore[0x22da5a580]: mov    x2, x28",
+        "SwiftUICore[0x22da5a584]: mov    x20, x24",
+        "SwiftUICore[0x22da5a588]: bl     0x22dc46df8",
+        "SwiftUICore[0x22da5a58c]: mov    sp, x23",
+        "SwiftUICore[0x22da5a590]: tbz    w0, #0x0, 0x22da5a5f0",
+        "SwiftUICore[0x22da5a594]: mov    x8, x19",
+        "SwiftUICore[0x22da5a598]: ldr    x9, [x8, #0x38]!",
+        "SwiftUICore[0x22da5a59c]: sub    x10, x29, #0x58",
+        "SwiftUICore[0x22da5a5a0]: ldur   x0, [x10, #-0x100]",
+        "SwiftUICore[0x22da5a5a4]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a5a8]: mov    w2, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a5ac]: mov    x3, x21",
+        "SwiftUICore[0x22da5a5b0]: mov    x17, x8",
+        "SwiftUICore[0x22da5a5b4]: movk   x17, #0xa0d1, lsl #48",
+        "SwiftUICore[0x22da5a5b8]: blraa  x9, x17",
+        "SwiftUICore[0x22da5a5bc]: ldr    x8, [x19, #0x8]!",
+        "SwiftUICore[0x22da5a5c0]: mov    x0, x27",
+        "SwiftUICore[0x22da5a5c4]: mov    x1, x21",
+        "SwiftUICore[0x22da5a5c8]: mov    x17, x19",
+        "SwiftUICore[0x22da5a5cc]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a5d0]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a5d4]: sub    x8, x29, #0x50",
+        "SwiftUICore[0x22da5a5d8]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a5dc]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5a5e0]: mov    x0, x25",
+        "SwiftUICore[0x22da5a5e4]: sub    x10, x29, #0x60",
+        "SwiftUICore[0x22da5a5e8]: ldur   x1, [x10, #-0x100]",
+        "SwiftUICore[0x22da5a5ec]: b      0x22da5a85c",
+        "SwiftUICore[0x22da5a5f0]: movk   x26, #0xe3ba, lsl #48",
+        "SwiftUICore[0x22da5a5f4]: sub    x8, x29, #0x60",
+        "SwiftUICore[0x22da5a5f8]: ldur   x28, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a5fc]: ldrsw  x8, [x28, #0x24]",
+        "SwiftUICore[0x22da5a600]: mov    x23, x22",
+        "SwiftUICore[0x22da5a604]: ldr    x24, [x23, #0x18]!",
+        "SwiftUICore[0x22da5a608]: add    x20, x25, x8",
+        "SwiftUICore[0x22da5a60c]: mov    x0, x21",
+        "SwiftUICore[0x22da5a610]: mov    x1, x22",
+        "SwiftUICore[0x22da5a614]: mov    x17, x23",
+        "SwiftUICore[0x22da5a618]: movk   x17, #0x956b, lsl #48",
+        "SwiftUICore[0x22da5a61c]: blraa  x24, x17",
+        "SwiftUICore[0x22da5a620]: mov.16b v8, v0",
+        "SwiftUICore[0x22da5a624]: ldrsw  x8, [x28, #0x28]",
+        "SwiftUICore[0x22da5a628]: add    x20, x25, x8",
+        "SwiftUICore[0x22da5a62c]: mov    x0, x21",
+        "SwiftUICore[0x22da5a630]: mov    x1, x22",
+        "SwiftUICore[0x22da5a634]: mov    x17, x23",
+        "SwiftUICore[0x22da5a638]: movk   x17, #0x956b, lsl #48",
+        "SwiftUICore[0x22da5a63c]: blraa  x24, x17",
+        "SwiftUICore[0x22da5a640]: fcmp   d8, d0",
+        "SwiftUICore[0x22da5a644]: fcsel  d0, d0, d8, ls",
+        "SwiftUICore[0x22da5a648]: mov    x8, #0xcb92               ; =52114 ",
+        "SwiftUICore[0x22da5a64c]: movk   x8, #0x487f, lsl #16",
+        "SwiftUICore[0x22da5a650]: movk   x8, #0x7dbf, lsl #32",
+        "SwiftUICore[0x22da5a654]: movk   x8, #0x3f6d, lsl #48",
+        "SwiftUICore[0x22da5a658]: fmov   d1, x8",
+        "SwiftUICore[0x22da5a65c]: fcmp   d0, d1",
+        "SwiftUICore[0x22da5a660]: b.le   0x22da5a6d8",
+        "SwiftUICore[0x22da5a664]: sub    x8, x29, #0x58",
+        "SwiftUICore[0x22da5a668]: ldur   x20, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a66c]: mov    x0, x20",
+        "SwiftUICore[0x22da5a670]: mov    x1, x25",
+        "SwiftUICore[0x22da5a674]: mov    x2, x21",
+        "SwiftUICore[0x22da5a678]: ldur   x8, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a67c]: blraa  x8, x26",
+        "SwiftUICore[0x22da5a680]: sub    x8, x29, #0x48",
+        "SwiftUICore[0x22da5a684]: ldur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a688]: mov    x8, x19",
+        "SwiftUICore[0x22da5a68c]: ldr    x9, [x8, #0x38]!",
+        "SwiftUICore[0x22da5a690]: mov    x0, x20",
+        "SwiftUICore[0x22da5a694]: mov    w1, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5a698]: mov    w2, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a69c]: mov    x3, x21",
+        "SwiftUICore[0x22da5a6a0]: mov    x17, x8",
+        "SwiftUICore[0x22da5a6a4]: movk   x17, #0xa0d1, lsl #48",
+        "SwiftUICore[0x22da5a6a8]: blraa  x9, x17",
+        "SwiftUICore[0x22da5a6ac]: ldr    x8, [x19, #0x8]!",
+        "SwiftUICore[0x22da5a6b0]: mov    x0, x27",
+        "SwiftUICore[0x22da5a6b4]: mov    x1, x21",
+        "SwiftUICore[0x22da5a6b8]: mov    x17, x19",
+        "SwiftUICore[0x22da5a6bc]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a6c0]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a6c4]: sub    x8, x29, #0x50",
+        "SwiftUICore[0x22da5a6c8]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a6cc]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5a6d0]: mov    x0, x25",
+        "SwiftUICore[0x22da5a6d4]: b      0x22da5a858",
+        "SwiftUICore[0x22da5a6d8]: stur   x25, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a6dc]: movk   x23, #0x956b, lsl #48",
+        "SwiftUICore[0x22da5a6e0]: sub    x8, x29, #0x70",
+        "SwiftUICore[0x22da5a6e4]: ldur   x25, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a6e8]: mov    x0, x25",
+        "SwiftUICore[0x22da5a6ec]: ldur   x1, [x29, #-0xe0]",
+        "SwiftUICore[0x22da5a6f0]: mov    x2, x21",
+        "SwiftUICore[0x22da5a6f4]: ldur   x8, [x29, #-0xc8]",
+        "SwiftUICore[0x22da5a6f8]: blraa  x8, x26",
+        "SwiftUICore[0x22da5a6fc]: mov    x8, x22",
+        "SwiftUICore[0x22da5a700]: ldr    x9, [x8, #0x10]!",
+        "SwiftUICore[0x22da5a704]: mov    x10, #0x147b              ; =5243 ",
+        "SwiftUICore[0x22da5a708]: movk   x10, #0x47ae, lsl #16",
+        "SwiftUICore[0x22da5a70c]: movk   x10, #0x7ae1, lsl #32",
+        "SwiftUICore[0x22da5a710]: movk   x10, #0x3f84, lsl #48",
+        "SwiftUICore[0x22da5a714]: fmov   d0, x10",
+        "SwiftUICore[0x22da5a718]: mov    x20, x25",
+        "SwiftUICore[0x22da5a71c]: mov    x0, x21",
+        "SwiftUICore[0x22da5a720]: mov    x1, x22",
+        "SwiftUICore[0x22da5a724]: mov    x17, x8",
+        "SwiftUICore[0x22da5a728]: movk   x17, #0xf71e, lsl #48",
+        "SwiftUICore[0x22da5a72c]: blraa  x9, x17",
+        "SwiftUICore[0x22da5a730]: mov    x0, x21",
+        "SwiftUICore[0x22da5a734]: mov    x1, x22",
+        "SwiftUICore[0x22da5a738]: blraa  x24, x23",
+        "SwiftUICore[0x22da5a73c]: fcmp   d0, #0.0",
+        "SwiftUICore[0x22da5a740]: b.le   0x22da5a7ec",
+        "SwiftUICore[0x22da5a744]: mov.16b v8, v0",
+        "SwiftUICore[0x22da5a748]: mov    x20, x27",
+        "SwiftUICore[0x22da5a74c]: mov    x0, x21",
+        "SwiftUICore[0x22da5a750]: mov    x1, x22",
+        "SwiftUICore[0x22da5a754]: blraa  x24, x23",
+        "SwiftUICore[0x22da5a758]: mov.16b v9, v0",
+        "SwiftUICore[0x22da5a75c]: sub    x8, x29, #0x48",
+        "SwiftUICore[0x22da5a760]: ldur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a764]: mov    x8, x19",
+        "SwiftUICore[0x22da5a768]: ldr    x20, [x8, #0x8]!",
+        "SwiftUICore[0x22da5a76c]: mov    x23, x8",
+        "SwiftUICore[0x22da5a770]: movk   x23, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a774]: mov    x0, x25",
+        "SwiftUICore[0x22da5a778]: mov    x1, x21",
+        "SwiftUICore[0x22da5a77c]: mov    x17, x8",
+        "SwiftUICore[0x22da5a780]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a784]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a788]: fcmp   d8, d9",
+        "SwiftUICore[0x22da5a78c]: b.pl   0x22da5a818",
+        "SwiftUICore[0x22da5a790]: sub    x8, x29, #0x58",
+        "SwiftUICore[0x22da5a794]: ldur   x24, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a798]: mov    x0, x24",
+        "SwiftUICore[0x22da5a79c]: ldp    x22, x8, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a7a0]: mov    x1, x22",
+        "SwiftUICore[0x22da5a7a4]: mov    x2, x21",
+        "SwiftUICore[0x22da5a7a8]: blraa  x8, x26",
+        "SwiftUICore[0x22da5a7ac]: ldr    x8, [x19, #0x38]!",
+        "SwiftUICore[0x22da5a7b0]: mov    x0, x24",
+        "SwiftUICore[0x22da5a7b4]: mov    w1, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5a7b8]: mov    w2, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a7bc]: mov    x3, x21",
+        "SwiftUICore[0x22da5a7c0]: mov    x17, x19",
+        "SwiftUICore[0x22da5a7c4]: movk   x17, #0xa0d1, lsl #48",
+        "SwiftUICore[0x22da5a7c8]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a7cc]: mov    x0, x27",
+        "SwiftUICore[0x22da5a7d0]: mov    x1, x21",
+        "SwiftUICore[0x22da5a7d4]: blraa  x20, x23",
+        "SwiftUICore[0x22da5a7d8]: sub    x8, x29, #0x50",
+        "SwiftUICore[0x22da5a7dc]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a7e0]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5a7e4]: mov    x0, x22",
+        "SwiftUICore[0x22da5a7e8]: b      0x22da5a858",
+        "SwiftUICore[0x22da5a7ec]: sub    x8, x29, #0x48",
+        "SwiftUICore[0x22da5a7f0]: ldur   x19, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a7f4]: mov    x8, x19",
+        "SwiftUICore[0x22da5a7f8]: ldr    x20, [x8, #0x8]!",
+        "SwiftUICore[0x22da5a7fc]: mov    x23, x8",
+        "SwiftUICore[0x22da5a800]: movk   x23, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a804]: mov    x0, x25",
+        "SwiftUICore[0x22da5a808]: mov    x1, x21",
+        "SwiftUICore[0x22da5a80c]: mov    x17, x8",
+        "SwiftUICore[0x22da5a810]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a814]: blraa  x20, x17",
+        "SwiftUICore[0x22da5a818]: ldr    x8, [x19, #0x38]!",
+        "SwiftUICore[0x22da5a81c]: sub    x9, x29, #0x58",
+        "SwiftUICore[0x22da5a820]: ldur   x0, [x9, #-0x100]",
+        "SwiftUICore[0x22da5a824]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a828]: mov    w2, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5a82c]: mov    x3, x21",
+        "SwiftUICore[0x22da5a830]: mov    x17, x19",
+        "SwiftUICore[0x22da5a834]: movk   x17, #0xa0d1, lsl #48",
+        "SwiftUICore[0x22da5a838]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a83c]: mov    x0, x27",
+        "SwiftUICore[0x22da5a840]: mov    x1, x21",
+        "SwiftUICore[0x22da5a844]: blraa  x20, x23",
+        "SwiftUICore[0x22da5a848]: sub    x8, x29, #0x50",
+        "SwiftUICore[0x22da5a84c]: ldur   x9, [x8, #-0x100]",
+        "SwiftUICore[0x22da5a850]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5a854]: ldur   x0, [x29, #-0xd0]",
+        "SwiftUICore[0x22da5a858]: mov    x1, x28",
+        "SwiftUICore[0x22da5a85c]: mov    x17, x9",
+        "SwiftUICore[0x22da5a860]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5a864]: blraa  x8, x17",
+        "SwiftUICore[0x22da5a868]: sub    sp, x29, #0x90",
+        "SwiftUICore[0x22da5a86c]: ldp    x29, x30, [sp, #0x90]",
+        "SwiftUICore[0x22da5a870]: ldp    x20, x19, [sp, #0x80]",
+        "SwiftUICore[0x22da5a874]: ldp    x22, x21, [sp, #0x70]",
+        "SwiftUICore[0x22da5a878]: ldp    x24, x23, [sp, #0x60]",
+        "SwiftUICore[0x22da5a87c]: ldp    x26, x25, [sp, #0x50]",
+        "SwiftUICore[0x22da5a880]: ldp    x28, x27, [sp, #0x40]",
+        "SwiftUICore[0x22da5a884]: ldp    d9, d8, [sp, #0x30]",
+        "SwiftUICore[0x22da5a888]: ldp    d11, d10, [sp, #0x20]",
+        "SwiftUICore[0x22da5a88c]: ldp    d13, d12, [sp, #0x10]",
+        "SwiftUICore[0x22da5a890]: ldp    d15, d14, [sp], #0xa0",
+        "SwiftUICore[0x22da5a894]: retab  "
+      ]
+    },
+    {
+      "module": "SwiftUICore",
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "start": "0x22da5ac8c",
+      "end": "0x22da5b18c",
+      "bytes": "7f2303d5e923b96dfc6f01a9fa6702a9f85f03a9f65704a9f44f05a9fd7b06a9fd830191ff4301d1f60304aaf50303aaf80302aa081ca04ea10318f8a08319f8000080d2e10303aabbbe0f94a00319f8e90300aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4b08317f8f00308aaf10309aaf1c7e5f2301ac1da082240f9e90308aa514136d031020091300240f9110a3fd7e90300910a3d00914ced7c9229010ccba98316f83f010091e90308aa514136d031020091300240f9110a3fd7e903009129010ccba98315f83f010091e90308aa514136d031020091300240f9110a3fd7e903009139010ccb3f030091e90308aa514136d031020091300240f9110a3fd7e80300911a010ccb5f030091e90315aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4f30310aaf00308aaf10309aaf1c7e5f2301ac1da082240f9e90308aa514136d031020091300240f9110a3fd7e9030091083d009108ed7c923b0108cb7f030091000080d2e10315aae20316aa9cfeff97f70300aae90300aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4b00317f8f00308aaf10309aaf1c7e5f2301ac1da092240f9283d009108ed7c92514136d031020091300240f9110a3fd7e90300913c0108cb9f030091890240fd000080d2e10315aae20316aadde00894e8031caaa00316f8f40318aa7efeff97e8031aaaa00358f8001da84eb88318f8e10318aaf80316aaa28359f8e30315aae40316aa5bb20d94a88357f8090d42f8f60308aa161be9f2e00319aae1031aaaa20359f8a90315f8f10308aa111be9f231093fd7e80313aa140d43f8fa0308aa1a1eecf2e00319aa21008052e20315aaf10308aa111eecf2910a3fd71f04007101030054e82680b9e90313aa2a0d41f88103088be0031baae20315aaf10309aa5177fcf251093fd7e00319aa21008052e20315aa9a0a3fd71f04007120020054a88357f8098d40f8e00319aaa10359f8f10308aa119fe0f231093fd709000014e80313aa090d42f8e0031baae10319aae20315aaf10308aa111be9f231093fd7e82680b9e90313aa2a8d42f88003088be1031baae20315aaf10309aa51fbfdf251093fd7b98355f8e80319aabb0778a9e0031baa001da84ea28359f8e30315aae40318aab3b10d94b88356f8e00318aae10319aaa20359f8a80355f816093fd7e80313aa098d40f8e0031caae10315aaf10308aa119fe0f231093fd7e00318aa21008052e20315aa9a0a3fd71f040071c1020054680e41f8e0031caae1031baae20315aaf10313aa5177fcf211093fd7e00318aa21008052e20315aa9a0a3fd71f04007100020054a98357f8288d40f8e00318aaa10359f8f10309aa119fe0f211093fd708000014680e42f8e0031caae10318aae20315aaf10313aa111be9f211093fd7e82e80b9886b28fce83280b9886b28fca1763590212005911000009010223191f14699d23002c1dae20310aa701b00f010023b9171d395d23002c1dae30310aa000080d2b7020094e10300aaa08359f8bcce0f94200100b4000840fd2021601ec00000540038691ee83a80b9806b28fce83680b9886b28fce0031caaa10356f8b48358f87b020094a90357f8288d40f8e0031caae10317aaf10309aa119fe0f211093fd720008052bf8301d1fd7b46a9f44f45a9f65744a9f85f43a9fa6742a9fc6f41a9e923c76cff0f5fd6",
+      "instructions": [
+        "SwiftUICore[0x22da5ac8c]: pacibsp ",
+        "SwiftUICore[0x22da5ac90]: stp    d9, d8, [sp, #-0x70]!",
+        "SwiftUICore[0x22da5ac94]: stp    x28, x27, [sp, #0x10]",
+        "SwiftUICore[0x22da5ac98]: stp    x26, x25, [sp, #0x20]",
+        "SwiftUICore[0x22da5ac9c]: stp    x24, x23, [sp, #0x30]",
+        "SwiftUICore[0x22da5aca0]: stp    x22, x21, [sp, #0x40]",
+        "SwiftUICore[0x22da5aca4]: stp    x20, x19, [sp, #0x50]",
+        "SwiftUICore[0x22da5aca8]: stp    x29, x30, [sp, #0x60]",
+        "SwiftUICore[0x22da5acac]: add    x29, sp, #0x60",
+        "SwiftUICore[0x22da5acb0]: sub    sp, sp, #0x50",
+        "SwiftUICore[0x22da5acb4]: mov    x22, x4",
+        "SwiftUICore[0x22da5acb8]: mov    x21, x3",
+        "SwiftUICore[0x22da5acbc]: mov    x24, x2",
+        "SwiftUICore[0x22da5acc0]: mov.16b v8, v0",
+        "SwiftUICore[0x22da5acc4]: stur   x1, [x29, #-0x80]",
+        "SwiftUICore[0x22da5acc8]: stur   x0, [x29, #-0x68]",
+        "SwiftUICore[0x22da5accc]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5acd0]: mov    x1, x3",
+        "SwiftUICore[0x22da5acd4]: bl     0x22de4a7c0",
+        "SwiftUICore[0x22da5acd8]: stur   x0, [x29, #-0x70]",
+        "SwiftUICore[0x22da5acdc]: mov    x9, x0",
+        "SwiftUICore[0x22da5ace0]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22da5ace4]: mov    x16, x8",
+        "SwiftUICore[0x22da5ace8]: mov    x17, x9",
+        "SwiftUICore[0x22da5acec]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5acf0]: autda  x16, x17",
+        "SwiftUICore[0x22da5acf4]: mov    x17, x16",
+        "SwiftUICore[0x22da5acf8]: xpacd  x17",
+        "SwiftUICore[0x22da5acfc]: cmp    x16, x17",
+        "SwiftUICore[0x22da5ad00]: b.eq   0x22da5ad08",
+        "SwiftUICore[0x22da5ad04]: brk    #0xc472",
+        "SwiftUICore[0x22da5ad08]: stur   x16, [x29, #-0x88]",
+        "SwiftUICore[0x22da5ad0c]: mov    x16, x8",
+        "SwiftUICore[0x22da5ad10]: mov    x17, x9",
+        "SwiftUICore[0x22da5ad14]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5ad18]: autda  x16, x17",
+        "SwiftUICore[0x22da5ad1c]: ldr    x8, [x16, #0x40]",
+        "SwiftUICore[0x22da5ad20]: mov    x9, x8",
+        "SwiftUICore[0x22da5ad24]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5ad28]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ad2c]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ad30]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ad34]: mov    x9, sp",
+        "SwiftUICore[0x22da5ad38]: add    x10, x8, #0xf",
+        "SwiftUICore[0x22da5ad3c]: and    x12, x10, #0xfffffffffffffff0",
+        "SwiftUICore[0x22da5ad40]: sub    x9, x9, x12",
+        "SwiftUICore[0x22da5ad44]: stur   x9, [x29, #-0x98]",
+        "SwiftUICore[0x22da5ad48]: mov    sp, x9",
+        "SwiftUICore[0x22da5ad4c]: mov    x9, x8",
+        "SwiftUICore[0x22da5ad50]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5ad54]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ad58]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ad5c]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ad60]: mov    x9, sp",
+        "SwiftUICore[0x22da5ad64]: sub    x9, x9, x12",
+        "SwiftUICore[0x22da5ad68]: stur   x9, [x29, #-0xa8]",
+        "SwiftUICore[0x22da5ad6c]: mov    sp, x9",
+        "SwiftUICore[0x22da5ad70]: mov    x9, x8",
+        "SwiftUICore[0x22da5ad74]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5ad78]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ad7c]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ad80]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ad84]: mov    x9, sp",
+        "SwiftUICore[0x22da5ad88]: sub    x25, x9, x12",
+        "SwiftUICore[0x22da5ad8c]: mov    sp, x25",
+        "SwiftUICore[0x22da5ad90]: mov    x9, x8",
+        "SwiftUICore[0x22da5ad94]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5ad98]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ad9c]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ada0]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ada4]: mov    x8, sp",
+        "SwiftUICore[0x22da5ada8]: sub    x26, x8, x12",
+        "SwiftUICore[0x22da5adac]: mov    sp, x26",
+        "SwiftUICore[0x22da5adb0]: mov    x9, x21",
+        "SwiftUICore[0x22da5adb4]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22da5adb8]: mov    x16, x8",
+        "SwiftUICore[0x22da5adbc]: mov    x17, x9",
+        "SwiftUICore[0x22da5adc0]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5adc4]: autda  x16, x17",
+        "SwiftUICore[0x22da5adc8]: mov    x17, x16",
+        "SwiftUICore[0x22da5adcc]: xpacd  x17",
+        "SwiftUICore[0x22da5add0]: cmp    x16, x17",
+        "SwiftUICore[0x22da5add4]: b.eq   0x22da5addc",
+        "SwiftUICore[0x22da5add8]: brk    #0xc472",
+        "SwiftUICore[0x22da5addc]: mov    x19, x16",
+        "SwiftUICore[0x22da5ade0]: mov    x16, x8",
+        "SwiftUICore[0x22da5ade4]: mov    x17, x9",
+        "SwiftUICore[0x22da5ade8]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5adec]: autda  x16, x17",
+        "SwiftUICore[0x22da5adf0]: ldr    x8, [x16, #0x40]",
+        "SwiftUICore[0x22da5adf4]: mov    x9, x8",
+        "SwiftUICore[0x22da5adf8]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5adfc]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ae00]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ae04]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ae08]: mov    x9, sp",
+        "SwiftUICore[0x22da5ae0c]: add    x8, x8, #0xf",
+        "SwiftUICore[0x22da5ae10]: and    x8, x8, #0xfffffffffffffff0",
+        "SwiftUICore[0x22da5ae14]: sub    x27, x9, x8",
+        "SwiftUICore[0x22da5ae18]: mov    sp, x27",
+        "SwiftUICore[0x22da5ae1c]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5ae20]: mov    x1, x21",
+        "SwiftUICore[0x22da5ae24]: mov    x2, x22",
+        "SwiftUICore[0x22da5ae28]: bl     0x22da5a898",
+        "SwiftUICore[0x22da5ae2c]: mov    x23, x0",
+        "SwiftUICore[0x22da5ae30]: mov    x9, x0",
+        "SwiftUICore[0x22da5ae34]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22da5ae38]: mov    x16, x8",
+        "SwiftUICore[0x22da5ae3c]: mov    x17, x9",
+        "SwiftUICore[0x22da5ae40]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5ae44]: autda  x16, x17",
+        "SwiftUICore[0x22da5ae48]: mov    x17, x16",
+        "SwiftUICore[0x22da5ae4c]: xpacd  x17",
+        "SwiftUICore[0x22da5ae50]: cmp    x16, x17",
+        "SwiftUICore[0x22da5ae54]: b.eq   0x22da5ae5c",
+        "SwiftUICore[0x22da5ae58]: brk    #0xc472",
+        "SwiftUICore[0x22da5ae5c]: stur   x16, [x29, #-0x90]",
+        "SwiftUICore[0x22da5ae60]: mov    x16, x8",
+        "SwiftUICore[0x22da5ae64]: mov    x17, x9",
+        "SwiftUICore[0x22da5ae68]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22da5ae6c]: autda  x16, x17",
+        "SwiftUICore[0x22da5ae70]: ldr    x9, [x16, #0x40]",
+        "SwiftUICore[0x22da5ae74]: add    x8, x9, #0xf",
+        "SwiftUICore[0x22da5ae78]: and    x8, x8, #0xfffffffffffffff0",
+        "SwiftUICore[0x22da5ae7c]: adrp   x17, 444458",
+        "SwiftUICore[0x22da5ae80]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22da5ae84]: ldr    x16, [x17]",
+        "SwiftUICore[0x22da5ae88]: blraa  x16, x17",
+        "SwiftUICore[0x22da5ae8c]: mov    x9, sp",
+        "SwiftUICore[0x22da5ae90]: sub    x28, x9, x8",
+        "SwiftUICore[0x22da5ae94]: mov    sp, x28",
+        "SwiftUICore[0x22da5ae98]: ldr    d9, [x20]",
+        "SwiftUICore[0x22da5ae9c]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5aea0]: mov    x1, x21",
+        "SwiftUICore[0x22da5aea4]: mov    x2, x22",
+        "SwiftUICore[0x22da5aea8]: bl     0x22dc9321c",
+        "SwiftUICore[0x22da5aeac]: mov    x8, x28",
+        "SwiftUICore[0x22da5aeb0]: stur   x0, [x29, #-0xa0]",
+        "SwiftUICore[0x22da5aeb4]: mov    x20, x24",
+        "SwiftUICore[0x22da5aeb8]: bl     0x22da5a8b0",
+        "SwiftUICore[0x22da5aebc]: mov    x8, x26",
+        "SwiftUICore[0x22da5aec0]: ldur   x0, [x29, #-0x80]",
+        "SwiftUICore[0x22da5aec4]: mov.16b v0, v8",
+        "SwiftUICore[0x22da5aec8]: stur   x24, [x29, #-0x78]",
+        "SwiftUICore[0x22da5aecc]: mov    x1, x24",
+        "SwiftUICore[0x22da5aed0]: mov    x24, x22",
+        "SwiftUICore[0x22da5aed4]: ldur   x2, [x29, #-0x68]",
+        "SwiftUICore[0x22da5aed8]: mov    x3, x21",
+        "SwiftUICore[0x22da5aedc]: mov    x4, x22",
+        "SwiftUICore[0x22da5aee0]: bl     0x22ddc784c",
+        "SwiftUICore[0x22da5aee4]: ldur   x8, [x29, #-0x88]",
+        "SwiftUICore[0x22da5aee8]: ldr    x9, [x8, #0x20]!",
+        "SwiftUICore[0x22da5aeec]: mov    x22, x8",
+        "SwiftUICore[0x22da5aef0]: movk   x22, #0x48d8, lsl #48",
+        "SwiftUICore[0x22da5aef4]: mov    x0, x25",
+        "SwiftUICore[0x22da5aef8]: mov    x1, x26",
+        "SwiftUICore[0x22da5aefc]: ldur   x2, [x29, #-0x70]",
+        "SwiftUICore[0x22da5af00]: stur   x9, [x29, #-0xb0]",
+        "SwiftUICore[0x22da5af04]: mov    x17, x8",
+        "SwiftUICore[0x22da5af08]: movk   x17, #0x48d8, lsl #48",
+        "SwiftUICore[0x22da5af0c]: blraa  x9, x17",
+        "SwiftUICore[0x22da5af10]: mov    x8, x19",
+        "SwiftUICore[0x22da5af14]: ldr    x20, [x8, #0x30]!",
+        "SwiftUICore[0x22da5af18]: mov    x26, x8",
+        "SwiftUICore[0x22da5af1c]: movk   x26, #0x60f0, lsl #48",
+        "SwiftUICore[0x22da5af20]: mov    x0, x25",
+        "SwiftUICore[0x22da5af24]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5af28]: mov    x2, x21",
+        "SwiftUICore[0x22da5af2c]: mov    x17, x8",
+        "SwiftUICore[0x22da5af30]: movk   x17, #0x60f0, lsl #48",
+        "SwiftUICore[0x22da5af34]: blraa  x20, x17",
+        "SwiftUICore[0x22da5af38]: cmp    w0, #0x1",
+        "SwiftUICore[0x22da5af3c]: b.ne   0x22da5af9c",
+        "SwiftUICore[0x22da5af40]: ldrsw  x8, [x23, #0x24]",
+        "SwiftUICore[0x22da5af44]: mov    x9, x19",
+        "SwiftUICore[0x22da5af48]: ldr    x10, [x9, #0x10]!",
+        "SwiftUICore[0x22da5af4c]: add    x1, x28, x8",
+        "SwiftUICore[0x22da5af50]: mov    x0, x27",
+        "SwiftUICore[0x22da5af54]: mov    x2, x21",
+        "SwiftUICore[0x22da5af58]: mov    x17, x9",
+        "SwiftUICore[0x22da5af5c]: movk   x17, #0xe3ba, lsl #48",
+        "SwiftUICore[0x22da5af60]: blraa  x10, x17",
+        "SwiftUICore[0x22da5af64]: mov    x0, x25",
+        "SwiftUICore[0x22da5af68]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5af6c]: mov    x2, x21",
+        "SwiftUICore[0x22da5af70]: blraa  x20, x26",
+        "SwiftUICore[0x22da5af74]: cmp    w0, #0x1",
+        "SwiftUICore[0x22da5af78]: b.eq   0x22da5afbc",
+        "SwiftUICore[0x22da5af7c]: ldur   x8, [x29, #-0x88]",
+        "SwiftUICore[0x22da5af80]: ldr    x9, [x8, #0x8]!",
+        "SwiftUICore[0x22da5af84]: mov    x0, x25",
+        "SwiftUICore[0x22da5af88]: ldur   x1, [x29, #-0x70]",
+        "SwiftUICore[0x22da5af8c]: mov    x17, x8",
+        "SwiftUICore[0x22da5af90]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5af94]: blraa  x9, x17",
+        "SwiftUICore[0x22da5af98]: b      0x22da5afbc",
+        "SwiftUICore[0x22da5af9c]: mov    x8, x19",
+        "SwiftUICore[0x22da5afa0]: ldr    x9, [x8, #0x20]!",
+        "SwiftUICore[0x22da5afa4]: mov    x0, x27",
+        "SwiftUICore[0x22da5afa8]: mov    x1, x25",
+        "SwiftUICore[0x22da5afac]: mov    x2, x21",
+        "SwiftUICore[0x22da5afb0]: mov    x17, x8",
+        "SwiftUICore[0x22da5afb4]: movk   x17, #0x48d8, lsl #48",
+        "SwiftUICore[0x22da5afb8]: blraa  x9, x17",
+        "SwiftUICore[0x22da5afbc]: ldrsw  x8, [x23, #0x24]",
+        "SwiftUICore[0x22da5afc0]: mov    x9, x19",
+        "SwiftUICore[0x22da5afc4]: ldr    x10, [x9, #0x28]!",
+        "SwiftUICore[0x22da5afc8]: add    x0, x28, x8",
+        "SwiftUICore[0x22da5afcc]: mov    x1, x27",
+        "SwiftUICore[0x22da5afd0]: mov    x2, x21",
+        "SwiftUICore[0x22da5afd4]: mov    x17, x9",
+        "SwiftUICore[0x22da5afd8]: movk   x17, #0xefda, lsl #48",
+        "SwiftUICore[0x22da5afdc]: blraa  x10, x17",
+        "SwiftUICore[0x22da5afe0]: ldur   x25, [x29, #-0xa8]",
+        "SwiftUICore[0x22da5afe4]: mov    x8, x25",
+        "SwiftUICore[0x22da5afe8]: ldp    x27, x1, [x29, #-0x80]",
+        "SwiftUICore[0x22da5afec]: mov    x0, x27",
+        "SwiftUICore[0x22da5aff0]: mov.16b v0, v8",
+        "SwiftUICore[0x22da5aff4]: ldur   x2, [x29, #-0x68]",
+        "SwiftUICore[0x22da5aff8]: mov    x3, x21",
+        "SwiftUICore[0x22da5affc]: mov    x4, x24",
+        "SwiftUICore[0x22da5b000]: bl     0x22ddc76cc",
+        "SwiftUICore[0x22da5b004]: ldur   x24, [x29, #-0x98]",
+        "SwiftUICore[0x22da5b008]: mov    x0, x24",
+        "SwiftUICore[0x22da5b00c]: mov    x1, x25",
+        "SwiftUICore[0x22da5b010]: ldur   x2, [x29, #-0x70]",
+        "SwiftUICore[0x22da5b014]: ldur   x8, [x29, #-0xb0]",
+        "SwiftUICore[0x22da5b018]: blraa  x8, x22",
+        "SwiftUICore[0x22da5b01c]: mov    x8, x19",
+        "SwiftUICore[0x22da5b020]: ldr    x9, [x8, #0x8]!",
+        "SwiftUICore[0x22da5b024]: mov    x0, x28",
+        "SwiftUICore[0x22da5b028]: mov    x1, x21",
+        "SwiftUICore[0x22da5b02c]: mov    x17, x8",
+        "SwiftUICore[0x22da5b030]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5b034]: blraa  x9, x17",
+        "SwiftUICore[0x22da5b038]: mov    x0, x24",
+        "SwiftUICore[0x22da5b03c]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5b040]: mov    x2, x21",
+        "SwiftUICore[0x22da5b044]: blraa  x20, x26",
+        "SwiftUICore[0x22da5b048]: cmp    w0, #0x1",
+        "SwiftUICore[0x22da5b04c]: b.ne   0x22da5b0a4",
+        "SwiftUICore[0x22da5b050]: ldr    x8, [x19, #0x10]!",
+        "SwiftUICore[0x22da5b054]: mov    x0, x28",
+        "SwiftUICore[0x22da5b058]: mov    x1, x27",
+        "SwiftUICore[0x22da5b05c]: mov    x2, x21",
+        "SwiftUICore[0x22da5b060]: mov    x17, x19",
+        "SwiftUICore[0x22da5b064]: movk   x17, #0xe3ba, lsl #48",
+        "SwiftUICore[0x22da5b068]: blraa  x8, x17",
+        "SwiftUICore[0x22da5b06c]: mov    x0, x24",
+        "SwiftUICore[0x22da5b070]: mov    w1, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5b074]: mov    x2, x21",
+        "SwiftUICore[0x22da5b078]: blraa  x20, x26",
+        "SwiftUICore[0x22da5b07c]: cmp    w0, #0x1",
+        "SwiftUICore[0x22da5b080]: b.eq   0x22da5b0c0",
+        "SwiftUICore[0x22da5b084]: ldur   x9, [x29, #-0x88]",
+        "SwiftUICore[0x22da5b088]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5b08c]: mov    x0, x24",
+        "SwiftUICore[0x22da5b090]: ldur   x1, [x29, #-0x70]",
+        "SwiftUICore[0x22da5b094]: mov    x17, x9",
+        "SwiftUICore[0x22da5b098]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5b09c]: blraa  x8, x17",
+        "SwiftUICore[0x22da5b0a0]: b      0x22da5b0c0",
+        "SwiftUICore[0x22da5b0a4]: ldr    x8, [x19, #0x20]!",
+        "SwiftUICore[0x22da5b0a8]: mov    x0, x28",
+        "SwiftUICore[0x22da5b0ac]: mov    x1, x24",
+        "SwiftUICore[0x22da5b0b0]: mov    x2, x21",
+        "SwiftUICore[0x22da5b0b4]: mov    x17, x19",
+        "SwiftUICore[0x22da5b0b8]: movk   x17, #0x48d8, lsl #48",
+        "SwiftUICore[0x22da5b0bc]: blraa  x8, x17",
+        "SwiftUICore[0x22da5b0c0]: ldrsw  x8, [x23, #0x2c]",
+        "SwiftUICore[0x22da5b0c4]: str    d8, [x28, x8]",
+        "SwiftUICore[0x22da5b0c8]: ldrsw  x8, [x23, #0x30]",
+        "SwiftUICore[0x22da5b0cc]: str    d8, [x28, x8]",
+        "SwiftUICore[0x22da5b0d0]: adrp   x1, 437972",
+        "SwiftUICore[0x22da5b0d4]: add    x1, x1, #0x148",
+        "SwiftUICore[0x22da5b0d8]: adrp   x16, 0",
+        "SwiftUICore[0x22da5b0dc]: add    x16, x16, #0xc48",
+        "SwiftUICore[0x22da5b0e0]: mov    x17, #0xca37              ; =51767 ",
+        "SwiftUICore[0x22da5b0e4]: pacia  x16, x17",
+        "SwiftUICore[0x22da5b0e8]: mov    x2, x16",
+        "SwiftUICore[0x22da5b0ec]: adrp   x16, 879",
+        "SwiftUICore[0x22da5b0f0]: add    x16, x16, #0xec0",
+        "SwiftUICore[0x22da5b0f4]: mov    x17, #0xae9b              ; =44699 ",
+        "SwiftUICore[0x22da5b0f8]: pacia  x16, x17",
+        "SwiftUICore[0x22da5b0fc]: mov    x3, x16",
+        "SwiftUICore[0x22da5b100]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22da5b104]: bl     0x22da5bbe0",
+        "SwiftUICore[0x22da5b108]: mov    x1, x0",
+        "SwiftUICore[0x22da5b10c]: ldur   x0, [x29, #-0x68]",
+        "SwiftUICore[0x22da5b110]: bl     0x22de4ec00",
+        "SwiftUICore[0x22da5b114]: cbz    x0, 0x22da5b138",
+        "SwiftUICore[0x22da5b118]: ldr    d0, [x0, #0x10]",
+        "SwiftUICore[0x22da5b11c]: fcmp   d9, d0",
+        "SwiftUICore[0x22da5b120]: b.eq   0x22da5b138",
+        "SwiftUICore[0x22da5b124]: fsub   d0, d0, d9",
+        "SwiftUICore[0x22da5b128]: ldrsw  x8, [x23, #0x38]",
+        "SwiftUICore[0x22da5b12c]: str    d0, [x28, x8]",
+        "SwiftUICore[0x22da5b130]: ldrsw  x8, [x23, #0x34]",
+        "SwiftUICore[0x22da5b134]: str    d8, [x28, x8]",
+        "SwiftUICore[0x22da5b138]: mov    x0, x28",
+        "SwiftUICore[0x22da5b13c]: ldur   x1, [x29, #-0xa0]",
+        "SwiftUICore[0x22da5b140]: ldur   x20, [x29, #-0x78]",
+        "SwiftUICore[0x22da5b144]: bl     0x22da5bb30",
+        "SwiftUICore[0x22da5b148]: ldur   x9, [x29, #-0x90]",
+        "SwiftUICore[0x22da5b14c]: ldr    x8, [x9, #0x8]!",
+        "SwiftUICore[0x22da5b150]: mov    x0, x28",
+        "SwiftUICore[0x22da5b154]: mov    x1, x23",
+        "SwiftUICore[0x22da5b158]: mov    x17, x9",
+        "SwiftUICore[0x22da5b15c]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22da5b160]: blraa  x8, x17",
+        "SwiftUICore[0x22da5b164]: mov    w0, #0x1                  ; =1 ",
+        "SwiftUICore[0x22da5b168]: sub    sp, x29, #0x60",
+        "SwiftUICore[0x22da5b16c]: ldp    x29, x30, [sp, #0x60]",
+        "SwiftUICore[0x22da5b170]: ldp    x20, x19, [sp, #0x50]",
+        "SwiftUICore[0x22da5b174]: ldp    x22, x21, [sp, #0x40]",
+        "SwiftUICore[0x22da5b178]: ldp    x24, x23, [sp, #0x30]",
+        "SwiftUICore[0x22da5b17c]: ldp    x26, x25, [sp, #0x20]",
+        "SwiftUICore[0x22da5b180]: ldp    x28, x27, [sp, #0x10]",
+        "SwiftUICore[0x22da5b184]: ldp    d9, d8, [sp], #0x70",
+        "SwiftUICore[0x22da5b188]: retab  "
+      ]
+    },
+    {
+      "module": "SwiftUICore",
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "start": "0x22d269cc8",
+      "end": "0x22d269d00",
+      "bytes": "7f2303d5f44fbea9fd7b01a9fd430091e00314aa148440f8e80314aa090d48f8f10308aa914febf231093fd7fd7b41a9f44fc2a8ff0f5fd6",
+      "instructions": [
+        "SwiftUICore[0x22d269cc8]: pacibsp ",
+        "SwiftUICore[0x22d269ccc]: stp    x20, x19, [sp, #-0x20]!",
+        "SwiftUICore[0x22d269cd0]: stp    x29, x30, [sp, #0x10]",
+        "SwiftUICore[0x22d269cd4]: add    x29, sp, #0x10",
+        "SwiftUICore[0x22d269cd8]: mov    x0, x20",
+        "SwiftUICore[0x22d269cdc]: ldr    x20, [x0], #0x8",
+        "SwiftUICore[0x22d269ce0]: mov    x8, x20",
+        "SwiftUICore[0x22d269ce4]: ldr    x9, [x8, #0x80]!",
+        "SwiftUICore[0x22d269ce8]: mov    x17, x8",
+        "SwiftUICore[0x22d269cec]: movk   x17, #0x5a7c, lsl #48",
+        "SwiftUICore[0x22d269cf0]: blraa  x9, x17",
+        "SwiftUICore[0x22d269cf4]: ldp    x29, x30, [sp, #0x10]",
+        "SwiftUICore[0x22d269cf8]: ldp    x20, x19, [sp], #0x20",
+        "SwiftUICore[0x22d269cfc]: retab  "
+      ]
+    },
+    {
+      "module": "SwiftUICore",
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "start": "0x22d26a688",
+      "end": "0x22d26a7ec",
+      "bytes": "7f2303d5e923ba6dfa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ff8300d1f50300aa945a49a9376700b0f7a21891246700b084e01891000080d2e10316aae20314aae30317aa7f912f94f30300aae90300aa288d5ff8f00308aaf10309aaf1c7e5f2301ac1daf10310aaf147c1da1f0211eb40000054408e38d4f80310aaf00308aaf10309aaf1c7e5f2301ac1da092240f9283d009108ed7c92d18036d031020091300240f9110a3fd7e9030091390108cb3f030091a1c301d1e00315aa1b3cfb97a820319008c943f9a1c301d102210091e00319aae30313aae400805221912f94246700b084c01891e00316aae10314aae20313aae30317aa4e912f94e10300aae80300aa098d41f8f40319aae00313aaf10308aa71adf2f231093fd7081ca04e088f40f8e00319aae10313aaf10318aa119fe0f211093fd7001da84ebf4301d1fd7b45a9f44f44a9f65743a9f85f42a9fa6741a9e923c66cff0f5fd6",
+      "instructions": [
+        "SwiftUICore[0x22d26a688]: pacibsp ",
+        "SwiftUICore[0x22d26a68c]: stp    d9, d8, [sp, #-0x60]!",
+        "SwiftUICore[0x22d26a690]: stp    x26, x25, [sp, #0x10]",
+        "SwiftUICore[0x22d26a694]: stp    x24, x23, [sp, #0x20]",
+        "SwiftUICore[0x22d26a698]: stp    x22, x21, [sp, #0x30]",
+        "SwiftUICore[0x22d26a69c]: stp    x20, x19, [sp, #0x40]",
+        "SwiftUICore[0x22d26a6a0]: stp    x29, x30, [sp, #0x50]",
+        "SwiftUICore[0x22d26a6a4]: add    x29, sp, #0x50",
+        "SwiftUICore[0x22d26a6a8]: sub    sp, sp, #0x20",
+        "SwiftUICore[0x22d26a6ac]: mov    x21, x0",
+        "SwiftUICore[0x22d26a6b0]: ldp    x20, x22, [x20, #0x90]",
+        "SwiftUICore[0x22d26a6b4]: adrp   x23, 3301",
+        "SwiftUICore[0x22d26a6b8]: add    x23, x23, #0x628",
+        "SwiftUICore[0x22d26a6bc]: adrp   x4, 3301",
+        "SwiftUICore[0x22d26a6c0]: add    x4, x4, #0x638",
+        "SwiftUICore[0x22d26a6c4]: mov    x0, #0x0                  ; =0 ",
+        "SwiftUICore[0x22d26a6c8]: mov    x1, x22",
+        "SwiftUICore[0x22d26a6cc]: mov    x2, x20",
+        "SwiftUICore[0x22d26a6d0]: mov    x3, x23",
+        "SwiftUICore[0x22d26a6d4]: bl     0x22de4ecd0",
+        "SwiftUICore[0x22d26a6d8]: mov    x19, x0",
+        "SwiftUICore[0x22d26a6dc]: mov    x9, x0",
+        "SwiftUICore[0x22d26a6e0]: ldr    x8, [x9, #-0x8]!",
+        "SwiftUICore[0x22d26a6e4]: mov    x16, x8",
+        "SwiftUICore[0x22d26a6e8]: mov    x17, x9",
+        "SwiftUICore[0x22d26a6ec]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22d26a6f0]: autda  x16, x17",
+        "SwiftUICore[0x22d26a6f4]: mov    x17, x16",
+        "SwiftUICore[0x22d26a6f8]: xpacd  x17",
+        "SwiftUICore[0x22d26a6fc]: cmp    x16, x17",
+        "SwiftUICore[0x22d26a700]: b.eq   0x22d26a708",
+        "SwiftUICore[0x22d26a704]: brk    #0xc472",
+        "SwiftUICore[0x22d26a708]: mov    x24, x16",
+        "SwiftUICore[0x22d26a70c]: mov    x16, x8",
+        "SwiftUICore[0x22d26a710]: mov    x17, x9",
+        "SwiftUICore[0x22d26a714]: movk   x17, #0x2e3f, lsl #48",
+        "SwiftUICore[0x22d26a718]: autda  x16, x17",
+        "SwiftUICore[0x22d26a71c]: ldr    x9, [x16, #0x40]",
+        "SwiftUICore[0x22d26a720]: add    x8, x9, #0xf",
+        "SwiftUICore[0x22d26a724]: and    x8, x8, #0xfffffffffffffff0",
+        "SwiftUICore[0x22d26a728]: adrp   x17, 446490",
+        "SwiftUICore[0x22d26a72c]: add    x17, x17, #0x0",
+        "SwiftUICore[0x22d26a730]: ldr    x16, [x17]",
+        "SwiftUICore[0x22d26a734]: blraa  x16, x17",
+        "SwiftUICore[0x22d26a738]: mov    x9, sp",
+        "SwiftUICore[0x22d26a73c]: sub    x25, x9, x8",
+        "SwiftUICore[0x22d26a740]: mov    sp, x25",
+        "SwiftUICore[0x22d26a744]: sub    x1, x29, #0x70",
+        "SwiftUICore[0x22d26a748]: mov    x0, x21",
+        "SwiftUICore[0x22d26a74c]: bl     0x22d1397b8",
+        "SwiftUICore[0x22d26a750]: adrp   x8, 402452",
+        "SwiftUICore[0x22d26a754]: ldr    x8, [x8, #0x790]",
+        "SwiftUICore[0x22d26a758]: sub    x1, x29, #0x70",
+        "SwiftUICore[0x22d26a75c]: add    x2, x8, #0x8",
+        "SwiftUICore[0x22d26a760]: mov    x0, x25",
+        "SwiftUICore[0x22d26a764]: mov    x3, x19",
+        "SwiftUICore[0x22d26a768]: mov    w4, #0x7                  ; =7 ",
+        "SwiftUICore[0x22d26a76c]: bl     0x22de4ebf0",
+        "SwiftUICore[0x22d26a770]: adrp   x4, 3301",
+        "SwiftUICore[0x22d26a774]: add    x4, x4, #0x630",
+        "SwiftUICore[0x22d26a778]: mov    x0, x22",
+        "SwiftUICore[0x22d26a77c]: mov    x1, x20",
+        "SwiftUICore[0x22d26a780]: mov    x2, x19",
+        "SwiftUICore[0x22d26a784]: mov    x3, x23",
+        "SwiftUICore[0x22d26a788]: bl     0x22de4ecc0",
+        "SwiftUICore[0x22d26a78c]: mov    x1, x0",
+        "SwiftUICore[0x22d26a790]: mov    x8, x0",
+        "SwiftUICore[0x22d26a794]: ldr    x9, [x8, #0x18]!",
+        "SwiftUICore[0x22d26a798]: mov    x20, x25",
+        "SwiftUICore[0x22d26a79c]: mov    x0, x19",
+        "SwiftUICore[0x22d26a7a0]: mov    x17, x8",
+        "SwiftUICore[0x22d26a7a4]: movk   x17, #0x956b, lsl #48",
+        "SwiftUICore[0x22d26a7a8]: blraa  x9, x17",
+        "SwiftUICore[0x22d26a7ac]: mov.16b v8, v0",
+        "SwiftUICore[0x22d26a7b0]: ldr    x8, [x24, #0x8]!",
+        "SwiftUICore[0x22d26a7b4]: mov    x0, x25",
+        "SwiftUICore[0x22d26a7b8]: mov    x1, x19",
+        "SwiftUICore[0x22d26a7bc]: mov    x17, x24",
+        "SwiftUICore[0x22d26a7c0]: movk   x17, #0x4f8, lsl #48",
+        "SwiftUICore[0x22d26a7c4]: blraa  x8, x17",
+        "SwiftUICore[0x22d26a7c8]: mov.16b v0, v8",
+        "SwiftUICore[0x22d26a7cc]: sub    sp, x29, #0x50",
+        "SwiftUICore[0x22d26a7d0]: ldp    x29, x30, [sp, #0x50]",
+        "SwiftUICore[0x22d26a7d4]: ldp    x20, x19, [sp, #0x40]",
+        "SwiftUICore[0x22d26a7d8]: ldp    x22, x21, [sp, #0x30]",
+        "SwiftUICore[0x22d26a7dc]: ldp    x24, x23, [sp, #0x20]",
+        "SwiftUICore[0x22d26a7e0]: ldp    x26, x25, [sp, #0x10]",
+        "SwiftUICore[0x22d26a7e4]: ldp    d9, d8, [sp], #0x60",
+        "SwiftUICore[0x22d26a7e8]: retab  "
+      ]
+    },
+    {
+      "module": "DesignLibrary",
+      "uuid": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "start": "0x2400205c0",
+      "end": "0x240020614",
+      "bytes": "7f2303d5e923bd6df44f01a9fd7b02a9fd830091800240f9800a40bd8826416d931240f9661300940109681e2209691e2128621e0828611ee00313aa05b7fe970029601efd7b42a9f44f41a9e923c36cff0f5fd6",
+      "instructions": [
+        "DesignLibrary[0x2400205c0]: pacibsp ",
+        "DesignLibrary[0x2400205c4]: stp    d9, d8, [sp, #-0x30]!",
+        "DesignLibrary[0x2400205c8]: stp    x20, x19, [sp, #0x10]",
+        "DesignLibrary[0x2400205cc]: stp    x29, x30, [sp, #0x20]",
+        "DesignLibrary[0x2400205d0]: add    x29, sp, #0x20",
+        "DesignLibrary[0x2400205d4]: ldr    x0, [x20]",
+        "DesignLibrary[0x2400205d8]: ldr    s0, [x20, #0x8]",
+        "DesignLibrary[0x2400205dc]: ldp    d8, d9, [x20, #0x10]",
+        "DesignLibrary[0x2400205e0]: ldr    x19, [x20, #0x20]",
+        "DesignLibrary[0x2400205e4]: bl     0x24002537c",
+        "DesignLibrary[0x2400205e8]: fmul   d1, d8, d8",
+        "DesignLibrary[0x2400205ec]: fmul   d2, d9, d9",
+        "DesignLibrary[0x2400205f0]: fadd   d1, d1, d2",
+        "DesignLibrary[0x2400205f4]: fadd   d8, d0, d1",
+        "DesignLibrary[0x2400205f8]: mov    x0, x19",
+        "DesignLibrary[0x2400205fc]: bl     0x23ffce210",
+        "DesignLibrary[0x240020600]: fadd   d0, d8, d0",
+        "DesignLibrary[0x240020604]: ldp    x29, x30, [sp, #0x20]",
+        "DesignLibrary[0x240020608]: ldp    x20, x19, [sp, #0x10]",
+        "DesignLibrary[0x24002060c]: ldp    d9, d8, [sp], #0x30",
+        "DesignLibrary[0x240020610]: retab  "
+      ]
+    },
+    {
+      "module": "DesignLibrary",
+      "uuid": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "start": "0x24002537c",
+      "end": "0x240025418",
+      "bytes": "080080d20008201ee90300aa2a0d44f800c0221e2b015e386c1540922d008052ad21cb9a0b0080929f1900716c21cd9a6b218cda6b010a8aaafd00914afd46d30b0000146c01c0da8c11c0da6d0500d1ab010b8a0d1c40f9ac0d0c8b0dd977d381696dfc2108611e0028611eec0308aaabfeffb5880500b1060100541f010aebaa0000542b7968f88c0500914bffffb4edffff17c0035fd6200020d4",
+      "instructions": [
+        "DesignLibrary[0x24002537c]: mov    x8, #0x0                  ; =0 ",
+        "DesignLibrary[0x240025380]: fmul   s0, s0, s0",
+        "DesignLibrary[0x240025384]: mov    x9, x0",
+        "DesignLibrary[0x240025388]: ldr    x10, [x9, #0x40]!",
+        "DesignLibrary[0x24002538c]: fcvt   d0, s0",
+        "DesignLibrary[0x240025390]: ldurb  w11, [x9, #-0x20]",
+        "DesignLibrary[0x240025394]: and    x12, x11, #0x3f",
+        "DesignLibrary[0x240025398]: mov    w13, #0x1                 ; =1 ",
+        "DesignLibrary[0x24002539c]: lsl    x13, x13, x11",
+        "DesignLibrary[0x2400253a0]: mov    x11, #-0x1                ; =-1 ",
+        "DesignLibrary[0x2400253a4]: cmp    w12, #0x6",
+        "DesignLibrary[0x2400253a8]: lsl    x12, x11, x13",
+        "DesignLibrary[0x2400253ac]: csinv  x11, x11, x12, hs",
+        "DesignLibrary[0x2400253b0]: and    x11, x11, x10",
+        "DesignLibrary[0x2400253b4]: add    x10, x13, #0x3f",
+        "DesignLibrary[0x2400253b8]: lsr    x10, x10, #6",
+        "DesignLibrary[0x2400253bc]: b      0x2400253e8",
+        "DesignLibrary[0x2400253c0]: rbit   x12, x11",
+        "DesignLibrary[0x2400253c4]: clz    x12, x12",
+        "DesignLibrary[0x2400253c8]: sub    x13, x11, #0x1",
+        "DesignLibrary[0x2400253cc]: and    x11, x13, x11",
+        "DesignLibrary[0x2400253d0]: ldr    x13, [x0, #0x38]",
+        "DesignLibrary[0x2400253d4]: add    x12, x13, x12, lsl #3",
+        "DesignLibrary[0x2400253d8]: lsl    x13, x8, #9",
+        "DesignLibrary[0x2400253dc]: ldr    d1, [x12, x13]",
+        "DesignLibrary[0x2400253e0]: fmul   d1, d1, d1",
+        "DesignLibrary[0x2400253e4]: fadd   d0, d0, d1",
+        "DesignLibrary[0x2400253e8]: mov    x12, x8",
+        "DesignLibrary[0x2400253ec]: cbnz   x11, 0x2400253c0",
+        "DesignLibrary[0x2400253f0]: adds   x8, x12, #0x1",
+        "DesignLibrary[0x2400253f4]: b.vs   0x240025414",
+        "DesignLibrary[0x2400253f8]: cmp    x8, x10",
+        "DesignLibrary[0x2400253fc]: b.ge   0x240025410",
+        "DesignLibrary[0x240025400]: ldr    x11, [x9, x8, lsl #3]",
+        "DesignLibrary[0x240025404]: add    x12, x12, #0x1",
+        "DesignLibrary[0x240025408]: cbz    x11, 0x2400253f0",
+        "DesignLibrary[0x24002540c]: b      0x2400253c0",
+        "DesignLibrary[0x240025410]: ret    ",
+        "DesignLibrary[0x240025414]: brk    #0x1"
+      ]
+    }
+  ],
+  "normRuns": [
+    {
+      "gray": 0.5,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "entry",
+          "frame": 1,
+          "time": "0000000000000000",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 1,
+          "flag": 0
+        },
+        {
+          "site": "normgate",
+          "frame": 1,
+          "max": "0000000000000000",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad7a3bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "tolerance",
+          "partial": "000000e0e236fa3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "tolerance",
+          "output": "000000e0e236fa3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 1,
+          "threshold": "000000e0e236fa3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "residual",
+          "input": {
+            "scalar": "000000bf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "residual",
+          "partial": "000000000000d03f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "residual",
+          "output": "000000000000d03f"
+        },
+        {
+          "site": "compare",
+          "frame": 1,
+          "threshold": "000000e0e236fa3e",
+          "residual": "000000000000d03f"
+        },
+        {
+          "site": "continue",
+          "frame": 1
+        },
+        {
+          "site": "entry",
+          "frame": 2,
+          "time": "000080247a19913f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 2,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm1",
+          "input": {
+            "scalar": "83f897bf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm1",
+          "partial": "00000000c78df63f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm1",
+          "output": "00000000c78df63f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm2",
+          "input": {
+            "scalar": "6e5345c2",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm2",
+          "partial": "000000403003a340",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm2",
+          "output": "000000403003a340"
+        },
+        {
+          "site": "normgate",
+          "frame": 2,
+          "max": "000000403003a340",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 3,
+          "time": "0000506120b5c33f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 3,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm1",
+          "input": {
+            "scalar": "1055dcbf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm1",
+          "partial": "000000004ab40740",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm1",
+          "output": "000000004ab40740"
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm2",
+          "input": {
+            "scalar": "447f2d41",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm2",
+          "partial": "0000004050655d40",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm2",
+          "output": "0000004050655d40"
+        },
+        {
+          "site": "normgate",
+          "frame": 3,
+          "max": "0000004050655d40",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 4,
+          "time": "00003827095cd43f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 4,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm1",
+          "input": {
+            "scalar": "ac7ee8be",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm1",
+          "partial": "000000c0ba64ca3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm1",
+          "output": "000000c0ba64ca3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm2",
+          "input": {
+            "scalar": "61518640",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm2",
+          "partial": "000000e0529e3140",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm2",
+          "output": "000000e0529e3140"
+        },
+        {
+          "site": "normgate",
+          "frame": 4,
+          "max": "000000e0529e3140",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 5,
+          "time": "0000e8d5b478df3f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 5,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm1",
+          "input": {
+            "scalar": "80f6acbd",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm1",
+          "partial": "000000600a377d3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm1",
+          "output": "000000600a377d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm2",
+          "input": {
+            "scalar": "5683583f",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm2",
+          "partial": "000000a0bce3e63f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm2",
+          "output": "000000a0bce3e63f"
+        },
+        {
+          "site": "normgate",
+          "frame": 5,
+          "max": "000000a0bce3e63f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 6,
+          "time": "000008e89826e43f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 6,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm1",
+          "input": {
+            "scalar": "840badbc",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm1",
+          "partial": "00000040243e3d3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm1",
+          "output": "00000040243e3d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm2",
+          "input": {
+            "scalar": "c6615d3e",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm2",
+          "partial": "000000a03eeea73f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm2",
+          "output": "000000a03eeea73f"
+        },
+        {
+          "site": "normgate",
+          "frame": 6,
+          "max": "000000a03eeea73f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 7,
+          "time": "0000dc13febfe83f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 7,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "norm1",
+          "input": {
+            "scalar": "b0ed98bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "norm1",
+          "partial": "00000060c7d6f63e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "norm1",
+          "output": "00000060c7d6f63e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "norm2",
+          "input": {
+            "scalar": "3ea4453d",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "norm2",
+          "partial": "00000020c612633f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "norm2",
+          "output": "00000020c612633f"
+        },
+        {
+          "site": "normgate",
+          "frame": 7,
+          "max": "00000020c612633f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad7a3bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "tolerance",
+          "partial": "000000e0e236fa3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "tolerance",
+          "output": "000000e0e236fa3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 7,
+          "threshold": "000000e0e236fa3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "residual",
+          "input": {
+            "scalar": "00f0ebb9",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "residual",
+          "partial": "00000020502e8b3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "residual",
+          "output": "00000020502e8b3e"
+        },
+        {
+          "site": "compare",
+          "frame": 7,
+          "threshold": "000000e0e236fa3e",
+          "residual": "00000020502e8b3e"
+        },
+        {
+          "site": "finish",
+          "frame": 7
+        }
+      ],
+      "errors": []
+    },
+    {
+      "gray": 0.75,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "entry",
+          "frame": 1,
+          "time": "0000000000000000",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 1,
+          "flag": 0
+        },
+        {
+          "site": "normgate",
+          "frame": 1,
+          "max": "0000000000000000",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad723bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "tolerance",
+          "partial": "000000e0e236da3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "tolerance",
+          "output": "000000e0e236da3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 1,
+          "threshold": "000000e0e236da3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "residual",
+          "input": {
+            "scalar": "000080be",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "residual",
+          "partial": "000000000000b03f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "residual",
+          "output": "000000000000b03f"
+        },
+        {
+          "site": "compare",
+          "frame": 1,
+          "threshold": "000000e0e236da3e",
+          "residual": "000000000000b03f"
+        },
+        {
+          "site": "continue",
+          "frame": 1
+        },
+        {
+          "site": "entry",
+          "frame": 2,
+          "time": "00000003e11d913f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 2,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm1",
+          "input": {
+            "scalar": "83f817bf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm1",
+          "partial": "00000000c78dd63f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm2",
+          "input": {
+            "scalar": "6e53c5c1",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm2",
+          "partial": "0000004030038340",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm2",
+          "output": "0000004030038340"
+        },
+        {
+          "site": "normgate",
+          "frame": 2,
+          "max": "0000004030038340",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 3,
+          "time": "000000686e58c83f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 3,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm1",
+          "input": {
+            "scalar": "e2f92abf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm1",
+          "partial": "00000000358cdc3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm1",
+          "output": "00000000358cdc3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm2",
+          "input": {
+            "scalar": "542f9f40",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm2",
+          "partial": "000000c0f4be3840",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm2",
+          "output": "000000c0f4be3840"
+        },
+        {
+          "site": "normgate",
+          "frame": 3,
+          "max": "000000c0f4be3840",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 4,
+          "time": "0000e8bd0b2ed73f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 4,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm1",
+          "input": {
+            "scalar": "64bd1abe",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm1",
+          "partial": "000000201a62973f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm1",
+          "output": "000000201a62973f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm2",
+          "input": {
+            "scalar": "4656b83f",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm2",
+          "partial": "0000004084970040",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm2",
+          "output": "0000004084970040"
+        },
+        {
+          "site": "normgate",
+          "frame": 4,
+          "max": "0000004084970040",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 5,
+          "time": "0000c83ea29ce03f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 5,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm1",
+          "input": {
+            "scalar": "715104bd",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm1",
+          "partial": "000000a00519513f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm1",
+          "output": "000000a00519513f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm2",
+          "input": {
+            "scalar": "d098a63e",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm2",
+          "partial": "00000040a21abb3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm2",
+          "output": "00000040a21abb3f"
+        },
+        {
+          "site": "normgate",
+          "frame": 5,
+          "max": "00000040a21abb3f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 6,
+          "time": "0000a4bdae8ce53f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 6,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm1",
+          "input": {
+            "scalar": "016fd6bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm1",
+          "partial": "000000c0b873063f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm1",
+          "output": "000000c0b873063f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm2",
+          "input": {
+            "scalar": "48bd893d",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm2",
+          "partial": "000000c00887723f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm2",
+          "output": "000000c00887723f"
+        },
+        {
+          "site": "normgate",
+          "frame": 6,
+          "max": "000000c00887723f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 7,
+          "time": "00002c8181cde93f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 7,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "norm1",
+          "input": {
+            "scalar": "3a3ce0ba",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "norm1",
+          "partial": "000000802e8dc83e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "norm1",
+          "output": "000000802e8dc83e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "norm2",
+          "input": {
+            "scalar": "5216913c",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "norm2",
+          "partial": "000000c0928e343f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "norm2",
+          "output": "000000c0928e343f"
+        },
+        {
+          "site": "normgate",
+          "frame": 7,
+          "max": "000000c0928e343f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad723bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "tolerance",
+          "partial": "000000e0e236da3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "tolerance",
+          "output": "000000e0e236da3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 7,
+          "threshold": "000000e0e236da3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 7,
+          "role": "residual",
+          "input": {
+            "scalar": "00d42cb9",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 7,
+          "role": "residual",
+          "partial": "000000e0632b5d3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 7,
+          "role": "residual",
+          "output": "000000e0632b5d3e"
+        },
+        {
+          "site": "compare",
+          "frame": 7,
+          "threshold": "000000e0e236da3e",
+          "residual": "000000e0632b5d3e"
+        },
+        {
+          "site": "finish",
+          "frame": 7
+        }
+      ],
+      "errors": []
+    },
+    {
+      "gray": 0.375,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "entry",
+          "frame": 1,
+          "time": "0000000000000000",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 1,
+          "flag": 0
+        },
+        {
+          "site": "normgate",
+          "frame": 1,
+          "max": "0000000000000000",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "tolerance",
+          "input": {
+            "scalar": "ccccccbb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "tolerance",
+          "partial": "00000020e17a043f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "tolerance",
+          "output": "00000020e17a043f"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 1,
+          "threshold": "00000020e17a043f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "residual",
+          "input": {
+            "scalar": "000020bf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "residual",
+          "partial": "000000000000d93f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "compare",
+          "frame": 1,
+          "threshold": "00000020e17a043f",
+          "residual": "000000000000d93f"
+        },
+        {
+          "site": "continue",
+          "frame": 1
+        },
+        {
+          "site": "entry",
+          "frame": 2,
+          "time": "0000807de717913f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 2,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm1",
+          "input": {
+            "scalar": "a2f6bdbf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm1",
+          "partial": "00000020c39e0140",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm1",
+          "output": "00000020c39e0140"
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm2",
+          "input": {
+            "scalar": "4aa876c2",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm2",
+          "partial": "000000a0fbb4ad40",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm2",
+          "output": "000000a0fbb4ad40"
+        },
+        {
+          "site": "normgate",
+          "frame": 2,
+          "max": "000000a0fbb4ad40",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 3,
+          "time": "0000509a9482cb3f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 3,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm1",
+          "input": {
+            "scalar": "b282b2bf",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm1",
+          "partial": "000000a0801eff3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm1",
+          "output": "000000a0801eff3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm2",
+          "input": {
+            "scalar": "daa33141",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm2",
+          "partial": "00000020ffd05e40",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm2",
+          "output": "00000020ffd05e40"
+        },
+        {
+          "site": "normgate",
+          "frame": 3,
+          "max": "00000020ffd05e40",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 4,
+          "time": "0000f091a73fda3f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 4,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm1",
+          "input": {
+            "scalar": "20b56ebe",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm1",
+          "partial": "00000000a9d2ab3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm1",
+          "output": "00000000a9d2ab3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm2",
+          "input": {
+            "scalar": "c3b61140",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm2",
+          "partial": "000000e022bc1440",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm2",
+          "output": "000000e022bc1440"
+        },
+        {
+          "site": "normgate",
+          "frame": 4,
+          "max": "000000e022bc1440",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 5,
+          "time": "00007ca9b212e33f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 5,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm1",
+          "input": {
+            "scalar": "0b0a18bd",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm1",
+          "partial": "00000060fb92563f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm1",
+          "output": "00000060fb92563f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm2",
+          "input": {
+            "scalar": "70c6c13e",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm2",
+          "partial": "000000e09955c23f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm2",
+          "output": "000000e09955c23f"
+        },
+        {
+          "site": "normgate",
+          "frame": 5,
+          "max": "000000e09955c23f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 6,
+          "time": "00007cbde808e93f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 6,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm1",
+          "input": {
+            "scalar": "7b6cb2bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm1",
+          "partial": "00000040c216ff3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm1",
+          "output": "00000040c216ff3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm2",
+          "input": {
+            "scalar": "baa8663d",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm2",
+          "partial": "000000a073fa693f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm2",
+          "output": "000000a073fa693f"
+        },
+        {
+          "site": "normgate",
+          "frame": 6,
+          "max": "000000a073fa693f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "tolerance",
+          "input": {
+            "scalar": "ccccccbb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "tolerance",
+          "partial": "00000020e17a043f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "tolerance",
+          "output": "00000020e17a043f"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 6,
+          "threshold": "00000020e17a043f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "residual",
+          "input": {
+            "scalar": "009c09ba",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "residual",
+          "partial": "000000c0157e923e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "compare",
+          "frame": 6,
+          "threshold": "00000020e17a043f",
+          "residual": "000000c0157e923e"
+        },
+        {
+          "site": "finish",
+          "frame": 6
+        }
+      ],
+      "errors": []
+    },
+    {
+      "gray": 0.875,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "site": "entry",
+          "frame": 1,
+          "time": "0000000000000000",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 1,
+          "flag": 0
+        },
+        {
+          "site": "normgate",
+          "frame": 1,
+          "max": "0000000000000000",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad7a3ba",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "tolerance",
+          "partial": "000000e0e236ba3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 1,
+          "role": "tolerance",
+          "output": "000000e0e236ba3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 1,
+          "threshold": "000000e0e236ba3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 1,
+          "role": "residual",
+          "input": {
+            "scalar": "000000be",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 1,
+          "role": "residual",
+          "partial": "000000000000903f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "compare",
+          "frame": 1,
+          "threshold": "000000e0e236ba3e",
+          "residual": "000000000000903f"
+        },
+        {
+          "site": "continue",
+          "frame": 1
+        },
+        {
+          "site": "entry",
+          "frame": 2,
+          "time": "000000b7291e913f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 2,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm1",
+          "input": {
+            "scalar": "83f897be",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm1",
+          "partial": "00000000c78db63f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 2,
+          "role": "norm1",
+          "output": "00000000c78db63f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 2,
+          "role": "norm2",
+          "input": {
+            "scalar": "6e5345c1",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 2,
+          "role": "norm2",
+          "partial": "0000004030036340",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normgate",
+          "frame": 2,
+          "max": "0000004030036340",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 3,
+          "time": "00002056debbc53f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 3,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm1",
+          "input": {
+            "scalar": "10ebc9be",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm1",
+          "partial": "000000e05ee8c33f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm1",
+          "output": "000000e05ee8c33f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 3,
+          "role": "norm2",
+          "input": {
+            "scalar": "6c1b2b40",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 3,
+          "role": "norm2",
+          "partial": "0000004069971c40",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 3,
+          "role": "norm2",
+          "output": "0000004069971c40"
+        },
+        {
+          "site": "normgate",
+          "frame": 3,
+          "max": "0000004069971c40",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 4,
+          "time": "0000b887aac5d63f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 4,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm1",
+          "input": {
+            "scalar": "b3dea4bd",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm1",
+          "partial": "000000c0858b7a3f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm1",
+          "output": "000000c0858b7a3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 4,
+          "role": "norm2",
+          "input": {
+            "scalar": "529d433f",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 4,
+          "role": "norm2",
+          "partial": "0000008021afe23f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 4,
+          "role": "norm2",
+          "output": "0000008021afe23f"
+        },
+        {
+          "site": "normgate",
+          "frame": 4,
+          "max": "0000008021afe23f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 5,
+          "time": "00005429500ee03f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 5,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm1",
+          "input": {
+            "scalar": "22769cbc",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm1",
+          "partial": "000000000ce8373f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm1",
+          "output": "000000000ce8373f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 5,
+          "role": "norm2",
+          "input": {
+            "scalar": "3c4e443e",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 5,
+          "role": "norm2",
+          "partial": "00000080fcd0a23f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 5,
+          "role": "norm2",
+          "output": "00000080fcd0a23f"
+        },
+        {
+          "site": "normgate",
+          "frame": 5,
+          "max": "00000080fcd0a23f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "entry",
+          "frame": 6,
+          "time": "0000b43f3d33e53f",
+          "params": "000000000000e03f000000000000f03f0000000000000000"
+        },
+        {
+          "site": "early",
+          "frame": 6,
+          "flag": 0
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm1",
+          "input": {
+            "scalar": "4ce975bb",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm1",
+          "partial": "000000000c87ed3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm1",
+          "output": "000000000c87ed3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "norm2",
+          "input": {
+            "scalar": "b4c81d3d",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "norm2",
+          "partial": "00000080f24f583f",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "norm2",
+          "output": "00000080f24f583f"
+        },
+        {
+          "site": "normgate",
+          "frame": 6,
+          "max": "00000080f24f583f",
+          "threshold": "92cb7f48bf7d6d3f"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "tolerance",
+          "input": {
+            "scalar": "0ad7a3ba",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "tolerance",
+          "partial": "000000e0e236ba3e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "tolerance",
+          "output": "000000e0e236ba3e"
+        },
+        {
+          "site": "tolreturn",
+          "frame": 6,
+          "threshold": "000000e0e236ba3e"
+        },
+        {
+          "site": "typednorm",
+          "frame": 6,
+          "role": "residual",
+          "input": {
+            "scalar": "0091beb9",
+            "pair": "00000000000000000000000000000000",
+            "entries": []
+          }
+        },
+        {
+          "site": "normsum",
+          "frame": 6,
+          "role": "residual",
+          "partial": "000000c071bb813e",
+          "extra": "0000000000000000"
+        },
+        {
+          "site": "normreturn",
+          "frame": 6,
+          "role": "residual",
+          "output": "000000c071bb813e"
+        },
+        {
+          "site": "compare",
+          "frame": 6,
+          "threshold": "000000e0e236ba3e",
+          "residual": "000000c071bb813e"
+        },
+        {
+          "site": "finish",
+          "frame": 6
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "retarget": {
+    "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+    "rows": [
+      {
+        "site": "marker",
+        "phase": 1
+      },
+      {
+        "site": "marker",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "000080c5ebe7a53f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "previous",
+        "phase": 2,
+        "previousResponse": "000000000000e03f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "000080c5ebe7a53f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "largeGap",
+        "phase": 2,
+        "d8": "00000acf5e5c0240",
+        "d14": "154b3e94da0bb63f"
+      },
+      {
+        "site": "marker",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "merge",
+        "phase": 3,
+        "d0": "0000b5f47bd10240",
+        "params": "666666666666e63f000000000000f03f333333333333c33f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "startTime",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "previous",
+        "phase": 3,
+        "previousResponse": "333333333333d33f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 3,
+        "d0": "999999999999d9bf",
+        "d9": "666666666666e63f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 3,
+        "d8": "0000b5f47bd10240"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 3
+      },
+      {
+        "site": "largeGap",
+        "phase": 3,
+        "d8": "4444e2aab24b0240",
+        "d14": "235c8fc2f528bc3f"
+      },
+      {
+        "site": "largeGap",
+        "phase": 3,
+        "d8": "0080a92d756c1240",
+        "d14": "a136855e7f6e0340"
+      }
+    ]
+  },
+  "blend": {
+    "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+    "rows": [
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 0,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "marker",
+        "phase": 1
+      },
+      {
+        "site": "stiffness",
+        "phase": 1,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 1,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 1,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "stiffness",
+        "phase": 1,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "marker",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "stiffness",
+        "phase": 2,
+        "d0": "000000000000e03f",
+        "d1": "de45bec93cbd6340",
+        "d2": "fffffffffff8e540",
+        "d9": "de45bec93cbd6340"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "merge",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "params": "333333333333d33f000000000000f03f9a9999999999c93f"
+      },
+      {
+        "site": "lastTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "startTime",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "blendDelta",
+        "phase": 2,
+        "d0": "9a9999999999c93f",
+        "d9": "333333333333d33f"
+      },
+      {
+        "site": "blendStart",
+        "phase": 2,
+        "d8": "0000407dde67a43f"
+      },
+      {
+        "site": "mergeTrue",
+        "phase": 2
+      },
+      {
+        "site": "stiffness",
+        "phase": 2,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "blendInput",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "d1": "9a9999999999c93f",
+        "d8": "000020de31cfb33f",
+        "d13": "333333333333d33f",
+        "d15": "9a9999999999c93f"
+      },
+      {
+        "site": "blendOutput",
+        "phase": 2,
+        "d0": "a5d24a7338d1de3f"
+      },
+      {
+        "site": "stiffness",
+        "phase": 2,
+        "d0": "a5d24a7338d1de3f",
+        "d1": "8a9f57498e486540",
+        "d2": "fffffffffff8e540",
+        "d9": "8a9f57498e486540"
+      },
+      {
+        "site": "blendInput",
+        "phase": 2,
+        "d0": "0000407dde67a43f",
+        "d1": "9a9999999999c93f",
+        "d8": "000044e21e1beb3f",
+        "d13": "333333333333d33f",
+        "d15": "9a9999999999c93f"
+      },
+      {
+        "site": "blendOutput",
+        "phase": 2,
+        "d0": "333333333333d33f"
+      },
+      {
+        "site": "stiffness",
+        "phase": 2,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "stiffness",
+        "phase": 2,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "marker",
+        "phase": 3
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "666666666666e63f",
+        "d1": "dd6b25605d245440",
+        "d2": "fffffffffff8e540",
+        "d9": "dd6b25605d245440"
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "666666666666e63f",
+        "d1": "dd6b25605d245440",
+        "d2": "fffffffffff8e540",
+        "d9": "dd6b25605d245440"
+      },
+      {
+        "site": "stiffness",
+        "phase": 3,
+        "d0": "333333333333d33f",
+        "d1": "d2d26ba6626a7b40",
+        "d2": "fffffffffff8e540",
+        "d9": "d2d26ba6626a7b40"
+      },
+      {
+        "site": "marker",
+        "phase": 4
+      }
+    ],
+    "counts": {
+      "stiffness": 40,
+      "merge": 8,
+      "lastTime": 8,
+      "startTime": 8,
+      "blendDelta": 8,
+      "blendStart": 8,
+      "mergeTrue": 8,
+      "blendInput": 2,
+      "blendOutput": 2
+    }
+  },
+  "sourceSHA256": {
+    "Retarget.swift": "c37bcd81d94df41f711616561062d183f205d7452db9cb77748d21145e1cace6",
+    "blend_trace.py": "565f30148d3773d10b8287ad011ba164b883bc2835bede60a2a824ed63b318b5",
+    "dump.py": "fc03c845a8fc5da5f19ce42a234d7eecca96435654cf7d4df93deffbc9ad21a1",
+    "norm_trace.py": "4cc169c83e8117feecabe5a6e64bba8fa1907bb7eba16986909dfa5bef044e04",
+    "retarget_trace.py": "cfe30296757881e3651cfae4608347c440ded90be0bd6b3f9c9d99293c635762",
+    "scalar_reference.c": "11a6396f200be92649d606bdcbc3cf8c896cd4d8be46ea93d6f23be381060669",
+    "scalar-boundaries.tsv": "223abb2dc550c9b94780aeb8db98c2fe84b0429b510b38474a39e8c9204cdd4a",
+    "scalar-completion.tsv": "7d1872b1d7aa7b3fa26fbb60eb1d36d32831555acb39d8f2dd0710c6e8598a7f",
+    "spring-coefficients.tsv": "1746a7686d9e001be26a72b8615c799a4e1cbc363f2f7779b62dbeb066945618"
+  },
+  "ownedHost": {
+    "path": "evidence/qualification/backdrop-feedback/GrayProbe.swift",
+    "sha256": "206044d3345750a2ea0e5ec2d7728613a5e6f8a474e91c535e7f9dd4fe3a5ead"
+  },
+  "independentArithmetic": {
+    "target": "Apple M2 native CPU",
+    "compiler": "clang -O2 -ffp-contract=off",
+    "cases": 4102,
+    "scope": "Independent resolved scalar gate arithmetic witness; not a native private call."
+  }
+}
