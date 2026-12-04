@@ -15,7 +15,8 @@ test('stable interface relocation preserves implementation bytes and legacy expo
  const added=read('benchmarks/baselines/native-backdrop-feedback/rust-lib.rs.prior').slice(original.length);
  for(const line of added.split('\n').map(x=>x.trim()).filter(Boolean))assert.match(line,/^(pub mod [a-z_]+ \{|pub use crate::[\w:]+(?: as \w+)?;|\})$/);
  const root=await import('../web/index.mjs'),ref=await import('../web/reference.mjs'),gpu=await import('../web/gpu-evaluator.mjs'),expected={...root,...ref,...gpu};
- assert.equal(Object.keys(root).length,214);assert.equal(Object.keys(expected).length,227);
+ assert.equal(Object.keys(root).length,219);assert.equal(Object.keys(expected).length,232);
+ assert.equal(typeof root.nativeSdfMaterialize,'function');
  const packageJSON=JSON.parse(read('package.json'));const owned=new Set();
  for(const [key,entry] of Object.entries(packageJSON.exports)){
   if(key==='./extensions'||key.startsWith('./extensions/')||!key.startsWith('./')||!key.slice(2).includes('/')&&key!=='./metadata')continue;

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {execFileSync} from "node:child_process";
+const sdfRows=JSON.parse(execFileSync("python3",["scripts/check-native-sdf-joins.py","--prefixes"],{encoding:"utf8"}));
 import {startServer} from "./serve.mjs";
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {bleedCases,foregroundControls} from "./air-recovered-fixtures.mjs";
@@ -11,9 +13,9 @@ const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding})=>{
+ const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding,sdfRows})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");
-  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms}=await import("/web/index.mjs");
+  const {AirMipSource,evaluateAirNoBleed,evaluateAirBackground,evaluateAirForeground,createAirOpticsEvaluator,renderAirFrame,renderResolvedFilterFrame,glassEffect,Glass,decodeAirBackgroundUniforms,decodeNativeSdfPrefix,nativeSdfAirPoint}=await import("/web/index.mjs");
   const source=makeSource(),{uniforms,points}=controls(),gpu=await createAirOpticsEvaluator(source);
   let maxColor=0,maxDiagnostic=0,cases=0,discarded=0;
   try{
@@ -95,7 +97,7 @@ try{
      compare(a.rgba,b.rgba);bgraFrames++;
     }
    }finally{bgraGPU.dispose();}
-   let resolvedFrames=0,maxResolved=0;
+   let resolvedFrames=0,maxResolved=0,capturedFrames=0,maxCapturedFrame=0;
    for(const q of resolvedInputs){
     const [width,height]=q.sourceDimensions;
     const src=AirMipSource.fromHalfWords([{width,height,words:Array.from({length:width*height},(_,i)=>[0x3400+(i%8),0x3800,0x3a00,0x3c00]).flat()}]);
@@ -104,6 +106,14 @@ try{
     const b=await renderResolvedFilterFrame(target,src,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
     for(let i=0;i<a.rgba.length;i++)maxResolved=Math.max(maxResolved,Math.abs(a.rgba[i]-b.rgba[i]));
     resolvedFrames++;
+    if(q.sourceDimensions[0]===64)for(const row of sdfRows){
+     const t=Uint8Array.from(resolvedTemplate);t.set(row.bytes);
+     const mapping={center:[16,12],unitsPerPoint:2,ySign:-1,fwidth:.5};
+     const c=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"cpu",capturedSdf:mapping});
+     const d=await renderResolvedFilterFrame(target,src,t,q,view,{...options,backend:"gpu",capturedSdf:mapping});
+     for(let k=0;k<c.rgba.length;k++){const e=Math.abs(c.rgba[k]-d.rgba[k]);if(!Number.isFinite(e)||e>2e-4)throw Error("Captured frame parity "+e);maxCapturedFrame=Math.max(maxCapturedFrame,e);}
+     capturedFrames++;
+    }
     const encoded=AirMipSource.fromBGRA8Bytes([{width,height,values:Array.from({length:width*height},()=>[24,68,123,240]).flat()}]);
     const c=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"cpu"});
     const d=await renderResolvedFilterFrame(target,encoded,Uint8Array.from(resolvedTemplate),q,view,{...options,backend:"gpu"});
@@ -122,9 +132,20 @@ try{
     }
     clockCases++;
    });
-   return {clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
+   const sdfPoints=sdfRows.flatMap(r=>{
+    const p=decodeNativeSdfPrefix(Uint8Array.from(r.bytes)),[x,y]=p.halfExtents;
+    return [[x*.7,y*.3],[x*1.1,y*.2],[-x*.9,-y*.75]].map(position=>nativeSdfAirPoint(p,{position,uv:[.5,.5],fwidth:.5,shadowOffset:[0,-1]}));
+   });
+   const sdfActual=await gpu.evaluate(sdfPoints,uniforms[0]);let maxSdf=0;
+   for(let i=0;i<sdfActual.length;i++){
+    const a=sdfActual[i],b=evaluateAirNoBleed(sdfPoints[i],uniforms[0],(uv,lod)=>source.sample(uv,lod));
+    assertSdf(a.discarded===b.discarded,"discard");
+    for(let c=0;c<4;c++){const e=Math.abs(a.rgba[c]-b.rgba[c]);maxSdf=Math.max(maxSdf,e);assertSdf(e<=2e-4,"color "+e);}
+   }
+   function assertSdf(ok,label){if(!ok)throw Error("Captured SDF "+label);}
+   return {capturedFrames,maxCapturedFrame,sdfCases:sdfPoints.length,maxSdf,clockCases,maxClock,adapter:gpu.adapter,bgraCases,bgraFrames,maxBGRA,resolvedFrames,maxResolved,cases,discarded,maxColor,maxDiagnostic,framePixels:192,maxFrame,halfCases,maxHalfColor,maxHalfFrame,bleedCount,foregroundCount,maxBleed,maxForeground,maxBleedFrame,scope:"explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"};
   }finally{gpu.dispose();}
- },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding});
+ },{halfLevels:makeHalfLevels(),bleedCases,foreground:foregroundControls(),resolvedTemplate:[...template()],resolvedInputs:[0,1,2].map(filterInputs),clockBinding,sdfRows});
  if(native)assert.ok(!result.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(result.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"air-optics-gpu.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 }finally{await browser?.close();await server.close();}

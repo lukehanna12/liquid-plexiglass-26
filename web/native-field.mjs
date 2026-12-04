@@ -106,3 +106,84 @@ export function normalMismatch(field){
  return Math.atan2(Math.abs(n[0]*field.opticalNormal[1]-n[1]*field.opticalNormal[0]),
   n[0]*field.opticalNormal[0]+n[1]*field.opticalNormal[1]);
 }
+
+// Retained 48-byte SdfFragmentUniforms, three little-endian float4 vectors.
+const nativeSdfPrefixes=new WeakSet();
+export function decodeNativeSdfPrefix(bytes){
+ if(!(bytes instanceof Uint8Array)||![48,264,272].includes(bytes.byteLength))throw RangeError("Invalid analytic SDF prefix size");
+ const d=new DataView(bytes.buffer,bytes.byteOffset,48),a=Array.from({length:12},(_,i)=>d.getFloat32(4*i,true));
+ const mode=a[2],halfExtents=a.slice(0,2),normalBlend=a[3],normalMatrix=a.slice(4,8),lanes=a.slice(8);
+ if(![4,-4,5,-5].includes(mode)||!a.slice(0,8).every(Number.isFinite)||halfExtents.some(x=>x<=0)||normalBlend<0||normalBlend>1)
+  throw RangeError("Unsupported analytic SDF header");
+ if(Math.abs(mode)===4){
+  if(!lanes.slice(0,3).every(Number.isFinite)||lanes[0]<0||lanes[0]>1||lanes[1]<0||lanes[1]>1||lanes[2]===0)
+   throw RangeError("Unsupported mode-4 shape lanes");
+ }else if(!lanes.every(r=>Number.isFinite(r)&&r!==0))throw RangeError("Unsupported mode-5 shape lanes");
+ const p=Object.freeze({mode,halfExtents:Object.freeze(halfExtents),normalBlend,normalMatrix:Object.freeze(normalMatrix),lanes:Object.freeze(lanes)});
+ nativeSdfPrefixes.add(p);return p;
+}
+// Exact private CPU predicate; both static floors verified on 25F80.
+export function nativeSdfMode(raw,{representation,secondPairFloor=Math.fround(.01)}={}){
+ if(!Array.isArray(raw)||raw.length!==4||!raw.every(x=>typeof x==="number")||
+    !["cached-f32","indirect-f64"].includes(representation)||!Number.isFinite(secondPairFloor)||!Number.isFinite(Math.fround(secondPairFloor)))
+  throw RangeError("Invalid private radius lanes, representation or floor");
+ const f=Math.fround,first=f(.01),cached=representation==="cached-f32",floor=cached?f(secondPairFloor):secondPairFloor;
+ const normalized=raw.map((x,i)=>{const v=cached?f(x):x,min=i<2?first:floor;return f(v<min||!cached&&v===min?min:v);});
+ return Object.freeze({normalized:Object.freeze(normalized),mode:normalized.every(x=>x===normalized[0])?4:5});
+}
+// QuartzCore 25F80 offsets 1200–1416: resolved CPU shape-lane materializer.
+export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,normalized}){
+ const f=Math.fround;
+ if(![4,5].includes(mode)||!Number.isInteger(shapeFlags)||shapeFlags<0||shapeFlags>3||
+    !Number.isFinite(scale)||f(scale)<=0||!Number.isFinite(f(scale))||
+    !Array.isArray(halfExtents)||halfExtents.length!==2||!halfExtents.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0))
+  throw RangeError("Invalid native materializer operands");
+ const s=f(scale),h=halfExtents.map(f),continuous=shapeFlags!==0,K=1.528665,C=2.8915570351735034;
+ let lanes,extent;
+ if(mode===4){
+  if(!Number.isFinite(radius)||radius<=0||continuous&&h.some(x=>!Number.isFinite(f(x+x))))throw RangeError("Invalid resolved radius");
+  const scaled=radius*s;
+  extent=continuous?scaled*K:scaled;
+  lanes=[...h.map(x=>continuous?f(Math.min(1,Math.max(0,f(x+x)*(-1.4457785175867517)/extent+C))):1),f(scaled),0];
+ }else{
+  if(!Array.isArray(normalized)||normalized.length!==4||!normalized.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0)||normalized.every(x=>f(x)===f(normalized[0])))
+   throw RangeError("Invalid normalized mode-5 lanes");
+  const scaled=normalized.map(x=>f(f(x)*s));
+  extent=Math.max(...scaled)*(continuous?K:1);
+  lanes=scaled.map(x=>continuous?-x:x);
+ }
+ if(!Number.isFinite(extent)||extent<=0||!lanes.every(Number.isFinite)||(mode===4?lanes[2]===0:lanes.some(x=>x===0)))
+  throw RangeError("Native materializer transport exhausted");
+ return Object.freeze({mode,lanes:Object.freeze(lanes),extent});
+}
+// AIR 864–1045: native centered coordinates, not public layout coordinates.
+export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
+function boundSdfField(prefix,point,shadow){
+ if(!nativeSdfPrefixes.has(prefix)||!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw RangeError("Decoded SDF prefix and finite native position required");
+ const {mode,halfExtents:[hw,hh],lanes:[r0,r1,r2,r3]}=prefix,[x,y]=point;
+ const normalBlend=shadow?0:prefix.normalBlend,normalMatrix=shadow?[1,0,0,1]:prefix.normalMatrix;
+ const [a,b,c,d]=normalMatrix;
+ const q=Math.abs(mode)===4
+  ?mode4Field(x,y,2*hw,2*hh,Math.abs(r2),{blendX:r0,blendY:r1,normalBlend,normalMatrix})
+  :mode5Field(x,-y,2*hw,2*hh,[r0,r1,r2,r3],{normalBlend,normalMatrix:[a,-b,c,-d]});
+ if(!Number.isFinite(q.distance)||!q.opticalNormal||!q.opticalNormal.every(Number.isFinite))throw RangeError("Undefined or nonfinite analytic SDF result");
+ return {distance:q.distance,opticalNormal:q.opticalNormal};
+}
+// AIR 22–65: signed mode gates face; shadow field uses abs(mode)|4.
+// Derivative width is explicitly supplied, not inferred from raster resolution.
+export function nativeSdfAirPoint(prefix,{position,uv,fwidth,shadowOffset=[0,0]}={}){
+ const vec=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite);
+ if(!nativeSdfPrefixes.has(prefix)||!vec(position)||!vec(uv)||!vec(shadowOffset)||!Number.isFinite(fwidth)||fwidth<0)
+  throw RangeError("Invalid captured SDF point operands");
+ let distance=0,normal=[0,0],coverage=0;
+ if(prefix.mode>0){
+  const g=nativeSdfField(prefix,position);
+  distance=g.distance;normal=g.opticalNormal;coverage=sat(.5-distance/Math.max(fwidth,1678/16777216));
+ }
+ let shadowDistance=0,shadowShapeOpacity=0;
+ if(coverage<1){
+  shadowDistance=boundSdfField(prefix,[position[0]+shadowOffset[0],position[1]+shadowOffset[1]],true).distance;
+  shadowShapeOpacity=1;
+ }
+ return {uv:[...uv],normal,distance,shadowDistance,coverage,shadowShapeOpacity};
+}

@@ -949,6 +949,10 @@ pub mod geometry {
         pub use crate::Field;
         pub use crate::Shape;
         pub use crate::Vec2;
+        pub use crate::{
+            native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80, NativeSdfMaterializer,
+        };
+        pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
 pub mod compositing {
@@ -1293,6 +1297,281 @@ pub mod components {
 }
 
 pub mod presentation;
+
+/// Retained private CPU mode predicate; both static floors verified on 25F80.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeSdfRepresentation {
+    CachedF32,
+    IndirectF64,
+}
+
+pub fn native_sdf_mode(
+    raw: [f64; 4],
+    representation: NativeSdfRepresentation,
+    second_pair_floor: f64,
+) -> Result<([f32; 4], i32)> {
+    if !second_pair_floor.is_finite() || !(second_pair_floor as f32).is_finite() {
+        return Err(Error("invalid private static floor"));
+    }
+    let cached = representation == NativeSdfRepresentation::CachedF32;
+    let first = f64::from(f32::from_bits(0x3c23d70a));
+    let second = if cached {
+        f64::from(second_pair_floor as f32)
+    } else {
+        second_pair_floor
+    };
+    let normalized = std::array::from_fn(|i| {
+        let v = if cached {
+            f64::from(raw[i] as f32)
+        } else {
+            raw[i]
+        };
+        let floor = if i < 2 { first } else { second };
+        (if v < floor || (!cached && v == floor) {
+            floor
+        } else {
+            v
+        }) as f32
+    });
+    let mode = if normalized.iter().all(|x| *x == normalized[0]) {
+        4
+    } else {
+        5
+    };
+    Ok((normalized, mode))
+}
+
+/// Target-specific private CPU mode predicate with recovered static operands.
+pub fn native_sdf_mode_25f80(
+    raw: [f64; 4],
+    representation: NativeSdfRepresentation,
+) -> Result<([f32; 4], i32)> {
+    native_sdf_mode(raw, representation, f64::from_bits(0x3f847ae140000000))
+}
+
+/// Resolved mode-specific CPU inputs at QuartzCore 25F80 materialization.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum NativeSdfMaterializer {
+    Mode4 { radius: f64 },
+    Mode5 { normalized: [f32; 4] },
+}
+
+/// Exact finite CPU shape-lane transport, separate from the continuous field.
+pub fn native_sdf_materialize(
+    input: NativeSdfMaterializer,
+    shape_flags: u8,
+    scale: f32,
+    half_extents: [f32; 2],
+) -> Result<([f32; 4], f64)> {
+    if shape_flags > 3
+        || !scale.is_finite()
+        || scale <= 0.
+        || !half_extents.iter().all(|x| x.is_finite() && *x > 0.)
+    {
+        return Err(Error("invalid native materializer operands"));
+    }
+    let continuous = shape_flags != 0;
+    let k = f64::from_bits(0x3ff875696e58a32f);
+    let c = f64::from_bits(0x400721e8a7a4b61b);
+    let (lanes, extent) = match input {
+        NativeSdfMaterializer::Mode4 { radius } => {
+            if !radius.is_finite()
+                || radius <= 0.
+                || continuous && half_extents.iter().any(|x| !(*x + *x).is_finite())
+            {
+                return Err(Error("invalid resolved radius"));
+            }
+            let scaled = radius * f64::from(scale);
+            let extent = if continuous { scaled * k } else { scaled };
+            let blend = half_extents.map(|x| {
+                if continuous {
+                    (f64::from(x + x) * f64::from_bits(0xbff721e8a7a4b61b) / extent + c)
+                        .clamp(0., 1.) as f32
+                } else {
+                    1.
+                }
+            });
+            ([blend[0], blend[1], scaled as f32, 0.], extent)
+        }
+        NativeSdfMaterializer::Mode5 { normalized } => {
+            if !normalized.iter().all(|x| x.is_finite() && *x > 0.)
+                || normalized.iter().all(|x| *x == normalized[0])
+            {
+                return Err(Error("invalid normalized mode-5 lanes"));
+            }
+            let scaled = normalized.map(|x| x * scale);
+            let radius = scaled.into_iter().fold(0_f32, f32::max);
+            let extent = f64::from(radius) * if continuous { k } else { 1. };
+            (scaled.map(|x| if continuous { -x } else { x }), extent)
+        }
+    };
+    if !extent.is_finite()
+        || extent <= 0.
+        || !lanes.iter().all(|x| x.is_finite())
+        || match input {
+            NativeSdfMaterializer::Mode4 { .. } => lanes[2] == 0.,
+            NativeSdfMaterializer::Mode5 { .. } => lanes.contains(&0.),
+        }
+    {
+        return Err(Error("native materializer transport exhausted"));
+    }
+    Ok((lanes, extent))
+}
+
+/// Explicit retained analytic SDF binding; no inferred public producer.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfPrefix {
+    mode: i32,
+    half_extents: Vec2,
+    normal_blend: f64,
+    normal_matrix: [f64; 4],
+    lanes: [f64; 4],
+}
+impl NativeSdfPrefix {
+    pub fn decode(bytes: &[u8]) -> Result<Self> {
+        if ![48, 264, 272].contains(&bytes.len()) {
+            return Err(Error("invalid analytic SDF prefix size"));
+        }
+        let a: [f64; 12] = std::array::from_fn(|i| {
+            f64::from(f32::from_le_bytes(
+                bytes[4 * i..4 * i + 4].try_into().unwrap(),
+            ))
+        });
+        if ![4., -4., 5., -5.].contains(&a[2])
+            || !finite(&a[..8])
+            || a[..2].iter().any(|x| *x <= 0.)
+            || !(0. ..=1.).contains(&a[3])
+        {
+            return Err(Error("unsupported analytic SDF header"));
+        }
+        let mode = a[2] as i32;
+        let lanes = [a[8], a[9], a[10], a[11]];
+        if mode.abs() == 4 {
+            if !finite(&lanes[..3])
+                || !(0. ..=1.).contains(&lanes[0])
+                || !(0. ..=1.).contains(&lanes[1])
+                || lanes[2] == 0.
+            {
+                return Err(Error("unsupported mode-4 shape lanes"));
+            }
+        } else if !finite(&lanes) || lanes.contains(&0.) {
+            return Err(Error("unsupported mode-5 shape lanes"));
+        }
+        Ok(Self {
+            mode,
+            half_extents: [a[0], a[1]],
+            normal_blend: a[3],
+            normal_matrix: [a[4], a[5], a[6], a[7]],
+            lanes,
+        })
+    }
+
+    pub fn mode(&self) -> i32 {
+        self.mode
+    }
+
+    pub fn half_extents(&self) -> Vec2 {
+        self.half_extents
+    }
+
+    pub fn lanes(&self) -> [f64; 4] {
+        self.lanes
+    }
+
+    /// Continuous AIR counterpart in native centered coordinates.
+    pub fn field(&self, p: Vec2) -> Result<Field> {
+        if !finite(&p) {
+            return Err(Error("invalid native SDF position"));
+        }
+        let [x, y] = p;
+        let [hw, hh] = self.half_extents;
+        let [r0, r1, r2, r3] = self.lanes;
+        let mut q = if self.mode.abs() == 4 {
+            let mut q = quadrant([x.abs() - hw, y.abs() - hh], r2, [r0, r1]);
+            q.normal = [q.normal[0] * sign(x), q.normal[1] * sign(y)];
+            q
+        } else {
+            let mut q = Shape::Mode5 {
+                radii: [r0, r1, r2, r3],
+            }
+            .field([x, -y], [2. * hw, 2. * hh])?;
+            q.normal[1] = -q.normal[1];
+            q
+        };
+        let radial = [x, y * hw / hh];
+        let l = len(radial);
+        if self.normal_blend != 0. && l == 0. {
+            return Err(Error("undefined radial normal"));
+        }
+        let radial = if l == 0. {
+            [0., 0.]
+        } else {
+            [radial[0] / l, radial[1] / l]
+        };
+        let n = [
+            mix(q.normal[0], radial[0], self.normal_blend),
+            mix(q.normal[1], radial[1], self.normal_blend),
+        ];
+        let l = len(n);
+        if l == 0. {
+            return Err(Error("undefined mixed normal"));
+        }
+        let [a, b, c, d] = self.normal_matrix;
+        q.normal = [(a * n[0] + b * n[1]) / l, (c * n[0] + d * n[1]) / l];
+        if !finite(&[q.distance, q.normal[0], q.normal[1]]) {
+            return Err(Error("nonfinite native SDF field"));
+        }
+        Ok(q)
+    }
+
+    /// Signed-mode face gate and shifted shadow point, with explicit fwidth.
+    pub fn air_point(
+        &self,
+        position: Vec2,
+        uv: Vec2,
+        fwidth: f64,
+        shadow_offset: Vec2,
+    ) -> Result<air_optics::Point> {
+        if !finite(&position)
+            || !finite(&uv)
+            || !finite(&shadow_offset)
+            || !fwidth.is_finite()
+            || fwidth < 0.
+        {
+            return Err(Error("invalid captured SDF point operands"));
+        }
+        let (distance, normal, coverage) = if self.mode > 0 {
+            let q = self.field(position)?;
+            (
+                q.distance,
+                q.normal,
+                air_optics::coverage(q.distance, fwidth, 1.)?,
+            )
+        } else {
+            (0., [0., 0.], 0.)
+        };
+        let (shadow_distance, shadow_shape_opacity) = if coverage < 1. {
+            let mut shadow = *self;
+            shadow.normal_blend = 0.;
+            shadow.normal_matrix = [1., 0., 0., 1.];
+            let q = shadow.field([
+                position[0] + shadow_offset[0],
+                position[1] + shadow_offset[1],
+            ])?;
+            (q.distance, 1.)
+        } else {
+            (0., 0.)
+        };
+        Ok(air_optics::Point {
+            uv,
+            normal,
+            distance,
+            shadow_distance,
+            coverage,
+            shadow_shape_opacity,
+        })
+    }
+}
 
 #[cfg(feature = "extensions")]
 pub mod extensions;

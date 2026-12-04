@@ -285,3 +285,87 @@ fn projected_container_tint_frame_matches_js_fixture() {
     }
     assert!(frame.iter().zip(base).all(|(a, b)| a[3] == b[3]));
 }
+
+#[test]
+fn captured_sdf_frame_preserves_signed_geometry_and_explicit_mapping() {
+    use liquid_plexiglass_26::{native_filter::CapturedSdfMapping, NativeSdfPrefix};
+    let effect = Effect::new(
+        "captured",
+        [0., 0., 32., 24.],
+        Glass::REGULAR,
+        PublicShape::Capsule,
+    )
+    .unwrap();
+    let source = MipSource::from_half_words(vec![(
+        64,
+        64,
+        [0x3400, 0x3800, 0x3a00, 0x3c00].repeat(4096),
+    )])
+    .unwrap();
+    let view = Viewport {
+        width: 6,
+        height: 4,
+        origin: [26., 7.],
+        density: 1.,
+        magnification: 1.,
+        samples: 1,
+    };
+    let mapping = CapturedSdfMapping {
+        center: [16., 12.],
+        units_per_point: 1.5,
+        y_sign: -1.,
+        fwidth: 0.75,
+    };
+    let rect = [0., 0., 64., 48.];
+    for mode in [4_f32, 5., -4., -5.] {
+        let mut t = TEMPLATE.to_vec();
+        let lanes = if mode.abs() == 4. {
+            [0., 0.5, 8., 0.]
+        } else {
+            [12., 3., 20., 6.]
+        };
+        let words = [
+            20., 12., mode, 0., 1., 0., 0., 1., lanes[0], lanes[1], lanes[2], lanes[3],
+        ];
+        for (i, w) in words.into_iter().enumerate() {
+            t[i * 4..i * 4 + 4].copy_from_slice(&w.to_le_bytes());
+        }
+        let b = resolve(&t, Layout::Sdf272, 1., input(0)).unwrap();
+        let prefix = NativeSdfPrefix::decode(&b.bytes).unwrap();
+        let frame = b
+            .render_captured_sdf(&effect, &source, &view, rect, mapping)
+            .unwrap();
+        for y in 0..view.height {
+            for x in 0..view.width {
+                let px = view.origin[0] + x as f64 + 0.5;
+                let py = view.origin[1] + y as f64 + 0.5;
+                let point = prefix
+                    .air_point(
+                        [(px - 16.) * 1.5, (py - 12.) * -1.5],
+                        [px / 64., py / 48.],
+                        0.75,
+                        b.shadow_offset,
+                    )
+                    .unwrap();
+                let expected = source
+                    .evaluate_background(point, &b.uniforms, Some(&b.bleed))
+                    .unwrap()
+                    .rgba;
+                assert_eq!(frame[y * view.width + x], expected);
+            }
+        }
+        assert_ne!(frame, b.render(&effect, &source, &view, rect).unwrap());
+        assert!(b
+            .render_captured_sdf(
+                &effect,
+                &source,
+                &view,
+                rect,
+                CapturedSdfMapping {
+                    units_per_point: 0.,
+                    ..mapping
+                },
+            )
+            .is_err());
+    }
+}

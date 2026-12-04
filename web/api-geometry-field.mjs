@@ -4,3 +4,4 @@ export {unionField} from "./api-core.mjs";
 export {contourField} from "./vector-field.mjs";
 export {prepareVectorPath} from "./vector-field.mjs";
 export {roundedBoxField} from "./reference.mjs";
+export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";

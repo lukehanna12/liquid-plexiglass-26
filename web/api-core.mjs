@@ -31,7 +31,7 @@ import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial,resolveClearFace,decodeFaceHalfRows} from "./dashboard-glass-material.js";
 import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction,nativeResolvedBlur} from "./public-scalars.mjs";
-import {mode4Field,mode5Field} from "./native-field.mjs";
+import {mode4Field,mode5Field,decodeNativeSdfPrefix,nativeSdfAirPoint} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
 export {airLPHFace,airLPHComposite,airLPHBackground,AIR_LPH_EPSILON} from "./air-material.mjs";
@@ -674,9 +674,11 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
 // Bind the current resolved filter state on every frame, including during
 // interaction. The supplied native template is authoritative for other lanes.
 export async function renderResolvedFilterFrame(surface,source,template,inputs,viewport,options){
- const {uniforms,bleed}=resolveNativeFilter(template,inputs);
+ const {uniforms,bleed,bytes}=resolveNativeFilter(template,inputs);
  if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
- return renderAirFrame(surface,source,uniforms,viewport,{...options,bleed,shadowOffset:uniforms.shadowOffset});
+ const mapping=options?.capturedSdf;
+ const capturedSdf=mapping===undefined?undefined:{...mapping,prefix:decodeNativeSdfPrefix(bytes)};
+ return renderAirFrame(surface,source,uniforms,viewport,{...options,capturedSdf,bleed,shadowOffset:uniforms.shadowOffset});
 }
 
 /** Resolve observed container geometry operands onto a host-supplied LPH template.
@@ -735,7 +737,7 @@ export function nativeContainerAppearancePlan(group){
 export function renderAirFrame(surface,source,uniforms,viewport,options){
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -746,8 +748,17 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  validateAirUniforms(uniforms);if(bleed!==null)validateAirBleed(bleed);
  const view=validateViewport(viewport),{width,height,origin,rate,samples}=view;
  const extent={origin:sourceRect.slice(0,2),step:sourceRect.slice(2)};
- const shifted={...view,origin:view.origin.map((v,i)=>v+shadowOffset[i])};
- const plans=group.flatMap(s=>[precisionPlan(s,extent,view),precisionPlan(s,extent,shifted)]);
+ let mapping=null,bounds=group,shift=shadowOffset;
+ if(capturedSdf!==undefined){
+  const {prefix,center,unitsPerPoint,ySign,fwidth}=capturedSdf;
+  if(group.length!==1||tintProjection||!prefix||!finite(center)||center.length!==2||!Number.isFinite(unitsPerPoint)||unitsPerPoint<=0||![1,-1].includes(ySign)||!Number.isFinite(fwidth)||fwidth<0)throw RangeError("Invalid captured SDF frame mapping");
+  const [hw,hh]=prefix.halfExtents.map(v=>v/unitsPerPoint),rect=[center[0]-hw,center[1]-hh,2*hw,2*hh];
+  if(!finite(rect)||hw<=0||hh<=0)throw RangeError("Invalid captured SDF extents");
+  bounds=[{rect}];shift=[shadowOffset[0]/unitsPerPoint,shadowOffset[1]/(unitsPerPoint*ySign)];
+  mapping={prefix,center:[...center],unitsPerPoint,ySign,fwidth};
+ }
+ const shifted={...view,origin:view.origin.map((v,i)=>v+shift[i])};
+ const plans=bounds.flatMap(s=>[precisionPlan(s,extent,view),precisionPlan(s,extent,shifted)]);
  const plan=plans.find(p=>p.route==="unsupported")??plans.find(p=>p.route==="cpu")??plans[0];
  if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("AIR coordinate precision exhausted");
  const useGPU=backend!=="cpu"&&plan.route==="gpu"&&Boolean(globalThis.navigator?.gpu);
@@ -767,9 +778,15 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
  try{
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
-   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,g=geometry(px,py);
-   const sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance;
-   const p={uv:[(px-left)/w,(py-top)/h],normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
+   const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,uv=[(px-left)/w,(py-top)/h];
+   let p;
+   if(mapping){
+    const {prefix,center,unitsPerPoint,ySign,fwidth}=mapping;
+    p=nativeSdfAirPoint(prefix,{position:[(px-center[0])*unitsPerPoint,(py-center[1])*unitsPerPoint*ySign],uv,fwidth,shadowOffset});
+   }else{
+    const g=geometry(px,py),sd=shadowOffset[0]===0&&shadowOffset[1]===0?g.distance:geometry(px+shadowOffset[0],py+shadowOffset[1]).distance;
+    p={uv,normal:g.opticalNormal??g.gradient??[0,0],distance:g.distance,shadowDistance:sd,coverage:Number(g.distance<=0),shadowShapeOpacity:1};
+   }
    const i=y*width+x;
    if(gpu){batch.push(p);indices.push(i);positions.push([px,py]);if(batch.length===4096)await flush();}
    else accumulate(i,appearance(evaluateAirBackground(p,uniforms,(uv,lod)=>source.sample(uv,lod),bleed).rgba,p,px,py));
