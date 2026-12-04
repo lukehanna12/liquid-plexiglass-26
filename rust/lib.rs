@@ -950,12 +950,14 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
+            native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput,
+        };
+        pub use crate::{
             native_sdf_half_extents, native_sdf_materialize, native_sdf_mode,
             native_sdf_mode_25f80, native_sdf_resolved_prefix, native_sdf_select_shape,
             native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
             NativeSdfResolvedGeometry, NativeSdfTransform,
         };
-        pub use crate::{native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput};
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
@@ -1573,12 +1575,21 @@ pub fn native_sdf_bounds(input: NativeSdfBoundsInput) -> Result<NativeSdfBounds>
         let k = f64::from(-outset / input.area_scale);
         let ww = w - 2. * k;
         let hh = h - 2. * k;
-        let size = if ww > 0. && hh > 0. { [ww, hh] } else { [0., 0.] };
+        let size = if ww > 0. && hh > 0. {
+            [ww, hh]
+        } else {
+            [0., 0.]
+        };
         [r[0] + k, r[1] + k, size[0], size[1]]
     };
     let face = expand([x, y, w, h], input.face_outset);
     let shifted = expand(
-        [x + f64::from(input.offset[0]), y + f64::from(input.offset[1]), w, h],
+        [
+            x + f64::from(input.offset[0]),
+            y + f64::from(input.offset[1]),
+            w,
+            h,
+        ],
         input.shifted_outset,
     );
     let empty = |r: [f64; 4]| r[2] <= 0. || r[3] <= 0.;
@@ -1629,7 +1640,9 @@ pub fn native_sdf_scissor(clipped: [f64; 4]) -> Result<[i32; 4]> {
     let r = (x + w).min(536870912.).ceil();
     let b = (y + h).min(536870912.).ceil();
     if r < l || b < t {
-        return Err(Error("SDF clipped region exceeds supported integer transport"));
+        return Err(Error(
+            "SDF clipped region exceeds supported integer transport",
+        ));
     }
     Ok([l as i32, t as i32, (r - l) as i32, (b - t) as i32])
 }
