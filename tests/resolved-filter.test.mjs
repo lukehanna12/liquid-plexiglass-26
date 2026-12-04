@@ -73,3 +73,32 @@ test("resolved frames use explicit captured geometry and preserve the template",
  await assert.rejects(renderResolvedFilterFrame(surface,source,t,q,view,{...options,capturedSdf:{center:[16,12],unitsPerPoint:0,ySign:1,fwidth:1}}),/mapping/);
  await assert.rejects(renderResolvedFilterFrame(surface,source,t.slice(48),{...q,layout:"base224"},view,{...options,capturedSdf:{center:[16,12],unitsPerPoint:1,ySign:1,fwidth:1}}),/prefix/);
 });
+
+test("prepared analytic pass equals explicit binding and frame, rejects auxiliary/direct",async()=>{
+ const {nativeSdfPrepare,nativeSdfPassPrefix,nativeSdfBindPrefix,resolvePreparedSdfFilter}=await import("../web/index.mjs");
+ const q=filterInputs(0),t=template(),original=Buffer.from(t);
+ const geometry={layerFlagsHigh:0,layerFlagsByte:0,shapeFlagsWord:1,descriptorBounds:[0,0,32,24],offset:[0,1],faceOutset:0,shiftedOutset:1,clipAccepted:true,clippedBounds:[0,0,40,32],surfacePresent:true,radiusBits:0x40000000,normalBlend:0};
+ const p=nativeSdfPrepare(geometry);
+ assert.equal(p.route,"split-shifted");
+ assert.deepEqual(p.passes.map(x=>[x.returnOffset,x.argument3,x.argument4,x.localMode]),[[1996,16,36,4],[2040,64,36,-4],[2852,20,36,0]]);
+ const asym=nativeSdfPrepare({...geometry,layerFlagsByte:2,cachedRadii:[2,3,4,5]});
+ assert.deepEqual(asym.passes.map(x=>x.localMode),[5,-5,1]);
+ const surface=glassEffect({rect:[0,0,32,24],glass:Glass.regular,shape:"capsule"});
+ const source=AirMipSource.fromHalfWords([{width:64,height:64,words:Array.from({length:4096},()=>[0x3400,0x3800,0x3a00,0x3c00]).flat()}]);
+ const view={width:3,height:4,origin:[29,10],samples:1},options={sourceRect:[0,0,64,48],backend:"cpu",capturedSdf:{center:[16,12],unitsPerPoint:1,ySign:1,fwidth:1}};
+ for(const g of [p,asym])for(const passIndex of [0,1]){
+  const prefix=nativeSdfPassPrefix(g.prefix,g.passes[passIndex].localMode);
+  const bound=nativeSdfBindPrefix(t,prefix);
+  assert.deepEqual(resolvePreparedSdfFilter(t,q,g,passIndex).bytes,resolveNativeFilter(bound,q).bytes);
+  const actual=await renderResolvedFilterFrame(surface,source,t,q,view,{...options,preparedSdf:{geometry:g,passIndex}});
+  const expected=await renderResolvedFilterFrame(surface,source,bound,q,view,options);
+  assert.deepEqual(actual.rgba,expected.rgba);
+ }
+ assert.deepEqual(t,Uint8Array.from(original));
+ assert.throws(()=>resolvePreparedSdfFilter(t,q,p,2),/analytic binding/);
+ assert.throws(()=>resolvePreparedSdfFilter(t,q,p,99),/analytic binding/);
+ assert.throws(()=>nativeSdfPassPrefix(p.prefix,5),/magnitude/);
+ assert.throws(()=>nativeSdfPassPrefix(p.prefix,0),/magnitude/);
+ assert.throws(()=>resolvePreparedSdfFilter(t,q,nativeSdfPrepare({...geometry,clipAccepted:false}),0),/ready/);
+ await assert.rejects(renderResolvedFilterFrame(surface,source,t,q,view,{...options,capturedSdf:undefined,preparedSdf:{geometry:p,passIndex:0}}),/mapping/);
+});

@@ -1,0 +1,180 @@
+{
+  "schema": "liquid-plexiglass-live-swiftui-public-blur-provider-v1",
+  "target": {
+    "build": "25F80",
+    "cpu": "Apple M2",
+    "gpu": "G14G"
+  },
+  "static_provenance": {
+    "framework": "SwiftUI",
+    "cache_subfile": "dyld_shared_cache_arm64e.05",
+    "dyld_runtime_slide_at_capture": "0x3794000",
+    "instruction_window_unslid": "0x23ffbc748",
+    "instruction_window_bytes": 64,
+    "instruction_window_hex": "80aa496d8bb24a6d89a24b6d8d3e592d82065a2de207032d01106c1e0008611e813a5b2de12300bdb0290294f50300aae00313aae10315aaa2028052c261fd97",
+    "instruction_window_sha256": "d9df1421141bb7491df5a0e1e8fa1c29255fcdfecf6b90bccab5179e193e0bbf",
+    "sites": [
+      {
+        "unslid": "0x23ffbc748",
+        "word": "80aa496d",
+        "operation": "ldp d0,d10,[x20,#0x98]"
+      },
+      {
+        "unslid": "0x23ffbc760",
+        "word": "01106c1e",
+        "operation": "fmov d1,#0.5"
+      },
+      {
+        "unslid": "0x23ffbc764",
+        "word": "0008611e",
+        "operation": "fmul d0,d0,d1"
+      },
+      {
+        "unslid": "0x23ffbc770",
+        "word": "b0290294",
+        "operation": "bl bridge to NSNumber double object"
+      },
+      {
+        "unslid": "0x23ffbc784",
+        "word": "c261fd97",
+        "operation": "bl _CAFilterSetInput (argument slot 0x15)"
+      }
+    ],
+    "objc_setter": "-[CAFilter setValue:forKey:]",
+    "target_key": "inputBlurRadius",
+    "observed_call_stack_functions": [
+      "-[CAFilter setValue:forKey:]",
+      "_CAFilterSetInput",
+      "SwiftUI._AnyCAFilterProvider.resolve",
+      "SwiftUI.GraphicsFilter.makeCAFilter",
+      "SwiftUI.SDFLayer.updateSDFEffects",
+      "SwiftUI.SDFLayer.update(shape:size:in:backdropGroupID:)"
+    ],
+    "four_exact_key_setter_events_observed": true
+  },
+  "finite_cases": [
+    {
+      "case_index": 0,
+      "style": "regular",
+      "min_dimension": 75,
+      "sdfstyle_double_field_0x98_hex": "b76ddbb66ddb1340",
+      "post_half_float64_hex": "b76ddbb66ddb0340"
+    },
+    {
+      "case_index": 1,
+      "style": "clear",
+      "min_dimension": 75,
+      "sdfstyle_double_field_0x98_hex": "0000000000802b40",
+      "post_half_float64_hex": "0000000000801b40"
+    },
+    {
+      "case_index": 2,
+      "style": "regular",
+      "min_dimension": 48.1,
+      "sdfstyle_double_field_0x98_hex": "3ba8833aa8031040",
+      "post_half_float64_hex": "3ba8833aa8030040"
+    },
+    {
+      "case_index": 3,
+      "style": "clear",
+      "min_dimension": 48.1,
+      "sdfstyle_double_field_0x98_hex": "721cc7711c072440",
+      "post_half_float64_hex": "721cc7711c071440"
+    },
+    {
+      "case_index": 4,
+      "style": "regular",
+      "min_dimension": 112,
+      "sdfstyle_double_field_0x98_hex": "4992244992241940",
+      "post_half_float64_hex": "4992244992240940"
+    },
+    {
+      "case_index": 5,
+      "style": "clear",
+      "min_dimension": 112,
+      "sdfstyle_double_field_0x98_hex": "398ee3388ee33240",
+      "post_half_float64_hex": "398ee3388ee32240"
+    },
+    {
+      "case_index": 6,
+      "style": "regular",
+      "min_dimension": 160,
+      "sdfstyle_double_field_0x98_hex": "0000000000002040",
+      "post_half_float64_hex": "0000000000001040"
+    },
+    {
+      "case_index": 7,
+      "style": "clear",
+      "min_dimension": 120,
+      "sdfstyle_double_field_0x98_hex": "0000000000003440",
+      "post_half_float64_hex": "0000000000002440"
+    }
+  ],
+  "public_geometry_heldout_witness": "model/primary_evidence/scalars/live_public_geometry_radius_heldout.json",
+  "observation": "Each of eight cases uses the retained real SwiftUI source d0 Double at x20+0x98; the next native fmul with 0.5 produces bit-exact observed inputBlurRadius. Styles and dimensions are public NSGlassEffectView properties. The additional 52 public heldout cases validate the piecewise radius interpolation numerically. A further allocation-lifetime native watchpoint resolves the upstream filter-provider copy chain to DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers via _AnyHashableBox and SwiftUI.Material.Layer.Filter.caFilter; this is finite upstream provenance, not a full structural source algorithm.",
+  "proof_boundary": "Upstream public material provenance is now identified through DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers and the SwiftUI source-field allocation/copy. However structural proof of all source-writer branches and variants, all environment/render/downsample scale selection, and unrestricted public-domain behavior is not retained. Eight native scalar spans, 52 independent public geometry heldouts, and eight exact same-case CPU→MTLBuffer/encoder joins are finite; the unrestricted scalar obligation remains open.",
+  "proof_status": "LG-P-SCALARS-OPEN",
+  "upstream_producer_allocation_witness": {
+    "target": "macOS 25F80 M2/G14G",
+    "method": "Hardware write watchpoint on SwiftUI source SDFStyle Double at x20+0x98 after exact native scalar load site. Eight sequential regular public-geometry cases reuse the allocation; native caller stack identified on recycled-heap field writes.",
+    "initial_observed_source_value": 4.003571428571429,
+    "observed_lifecycle_events": [
+      {
+        "stage": "deallocate",
+        "value": 0,
+        "writer": "_platform_memset",
+        "context": "destroy value witness for SwiftUI.Material.Layer.Filter"
+      },
+      {
+        "stage": "allocate_and_copy",
+        "value": 8,
+        "writer": "_platform_memmove",
+        "context": "SwiftUI._AnyHashableBox.__allocating_init → SwiftUI.Material.Layer.Filter.caFilter → DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers"
+      },
+      {
+        "stage": "deallocate",
+        "value": 0,
+        "writer": "_platform_memset",
+        "context": "destroy value witness for SwiftUI.Material.Layer.Filter"
+      },
+      {
+        "stage": "allocate_and_copy",
+        "value": 4.003571428571429,
+        "writer": "_platform_memmove",
+        "context": "SwiftUI._AnyHashableBox.__allocating_init → SwiftUI.Material.Layer.Filter.caFilter → DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers"
+      },
+      {
+        "stage": "deallocate",
+        "value": 0,
+        "writer": "_platform_memset",
+        "context": "destroy value witness for SwiftUI.Material.Layer.Filter"
+      },
+      {
+        "stage": "allocate_and_copy",
+        "value": 8,
+        "writer": "_platform_memmove",
+        "context": "SwiftUI._AnyHashableBox.__allocating_init → SwiftUI.Material.Layer.Filter.caFilter → DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers"
+      }
+    ],
+    "source_module": "DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers(in: SwiftUI.Material.Context)",
+    "derived_from_public": "NSGlassEffectView public style and frame geometry intervention; field source association shown with 52 independent public readback cases and 8 exact native SwiftUI half-value observations.",
+    "no_claim": "A memmove into the generic CAFilter-provider box proves the source transfer, not structural derivation of every possible public-state interpolation, upstream writer branch, downsample selection or final GPU draw."
+  },
+  "public_api_style_domain": {
+    "sdk": "Xcode 26.5 macOS 26.0 SDK AppKit.framework/Headers/NSGlassEffectView.h",
+    "header_size_bytes": 2541,
+    "header_sha256": "146793398f6b95e18fed8bc10e922011ed10aece3ffc316ab4fdf1e8275d5036",
+    "enum": "NSGlassEffectViewStyle",
+    "declared_values": [
+      "NSGlassEffectViewStyleRegular",
+      "NSGlassEffectViewStyleClear"
+    ],
+    "api_public_properties": [
+      "contentView",
+      "cornerRadius",
+      "tintColor",
+      "style"
+    ],
+    "caveat": "The public style enum has two declared cases, but public layout, tint, view hierarchy, containers, accessibility/environment and render state remain separate reachable domains; enumerating styles does not prove unrestricted scalar state."
+  }
+}

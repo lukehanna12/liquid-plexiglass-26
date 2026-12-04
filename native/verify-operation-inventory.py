@@ -10,6 +10,11 @@ assert manifest["schema"] == 1
 bodies = {}
 for b in manifest["bodies"]:
     data = (ROOT / b["path"]).read_bytes()
+    if b.get("encoding") == "json-hex":
+        value = json.loads(data)
+        for key in b["jsonPath"]:
+            value = value[key]
+        data = bytes.fromhex(value)
     assert len(data) == b["bytes"] and hashlib.sha256(data).hexdigest() == b["sha256"]
     assert b["id"] not in bodies
     bodies[b["id"]] = data

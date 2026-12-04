@@ -369,3 +369,63 @@ fn captured_sdf_frame_preserves_signed_geometry_and_explicit_mapping() {
             .is_err());
     }
 }
+
+#[test]
+fn prepared_analytic_pass_binding() {
+    use liquid_plexiglass_26::{
+        native_filter::resolve_prepared_sdf, native_sdf_bind_prefix, native_sdf_pass_prefix,
+        native_sdf_prepare, NativeSdfDescriptorInput, NativeSdfPrepared,
+    };
+    let q = NativeSdfDescriptorInput {
+        layer_flags_high: 0,
+        layer_flags_byte: 0,
+        shape_flags_word: 1,
+        descriptor_bounds: [0., 0., 32., 24.],
+        layer_bounds: None,
+        transform: None,
+        offset: [0., 1.],
+        face_outset: 0.,
+        shifted_outset: 1.,
+        clip_accepted: true,
+        clipped_bounds: Some([0., 0., 40., 32.]),
+        surface_present: true,
+        radius_bits: Some(0x40000000),
+        cached_radii: None,
+        indirect_radii: None,
+        normal_blend: 0.,
+    };
+    for g in [
+        q,
+        NativeSdfDescriptorInput {
+            layer_flags_byte: 2,
+            cached_radii: Some([2., 3., 4., 5.]),
+            ..q
+        },
+    ] {
+        let prepared = native_sdf_prepare(g).unwrap();
+        let NativeSdfPrepared::Ready(r) = prepared else {
+            panic!("expected ready");
+        };
+        let modes = r.passes.map(|p| p.unwrap().local_mode);
+        assert_eq!(
+            modes,
+            if g.layer_flags_byte == 0 {
+                [4, -4, 0]
+            } else {
+                [5, -5, 1]
+            }
+        );
+        for (index, mode) in modes.into_iter().take(2).enumerate() {
+            let prefix = native_sdf_pass_prefix(&r.prefix, mode).unwrap();
+            let bytes = native_sdf_bind_prefix(TEMPLATE, &prefix).unwrap();
+            let expected = resolve(&bytes, Layout::Sdf272, 1., input(0)).unwrap();
+            let actual =
+                resolve_prepared_sdf(TEMPLATE, Layout::Sdf272, 1., input(0), &prepared, index)
+                    .unwrap();
+            assert_eq!(actual.bytes, expected.bytes);
+        }
+        assert!(
+            resolve_prepared_sdf(TEMPLATE, Layout::Sdf272, 1., input(0), &prepared, 2).is_err()
+        );
+    }
+}
