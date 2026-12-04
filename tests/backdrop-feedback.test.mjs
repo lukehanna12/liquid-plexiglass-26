@@ -63,3 +63,12 @@ test('default native spring trajectory, bounded Float32 face reconstruction',()=
  assert.throws(()=>feedback(1,.125,'light',.1));
  assert.equal(face(0,'dark').black,Math.fround(.1));
 });
+
+test('existing Float32 feedback recurrence replays native causal scalar drift increments',()=>{
+ const lines=readFileSync(new URL('../evidence/qualification/native-vector-dispatch/scalar-recurrence.tsv',import.meta.url),'utf8').trim().split('\n');
+ for(const line of lines){
+  const [target,elapsed,expected]=line.split(' ');
+  assert.equal(word(feedback(1,+target,'light',+elapsed).luminance),expected,line);
+ }
+ assert.equal(lines.length,8);
+});

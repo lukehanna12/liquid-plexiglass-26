@@ -1,0 +1,1414 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Two owned Regular light button hosts at each of two gray inputs. Live generic-to-erased-to-typed scale joins; concrete DesignLibrary scalar at +8, pair at +16, empty sparse region. 50 nonzero scalar scale words and eight full recurrence iterations. Other components and completion/retarget not established.",
+  "runs": [
+    {
+      "gray": 0.5,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "site": "0x22da5a2c8",
+      "dispatchSite": "0x22d269d28",
+      "rows": [
+        {
+          "symbol": "SwiftUI._ViewInputs.preferences.modify : SwiftUI.PreferencesInputs with unmangled suffix \".resume.0\"",
+          "file": "0x22d12fcd0",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        }
+      ],
+      "bodies": {
+        "0x22d269d00": "7f2303d5f44fbea9fd7b01a9fd430091e00314aa148440f8e80314aa098d47f8f10308aa1184e1f231093fd7fd7b41a9f44fc2a8ff0f5fd6",
+        "0x22d26a5a4": "7f2303d5ffc301d1e923026df85f03a9f65704a9f44f05a9fd7b06a9fd830191081ca04ef30300aae1030091ddeafa97945649a9366700b0d6a21891246700b084e01891000080d2e10315aae20314aae30316aab6912f94f70300aa600e00f9e00313aa8333fc97f30300aaa8203190"
+      }
+    },
+    {
+      "gray": 0.75,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "site": "0x22da5a2c8",
+      "dispatchSite": "0x22d269d28",
+      "rows": [
+        {
+          "symbol": "SwiftUI._ViewInputs.preferences.modify : SwiftUI.PreferencesInputs with unmangled suffix \".resume.0\"",
+          "file": "0x22d12fcd0",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        },
+        {
+          "symbol": "static SwiftUI.VTable.scale(_: inout Any, by: Swift.Double) -> ()",
+          "file": "0x22d26a5a4",
+          "module": "SwiftUICore"
+        }
+      ],
+      "bodies": {
+        "0x22d269d00": "7f2303d5f44fbea9fd7b01a9fd430091e00314aa148440f8e80314aa098d47f8f10308aa1184e1f231093fd7fd7b41a9f44fc2a8ff0f5fd6",
+        "0x22d26a5a4": "7f2303d5ffc301d1e923026df85f03a9f65704a9f44f05a9fd7b06a9fd830191081ca04ef30300aae1030091ddeafa97945649a9366700b0d6a21891246700b084e01891000080d2e10315aae20314aae30316aab6912f94f70300aa600e00f9e00313aa8333fc97f30300aaa8203190"
+      }
+    }
+  ],
+  "publicFloatProbe": {
+    "controls": 100000,
+    "scaleDiscriminating": 25009,
+    "matchesNarrow": 25009,
+    "matchesWide": 0,
+    "other": 0,
+    "normDiscriminating": 99968,
+    "normMatchesNarrow": 99968,
+    "normMatchesWide": 0,
+    "normOther": 0
+  },
+  "sourceSHA256": {
+    "sparse_vector.py": "6e2a8c6bb1226233541c97bf266b93fb6f6a996057b3dcfb5f7bb682ac3159f2",
+    "read_native_ranges.py": "3fe7337305f67f3c0a092c55d4702d4b03a57893bd0c95695d570f986a089b84",
+    "VectorProbe.swift": "33a45d2c2cf0c4345ea307d7739462c54bcc7ee0542e7c17077bc3fa1c6d84f4",
+    "scalar-recurrence.tsv": "5104b1f2f5135b292dd720d315cdcc7d765b229d19f3a3064a6a62251e94eb16",
+    "vector_dispatch.py": "5ae8e597f3db99e21fa9e653715e6ac1cc303941a276f7d13675d588772ee3f2"
+  },
+  "ownedHost": {
+    "path": "evidence/qualification/backdrop-feedback/GrayProbe.swift",
+    "sha256": "206044d3345750a2ea0e5ec2d7728613a5e6f8a474e91c535e7f9dd4fe3a5ead"
+  },
+  "typedRuns": [
+    {
+      "gray": 0.5,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "000000bf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "e6e99dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "e6e99dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c4c006be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "e6e99dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c4c006be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "c4c086be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7bfa65ba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "c4c086be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "65abd340",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "038dffbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "f8a29dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "426890c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7f74f6bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "426890c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7f74f6bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "82fd00bf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "b524dcba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "82fd00bf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "119e4a41",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "deb0febe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "2c1b9dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "6ac783c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "1ce7e0bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "6ac783c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "1ce7e0bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "4a3739bf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "0c0d1ebb",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "4a3739bf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "e2779141",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "c474fdbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "2f589cc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "6df46fc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "edc2ccbd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "6df46fc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "edc2ccbd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "06686cbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c1bb49bb",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "06686cbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "51acb941",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "4ce1fbbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "4e5f9bc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "74e859c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "bcf2b9bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "74e859c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "bcf2b9bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "5b728dbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "026771bb",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "5b728dbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "182fde41",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        }
+      ]
+    },
+    {
+      "gray": 0.75,
+      "uuid": "A8FC6D2D-DFE9-3557-A734-7F2B231F8C97",
+      "designUUID": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+      "rows": [
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "000080be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "e6e91dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "e6e91dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c4c086bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "e6e91dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c4c086bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "c4c006be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7bfae5b9",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "c4c006be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "65ab5340",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "038d7fbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "f8a21dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "426810c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7f7476bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "426810c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "7f7476bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "82fd80be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "b5245cba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "82fd80be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "119eca40",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "deb07ebe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "2c1b1dc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "6ac703c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "1ce760bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "6ac703c2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "1ce760bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "4a37b9be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "0c0d9eba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "4a37b9be",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "e2771141",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "c4747dbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "2f581cc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "6df4efc1",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "edc24cbd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "6df4efc1",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "edc24cbd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "0668ecbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "c1bbc9ba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "0668ecbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "51ac3941",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "de45bec93cbd6340",
+          "springSite": "0x22da5a39c",
+          "before": {
+            "scalar": "4ce17bbe",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "4e5f1bc2",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a420",
+          "before": {
+            "scalar": "74e8d9c1",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "bcf239bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e5b3f",
+          "springSite": "0x22da5a2c8",
+          "before": {
+            "scalar": "74e8d9c1",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "bcf239bd",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "4f1be8b4814e6b3f",
+          "springSite": "0x22da5a30c",
+          "before": {
+            "scalar": "5b720dbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "0267f1ba",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          }
+        },
+        {
+          "target": {
+            "symbol": "___lldb_unnamed_symbol_24002055c",
+            "file": "0x24002055c",
+            "module": "DesignLibrary"
+          },
+          "scale": "182d4454fb2139c0",
+          "springSite": "0x22da5a350",
+          "before": {
+            "scalar": "5b720dbf",
+            "pair": "00000000000000000000000000000000",
+            "extent": 1,
+            "entries": []
+          },
+          "body": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+          "after": {
+            "scalar": "182f5e41",
+            "pair": "00000000000000800000000000000080",
+            "extent": 1,
+            "entries": []
+          }
+        }
+      ]
+    }
+  ],
+  "staticRanges": {
+    "uuid": "4A4E8FA7-6AC3-3D6B-B377-FD39089726BA",
+    "ranges": [
+      {
+        "start": "0x24002055c",
+        "end": "0x2400205c0",
+        "bytes": "7f2303d5ff4301d1f65702a9f44f03a9fd7b04a9fd030191e003803de01200948106c03de003c03d2190c04f8106803d931240f9e00313aa150080d2babffe97f50300aae00313aa2ba50094951200f9fd7b44a9f44f43a9f65742a9ff430191ff0f5fd6",
+        "instructions": [
+          "DesignLibrary[0x24002055c]: pacibsp ",
+          "DesignLibrary[0x240020560]: sub    sp, sp, #0x50",
+          "DesignLibrary[0x240020564]: stp    x22, x21, [sp, #0x20]",
+          "DesignLibrary[0x240020568]: stp    x20, x19, [sp, #0x30]",
+          "DesignLibrary[0x24002056c]: stp    x29, x30, [sp, #0x40]",
+          "DesignLibrary[0x240020570]: add    x29, sp, #0x40",
+          "DesignLibrary[0x240020574]: str    q0, [sp]",
+          "DesignLibrary[0x240020578]: bl     0x2400250f8",
+          "DesignLibrary[0x24002057c]: ldr    q1, [x20, #0x10]",
+          "DesignLibrary[0x240020580]: ldr    q0, [sp]",
+          "DesignLibrary[0x240020584]: fmul.2d v1, v1, v0[0]",
+          "DesignLibrary[0x240020588]: str    q1, [x20, #0x10]",
+          "DesignLibrary[0x24002058c]: ldr    x19, [x20, #0x20]",
+          "DesignLibrary[0x240020590]: mov    x0, x19",
+          "DesignLibrary[0x240020594]: mov    x21, #0x0                 ; =0 ",
+          "DesignLibrary[0x240020598]: bl     0x23ffd0480",
+          "DesignLibrary[0x24002059c]: mov    x21, x0",
+          "DesignLibrary[0x2400205a0]: mov    x0, x19",
+          "DesignLibrary[0x2400205a4]: bl     0x240049a50",
+          "DesignLibrary[0x2400205a8]: str    x21, [x20, #0x20]",
+          "DesignLibrary[0x2400205ac]: ldp    x29, x30, [sp, #0x40]",
+          "DesignLibrary[0x2400205b0]: ldp    x20, x19, [sp, #0x30]",
+          "DesignLibrary[0x2400205b4]: ldp    x22, x21, [sp, #0x20]",
+          "DesignLibrary[0x2400205b8]: add    sp, sp, #0x50",
+          "DesignLibrary[0x2400205bc]: retab  "
+        ]
+      },
+      {
+        "start": "0x240025270",
+        "end": "0x240025330",
+        "bytes": "5a01098a151919aae81a40f9f3031caa892740f93c7d159bf0fffff010d2039151e699d23002c1dae20310aa00011c8be10316aa300d0094e81e40f9007975fc0909601ea8fe43d308e57d92290080522921d59aab0359f86a6968f8490109aa696928f8881a40f901011c8be00316aa55b5fe97881e40f9097935fc880a40f9080500b126040054880a00f9fc0313aa9af9ffb5d0ffff17e00314aad9910094e00317aacf910094b38358f8740200f90041621e610a40bd2008201e600a00bd",
+        "instructions": [
+          "DesignLibrary[0x240025270]: and    x26, x10, x9",
+          "DesignLibrary[0x240025274]: orr    x21, x8, x25, lsl #6",
+          "DesignLibrary[0x240025278]: ldr    x8, [x23, #0x30]",
+          "DesignLibrary[0x24002527c]: mov    x19, x28",
+          "DesignLibrary[0x240025280]: ldr    x9, [x28, #0x48]",
+          "DesignLibrary[0x240025284]: mul    x28, x9, x21",
+          "DesignLibrary[0x240025288]: adrp   x16, -1",
+          "DesignLibrary[0x24002528c]: add    x16, x16, #0xf4",
+          "DesignLibrary[0x240025290]: mov    x17, #0xcf32              ; =53042 ",
+          "DesignLibrary[0x240025294]: pacia  x16, x17",
+          "DesignLibrary[0x240025298]: mov    x2, x16",
+          "DesignLibrary[0x24002529c]: add    x0, x8, x28",
+          "DesignLibrary[0x2400252a0]: mov    x1, x22",
+          "DesignLibrary[0x2400252a4]: bl     0x240028764",
+          "DesignLibrary[0x2400252a8]: ldr    x8, [x23, #0x38]",
+          "DesignLibrary[0x2400252ac]: ldr    d0, [x8, x21, lsl #3]",
+          "DesignLibrary[0x2400252b0]: fmul   d9, d8, d0",
+          "DesignLibrary[0x2400252b4]: lsr    x8, x21, #3",
+          "DesignLibrary[0x2400252b8]: and    x8, x8, #0x1ffffffffffffff8",
+          "DesignLibrary[0x2400252bc]: mov    w9, #0x1                  ; =1 ",
+          "DesignLibrary[0x2400252c0]: lsl    x9, x9, x21",
+          "DesignLibrary[0x2400252c4]: ldur   x11, [x29, #-0x70]",
+          "DesignLibrary[0x2400252c8]: ldr    x10, [x11, x8]",
+          "DesignLibrary[0x2400252cc]: orr    x9, x10, x9",
+          "DesignLibrary[0x2400252d0]: str    x9, [x11, x8]",
+          "DesignLibrary[0x2400252d4]: ldr    x8, [x20, #0x30]",
+          "DesignLibrary[0x2400252d8]: add    x1, x8, x28",
+          "DesignLibrary[0x2400252dc]: mov    x0, x22",
+          "DesignLibrary[0x2400252e0]: bl     0x23ffd2834",
+          "DesignLibrary[0x2400252e4]: ldr    x8, [x20, #0x38]",
+          "DesignLibrary[0x2400252e8]: str    d9, [x8, x21, lsl #3]",
+          "DesignLibrary[0x2400252ec]: ldr    x8, [x20, #0x10]",
+          "DesignLibrary[0x2400252f0]: adds   x8, x8, #0x1",
+          "DesignLibrary[0x2400252f4]: b.vs   0x240025378",
+          "DesignLibrary[0x2400252f8]: str    x8, [x20, #0x10]",
+          "DesignLibrary[0x2400252fc]: mov    x28, x19",
+          "DesignLibrary[0x240025300]: cbnz   x26, 0x240025230",
+          "DesignLibrary[0x240025304]: b      0x240025244",
+          "DesignLibrary[0x240025308]: mov    x0, x20",
+          "DesignLibrary[0x24002530c]: bl     0x240049a70",
+          "DesignLibrary[0x240025310]: mov    x0, x23",
+          "DesignLibrary[0x240025314]: bl     0x240049a50",
+          "DesignLibrary[0x240025318]: ldur   x19, [x29, #-0x78]",
+          "DesignLibrary[0x24002531c]: str    x20, [x19]",
+          "DesignLibrary[0x240025320]: fcvt   s0, d8",
+          "DesignLibrary[0x240025324]: ldr    s1, [x19, #0x8]",
+          "DesignLibrary[0x240025328]: fmul   s0, s1, s0",
+          "DesignLibrary[0x24002532c]: str    s0, [x19, #0x8]"
+        ]
+      },
+      {
+        "start": "0x24002537c",
+        "end": "0x240025418",
+        "bytes": "080080d20008201ee90300aa2a0d44f800c0221e2b015e386c1540922d008052ad21cb9a0b0080929f1900716c21cd9a6b218cda6b010a8aaafd00914afd46d30b0000146c01c0da8c11c0da6d0500d1ab010b8a0d1c40f9ac0d0c8b0dd977d381696dfc2108611e0028611eec0308aaabfeffb5880500b1060100541f010aebaa0000542b7968f88c0500914bffffb4edffff17c0035fd6200020d4",
+        "instructions": [
+          "DesignLibrary[0x24002537c]: mov    x8, #0x0                  ; =0 ",
+          "DesignLibrary[0x240025380]: fmul   s0, s0, s0",
+          "DesignLibrary[0x240025384]: mov    x9, x0",
+          "DesignLibrary[0x240025388]: ldr    x10, [x9, #0x40]!",
+          "DesignLibrary[0x24002538c]: fcvt   d0, s0",
+          "DesignLibrary[0x240025390]: ldurb  w11, [x9, #-0x20]",
+          "DesignLibrary[0x240025394]: and    x12, x11, #0x3f",
+          "DesignLibrary[0x240025398]: mov    w13, #0x1                 ; =1 ",
+          "DesignLibrary[0x24002539c]: lsl    x13, x13, x11",
+          "DesignLibrary[0x2400253a0]: mov    x11, #-0x1                ; =-1 ",
+          "DesignLibrary[0x2400253a4]: cmp    w12, #0x6",
+          "DesignLibrary[0x2400253a8]: lsl    x12, x11, x13",
+          "DesignLibrary[0x2400253ac]: csinv  x11, x11, x12, hs",
+          "DesignLibrary[0x2400253b0]: and    x11, x11, x10",
+          "DesignLibrary[0x2400253b4]: add    x10, x13, #0x3f",
+          "DesignLibrary[0x2400253b8]: lsr    x10, x10, #6",
+          "DesignLibrary[0x2400253bc]: b      0x2400253e8",
+          "DesignLibrary[0x2400253c0]: rbit   x12, x11",
+          "DesignLibrary[0x2400253c4]: clz    x12, x12",
+          "DesignLibrary[0x2400253c8]: sub    x13, x11, #0x1",
+          "DesignLibrary[0x2400253cc]: and    x11, x13, x11",
+          "DesignLibrary[0x2400253d0]: ldr    x13, [x0, #0x38]",
+          "DesignLibrary[0x2400253d4]: add    x12, x13, x12, lsl #3",
+          "DesignLibrary[0x2400253d8]: lsl    x13, x8, #9",
+          "DesignLibrary[0x2400253dc]: ldr    d1, [x12, x13]",
+          "DesignLibrary[0x2400253e0]: fmul   d1, d1, d1",
+          "DesignLibrary[0x2400253e4]: fadd   d0, d0, d1",
+          "DesignLibrary[0x2400253e8]: mov    x12, x8",
+          "DesignLibrary[0x2400253ec]: cbnz   x11, 0x2400253c0",
+          "DesignLibrary[0x2400253f0]: adds   x8, x12, #0x1",
+          "DesignLibrary[0x2400253f4]: b.vs   0x240025414",
+          "DesignLibrary[0x2400253f8]: cmp    x8, x10",
+          "DesignLibrary[0x2400253fc]: b.ge   0x240025410",
+          "DesignLibrary[0x240025400]: ldr    x11, [x9, x8, lsl #3]",
+          "DesignLibrary[0x240025404]: add    x12, x12, #0x1",
+          "DesignLibrary[0x240025408]: cbz    x11, 0x2400253f0",
+          "DesignLibrary[0x24002540c]: b      0x2400253c0",
+          "DesignLibrary[0x240025410]: ret    ",
+          "DesignLibrary[0x240025414]: brk    #0x1"
+        ]
+      },
+      {
+        "start": "0x2400205c0",
+        "end": "0x240020614",
+        "bytes": "7f2303d5e923bd6df44f01a9fd7b02a9fd830091800240f9800a40bd8826416d931240f9661300940109681e2209691e2128621e0828611ee00313aa05b7fe970029601efd7b42a9f44f41a9e923c36cff0f5fd6",
+        "instructions": [
+          "DesignLibrary[0x2400205c0]: pacibsp ",
+          "DesignLibrary[0x2400205c4]: stp    d9, d8, [sp, #-0x30]!",
+          "DesignLibrary[0x2400205c8]: stp    x20, x19, [sp, #0x10]",
+          "DesignLibrary[0x2400205cc]: stp    x29, x30, [sp, #0x20]",
+          "DesignLibrary[0x2400205d0]: add    x29, sp, #0x20",
+          "DesignLibrary[0x2400205d4]: ldr    x0, [x20]",
+          "DesignLibrary[0x2400205d8]: ldr    s0, [x20, #0x8]",
+          "DesignLibrary[0x2400205dc]: ldp    d8, d9, [x20, #0x10]",
+          "DesignLibrary[0x2400205e0]: ldr    x19, [x20, #0x20]",
+          "DesignLibrary[0x2400205e4]: bl     0x24002537c",
+          "DesignLibrary[0x2400205e8]: fmul   d1, d8, d8",
+          "DesignLibrary[0x2400205ec]: fmul   d2, d9, d9",
+          "DesignLibrary[0x2400205f0]: fadd   d1, d1, d2",
+          "DesignLibrary[0x2400205f4]: fadd   d8, d0, d1",
+          "DesignLibrary[0x2400205f8]: mov    x0, x19",
+          "DesignLibrary[0x2400205fc]: bl     0x23ffce210",
+          "DesignLibrary[0x240020600]: fadd   d0, d8, d0",
+          "DesignLibrary[0x240020604]: ldp    x29, x30, [sp, #0x20]",
+          "DesignLibrary[0x240020608]: ldp    x20, x19, [sp, #0x10]",
+          "DesignLibrary[0x24002060c]: ldp    d9, d8, [sp], #0x30",
+          "DesignLibrary[0x240020610]: retab  "
+        ]
+      }
+    ]
+  }
+}

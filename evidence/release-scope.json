@@ -97,7 +97,9 @@
         "evidence/native-operation-inventory.json",
         "native/verify-sdf-descriptor.py",
         "tests/native-sdf-descriptor.test.mjs",
-        "tests/native_sdf_descriptor.rs"
+        "tests/native_sdf_descriptor.rs",
+        "native/verify-native-vector-dispatch.py",
+        "native/verify-render-state-ledger.py"
       ]
     },
     {
@@ -147,7 +149,9 @@
         "evidence/qualification/native-controls/glass-controls/witnesses.json",
         "tests/extensions/architecture.test.mjs",
         "scripts/check-extensions.mjs",
-        "docs/extensions/README.md"
+        "docs/extensions/README.md",
+        "evidence/native-render-state-ledger.json",
+        "native/verify-render-state-ledger.py"
       ]
     },
     {

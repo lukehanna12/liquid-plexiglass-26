@@ -1,0 +1,43 @@
+# Native render-state equivalence | research and qualification ledger
+
+The objective is complete native render-state equivalence across logical space, continuous time and interaction, for the pinned macOS 26.5.1 / 25F80 / Apple M2 / G14G target. Deliberately authored extensions, including Mosaic, are excluded. This is the research objective; the existing six release gates remain necessary and distinct. A passing release or a portable approximation is never proof of complete native equivalence.
+
+## Inventory and measurement
+
+The existing 19 QuartzCore SDF producer operations remain in native-operation-inventory.json. Its libraryLedger pointer extends that inventory to evidence/native-render-state-ledger.json. Baseline f214de60 records 116 operation nodes and 265 dependency edges, cross-references all 192 registered runtime/source entries (explicit exclusions for maintenance, diagnostics and authored extensions), all 404 recorded assumption annotations and all 86 retained Oracle capabilities and three open obligations. It is an initial comprehensive **family/sub-operation** baseline, not a claim that every unknown internal instruction has been discovered. Module/annotation links are conservative associations, not a claim of one-to-one semantic proof. Future discoveries must be added without removing or silently splitting baseline IDs. No global fidelity percentage is inferred from counts.
+
+Each node names a stable operation ID, family, evidence, dependencies, status, and remaining native limitation. Edges express causal prerequisites for unrestricted equivalence, not merely code imports; a downstream node may be tested with resolved inputs without closing the upstream producer. A proof of an explicit consumer is not a proof of the automatic producer. Temporal feedback cycles are represented as forward dependencies through a resolved input/state at the current tick, with producer/retarget requirements separate.
+
+- open: no sufficient executable native recovery in that scope
+- portable: explicit mathematical or host counterpart; native equivalence unresolved
+- instruction-derived: native arithmetic identified, with incomplete native domain or live joins
+- bounded-native: native evidence supports a named finite domain; remaining uncertainty stays open
+- native-proof: the stated operation scope has a retained structural or equivalent proof; only the scope is closed
+
+The immutable initial ID/status digest is verified by native/verify-render-state-ledger.py. New evidence must update the explicit event history; full closure requires proof scope and independently verified evidence, not raw test counts. The ledger separately reports bounded-evidence advances and eliminated baseline uncertainties. The only initial native-proof node is the target-locked Oracle LPH selector proof, not overall renderer equivalence. Newly found subclaims are tracked as scoped evidence and do not inflate closure percentages.
+
+Run:
+
+    python3 native/verify-operation-inventory.py
+    python3 native/verify-native-vector-dispatch.py
+    python3 native/verify-render-state-ledger.py --json
+
+The quality workflow runs all three plus the pre-existing source, parity, RI, package and performance checks. Crosswalk equality requires a deliberate review when registered source or Oracle evidence changes.
+
+## Dependency-driven recovery queue
+
+The verifier ranks unresolved operations by transitive unresolved dependents and prerequisites. A large dependent count is an upper bound on leverage, never a claim that all dependents close when a prerequisite does. The broad environment and arithmetic roots should be decomposed into experimentally tractable causal boundaries instead of treating them as one task.
+
+| Batch | Shared boundary | Required distinguishing evidence |
+|---|---|---|
+| Native animation state | time-clock, time-transaction, time-animation-selection, time-vector-transport, time-initialization, time-finish, time-retarget | Reuse the new typed scale witness; trace actual concrete vector additions and norm, then capture paired initial/retarget/early-finish cases at same causal boundaries with retained typed operands. Record actual frame time separately from debugger latency. |
+| Public-to-private material/geometry | env-public, geometry-public, sdf.transform-source, sdf.bounds-source, sdf.radius-source, material-filter-scalar | Batch public shape, size, tint, style, transform and environment controls with pre/post producer, binding and draw identity; reuse SDF and Oracle bodies; distinguish alternative private branches. |
+| Shared capture/feedback | source-capture, source-scale, feedback-footprint, feedback-reduction, feedback-notification | Join capture crop/scale/format and actual GPU reduction resource to callback and material descriptor; perturb content and geometry independently. |
+| Native finite arithmetic | numeric-gpu, numeric-derivatives, source-half, source-bgra-lod, optics-foreground | Recover and test G14G instructions using native bytes, direct nonvacuous configurations, operand witnesses and independent numerical execution. |
+| Scene and output | comp-topology, comp-source-over, comp-c-stage, display-working-space, display-edr, display-dither, display-present | Same-event actor/action/resource lineage, multiple distinct nonzero inputs, exact intermediate words, no screenshot fitting. |
+
+Use owned-process probes, static instruction analysis, retained Oracle evidence, independently implemented arithmetic and controlled held-out cases. Only use visual captures as secondary integration diagnostics. Keep unknown or contradicted claims open. Do not replace RI geometry with native raster caches or alter finite-precision boundaries to hide differences. CPU-only recovered state operators do not require inventing a GPU solver: their actual native operands must be carried to the independent GPU optical renderer, with cross-backend parity and exact source provenance maintained.
+
+## First pass
+
+The initial pass added the cross-library graph, the immutable denominator, the automatic dependency frontier and CI validation. It then used the existing backdrop spring instruction excerpt to trace five real scale sites through type erasure into the DesignLibrary concrete vector implementation. Fifty nonzero native Float32 scaling operations and eight complete early scalar recurrence iterations matched exactly. Both independently implemented feedback APIs now have a native-derived drift regression. The mixed vector's nonzero Double/sparse behavior, norm/early finish, general transaction timing and interruption remain open; the earlier 52 descriptor-word residuals are not waived. No rendering defaults, runtime shader bytes, or extension semantics were changed. The two bounded evidence advances are not counted as eliminated full baseline uncertainties.

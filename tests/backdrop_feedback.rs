@@ -64,3 +64,31 @@ fn joined_native_face_trajectories() {
     assert_eq!(count, 90);
     assert!(max <= 9e-8, "{max}");
 }
+
+#[test]
+fn joined_native_scalar_drift_words() {
+    use liquid_plexiglass_26::{
+        optics::bindings::native_regular_backdrop_feedback, public::Scheme,
+    };
+    let mut count = 0;
+    for line in
+        include_str!("../evidence/qualification/native-vector-dispatch/scalar-recurrence.tsv")
+            .lines()
+    {
+        let v: Vec<_> = line.split_whitespace().collect();
+        let actual = native_regular_backdrop_feedback(
+            1.,
+            v[0].parse().unwrap(),
+            Scheme::Light,
+            v[1].parse().unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            actual.luminance.to_bits(),
+            u32::from_str_radix(v[2], 16).unwrap(),
+            "{line}"
+        );
+        count += 1;
+    }
+    assert_eq!(count, 8);
+}
