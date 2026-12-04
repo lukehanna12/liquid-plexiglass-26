@@ -67,7 +67,9 @@ fn independent_descriptor_witness() {
     for line in text.lines() {
         let a = line.split_whitespace().collect::<Vec<_>>();
         let lanes = std::array::from_fn(|i| a[19 + i].parse::<f64>().unwrap());
+        let scale = a[23].parse::<f64>().unwrap();
         let q = NativeSdfDescriptorInput {
+            transform: Some([scale, 0., 0., scale]),
             layer_flags_high: a[0].parse().unwrap(),
             layer_flags_byte: a[1].parse().unwrap(),
             shape_flags_word: a[2].parse().unwrap(),
@@ -86,10 +88,10 @@ fn independent_descriptor_witness() {
         let r = native_sdf_prepare(q).unwrap();
         n += 1;
         match r {
-            NativeSdfPrepared::Alternate => assert_eq!(a[23], "alternate"),
-            NativeSdfPrepared::Culled(_) => assert_eq!(a[23], "culled"),
+            NativeSdfPrepared::Alternate => assert_eq!(a[24], "alternate"),
+            NativeSdfPrepared::Culled(_) => assert_eq!(a[24], "culled"),
             NativeSdfPrepared::Ready(r) => {
-                assert_eq!(a[23], "ready");
+                assert_eq!(a[24], "ready");
                 use NativeSdfDrawRoute::*;
                 let (name, i) = match r.route {
                     SplitShifted => ("split-shifted", 0),
@@ -99,25 +101,69 @@ fn independent_descriptor_witness() {
                     Direct => ("direct", 4),
                 };
                 routes[i] = true;
-                assert_eq!(name, a[24], "{line}");
-                assert_eq!(r.grid_size, a[25].parse::<u8>().unwrap());
+                assert_eq!(name, a[25], "{line}");
+                assert_eq!(r.grid_size, a[26].parse::<u8>().unwrap());
                 assert_eq!(
                     NativeSdfPrefix::decode(&r.prefix).unwrap().mode(),
-                    a[26].parse::<i32>().unwrap()
+                    a[27].parse::<i32>().unwrap()
                 );
                 for (v, e) in r
                     .half_extents
                     .into_iter()
                     .chain(r.un_inset_half_extents)
-                    .zip(&a[27..31])
+                    .zip(&a[28..32])
                 {
                     assert_eq!(v.to_bits(), u32::from_str_radix(e, 16).unwrap());
                 }
-                assert_eq!(r.material_extent, a[31].parse::<f64>().unwrap());
-                assert_eq!(r.threshold, a[32].parse::<f64>().unwrap());
+                assert_eq!(r.material_extent, a[32].parse::<f64>().unwrap());
+                assert_eq!(r.threshold, a[33].parse::<f64>().unwrap());
+                if let Some(grid) = r.grid {
+                    let n = usize::from(grid.count);
+                    assert_eq!(grid.count, r.grid_size);
+                    for j in 0..n {
+                        assert_eq!(grid.x[j], a[34 + j].parse::<f64>().unwrap());
+                        assert_eq!(grid.y[j], a[34 + 2 * n + j].parse::<f64>().unwrap());
+                        assert_eq!(
+                            grid.sdf_x[j],
+                            f32::from_bits(u32::from_str_radix(a[34 + n + j], 16).unwrap())
+                        );
+                        assert_eq!(
+                            grid.sdf_y[j],
+                            f32::from_bits(u32::from_str_radix(a[34 + 3 * n + j], 16).unwrap())
+                        );
+                    }
+                } else {
+                    assert_eq!(r.grid_size, 0);
+                }
             }
         }
     }
-    assert_eq!(n, 25000);
+    assert_eq!(n, 60000);
     assert!(routes.into_iter().all(|v| v));
+}
+
+#[test]
+fn retained_private_corner_payloads() {
+    let Ok(file) = std::env::var("LP_SDF_PRIVATE_CASES") else {
+        return;
+    };
+    let text = std::fs::read_to_string(file).unwrap();
+    let mut n = 0;
+    for line in text.lines() {
+        let a = line.split_whitespace().collect::<Vec<_>>();
+        let q = NativeSdfDescriptorInput {
+            descriptor_bounds: [0., 0., a[0].parse().unwrap(), a[1].parse().unwrap()],
+            indirect_radii: Some(std::array::from_fn(|i| a[i + 2].parse().unwrap())),
+            ..input()
+        };
+        let NativeSdfPrepared::Ready(r) = native_sdf_prepare(q).unwrap() else {
+            panic!("expected ready");
+        };
+        let expected = (0..48)
+            .map(|i| u8::from_str_radix(&a[6][2 * i..2 * i + 2], 16).unwrap())
+            .collect::<Vec<_>>();
+        assert_eq!(&r.prefix[..], &expected);
+        n += 1;
+    }
+    assert_eq!(n, 6);
 }

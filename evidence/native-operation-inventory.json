@@ -296,10 +296,51 @@
       "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
     },
     {
+      "id": "grid-helper-inputs",
+      "status": "instruction-derived",
+      "body": "emit-sdf",
+      "ranges": [
+        [
+          1648,
+          1948
+        ],
+        [
+          2088,
+          2332
+        ],
+        [
+          2412,
+          2544
+        ],
+        [
+          2692,
+          2752
+        ]
+      ],
+      "dependencies": [
+        "draw-topology",
+        "rectangle-expansion-union",
+        "transform"
+      ],
+      "checks": [
+        "native/verify-sdf-descriptor.py"
+      ],
+      "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
+    },
+    {
+      "id": "mesh-helper-execution",
+      "status": "open",
+      "dependencies": [
+        "grid-helper-inputs"
+      ],
+      "limitation": "External native mesh helper, index tables and vertex interpolation have not been reproduced."
+    },
+    {
       "id": "gpu-finite-execution",
       "status": "open",
       "dependencies": [
-        "prefix-assembly"
+        "prefix-assembly",
+        "mesh-helper-execution"
       ],
       "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open."
     }

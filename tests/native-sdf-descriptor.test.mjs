@@ -42,13 +42,33 @@ test("independent compiled descriptor dispatch witness",{skip:!process.env.LP_SD
  let count=0;const routes=new Set();
  for(const line of readFileSync(process.env.LP_SDF_DESCRIPTOR_CASES,"utf8").trim().split("\n")){
   const a=line.split(" "),v=a.slice(0,17).map(Number),lanes=a.slice(19,23).map(Number);
-  const r=nativeSdfPrepare({...q,layerFlagsHigh:v[0],layerFlagsByte:v[1],shapeFlagsWord:v[2],surfacePresent:v[3]===1,clipAccepted:v[4]===1,descriptorBounds:v.slice(5,9),layerBounds:v.slice(9,13),offset:v.slice(13,15),faceOutset:v[15],shiftedOutset:v[16],radiusBits:parseInt(a[17],16),cachedRadii:lanes,indirectRadii:a[18]==="1"?lanes:null});
-  assert.equal(r.status,a[23],line);count++;
+  const scale=Number(a[23]),r=nativeSdfPrepare({...q,transform:[scale,0,0,scale],layerFlagsHigh:v[0],layerFlagsByte:v[1],shapeFlagsWord:v[2],surfacePresent:v[3]===1,clipAccepted:v[4]===1,descriptorBounds:v.slice(5,9),layerBounds:v.slice(9,13),offset:v.slice(13,15),faceOutset:v[15],shiftedOutset:v[16],radiusBits:parseInt(a[17],16),cachedRadii:lanes,indirectRadii:a[18]==="1"?lanes:null});
+  assert.equal(r.status,a[24],line);count++;
   if(r.status!=="ready")continue;
   routes.add(r.route);
-  assert.equal(r.route,a[24],line);assert.equal(r.gridSize,Number(a[25]),line);assert.equal(decodeNativeSdfPrefix(r.prefix).mode,Number(a[26]),line);
-  assert.deepEqual([...r.halfExtents,...r.unInsetHalfExtents].map(word),a.slice(27,31),line);
-  assert.equal(r.materialExtent,Number(a[31]),line);assert.equal(r.threshold,Number(a[32]),line);
+  assert.equal(r.route,a[25],line);assert.equal(r.gridSize,Number(a[26]),line);assert.equal(decodeNativeSdfPrefix(r.prefix).mode,Number(a[27]),line);
+  assert.deepEqual([...r.halfExtents,...r.unInsetHalfExtents].map(word),a.slice(28,32),line);
+  assert.equal(r.materialExtent,Number(a[32]),line);assert.equal(r.threshold,Number(a[33]),line);
+  const n=r.gridSize;
+  if(!n)assert.equal(r.grid,null);
+  else {
+   const z=x=>x===0?0:x,ws=x=>x==="80000000"?"00000000":x;
+   assert.deepEqual(r.grid.x.map(z),a.slice(34,34+n).map(Number).map(z),line);
+   assert.deepEqual(r.grid.sdfX.map(word).map(ws),a.slice(34+n,34+2*n).map(ws),line);
+   assert.deepEqual(r.grid.y.map(z),a.slice(34+2*n,34+3*n).map(Number).map(z),line);
+   assert.deepEqual(r.grid.sdfY.map(word).map(ws),a.slice(34+3*n,34+4*n).map(ws),line);
+  }
  }
- assert.equal(count,25000);assert.equal(routes.size,5);
+ assert.equal(count,60000);assert.equal(routes.size,5);
+});
+
+test("retained private corner payloads through resolved descriptor", {skip:!process.env.LP_SDF_PRIVATE_CASES},()=>{
+ let count=0;
+ for(const line of readFileSync(process.env.LP_SDF_PRIVATE_CASES,"utf8").trim().split("\n")){
+  const a=line.split(" "),w=Number(a[0]),h=Number(a[1]),radii=a.slice(2,6).map(Number);
+  const r=nativeSdfPrepare({...q,descriptorBounds:[0,0,w,h],indirectRadii:radii,layerFlagsByte:0,shapeFlagsWord:1});
+  assert.equal(r.status,"ready");
+  assert.equal(Buffer.from(r.prefix).toString("hex"),a[6]);count++;
+ }
+ assert.equal(count,6);
 });
