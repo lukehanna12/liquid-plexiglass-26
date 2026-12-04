@@ -514,14 +514,18 @@
     {
       "id": "time-clock",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
-        "env-platform"
+        "env-platform",
+        "time-spring-resolved-clock"
       ],
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Native animation clock/timebase, presentation scheduling and transaction sampling."
+      "limitation": "Internal native spring tick and long-gap reset recovered; actual physical clock source, transaction scheduling and frame time remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-transaction",
@@ -558,9 +562,12 @@
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/qualification/native-spring-state/receipt.json"
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Exact bounded resolved response blend and stiffness cap constants; unrestricted solver selection and prior blend-state producer remain open."
+      "limitation": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-spring-recurrence",
@@ -568,15 +575,18 @@
       "status": "bounded-native",
       "dependencies": [
         "time-spring-parameters",
-        "numeric-cpu"
+        "numeric-cpu",
+        "time-spring-resolved-recurrence"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-vector-dispatch/receipt.json",
-        "evidence/qualification/native-spring-state/receipt.json"
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Five live scale sites and eight complete early iterations, plus 60 exact sampled internal norm operands over four full noninterrupted scalar trajectories; generic vector, early-finish and timing/retarget remain open.",
-      "qualification": "Independent Rust and JavaScript production scalar trajectory replay from native drift increments; finite early steps only."
+      "limitation": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-vector-transport",
@@ -588,23 +598,28 @@
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/qualification/native-vector-dispatch/receipt.json"
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Two repeated native dispatch joins identify DesignLibrary mixed vector; active scalar scaling exactly replays 50 nonzero words. Pair and sparse lanes inactive; general typed addition, sparse transport and norm remain open.",
-      "qualification": "Bounded typed scale and resolved noninterrupted recurrence; no default route change or full vector closure."
+      "limitation": "Native private scalar add/sub dispatch: 100 bit-exact joins, one same-representation opaque sparse cancellation; private nonzero pair lanes, semantic sparse keys and extra dictionary remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-initialization",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "time-transaction",
         "time-spring-parameters"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Initial displacement, velocity, acceleration and elapsed time producers."
+      "limitation": "Fresh explicit scalar and four-lane pair contexts reproduce zero position, velocity and acceleration; private context initialization and automatic parameter selection remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-finish",
@@ -617,10 +632,12 @@
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/qualification/native-spring-state/receipt.json"
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Native normal completion for concrete scalar backdrop is recovered; arbitrary mixed vector and nonzero sparse norms, optional early-finish policy and full animation context remain open.",
-      "qualification": "Exact target-native branch/operand joins, scope bounded by explicit retained controls."
+      "limitation": "Normal and sticky logical completion reproduce native direct scalar and pair traces; early finish context and arbitrary private payload norms remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-retarget",
@@ -631,14 +648,17 @@
         "time-vector-transport",
         "time-spring-recurrence",
         "time-transaction",
-        "time-response-blend-resolved"
+        "time-response-blend-resolved",
+        "time-spring-resolved-merge"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/qualification/native-spring-state/receipt.json"
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Observed FluidSpring merge stores time and previous-minus-new response offset; private vector initialization, merge/cancel decisions and interrupted complete output trajectories remain open.",
-      "qualification": "Exact target-native branch/operand joins, scope bounded by explicit retained controls."
+      "limitation": "198 exact resolved Float64 spring-to-spring merge operations, including off-frame and repeated interruption. Private material vector handoff, other vector domains and automatic transaction selection remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
     },
     {
       "id": "time-nonspring",
@@ -1615,9 +1635,63 @@
       ],
       "evidence": [
         "evidence/qualification/native-spring-state/receipt.json",
-        "native/verify-native-spring-state.py"
+        "native/verify-native-spring-state.py",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py"
       ],
-      "limitation": "Two live binary64 blend outputs and 40 stiffness observations; cap and clamp instruction-derived, no unrestricted coefficient or interruption-state selection."
+      "limitation": "Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+    },
+    {
+      "id": "time-spring-resolved-recurrence",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu",
+        "time-response-blend-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "limitation": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish.",
+      "qualification": "Retained exact native specialized and generic instruction ranges; direct native SwiftUI animate/velocity batch plus independent Python, Rust and JavaScript bit-exact replays."
+    },
+    {
+      "id": "time-spring-resolved-clock",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "limitation": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim.",
+      "qualification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays."
+    },
+    {
+      "id": "time-spring-resolved-merge",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-spring-resolved-recurrence",
+        "time-spring-resolved-clock",
+        "time-response-blend-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-spring-batch.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "limitation": "Native resolved Float64 scalar spring-to-spring merges including off-frame and repeated interruptions; no other vector merge, cancellation, non-spring or private producer equivalence.",
+      "qualification": "198 direct native shouldMerge operations with exact subsequent position/velocity and finish flags; sampled old position or old target on nil, pre-merge velocity/acceleration preserved, reset tick/start and response blend delta."
     }
   ],
   "closureEvents": [
@@ -1632,6 +1706,30 @@
       "check": "native/verify-native-spring-state.py",
       "proofScope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof.",
       "independentVerification": "Exact ARM instruction words for fmul/fcvt, max and inclusive conditional branches; four causal native controls; independent compiled ARM reference on 4102 resolved finite boundary inputs; Python, Rust and JavaScript replay."
+    },
+    {
+      "id": "time-spring-resolved-recurrence-25f80-batch",
+      "operation": "time-spring-resolved-recurrence",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+      "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+      "check": "native/verify-native-spring-batch.py",
+      "proofScope": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish.",
+      "independentVerification": "Retained exact native specialized and generic instruction ranges; direct native SwiftUI animate/velocity batch plus independent Python, Rust and JavaScript bit-exact replays."
+    },
+    {
+      "id": "time-spring-resolved-clock-25f80-batch",
+      "operation": "time-spring-resolved-clock",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+      "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+      "check": "native/verify-native-spring-batch.py",
+      "proofScope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim.",
+      "independentVerification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays."
     }
   ],
   "sourceCoverage": [
@@ -1748,7 +1846,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "0250816f85948644ca51ffc0c3999cb6e9f6c512",
+      "gitBlob": "851532f5979c6f7c9edce347efd32cfd5d193b3c",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -1762,6 +1860,9 @@
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
+        "time-spring-resolved-clock",
+        "time-spring-resolved-merge",
+        "time-spring-resolved-recurrence",
         "time-vector-transport"
       ],
       "exclusion": null
@@ -1843,7 +1944,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "9dd4b584c5554b1d40f211032554983f1727d4bc",
+      "gitBlob": "4505708db30feacc96353eea484b1c6e83f08b0d",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2240,7 +2341,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "dcfa857d5e78d280b8b887d9cae51c481d071ab6",
+      "gitBlob": "a5d206e0edc0427140d7c531ba870220b179817e",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2366,7 +2467,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "f256e0a7e085d2b0876dfd79ea381c8d137c040e",
+      "gitBlob": "2164efba6f3e5454a6eb19f5b9e9e2a8c640b24d",
       "classification": "host",
       "operations": [
         "env-public",
@@ -2748,7 +2849,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "b867db84a1ede6bd9d5a9eff209ea32fbaffa7b9",
+      "gitBlob": "137e13ef32dbfb16c690bc52be6cc57eb8890355",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2853,7 +2954,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "e60b60242357824414d4c289d7ebe0810d2dcafb",
+      "gitBlob": "0de681bdcb3086e06ea15c8c8001385186cefc9e",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2867,6 +2968,9 @@
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
+        "time-spring-resolved-clock",
+        "time-spring-resolved-merge",
+        "time-spring-resolved-recurrence",
         "time-vector-transport"
       ],
       "exclusion": null
@@ -3198,7 +3302,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "722368041af69fe9e06a2cf43135c0835c9b048c",
+      "gitBlob": "3985c9007ec74d8268ea80a10655a03812aef8e9",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4116,7 +4220,7 @@
       ]
     },
     {
-      "annotationSHA256": "8fd17a6ce7e6b26bcd76752397e6b5423869b69d35bbef6f62fd47988fe4d095",
+      "annotationSHA256": "37041de484c8be66cf7dcbf8b4bd4165117912f65fe1aee03cce3bd1d3052496",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -4858,7 +4962,7 @@
       ]
     },
     {
-      "annotationSHA256": "a463aa44a281671411de36e4a6e418689cbcd0cc518d174748516ed993e6d14b",
+      "annotationSHA256": "1207191506020eff60607c37263d6492b912db5c1e2c0b3dfed19a26f7629a9e",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5505,7 +5609,7 @@
       ]
     },
     {
-      "annotationSHA256": "a1316290e3025dfa31aa18088111c397a77e71e4aba2a5eff131cca2c680d951",
+      "annotationSHA256": "5a0185b2b67ca3c5b53cc532495ecd1e41196effc707ffff647cc251c6135464",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5559,7 +5663,7 @@
       ]
     },
     {
-      "annotationSHA256": "4f11f82225a45fa6299249443ebb6f4d7f90bb66aa4e11595a3197ce631f5218",
+      "annotationSHA256": "bf70b19d674757beaf352c80bb1be340293dd32ead0889fb8f2511e76fcf9082",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -5723,7 +5827,7 @@
       ]
     },
     {
-      "annotationSHA256": "ef7a74eaac7e263e13facd8b6efdfd9a6ad8fa5be31a7207a8e37197f28ab03f",
+      "annotationSHA256": "72e89c2058b866d27ef58e46f007f12d8f2efaf4e9bd1ff33f9234790ca6b918",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5785,7 +5889,7 @@
       ]
     },
     {
-      "annotationSHA256": "7faadbdde633151b02465b01274f5e98d5db2cae906ee12dbbc3095e930f5442",
+      "annotationSHA256": "01deaa57715baca0d7b67e438082b83f45497418599b89b263d641d4fee89c48",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -5943,7 +6047,7 @@
       ]
     },
     {
-      "annotationSHA256": "946099cf9f15b13c3889ddddbca8174f7dae44c5d86e73922442be8338d8ecbb",
+      "annotationSHA256": "025979941f58afe4221e90a2811a2b2ffde635e8429ba6e990a06e6f5d65f6a3",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6036,7 +6140,7 @@
       ]
     },
     {
-      "annotationSHA256": "9d6e7f4376c06d3c59cd9aeca9b8b3c3a4abe4552803169e41989103df8b2811",
+      "annotationSHA256": "8499e3d64c96b328d01851fcbc0952e0b1ca745f254ee1c376f90de1c3bdd3c6",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6119,7 +6223,7 @@
       ]
     },
     {
-      "annotationSHA256": "8bf8fa1e2a5b1d27e3ebe1626911d45c09082717de488bdbc7283b873048ade6",
+      "annotationSHA256": "2caaf068a8b3950cc03a693666759f42b5f756c51853d2e7e2e73f0e8c690b9a",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6194,7 +6298,7 @@
       ]
     },
     {
-      "annotationSHA256": "84bae93766f9135982fc3031aaf8b94c00947b4a18360a50527f55c3ec273c95",
+      "annotationSHA256": "a79b9fd7e30e864c8ad9c7b6f2f4b6c0665335cd66681adf99602c0c8728436d",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6203,7 +6307,7 @@
       ]
     },
     {
-      "annotationSHA256": "a11afcd7c89093282e957a29a336090002da4b68f62edab798a5f20411e43470",
+      "annotationSHA256": "24e99cbbb8017baa42ee8fdf5b4614c580a842663d1a73c2dfb716e05183d045",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6224,7 +6328,7 @@
       ]
     },
     {
-      "annotationSHA256": "de6490ba67a24fb9151eb0aeba438c4879d515050ded16b1d9849a5d9c988300",
+      "annotationSHA256": "de704eab422dd6a3a5363a8ed290f61508d60af892112b8a2a429dd303f0df09",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -8873,7 +8977,7 @@
       ]
     },
     {
-      "annotationSHA256": "f966074cbf4dbd06895e7565bdaa571a4bce5120c12ea1d8246f5f0dd44218ea",
+      "annotationSHA256": "45eae102a8aeea114110e9bdb74c4b13ca3aefde6adeba5f060bbc6e7b60c341",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9171,7 +9275,7 @@
       ]
     },
     {
-      "annotationSHA256": "253b89194ef8a07c255e3470e5173181c23eb639a7546bf1c8e4f3ed79f69cbf",
+      "annotationSHA256": "1e09b892977ac748e9a9f6e4473bd63bdc67ae86f04299285d7b7704dd5edfc0",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9442,7 +9546,7 @@
       ]
     },
     {
-      "annotationSHA256": "40bed36e04b712a78d88e045313fec40fc6c20a5e28f0215bdd21c88a3031ee0",
+      "annotationSHA256": "cf76f2d195c8df43bfa9879cd193bcf45d0faee586fba572bc14474a1486cfc8",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9457,11 +9561,14 @@
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
+        "time-spring-resolved-clock",
+        "time-spring-resolved-merge",
+        "time-spring-resolved-recurrence",
         "time-vector-transport"
       ]
     },
     {
-      "annotationSHA256": "caa4fb0ebfaa5e7a63aaf089cfe324099500162727a3e89336639ee43d7ea19d",
+      "annotationSHA256": "45fe837553d2526c5152d46bda1d0f5c921a46de4e0d4bd2738a393e6dff13fb",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9476,6 +9583,9 @@
         "time-retarget",
         "time-spring-parameters",
         "time-spring-recurrence",
+        "time-spring-resolved-clock",
+        "time-spring-resolved-merge",
+        "time-spring-resolved-recurrence",
         "time-vector-transport"
       ]
     },
@@ -9669,7 +9779,7 @@
       ]
     },
     {
-      "annotationSHA256": "247e1186475815b795c408ed104220f4020021afb0f14315216bae028693439f",
+      "annotationSHA256": "60cccac649f8742c939e59f0ce04dc83ece28a050f9711b944b633a87407dbbc",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -9690,7 +9800,7 @@
       ]
     },
     {
-      "annotationSHA256": "1280d8527ab3a822ef43b8a6a0c16c0fd3f3158943b7016f50aca889967c1fb6",
+      "annotationSHA256": "de74d44473b1b57b1eea8ca5bd0443cfd370af0fc36bb0d6d8cc5b063e8df26d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -9753,7 +9863,7 @@
       ]
     },
     {
-      "annotationSHA256": "4bb33ccbd7a7ce5152eb57dea2839c36f1425deef16c128cd081a4721e738998",
+      "annotationSHA256": "c27380de66f7e73ea59e7d2e3c47134d4b6094c7232276a2a19aeebe6637984d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -9795,7 +9905,7 @@
       ]
     },
     {
-      "annotationSHA256": "ebe774e69e751526fa0ecf2f8ba9db7d6423084939cc29c5202908e4c7f4d19d",
+      "annotationSHA256": "69829a08d37764efa75a1724dd7d37ac2d6b5aea4eb0f41c747e44e80f61ac77",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -9837,7 +9947,7 @@
       ]
     },
     {
-      "annotationSHA256": "b852d64be4a5837b12f14bb76358c6d84e8326570267f6ec42d281349c0439c0",
+      "annotationSHA256": "5b894406fa7340e14858b7f1a0ab180297f979ecb48f985c3c516971303bd985",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -9879,7 +9989,7 @@
       ]
     },
     {
-      "annotationSHA256": "b636c0c55da999eef7874b9a32169e6c72f21f16e20405eadc3e5079737e4e1a",
+      "annotationSHA256": "2f16d53891311c76321a4f9205548c649dcd5544549d650fdb205e7f5e73fb9b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -9921,7 +10031,7 @@
       ]
     },
     {
-      "annotationSHA256": "ea121fa33ecff791a4b924b73bf0435a163345d4d4e60c84ce87d3cb37d609fe",
+      "annotationSHA256": "82eecb52b5fa31dad9b924127af939181373d9fee3a113541b788983434b4fd5",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -10888,6 +10998,39 @@
       "sha256": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
       "check": "native/verify-native-spring-state.py",
       "remaining": "Two live binary64 blend outputs and 40 stiffness observations; cap and clamp instruction-derived, no unrestricted coefficient or interruption-state selection."
+    },
+    {
+      "id": "time-spring-resolved-merge-25f80-batch",
+      "operation": "time-spring-resolved-merge",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+      "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+      "check": "native/verify-native-spring-batch.py",
+      "remaining": "Native resolved Float64 scalar spring-to-spring merges including off-frame and repeated interruptions; no other vector merge, cancellation, non-spring or private producer equivalence."
+    },
+    {
+      "id": "time-clock-25f80-batch",
+      "operation": "time-clock",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+      "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+      "check": "native/verify-native-spring-batch.py",
+      "remaining": "Internal native spring tick and long-gap reset recovered; actual physical clock source, transaction scheduling and frame time remain open."
+    },
+    {
+      "id": "time-initialization-25f80-batch",
+      "operation": "time-initialization",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json",
+      "sha256": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+      "check": "native/verify-native-spring-batch.py",
+      "remaining": "Fresh explicit scalar and four-lane pair contexts reproduce zero position, velocity and acceleration; private context initialization and automatic parameter selection remain open."
     }
   ],
   "inventoryAdmissions": [
@@ -10902,6 +11045,24 @@
       "status": "open",
       "reason": "Newly identified proper sub-operation of existing time-finish or spring-parameters scope; baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-spring-state/receipt.json"
+    },
+    {
+      "operation": "time-spring-resolved-recurrence",
+      "status": "open",
+      "reason": "New proper sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json"
+    },
+    {
+      "operation": "time-spring-resolved-clock",
+      "status": "open",
+      "reason": "New proper sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json"
+    },
+    {
+      "operation": "time-spring-resolved-merge",
+      "status": "open",
+      "reason": "New proper sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-spring-batch/receipt.json"
     }
   ]
 }

@@ -325,3 +325,7 @@ AppKit defaults, and a separately identified newer documented
 interaction option. The public descriptor contract remains bounded to
 the target SDK and host responsibilities; the remaining private native
 behavior and compositor gaps are not eliminated by API coverage.
+
+### Resolved native spring state
+
+JavaScript exports resolvedSpringZero, resolvedSpringAdvance and resolvedSpringRetarget from the root and optics bindings entrypoints. Rust exposes resolved_spring_zero, resolved_spring_advance and resolved_spring_retarget through optics::bindings, with the corresponding ResolvedSpringKind, ResolvedSpringParameters and ResolvedSpringState types. State contains position, velocity, acceleration, internal time, start, blend delta, normal finished and sticky logical-completion flags. The scalar32 and scalar64 kinds have one lane; pair64 has four lanes. The caller provides target displacement and animation time. Float64 scalar is the only qualified retarget domain; other merge kinds are rejected. Fresh zero state and fixed-step advancement are independent of raster resolution. No automatic transaction or private vector production is promised.

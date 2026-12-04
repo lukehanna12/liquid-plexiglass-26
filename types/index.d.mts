@@ -210,6 +210,13 @@ export interface BackdropSpringState {readonly position:number;readonly velocity
 export function nativeBackdropLuma(input:BackdropLumaInput):number;
 export function nativeBackdropScheme(context:Scheme,current:Scheme,luminance:number):Scheme;
 export function nativeBackdropSpring(state:BackdropSpringState,target:number,elapsed:number):BackdropSpringState;
+export type ResolvedSpringKind="scalar32"|"scalar64"|"pair64";
+export interface ResolvedSpringParameters {readonly response:number;readonly dampingFraction:number;readonly blendDuration:number;}
+export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly position:readonly number[];readonly velocity:readonly number[];readonly acceleration:readonly number[];readonly time:number;readonly start:number;readonly blendDelta:number;readonly logicalComplete:boolean;readonly finished:boolean;}
+export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
+export function resolvedSpringAdvance(state:ResolvedSpringState,params:ResolvedSpringParameters,target:readonly number[],elapsed:number):ResolvedSpringState;
+export function resolvedSpringRetarget(state:ResolvedSpringState,previousParams:ResolvedSpringParameters,previousTarget:readonly number[],nextParams:ResolvedSpringParameters,elapsed:number):ResolvedSpringState;
+
 export function nativeBackdropFace(luminance:number,materialScheme:Scheme):Readonly<{white:number;black:number;saturation:number;fill:Vec4}>;
 export function nativeRegularBackdropFeedback(initial:number,notification:number,scheme:Scheme,elapsed:number):Readonly<{luminance:number;target:number;settled:boolean;face:ReturnType<typeof nativeBackdropFace>}>;
 export function nativeLumaNotification(value:number):number;

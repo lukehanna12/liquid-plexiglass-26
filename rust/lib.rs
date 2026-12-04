@@ -1008,6 +1008,10 @@ pub mod optics {
         pub use crate::backdrop_feedback::BackdropLumaInput;
         pub use crate::backdrop_feedback::BackdropSpringState;
         pub use crate::backdrop_feedback::RegularBackdropFeedback;
+        pub use crate::backdrop_feedback::{
+            resolved_spring_advance, resolved_spring_retarget, resolved_spring_zero,
+            ResolvedSpringKind, ResolvedSpringParameters, ResolvedSpringState,
+        };
         pub use crate::native_filter::decode;
         pub use crate::native_filter::resolve;
         pub use crate::native_filter::resolve_container_batch;

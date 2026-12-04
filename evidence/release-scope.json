@@ -100,7 +100,10 @@
         "tests/native_sdf_descriptor.rs",
         "native/verify-native-vector-dispatch.py",
         "native/verify-render-state-ledger.py",
-        "native/verify-native-spring-state.py"
+        "native/verify-native-spring-state.py",
+        "native/verify-native-spring-batch.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
       ]
     },
     {

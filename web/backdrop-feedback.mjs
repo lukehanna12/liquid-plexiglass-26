@@ -23,6 +23,66 @@ export function resolvedScalarSpringFinished(delta,position,velocity,acceleratio
  const tolerance=norm(f(delta)*f(.01));
  return tolerance<=0||norm(f(delta-position))<=tolerance;
 }
+// A resolved native FluidSpring context, independent of rendering resolution.
+// The caller supplies the native vector domain, elapsed clock, and old/new targets.
+// No automatic transaction or private material vector producer is inferred.
+const vectorWidth=kind=>kind==="pair64"?4:kind==="scalar32"||kind==="scalar64"?1:0;
+const springRound=kind=>kind==="scalar32"?f:x=>x;
+const finiteVector=(xs,n)=>Array.isArray(xs)&&xs.length===n&&Array.from(xs).every(Number.isFinite);
+const freezeSpring=s=>Object.freeze({...s,position:Object.freeze(s.position),velocity:Object.freeze(s.velocity),acceleration:Object.freeze(s.acceleration)});
+export function resolvedSpringZero(kind){
+ const n=vectorWidth(kind);if(!n)throw RangeError("Unsupported resolved spring vector");
+ return freezeSpring({kind,position:Array(n).fill(0),velocity:Array(n).fill(0),acceleration:Array(n).fill(0),time:0,start:0,blendDelta:0,logicalComplete:false,finished:false});
+}
+function springNorm(kind,x){
+ const q=springRound(kind);
+ return kind==="pair64"?(x[0]*x[0]+x[1]*x[1])+(x[2]*x[2]+x[3]*x[3]):q(x[0]*x[0]);
+}
+function springInputs(s,params,target,elapsed){
+ const n=vectorWidth(s?.kind),q=springRound(s?.kind);
+ if(!n||!params||![params.response,params.dampingFraction,params.blendDuration,s.time,s.start,s.blendDelta,elapsed].every(Number.isFinite)||
+    params.response<0||params.dampingFraction<0||params.blendDuration<0||elapsed<0||elapsed>1e6||s.start<0||s.start>elapsed||
+    s.time<0||s.time>1e6+dt||elapsed<s.time-dt-1e-9||typeof s.logicalComplete!=="boolean"||typeof s.finished!=="boolean"||
+    ![s.position,s.velocity,s.acceleration,target].every(xs=>finiteVector(xs,n)&&xs.every(x=>Number.isFinite(q(x))&&q(x)===x&&Math.abs(x)<=1e100)))throw RangeError("Invalid resolved spring state");
+ return n;
+}
+// One clock step per native tick, with explicit narrowing for the Float32 lane.
+function integrateSpring(kind,position,velocity,acceleration,time,target,elapsed,k,c){
+ const q=springRound(kind),h=q(dt),hh=q(halfDt),K=q(k),C=q(c);
+ if(elapsed-time>1)time=elapsed-1/60;
+ while(time<elapsed){
+  for(let i=0;i<target.length;i++){
+   const mid=q(velocity[i]+q(acceleration[i]*hh));
+   position[i]=q(position[i]+q(mid*h));
+   acceleration[i]=q(q(mid*C)+q(q(target[i]-position[i])*K));
+   velocity[i]=q(mid+q(acceleration[i]*hh));
+  }
+  time+=dt;
+ }
+ if(![position,velocity,acceleration].every(xs=>xs.every(Number.isFinite)))throw RangeError("Resolved native spring overflow");
+ return time;
+}
+export function resolvedSpringAdvance(state,params,target,elapsed){
+ springInputs(state,params,target,elapsed);
+ const {kind,start,blendDelta}=state,q=springRound(kind);
+ const {response,stiffness:k,damping:c}=resolvedSpringCoefficients(params.response,params.dampingFraction,params.blendDuration,blendDelta,start,elapsed);
+ const position=state.position.slice(),velocity=state.velocity.slice(),acceleration=state.acceleration.slice();
+ const time=integrateSpring(kind,position,velocity,acceleration,state.time,target,elapsed,k,c);
+ const residual=target.map((x,i)=>q(x-position[i])),tolerance=target.map(x=>q(x*q(.01)));
+ const vn=springNorm(kind,velocity),an=springNorm(kind,acceleration),rn=springNorm(kind,residual),tn=springNorm(kind,tolerance);
+ if(![vn,an,rn,tn].every(Number.isFinite))throw RangeError("Resolved native spring norm overflow");
+ const finished=Math.max(vn,an)<=.0036&&(tn<=0||rn<=tn);
+ return freezeSpring({kind,position,velocity,acceleration,time,start,blendDelta,logicalComplete:state.logicalComplete||elapsed-start>=response,finished});
+}
+export function resolvedSpringRetarget(state,previousParams,previousTarget,nextParams,elapsed){
+ if(state?.kind!=="scalar64"||!nextParams)throw RangeError("Only resolved Float64 scalar native merges are qualified");
+ const sampled=resolvedSpringAdvance(state,previousParams,previousTarget,elapsed);
+ // The native merge takes the previous animation's sampled position (or
+ // its target on nil), but retains pre-merge velocity and acceleration.
+ const next={...state,position:(sampled.finished?previousTarget:sampled.position).slice(),velocity:state.velocity.slice(),acceleration:state.acceleration.slice(),time:elapsed,start:elapsed,blendDelta:previousParams.response-nextParams.response,logicalComplete:sampled.logicalComplete,finished:false};
+ springInputs(next,nextParams,previousTarget,elapsed);
+ return freezeSpring(next);
+}
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const unit=x=>valid(x)&&x>=0&&x<=1;
 const word=x=>valid(x)&&x>=0&&Number.isFinite(f(x));
@@ -84,15 +144,9 @@ export function nativeBackdropSpring(state,target,elapsed){
  if(!state||![state.position,state.velocity,state.acceleration,state.time,target,elapsed].every(valid)||state.time<0||elapsed<0||Math.abs(state.position)>1e6||Math.abs(target)>1e6||Math.abs(state.velocity)>1e8||Math.abs(state.acceleration)>1e10||elapsed>1e6||state.time>1e6+dt)throw RangeError("Invalid default backdrop spring operands");
  let {position,velocity,acceleration,time}=state;
  if(elapsed<time-dt-1e-9)throw RangeError("Nonmonotone backdrop spring clock");
- if(elapsed-time>1)time=elapsed-1/60;
- while(time<elapsed){
-  const mid=velocity+acceleration*halfDt;
-  position+=mid*dt;
-  acceleration=mid*damping+(target-position)*stiffness;
-  velocity=mid+acceleration*halfDt;
-  time+=dt;
- }
- return Object.freeze({position,velocity,acceleration,time});
+ const p=[position],v=[velocity],a=[acceleration];
+ time=integrateSpring("scalar64",p,v,a,time,[target],elapsed,stiffness,damping);
+ return Object.freeze({position:p[0],velocity:v[0],acceleration:a[0],time});
 }
 // Bounded continuous extension of the previously qualified settled branch
 // equations. The light 1 -> .5625 trace validates the moving face; this is
@@ -117,14 +171,9 @@ export function nativeRegularBackdropFeedback(initial,notification,scheme,elapse
  const target=Math.round(notification*32)/32,threshold=scheme==="light"?7/32:29/32;
  if((initial>=threshold)!==(target>=threshold))throw RangeError("Unqualified material branch transition");
  const branch=initial>=threshold?"light":"dark",delta=f(target-initial);
- let p=0,v=0,a=0,time=0;
- const k=f(stiffness),c=f(damping),h=f(dt),hh=f(halfDt);
- while(time<elapsed){
-  const mid=f(v+f(a*hh));
-  p=f(p+f(mid*h));
-  a=f(f(mid*c)+f(f(delta-p)*k));
-  v=f(mid+f(a*hh));time+=dt;
- }
+ const position=[0],velocity=[0],acceleration=[0];
+ integrateSpring("scalar32",position,velocity,acceleration,0,[delta],elapsed,stiffness,damping);
+ const [p]=position,[v]=velocity,[a]=acceleration;
  // Native explicit norm branch: Float32 squared velocity/acceleration <= .0036
  // and residual squared <= the rounded Float32 norm of 1% of the delta.
  // The additional vector-dependent shouldFinishEarly path is not reproduced.

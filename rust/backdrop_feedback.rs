@@ -143,6 +143,216 @@ fn resolved_scalar_spring_finished(
     tolerance <= 0. || norm(delta - position) <= tolerance
 }
 
+/// Supported resolved native vector domains. These are not private
+/// DesignLibrary material payloads or an automatic animation producer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedSpringKind {
+    Scalar32,
+    Scalar64,
+    Pair64,
+}
+impl ResolvedSpringKind {
+    fn width(self) -> usize {
+        if self == Self::Pair64 {
+            4
+        } else {
+            1
+        }
+    }
+    fn round(self, x: f64) -> f64 {
+        if self == Self::Scalar32 {
+            f64::from(x as f32)
+        } else {
+            x
+        }
+    }
+    fn norm<const N: usize>(self, x: [f64; N]) -> f64 {
+        if self == Self::Pair64 {
+            (x[0] * x[0] + x[1] * x[1]) + (x[2] * x[2] + x[3] * x[3])
+        } else {
+            self.round(x[0] * x[0])
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedSpringParameters {
+    pub response: f64,
+    pub damping_fraction: f64,
+    pub blend_duration: f64,
+}
+/// Native integrated state. time can overshoot a sampled clock by one tick.
+/// finished is the normal nil-result gate; logical_complete is a sticky
+/// separate transaction flag. Early-finish context delegation is excluded.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedSpringState<const N: usize> {
+    pub kind: ResolvedSpringKind,
+    pub position: [f64; N],
+    pub velocity: [f64; N],
+    pub acceleration: [f64; N],
+    pub time: f64,
+    pub start: f64,
+    pub blend_delta: f64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_spring_zero<const N: usize>(
+    kind: ResolvedSpringKind,
+) -> Result<ResolvedSpringState<N>> {
+    if N != kind.width() {
+        return Err(Error("unsupported resolved spring vector"));
+    }
+    Ok(ResolvedSpringState {
+        kind,
+        position: [0.; N],
+        velocity: [0.; N],
+        acceleration: [0.; N],
+        time: 0.,
+        start: 0.,
+        blend_delta: 0.,
+        logical_complete: false,
+        finished: false,
+    })
+}
+fn spring_inputs<const N: usize>(
+    s: &ResolvedSpringState<N>,
+    params: ResolvedSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<()> {
+    if N != s.kind.width()
+        || ![
+            params.response,
+            params.damping_fraction,
+            params.blend_duration,
+            s.time,
+            s.start,
+            s.blend_delta,
+            elapsed,
+        ]
+        .into_iter()
+        .all(f64::is_finite)
+        || params.response < 0.
+        || params.damping_fraction < 0.
+        || params.blend_duration < 0.
+        || !(0. ..=1e6).contains(&elapsed)
+        || !(0. ..=elapsed).contains(&s.start)
+        || !(0. ..=1e6 + 1. / 300.).contains(&s.time)
+        || elapsed < s.time - 1. / 300. - 1e-9
+        || ![s.position, s.velocity, s.acceleration, target]
+            .into_iter()
+            .flatten()
+            .all(|x| x.is_finite() && x.abs() <= 1e100 && s.kind.round(x) == x)
+    {
+        return Err(Error("invalid resolved spring state"));
+    }
+    Ok(())
+}
+fn integrate_spring<const N: usize>(
+    kind: ResolvedSpringKind,
+    position: &mut [f64; N],
+    velocity: &mut [f64; N],
+    acceleration: &mut [f64; N],
+    mut time: f64,
+    target: [f64; N],
+    elapsed: f64,
+    k: f64,
+    c: f64,
+) -> Result<f64> {
+    const DT: f64 = 1. / 300.;
+    let q = |x| kind.round(x);
+    let (h, hh, k, c) = (q(DT), q(1. / 600.), q(k), q(c));
+    if elapsed - time > 1. {
+        time = elapsed - 1. / 60.;
+    }
+    while time < elapsed {
+        for i in 0..N {
+            let mid = q(velocity[i] + q(acceleration[i] * hh));
+            position[i] = q(position[i] + q(mid * h));
+            acceleration[i] = q(q(mid * c) + q(q(target[i] - position[i]) * k));
+            velocity[i] = q(mid + q(acceleration[i] * hh));
+        }
+        time += DT;
+    }
+    if !position
+        .iter()
+        .chain(velocity.iter())
+        .chain(acceleration.iter())
+        .all(|x| x.is_finite())
+    {
+        return Err(Error("resolved native spring overflow"));
+    }
+    Ok(time)
+}
+pub fn resolved_spring_advance<const N: usize>(
+    mut state: ResolvedSpringState<N>,
+    params: ResolvedSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedSpringState<N>> {
+    spring_inputs(&state, params, target, elapsed)?;
+    let (response, k, c) = resolved_spring_coefficients(
+        params.response,
+        params.damping_fraction,
+        params.blend_duration,
+        state.blend_delta,
+        state.start,
+        elapsed,
+    )?;
+    let kind = state.kind;
+    state.time = integrate_spring(
+        kind,
+        &mut state.position,
+        &mut state.velocity,
+        &mut state.acceleration,
+        state.time,
+        target,
+        elapsed,
+        k,
+        c,
+    )?;
+    let residual = std::array::from_fn::<_, N, _>(|i| kind.round(target[i] - state.position[i]));
+    let tolerance = target.map(|x| kind.round(x * kind.round(0.01)));
+    let (vn, an, rn, tn) = (
+        kind.norm(state.velocity),
+        kind.norm(state.acceleration),
+        kind.norm(residual),
+        kind.norm(tolerance),
+    );
+    if ![vn, an, rn, tn].into_iter().all(f64::is_finite) {
+        return Err(Error("resolved native spring norm overflow"));
+    }
+    state.finished = vn.max(an) <= 0.0036 && (tn <= 0. || rn <= tn);
+    state.logical_complete |= elapsed - state.start >= response;
+    Ok(state)
+}
+pub fn resolved_spring_retarget<const N: usize>(
+    mut state: ResolvedSpringState<N>,
+    previous_params: ResolvedSpringParameters,
+    previous_target: [f64; N],
+    next_params: ResolvedSpringParameters,
+    elapsed: f64,
+) -> Result<ResolvedSpringState<N>> {
+    if state.kind != ResolvedSpringKind::Scalar64 {
+        return Err(Error(
+            "only resolved Float64 scalar native merges are qualified",
+        ));
+    }
+    let sampled = resolved_spring_advance(state, previous_params, previous_target, elapsed)?;
+    state.position = if sampled.finished {
+        previous_target
+    } else {
+        sampled.position
+    };
+    // Native merges preserve the pre-merge velocity and acceleration.
+    state.time = elapsed;
+    state.start = elapsed;
+    state.blend_delta = previous_params.response - next_params.response;
+    state.logical_complete = sampled.logical_complete;
+    state.finished = false;
+    spring_inputs(&state, next_params, previous_target, elapsed)?;
+    Ok(state)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BackdropSpringState {
     pub position: f64,
@@ -158,7 +368,6 @@ pub fn native_backdrop_spring(
     elapsed: f64,
 ) -> Result<BackdropSpringState> {
     const DT: f64 = 1. / 300.;
-    const HALF_DT: f64 = 1. / 600.;
     let (_, k, damping) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
     if ![
         state.position,
@@ -182,16 +391,21 @@ pub fn native_backdrop_spring(
     {
         return Err(Error("invalid default backdrop spring operands"));
     }
-    if elapsed - state.time > 1. {
-        state.time = elapsed - 1. / 60.;
-    }
-    while state.time < elapsed {
-        let mid = state.velocity + state.acceleration * HALF_DT;
-        state.position += mid * DT;
-        state.acceleration = mid * damping + (target - state.position) * k;
-        state.velocity = mid + state.acceleration * HALF_DT;
-        state.time += DT;
-    }
+    let (mut p, mut v, mut a) = ([state.position], [state.velocity], [state.acceleration]);
+    state.time = integrate_spring(
+        ResolvedSpringKind::Scalar64,
+        &mut p,
+        &mut v,
+        &mut a,
+        state.time,
+        [target],
+        elapsed,
+        k,
+        damping,
+    )?;
+    state.position = p[0];
+    state.velocity = v[0];
+    state.acceleration = a[0];
     Ok(state)
 }
 /// Continuous branch equation, bounded by the observed light trajectory and
@@ -258,18 +472,23 @@ pub fn native_regular_backdrop_feedback(
     };
     let delta = target - initial;
     let (_, k, c) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
-    let (k, c) = (k as f32, c as f32);
-    let dt = 1. / 300.;
-    let h = dt as f32;
-    let hh = (1. / 600.) as f32;
-    let (mut p, mut v, mut a, mut time) = (0_f32, 0_f32, 0_f32, 0_f64);
-    while time < elapsed {
-        let mid = v + a * hh;
-        p += mid * h;
-        a = mid * c + (delta - p) * k;
-        v = mid + a * hh;
-        time += dt;
-    }
+    let (mut position, mut velocity, mut acceleration) = ([0.], [0.], [0.]);
+    integrate_spring(
+        ResolvedSpringKind::Scalar32,
+        &mut position,
+        &mut velocity,
+        &mut acceleration,
+        0.,
+        [f64::from(delta)],
+        elapsed,
+        k,
+        c,
+    )?;
+    let (p, v, a) = (
+        position[0] as f32,
+        velocity[0] as f32,
+        acceleration[0] as f32,
+    );
     let settled = resolved_scalar_spring_finished(delta, p, v, a);
     let luminance = if settled { target } else { initial + p };
     Ok(RegularBackdropFeedback {
