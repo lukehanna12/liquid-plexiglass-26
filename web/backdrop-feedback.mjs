@@ -37,6 +37,71 @@ export function resolvedScalarSpringFinished(delta,position,velocity,acceleratio
 const vectorWidth=kind=>kind==="pair64"?4:kind==="scalar32"||kind==="scalar64"?1:0;
 const springRound=kind=>kind==="scalar32"?f:x=>x;
 const finiteVector=(xs,n)=>Array.isArray(xs)&&xs.length===n&&Array.from(xs).every(Number.isFinite);
+// Native delay/speed/logical wrapper clock. The caller supplies the
+// explicit wrapper stack in construction order (inner to outer).
+// Logical completion is resolved AFTER child execution; the outermost
+// explicit logical wrapper overrides any inner or child completion.
+export function resolvedAnimationClock(wrappers,elapsed,logicalComplete=false){
+ if(!Array.isArray(wrappers)||wrappers.length<1||wrappers.length>64||!Number.isFinite(elapsed)||typeof logicalComplete!=="boolean")throw RangeError("Invalid animation wrapper clock");
+ let time=elapsed,logicalOverride=null;
+ for(let i=wrappers.length-1;i>=0;i--){
+  const w=wrappers[i];
+  if(!w||!Number.isFinite(w.value))throw RangeError("Invalid animation wrapper");
+  if(w.kind==="delay")time=Math.max(0,time-w.value);
+  else if(w.kind==="speed")time*=w.value;
+  else if(w.kind==="logical"){if(logicalOverride===null)logicalOverride=logicalComplete||time>=w.value;}
+  else throw RangeError("Unsupported animation wrapper");
+  if(!Number.isFinite(time))throw RangeError("Animation clock overflow");
+ }
+ return Object.freeze({time,logicalComplete,logicalOverride,delegatesVelocity:false,delegatesMerge:false});
+}
+export function resolvedAnimationClockComplete(clock,childLogicalComplete){
+ if(!clock||typeof childLogicalComplete!=="boolean"||(clock.logicalOverride!==null&&typeof clock.logicalOverride!=="boolean"))throw RangeError("Invalid child logical completion");
+ return clock.logicalOverride??childLogicalComplete;
+}
+// Native repetition advances by observed child nil, not by modulo of a
+// nominal duration. The caller resets its child context when requested.
+export function resolvedRepeatZero(){
+ return Object.freeze({start:0,lastTime:0,cycle:0,logicalComplete:false,finished:false});
+}
+function validateRepeat(state,elapsed){
+ if(!state||![state.start,state.lastTime,elapsed].every(Number.isFinite)||state.start<0||state.lastTime<state.start||elapsed<state.lastTime||elapsed>1e6||!Number.isSafeInteger(state.cycle)||state.cycle<0||typeof state.logicalComplete!=="boolean"||state.finished!==false)throw RangeError("Invalid or completed repeat state");
+}
+export function resolvedRepeatClock(state,elapsed){
+ validateRepeat(state,elapsed);
+ return Object.freeze({time:elapsed-state.start,logicalComplete:state.logicalComplete,logicalOverride:null,delegatesVelocity:false,delegatesMerge:false});
+}
+export function resolvedRepeatAdvance(kind,state,count,autoreverses,target,elapsed,childPosition,childLogicalComplete){
+ validateRepeat(state,elapsed);
+ const n=vectorWidth(kind),q=springRound(kind);
+ if(!n||!(count===null||(Number.isSafeInteger(count)&&count>=0))||typeof autoreverses!=="boolean"||typeof childLogicalComplete!=="boolean"||!finiteVector(target,n)||!target.every(x=>q(x)===x)||!(childPosition===null||(finiteVector(childPosition,n)&&childPosition.every(x=>q(x)===x))))throw RangeError("Invalid repeat sample");
+ const reversed=autoreverses&&state.cycle%2===1;
+ let cycle=state.cycle,start=state.start,finished=false,resetChild=false,position;
+ if(childPosition===null){
+  if(cycle===Number.MAX_SAFE_INTEGER)throw RangeError("Repeat cycle overflow");
+  cycle++;start=elapsed;finished=count!==null&&cycle>=Math.max(1,count);resetChild=!finished;
+  position=finished?null:reversed?Array(n).fill(0):target.slice();
+ }else position=reversed?target.map((x,i)=>q(x-childPosition[i])):childPosition.slice();
+ if(position!==null&&!position.every(Number.isFinite))throw RangeError("Repeat position overflow");
+ return Object.freeze({state:Object.freeze({start,lastTime:elapsed,cycle,logicalComplete:childLogicalComplete,finished}),position:position===null?null:Object.freeze(position),resetChild,velocity:null});
+}
+// Transaction path is supplied in traversal order. A value-driven implicit
+// assignment respects disablesAnimations; explicit assignments do not.
+export function resolvedAnimationTransaction(state,operation){
+ if(!state||typeof state.disablesAnimations!=="boolean"||!(state.animation===null||typeof state.animation==="string")||!operation)throw RangeError("Invalid animation transaction");
+ let {animation,disablesAnimations}=state;
+ if(operation.kind==="implicit"){
+  if(typeof operation.changed!=="boolean"||!(operation.animation===null||typeof operation.animation==="string"))throw RangeError("Invalid implicit animation assignment");
+  if(operation.changed&&!disablesAnimations)animation=operation.animation;
+ }else if(operation.kind==="explicit"){
+  if(!(operation.animation===null||typeof operation.animation==="string"))throw RangeError("Invalid explicit animation assignment");
+  animation=operation.animation;
+ }else if(operation.kind==="disable"){
+  if(typeof operation.value!=="boolean")throw RangeError("Invalid disable flag");
+  disablesAnimations=operation.value;
+ }else throw RangeError("Unsupported transaction operation");
+ return Object.freeze({animation,disablesAnimations});
+}
 // Resolved native cubic UnitCurve. The retained public probe qualifies
 // the numerical root reconstruction, not the inaccessible helper body.
 // Native output is rounded to an exact binary grid, independent of pixels.

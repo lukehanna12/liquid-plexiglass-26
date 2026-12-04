@@ -216,6 +216,18 @@ export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly 
 export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
 export interface ResolvedCubicCurve {readonly value:number;readonly velocity:number|null;}
 export interface ResolvedCubicAnimation {readonly position:readonly number[]|null;readonly velocity:null;readonly logicalComplete:false;readonly finished:boolean;}
+export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
+export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
+export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;
+export function resolvedAnimationClockComplete(clock:ResolvedAnimationClock,childLogicalComplete:boolean):boolean;
+export interface ResolvedRepeatState {readonly start:number;readonly lastTime:number;readonly cycle:number;readonly logicalComplete:boolean;readonly finished:boolean;}
+export interface ResolvedRepeatStep {readonly state:ResolvedRepeatState;readonly position:readonly number[]|null;readonly resetChild:boolean;readonly velocity:null;}
+export function resolvedRepeatZero():ResolvedRepeatState;
+export function resolvedRepeatClock(state:ResolvedRepeatState,elapsed:number):ResolvedAnimationClock;
+export function resolvedRepeatAdvance(kind:ResolvedSpringKind,state:ResolvedRepeatState,count:number|null,autoreverses:boolean,target:readonly number[],elapsed:number,childPosition:readonly number[]|null,childLogicalComplete:boolean):ResolvedRepeatStep;
+export interface ResolvedAnimationTransaction {readonly animation:string|null;readonly disablesAnimations:boolean;}
+export type ResolvedTransactionOperation={readonly kind:"implicit";readonly animation:string|null;readonly changed:boolean}|{readonly kind:"explicit";readonly animation:string|null}|{readonly kind:"disable";readonly value:boolean};
+export function resolvedAnimationTransaction(state:ResolvedAnimationTransaction,operation:ResolvedTransactionOperation):ResolvedAnimationTransaction;
 export type ResolvedCircularKind="in"|"out"|"inOut";
 export interface ResolvedCircularAnimation {readonly position:readonly number[]|null;readonly velocity:readonly number[]|null;readonly logicalComplete:false;readonly finished:boolean;readonly velocitySingular:boolean;}
 export interface ResolvedInterpolatingSpringParameters {readonly mass:number;readonly stiffness:number;readonly damping:number;readonly initialVelocity:number;}

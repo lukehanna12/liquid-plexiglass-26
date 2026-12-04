@@ -1009,13 +1009,17 @@ pub mod optics {
         pub use crate::backdrop_feedback::BackdropSpringState;
         pub use crate::backdrop_feedback::RegularBackdropFeedback;
         pub use crate::backdrop_feedback::{
-            resolved_circular_animation, resolved_circular_curve, resolved_cubic_animation,
-            resolved_cubic_curve, resolved_interpolating_spring, resolved_spring_advance,
-            resolved_spring_from_sample, resolved_spring_parameters, resolved_spring_retarget,
-            resolved_spring_zero, ResolvedCircularAnimation, ResolvedCircularKind,
-            ResolvedCubicAnimation, ResolvedCubicCurve, ResolvedInterpolatingSpring,
-            ResolvedInterpolatingSpringParameters, ResolvedSpringKind, ResolvedSpringParameters,
-            ResolvedSpringState,
+            resolved_animation_clock, resolved_animation_clock_complete,
+            resolved_animation_transaction, resolved_circular_animation, resolved_circular_curve,
+            resolved_cubic_animation, resolved_cubic_curve, resolved_interpolating_spring,
+            resolved_repeat_advance, resolved_repeat_clock, resolved_repeat_zero,
+            resolved_spring_advance, resolved_spring_from_sample, resolved_spring_parameters,
+            resolved_spring_retarget, resolved_spring_zero, ResolvedAnimationClock,
+            ResolvedAnimationTransaction, ResolvedAnimationWrapper, ResolvedCircularAnimation,
+            ResolvedCircularKind, ResolvedCubicAnimation, ResolvedCubicCurve,
+            ResolvedInterpolatingSpring, ResolvedInterpolatingSpringParameters,
+            ResolvedRepeatState, ResolvedRepeatStep, ResolvedSpringKind, ResolvedSpringParameters,
+            ResolvedSpringState, ResolvedTransactionOperation,
         };
         pub use crate::native_filter::decode;
         pub use crate::native_filter::resolve;

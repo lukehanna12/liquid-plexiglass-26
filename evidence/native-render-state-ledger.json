@@ -517,43 +517,53 @@
       "status": "bounded-native",
       "dependencies": [
         "env-platform",
-        "time-spring-resolved-clock"
+        "time-spring-resolved-clock",
+        "time-wrapper-clock-resolved"
       ],
       "evidence": [
         "docs/NATIVE_INTERACTION.md",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py"
       ],
-      "limitation": "Internal native spring tick and long-gap reset recovered; actual physical clock source, transaction scheduling and frame time remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+      "limitation": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
     },
     {
       "id": "time-transaction",
       "family": "time",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "time-clock",
-        "env-platform"
+        "env-platform",
+        "time-transaction-resolved-traversal"
       ],
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py"
       ],
-      "limitation": "Animation transaction/implicit override resolution, event batching and commit boundaries."
+      "limitation": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
     },
     {
       "id": "time-animation-selection",
       "family": "time",
       "status": "bounded-native",
       "dependencies": [
-        "time-transaction"
+        "time-transaction",
+        "time-wrapper-repeat-resolved"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-cross-merge/receipt.json",
-        "native/verify-native-cross-merge.py"
+        "native/verify-native-cross-merge.py",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py"
       ],
-      "limitation": "Native family dispatch tested across eight configurations and 960 decisions; automatic selection, wrappers, arbitrary custom families and private material routing remain open.",
-      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations."
+      "limitation": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
     },
     {
       "id": "time-spring-parameters",
@@ -636,16 +646,19 @@
       "dependencies": [
         "time-vector-transport",
         "time-spring-recurrence",
-        "time-finish-resolved-scalar"
+        "time-finish-resolved-scalar",
+        "time-wrapper-logical-resolved"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py"
       ],
-      "limitation": "Normal and sticky logical completion reproduce native direct scalar and pair traces; early finish context and arbitrary private payload norms remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+      "limitation": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
     },
     {
       "id": "time-retarget",
@@ -689,9 +702,11 @@
         "evidence/qualification/native-cubic-timing/receipt.json",
         "native/verify-native-cubic-timing.py",
         "evidence/qualification/native-circular-analytic/receipt.json",
-        "native/verify-native-circular-analytic.py"
+        "native/verify-native-circular-analytic.py",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py"
       ],
-      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open.",
+      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open.",
       "qualification": "Direct native discovery and held-out numerical batches, retained instruction arithmetic and independent production replay."
     },
     {
@@ -1901,6 +1916,70 @@
       ],
       "limitation": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded.",
       "qualification": "4608 direct before/at/after threshold checks and all 15360 sampled sticky flags; independent Python, Rust and JS replay."
+    },
+    {
+      "id": "time-wrapper-clock-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "limitation": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim.",
+      "qualification": "9572 direct causal child-clock and logical observations including 8192 independently randomized held-out samples; 1108 real cubic/circular/fluid wrapper samples reproduced in both scalar domains."
+    },
+    {
+      "id": "time-wrapper-logical-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-wrapper-clock-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "limitation": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open.",
+      "qualification": "Direct native custom child logical-state traces and actual fluid-spring suppression of the child latch, with independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-wrapper-repeat-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "limitation": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed.",
+      "qualification": "3771 causal repeat traces including 3541 randomized held-out, explicit child context reset/counter and target/clock joins; 96 real native repeat contexts, 5577 sampled outer rows and 16243 admitted scalar/pair vector samples. Analytic Float64 repeats retain inherited 2e-12 numerical tolerance."
+    },
+    {
+      "id": "time-transaction-resolved-traversal",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "env-public"
+      ],
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open.",
+      "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption."
     }
   ],
   "closureEvents": [
@@ -2091,7 +2170,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "199990054a630ac92810d60173a0f5abf05ccb8d",
+      "gitBlob": "e7012e96fe8ded16aa38a5e02403001848c1ff21",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2119,7 +2198,11 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
-        "time-vector-transport"
+        "time-transaction-resolved-traversal",
+        "time-vector-transport",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ],
       "exclusion": null
     },
@@ -2200,7 +2283,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "fe184be3e2f97b18103c9b66a3d67dd708838358",
+      "gitBlob": "762e7b8e90d8da328cd34407e248f5f2187cb3ce",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2597,7 +2680,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "601ea5b30c8e0872fb3760540c85cfdc9bfcf2ff",
+      "gitBlob": "0a440998ca2ea4c13a68083bd45563e8bc6675cd",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2723,7 +2806,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "086574def10a17d595bd7557604553b688c68b82",
+      "gitBlob": "394e2fb82d90256f63ee3833f283b0f4c80903c3",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3105,7 +3188,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "9651f7ebc44f8203f2d86d7ea818380d6c0f8c71",
+      "gitBlob": "f48354581039c39142ea72b2be0277f3d8835bfa",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3210,7 +3293,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "4dbd38b196e64cdec296758b36cdc3b6388e5820",
+      "gitBlob": "f9bb4f7bc243b456955c1e36b54e60a504dd293e",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3238,7 +3321,11 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
-        "time-vector-transport"
+        "time-transaction-resolved-traversal",
+        "time-vector-transport",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ],
       "exclusion": null
     },
@@ -3569,7 +3656,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "1a86cffd794537a99a9eb6b3cbf6c94032180e7c",
+      "gitBlob": "e42bd52d3b209099f4b8e00b53e49594eafe0287",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4487,7 +4574,7 @@
       ]
     },
     {
-      "annotationSHA256": "edf36f94ded1ba355120441d0cf8c1355deb566db32aef9508ed04aafc6111ae",
+      "annotationSHA256": "b10b07b32a33fe3488434da18ef0a9b4a9bb0e403b13ea9a41157c1fd34369b9",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5229,7 +5316,7 @@
       ]
     },
     {
-      "annotationSHA256": "5af91272558f102d8eb16d7f9c4570a8dcf2ac68f342f95affe9690d9a3ce840",
+      "annotationSHA256": "f1b56cd818b5626def0ce0b90aa4e7b4f8ea5586e706de1db8b3aad96905bf9b",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5876,7 +5963,7 @@
       ]
     },
     {
-      "annotationSHA256": "51fd36f6cbda9d1686911362dea9db564dd3c23db897f2f76e4f7598383e3954",
+      "annotationSHA256": "150563291cce4603e4663dd8b9d87c509a605bcbc0e5263d9b0ebe945b06a4dd",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -5930,7 +6017,7 @@
       ]
     },
     {
-      "annotationSHA256": "061040bef574b7ccffef682a94888ccb23caae693cd40190ec0d16584d439fd0",
+      "annotationSHA256": "03d5f795add7874ee179f1e42ee8519b4ade6724165e78f662c143eacf6becca",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6094,7 +6181,7 @@
       ]
     },
     {
-      "annotationSHA256": "693f2f10ec3334abb356b733f5b13101651d28e218f8f1675630d360f0e585c4",
+      "annotationSHA256": "a2a8d8231bacc48d5df879cd78cfd126b48be702726049deb1747ec4a1448b3a",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6156,7 +6243,7 @@
       ]
     },
     {
-      "annotationSHA256": "2c836f5db6b059eb2c487f7f845dc8d774e8a32fe35535d88692fdddc67420e0",
+      "annotationSHA256": "7085262f3324f92e86e059cc284ae157fb33b9b402cecda56df5724a18f776e0",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6314,7 +6401,7 @@
       ]
     },
     {
-      "annotationSHA256": "16d753348c7cae9754c02d847a7a321e59d3a5e819281371cbeefa9a11ff1edd",
+      "annotationSHA256": "14f634ebe2198d16b032872bb4dd61ac5c4cdc212d8b22f9957283d67929e5dd",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6407,7 +6494,7 @@
       ]
     },
     {
-      "annotationSHA256": "41730d029c1436ccf5a537539e0921129a1cb16b184e8db8e44710214e0d7368",
+      "annotationSHA256": "89e7fcaf6b078eb82ec04282d913ac2e9a3ade8cac090765a7e43611d2d7d45c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6490,7 +6577,7 @@
       ]
     },
     {
-      "annotationSHA256": "e5abd526a0ca76448b71ecf6630d85c6bf1f2391aa8dbaebcc87ed5ab54698fa",
+      "annotationSHA256": "1123ecc55bdb5be4b0d2c165c5d7bd4a1195d3a654f27eb1619d8283f7b0660a",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6565,7 +6652,7 @@
       ]
     },
     {
-      "annotationSHA256": "74b784b970404140a2caae206a5438c3be6a06dd8739e39c37bb3533fcc551d8",
+      "annotationSHA256": "9f6c0e46067f46039c118e0477fbc4038955ec459a04b16e98a9393d152defd7",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6574,7 +6661,7 @@
       ]
     },
     {
-      "annotationSHA256": "811e92f1ccfebd7812cfa00bfa5bc0058cb35648f4166afbb528ac29c89d9e39",
+      "annotationSHA256": "b4cb6936a54ca6fe0ef291a963496e6ec023849c75cf2209a0ab5420fa875d5d",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6595,7 +6682,7 @@
       ]
     },
     {
-      "annotationSHA256": "a96c63a2a675355b3ba3464b276be3446e89127143b10f80cbb48bf7e6f15c0a",
+      "annotationSHA256": "e3275ae822a3b8e2b4a05e4e4d36a2089c228b785b3e455e1c77f5b6ab085fd3",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9244,7 +9331,7 @@
       ]
     },
     {
-      "annotationSHA256": "a20babd34d439db6dee3d7ec4201cae60939d145019b9dff71f0b65d940bfc52",
+      "annotationSHA256": "74b6dbce7d622788eedc47585ec1bab02786d5c6032da34b43da7e9515fb2f01",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9542,7 +9629,7 @@
       ]
     },
     {
-      "annotationSHA256": "5b6cdbe759757eb54db80f61e1ef2bcb33359560be5c287a8e37b79040d3b6fc",
+      "annotationSHA256": "eeb01a0ae5dd87b0db67471eb3de28d027fac9d82d19e803bc0ba54c45fb0cfa",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9813,7 +9900,7 @@
       ]
     },
     {
-      "annotationSHA256": "09732287a55d1687b1ca6dbe4a55064735dfe8dad7ede2d2ca210f588fbd78a5",
+      "annotationSHA256": "294509cfa4f10f63cad6de2e56e211da9d195ebae026e36836700c07f9f000df",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9842,11 +9929,15 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
-        "time-vector-transport"
+        "time-transaction-resolved-traversal",
+        "time-vector-transport",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ]
     },
     {
-      "annotationSHA256": "2782dba7e1dc3abca92f01f007c695f591ef195be8c26c809adf3a69cabb7b39",
+      "annotationSHA256": "9303b0fa36306508a0a80e05decaa9e398233a921de905e121e1a105fbc99f86",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9875,7 +9966,11 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
-        "time-vector-transport"
+        "time-transaction-resolved-traversal",
+        "time-vector-transport",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ]
     },
     {
@@ -10068,7 +10163,7 @@
       ]
     },
     {
-      "annotationSHA256": "6ca17cda2d3cf3ea6c2ec883cc22d8696df04b0a5f12ad41624cd055dc9cdebc",
+      "annotationSHA256": "14cb1cc7c296944aae9579404fb07fcd6a36abd2812b4134064558e28a54afca",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10089,7 +10184,7 @@
       ]
     },
     {
-      "annotationSHA256": "1faa27ab09b148b7d6eed292dd5c04638a10b69a1f7aaaba93c8713b280c2af0",
+      "annotationSHA256": "824590a51d0884e395db0b817d0e33455ded94bb92e0ac911465f20a19b6d19d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10152,7 +10247,7 @@
       ]
     },
     {
-      "annotationSHA256": "1ce9d4f01a5092d6689b09ca4dd57b6cf2211bef453a74f81527c6416a39d866",
+      "annotationSHA256": "5067335fd021cc5686db4d244243bec407216147d3ea6e8f356a1b863537d47c",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10194,7 +10289,7 @@
       ]
     },
     {
-      "annotationSHA256": "3e775921251d6a6b26928991380485de8ee3893a5115b08447223532f788940d",
+      "annotationSHA256": "cb27769f20f44821596b5c5699f92c208ba5f3998e3772c75a714c885d82482b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10236,7 +10331,7 @@
       ]
     },
     {
-      "annotationSHA256": "6363f9290f4171bbb1472c166a09401f1a41cb5d27e40276b702d2ddd97355b4",
+      "annotationSHA256": "702545c58ce97987e50d4120da6be9b33ae6d18f87f600b0fb91c929eab39ff3",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10278,7 +10373,7 @@
       ]
     },
     {
-      "annotationSHA256": "c56ef2055cdeaa02aa8c7a088b9d0d44468b9874d9207f7d8e28746be82ee3d5",
+      "annotationSHA256": "05a04b8611cd6a2b138058496e692206c551fba1a59ddb9699652e3a1c46a397",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10320,7 +10415,7 @@
       ]
     },
     {
-      "annotationSHA256": "37c984fe6d66b03bda3e72336e83a490963673d5a5f0b6df8dc8017ebed772eb",
+      "annotationSHA256": "ad8e87ad292f29e4559188d7b14e88e4f080aaeb2b92042c286840064a51c14e",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11419,6 +11514,61 @@
       "sha256": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
       "check": "native/verify-native-circular-analytic.py",
       "remaining": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded."
+    },
+    {
+      "id": "time-wrapper-clock-resolved-25f80-batch",
+      "operation": "time-wrapper-clock-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json",
+      "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
+      "check": "native/verify-native-wrapper-transaction.py",
+      "remaining": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim."
+    },
+    {
+      "id": "time-wrapper-logical-resolved-25f80-batch",
+      "operation": "time-wrapper-logical-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json",
+      "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
+      "check": "native/verify-native-wrapper-transaction.py",
+      "remaining": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open."
+    },
+    {
+      "id": "time-wrapper-repeat-resolved-25f80-batch",
+      "operation": "time-wrapper-repeat-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json",
+      "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
+      "check": "native/verify-native-wrapper-transaction.py",
+      "remaining": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed."
+    },
+    {
+      "id": "time-transaction-resolved-traversal-25f80-batch",
+      "operation": "time-transaction-resolved-traversal",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json",
+      "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
+      "check": "native/verify-native-wrapper-transaction.py",
+      "remaining": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open."
+    },
+    {
+      "id": "time-transaction-25f80-wrapper-transaction",
+      "operation": "time-transaction",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json",
+      "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
+      "check": "native/verify-native-wrapper-transaction.py",
+      "remaining": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
     }
   ],
   "inventoryAdmissions": [
@@ -11517,6 +11667,30 @@
       "status": "open",
       "reason": "New proper resolved sub-operation of the existing non-fluid animation scope; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-circular-analytic/receipt.json"
+    },
+    {
+      "operation": "time-wrapper-clock-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json"
+    },
+    {
+      "operation": "time-wrapper-logical-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json"
+    },
+    {
+      "operation": "time-wrapper-repeat-resolved",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json"
+    },
+    {
+      "operation": "time-transaction-resolved-traversal",
+      "status": "open",
+      "reason": "New proper resolved sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json"
     }
   ]
 }

@@ -174,6 +174,200 @@ impl ResolvedSpringKind {
         }
     }
 }
+/// Native resolved wrapper clock, in construction order (inner to outer).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ResolvedAnimationWrapper {
+    Delay(f64),
+    Speed(f64),
+    Logical(f64),
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedAnimationClock {
+    pub time: f64,
+    pub logical_complete: bool,
+    pub logical_override: Option<bool>,
+    pub delegates_velocity: bool,
+    pub delegates_merge: bool,
+}
+pub fn resolved_animation_clock(
+    wrappers: &[ResolvedAnimationWrapper],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedAnimationClock> {
+    if wrappers.is_empty() || wrappers.len() > 64 || !elapsed.is_finite() {
+        return Err(Error("invalid animation wrapper clock"));
+    }
+    let mut time = elapsed;
+    let mut logical_override = None;
+    for w in wrappers.iter().rev() {
+        match *w {
+            ResolvedAnimationWrapper::Delay(v) if v.is_finite() => time = (time - v).max(0.),
+            ResolvedAnimationWrapper::Speed(v) if v.is_finite() => time *= v,
+            ResolvedAnimationWrapper::Logical(v) if v.is_finite() => {
+                if logical_override.is_none() {
+                    logical_override = Some(logical_complete || time >= v);
+                }
+            }
+            _ => return Err(Error("invalid animation wrapper")),
+        }
+        if !time.is_finite() {
+            return Err(Error("animation clock overflow"));
+        }
+    }
+    Ok(ResolvedAnimationClock {
+        time,
+        logical_complete,
+        logical_override,
+        delegates_velocity: false,
+        delegates_merge: false,
+    })
+}
+pub fn resolved_animation_clock_complete(
+    clock: ResolvedAnimationClock,
+    child_logical_complete: bool,
+) -> bool {
+    clock.logical_override.unwrap_or(child_logical_complete)
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedRepeatState {
+    pub start: f64,
+    pub last_time: f64,
+    pub cycle: u64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_repeat_zero() -> ResolvedRepeatState {
+    ResolvedRepeatState {
+        start: 0.,
+        last_time: 0.,
+        cycle: 0,
+        logical_complete: false,
+        finished: false,
+    }
+}
+fn validate_repeat(state: ResolvedRepeatState, elapsed: f64) -> Result<()> {
+    if ![state.start, state.last_time, elapsed]
+        .into_iter()
+        .all(f64::is_finite)
+        || state.start < 0.
+        || state.last_time < state.start
+        || elapsed < state.last_time
+        || elapsed > 1e6
+        || state.cycle > 9_007_199_254_740_991
+        || state.finished
+    {
+        return Err(Error("invalid or completed repeat state"));
+    }
+    Ok(())
+}
+pub fn resolved_repeat_clock(
+    state: ResolvedRepeatState,
+    elapsed: f64,
+) -> Result<ResolvedAnimationClock> {
+    validate_repeat(state, elapsed)?;
+    Ok(ResolvedAnimationClock {
+        time: elapsed - state.start,
+        logical_complete: state.logical_complete,
+        logical_override: None,
+        delegates_velocity: false,
+        delegates_merge: false,
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedRepeatStep<const N: usize> {
+    pub state: ResolvedRepeatState,
+    pub position: Option<[f64; N]>,
+    pub reset_child: bool,
+    pub velocity: Option<[f64; N]>,
+}
+#[allow(clippy::too_many_arguments)]
+pub fn resolved_repeat_advance<const N: usize>(
+    kind: ResolvedSpringKind,
+    mut state: ResolvedRepeatState,
+    count: Option<u64>,
+    autoreverses: bool,
+    target: [f64; N],
+    elapsed: f64,
+    child_position: Option<[f64; N]>,
+    child_logical_complete: bool,
+) -> Result<ResolvedRepeatStep<N>> {
+    validate_repeat(state, elapsed)?;
+    if N != kind.width()
+        || count.is_some_and(|n| n > 9_007_199_254_740_991)
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+        || child_position
+            .is_some_and(|p| !p.into_iter().all(|x| x.is_finite() && kind.round(x) == x))
+    {
+        return Err(Error("invalid repeat sample"));
+    }
+    let reversed = autoreverses && state.cycle % 2 == 1;
+    let mut reset_child = false;
+    let position = if let Some(child) = child_position {
+        Some(if reversed {
+            std::array::from_fn(|i| kind.round(target[i] - child[i]))
+        } else {
+            child
+        })
+    } else {
+        if state.cycle == 9_007_199_254_740_991 {
+            return Err(Error("repeat cycle overflow"));
+        }
+        state.cycle += 1;
+        state.start = elapsed;
+        state.finished = count.is_some_and(|n| state.cycle >= n.max(1));
+        reset_child = !state.finished;
+        if state.finished {
+            None
+        } else {
+            Some(if reversed { [0.; N] } else { target })
+        }
+    };
+    if position.is_some_and(|p| !p.into_iter().all(f64::is_finite)) {
+        return Err(Error("repeat position overflow"));
+    }
+    state.last_time = elapsed;
+    state.logical_complete = child_logical_complete;
+    Ok(ResolvedRepeatStep {
+        state,
+        position,
+        reset_child,
+        velocity: None,
+    })
+}
+/// Resolved transaction identity and disablesAnimations flag. The host
+/// supplies animation identities and the observed modifier traversal.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedAnimationTransaction {
+    pub animation: Option<String>,
+    pub disables_animations: bool,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ResolvedTransactionOperation {
+    Implicit {
+        animation: Option<String>,
+        changed: bool,
+    },
+    Explicit(Option<String>),
+    Disable(bool),
+}
+pub fn resolved_animation_transaction(
+    mut state: ResolvedAnimationTransaction,
+    operation: ResolvedTransactionOperation,
+) -> ResolvedAnimationTransaction {
+    match operation {
+        ResolvedTransactionOperation::Implicit { animation, changed } => {
+            if changed && !state.disables_animations {
+                state.animation = animation;
+            }
+        }
+        ResolvedTransactionOperation::Explicit(animation) => state.animation = animation,
+        ResolvedTransactionOperation::Disable(value) => state.disables_animations = value,
+    }
+    state
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ResolvedSpringParameters {
     pub response: f64,
