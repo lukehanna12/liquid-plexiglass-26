@@ -65,14 +65,10 @@ fn selected_native_radius_and_blur_word() {
         assert_eq!(radius.to_le_bytes(), raw);
         let scale = a[2].parse::<f32>().unwrap();
         let flags = a[3].parse::<u16>().unwrap();
-        let selected = if flags & 128 == 0 {
-            scale
-        } else {
-            scale * 0.5
-        };
+        let selected = if flags & 128 == 0 { scale } else { scale * 0.5 };
         assert_eq!(selected, 0.25);
-        let product = liquid_plexiglass_26::observed_blur_word(radius as f32, 1., selected)
-            .unwrap();
+        let product =
+            liquid_plexiglass_26::observed_blur_word(radius as f32, 1., selected).unwrap();
         let raw: [u8; 4] =
             std::array::from_fn(|i| u8::from_str_radix(&a[5][2 * i..2 * i + 2], 16).unwrap());
         assert_eq!(product.to_le_bytes(), raw);
