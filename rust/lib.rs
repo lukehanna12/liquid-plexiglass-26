@@ -189,6 +189,66 @@ pub fn native_public_blur_radius(regular: bool, size: Vec2) -> Result<f64> {
         (5. + ((m - 48.) / 72.) * 5.).clamp(5., 10.)
     })
 }
+/// Native mounted inactive filter scalar producer, explicit display scale.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MountedFilterScalars {
+    pub snapped_size: Vec2,
+    pub inner_amount: f64,
+    pub inner_height: f64,
+    pub bleed_amount: f64,
+    pub bleed_height: f64,
+    pub shadow_amount: f64,
+    pub shadow_height: f64,
+    pub radius: f64,
+    pub refraction_distance0: f64,
+    pub refraction_distance1: f64,
+}
+pub fn native_mounted_filter_scalars(
+    regular: bool,
+    rect: [f64; 4],
+    display_scale: f64,
+) -> Result<MountedFilterScalars> {
+    let [x, y, w, h] = rect;
+    if !finite(&rect)
+        || x < 0.
+        || y < 0.
+        || w <= 0.
+        || h <= 0.
+        || !display_scale.is_finite()
+        || display_scale <= 0.
+    {
+        return Err(Error("invalid mounted native layout"));
+    }
+    let edge = |v: f64| -> Result<f64> {
+        let t = (v * display_scale).round();
+        if !t.is_finite() || t.abs() > 9007199254740991. {
+            return Err(Error("native layout coordinate exhausted"));
+        }
+        Ok(t)
+    };
+    let size = [
+        f64::from(((edge(x + w)? - edge(x)?) / display_scale) as f32),
+        f64::from(((edge(y + h)? - edge(y)?) / display_scale) as f32),
+    ];
+    let end = 1. / display_scale - 1.;
+    if !finite(&size) || size.iter().any(|v| *v <= 0.) || !end.is_finite() {
+        return Err(Error("native snapped geometry exhausted"));
+    }
+    let d = size[0].min(size[1]);
+    let bleed = if regular { 0.35 * d } else { 0. };
+    Ok(MountedFilterScalars {
+        snapped_size: size,
+        inner_amount: (if regular { -0.8 * d } else { -d }).max(-60.),
+        inner_height: ((if regular { 0.25 } else { 0.36 }) * d).min(20.),
+        bleed_amount: bleed,
+        bleed_height: bleed,
+        shadow_amount: (0.625 * d).min(75.),
+        shadow_height: 0.4 * d,
+        radius: native_public_blur_radius(regular, size)?,
+        refraction_distance0: -1.,
+        refraction_distance1: end,
+    })
+}
 pub fn observed_blur_word(radius: f32, transform: f32, surface: f32) -> Result<f32> {
     if [radius, transform, surface]
         .iter()
@@ -998,6 +1058,7 @@ pub mod optics {
         pub use crate::public::BlurContext;
         pub use crate::public::ResolvedBlurContext;
         pub use crate::public::ResolvedBlurResult;
+        pub use crate::{native_mounted_filter_scalars, MountedFilterScalars};
     }
     pub mod bindings {
         pub use crate::backdrop_feedback::native_backdrop_face;

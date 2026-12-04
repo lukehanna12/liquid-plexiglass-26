@@ -10,3 +10,5 @@ export {nativeBackdropLuma,nativeBackdropScheme,nativeBackdropSpring,nativeBackd
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
 export {planPresentation,presentationRGBA8,createFramePresenter} from "./presentation.mjs";
 export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";
+
+export {nativeMountedFilterScalars} from "./public-scalars.mjs";

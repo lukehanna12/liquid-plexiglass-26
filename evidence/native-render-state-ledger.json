@@ -23,14 +23,21 @@
     {
       "id": "env-platform",
       "family": "public",
-      "status": "open",
-      "dependencies": [],
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-color-resolution/receipt.json",
-        "native/verify-native-color-resolution.py"
+        "native/verify-native-color-resolution.py",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "native/verify-native-mounted-scale.py",
+        "tests/native-mounted-scale.test.mjs",
+        "tests/native_mounted_scale.rs"
       ],
-      "limitation": "Native event source, focus, accessibility, layout direction, color resolution and environment selection from public state. Explicit public RGB color resolution is now qualified separately, but dynamic environment producer and event-derived selection remain open."
+      "limitation": "Explicit mounted inactive native Regular/Clear environment-to-geometry/optical scalar branch: positive layout edges independently round at supplied display scale, difference divided by scale and narrowed to Float32; refraction endpoints -1 and reciprocal scale minus 1. Actual graph observed under public direction, enabled, legibility and scale overrides. Only 31/32 direction and 30/32 each enabled/legibility pairs have identical full graph; no general invariance inferred. Active-window attempt remained inactive. Event source, focus, accessibility, dynamic palette/environment selection, arbitrary native coordinate/geometry and active optical execution remain unresolved.",
+      "qualification": "260 actual mounted contexts (including 48 off-center fractional geometry controls), 2340 exact native CAFilter fields and 224 exact native CABackdropLayer bounds fields. Independent Python/Rust/JS production replay. Public environment override to resolved layout/optics is bounded, not complete native environment selection."
     },
     {
       "id": "source-capture",
@@ -41,9 +48,11 @@
         "env-platform"
       ],
       "evidence": [
-        "docs/BLUR_HELPER.md"
+        "docs/BLUR_HELPER.md",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "native/verify-native-mounted-scale.py"
       ],
-      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage."
+      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified."
     },
     {
       "id": "source-scale",
@@ -183,9 +192,11 @@
         "env-platform"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "native/verify-native-mounted-scale.py"
       ],
-      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer."
+      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open."
     },
     {
       "id": "geometry-vector",
@@ -1151,9 +1162,11 @@
         "source-bgra-lod"
       ],
       "evidence": [
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "native/verify-native-mounted-scale.py"
       ],
-      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved."
+      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified."
     },
     {
       "id": "optics-shadow",
@@ -2685,15 +2698,18 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "c9df87f57aa78a62de1af72206c23ec82ba4cdd2",
+      "gitBlob": "d6f3aee7a130adef73922884a5fbbdb28626309c",
       "classification": "mixed",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -3089,7 +3105,7 @@
     },
     {
       "path": "types/api-optics-blur.d.mts",
-      "gitBlob": "c9d155196c01b43bf8c1e4dbd3e6f00118b38d33",
+      "gitBlob": "7f480e91cf6a9583133cb481ec6500c6d5d6c5c6",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3208,7 +3224,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "1bd7b83f73f59e8a5bf7a1d5274c14bd405b76b5",
+      "gitBlob": "f374aa907a6e468a62eb46acf1a0b2f939e79a32",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3597,7 +3613,7 @@
     },
     {
       "path": "web/api-optics-blur.mjs",
-      "gitBlob": "577a9ef561e5c5d043a2f0c43f44130b377e4835",
+      "gitBlob": "5dc5d0c8d14595fbe313fc8d28cfc5ff6d9cdd94",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4075,7 +4091,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "06672a5f4a1713a2b6eb0712b1f80090c86be1ae",
+      "gitBlob": "8a752e1a2a4c17ff010bea0bb13ada527bd1e9bb",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4285,12 +4301,15 @@
     },
     {
       "path": "web/public-scalars.mjs",
-      "gitBlob": "dd45055bed3f0886a20e32f36e4d1d54b349ac7d",
+      "gitBlob": "cba1824bf784f8308d596fdb1792a91dd30d9f2b",
       "classification": "bounded-native",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ],
@@ -4584,13 +4603,16 @@
       ]
     },
     {
-      "annotationSHA256": "54d05c6ceaebb6af9e719518d378e307ed39523fd15f43dfa4e3de22f7f9c173",
+      "annotationSHA256": "81bde689923b7bc33c285f164464a756136d270a4c4b10a4ffcfa094d3863398",
       "path": "web/public-scalars.mjs",
       "anchor": "Explicit native caller ABI",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
@@ -4993,16 +5015,19 @@
       ]
     },
     {
-      "annotationSHA256": "39b0d341d50f90ef2459cff7d3acdab87d6cef872a8b2e0f1c372bda7f020ace",
+      "annotationSHA256": "747da9996cf46e4e258004a6d764e559ba47389589eaf29739274a3b39687289",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -5735,16 +5760,19 @@
       ]
     },
     {
-      "annotationSHA256": "d313e11eecbf9d5edfe9055d6f2ccbcd3e3eaad9a859f76519ca517419a2cfab",
+      "annotationSHA256": "fb99b001128feb5e362f6ac3cbc09334bc9ad69135dfb6c35120d5b0252d97eb",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -6382,16 +6410,19 @@
       ]
     },
     {
-      "annotationSHA256": "c0f56387800faa5d4899d794c0fd8f62012f0a25b389b255a528119c22d00e6c",
+      "annotationSHA256": "47dd739bea53c1491dd493943fa9485789b79bd608bbb7eec4c0f6576ba4d280",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -6436,7 +6467,7 @@
       ]
     },
     {
-      "annotationSHA256": "48bb1c72941ea6b09b3c84abc53a92ffd7fa74ecfd43601323a4293163c5cf7c",
+      "annotationSHA256": "6c39c81c4f8201b8e1133e8a4ada8a9d1c606770597ec06363d208564db99594",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6600,16 +6631,19 @@
       ]
     },
     {
-      "annotationSHA256": "fb111e7ccbd0b2597506402dba84ec0b6ac17a5e1a8dfd76b6981880ddbacdc7",
+      "annotationSHA256": "97d1ffc7aaac7033a90e79228af3bfee5b3cc60a59d4121160bdb8027260a021",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -6662,7 +6696,7 @@
       ]
     },
     {
-      "annotationSHA256": "3f64be16279e2d41ce3ad4b9820f56ad8898112eb5b4b442dd642518c9d1fd46",
+      "annotationSHA256": "7ba501adc535fca1ed8b62e197ecc5012d9219b850d2177df966e10e7aa82a96",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6820,16 +6854,19 @@
       ]
     },
     {
-      "annotationSHA256": "006d49da5f7f2c763709bffe8793ef29075b5b2a4db67f51bdc383d1c07ca024",
+      "annotationSHA256": "662335f1fc44a40e8e096684a164267a6894477f0125dfdaf96c9b833f4cba3f",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -6913,7 +6950,7 @@
       ]
     },
     {
-      "annotationSHA256": "b8015a8dedec47daf4b10c1703e8e704242654b06ce306ba6aa3e0032e6eb068",
+      "annotationSHA256": "e579e85c153bb7a1415331e5def9e87b34a95e343aa3d4e7c5ececbaae3d1945",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6996,7 +7033,7 @@
       ]
     },
     {
-      "annotationSHA256": "77d049b42b503b0d108df948a0ed99da88cfe1a41366a61f28dd7f1af72f9d52",
+      "annotationSHA256": "0447159f8a94c7be0569b84876f9bfa8c6a03c617438b1bc6738c908749b55ca",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7071,7 +7108,7 @@
       ]
     },
     {
-      "annotationSHA256": "eddfbc7618ce9067a69b25a6402a9e5258fffbee714fcf6e6a26f04d820c9781",
+      "annotationSHA256": "81b5da92015129727467bc609287864bf0e797ef5ff474878a4f9e7098c17217",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7080,16 +7117,19 @@
       ]
     },
     {
-      "annotationSHA256": "2251e62329e0595c263656ff465fa055a7e765cadd6c9297a26ae661be742cf0",
+      "annotationSHA256": "7c5c8633fff4df08bae50fd6dac4ded838b04042ca085d1aa83796e1f3031523",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -7101,7 +7141,7 @@
       ]
     },
     {
-      "annotationSHA256": "7e2a9486f105cedd2f0b8083fa90eadaa1a025d8219d1f59f4bc84fa2075d252",
+      "annotationSHA256": "55a644938339737ca695454d5d8e4976c039d36911ccdb9b929658e0c8e95fdf",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -8747,13 +8787,16 @@
       ]
     },
     {
-      "annotationSHA256": "845381abb50ef416f386721c7d2b7fc798d37fc50a573bbff79de9136c66dd7e",
+      "annotationSHA256": "d85ba3ed2404b09fc339eddc3c1a24de726a36121fac51350ad31dde80aed840",
       "path": "web/public-scalars.mjs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
@@ -9750,16 +9793,19 @@
       ]
     },
     {
-      "annotationSHA256": "b0125ed7164ac1c4af42fb76abe2dd4bd9f76bc00f5504fe3f6f2fe2927bbe9f",
+      "annotationSHA256": "f62ae2ee3bc544a20a3751ab8cebccf49890f0adbc5a9928ff5040560c9b9f42",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -9771,25 +9817,31 @@
       ]
     },
     {
-      "annotationSHA256": "15b2d36d2410b23ab582d30edbe8de488430a6c6adfd43c05c95555169271221",
+      "annotationSHA256": "0363948b38bd86e970e31d78bf89fcff1145d5ad963d945a796ef0af94b6b370",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeReadbackTransformScale",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
     },
     {
-      "annotationSHA256": "dfc3d596e7f3a937a7323ff81af555f69cf71d66707d35efa75bd940653d797e",
+      "annotationSHA256": "4f5764a1814478e8e5e59e55c9949990166cb21e776d688cbfbc2d48f3a46b64",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeResolvedBlur",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
@@ -9891,13 +9943,16 @@
       ]
     },
     {
-      "annotationSHA256": "210eacdc001d4758beda5a147eb1db7ed88f0a05a91145b68c6b3390218a67e2",
+      "annotationSHA256": "0b7b1c40fe2a9e80990b6f1383904b92d56f2c4c4138e8d8074e7902b264b59a",
       "path": "web/public-scalars.mjs",
       "anchor": "const dimension=Math.floor(f(Math.log2(f(Math.max(width,height)))))+1;",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
@@ -9927,13 +9982,16 @@
       ]
     },
     {
-      "annotationSHA256": "dafadba2f369cc823333b7dd292ccbdcc4d3cf630eeab5b7e863a0694bc206df",
+      "annotationSHA256": "5ccb04fd44bd9d5efb4230115320817a2c948b4ec3e2d7eeca5aa00a1c45f045",
       "path": "web/public-scalars.mjs",
       "anchor": "const [a,b,c,d]=affine,squared=",
       "operations": [
+        "env-platform",
+        "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
         "material-blur-word",
+        "optics-outer-refraction",
         "source-mip-dimensions",
         "source-scale"
       ]
@@ -10048,16 +10106,19 @@
       ]
     },
     {
-      "annotationSHA256": "ba44818b972aa34af7f4c23e5276eabe0576cba91bdc6b6cb2554baf778a6e51",
+      "annotationSHA256": "978e19df99c9115c2320b754aea0ec51c0d0d2f1b554422c84b11d1b5e9a2f3f",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10616,16 +10677,19 @@
       ]
     },
     {
-      "annotationSHA256": "dbb9428cd1af694e0fd87d24ff9c5c27a173061ce0568942bc2e89a4cc6932ff",
+      "annotationSHA256": "6ecf738dbe59ddf362aaf4eeb149502822c893a0e8cf8f601c929158f6691119",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10637,16 +10701,19 @@
       ]
     },
     {
-      "annotationSHA256": "a05c32aca808f51fece617ec9788ff2143ab7a5ef3d7faf19013d7aeac186cba",
+      "annotationSHA256": "ca9af645cd9ff1bad3d8161e7f4f2bd0c83899d900cb5d5cb702805527e1089e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10700,16 +10767,19 @@
       ]
     },
     {
-      "annotationSHA256": "6f9d4b89d95cd9d7ae1d79585d9f94e616e614037b2f53dc8520541369bbcc1c",
+      "annotationSHA256": "1635f87a309d32966ee688ba9891761529ad370b6ece94225916414c22ba958e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10742,16 +10812,19 @@
       ]
     },
     {
-      "annotationSHA256": "46094f973b6ec303b85718751219f4b5891fc65051d19e8f7120ad9fa656eea0",
+      "annotationSHA256": "77bc05810f6581a88b32f6db59282d9c55a1f65a49929454a858656d44234675",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10784,16 +10857,19 @@
       ]
     },
     {
-      "annotationSHA256": "3844c517f58547b27f016e35f1268b028c1da353fcb54829879c0032a12c84a4",
+      "annotationSHA256": "765bd750ca47096bd87a2aa3899473e04cac002d10dca85ea8dfb4363a1d609e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10826,16 +10902,19 @@
       ]
     },
     {
-      "annotationSHA256": "2c07d691cc21743f8735370957f1120c091efa8a951b55ecb11a75802a76c8e4",
+      "annotationSHA256": "950ed10151abc4c215887e29225cf96b154d08433149aa898872a246467e372e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -10868,16 +10947,19 @@
       ]
     },
     {
-      "annotationSHA256": "19eee3a85955685b01664bab3c611b20566221fa317e2f52bc2d51b784ea059b",
+      "annotationSHA256": "d55e067cd63478a3a138aceee7b2204a9d0fa7d6ffeef4e823ead5d2bac36b67",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
+        "env-platform",
         "geometry-coverage",
+        "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
+        "optics-outer-refraction",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -12154,6 +12236,17 @@
       "sha256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
       "check": "native/verify-native-color-resolution.py",
       "remaining": "Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence."
+    },
+    {
+      "id": "env-platform-mounted-scale-25f80",
+      "operation": "env-platform",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-mounted-scale/receipt.json",
+      "sha256": "b71d86144a392a776d046569c81a0b8698ca1ca0b71a3d697711c4b1a4bef6d4",
+      "check": "native/verify-native-mounted-scale.py",
+      "remaining": "Explicit mounted inactive native Regular/Clear environment-to-geometry/optical scalar branch: positive layout edges independently round at supplied display scale, difference divided by scale and narrowed to Float32; refraction endpoints -1 and reciprocal scale minus 1. Actual graph observed under public direction, enabled, legibility and scale overrides. Only 31/32 direction and 30/32 each enabled/legibility pairs have identical full graph; no general invariance inferred. Active-window attempt remained inactive. Event source, focus, accessibility, dynamic palette/environment selection, arbitrary native coordinate/geometry and active optical execution remain unresolved."
     }
   ],
   "inventoryAdmissions": [

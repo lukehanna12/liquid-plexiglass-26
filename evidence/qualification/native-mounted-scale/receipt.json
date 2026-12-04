@@ -1,0 +1,33 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned mounted inactive glass CAFilter public environment to snapped optical geometry and refraction endpoint. Active-window attempt was inactive; not admitted as active. No display execution or private shader claim.",
+  "sources": {
+    "Offset.swift": "6b5aa9b350e7e01667959b156fc7edbb4457935da14c57919d4db86062827f1f",
+    "Environment.swift": "c25087a792949d08b0bed516d25837fbf3939ef01083148326772b59447e5daf",
+    "ScaleHeld.swift": "bab12dc4831a9680017991d4808a4ffac905a316050ea931ee69e9b139e4d879",
+    "ActiveScale.swift": "b1533f50712aead9259554c318f7257759c6d22b31cf174398d5b87248aa0877",
+    "Scale.swift": "f43cc5f9bf542640e9182173bd310a5902a7d183be9b3076f8dfa7cb5398301a"
+  },
+  "batches": {
+    "env": {
+      "path": "env.jsonl.gz",
+      "sha256": "90a8744e76386847830418849f3fbcd7dec868041de47e12cbb62afcf75c0069"
+    },
+    "scale": {
+      "path": "scale.jsonl.gz",
+      "sha256": "e748321f571a2fe0868414a0fda74854285e3680a6635e09ec2eacdeb18bebe6"
+    },
+    "held": {
+      "path": "held.jsonl.gz",
+      "sha256": "d8a61973f910397bf2ed17701ad2e91ee9aed1bae8b4b2777a16c739bc583368"
+    },
+    "active": {
+      "path": "active.jsonl.gz",
+      "sha256": "0b2df36ffd31ab5ca8fa2d9a47e13bac5bc9f98b79a0aeeaf08b767a264f9015"
+    },
+    "offset": {
+      "path": "offset.jsonl.gz",
+      "sha256": "88302900979179740e3f8ebc890ffc099e9861a68de073cc639b15c58909a690"
+    }
+  }
+}

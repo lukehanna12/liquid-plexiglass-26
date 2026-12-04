@@ -293,6 +293,8 @@ export function nativeResolvedBlur(radius:number,context:ResolvedBlurContext):Re
 export function observedBlurWord(radius:number,transformScale?:number,surfaceScale?:number):number;
 export function airTextureMipLOD(blurWord:number,distribution:number):number;
 export function publicFilterScalars(style:OpticalStyle,width:number,height:number,options?:{selectedSurfaceScale?:number;transformScale?:number}):PublicFilterScalars;
+export interface MountedFilterScalars {readonly snappedSize:Vec2;readonly innerAmount:number;readonly innerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly radius:number;readonly refractionDistance0:number;readonly refractionDistance1:number}
+export function nativeMountedFilterScalars(style:OpticalStyle,rect:Rect,displayScale:number):MountedFilterScalars;
 export function nativeMipSelection(width:number,height:number,radiusOperand:number,otherOperand:number):MipSelection;
 export function nativeMipSurfaceFlags(level:number,globalByte?:number):number;
 export function nativeMipCaptureBounds(width:number,height:number,radiusOperand:number,otherOperand:number,bounds:Rect):MipSelection&{readonly paddedBounds:Rect};

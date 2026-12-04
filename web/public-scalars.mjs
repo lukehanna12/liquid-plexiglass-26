@@ -51,6 +51,19 @@ export function publicFilterScalars(style,width,height,{selectedSurfaceScale=.25
  });
 }
 
+// Mounted inactive native public layout-to-filter relation. Explicit
+// native layout coordinates and displayScale, never output/viewport zoom.
+export function nativeMountedFilterScalars(style,rect,displayScale){
+ if(!Array.isArray(rect)||rect.length!==4||!Array.from(rect).every(Number.isFinite)||rect[0]<0||rect[1]<0||rect[2]<=0||rect[3]<=0||!Number.isFinite(displayScale)||displayScale<=0)throw RangeError("Invalid mounted native layout");
+ const [x,y,w,h]=rect,s=displayScale;
+ const edge=v=>{const t=v*s;if(!Number.isSafeInteger(Math.round(t)))throw RangeError("Native layout coordinate exhausted");return Math.round(t);};
+ const size=[Math.fround((edge(x+w)-edge(x))/s),Math.fround((edge(y+h)-edge(y))/s)];
+ const end=1/s-1;
+ if(!size.every(v=>Number.isFinite(v)&&v>0)||!Number.isFinite(end))throw RangeError("Native snapped geometry exhausted");
+ const q=publicFilterScalars(style,...size);
+ return Object.freeze({snappedSize:Object.freeze(size),innerAmount:q.innerAmount,innerHeight:q.innerHeight,bleedAmount:q.bleedAmount,bleedHeight:q.bleedHeight,shadowAmount:q.shadowAmount,shadowHeight:q.shadowHeight,radius:q.radius,refractionDistance0:-1,refractionDistance1:end});
+}
+
 // Target helper body 1524c3ab...; 100 public cases, two independent runs.
 // Inputs are the actual helper dimensions and two Float32 operands, not
 // display pixel dimensions or zoom. The retained positive domain is finite.
