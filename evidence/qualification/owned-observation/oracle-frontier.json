@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "commit": "db696c3a43f0d1284103e4059c1cfe01ef7ca484",
+  "pinnedCommit": "9ba14d6e18442cd2b833a64a2983d9783f38d8aa",
+  "target": {
+    "product": "macOS 26 SwiftUI Liquid Glass",
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G",
+    "generalized_to_other_targets": false
+  },
+  "pinnedCapabilityCount": 86,
+  "upstreamCapabilityCount": 91,
+  "recordHashes": {
+    "model/STATUS.json": "4941c0372e137e1c449ac6555574bda2cdd5e8c3508f3fffcbc9c967170cd05e",
+    "model/OPEN_PROOFS.json": "60da8c1bd29b8ffdecdc80c9e0600593392b624845e9dd10e49f7171c323de96",
+    "model/CLOSURE_CRITERIA.json": "15fc4e293745a8a8e06f1f37169ffa11a50e29f4148c3487c881082a66ec314b",
+    "model/RETAINED_EVIDENCE_FRONTIER.json": "acfb0b7dde42d3f3964fcffdfb2deeccba95db555b218228b366da6e3ff26aa5",
+    "model/NON_IDENTIFIABILITY.json": "4bc4feba564fb015383b70c0b0e11d354113615108fc3dddf9f0c18f87d194f3",
+    "model/EVIDENCE_INDEX.json": "5c98544d8b772277ce375435671352f49b9affe011d17293176e7fdb8ec2f245"
+  },
+  "newClaims": [
+    {
+      "claim": {
+        "id": "Q-OWNED-CARENDERER-HEADROOM-INERT-FINITE",
+        "evidence": "E-Q-OWNED-CARENDERER-HEADROOM-FINITE",
+        "scope": "Finite owned in-process CARenderer witness, 25F80/M2/G14G: two seeds of 16 half-float extended-linear Display P3 pixels (values to 4.0) rendered into owned MTLTextures (extended-linear P3 RGBA16Float, extended-linear sRGB RGBA16Float, sRGB BGRA8Unorm) under six preferredDynamicRange/contentsHeadroom/toneMapMode layer configurations, two renders x two independent processes, all bit-identical. Headroom/tone-map layer properties are numerically inert on this owned path; same-space output preserves source bits; the extended-linear sRGB half target equals round-to-half of the CoreGraphics/ColorSync Float32 draw conversion for 128/128 words; BGRA8 saturates >1. This is not WindowServer/active-display composition and proves no EDR/headroom consumption, tone map, dither or final display encoding; LG-Q-NUMERICAL remains OPEN."
+      },
+      "evidence": [
+        {
+          "path": "model/primary_evidence/output_chain/owned_carenderer_headroom_finite.json",
+          "sha256": "ef08bc2b7de7d42c319873e13e709fff604e70201d2b412e67d49fc8242eefc1"
+        },
+        {
+          "path": "model/probes/target_owned_carenderer_headroom.swift",
+          "sha256": "02489104cc9e8918828a1c4907bee92ae10e103159a296bd7b5faccef55d5d50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "P-BACKDROP-SCALE-STATIC-WRITERS",
+        "evidence": "E-P-BACKDROP-SCALE-STATIC-WRITER-CENSUS",
+        "scope": "Exact 25F80/Apple M2/G14G installed QuartzCore (UUID C57B87A6-283C-3588-87EF-145BBEE8E257) bodies of capture_backdrop, filter_backdrop and prepare_blur_mipmap with a deterministic intraprocedural census of all immediate stores intersecting BackdropBuffer +0x18..+0x1f: 13 sites, partitioned into 8 writer branches (3 runtime-observed, 5 structurally present but unobserved: construction zero, reciprocal override, failure zero, MeshTransform 1.0f reset, emit_filter out-scale multiply) and 5 excluded/unresolved sites; the retained emit_filter body forwards the out-scale pointer only to one virtual call (implementations not enumerated). Static syntactic evidence only; no reachability, callee-write, other-function-write or public-state claim. LG-P-SCALARS remains OPEN."
+      },
+      "evidence": [
+        {
+          "path": "model/probes/extract_backdrop_scale_store_census.py",
+          "sha256": "9134b7d2c8e4513cc428c15bca9398ed21e191d22432521600f4091386c371a8"
+        },
+        {
+          "path": "model/backdrop_scale_store_census.py",
+          "sha256": "998f75b7bc07aa865b9f135e927c0311d23c0b32c4e65244b419702ce40be686"
+        },
+        {
+          "path": "model/derived_evidence/backdrop_scale_store_census.json",
+          "sha256": "13200edd7e6a7edc47596a962ba735fb0f65fda9a174625a66c11bf5733bc539"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "P-EMIT-FILTER-RENDER-SLOT",
+        "evidence": "E-P-EMIT-FILTER-RENDER-SLOT-RESOLUTION",
+        "scope": "Exact 25F80/Apple M2/G14G QuartzCore (UUID C57B87A6-283C-3588-87EF-145BBEE8E257) resolution of the CA::OGL::emit_filter virtual call at slot +0x68 (pointer-auth tag 0x33f8; +0x48 tag 0x3119) from raw shared-cache vtable words: 11 vtables, 3 distinct hash-pinned implementations (FilterSubclass::render shared by 9 incl. GlassBackgroundFilter; GaussianBlurFilter::render; VariableBlurFilter::render) and their out_scale forwarding instructions. All downstream out_scale writes (slot +0x60, Context blur_surface, variable_blur_surface) are UNRESOLVED. QuartzCore image only. LG-P-SCALARS remains OPEN."
+      },
+      "evidence": [
+        {
+          "path": "model/probes/extract_emit_filter_render_slot.py",
+          "sha256": "7a0c994e1eb94a885d1d6d5fd174c97867b322c000d7c6365b44afdffe1c8423"
+        },
+        {
+          "path": "model/derived_evidence/emit_filter_render_slot.json",
+          "sha256": "26d965a580e6441dd1fa7dc861398ae852b2ab8bddab285c747c6bfa6bf1b9d5"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "P-PUBLIC-HELDOUT-AFFINE-CLASS",
+        "evidence": "E-P-PUBLIC-HELDOUT-AFFINE-CLASS-NATIVE",
+        "scope": "Finite held-out public NSGlassEffectView validation on 25F80/M2/G14G: 20 regular/clear states with frames 133x61, 97x143, 171x52, 113x77, 63x181 and non-uniform, rotated, sheared and reflected layer affines absent from earlier retained public sets; two deterministic case orders (seeds 0, 7) times two independent processes each, 80 rows (40 below radius 5). Every row's exact Float32 render product, 3 mapped 264-byte argument copies and 3 same-event encoder-bound words equal f32(f32(radius)*f32(f32(T*S)*1.6f)) from the native Double operands; renderer control +0x408 zero; mipmap halving iff Surface flag bit 7. Native transform operand T equals max(|(a,b)|,|(c,d)|) of the read-back public layer affine (not the largest singular value; 28 rows distinguish them); the first mutation in each process reads back identity, so T follows the readback rather than the request. Finite; LG-P-SCALARS remains OPEN. Interpretive reconciliation: the earlier retained public caller-input witness E-P-BLUR-CALLER-INPUT-80 labels the native Double transform operand a 'selected renderer transform singular-value multiplier'; its checks compare only observed register words, so no retained number conflicts, but on non-conformal affines that label is refuted as a largest-singular-value interpretation by these rows."
+      },
+      "evidence": [
+        {
+          "path": "model/derived_evidence/public_heldout_affine_class_native.json",
+          "sha256": "518f27b41a745a30d7c608b7eeb4bd89e51965bfce6b28d21bfd0f6c81a2b614"
+        },
+        {
+          "path": "model/probes/target_public_heldout_affine_class_12.m",
+          "sha256": "ea68226ea366c470ab92f96854f1bf20cf25f4994262167e97a0d37cdc7a80f3"
+        },
+        {
+          "path": "model/probes/target_public_heldout_affine_class_b8.m",
+          "sha256": "4a33bfbb77727456ac57b165a95d275aeaa28897ba1c8fd9c68a5993e91acbd6"
+        },
+        {
+          "path": "model/probes/target_public_heldout_trace_identity.py",
+          "sha256": "7eac5747c7928cf9b79d5beeb64540aad381ebd6cdb8306f969f6bd12b14810d"
+        },
+        {
+          "path": "model/probes/build_public_heldout_affine_class_witness.py",
+          "sha256": "d165c7e89c4ee630177f44d7e73ade392b90cfad0115beecba3214e2deabdf98"
+        },
+        {
+          "path": "model/probes/target_public_transform_scale_native_trace.py",
+          "sha256": "6d1879a8f3146134224fe223cc11e46d101b870fd7f591ec7b85b52c63c18a1a"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "N-G14G-FOREGROUND-SDF-NONVACUOUS",
+        "evidence": "E-N-G14G-FOREGROUND-SDF-NONVACUOUS-DIRECT",
+        "scope": "Finite 25F80/M2/G14G owned-resource direct execution of glass_foreground_sdf_lph (vertex sdf_filter_vert_lph, BGRA10_XR premultiplied-blend key) from an owned serialized binary archive containing the exact retained native text 3cd1ce31 once; 18 mode/seed configurations, nine distinct output hashes, three distinct seed outputs in each of modes 0, 4 and 5. Two independent replays reproduce all input/output hashes and exact native-text containment with initialized buffer padding. Archive containment is not an independently decoded dispatch-region identity. Native-only: no AIR-reference pairing, instruction semantics or AIR/native equivalence."
+      },
+      "evidence": [
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct_nonvacuous.json",
+          "sha256": "431e66e2bdcda6a5be09916392e1d2894906dc0de87e5e2114dcf86a67636f85"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s1.out.bin.xz",
+          "sha256": "ae4bbd6a9f3051b54b7bcbe5e23c7ad2e20566a9f35a3700397e350c6308937d"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s2.out.bin.xz",
+          "sha256": "0b4455cb941e924d0880b6ad198d8905d08c896c1adc5f0d1c04051cdc18503c"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s3.out.bin.xz",
+          "sha256": "ef597f3b5b6f6fa27b89726d56cecf24afa3a0f4ca15e9d8c887a42f2e079c5c"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s1.out.bin.xz",
+          "sha256": "e1fabd226fab28feba038673b61bea7598d57bc3360a3d4ced059542ab191193"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s2.out.bin.xz",
+          "sha256": "444b527a7b2015b26d997db711d213f0a3d5f6422e63649da71bec7c101120de"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s3.out.bin.xz",
+          "sha256": "483bf5355604cd2867a89641e0f2d1d9402b1451e64e195a2c9bb173260168e1"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s1.out.bin.xz",
+          "sha256": "a50b63254111c8cde9c0863f45b90376bcbf3f1e90a4c8ea87e87bea3db9ad51"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s2.out.bin.xz",
+          "sha256": "32d4765c6c4ed3dbd6e1ac9e0e2fc5ad6076cd64cf8b323ac96c05a7bb31eacf"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s3.out.bin.xz",
+          "sha256": "b97b670d9cd1ff9fb23e854032291339b942ac2cfcf24777ee26533334191c8d"
+        },
+        {
+          "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/pipeline_archive.bin.xz",
+          "sha256": "107851df045234467cd762e6f7a3f061b6b1883fdd7446395412c414d0ee230f"
+        },
+        {
+          "path": "model/probes/foreground_sdf_direct_probe.swift",
+          "sha256": "80f4874257f6b9e8d3f49b9537822fec9e17b7905de8fbf7a9bb656c0f40861f"
+        },
+        {
+          "path": "model/foreground_sdf_direct_inputs.py",
+          "sha256": "bac410556fd4fa84b578ec4c33b168eb792194b2769ebe6e174d82c600709f1b"
+        }
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "LG-SR-NATIVE",
+      "stage": "S/R",
+      "statement": "Prove numerical equivalence between retained AIR SSA and executed M2/G14G native Glass programs.",
+      "known": "All 11 current native body classes have exact retained byte identity bridges, locally retained representative object bytes, unambiguous AIR counterparts, and full-text candidate partitions. v5 adds 24/24 exact AIR\u2194current-native paired outputs across six LPH Glass entrypoints, modes 4/5 and two seeds; this is finite counterexample-search evidence only. The four glass_foreground_sdf_lph pairs remain vacuous (one output hash), 10/11 classes have nonvacuous direct configurations, and authoritative G14G instruction semantics plus mechanical AIR/native equivalence remain unproved. A bounded pinned G13-derived decoder census now inventories forty candidate mnemonic forms and thirty-five candidate descriptor families across all eleven exact native text classes with no unparsed candidate forms. This is hypothesis-scoped disassembly only and neither validates authoritative executed G14G semantics nor discharges any AIR\u2194native equivalence obligation. Independent same-event driver-level native evidence now retains two 8-case SwiftUI Clear runs with 24 per-run live CPU\u2192264-byte argument buffer\u2192MTL encoder\u2192AGX render-driver-draw byte-equality joins and repeated pipeline-state labels for five actual native draws per case. This establishes the finite submitted argument identity, not authoritative shader program/ISA semantics, internal pipeline-to-AIR equivalence, or executed GPU numerical behavior. A finite owned-resource target experiment (E-N-G14G-FOREGROUND-SDF-NONVACUOUS-DIRECT) executes glass_foreground_sdf_lph using the BGRA10_XR premultiplied-blend pipeline key from an owned archive containing the exact retained native text 3cd1ce31 once. Eighteen mode/seed runs yield nine distinct output hashes with byte-identical independent repeats. This supplies nonvacuous native-only execution, not paired AIR output, validated G14G instruction semantics or semantic equivalence. The structural checker regenerates the eleven-class gap census; 0/11 relations are proved.",
+      "required_evidence": "Pair the retained native-only nonvacuous glass_foreground_sdf_lph configuration with independently evaluated AIR reference outputs; validate authoritative G14G descriptor/instruction semantics over every used path, and mechanically prove all 11 AIR/native semantic relations (or retain another exhaustive/formal proof). Finite matching outputs alone do not close this obligation.",
+      "status": "OPEN"
+    },
+    {
+      "id": "LG-Q-NUMERICAL",
+      "stage": "Q",
+      "statement": "Identify the exact runtime output-color, EDR, tone-map, dither, quantization and final-encoding chain.",
+      "known": "Exact standalone ColorSync/fixed-output evidence remains retained: ten float pixels, seven conversion stages, 150 exact chain rows and a 300-row fixed encoding oracle. v5 observed nontrivial display capability metadata (maximumPotentialEDR=2 on both trace seeds) but did not prove numerical EDR consumption, because its candidate source resources were zero/seed-identical and not trace-linked to the runtime output chain. The finite owned CARenderer experiment (E-Q-OWNED-CARENDERER-HEADROOM-FINITE) finds six layer headroom/tone-map configurations bit-identical over two seeds and two independent processes; 128 extended-linear sRGB half words agree exactly with rounded CoreGraphics/ColorSync conversion. The owned path does not establish active-display EDR consumption or final output lineage.",
+      "required_evidence": "Retain a repeated two-seed same-case runtime lineage from exact ColorSync destination bytes through the actual output-management resource, prove nontrivial EDR/headroom consumption bit-exactly, and retain ordered tone-map/dither/quantization/final-encoding behavior through exact active-display final internal-target bytes.",
+      "status": "OPEN"
+    },
+    {
+      "id": "LG-P-SCALARS",
+      "stage": "P",
+      "statement": "Close remaining unrestricted CPU scalar/geometry producers required for direct evaluation from public state.",
+      "known": "Post-v5 reconciliation validates 9 of the 10 required scalar/geometry families on the exact live Glass route (fragment binding 1, 272 bytes): displacement matrix; edge-bleed blur; shadow offset; shadow blur; all nine face/bleed/shadow color-matrix rows; shadow-face opacity; bleed-darken; holding-tone opacity; and clamp/gamma. The legacy pre-v5 family_proofs file remains a historical 0/10 baseline. Only final_blur_radius_scale remains open: v5 exposes a regime change at radius 5, but the <5 branch lacks independent held-out validation and the render/downsample scale-selection producer is not retained. The exact selected-input CPU arithmetic is now independently verified across 48 live cases: f32(f32(key164_f64) * f32(f32(transform_scale_f64 * surface_scale_f64) * 1.6f32)), with exact source/upload/binding joins and eight public plus twelve private diagnostic validation cases. One missing immediate product checkpoint is bounded by its original later product-register observation. These do not prove the public producer of surface_scale or generalize the historical radius-5 threshold. Exact ImagingNode caller/LayerNode child bodies and 64 finite child-call result to Glass scale operand joins are now retained: the caller initializes (1,1), and the relevant child returns scale 0.5 or 0.25 before Glass consumes it. All 64 retain emit_filter nesting; 63 also retain the FilterNode entry. The cached LayerNode path is now verified in 32 finite cases: exact cache +0x1c/+0x30 loads supply the output scale and returned Surface, and the same output scale reaches the live Glass double operand. The earlier BackdropGroup::layer_item lookup witness alone did not establish the writer. New target-native live experiments on November 6, 2026 identify the precise writer chain for two public NSGlassEffectView styles: CABackdropLayer.scale (regular 0.25; clear 0.5) -> CABackdropLayer _copyRenderLayer -> CA::Render::BackdropLayer::commit_layer -> BackdropGroup::retain_group_common -> Updater::prepare_layer -> capture_backdrop clamp to [0.01,1] or an unobserved reciprocal override -> filter_backdrop cache +0x18 to +0x1c -> optional prepare_blur_mipmap halving when Surface+0x94 bit 7 is set -> LayerNode::retain_surface consumer. Address-matched LLDB traces and exact native instruction bytes verify these two paths. A single-view regular/clear/regular/clear intervention reversibly changes the getter 0.25/0.5 and exact nonzero Metal output bytes. Both measured final cached scales are 0.25. This resolves the cache-field writer for these finite public style paths; universal selection, unobserved branches, and historical radius-5 cases are not closed. Further native evidence now independently reproduces the historical radius-5 discontinuity in high-contrast offscreen pixels under private CAFilter.inputBlurRadius perturbations: radii below 5 share a distinct observed output class from radii at or above 5, with retained above-threshold timing variation. A byte-identical installed GlassBackgroundFilter::render and MetalBufferPool::encode_fragment_arg pair were then traced at nine radii spanning 5. The exact CPU result was f32(f32(radius)*f32(1.6)) throughout, with 27 product observations and 81 matching 4-byte fragment-argument source words (index 1, length 264, offset 88). A cleanup-isolated repository LLDB probe independently reproduced all 108 observations; the threshold output change is not due to a switch in this specific multiplication. The new sweep lacks same-event final GPU draw/display lineage and derives its radius from private filter mutation, so universal public-to-renderer closure is not established. Additional target-native evidence on November 6 shows that AppKit NSGlassEffectView declares exactly two style enum values, regular and clear (exact SDK header hash retained). For both styles the public geometry blur radius follows a bit-exact Double interpolation-and-clamp rule on 52 independent readback cases (22 integer and 30 fractional/threshold), with a self-cleaning native reproducer. The native SwiftUI SDFStyle provider reads its field at x20+0x98, multiplies by exactly 0.5, and supplies CAFilter.inputBlurRadius (eight exact native cases). An LLDB hardware watchpoint identifies the upstream material-provider allocation/copy chain through DesignLibrary.GlassMaterialProvider.Resolved.resolveLayers, SwiftUI.Material.Layer.Filter.caFilter and _AnyHashableBox. A further independent fresh-checkout native reproducer proves eight entirely PUBLIC style/geometry cases have eight exact CPU Float32 blur words, 24 full 264-byte mapped Metal argument-buffer copies and 24 same-event encoder-bound MTLBuffer byte-identity joins. All 252 regression tests passed at that frontier; none of these 52/8 samples is by itself an exhaustive proof for other public/environment and renderer states. Corrected, independently repeated public NSGlassEffectContainerView experiments varying spacing/merging, tint, rasterization, root contentsScale, and a 1.5\u00d7 public child affine transform: all eight original cases yield one exact GlassBackgroundFilter::render Float32 input+factor 0x3ecccccd and one capture_backdrop reciprocal-control read of zero. The prior claim that the transform case produced no new native blur evaluation was an instrumentation error: LLDB `run` had already stopped at the first case marker, but the logger initialized case=-1, shifting all subsequent case labels. A corrected before-mutation marker and case=0 initialization reproduce eight positive calls. Separate eight-case repeated transform and style controls confirm every tested transform step also reaches native blur evaluation; in a separate striped-backdrop diagnostic the transform-only offscreen texture hash was unchanged while style switching did alter it. That finite texture equality does not extend to unrestricted transform behavior. On the eight regular/clear style+geometry cases, source-to-buffer upstream checks show +0x408 reciprocal control zero; the native nonzero reciprocal branch exists but is not exercised, and the two syntactic direct stores to offset +0x408 elsewhere in QuartzCore do not establish that they write the same OGL Renderer object. A fresh-checkout self-cleaning native reproducer records eight zero-control reads. A further self-cleaning and independently re-executed 17-case public container scale grid now covers root.contentsScale 0.5,1,1.5,2,3,4 and child affine scales 0.5,1,1.5,2,3, with tint/raster variations and both public styles. All 17 invoke target GlassBackgroundFilter::render and capture_backdrop once; all 17 supply native Float32 multiplier 0x3ecccccd and native OGL Renderer reciprocal-control zero. Combined with corrected eight original container cases, 25 public container cases are now independently reproducible and verified. This only establishes the bounded offscreen path; arbitrary display, public environment and alternative renderer routes are not exhaustively proved. Subsequent exact-target DesignLibrary evidence constrains the local normal-return SDFStyle\u2192CAFilter handoff and provides four retained native aggregate/copy joins, with two negative candidate writers, while twenty public regular/clear radius interpolations have exact target Double replay and same-process source\u2192SDFStyle\u2192QuartzCore\u2192Metal encoder chains. Controlled child-affine transform interventions then reveal why 0.4f is not a universal public blur multiplier: thirty-two public cases reproduce the exact existing Float32 native transform\u00d7surface scale rule and ninety-six complete bound Metal argument joins; eighty additional public affine/width cases retain 240 complete bindings and expose Surface+0x94 bit-7 halving for regular Glass beyond the observed 2.01\u20132.02x interval on one 500x500 offscreen scene. Four first-of-width regular mutations request transform 2.0 but consume native transform 1.0; the first regular 0.25x initialization similarly consumes 1.0. Two of the eighty immediate Double product checkpoints are absent, without inventing missing observations. These are finite repeatable native observations, not exhaustive public writer/selection reachability, and do not establish on-GPU numerical execution. The historical radius-5, reciprocal-control nonzero branch and unrestricted alternate render/surface states remain unresolved. A new public SwiftUI Glass.clear straight-rectangle 8-case experiment (including the 19-point target and independent held-outs) retains two independent target 25F80/M2 CARenderer process reproductions: exact same-event native CAFilter blur input and backdrop scale 0.5; renderer reciprocal control 0; Surface flag 0x82 and selected mip/cache scale 0.5\u21920.25; exact Float32 blur operand 2.0 for 19pt; three identical 264-byte source-to-Metal encoder-bound argument copies per case; and runtime glass_background_sdf_no_bleed_lph plus copy/downsample compute-function loads, with subsequent draw events. Two offscreen texture hash families and the 48.5pt blur control are independently reproduced. This finite join does not prove unrestricted producer selection, an exact pipeline/resource-to-draw identity join, executed G14G arithmetic, active-display EDR or other global obligations. A further independently repeated 8-case native AGXG14G driver trace now shows 40 actual driver draw calls per run, three labeled render-pipeline objects per case, and 24 exact live MTLBuffer argument-content joins per run: 264-byte CPU source, pool copy, encoder binding, and byte-for-byte driver-readback at fragment index 1 on the actual draw. For the 19pt straight SwiftUI Clear case the index-1 byte offsets are 1136/2640/4832 and blur word 0x40000000 (Float32 2.0); a 48.5pt public control changes the word and offsets. This resolves the selected finite native draw-binding gap, NOT unrestricted scale-selection producers, actual shader-program identity behind a pipeline label, or numerical on-GPU execution. New finite target-native reciprocal-override evidence repeats 54 public regular/clear offscreen geometry and affine/width-mipmap configurations in two independently launched processes each (108 exact internal renderer-control/scale reads). All observed +0x408 controls are zero, Float32 +0x48 scale is 0.25 regular/0.5 clear, and two potential +0x408 direct-store sites have no observed hits. These remain bounded negative and selected-input observations, not an exhaustive public state or writer proof, a nonzero-branch impossibility result, or universal final_blur_radius_scale closure. A target-locked 1048-byte LayerNode::retain_surface branch lemma now establishes the direct cached Float32 output transfer at native +0x384/+0x3e0 with AArch64 bit-1 guard at +0x3c8; an independently launched four-process offscreen experiment captures 54 public geometry/affine/width cases, two repeats per configuration, with 108 exact native cache load -> s8 -> float& output writes. The 34-case matrix includes 12 selected 0.125 scale cases besides 0.25, showing the guarded output path carries nonbaseline mipmap-selected scales. This newly narrows the cached LayerNode output subpath, but does not determine all public writers, surface/cache selection or reachable alternate paths, nonzero reciprocal overrides, DesignLibrary source branches, or unrestricted final_blur_radius_scale. New target-locked machine-code and native writer provenance now supplies a previously missing bounded Surface+0x94 mipmap-control producer chain: MetalContext::create_variable_blur_mip_surface reads [sp+0xc0] and sets/clears bit7 on the newly created Surface; its later exact store sets bit1; prepare_blur_mipmap reads the same Surface and conditionally halves cache+0x1c via Float32 multiplication by 0.5. Two public regular/clear geometry/affine/width stimuli (20+34 cases) repeated in two independent native processes each retain 108 bit-exact same-object flag-producer-to-mipmap-scale decisions, cross-checked against older independent native scale witnesses. The internal stack Boolean's complete upstream public-state producer and alternate Surface creation/selection branches are not structurally exhausted, so the global scalar obligation stays OPEN. Target-native CA::OGL::compute_variable_blur_parameters has now been identified and its entire 1,124-byte instruction body retained. The observed public-state integer mip-level w4 is produced by bounded log2f/Float32 arithmetic over native dimensions and two scale inputs (Float32 factor 1.6); its exact output structure at helper+8 is read as creator w4, gated by a separate global byte, then directly sets Surface bit7. 100 public geometry, affine, near-threshold and fine-threshold Glass cases, each repeated in two independent 25F80/M2/G14G processes, retain 200 full native input->helper result->Surface flag causal joins. They reproduce the observed transform transition around 2.01\u20132.02 without treating the sampled finite formula as universal. The entire public-state derivation of those helper inputs and all alternate renderer/material/surface paths remains absent. New fixed-target exact native caller body and 160 repeated public same-event joins across 80 geometry/affine/near/fine cases trace BackdropGroup+0x2cc/+0x2d0 Float32 blur/other inputs and BackdropBuffer+0x18 Float32 capture scale through the renderer transform's selected Double singular factor, rounded Double-to-Float32 combined factor, two Float32 products and the exact compute_variable_blur_parameters input ABI. The helper output and same-Surface bit7 choice independently agree with the prior 100-case native producer and 80-case public encoder witnesses; occasional intermediate arithmetic debugger checkpoint misses are recorded, never filled. This strictly narrows the bounded public-to-native caller scalar path but is not an exhaustive public-state producer or global closure. New exact-target Updater::prepare_layer instruction windows and native hardware-write investigation identify the previously missing two BackdropGroup Float32 field writers: secondary +0x2d0 at unslid 0x18a794994 and selected public radius +0x2cc at unslid 0x18a794a5c, with an unexercised conditional alternative at 0x18a794a3c. A self-cleaning native public experiment repeats 20 geometry and 34 affine/width regular/clear Glass states twice (four independent 25F80/M2/G14G processes), retaining 108 exact target-native actual pre-write register -> post-write field -> same BackdropGroup pointer -> mipmap helper input/result -> Surface flag chains. Values independently match the prior full public geometry and 100-case helper witnesses; 27 public radii below 5 and 27 at/above 5 cover the upstream source values only. Unrestricted material-provider selection, alternate field writers, and historical radius-5 final GPU/downsample behavior remain unproved. A static exact-body census of the installed 25F80 QuartzCore capture_backdrop (16,772 bytes), filter_backdrop (3,736 bytes) and prepare_blur_mipmap (500 bytes) bodies enumerates all 13 immediate stores intersecting BackdropBuffer +0x18..+0x1f: besides the three runtime-observed writers (clamp, +0x18->+0x1c copy, bit-7 half) it identifies five unobserved writer branches (construction zero-init, reciprocal override, failure-path zero, MeshTransform resample reset of +0x1c to exactly 1.0f between filter_backdrop and prepare_blur_mipmap, and a filter_backdrop Float32 multiply of +0x1c by an emit_filter out-scale) and two unresolved frame-pointer stores; emit_filter never stores through its out-scale pointer and only forwards it to one virtual call whose implementations are not enumerated. The observed finite chain is therefore not the complete intraprocedural writer set. An independent held-out public validation (E-P-PUBLIC-HELDOUT-AFFINE-CLASS-NATIVE) adds 20 regular/clear NSGlassEffectView states with previously unsampled frames and non-uniform, rotated, sheared and reflected affines, each under two deterministic case orders and two independent 25F80/M2/G14G processes (80 rows, 40 below radius 5): every exact render product and all 480 same-event 264-byte copy/bind words match f32(f32(radius)*f32(f32(T*S)*1.6f)) bit-exactly, with renderer control zero and halving iff Surface bit 7 (including regular 0.125 at T=2.0 on a 113x77 frame). The native transform operand equals the larger axis-image norm max(|(a,b)|,|(c,d)|) of the read-back public layer affine, not the largest singular value (28 discriminating rows), and the first public mutation in each process reads back an identity affine, so the same requested public state yields a different native operand and 264-byte word depending on mutation history. These remain finite observations; the public producer under all states, the reciprocal-override branch and the structural bit-7 predicate stay open. Exact authenticated vtable slot +0x68 resolution in the retained QuartzCore image identifies 11 vtables and three distinct hash-bound implementations (FilterSubclass::render, GaussianBlurFilter::render, VariableBlurFilter::render); the downstream virtual targets and writes through out_scale are not resolved (E-P-EMIT-FILTER-RENDER-SLOT-RESOLUTION).",
+      "required_evidence": "Structurally derive or exhaust all reachable writer/selection paths in DesignLibrary.GlassMaterialProvider and SwiftUI SDFStyle beyond the 52 public frame/style heldouts, including view hierarchy/containers, tint and environment-dependent branches. Prove public/render-driven choice of LayerNode cache scale, reciprocal override, surface/mipmap/downsample and transform paths for all reachable states, including historical radius-5 behavior, instead of assuming the 0.25 cached scale or 0.4 rendered factor observed in eight current cases is universal. Generalize the now-exact eight-case public CPU\u2192full-MTLBuffer encoder join and independent held-out validation to the entire declared target domain, then integrate with the nine previously validated scalar families through a deterministic verification that derives 10/10 rather than edits status booleans. The global unrestricted obligation remains OPEN until those requirements are met. The purported public child-transform no-recompute anomaly was disproved by corrected native case alignment and is not a remaining requirement; future probes must place the initial case marker before public mutation and initialize the event index to zero. Verify true cache reuse only if separately grounded by exact same-case actor/resource events. In particular, structurally derive the public affine-transform update ordering, the Surface+0x94 mipmap-selection predicate across renderer and display states, and any nonzero Renderer+0x408 reciprocal-control producer; the observed 2.01\u20132.02x transition is not a universal decision law. The direct MetalContext Surface bit7 writer and conditional half-scale consumer are now joined on the finite public 54-case domain. Derive the upstream creation-time internal [sp+0xc0] Boolean from the entire reachable public/material/renderer state, including the observed affine 2.01-2.02 transition and alternate Surface/renderer code paths, rather than generalizing these finite joins. The finite 100-case helper mip-level selection law is now retained with full target native function bytes. To close the global family, prove from all reachable public hierarchy/material/renderer states how the native integer dimensions and Float32 scale inputs are created, prove the internal global gate and any alternate helper/Surface paths structurally, establish the historical radius-5 behavior and validate complete public-to-fragment producer equations without assuming the observed finite log2 thresholds generalize. Remaining source-to-caller obligations include structural proof from all public and environment states to BackdropGroup two Float32 parameter fields, actual renderer 2x2 transform selection, BackdropBuffer source selection, all guarded alternative branches and historical radius-5 below-threshold heldouts, without relying solely on finite repeated public-state samples. The selected finite +0x2cc/+0x2d0 writer path is now source-to-consumer joined with exact native opcodes. To close the global claim, structurally exhaust the upstream CAFilter/BackdropGroup item source and property getter across all public/material/environment states, all writer branches including alternative +0x2cc at 0x18a794a3c and other mutation paths, and validate the historical final_blur_radius_scale below-5 behavior through actual renderer/downsample choice without assuming group-radius writer equality is a global renderer proof. Additionally determine, for all reachable public states, whether the MeshTransform 1.0f reset (0x18a684f58), the emit_filter out-scale multiply (0x18a8ef698), the failure-path zero (0x18a6820d0) and the reciprocal override (0x18a681e4c) are reachable, and resolve the two frame-pointer stores and all callee/other-function writers of BackdropBuffer +0x18/+0x1c. Resolve downstream out_scale writes through FilterSubclass slot +0x60 and Context blur_surface / variable_blur_surface, including reachable implementations outside the retained QuartzCore image.",
+      "status": "OPEN"
+    }
+  ],
+  "disposition": "Reviewed upstream frontier, not admitted to pinned library provenance or counted as a library proof."
+}

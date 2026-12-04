@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / G14G",
+  "domains": [
+    {"id":"cpu-resolved","availability":"retained-and-public-controls","scope":"Native public resolved scalar/vector animation, color and layout arithmetic; retained instruction words and independent replay.","paths":["evidence/qualification/native-spring-batch","evidence/qualification/native-color-resolution","evidence/qualification/native-mounted-shape"]},
+    {"id":"owned-metal","availability":"live-verified","scope":"Owned public Metal compute dispatch, texture readback, raw Float32 queries and half output, local command/resource labels and actual GPU timestamps; no WindowServer or native Glass pipeline identity.","paths":["evidence/qualification/owned-observation/sampler.json.gz","native/observation/observe.py"]},
+    {"id":"mounted-model","availability":"retained-finite","scope":"Owned inactive mounted public layer graph and read-back state; static bounds, transform and shape selection, not private descriptors or actual GPU capture.","paths":["evidence/qualification/native-mounted-scale","evidence/qualification/native-mounted-shape"]},
+    {"id":"retained-private","availability":"retained-only-until-authorized","scope":"Retained native instruction evidence and finite owned-process joins; no assumption of current private helper accessibility.","paths":["evidence/oracle/model/OPEN_PROOFS.json","evidence/qualification/owned-observation/oracle-frontier.json"]},
+    {"id":"active-window-analysis","availability":"blocked-do-not-retry","scope":"Discarded fractional-scale active-window batch; no rerouting or equivalent blocked analysis.","paths":["evidence/qualification/window-activation","evidence/qualification/native-mounted-scale"]},
+    {"id":"private-helper-inspection","availability":"blocked-do-not-retry","scope":"Previously denied private helper body inspection; only retained instruction evidence or genuinely independent permitted observations.","paths":["docs/NATIVE_RENDER_STATE.md"]},
+    {"id":"active-display-lineage","availability":"unestablished","scope":"No supported full active display ColorSync/resource/EDR/dither/presentation causal join; owned offscreen targets are not active display.","paths":["evidence/oracle/model/OPEN_PROOFS.json","evidence/qualification/owned-observation/oracle-frontier.json"]},
+    {"id":"native-event-source","availability":"unestablished","scope":"Owned public event callbacks may be observed when authorized; actual private focus/transaction/frame linkage not established; no global injection or protected process attachment.","paths":["evidence/qualification/native-focus-coordinate","evidence/qualification/native-wrapper-transaction"]},
+    {"id":"native-gpu-semantics","availability":"retained-finite","scope":"Finite direct native shader cases including newer nonvacuous foreground; authoritative G14G ISA and exhaustive AIR/native equivalence not established.","paths":["evidence/oracle/model/OPEN_PROOFS.json","evidence/qualification/owned-observation/oracle-frontier.json"]},
+    {"id":"native-source-lineage","availability":"unestablished","scope":"Actual capture texture/crop, reduction and same-frame resource lineage not established by model-layer geometry.","paths":["evidence/qualification/native-mounted-shape","evidence/oracle/model/OPEN_PROOFS.json"]}
+  ]
+}

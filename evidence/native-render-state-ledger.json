@@ -1,5 +1,7 @@
 {
   "schema": 1,
+  "closureMatrix": "evidence/native-closure-matrix.json",
+  "observationInfrastructure": "evidence/qualification/owned-observation/capabilities.json",
   "target": "25F80 / Apple M2 / G14G",
   "baselineCommit": "f214de60e0316c9af867fc9b0f5dfd3e224f3c04",
   "objective": "Complete native render-state equivalence across space, time and interaction; authored extensions excluded.",
@@ -102,6 +104,8 @@
         "source-capture"
       ],
       "evidence": [
+        "evidence/qualification/owned-observation/sampler.json.gz",
+        "native/observation/observe.py",
         "docs/BGRA8_SOURCE.md"
       ],
       "limitation": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls."

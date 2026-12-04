@@ -1,0 +1,20 @@
+{
+  "repository": "lukehanna12/liquid-plexiglass-oracle",
+  "commit": "db696c3a43f0d1284103e4059c1cfe01ef7ca484",
+  "sources": [
+    {
+      "path": "model/probes/target_bgra8_linear_sampler.m",
+      "sha256": "f92a99e4d46bef28cce8629a92e14ceb68e09e9115e3d6249626e9aa202cf30f"
+    },
+    {
+      "path": "model/bgra8_linear_sampler.py",
+      "sha256": "1bede6ea2811ce5d0333521216e29ce07397c113b88826475be920a98e05e153"
+    },
+    {
+      "path": "model/primary_evidence/target_gpu/bgra8_linear_sampler.json",
+      "sha256": "a2a2c495fd3d7ccf257ddf0a700ee3522bea8246be370d4d1ea157e4da018d97"
+    }
+  ],
+  "adapter": "OracleSampler.m (instrumented public probe derivative)",
+  "reference": "oracle_sampler_reference.py (byte-identical independent reference)"
+}

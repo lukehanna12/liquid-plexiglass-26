@@ -105,3 +105,16 @@ The original env-platform obligation advances from open to bounded-native withou
 The immutable 116-operation baseline remains unchanged. The comp-topology obligation advances from open to bounded-native on 663 owned inactive mounted native Regular/Clear full-graph observations across seven public shape families. A consistent 13-node model-layer tree and named output/highlight dependencies are verified; actual GPU pass execution is not inferred. The retained 407 static projections and 256 transformed projections include 84 fresh independent affine controls after model construction. Public transformEffect maps to wrapper affine and layout-direction-dependent translation: 172 paired cases provide 1,032 exact matrix/position fields, with 84 further matrix checks. The observed bounds producer projects forward and inverse AABBs, snaps both local edges at the explicit native display scale, then projects forward and inverse again before circle fitting or Float32 content narrowing. Maximum static analytic residual is 2.842170943040401e-14 and transformed analytic residual is 1.3500311979441904e-13; seven transformed triangle cases retain one Float32-step extent differences, maximum 7.62939453125e-6. The actual resolved read-back rect supplies 5,967 exact optical and 5,967 exact element fields across 461 bounds-backed and 202 contents-backed cases, including 558 actual curve reads. Content-backed integer bounds expand by eight points per edge; 20 content CGImage metadata observations and 30 nil-content controls qualify the sampled image extent/format, not the separate backdrop capture resource.
 
 Evidence is attached to the original transform, bounds and radius-source obligations, but their status remains open: the legacy private SDF inventory requires instruction-source ranges and these public model-layer observations do not establish them. No denominator expansion or private instruction proof is inferred. Actual GPU resource lineage, private descriptor selection, arbitrary geometry, source capture, native event and display execution remain unresolved. The previously blocked fractional-scale active-window analysis is not repeated or counted as qualified. Independent Python, Rust and JavaScript replay, exact source provenance, release gates and the continuous resolution-independent renderer are retained; no optical shader or Mosaic change.
+
+## Sequential program pass 01 | closure worklist and owned observations
+
+The shared dependency worklist and reusable measurement workflow are described
+in [NATIVE_OBSERVATION.md](NATIVE_OBSERVATION.md). The worklist preserves all
+116 baseline IDs and 37 admitted operations, and records the three current
+Oracle obligations without changing their closure criteria. The owned public
+Metal sampler fixture repeats the retained six-case Oracle domain in two
+physical target processes, including actual texture readback, completed
+command-buffer state, event/resource labels and GPU timing. All 49,152
+half words match the independent numerical replay. This infrastructure
+result does not close any baseline uncertainty or establish actual native
+Glass GPU program or active-display lineage.
