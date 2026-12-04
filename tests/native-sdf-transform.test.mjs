@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {nativeSdfTransform,nativeSdfHalfExtents,nativeSdfResolvedPrefix,decodeNativeSdfPrefix,nativeSdfAirPoint} from "../web/index.mjs";
+const d=new DataView(new ArrayBuffer(4));
+const val=x=>{d.setUint32(0,parseInt(x,16));return d.getFloat32(0)};
+const word=x=>{d.setFloat32(0,x);return d.getUint32(0).toString(16).padStart(8,"0")};
+test("resolved producer reconstructs identity binding and signed face route",()=>{
+ const seen=new Set(),retained=JSON.parse(readFileSync(new URL("../evidence/qualification/native-controls/bindings.json",import.meta.url)));
+ for(const row of retained["clear-dark-true"].trace.rows.filter(r=>r.size===264)){
+  const b=Buffer.from(row.hex,"hex"),mode=b.readFloatLE(8);
+  if(![4,-4].includes(mode))continue;
+  const out=nativeSdfResolvedPrefix({size:[68.5,24],inset:0,normalBlend:0,mode:4,radius:6,shapeFlags:1,faceEnabled:mode===4});
+  assert.deepEqual(Buffer.from(out),b.subarray(0,48));
+  const q=nativeSdfAirPoint(decodeNativeSdfPrefix(out),{position:[34.25,0],uv:[.5,.5],fwidth:1});
+  assert.equal(q.coverage,mode===4?.5:0);seen.add(mode);
+ }
+ assert.deepEqual([...seen].sort(),[-4,4]);
+});
+test("resolved geometry guards and asymmetric transformed prefix",()=>{
+ assert.deepEqual(nativeSdfTransform(),{normalMatrix:[1,0,0,1],areaScale:1,reciprocalAxisScale:1});
+ assert.deepEqual(nativeSdfHalfExtents([60,40],2,3),[57,37]);
+ assert.equal(nativeSdfTransform([-1,0,0,1]).areaScale,-1);
+ assert.throws(()=>nativeSdfTransform([1,2,2,4]));
+ assert.throws(()=>nativeSdfHalfExtents([1,1],-1,0));
+ assert.throws(()=>nativeSdfHalfExtents([1,1],1,1));
+ assert.throws(()=>nativeSdfResolvedPrefix({size:[10,10],inset:0,normalBlend:0,mode:4,radius:2,shapeFlags:0}));
+ const p=decodeNativeSdfPrefix(nativeSdfResolvedPrefix({transform:[1.2,.35,-.25,.8],size:[60,40],inset:0,normalBlend:.25,mode:5,normalized:[8,3,12,6],shapeFlags:1,faceEnabled:true}));
+ assert.equal(p.mode,5);assert.ok(p.lanes.every(x=>x<0));
+});
+test("independent compiled binary32 witness",{skip:!process.env.LP_SDF_TRANSFORM_CASES},()=>{
+ let n=0;
+ for(const line of readFileSync(process.env.LP_SDF_TRANSFORM_CASES,"utf8").trim().split("\n")){
+  const a=line.split(" "),r=nativeSdfTransform(a.slice(0,4).map(val));
+  assert.deepEqual([...r.normalMatrix,r.areaScale,r.reciprocalAxisScale].map(word),a.slice(4,10),line);
+  assert.deepEqual(nativeSdfHalfExtents(a.slice(10,12).map(Number),Math.abs(r.areaScale),val(a[12])).map(word),a.slice(13,15),line);n++;
+ }
+ assert.equal(n,30000);
+});

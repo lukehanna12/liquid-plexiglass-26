@@ -22,6 +22,7 @@ jobs:
       - run: python3 scripts/check-native-sdf-joins.py
       - run: python3 native/verify-sdf-floor.py
       - run: python3 native/verify-sdf-materializer.py
+      - run: python3 native/verify-sdf-transform.py
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
       - run: cargo test --all-features
