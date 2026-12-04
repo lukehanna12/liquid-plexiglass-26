@@ -37,6 +37,89 @@ export function resolvedScalarSpringFinished(delta,position,velocity,acceleratio
 const vectorWidth=kind=>kind==="pair64"?4:kind==="scalar32"||kind==="scalar64"?1:0;
 const springRound=kind=>kind==="scalar32"?f:x=>x;
 const finiteVector=(xs,n)=>Array.isArray(xs)&&xs.length===n&&Array.from(xs).every(Number.isFinite);
+// Private DesignLibrary sparse numeric lanes, with caller-resolved opaque
+// equality labels. Sorted results are a canonical interchange form, NOT
+// the native hash-table traversal order. Norm takes explicit slot order.
+function materialSparse(entries){
+ if(!Array.isArray(entries)||entries.length>4096)throw RangeError("Invalid resolved material sparse vector");
+ const m=new Map();
+ for(const e of entries){
+  if(!Array.isArray(e)||e.length!==2||!Number.isSafeInteger(e[0])||e[0]<0||!Number.isFinite(e[1])||e[1]===0||m.has(e[0]))throw RangeError("Invalid resolved sparse entry");
+  m.set(e[0],e[1]);
+ }
+ return m;
+}
+function materialSparseResult(m){
+ if(m.size>4096)throw RangeError("Resolved sparse extent overflow");
+ return Object.freeze(Array.from(m).sort((a,b)=>a[0]-b[0]).map(e=>Object.freeze(e)));
+}
+export function resolvedMaterialSparseCombine(lhs,rhs,subtract=false){
+ if(typeof subtract!=="boolean")throw RangeError("Invalid material sparse operation");
+ const a=materialSparse(lhs),b=materialSparse(rhs);
+ for(const [key,value] of b){
+  const v=subtract?(a.get(key)??0)-value:(a.get(key)??0)+value;
+  if(!Number.isFinite(v))throw RangeError("Material sparse overflow");
+  if(v===0)a.delete(key);else a.set(key,v);
+ }
+ return materialSparseResult(a);
+}
+export function resolvedMaterialSparseScale(entries,factor){
+ const a=materialSparse(entries);
+ if(!Number.isFinite(factor)||factor===0)throw RangeError("Unqualified material sparse scale");
+ for(const [key,value] of a){
+  const v=value*factor;
+  if(!Number.isFinite(v)||v===0)throw RangeError("Unqualified material sparse scale result");
+  a.set(key,v);
+ }
+ return materialSparseResult(a);
+}
+// Native norm join. The independent extra payload is NOT inferred or
+// ignored. Sparse values must be supplied in actual native slot order.
+export function resolvedMaterialNorm(scalar,pair,orderedSparse,extraNorm){
+ if(!Number.isFinite(scalar)||Math.fround(scalar)!==scalar||!finiteVector(pair,2)||!Array.isArray(orderedSparse)||orderedSparse.length>4096||!Array.from(orderedSparse).every(x=>Number.isFinite(x)&&x!==0)||!Number.isFinite(extraNorm)||extraNorm<0)throw RangeError("Invalid resolved material norm");
+ let partial=Math.fround(scalar*scalar);
+ for(const value of orderedSparse)partial+=value*value;
+ partial+=pair[0]*pair[0]+pair[1]*pair[1];
+ const total=partial+extraNorm;
+ if(!Number.isFinite(total))throw RangeError("Material norm overflow");
+ return Object.freeze({partial,total});
+}
+// Concrete native Color.ResolvedHDR._Animatable: four Float32
+// arithmetic lanes plus one Float32 metadata lane. Metadata is not a
+// norm or scale operand. Its finite max rule is instruction-derived;
+// live captures in this batch retain equal metadata values.
+function materialHDR(color){
+ if(!finiteVector(color,5)||!color.every(x=>Math.fround(x)===x))throw RangeError("Invalid resolved HDR payload");
+}
+export function resolvedMaterialHDRCombine(lhs,rhs,subtract=false){
+ materialHDR(lhs);materialHDR(rhs);
+ if(typeof subtract!=="boolean")throw RangeError("Invalid HDR operation");
+ const result=lhs.slice(0,4).map((x,i)=>Math.fround(subtract?x-rhs[i]:x+rhs[i]));
+ result.push(lhs[4]>rhs[4]?lhs[4]:rhs[4]);
+ if(!result.every(Number.isFinite))throw RangeError("HDR arithmetic overflow");
+ return Object.freeze(result);
+}
+export function resolvedMaterialHDRScale(color,factor){
+ materialHDR(color);
+ if(!Number.isFinite(factor)||!Number.isFinite(Math.fround(factor)))throw RangeError("Invalid HDR scale");
+ const result=color.slice(0,4).map(x=>Math.fround(x*Math.fround(factor)));
+ result.push(color[4]);
+ if(!result.every(Number.isFinite))throw RangeError("HDR scale overflow");
+ return Object.freeze(result);
+}
+// Native color norm and extra-object sum in explicit native slot order.
+// No private dictionary/key selection or metadata producer is inferred.
+export function resolvedMaterialHDRNorm(orderedColors){
+ if(!Array.isArray(orderedColors)||orderedColors.length>4096)throw RangeError("Invalid resolved HDR norm");
+ let total=0;
+ for(const color of orderedColors){
+  materialHDR(color);
+  const a=color.slice(0,4).map(x=>Math.fround(x*x));
+  total+=((a[2]+a[3])+a[1])+a[0];
+ }
+ if(!Number.isFinite(total))throw RangeError("HDR norm overflow");
+ return total;
+}
 // Native delay/speed/logical wrapper clock. The caller supplies the
 // explicit wrapper stack in construction order (inner to outer).
 // Logical completion is resolved AFTER child execution; the outermost

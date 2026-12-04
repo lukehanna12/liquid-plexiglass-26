@@ -610,16 +610,24 @@
       "status": "bounded-native",
       "dependencies": [
         "time-spring-recurrence",
-        "numeric-cpu"
+        "numeric-cpu",
+        "time-material-sparse-add-resolved",
+        "time-material-sparse-scale-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-norm-resolved",
+        "time-material-extra-norm-reduction"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-vector-dispatch/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py"
       ],
-      "limitation": "Native private scalar add/sub dispatch: 100 bit-exact joins, one same-representation opaque sparse cancellation; private nonzero pair lanes, semantic sparse keys and extra dictionary remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands."
+      "limitation": "Private scalar, opaque sparse and concrete HDR color arithmetic causally joined through actual Regular/Clear tint/geometry animations. 178 sparse add/sub, 80 sparse scale, 30 mixed norm, 360 HDR arithmetic and 72 complete HDR norm joins plus 44 extra aggregation calls. Semantic material keys, table allocation/order, nonzero private pair, differing metadata and automatic payload production remain open.",
+      "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
     },
     {
       "id": "time-initialization",
@@ -647,7 +655,9 @@
         "time-vector-transport",
         "time-spring-recurrence",
         "time-finish-resolved-scalar",
-        "time-wrapper-logical-resolved"
+        "time-wrapper-logical-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-extra-norm-reduction"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
@@ -655,9 +665,11 @@
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py"
       ],
-      "limitation": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open.",
+      "limitation": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open.",
       "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
     },
     {
@@ -1980,6 +1992,105 @@
       ],
       "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open.",
       "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption."
+    },
+    {
+      "id": "time-material-sparse-add-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs",
+        "evidence/qualification/native-spring-batch/receipt.json"
+      ],
+      "limitation": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified.",
+      "qualification": "178 direct causal private add/subtract joins (89 held-out Clear), 172 multi-key and ten cancellations, pinned dispatch target and independent exact Python/Rust/JS numerical replay."
+    },
+    {
+      "id": "time-material-sparse-scale-resolved",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs",
+        "evidence/qualification/native-vector-dispatch/receipt.json"
+      ],
+      "limitation": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation.",
+      "qualification": "Retained native typed scaling instruction body, 80 causal nonzero multikey scale calls at all five native spring integration call sites and exact independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-material-mixed-norm-join",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs",
+        "evidence/qualification/native-spring-state/receipt.json"
+      ],
+      "limitation": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join.",
+      "qualification": "30 actual mixed norm input/partial/extra/return joins, 26 with nonempty sparse entries and all 30 with nonzero observed extra norm; exact independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-material-hdr-arithmetic-resolved",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "limitation": "Resolved four Float32 HDR arithmetic lanes: add/subtract round per lane, scale narrows factor first, fifth metadata lane unchanged by scale and selects finite max in add/sub. All observed fifth-lane values equal; differing metadata max instruction-derived only. Arbitrary key selection and private producer remain open.",
+      "qualification": "360 causal native concrete HDR arithmetic calls including 180 held-out, exact Float32 operands/results; nine pinned arithmetic instruction bodies; independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-material-hdr-norm-resolved",
+      "family": "time",
+      "status": "native-proof",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "limitation": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope.",
+      "qualification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded."
+    },
+    {
+      "id": "time-material-extra-norm-reduction",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "time-material-hdr-norm-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-material-vector.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "limitation": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified.",
+      "qualification": "Pinned native extra norm reduction body, direct observed component/partial/return joins; independent native resolved HDR and mixed norm composition."
     }
   ],
   "closureEvents": [
@@ -2054,6 +2165,30 @@
       "check": "native/verify-native-circular-analytic.py",
       "proofScope": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded.",
       "independentVerification": "Retained 25F80 SwiftUICore UnitCurve value and velocity instruction ranges with pinned arithmetic words; 6201 direct native curve samples exactly replayed in Python, Rust and JavaScript."
+    },
+    {
+      "id": "time-material-sparse-scale-resolved-25f80-batch",
+      "operation": "time-material-sparse-scale-resolved",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "proofScope": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation.",
+      "independentVerification": "Retained native typed scaling instruction body, 80 causal nonzero multikey scale calls at all five native spring integration call sites and exact independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-material-hdr-norm-resolved-25f80-batch",
+      "operation": "time-material-hdr-norm-resolved",
+      "from": "open",
+      "to": "native-proof",
+      "kind": "closure",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "proofScope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope.",
+      "independentVerification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded."
     }
   ],
   "sourceCoverage": [
@@ -2170,7 +2305,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "e7012e96fe8ded16aa38a5e02403001848c1ff21",
+      "gitBlob": "be1a3f7d2e270c5500bb1bb1e65c0868aaa90f60",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -2189,6 +2324,12 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
+        "time-material-extra-norm-reduction",
+        "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-norm-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-sparse-add-resolved",
+        "time-material-sparse-scale-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -2283,7 +2424,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "762e7b8e90d8da328cd34407e248f5f2187cb3ce",
+      "gitBlob": "d9883a63f92861b49d57254abf2fd679d9504d10",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2680,7 +2821,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "0a440998ca2ea4c13a68083bd45563e8bc6675cd",
+      "gitBlob": "398b9c6bd1520b0eeba513c32e4d01e01e59584e",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -2806,7 +2947,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "394e2fb82d90256f63ee3833f283b0f4c80903c3",
+      "gitBlob": "b5094ac28c7014c18696a6cac4a749cc55d55eae",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3188,7 +3329,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "f48354581039c39142ea72b2be0277f3d8835bfa",
+      "gitBlob": "7da1da874bc2d0634a8a8a4aa41979a098abcc95",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3293,7 +3434,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "f9bb4f7bc243b456955c1e36b54e60a504dd293e",
+      "gitBlob": "d7fed2d11865b40c2905d6a6f0fa811fb6960fb6",
       "classification": "bounded-native",
       "operations": [
         "feedback-branch",
@@ -3312,6 +3453,12 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
+        "time-material-extra-norm-reduction",
+        "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-norm-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-sparse-add-resolved",
+        "time-material-sparse-scale-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -3656,7 +3803,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "e42bd52d3b209099f4b8e00b53e49594eafe0287",
+      "gitBlob": "8fe960f3c0580c3cd02c2bee5f3a445cf15230c9",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4574,7 +4721,7 @@
       ]
     },
     {
-      "annotationSHA256": "b10b07b32a33fe3488434da18ef0a9b4a9bb0e403b13ea9a41157c1fd34369b9",
+      "annotationSHA256": "0820bc0e0ceff467e8a63882ccd09290bf65f8847f20a26d8926ed8626a24d50",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5316,7 +5463,7 @@
       ]
     },
     {
-      "annotationSHA256": "f1b56cd818b5626def0ce0b90aa4e7b4f8ea5586e706de1db8b3aad96905bf9b",
+      "annotationSHA256": "bb72d0dd6d13b5b3bf25fc37d612942798d075342bcff2431753c400d3265eee",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5963,7 +6110,7 @@
       ]
     },
     {
-      "annotationSHA256": "150563291cce4603e4663dd8b9d87c509a605bcbc0e5263d9b0ebe945b06a4dd",
+      "annotationSHA256": "3a6d811a491e25d323e5fbceff87fa4db8c4356f3c69da0584bb57e7c9c1905f",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6017,7 +6164,7 @@
       ]
     },
     {
-      "annotationSHA256": "03d5f795add7874ee179f1e42ee8519b4ade6724165e78f662c143eacf6becca",
+      "annotationSHA256": "a458558d567d079ad81d6d7df3bb4cb300cee05cdc132ea0f2d8d39505e61458",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6181,7 +6328,7 @@
       ]
     },
     {
-      "annotationSHA256": "a2a8d8231bacc48d5df879cd78cfd126b48be702726049deb1747ec4a1448b3a",
+      "annotationSHA256": "f4b40126eccb132cb1e960a818d15ca3f6f67115d4be26839cbd2bdb7a88051d",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6243,7 +6390,7 @@
       ]
     },
     {
-      "annotationSHA256": "7085262f3324f92e86e059cc284ae157fb33b9b402cecda56df5724a18f776e0",
+      "annotationSHA256": "3da5fb7ca0a859a42479620966851d3f074098690df3ac6939fa22cbc379108c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6401,7 +6548,7 @@
       ]
     },
     {
-      "annotationSHA256": "14f634ebe2198d16b032872bb4dd61ac5c4cdc212d8b22f9957283d67929e5dd",
+      "annotationSHA256": "7a33532e6476572f10728cbefd57bec0cd5e3469d8454dd6dc8b5f6037de6f8d",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6494,7 +6641,7 @@
       ]
     },
     {
-      "annotationSHA256": "89e7fcaf6b078eb82ec04282d913ac2e9a3ade8cac090765a7e43611d2d7d45c",
+      "annotationSHA256": "b080ebd5a050b87cb64dfe3a296b010648451a1d28b31a7885e9207b050a0dbe",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6577,7 +6724,7 @@
       ]
     },
     {
-      "annotationSHA256": "1123ecc55bdb5be4b0d2c165c5d7bd4a1195d3a654f27eb1619d8283f7b0660a",
+      "annotationSHA256": "f306b1e41458dcad5199a8f1325552e28e8f591fa519de7aaf6b17ea359c40ed",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6652,7 +6799,7 @@
       ]
     },
     {
-      "annotationSHA256": "9f6c0e46067f46039c118e0477fbc4038955ec459a04b16e98a9393d152defd7",
+      "annotationSHA256": "6440526a85bf43aff32c44c65a557365320e0c63d9476f3e9310244795d32feb",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6661,7 +6808,7 @@
       ]
     },
     {
-      "annotationSHA256": "b4cb6936a54ca6fe0ef291a963496e6ec023849c75cf2209a0ab5420fa875d5d",
+      "annotationSHA256": "911fa0940a2e8d6cac50689b5efb238608b9bf2605599968cf09da786db3291d",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -6682,7 +6829,7 @@
       ]
     },
     {
-      "annotationSHA256": "e3275ae822a3b8e2b4a05e4e4d36a2089c228b785b3e455e1c77f5b6ab085fd3",
+      "annotationSHA256": "a2ff73b18bc31cf3ac8750fe48bb5a2308690b834778277933b4e93369375092",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9331,7 +9478,7 @@
       ]
     },
     {
-      "annotationSHA256": "74b6dbce7d622788eedc47585ec1bab02786d5c6032da34b43da7e9515fb2f01",
+      "annotationSHA256": "ebe35cf0c5cf44c9a3dc72f30e67f219ac528c3bd79863c07965e1ddc07dee52",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9629,7 +9776,7 @@
       ]
     },
     {
-      "annotationSHA256": "eeb01a0ae5dd87b0db67471eb3de28d027fac9d82d19e803bc0ba54c45fb0cfa",
+      "annotationSHA256": "0b52b816c09921d3248e3e649d391b71fc3fd23e50ef6cea05d106886d385de6",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -9900,7 +10047,7 @@
       ]
     },
     {
-      "annotationSHA256": "294509cfa4f10f63cad6de2e56e211da9d195ebae026e36836700c07f9f000df",
+      "annotationSHA256": "2344dc49b97865d157cf7a5163ad3068ddb165ed147a9186dd38e4441d0f322e",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -9920,6 +10067,12 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
+        "time-material-extra-norm-reduction",
+        "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-norm-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-sparse-add-resolved",
+        "time-material-sparse-scale-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -9937,7 +10090,7 @@
       ]
     },
     {
-      "annotationSHA256": "9303b0fa36306508a0a80e05decaa9e398233a921de905e121e1a105fbc99f86",
+      "annotationSHA256": "285f91bbeb3d4e0ddf2a8ba8a1fe46ed1d1a27a1ff6297bf03b53ee3e78eac09",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -9957,6 +10110,12 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
         "time-interpolating-settling-resolved",
+        "time-material-extra-norm-reduction",
+        "time-material-hdr-arithmetic-resolved",
+        "time-material-hdr-norm-resolved",
+        "time-material-mixed-norm-join",
+        "time-material-sparse-add-resolved",
+        "time-material-sparse-scale-resolved",
         "time-response-blend-resolved",
         "time-retarget",
         "time-spring-cross-family-handoff",
@@ -10163,7 +10322,7 @@
       ]
     },
     {
-      "annotationSHA256": "14cb1cc7c296944aae9579404fb07fcd6a36abd2812b4134064558e28a54afca",
+      "annotationSHA256": "51f42d8f5c4000fe37fe4717c9b4f4a10fe5e739c0008ff4a63b7a537092dfc4",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10184,7 +10343,7 @@
       ]
     },
     {
-      "annotationSHA256": "824590a51d0884e395db0b817d0e33455ded94bb92e0ac911465f20a19b6d19d",
+      "annotationSHA256": "b38712eb573acf9f253958dd118c70b37c7c77ddf395fa425144ed4674a2c7e7",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10247,7 +10406,7 @@
       ]
     },
     {
-      "annotationSHA256": "5067335fd021cc5686db4d244243bec407216147d3ea6e8f356a1b863537d47c",
+      "annotationSHA256": "274da4cfc9eee099df2374efbbf47afff7f494e2b972b7a4d7969829ebeacf0b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10289,7 +10448,7 @@
       ]
     },
     {
-      "annotationSHA256": "cb27769f20f44821596b5c5699f92c208ba5f3998e3772c75a714c885d82482b",
+      "annotationSHA256": "e8dd5d44a23c392ebe9da49e8600fda4bc24c93b0e003f9fff113db6bdcb11b8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10331,7 +10490,7 @@
       ]
     },
     {
-      "annotationSHA256": "702545c58ce97987e50d4120da6be9b33ae6d18f87f600b0fb91c929eab39ff3",
+      "annotationSHA256": "89338158a7fb593f4f9d6cacbdfc0b150c82a0d40cb65c1b7425d52d7ec41042",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10373,7 +10532,7 @@
       ]
     },
     {
-      "annotationSHA256": "05a04b8611cd6a2b138058496e692206c551fba1a59ddb9699652e3a1c46a397",
+      "annotationSHA256": "5f9d9a507976cdc6c93e218d9114b7af9c26cad4cf062a588a0a9b3151c8f1e8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10415,7 +10574,7 @@
       ]
     },
     {
-      "annotationSHA256": "ad8e87ad292f29e4559188d7b14e88e4f080aaeb2b92042c286840064a51c14e",
+      "annotationSHA256": "615992920b0da7f04bd768f3f195165068ffddddc32eb3b60e852d162e8a69e1",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11569,6 +11728,50 @@
       "sha256": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38",
       "check": "native/verify-native-wrapper-transaction.py",
       "remaining": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
+    },
+    {
+      "id": "time-material-sparse-add-resolved-25f80-batch",
+      "operation": "time-material-sparse-add-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "remaining": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified."
+    },
+    {
+      "id": "time-material-mixed-norm-join-25f80-batch",
+      "operation": "time-material-mixed-norm-join",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "remaining": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved."
+    },
+    {
+      "id": "time-material-hdr-arithmetic-resolved-25f80-batch",
+      "operation": "time-material-hdr-arithmetic-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "remaining": "Resolved four Float32 HDR arithmetic lanes: add/subtract round per lane, scale narrows factor first, fifth metadata lane unchanged by scale and selects finite max in add/sub. All observed fifth-lane values equal; differing metadata max instruction-derived only. Arbitrary key selection and private producer remain open."
+    },
+    {
+      "id": "time-material-extra-norm-reduction-25f80-batch",
+      "operation": "time-material-extra-norm-reduction",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json",
+      "sha256": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+      "check": "native/verify-native-material-vector.py",
+      "remaining": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
     }
   ],
   "inventoryAdmissions": [
@@ -11691,6 +11894,42 @@
       "status": "open",
       "reason": "New proper resolved sub-operation of the existing temporal scope; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-wrapper-transaction/receipt.json"
+    },
+    {
+      "operation": "time-material-sparse-add-resolved",
+      "status": "open",
+      "reason": "New proper resolved private sparse payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-sparse-scale-resolved",
+      "status": "open",
+      "reason": "New proper resolved private sparse payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-mixed-norm-join",
+      "status": "open",
+      "reason": "New proper resolved private sparse payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-hdr-arithmetic-resolved",
+      "status": "open",
+      "reason": "New proper resolved HDR private payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-hdr-norm-resolved",
+      "status": "open",
+      "reason": "New proper resolved HDR private payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
+    },
+    {
+      "operation": "time-material-extra-norm-reduction",
+      "status": "open",
+      "reason": "New proper resolved HDR private payload sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-material-vector/receipt.json"
     }
   ]
 }

@@ -174,6 +174,157 @@ impl ResolvedSpringKind {
         }
     }
 }
+/// Caller-resolved opaque sparse equality labels. The output is sorted
+/// by interchange label, not the native hash table's slot order.
+fn material_sparse(entries: &[(u64, f64)]) -> Result<std::collections::BTreeMap<u64, f64>> {
+    if entries.len() > 4096 {
+        return Err(Error("invalid resolved material sparse vector"));
+    }
+    let mut m = std::collections::BTreeMap::new();
+    for &(key, value) in entries {
+        if key > 9_007_199_254_740_991
+            || !value.is_finite()
+            || value == 0.
+            || m.insert(key, value).is_some()
+        {
+            return Err(Error("invalid resolved sparse entry"));
+        }
+    }
+    Ok(m)
+}
+pub fn resolved_material_sparse_combine(
+    lhs: &[(u64, f64)],
+    rhs: &[(u64, f64)],
+    subtract: bool,
+) -> Result<Vec<(u64, f64)>> {
+    let mut a = material_sparse(lhs)?;
+    let b = material_sparse(rhs)?;
+    for (key, value) in b {
+        let old = a.get(&key).copied().unwrap_or(0.);
+        let v = if subtract { old - value } else { old + value };
+        if !v.is_finite() {
+            return Err(Error("material sparse overflow"));
+        }
+        if v == 0. {
+            a.remove(&key);
+        } else {
+            a.insert(key, v);
+        }
+    }
+    if a.len() > 4096 {
+        return Err(Error("resolved sparse extent overflow"));
+    }
+    Ok(a.into_iter().collect())
+}
+pub fn resolved_material_sparse_scale(
+    entries: &[(u64, f64)],
+    factor: f64,
+) -> Result<Vec<(u64, f64)>> {
+    let mut a = material_sparse(entries)?;
+    if !factor.is_finite() || factor == 0. {
+        return Err(Error("unqualified material sparse scale"));
+    }
+    for v in a.values_mut() {
+        *v *= factor;
+        if !v.is_finite() || *v == 0. {
+            return Err(Error("unqualified material sparse scale result"));
+        }
+    }
+    Ok(a.into_iter().collect())
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedMaterialNorm {
+    pub partial: f64,
+    pub total: f64,
+}
+/// Native mixed norm join, explicit extra norm and native sparse slot order.
+/// Nonzero private pair and extra-payload arithmetic remain unqualified.
+pub fn resolved_material_norm(
+    scalar: f32,
+    pair: [f64; 2],
+    ordered_sparse: &[f64],
+    extra_norm: f64,
+) -> Result<ResolvedMaterialNorm> {
+    if !scalar.is_finite()
+        || !pair.into_iter().all(f64::is_finite)
+        || ordered_sparse.len() > 4096
+        || !ordered_sparse.iter().all(|x| x.is_finite() && *x != 0.)
+        || !extra_norm.is_finite()
+        || extra_norm < 0.
+    {
+        return Err(Error("invalid resolved material norm"));
+    }
+    let mut partial = f64::from(scalar * scalar);
+    for &v in ordered_sparse {
+        partial += v * v;
+    }
+    partial += pair[0] * pair[0] + pair[1] * pair[1];
+    let total = partial + extra_norm;
+    if !total.is_finite() {
+        return Err(Error("material norm overflow"));
+    }
+    Ok(ResolvedMaterialNorm { partial, total })
+}
+
+/// Concrete resolved native HDR color vector. Four Float32 arithmetic
+/// lanes and one metadata lane; metadata max is instruction-derived.
+pub fn resolved_material_hdr_combine(
+    lhs: [f32; 5],
+    rhs: [f32; 5],
+    subtract: bool,
+) -> Result<[f32; 5]> {
+    if !lhs.into_iter().chain(rhs).all(f32::is_finite) {
+        return Err(Error("invalid resolved HDR payload"));
+    }
+    let result = std::array::from_fn(|i| {
+        if i == 4 {
+            if lhs[i] > rhs[i] {
+                lhs[i]
+            } else {
+                rhs[i]
+            }
+        } else if subtract {
+            lhs[i] - rhs[i]
+        } else {
+            lhs[i] + rhs[i]
+        }
+    });
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR arithmetic overflow"));
+    }
+    Ok(result)
+}
+pub fn resolved_material_hdr_scale(color: [f32; 5], factor: f64) -> Result<[f32; 5]> {
+    let k = factor as f32;
+    if !color.into_iter().all(f32::is_finite) || !factor.is_finite() || !k.is_finite() {
+        return Err(Error("invalid HDR scale"));
+    }
+    let result = std::array::from_fn(|i| if i == 4 { color[i] } else { color[i] * k });
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR scale overflow"));
+    }
+    Ok(result)
+}
+/// Ordered extra HDR color norm reduction; native slot order supplied
+/// by caller. Fourth and third squares group before the other two.
+pub fn resolved_material_hdr_norm(ordered_colors: &[[f32; 5]]) -> Result<f64> {
+    if ordered_colors.len() > 4096 {
+        return Err(Error("invalid resolved HDR norm"));
+    }
+    let mut total = 0.;
+    for color in ordered_colors {
+        if !color.iter().all(|x| x.is_finite()) {
+            return Err(Error("invalid resolved HDR payload"));
+        }
+        let a: [f64; 4] = std::array::from_fn(|i| f64::from(color[i] * color[i]));
+        total += ((a[2] + a[3]) + a[1]) + a[0];
+    }
+    if !total.is_finite() {
+        return Err(Error("HDR norm overflow"));
+    }
+    Ok(total)
+}
+
 /// Native resolved wrapper clock, in construction order (inner to outer).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ResolvedAnimationWrapper {

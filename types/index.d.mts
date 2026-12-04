@@ -216,6 +216,15 @@ export interface ResolvedSpringState {readonly kind:ResolvedSpringKind;readonly 
 export function resolvedSpringZero(kind:ResolvedSpringKind):ResolvedSpringState;
 export interface ResolvedCubicCurve {readonly value:number;readonly velocity:number|null;}
 export interface ResolvedCubicAnimation {readonly position:readonly number[]|null;readonly velocity:null;readonly logicalComplete:false;readonly finished:boolean;}
+export type ResolvedMaterialSparseEntry=readonly [number,number];
+export interface ResolvedMaterialNorm {readonly partial:number;readonly total:number;}
+export function resolvedMaterialSparseCombine(lhs:readonly ResolvedMaterialSparseEntry[],rhs:readonly ResolvedMaterialSparseEntry[],subtract?:boolean):readonly ResolvedMaterialSparseEntry[];
+export function resolvedMaterialSparseScale(entries:readonly ResolvedMaterialSparseEntry[],factor:number):readonly ResolvedMaterialSparseEntry[];
+export function resolvedMaterialNorm(scalar:number,pair:readonly [number,number],orderedSparse:readonly number[],extraNorm:number):ResolvedMaterialNorm;
+export type ResolvedMaterialHDR=readonly [number,number,number,number,number];
+export function resolvedMaterialHDRCombine(lhs:ResolvedMaterialHDR,rhs:ResolvedMaterialHDR,subtract?:boolean):ResolvedMaterialHDR;
+export function resolvedMaterialHDRScale(color:ResolvedMaterialHDR,factor:number):ResolvedMaterialHDR;
+export function resolvedMaterialHDRNorm(orderedColors:readonly ResolvedMaterialHDR[]):number;
 export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;
