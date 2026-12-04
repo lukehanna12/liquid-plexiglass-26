@@ -393,5 +393,13 @@ export function nativeSdfSelectShape(options?:{radiusBits?:number|null;sourceSiz
 export function nativeSdfBounds(options:{bounds:Vec4;offset:Vec2;areaScale:number;faceOutset:number;shiftedOutset:number}):Readonly<{faceBounds:Vec4;shiftedBounds:Vec4;unionBounds:Vec4}>;
 export function nativeSdfScissor(clippedBounds:Vec4):Vec4;
 export function nativeSdfResolvedPrefix(options:({mode:4;radius:number}|{mode:5;normalized:Vec4})&{transform?:Vec4|null;size:Vec2;inset:number;shapeFlags:number;normalBlend:number;faceEnabled:boolean}):Uint8Array;
+export interface NativeSdfDescriptorInput {
+ layerFlagsHigh:number;layerFlagsByte:number;shapeFlagsWord:number;descriptorBounds:Vec4;layerBounds?:Vec4|null;
+ transform?:Vec4|null;offset:Vec2;faceOutset:number;shiftedOutset:number;clipAccepted:boolean;clippedBounds?:Vec4;
+ surfacePresent:boolean;radiusBits?:number|null;cachedRadii?:Vec4|null;indirectRadii?:Vec4|null;normalBlend:number;
+}
+export type NativeSdfPrepared = Readonly<{status:"alternate"}|{status:"culled";bounds:ReturnType<typeof nativeSdfBounds>}|{status:"ready";bounds:ReturnType<typeof nativeSdfBounds>;scissor:Vec4;transform:ReturnType<typeof nativeSdfTransform>;shapeFlags:number;halfExtents:Vec2;unInsetHalfExtents:Vec2;materialExtent:number;threshold:number;shifted:boolean;route:"split-shifted"|"split-face"|"whole-shifted"|"whole-face"|"direct";gridSize:0|2|4|6;prefix:Uint8Array}>;
+export function nativeSdfPrepare(input:NativeSdfDescriptorInput):NativeSdfPrepared;
+export function nativeSdfBindPrefix(template:Uint8Array,prefix:Uint8Array):Uint8Array;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;

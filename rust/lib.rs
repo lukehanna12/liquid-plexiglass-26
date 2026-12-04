@@ -958,6 +958,10 @@ pub mod geometry {
             native_sdf_transform, NativeSdfMaterializer, NativeSdfPrivateShape,
             NativeSdfResolvedGeometry, NativeSdfTransform,
         };
+        pub use crate::{
+            native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
+            NativeSdfDrawRoute, NativeSdfPrepared, NativeSdfReady,
+        };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
@@ -1696,6 +1700,158 @@ pub fn native_sdf_resolved_prefix(input: NativeSdfResolvedGeometry) -> Result<[u
         bytes[4 * i..4 * i + 4].copy_from_slice(&value.to_le_bytes());
     }
     NativeSdfPrefix::decode(&bytes)?;
+    Ok(bytes)
+}
+
+/// The native 64-bit layer flag word is supplied as its upper 32 bits.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfDescriptorInput {
+    pub layer_flags_high: u32,
+    pub layer_flags_byte: u8,
+    pub shape_flags_word: u32,
+    pub descriptor_bounds: [f64; 4],
+    pub layer_bounds: Option<[f64; 4]>,
+    pub transform: Option<[f64; 4]>,
+    pub offset: [f32; 2],
+    pub face_outset: f32,
+    pub shifted_outset: f32,
+    pub clip_accepted: bool,
+    pub clipped_bounds: Option<[f64; 4]>,
+    pub surface_present: bool,
+    pub radius_bits: Option<u32>,
+    pub cached_radii: Option<[f64; 4]>,
+    pub indirect_radii: Option<[f64; 4]>,
+    pub normal_blend: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeSdfDrawRoute {
+    SplitShifted,
+    SplitFace,
+    WholeShifted,
+    WholeFace,
+    Direct,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeSdfReady {
+    pub bounds: NativeSdfBounds,
+    pub scissor: [i32; 4],
+    pub transform: NativeSdfTransform,
+    pub shape_flags: u8,
+    pub half_extents: [f32; 2],
+    pub un_inset_half_extents: [f32; 2],
+    pub material_extent: f64,
+    pub threshold: f64,
+    pub shifted: bool,
+    pub route: NativeSdfDrawRoute,
+    pub grid_size: u8,
+    pub prefix: [u8; 48],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum NativeSdfPrepared {
+    Alternate,
+    Culled(NativeSdfBounds),
+    Ready(NativeSdfReady),
+}
+
+/// Resolved geometry and draw topology, not a native mesh or clip producer.
+pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepared> {
+    let rect = |r: [f64; 4]| r.iter().all(|x| x.is_finite()) && r[2] >= 0. && r[3] >= 0.;
+    if !rect(q.descriptor_bounds) {
+        return Err(Error("invalid resolved SDF layer descriptor"));
+    }
+    let override_bounds = q.layer_flags_high & 512 != 0;
+    if !override_bounds && q.layer_flags_high & 256 != 0 {
+        return Ok(NativeSdfPrepared::Alternate);
+    }
+    let source = if override_bounds {
+        q.layer_bounds.ok_or(Error("missing resolved layer bounds"))?
+    } else {
+        q.descriptor_bounds
+    };
+    let transform = native_sdf_transform(q.transform)?;
+    let bounds = native_sdf_bounds(NativeSdfBoundsInput {
+        bounds: source,
+        offset: q.offset,
+        area_scale: transform.area_scale,
+        face_outset: q.face_outset,
+        shifted_outset: q.shifted_outset,
+    })?;
+    if !q.clip_accepted {
+        return Ok(NativeSdfPrepared::Culled(bounds));
+    }
+    let scissor = native_sdf_scissor(
+        q.clipped_bounds
+            .ok_or(Error("missing resolved clipped bounds"))?,
+    )?;
+    if scissor[2] == 0 || scissor[3] == 0 {
+        return Err(Error("accepted SDF clip must have positive coverage"));
+    }
+    let cached = q.layer_flags_byte & 2 != 0;
+    if cached && q.cached_radii.is_none() {
+        return Err(Error("cached SDF flag requires resolved lanes"));
+    }
+    let shape = native_sdf_select_shape(NativeSdfPrivateShape {
+        radius_bits: q.radius_bits,
+        source_size: Some([q.descriptor_bounds[2], q.descriptor_bounds[3]]),
+        cached_radii: if cached { q.cached_radii } else { None },
+        indirect_radii: if cached { None } else { q.indirect_radii },
+    })?;
+    let size = [bounds.face_bounds[2], bounds.face_bounds[3]];
+    let shape_flags = (q.shape_flags_word & 3) as u8;
+    let half_extents = native_sdf_half_extents(size, transform.area_scale, q.face_outset)?;
+    let un_inset_half_extents = native_sdf_half_extents(size, transform.area_scale, 0.)?;
+    let (_, material_extent) =
+        native_sdf_materialize(shape, shape_flags, transform.area_scale, half_extents)?;
+    let threshold = material_extent + f64::from(q.face_outset);
+    if !threshold.is_finite() {
+        return Err(Error("SDF dispatch threshold exhausted"));
+    }
+    let shifted = q.shifted_outset.max(q.offset[0]).max(q.offset[1]) > 0.;
+    let split = threshold < f64::from(un_inset_half_extents[0].max(un_inset_half_extents[1]));
+    use NativeSdfDrawRoute::*;
+    let (route, grid_size) = match (split, shifted, q.surface_present) {
+        (true, true, _) => (SplitShifted, 6),
+        (true, false, _) => (SplitFace, 4),
+        (false, _, false) => (Direct, 0),
+        (false, true, true) => (WholeShifted, 4),
+        (false, false, true) => (WholeFace, 2),
+    };
+    let prefix = native_sdf_resolved_prefix(NativeSdfResolvedGeometry {
+        transform: q.transform,
+        size,
+        inset: q.face_outset,
+        normal_blend: q.normal_blend,
+        shape_flags,
+        face_enabled: true,
+        materializer: shape,
+    })?;
+    Ok(NativeSdfPrepared::Ready(NativeSdfReady {
+        bounds,
+        scissor,
+        transform,
+        shape_flags,
+        half_extents,
+        un_inset_half_extents,
+        material_extent,
+        threshold,
+        shifted,
+        route,
+        grid_size,
+        prefix,
+    }))
+}
+
+/// Patch only a validated analytic geometry prefix; all optical bytes are preserved.
+pub fn native_sdf_bind_prefix(template: &[u8], prefix: &[u8]) -> Result<Vec<u8>> {
+    if !matches!(template.len(), 264 | 272) || prefix.len() != 48 {
+        return Err(Error("expected SDF LPH template and exact 48-byte prefix"));
+    }
+    NativeSdfPrefix::decode(prefix)?;
+    let mut bytes = template.to_vec();
+    bytes[..48].copy_from_slice(prefix);
     Ok(bytes)
 }
 

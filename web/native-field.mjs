@@ -255,6 +255,49 @@ export function nativeSdfResolvedPrefix(options){
  return bytes;
 }
 
+// 25F80 resolved dispatch: original descriptor vs override, then guarded clip,
+// private shape selection, materialization and grid topology. No upstream inference.
+// layerFlagsHigh carries bits 32..63 of the native 64-bit layer word.
+export function nativeSdfPrepare(q){
+ const uint=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
+ const rect=x=>Array.isArray(x)&&x.length===4&&x.every(v=>typeof v==="number"&&Number.isFinite(v))&&x[2]>=0&&x[3]>=0;
+ if(!q||!uint(q.layerFlagsHigh,0xffffffff)||!uint(q.layerFlagsByte,255)||!uint(q.shapeFlagsWord,0xffffffff)||!rect(q.descriptorBounds))
+  throw RangeError("Explicit resolved SDF layer descriptor required");
+ const override=(q.layerFlagsHigh&512)!==0;
+ if(!override&&(q.layerFlagsHigh&256)!==0)return Object.freeze({status:"alternate"});
+ const sourceBounds=override?q.layerBounds:q.descriptorBounds;
+ if(!rect(sourceBounds)||typeof q.clipAccepted!=="boolean"||typeof q.surfacePresent!=="boolean")
+  throw RangeError("Explicit resolved SDF bounds and external clip result required");
+ const t=nativeSdfTransform(q.transform??null);
+ const bounds=nativeSdfBounds({bounds:sourceBounds,offset:q.offset,areaScale:t.areaScale,faceOutset:q.faceOutset,shiftedOutset:q.shiftedOutset});
+ if(!q.clipAccepted)return Object.freeze({status:"culled",bounds});
+ const scissor=nativeSdfScissor(q.clippedBounds);
+ if(scissor[2]===0||scissor[3]===0)throw RangeError("Accepted SDF clip must have positive coverage");
+ const cached=(q.layerFlagsByte&2)!==0;
+ if(cached&&!q.cachedRadii)throw RangeError("Cached SDF lane flag requires resolved lanes");
+ const shape=nativeSdfSelectShape({radiusBits:q.radiusBits??null,sourceSize:q.descriptorBounds.slice(2),cachedRadii:cached?q.cachedRadii:null,indirectRadii:cached?null:(q.indirectRadii??null)});
+ const size=bounds.faceBounds.slice(2),shapeFlags=q.shapeFlagsWord&3;
+ const halfExtents=nativeSdfHalfExtents(size,t.areaScale,q.faceOutset);
+ const unInsetHalfExtents=nativeSdfHalfExtents(size,t.areaScale,0);
+ const m=nativeSdfMaterialize({...shape,shapeFlags,scale:t.areaScale,halfExtents});
+ const threshold=m.extent+Math.fround(q.faceOutset);
+ if(!Number.isFinite(threshold))throw RangeError("SDF dispatch threshold exhausted");
+ const shifted=Math.max(Math.fround(q.shiftedOutset),...q.offset.map(Math.fround))>0;
+ const split=threshold<Math.max(...unInsetHalfExtents);
+ const route=split?(shifted?"split-shifted":"split-face"):!q.surfacePresent?"direct":shifted?"whole-shifted":"whole-face";
+ const gridSize=route==="split-shifted"?6:route==="split-face"||route==="whole-shifted"?4:route==="whole-face"?2:0;
+ const prefix=nativeSdfResolvedPrefix({...shape,transform:q.transform??null,size,inset:q.faceOutset,shapeFlags,normalBlend:q.normalBlend,faceEnabled:true});
+ return Object.freeze({status:"ready",bounds,scissor,transform:t,shapeFlags,halfExtents,unInsetHalfExtents,materialExtent:m.extent,threshold,shifted,route,gridSize,prefix});
+}
+// Patch only the analytic geometry prefix into an explicitly resolved LPH layout.
+// This is transport, not a claim that the selected geometry implies the optical lanes.
+export function nativeSdfBindPrefix(template,prefix){
+ if(!(template instanceof Uint8Array)||![264,272].includes(template.length)||!(prefix instanceof Uint8Array)||prefix.length!==48)
+  throw RangeError("Expected SDF LPH template and exact 48-byte prefix");
+ decodeNativeSdfPrefix(prefix);
+ const bytes=Uint8Array.from(template);bytes.set(prefix);return bytes;
+}
+
 // AIR 864–1045: native centered coordinates, not public layout coordinates.
 export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
 function boundSdfField(prefix,point,shadow){
