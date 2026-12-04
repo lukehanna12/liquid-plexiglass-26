@@ -131,6 +131,31 @@ export function nativeSdfMode(raw,{representation,secondPairFloor=Math.fround(.0
  const normalized=raw.map((x,i)=>{const v=cached?f(x):x,min=i<2?first:floor;return f(v<min||!cached&&v===min?min:v);});
  return Object.freeze({normalized:Object.freeze(normalized),mode:normalized.every(x=>x===normalized[0])?4:5});
 }
+// QuartzCore 25F80 offsets 1200–1416: resolved CPU shape-lane materializer.
+export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,normalized}){
+ const f=Math.fround;
+ if(![4,5].includes(mode)||!Number.isInteger(shapeFlags)||shapeFlags<0||shapeFlags>3||
+    !Number.isFinite(scale)||f(scale)<=0||!Number.isFinite(f(scale))||
+    !Array.isArray(halfExtents)||halfExtents.length!==2||!halfExtents.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0))
+  throw RangeError("Invalid native materializer operands");
+ const s=f(scale),h=halfExtents.map(f),continuous=shapeFlags!==0,K=1.528665,C=2.8915570351735034;
+ let lanes,extent;
+ if(mode===4){
+  if(!Number.isFinite(radius)||radius<=0||continuous&&h.some(x=>!Number.isFinite(f(x+x))))throw RangeError("Invalid resolved radius");
+  const scaled=radius*s;
+  extent=continuous?scaled*K:scaled;
+  lanes=[...h.map(x=>continuous?f(Math.min(1,Math.max(0,f(x+x)*(-1.4457785175867517)/extent+C))):1),f(scaled),0];
+ }else{
+  if(!Array.isArray(normalized)||normalized.length!==4||!normalized.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0)||normalized.every(x=>f(x)===f(normalized[0])))
+   throw RangeError("Invalid normalized mode-5 lanes");
+  const scaled=normalized.map(x=>f(f(x)*s));
+  extent=Math.max(...scaled)*(continuous?K:1);
+  lanes=scaled.map(x=>continuous?-x:x);
+ }
+ if(!Number.isFinite(extent)||extent<=0||!lanes.every(Number.isFinite)||(mode===4?lanes[2]===0:lanes.some(x=>x===0)))
+  throw RangeError("Native materializer transport exhausted");
+ return Object.freeze({mode,lanes:Object.freeze(lanes),extent});
+}
 // AIR 864–1045: native centered coordinates, not public layout coordinates.
 export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
 function boundSdfField(prefix,point,shadow){

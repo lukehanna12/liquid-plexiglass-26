@@ -1,0 +1,596 @@
+{
+  "build": "25F80",
+  "chip": "Apple M2",
+  "function_sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42",
+  "sources": {
+    "native/sdf-materializer/Probe.swift": "d0bb389efe448d04fa797faac488dcb4246743e65517d5f5bef839faadb190ed",
+    "native/sdf-materializer/corners.h": "808c35168ca00289c33d73493835069dd6db935304385c3e82f051dc83bcd6fd",
+    "native/sdf-materializer/corners.m": "27df6de98ee07edc39977417067142ac3a412bc609a19a0e468b587db2ee98b8",
+    "native/sdf-materializer/static.py": "f94e726babcd363ef0bc0f6096121072fe964dde9455fa3333614a4cc27e84ce",
+    "native/sdf-materializer/trace.py": "3a1aa0e49bd8a79271204dd86161e89607ac7b67651c7f07727d03c4a7c171e2"
+  },
+  "static_runs": [
+    [
+      {
+        "adrp_offset": 1220,
+        "adrp_word": "0x90000928",
+        "load_offset": 1224,
+        "load_word": "0xfd471902",
+        "static_address_relative_to_function": 1200728,
+        "bytes_le": "2fa3586e6975f83f",
+        "value": 1.528665
+      },
+      {
+        "adrp_offset": 1388,
+        "adrp_word": "0x90000928",
+        "load_offset": 1392,
+        "load_word": "0xfd471902",
+        "static_address_relative_to_function": 1200728,
+        "bytes_le": "2fa3586e6975f83f",
+        "value": 1.528665
+      }
+    ],
+    [
+      {
+        "adrp_offset": 1220,
+        "adrp_word": "0x90000928",
+        "load_offset": 1224,
+        "load_word": "0xfd471902",
+        "static_address_relative_to_function": 1200728,
+        "bytes_le": "2fa3586e6975f83f",
+        "value": 1.528665
+      },
+      {
+        "adrp_offset": 1388,
+        "adrp_word": "0x90000928",
+        "load_offset": 1392,
+        "load_word": "0xfd471902",
+        "static_address_relative_to_function": 1200728,
+        "bytes_le": "2fa3586e6975f83f",
+        "value": 1.528665
+      }
+    ]
+  ],
+  "runs": {
+    "base": [
+      {
+        "rows": [
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              0.0,
+              1.0,
+              12.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 12.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 24.45864,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              0.0,
+              1.0,
+              16.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 16.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 25.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              1.0,
+              1.0,
+              25.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 25.0,
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 30.5733,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              0.05422148108482361,
+              1.0,
+              20.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 20.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          }
+        ],
+        "state": 10,
+        "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257"
+      },
+      {
+        "rows": [
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              0.0,
+              1.0,
+              12.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 12.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 24.45864,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              0.0,
+              1.0,
+              16.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 16.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 25.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              1.0,
+              1.0,
+              25.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 25.0,
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 30.5733,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              0.05422148108482361,
+              1.0,
+              20.0,
+              0.0
+            ],
+            "mode": 4,
+            "modeOut": 4.0,
+            "radius": 20.0,
+            "scale": 1.0,
+            "shapeFlags": 1
+          }
+        ],
+        "state": 10,
+        "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257"
+      }
+    ],
+    "asymmetric": [
+      {
+        "rows": [
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 12.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 12.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          }
+        ],
+        "state": 10,
+        "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257"
+      },
+      {
+        "rows": [
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 12.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              24.0,
+              12.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              50.0,
+              16.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          },
+          {
+            "extent": 12.0,
+            "halfExtents": [
+              25.0,
+              30.0
+            ],
+            "lanes": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 0
+          },
+          {
+            "extent": 18.34398,
+            "halfExtents": [
+              30.0,
+              20.0
+            ],
+            "lanes": [
+              -8.0,
+              -3.0,
+              -12.0,
+              -6.0
+            ],
+            "mode": 5,
+            "modeOut": 5.0,
+            "normalized": [
+              8.0,
+              3.0,
+              12.0,
+              6.0
+            ],
+            "scale": 1.0,
+            "shapeFlags": 1
+          }
+        ],
+        "state": 10,
+        "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257"
+      }
+    ]
+  }
+}

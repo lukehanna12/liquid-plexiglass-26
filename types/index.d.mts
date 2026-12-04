@@ -386,5 +386,6 @@ export function createFramePresenter(host:HTMLElement,provider:(viewport:Readonl
 export interface NativeSdfPrefix {readonly mode:4|-4|5|-5;readonly halfExtents:Vec2;readonly normalBlend:number;readonly normalMatrix:Vec4;readonly lanes:Vec4}
 export function decodeNativeSdfPrefix(bytes:Uint8Array):NativeSdfPrefix;
 export function nativeSdfMode(raw:Vec4,options:{representation:"cached-f32"|"indirect-f64";secondPairFloor?:number}):Readonly<{normalized:Vec4;mode:4|5}>;
+export function nativeSdfMaterialize(options:({mode:4;radius:number}|{mode:5;normalized:Vec4})&{shapeFlags:number;scale:number;halfExtents:Vec2}):Readonly<{mode:4|5;lanes:Vec4;extent:number}>;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;

@@ -949,7 +949,9 @@ pub mod geometry {
         pub use crate::Field;
         pub use crate::Shape;
         pub use crate::Vec2;
-        pub use crate::{native_sdf_mode, native_sdf_mode_25f80};
+        pub use crate::{
+            native_sdf_materialize, native_sdf_mode, native_sdf_mode_25f80, NativeSdfMaterializer,
+        };
         pub use crate::{NativeSdfPrefix, NativeSdfRepresentation};
     }
 }
@@ -1345,6 +1347,75 @@ pub fn native_sdf_mode_25f80(
     representation: NativeSdfRepresentation,
 ) -> Result<([f32; 4], i32)> {
     native_sdf_mode(raw, representation, f64::from_bits(0x3f847ae140000000))
+}
+
+/// Resolved mode-specific CPU inputs at QuartzCore 25F80 materialization.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum NativeSdfMaterializer {
+    Mode4 { radius: f64 },
+    Mode5 { normalized: [f32; 4] },
+}
+
+/// Exact finite CPU shape-lane transport, separate from the continuous field.
+pub fn native_sdf_materialize(
+    input: NativeSdfMaterializer,
+    shape_flags: u8,
+    scale: f32,
+    half_extents: [f32; 2],
+) -> Result<([f32; 4], f64)> {
+    if shape_flags > 3
+        || !scale.is_finite()
+        || scale <= 0.
+        || !half_extents.iter().all(|x| x.is_finite() && *x > 0.)
+    {
+        return Err(Error("invalid native materializer operands"));
+    }
+    let continuous = shape_flags != 0;
+    let k = f64::from_bits(0x3ff875696e58a32f);
+    let c = f64::from_bits(0x400721e8a7a4b61b);
+    let (lanes, extent) = match input {
+        NativeSdfMaterializer::Mode4 { radius } => {
+            if !radius.is_finite()
+                || radius <= 0.
+                || continuous && half_extents.iter().any(|x| !(*x + *x).is_finite())
+            {
+                return Err(Error("invalid resolved radius"));
+            }
+            let scaled = radius * f64::from(scale);
+            let extent = if continuous { scaled * k } else { scaled };
+            let blend = half_extents.map(|x| {
+                if continuous {
+                    (f64::from(x + x) * f64::from_bits(0xbff721e8a7a4b61b) / extent + c)
+                        .clamp(0., 1.) as f32
+                } else {
+                    1.
+                }
+            });
+            ([blend[0], blend[1], scaled as f32, 0.], extent)
+        }
+        NativeSdfMaterializer::Mode5 { normalized } => {
+            if !normalized.iter().all(|x| x.is_finite() && *x > 0.)
+                || normalized.iter().all(|x| *x == normalized[0])
+            {
+                return Err(Error("invalid normalized mode-5 lanes"));
+            }
+            let scaled = normalized.map(|x| x * scale);
+            let radius = scaled.into_iter().fold(0_f32, f32::max);
+            let extent = f64::from(radius) * if continuous { k } else { 1. };
+            (scaled.map(|x| if continuous { -x } else { x }), extent)
+        }
+    };
+    if !extent.is_finite()
+        || extent <= 0.
+        || !lanes.iter().all(|x| x.is_finite())
+        || match input {
+            NativeSdfMaterializer::Mode4 { .. } => lanes[2] == 0.,
+            NativeSdfMaterializer::Mode5 { .. } => lanes.contains(&0.),
+        }
+    {
+        return Err(Error("native materializer transport exhausted"));
+    }
+    Ok((lanes, extent))
 }
 
 /// Explicit retained analytic SDF binding; no inferred public producer.
