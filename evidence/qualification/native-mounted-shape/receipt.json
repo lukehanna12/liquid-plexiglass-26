@@ -1,0 +1,43 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned mounted inactive Regular/Clear glass; seven explicit public shape types, model-layer bounds, representation selection and static layer topology. No private descriptor words, contents pixels, GPU capture allocation or executed pass lineage inferred. Includes paired identity/transformed wrapper affine readback, transformed source element from actual resolved bounds, and public owned CGImage metadata only. Recovered twice-projected AABB with intermediate local edge snapping; analytic Float64 roundoff bounded, uneven Float32 exact in samples, seven one-step triangle extent residuals retained. Private SDF transform-object selection remains unresolved.",
+  "sources": {
+    "ShapeContentMetadata.swift": "b1037739808ed6a8934838f168b5b5918cdc7215b687c4597e6013283303406b",
+    "TransformIdentity.swift": "9ca38d6187c34b3fc2e42e009da032b46c4dc5f15d1964f9ac99606b9f1eebd3",
+    "TransformHeld.swift": "9a853a154f2200f100b6cde1c604604fd7c8f181029c03607fab93d31a894dd5",
+    "ShapeBounds.swift": "d1dea3cb11247674c740dd4d9ba23491a9dd85ff052833b7eb7ae072253b574c",
+    "ShapeTransform.swift": "c2dc53a94766bd608571e84b125a1432a22cd12676d843651febd231f07375a4",
+    "ShapeHeld.swift": "e65b397333e278668e7de67330399532c897faba34f013038fc86b71557a8fd7",
+    "TransformIndependent.swift": "60012af85c04c7a096ba9a64d866041d44508dfa51a8eef2119d17b6ce3bfc49"
+  },
+  "batches": {
+    "discovery": {
+      "path": "discovery.jsonl.gz",
+      "sha256": "4cb3e1044b387075d1f9821073f6d4b20b819990deaff7cce8a44515556b3fbc"
+    },
+    "heldOut": {
+      "path": "heldOut.jsonl.gz",
+      "sha256": "23e608a3a507e83b923c9fc89c3d5a839f97d62ac0f4507ee144d9c267d3f643"
+    },
+    "affineDiscovery": {
+      "path": "affineDiscovery.jsonl.gz",
+      "sha256": "a50d4191a8fce053dd395e7bc13dbefbc0e32129a4e3d208d3f1b3112b88b13d"
+    },
+    "affineHeldOut": {
+      "path": "affineHeldOut.jsonl.gz",
+      "sha256": "8d49d44bbfcc71950596447f487ad915f0e7209b1ad841cb6e0cbea6ddd20d80"
+    },
+    "affineIdentity": {
+      "path": "affineIdentity.jsonl.gz",
+      "sha256": "15a22e88bf7f62218b8d3ca6d875b048a5495c66ef54021ec2fdffee04044c4e"
+    },
+    "contentMetadata": {
+      "path": "contentMetadata.jsonl.gz",
+      "sha256": "d98906b6b1d99acb2048c5e8892dd363bceb45b840f263f663b790522d65b56e"
+    },
+    "affineIndependent": {
+      "path": "affineIndependent.jsonl.gz",
+      "sha256": "191521586d9d7f14073b5c0ddb9a46d640b6f1e544a82926ed65ac0fbf1c4450"
+    }
+  }
+}

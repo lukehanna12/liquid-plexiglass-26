@@ -64,6 +64,85 @@ export function nativeMountedFilterScalars(style,rect,displayScale){
  return Object.freeze({snappedSize:Object.freeze(size),innerAmount:q.innerAmount,innerHeight:q.innerHeight,bleedAmount:q.bleedAmount,bleedHeight:q.bleedHeight,shadowAmount:q.shadowAmount,shadowHeight:q.shadowHeight,radius:q.radius,refractionDistance0:-1,refractionDistance1:end});
 }
 
+// Mounted native public shape routes. This is a model-layer descriptor,
+// not the private radius words, analytic shader mode or content texture.
+const mountedShapes=["rectangle","capsule","circle","continuous","circular","uneven","triangle"];
+function mountedShape(shape){
+ if(!mountedShapes.includes(shape))throw RangeError("Unsupported mounted shape");
+ return shape==="uneven"||shape==="triangle";
+}
+function mountedVector(v,n){
+ return Array.isArray(v)&&v.length===n&&Array.from(v).every(Number.isFinite);
+}
+export function nativeMountedShapeBounds(shape,layoutSize){
+ const contents=mountedShape(shape);
+ if(!mountedVector(layoutSize,2)||layoutSize.some(x=>x<=0))throw RangeError("Invalid resolved layout size");
+ const [w,h]=layoutSize,d=Math.min(w,h);
+ const out=shape==="circle"?[(w-d)/2,(h-d)/2,d,d]:contents?[0,0,Math.fround(w),Math.fround(h)]:[0,0,w,h];
+ if(!out.every(Number.isFinite)||out[2]<=0||out[3]<=0)throw RangeError("Invalid shape bounds");
+ return Object.freeze(out);
+}
+// Twice projected model-layer AABB with intermediate local display-scale
+// snapping. Explicit mounted wrapper affine [a,b,c,d,tx,ty], not viewport
+// magnification. Analytic Float64 residuals and triangle Float32 residuals
+// remain bounded; use read-back bounds for exact downstream evaluation.
+export function nativeMountedTransformedShapeBounds(shape,layoutSize,affine,displayScale){
+ const contents=mountedShape(shape);
+ if(!mountedVector(layoutSize,2)||layoutSize.some(v=>v<=0)||!mountedVector(affine,6)||!Number.isFinite(displayScale)||displayScale<=0)throw RangeError("Invalid mounted projection input");
+ const [a,b,c,d,x,y]=affine,det=a*d-b*c;
+ if(!Number.isFinite(det)||det===0)throw RangeError("Singular mounted transform");
+ const u=d/det,v=-b/det,k=-c/det,l=a/det,inv=[u,v,k,l,-(u*x+k*y),-(v*x+l*y)];
+ if(!inv.every(Number.isFinite))throw RangeError("Mounted inverse overflow");
+ const project=(r,t)=>{
+  const [x,y,w,h]=r,[a,b,c,d,tx,ty]=t;
+  const points=[x,x+w].flatMap(u=>[y,y+h].map(v=>[a*u+c*v+tx,b*u+d*v+ty]));
+  if(!points.every(p=>p.every(Number.isFinite)))throw RangeError("Mounted projection overflow");
+  const left=Math.min(...points.map(p=>p[0])),top=Math.min(...points.map(p=>p[1]));
+  const out=[left,top,Math.max(...points.map(p=>p[0]))-left,Math.max(...points.map(p=>p[1]))-top];
+  if(!out.every(Number.isFinite))throw RangeError("Mounted projection extent overflow");
+  return out;
+ };
+ const q=project(project([0,0,...layoutSize],affine),inv),edge=t=>{const z=t*displayScale,r=Math.round(z);if(!Number.isSafeInteger(r))throw RangeError("Mounted projection exhausted");return r/displayScale;};
+ const left=edge(q[0]),top=edge(q[1]),right=edge(q[0]+q[2]),bottom=edge(q[1]+q[3]);
+ if(!(right>left&&bottom>top))throw RangeError("Mounted projection collapsed");
+ let out=project(project([left,top,right-left,bottom-top],affine),inv);
+ if(shape==="circle"){const [x,y,w,h]=out,d=Math.min(w,h);out=[x+(w-d)/2,y+(h-d)/2,d,d];}
+ if(contents)out=out.map(Math.fround);
+ if(!out.every(Number.isFinite)||out[2]<=0||out[3]<=0)throw RangeError("Mounted projection exhausted");
+ return Object.freeze(out);
+}
+export function nativeMountedShapeElement(shape,style,backdropBounds,radius,displayScale){
+ const contents=mountedShape(shape);
+ if(!mountedVector(backdropBounds,4)||backdropBounds[2]<=0||backdropBounds[3]<=0||!Number.isFinite(radius)||radius<0||!Number.isFinite(displayScale)||displayScale<=0)throw RangeError("Invalid resolved mounted shape");
+ const [x,y,w,h]=backdropBounds,d=Math.min(w,h),q=publicFilterScalars(style,w,h),end=1/displayScale-1;
+ if(!Number.isFinite(end))throw RangeError("Invalid native display scale");
+ if(contents&&!backdropBounds.every(v=>Math.fround(v)===v))throw RangeError("Expected resolved content-backed bounds");
+ const pos=contents?[Math.floor(x-8),Math.floor(y-8)]:[x,y];
+ const extent=contents?[Math.ceil(x+w+8)-pos[0],Math.ceil(y+h+8)-pos[1]]:[w,h];
+ if(!extent.every(Number.isFinite)||contents&&(!pos.every(Number.isSafeInteger)||extent.some(v=>!Number.isSafeInteger(v)||v<=16)))throw RangeError("Native element extent exhausted");
+ const cornerRadius=contents||shape==="rectangle"?0:shape==="circle"||shape==="capsule"?d/2:Math.min(radius,d/2);
+ const scalars=Object.freeze({snappedSize:Object.freeze([w,h]),innerAmount:q.innerAmount,innerHeight:q.innerHeight,bleedAmount:q.bleedAmount,bleedHeight:q.bleedHeight,shadowAmount:q.shadowAmount,shadowHeight:q.shadowHeight,radius:q.radius,refractionDistance0:-1,refractionDistance1:end});
+ return Object.freeze({mode:contents?"contents":"bounds",cornerCurve:shape==="capsule"||shape==="continuous"?"continuous":"circular",elementBounds:Object.freeze([0,0,...extent]),elementPosition:Object.freeze(pos),cornerRadius,contentsOneValueDistance:contents?-q.innerHeight:1,contentsZeroValueDistance:contents?8:0,scalars});
+}
+
+// Explicit requested public affine, paired native identity layout origin
+// and snapped width. CA wrapper matrix is not a private SDF transform.
+export function nativeMountedAffine(affine,baseOrigin,layoutWidth,rtl=false){
+ if(!mountedVector(affine,6)||!mountedVector(baseOrigin,2)||!Number.isFinite(layoutWidth)||layoutWidth<=0||typeof rtl!=="boolean")throw RangeError("Invalid mounted affine operands");
+ const [a,b,c,d,tx,ty]=affine,[x,y]=baseOrigin,w=layoutWidth;
+ const lanes=[a,rtl?-b:b,rtl?-c:c,d].map(v=>v===0?0:v);
+ const position=rtl?[x+(w-(a*w+tx)),y+(w*b+ty)]:[x+tx,y+ty];
+ if(!position.every(Number.isFinite))throw RangeError("Mounted affine position overflow");
+ return Object.freeze({lanes:Object.freeze(lanes),position:Object.freeze(position)});
+}
+// Metadata only for the observed 2x content-backed SDF image branch.
+// No allocation, native source pixels, GPU resource or default density.
+export function nativeObservedSdfContentImage(elementSize){
+ if(!mountedVector(elementSize,2)||!elementSize.every(v=>Number.isSafeInteger(v)&&v>0&&v<=0x1fffffff))throw RangeError("Invalid content image dimensions");
+ const width=2*elementSize[0],height=2*elementSize[1];
+ return Object.freeze({width,height,bytesPerRow:4*width,bitsPerComponent:10,bitsPerPixel:32,alphaInfo:6,colorSpace:"kCGColorSpaceSRGB"});
+}
+
 // Target helper body 1524c3ab...; 100 public cases, two independent runs.
 // Inputs are the actual helper dimensions and two Float32 operands, not
 // display pixel dimensions or zoom. The retained positive domain is finite.

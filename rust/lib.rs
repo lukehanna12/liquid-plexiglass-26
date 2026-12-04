@@ -230,6 +230,13 @@ pub fn native_mounted_filter_scalars(
         f64::from(((edge(x + w)? - edge(x)?) / display_scale) as f32),
         f64::from(((edge(y + h)? - edge(y)?) / display_scale) as f32),
     ];
+    mounted_filter_from_size(regular, size, display_scale)
+}
+fn mounted_filter_from_size(
+    regular: bool,
+    size: Vec2,
+    display_scale: f64,
+) -> Result<MountedFilterScalars> {
     let end = 1. / display_scale - 1.;
     if !finite(&size) || size.iter().any(|v| *v <= 0.) || !end.is_finite() {
         return Err(Error("native snapped geometry exhausted"));
@@ -247,6 +254,292 @@ pub fn native_mounted_filter_scalars(
         radius: native_public_blur_radius(regular, size)?,
         refraction_distance0: -1.,
         refraction_distance1: end,
+    })
+}
+/// Public mounted model-layer route; not private descriptor mode.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MountedShape {
+    Rectangle,
+    Capsule,
+    Circle,
+    Continuous,
+    Circular,
+    Uneven,
+    Triangle,
+}
+impl MountedShape {
+    fn contents(self) -> bool {
+        matches!(self, Self::Uneven | Self::Triangle)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MountedElementMode {
+    Bounds,
+    Contents,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MountedCornerCurve {
+    Circular,
+    Continuous,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MountedShapeElement {
+    pub mode: MountedElementMode,
+    pub corner_curve: MountedCornerCurve,
+    pub element_bounds: [f64; 4],
+    pub element_position: Vec2,
+    pub corner_radius: f64,
+    pub contents_one_value_distance: f64,
+    pub contents_zero_value_distance: f64,
+    pub scalars: MountedFilterScalars,
+}
+/// Bounded public layout-size to backdrop model bounds projection.
+/// Exact Float32 content extents, bounded analytic Float64 residual.
+pub fn native_mounted_shape_bounds(shape: MountedShape, layout_size: Vec2) -> Result<[f64; 4]> {
+    if !finite(&layout_size) || layout_size.iter().any(|&x| x <= 0.) {
+        return Err(Error("invalid resolved layout size"));
+    }
+    let [w, h] = layout_size;
+    let d = w.min(h);
+    let out = if shape == MountedShape::Circle {
+        [(w - d) / 2., (h - d) / 2., d, d]
+    } else if shape.contents() {
+        [0., 0., f64::from(w as f32), f64::from(h as f32)]
+    } else {
+        [0., 0., w, h]
+    };
+    if !finite(&out) || out[2] <= 0. || out[3] <= 0. {
+        return Err(Error("invalid shape bounds"));
+    }
+    Ok(out)
+}
+/// Twice projected mounted model-layer AABB with intermediate local
+/// snapping. Explicit read-back wrapper affine; not private SDF transform.
+pub fn native_mounted_transformed_shape_bounds(
+    shape: MountedShape,
+    layout_size: Vec2,
+    affine: [f64; 6],
+    display_scale: f64,
+) -> Result<[f64; 4]> {
+    if !finite(&layout_size)
+        || layout_size.iter().any(|&v| v <= 0.)
+        || !finite(&affine)
+        || !display_scale.is_finite()
+        || display_scale <= 0.
+    {
+        return Err(Error("invalid mounted projection input"));
+    }
+    let [a, b, c, d, x, y] = affine;
+    let det = a * d - b * c;
+    if !det.is_finite() || det == 0. {
+        return Err(Error("singular mounted transform"));
+    }
+    let (u, v, k, l) = (d / det, -b / det, -c / det, a / det);
+    let inv = [u, v, k, l, -(u * x + k * y), -(v * x + l * y)];
+    if !finite(&inv) {
+        return Err(Error("mounted inverse overflow"));
+    }
+    fn project(r: [f64; 4], t: [f64; 6]) -> Result<[f64; 4]> {
+        let [x, y, w, h] = r;
+        let [a, b, c, d, tx, ty] = t;
+        let mut points = [[0.; 2]; 4];
+        let mut i = 0;
+        for u in [x, x + w] {
+            for v in [y, y + h] {
+                points[i] = [a * u + c * v + tx, b * u + d * v + ty];
+                i += 1;
+            }
+        }
+        if !points.iter().all(|v| finite(v)) {
+            return Err(Error("mounted projection overflow"));
+        }
+        let mut lo = points[0];
+        let mut hi = points[0];
+        for p in &points[1..] {
+            for j in 0..2 {
+                lo[j] = lo[j].min(p[j]);
+                hi[j] = hi[j].max(p[j]);
+            }
+        }
+        let out = [lo[0], lo[1], hi[0] - lo[0], hi[1] - lo[1]];
+        if !finite(&out) {
+            return Err(Error("mounted projection extent overflow"));
+        }
+        Ok(out)
+    }
+    let q = project(
+        project([0., 0., layout_size[0], layout_size[1]], affine)?,
+        inv,
+    )?;
+    let edge = |x: f64| -> Result<f64> {
+        let t = x * display_scale;
+        let f = t.floor();
+        let v = f + if t - f >= 0.5 { 1. } else { 0. };
+        if !v.is_finite() || v.abs() > 9007199254740991. {
+            return Err(Error("mounted projection exhausted"));
+        }
+        Ok(v / display_scale)
+    };
+    let (left, top, right, bottom) = (
+        edge(q[0])?,
+        edge(q[1])?,
+        edge(q[0] + q[2])?,
+        edge(q[1] + q[3])?,
+    );
+    if !(right > left && bottom > top) {
+        return Err(Error("mounted projection collapsed"));
+    }
+    let mut out = project(
+        project([left, top, right - left, bottom - top], affine)?,
+        inv,
+    )?;
+    if shape == MountedShape::Circle {
+        let [x, y, w, h] = out;
+        let d = w.min(h);
+        out = [x + (w - d) / 2., y + (h - d) / 2., d, d];
+    }
+    if shape.contents() {
+        out = out.map(|v| f64::from(v as f32));
+    }
+    if !finite(&out) || out[2] <= 0. || out[3] <= 0. {
+        return Err(Error("mounted projection exhausted"));
+    }
+    Ok(out)
+}
+/// Exact admitted model-element fields from caller-resolved backdrop
+/// bounds. Content texture samples, private geometry and GPU not inferred.
+pub fn native_mounted_shape_element(
+    shape: MountedShape,
+    regular: bool,
+    backdrop_bounds: [f64; 4],
+    radius: f64,
+    display_scale: f64,
+) -> Result<MountedShapeElement> {
+    let [x, y, w, h] = backdrop_bounds;
+    if !finite(&backdrop_bounds)
+        || w <= 0.
+        || h <= 0.
+        || !radius.is_finite()
+        || radius < 0.
+        || !display_scale.is_finite()
+        || display_scale <= 0.
+    {
+        return Err(Error("invalid resolved mounted shape"));
+    }
+    let contents = shape.contents();
+    if contents && backdrop_bounds.iter().any(|&v| f64::from(v as f32) != v) {
+        return Err(Error("expected resolved content-backed bounds"));
+    }
+    let pos = if contents {
+        [(x - 8.).floor(), (y - 8.).floor()]
+    } else {
+        [x, y]
+    };
+    let extent = if contents {
+        [(x + w + 8.).ceil() - pos[0], (y + h + 8.).ceil() - pos[1]]
+    } else {
+        [w, h]
+    };
+    if !finite(&extent)
+        || contents
+            && (pos
+                .iter()
+                .any(|v| !v.is_finite() || v.abs() > 9007199254740991.)
+                || extent.iter().any(|&v| v > 9007199254740991. || v <= 16.))
+    {
+        return Err(Error("native element extent exhausted"));
+    }
+    let d = w.min(h);
+    let scalars = mounted_filter_from_size(regular, [w, h], display_scale)?;
+    let corner_radius = match shape {
+        MountedShape::Rectangle | MountedShape::Uneven | MountedShape::Triangle => 0.,
+        MountedShape::Circle | MountedShape::Capsule => d / 2.,
+        _ => radius.min(d / 2.),
+    };
+    Ok(MountedShapeElement {
+        mode: if contents {
+            MountedElementMode::Contents
+        } else {
+            MountedElementMode::Bounds
+        },
+        corner_curve: if matches!(shape, MountedShape::Capsule | MountedShape::Continuous) {
+            MountedCornerCurve::Continuous
+        } else {
+            MountedCornerCurve::Circular
+        },
+        element_bounds: [0., 0., extent[0], extent[1]],
+        element_position: pos,
+        corner_radius,
+        contents_one_value_distance: if contents { -scalars.inner_height } else { 1. },
+        contents_zero_value_distance: if contents { 8. } else { 0. },
+        scalars,
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MountedAffine {
+    pub lanes: [f64; 4],
+    pub position: Vec2,
+}
+/// Explicit public affine to mounted wrapper; no private SDF transform selection.
+pub fn native_mounted_affine(
+    affine: [f64; 6],
+    base_origin: Vec2,
+    layout_width: f64,
+    rtl: bool,
+) -> Result<MountedAffine> {
+    if !finite(&affine) || !finite(&base_origin) || !layout_width.is_finite() || layout_width <= 0.
+    {
+        return Err(Error("invalid mounted affine operands"));
+    }
+    let [a, b, c, d, tx, ty] = affine;
+    let [x, y] = base_origin;
+    let w = layout_width;
+    let lanes = [a, if rtl { -b } else { b }, if rtl { -c } else { c }, d].map(|v| {
+        if v == 0. {
+            0.
+        } else {
+            v
+        }
+    });
+    let position = if rtl {
+        [x + (w - (a * w + tx)), y + (w * b + ty)]
+    } else {
+        [x + tx, y + ty]
+    };
+    if !finite(&position) {
+        return Err(Error("mounted affine position overflow"));
+    }
+    Ok(MountedAffine { lanes, position })
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ObservedSdfContentImage {
+    pub width: u32,
+    pub height: u32,
+    pub bytes_per_row: u32,
+    pub bits_per_component: u8,
+    pub bits_per_pixel: u8,
+    pub alpha_info: u8,
+    pub color_space: &'static str,
+}
+/// Metadata only for the observed 2x owned content-backed SDF image branch.
+pub fn native_observed_sdf_content_image(element_size: Vec2) -> Result<ObservedSdfContentImage> {
+    if !finite(&element_size)
+        || element_size
+            .iter()
+            .any(|&v| v <= 0. || v.fract() != 0. || v > 0x1fffffff as f64)
+    {
+        return Err(Error("invalid content image dimensions"));
+    }
+    let width = 2 * element_size[0] as u32;
+    let height = 2 * element_size[1] as u32;
+    Ok(ObservedSdfContentImage {
+        width,
+        height,
+        bytes_per_row: 4 * width,
+        bits_per_component: 10,
+        bits_per_pixel: 32,
+        alpha_info: 6,
+        color_space: "kCGColorSpaceSRGB",
     })
 }
 pub fn observed_blur_word(radius: f32, transform: f32, surface: f32) -> Result<f32> {
@@ -1009,6 +1302,15 @@ pub mod geometry {
         pub use crate::Field;
         pub use crate::Shape;
         pub use crate::Vec2;
+        pub use crate::{
+            native_mounted_affine, native_observed_sdf_content_image, MountedAffine,
+            ObservedSdfContentImage,
+        };
+        pub use crate::{
+            native_mounted_shape_bounds, native_mounted_shape_element,
+            native_mounted_transformed_shape_bounds, MountedCornerCurve, MountedElementMode,
+            MountedShape, MountedShapeElement,
+        };
         pub use crate::{
             native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
             NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared, NativeSdfReady,

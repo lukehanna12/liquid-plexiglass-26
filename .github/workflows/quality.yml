@@ -41,6 +41,7 @@ jobs:
       - run: python3 native/verify-native-focus-coordinate.py
       - run: python3 native/verify-native-color-resolution.py
       - run: python3 native/verify-native-mounted-scale.py
+      - run: python3 native/verify-native-mounted-shape.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test

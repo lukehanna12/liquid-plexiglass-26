@@ -16,3 +16,6 @@ export type {ContourResult} from "./index.mjs";
 export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./index.mjs";
 export type {NativeSdfPrefix} from "./index.mjs";
 export type {NativeSdfDescriptorInput,NativeSdfPrepared,NativeSdfGrid} from "./index.mjs";
+
+export {nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./index.mjs";
+export type {MountedShape,MountedShapeElement,MountedAffine,ObservedSdfContentImage} from "./index.mjs";

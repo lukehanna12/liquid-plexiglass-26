@@ -448,6 +448,15 @@ export function nativeSdfSelectShape(options?:{radiusBits?:number|null;sourceSiz
 export function nativeSdfBounds(options:{bounds:Vec4;offset:Vec2;areaScale:number;faceOutset:number;shiftedOutset:number}):Readonly<{faceBounds:Vec4;shiftedBounds:Vec4;unionBounds:Vec4}>;
 export function nativeSdfScissor(clippedBounds:Vec4):Vec4;
 export function nativeSdfResolvedPrefix(options:({mode:4;radius:number}|{mode:5;normalized:Vec4})&{transform?:Vec4|null;size:Vec2;inset:number;shapeFlags:number;normalBlend:number;faceEnabled:boolean}):Uint8Array;
+export type MountedShape="rectangle"|"capsule"|"circle"|"continuous"|"circular"|"uneven"|"triangle";
+export interface MountedShapeElement {readonly mode:"bounds"|"contents";readonly cornerCurve:"continuous"|"circular";readonly elementBounds:Vec4;readonly elementPosition:Vec2;readonly cornerRadius:number;readonly contentsOneValueDistance:number;readonly contentsZeroValueDistance:number;readonly scalars:MountedFilterScalars}
+export function nativeMountedShapeBounds(shape:MountedShape,layoutSize:Vec2):Vec4;
+export function nativeMountedShapeElement(shape:MountedShape,style:OpticalStyle,backdropBounds:Vec4,radius:number,displayScale:number):MountedShapeElement;
+export interface MountedAffine {readonly lanes:Vec4;readonly position:Vec2}
+export function nativeMountedAffine(affine:readonly [number,number,number,number,number,number],baseOrigin:Vec2,layoutWidth:number,rtl?:boolean):MountedAffine;
+export interface ObservedSdfContentImage {readonly width:number;readonly height:number;readonly bytesPerRow:number;readonly bitsPerComponent:10;readonly bitsPerPixel:32;readonly alphaInfo:6;readonly colorSpace:"kCGColorSpaceSRGB"}
+export function nativeObservedSdfContentImage(elementSize:Vec2):ObservedSdfContentImage;
+export function nativeMountedTransformedShapeBounds(shape:MountedShape,layoutSize:Vec2,affine:readonly [number,number,number,number,number,number],displayScale:number):Vec4;
 export interface NativeSdfDescriptorInput {
  layerFlagsHigh:number;layerFlagsByte:number;shapeFlagsWord:number;descriptorBounds:Vec4;layerBounds?:Vec4|null;
  transform?:Vec4|null;offset:Vec2;faceOutset:number;shiftedOutset:number;clipAccepted:boolean;clippedBounds?:Vec4;

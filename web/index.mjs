@@ -11,4 +11,4 @@ export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGla
 export {planPresentation,presentationRGBA8,createFramePresenter} from "./presentation.mjs";
 export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";
 
-export {nativeMountedFilterScalars} from "./public-scalars.mjs";
+export {nativeMountedFilterScalars,nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./public-scalars.mjs";
