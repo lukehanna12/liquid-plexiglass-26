@@ -1070,7 +1070,6 @@ pub mod optics {
     pub mod blur {
         pub use crate::blur_lod;
         pub use crate::native_public_blur_radius;
-        pub use crate::{native_resolved_radius_interpolation, NativeRadiusInterpolationInput};
         pub use crate::observed_blur_word;
         pub use crate::public::native_blur_caller;
         pub use crate::public::native_blur_caller_with_gate;
@@ -1082,6 +1081,7 @@ pub mod optics {
         pub use crate::public::BlurContext;
         pub use crate::public::ResolvedBlurContext;
         pub use crate::public::ResolvedBlurResult;
+        pub use crate::{native_resolved_radius_interpolation, NativeRadiusInterpolationInput};
     }
     pub mod bindings {
         pub use crate::backdrop_feedback::native_backdrop_face;
