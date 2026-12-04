@@ -1,0 +1,40 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Explicit finite public RGB color space resolution and chained opacity/headroom modifiers, composed into default native HDR animation representation. No system palette or dynamic environment selection inferred.",
+  "sources": {
+    "ColorResolve.swift": "a247690266d331eca1fc9101580495367d134bb9deb70b46389caeff5f6385ce",
+    "Basis.swift": "2bee8b29fb543d2a69222feb94f8a5b451f19f9fa6beb33b2fcfd27527753c15",
+    "ColorChain.swift": "160555536d8ef4e295053b0a7fafabd329e3e89661192c15d1fecd4d0bd8a486",
+    "Modifiers.swift": "d11028f615a1bb36aba472a18e5a2b3d0d137798344212039b815fa60b59f251",
+    "ColorHeld.swift": "8321b836df6adb3cae8f4582fdc85273132da7d58afe4d6ecb70b1a241728fb7"
+  },
+  "batches": {
+    "discovery": {
+      "path": "discovery.jsonl.gz",
+      "sha256": "39f0a8c97eceae09c1d2fccf213c2707e79de756e081f655b45df1ec76bb88b6"
+    },
+    "heldOut": {
+      "path": "heldOut.jsonl.gz",
+      "sha256": "06f7db95c9106f4293ab8466df531bfb70dce9a4c28fcb5a99debe7376f0ad65"
+    },
+    "chain": {
+      "path": "chain.jsonl.gz",
+      "sha256": "436527967dd929606f3d5277bf431e9e96ed39bc509f0f1c3589583b3e4daeb8"
+    },
+    "modifiers": {
+      "path": "modifiers.jsonl.gz",
+      "sha256": "29d5f8e26b3e7ce8049ba45f8615246610c77e356e537b81dec9f6cf4a912ae1"
+    }
+  },
+  "matrixWords": [
+    "3f9cc986",
+    "be6617c2",
+    "00000000",
+    "bd2c0831",
+    "3f855cfb",
+    "00000000",
+    "bca161e5",
+    "bda0f909",
+    "3f8c87fd"
+  ]
+}

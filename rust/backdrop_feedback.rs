@@ -465,6 +465,77 @@ pub fn resolved_material_style_combine(
     Ok(a.into_iter().collect())
 }
 
+/// Exact observed linear P3 matrix, with separate Float32 operations.
+pub fn resolved_material_linear_p3(rgb: [f32; 3]) -> Result<[f32; 3]> {
+    if !rgb.into_iter().all(f32::is_finite) {
+        return Err(Error("invalid linear P3 input"));
+    }
+    let m = [
+        0x3f9cc986, 0xbe6617c2, 0, 0xbd2c0831, 0x3f855cfb, 0, 0xbca161e5, 0xbda0f909, 0x3f8c87fd,
+    ]
+    .map(f32::from_bits);
+    let out = std::array::from_fn(|i| {
+        let j = i * 3;
+        ((m[j] * rgb[0]) + (m[j + 1] * rgb[1])) + (m[j + 2] * rgb[2])
+    });
+    if !out.into_iter().all(f32::is_finite) {
+        return Err(Error("P3 conversion overflow"));
+    }
+    Ok(out)
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedMaterialColorSpace {
+    Srgb,
+    Linear,
+    P3,
+}
+/// Explicit public color resolution, not automatic environment selection.
+pub fn resolved_material_color(
+    space: ResolvedMaterialColorSpace,
+    rgba: [f32; 4],
+    opacity_factors: &[f32],
+    headroom: Option<f32>,
+) -> Result<ResolvedMaterialHDRColor> {
+    if !rgba.into_iter().all(f32::is_finite)
+        || opacity_factors.len() > 4096
+        || !opacity_factors.iter().all(|x| x.is_finite())
+        || headroom.is_some_and(|x| !x.is_finite())
+    {
+        return Err(Error("invalid resolved material color"));
+    }
+    let transfer = |x: f32| {
+        let a = x.abs();
+        let v = if a <= 0.04045 {
+            a / 12.92
+        } else {
+            ((a + 0.055) / 1.055).powf(2.4)
+        };
+        v.copysign(x)
+    };
+    let mut rgb = [rgba[0], rgba[1], rgba[2]];
+    if space != ResolvedMaterialColorSpace::Linear {
+        rgb = rgb.map(transfer);
+    }
+    if space == ResolvedMaterialColorSpace::P3 {
+        rgb = resolved_material_linear_p3(rgb)?;
+    }
+    let mut a = rgba[3];
+    for &v in opacity_factors {
+        a *= v;
+        if !a.is_finite() {
+            return Err(Error("opacity overflow"));
+        }
+    }
+    let linear_rgba = [rgb[0], rgb[1], rgb[2], a];
+    if !linear_rgba.into_iter().all(f32::is_finite) {
+        return Err(Error("color resolution overflow"));
+    }
+    Ok(ResolvedMaterialHDRColor {
+        linear_rgba,
+        headroom,
+    })
+}
+
 /// Explicit UnitPoint animation coordinates, scaled by 128.
 pub fn resolved_material_focus_encode(point: [f64; 2]) -> Result<[f64; 2]> {
     if !point.into_iter().all(f64::is_finite) {

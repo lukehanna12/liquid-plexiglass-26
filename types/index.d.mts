@@ -234,6 +234,9 @@ export function resolvedMaterialStyleKey(descriptor:string):ResolvedMaterialStyl
 export function resolvedMaterialStyleCombine(lhs:readonly ResolvedMaterialStyleEntry[],rhs:readonly ResolvedMaterialStyleEntry[],subtract?:boolean):readonly ResolvedMaterialStyleEntry[];
 export function resolvedMaterialFocusEncode(point:readonly [number,number]):readonly [number,number];
 export function resolvedMaterialFocusDecode(payload:readonly [number,number]):readonly [number,number];
+export type ResolvedMaterialColorSpace="srgb"|"linear"|"p3";
+export function resolvedMaterialLinearP3(rgb:readonly [number,number,number]):readonly [number,number,number];
+export function resolvedMaterialColor(space:ResolvedMaterialColorSpace,rgba:readonly [number,number,number,number],opacityFactors?:readonly number[],headroom?:number|null):ResolvedMaterialHDRColor;
 export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;

@@ -8,11 +8,17 @@
       "id": "env-public",
       "family": "public",
       "status": "bounded-native",
-      "dependencies": [],
-      "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+      "dependencies": [
+        "env-color-rgb-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-modifiers-resolved"
       ],
-      "limitation": "Public descriptor values and observed equality/layout; unrestricted environment and accessibility state producers remain open."
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py"
+      ],
+      "limitation": "Public descriptor values and observed equality/layout; unrestricted environment and accessibility state producers remain open. Explicit finite RGB-space resolution, opacity modifiers and headroom transport now separately qualified; automatic semantic colors and accessibility/environment selection remain unresolved."
     },
     {
       "id": "env-platform",
@@ -20,9 +26,11 @@
       "status": "open",
       "dependencies": [],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py"
       ],
-      "limitation": "Native event source, focus, accessibility, layout direction, color resolution and environment selection from public state."
+      "limitation": "Native event source, focus, accessibility, layout direction, color resolution and environment selection from public state. Explicit public RGB color resolution is now qualified separately, but dynamic environment producer and event-derived selection remain open."
     },
     {
       "id": "source-capture",
@@ -415,9 +423,11 @@
       "evidence": [
         "docs/NATIVE_APPEARANCE.md",
         "evidence/qualification/native-hdr-producer/receipt.json",
-        "native/verify-native-hdr-producer.py"
+        "native/verify-native-hdr-producer.py",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py"
       ],
-      "limitation": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open."
+      "limitation": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open."
     },
     {
       "id": "material-bind-layout",
@@ -624,7 +634,8 @@
         "time-material-style-key-layout",
         "time-material-style-key-mix",
         "time-material-focus-coordinate",
-        "time-material-focus-spring"
+        "time-material-focus-spring",
+        "time-color-hdr-chain"
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
@@ -638,9 +649,11 @@
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-style-keys.py",
         "evidence/qualification/native-focus-coordinate/receipt.json",
-        "native/verify-native-focus-coordinate.py"
+        "native/verify-native-focus-coordinate.py",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py"
       ],
-      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open.",
+      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual.",
       "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
     },
     {
@@ -2225,6 +2238,73 @@
       ],
       "limitation": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved.",
       "qualification": "512 direct native public animation contexts, 7853 native sampled frames, 62170 exact fields (including state flags), 327 normal terminal states; independent Python/Rust/JS replay."
+    },
+    {
+      "id": "env-color-rgb-resolved",
+      "family": "public",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "limitation": "Explicit native finite linear/sRGB/P3 input spaces; linear path and opacity exact on admitted controls. Signed nonlinear transfer remains host power-function bounded (sRGB 5e-7, P3 full resolution 2e-6 normalized). No automatic environment palette or arbitrary color source.",
+      "qualification": "8192 direct contexts in each explicit RGB color space (24576 resolution observations including 4096 held-out and 1024 chain contexts per space), SDR/HDR agreement and absent headroom; independent Python/Rust/JS replay."
+    },
+    {
+      "id": "env-color-p3-matrix-resolved",
+      "family": "public",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "limitation": "Explicit linear P3 to extended linear sRGB Float32 matrix, with separate rounded multiplies and ordered additions. Exact in admitted native linear-channel pairs; no unrestricted matrix instruction proof or ColorSync/output-space selection.",
+      "qualification": "Public P3 basis and 8192 paired native sRGB/P3 color contexts; all 24576 matrix channels exactly match using the native-decoded inputs; independent Python/Rust/JS replay."
+    },
+    {
+      "id": "env-color-modifiers-resolved",
+      "family": "public",
+      "status": "bounded-native",
+      "dependencies": [
+        "numeric-cpu"
+      ],
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "limitation": "Explicit finite opacity factors applied sequentially as Float32 products, RGB preserved; last explicit headroom replaces previous metadata, including negative and zero. Automatic tint headroom selection and arbitrary modifiers excluded.",
+      "qualification": "2048 direct native chained opacity and headroom contexts, every RGBA and metadata field matches independent Python/Rust/JS replay."
+    },
+    {
+      "id": "time-color-hdr-chain",
+      "family": "time",
+      "status": "bounded-native",
+      "dependencies": [
+        "env-color-rgb-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-modifiers-resolved",
+        "time-material-hdr-encode-resolved"
+      ],
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "limitation": "Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence.",
+      "qualification": "3072 direct native full-path color-to-HDR payload observations, 15360 fields, exact alpha/headroom, bounded RGB lanes; independent Python/Rust/JS replay."
     }
   ],
   "closureEvents": [
@@ -2475,9 +2555,12 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "20d4d8758d29dd5dfb93970460607416905bd13a",
+      "gitBlob": "1bb3f52c338e319d787c5c19e30a36d40c55421f",
       "classification": "bounded-native",
       "operations": [
+        "env-color-modifiers-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-rgb-resolved",
         "feedback-branch",
         "feedback-dynamic-face",
         "feedback-notification",
@@ -2486,6 +2569,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
@@ -2601,7 +2685,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "9885f2eae566d688982a78cf3ec05efd576de412",
+      "gitBlob": "c9df87f57aa78a62de1af72206c23ec82ba4cdd2",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -2998,7 +3082,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "fb95516243aa4ed0f32ef469d7ca8fcfb405de4e",
+      "gitBlob": "185a8708f648212740403e7463f9e0c8fda005fc",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3124,7 +3208,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "14ef95eb4cc5ae096d4111a5b225192fb008c864",
+      "gitBlob": "1bd7b83f73f59e8a5bf7a1d5274c14bd405b76b5",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3506,7 +3590,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "db8ab0745a6df88c78bf6d86d051e49026192116",
+      "gitBlob": "1a5e8594eb74899c01741b9dfef02c01c71f37fa",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3611,9 +3695,12 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "be2d6bf6035289d7933bdc153d39a68472b833e3",
+      "gitBlob": "fbf7ad64612489578f6040805b6c5e5cfa0e9de3",
       "classification": "bounded-native",
       "operations": [
+        "env-color-modifiers-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-rgb-resolved",
         "feedback-branch",
         "feedback-dynamic-face",
         "feedback-notification",
@@ -3622,6 +3709,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
@@ -3987,7 +4075,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "ef2985466ead12053750a44e501ea4a599af2ba3",
+      "gitBlob": "06672a5f4a1713a2b6eb0712b1f80090c86be1ae",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4905,7 +4993,7 @@
       ]
     },
     {
-      "annotationSHA256": "e98d63355b3ad28134655575ade6b38e628b9d82b57c23a0fde3812d59105a54",
+      "annotationSHA256": "39b0d341d50f90ef2459cff7d3acdab87d6cef872a8b2e0f1c372bda7f020ace",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5647,7 +5735,7 @@
       ]
     },
     {
-      "annotationSHA256": "182c01df0dc980258aab85f66ce34468511591e4ec596189907337de167c0c59",
+      "annotationSHA256": "d313e11eecbf9d5edfe9055d6f2ccbcd3e3eaad9a859f76519ca517419a2cfab",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6294,7 +6382,7 @@
       ]
     },
     {
-      "annotationSHA256": "b449e3aee699a4b35f78607f1478acc08df9fcc2a755dde97985c797d4eadc96",
+      "annotationSHA256": "c0f56387800faa5d4899d794c0fd8f62012f0a25b389b255a528119c22d00e6c",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6348,7 +6436,7 @@
       ]
     },
     {
-      "annotationSHA256": "75c0523e37ffc96ae17fa8b09bf36aeb3c86bd1940d9068427fe58a29e153b49",
+      "annotationSHA256": "48bb1c72941ea6b09b3c84abc53a92ffd7fa74ecfd43601323a4293163c5cf7c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6512,7 +6600,7 @@
       ]
     },
     {
-      "annotationSHA256": "7f4ad38865ca110976b7021c175eeb11364bc2a4a73d78e99232d14a327c1135",
+      "annotationSHA256": "fb111e7ccbd0b2597506402dba84ec0b6ac17a5e1a8dfd76b6981880ddbacdc7",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6574,7 +6662,7 @@
       ]
     },
     {
-      "annotationSHA256": "b7c4d21687db2755a14b39860d596e3475bcf1701de2964c46a7579e11d3a72a",
+      "annotationSHA256": "3f64be16279e2d41ce3ad4b9820f56ad8898112eb5b4b442dd642518c9d1fd46",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6732,7 +6820,7 @@
       ]
     },
     {
-      "annotationSHA256": "2439bc08ba5ca3c08aa23d3bd81c5c88e443ee768c357383c34a8762c2b3828a",
+      "annotationSHA256": "006d49da5f7f2c763709bffe8793ef29075b5b2a4db67f51bdc383d1c07ca024",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6825,7 +6913,7 @@
       ]
     },
     {
-      "annotationSHA256": "0e71ddd4d7c7e4f6668ed167bab37057abbd898e4fc89f5d0b8f33f7e3322e8a",
+      "annotationSHA256": "b8015a8dedec47daf4b10c1703e8e704242654b06ce306ba6aa3e0032e6eb068",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6908,7 +6996,7 @@
       ]
     },
     {
-      "annotationSHA256": "70f9daaaf49b2f28d8f54e37652d986366acc6ac82cd85b62a29480b0f0a1ba6",
+      "annotationSHA256": "77d049b42b503b0d108df948a0ed99da88cfe1a41366a61f28dd7f1af72f9d52",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -6983,7 +7071,7 @@
       ]
     },
     {
-      "annotationSHA256": "088ed3d05d928feba43ca17632b78a64b8e837a172db1cb07dcfb1c92b89cfed",
+      "annotationSHA256": "eddfbc7618ce9067a69b25a6402a9e5258fffbee714fcf6e6a26f04d820c9781",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -6992,7 +7080,7 @@
       ]
     },
     {
-      "annotationSHA256": "edc32d1cede9ca0ae538e04c6b93566ca17080468e149a0957d7a1d982875872",
+      "annotationSHA256": "2251e62329e0595c263656ff465fa055a7e765cadd6c9297a26ae661be742cf0",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7013,7 +7101,7 @@
       ]
     },
     {
-      "annotationSHA256": "8edcc1378551d9dc30db4699b7901709e58dfb20827d599cfa52c24788f9da1e",
+      "annotationSHA256": "7e2a9486f105cedd2f0b8083fa90eadaa1a025d8219d1f59f4bc84fa2075d252",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9662,7 +9750,7 @@
       ]
     },
     {
-      "annotationSHA256": "c95cae2daa4c810783f167395688ccc2557a6dbd296548476e3828daac9a1883",
+      "annotationSHA256": "b0125ed7164ac1c4af42fb76abe2dd4bd9f76bc00f5504fe3f6f2fe2927bbe9f",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9960,7 +10048,7 @@
       ]
     },
     {
-      "annotationSHA256": "0d8182237d079dea8fbd7eeeaea58148c008e8d123e11783216618398dba9b32",
+      "annotationSHA256": "ba44818b972aa34af7f4c23e5276eabe0576cba91bdc6b6cb2554baf778a6e51",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10231,10 +10319,13 @@
       ]
     },
     {
-      "annotationSHA256": "37a0923bb82604b9cc86421dded4e15ed434f0a97daf6b71bf80bb08eaa4c7ac",
+      "annotationSHA256": "f8d32e7aba31044e5f41c26f5e75460f3ca2ad7eb1e53296ee8a13618f1f2ea8",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
+        "env-color-modifiers-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-rgb-resolved",
         "feedback-branch",
         "feedback-dynamic-face",
         "feedback-notification",
@@ -10243,6 +10334,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
@@ -10281,10 +10373,13 @@
       ]
     },
     {
-      "annotationSHA256": "f53b25bb95087d9e5a68b64fcc6ed3c658c1b41728072b7d91e37a8fade62e09",
+      "annotationSHA256": "d86ed18dfac29265b69c2ef5a6d4b76c2cec8bad2ed4058f27d6661cabd74802",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
+        "env-color-modifiers-resolved",
+        "env-color-p3-matrix-resolved",
+        "env-color-rgb-resolved",
         "feedback-branch",
         "feedback-dynamic-face",
         "feedback-notification",
@@ -10293,6 +10388,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
         "time-cubic-root-resolved",
@@ -10520,7 +10616,7 @@
       ]
     },
     {
-      "annotationSHA256": "791468fa8ea13d0187efd0b8b48001d610ef924f874ffad513bcffd1a6266a21",
+      "annotationSHA256": "dbb9428cd1af694e0fd87d24ff9c5c27a173061ce0568942bc2e89a4cc6932ff",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10541,7 +10637,7 @@
       ]
     },
     {
-      "annotationSHA256": "fcc108d2484ec9cf5b9eb442f9a26545ed2d0acf8a5c836f941b53eb6294725f",
+      "annotationSHA256": "a05c32aca808f51fece617ec9788ff2143ab7a5ef3d7faf19013d7aeac186cba",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10604,7 +10700,7 @@
       ]
     },
     {
-      "annotationSHA256": "fedc6be514ab0738743c8bf633b02342ff1d8e4b4bddfab3df23c458a6899b06",
+      "annotationSHA256": "6f9d4b89d95cd9d7ae1d79585d9f94e616e614037b2f53dc8520541369bbcc1c",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -10646,7 +10742,7 @@
       ]
     },
     {
-      "annotationSHA256": "1f6a97bb03bc1e29c14e1dd767663a8b3e882b6e8c0fce6005f110cf507eb12d",
+      "annotationSHA256": "46094f973b6ec303b85718751219f4b5891fc65051d19e8f7120ad9fa656eea0",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -10688,7 +10784,7 @@
       ]
     },
     {
-      "annotationSHA256": "4c3ffb9721d218023759763b480f8b82200045a7748a30f1bdc587a5ab06b394",
+      "annotationSHA256": "3844c517f58547b27f016e35f1268b028c1da353fcb54829879c0032a12c84a4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -10730,7 +10826,7 @@
       ]
     },
     {
-      "annotationSHA256": "a7f0cac9fcc8b8a9fc46320f13aec80a98257b8fa1c56f03641e09f152032bc3",
+      "annotationSHA256": "2c07d691cc21743f8735370957f1120c091efa8a951b55ecb11a75802a76c8e4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -10772,7 +10868,7 @@
       ]
     },
     {
-      "annotationSHA256": "be04f27d4af44f829062a6cbed463e75fd1f6a4fe8c7544230748c7b34394049",
+      "annotationSHA256": "19eee3a85955685b01664bab3c611b20566221fa317e2f52bc2d51b784ea059b",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -12014,6 +12110,50 @@
       "sha256": "6e2682e3ba8643195fda2c33d7ef43f1b319593cb87489cf1744a4361921cc60",
       "check": "native/verify-native-focus-coordinate.py",
       "remaining": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
+    },
+    {
+      "id": "env-color-rgb-resolved-25f80-batch",
+      "operation": "env-color-rgb-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json",
+      "sha256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
+      "check": "native/verify-native-color-resolution.py",
+      "remaining": "Explicit native finite linear/sRGB/P3 input spaces; linear path and opacity exact on admitted controls. Signed nonlinear transfer remains host power-function bounded (sRGB 5e-7, P3 full resolution 2e-6 normalized). No automatic environment palette or arbitrary color source."
+    },
+    {
+      "id": "env-color-p3-matrix-resolved-25f80-batch",
+      "operation": "env-color-p3-matrix-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json",
+      "sha256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
+      "check": "native/verify-native-color-resolution.py",
+      "remaining": "Explicit linear P3 to extended linear sRGB Float32 matrix, with separate rounded multiplies and ordered additions. Exact in admitted native linear-channel pairs; no unrestricted matrix instruction proof or ColorSync/output-space selection."
+    },
+    {
+      "id": "env-color-modifiers-resolved-25f80-batch",
+      "operation": "env-color-modifiers-resolved",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json",
+      "sha256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
+      "check": "native/verify-native-color-resolution.py",
+      "remaining": "Explicit finite opacity factors applied sequentially as Float32 products, RGB preserved; last explicit headroom replaces previous metadata, including negative and zero. Automatic tint headroom selection and arbitrary modifiers excluded."
+    },
+    {
+      "id": "time-color-hdr-chain-25f80-batch",
+      "operation": "time-color-hdr-chain",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json",
+      "sha256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
+      "check": "native/verify-native-color-resolution.py",
+      "remaining": "Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence."
     }
   ],
   "inventoryAdmissions": [
@@ -12214,6 +12354,30 @@
       "status": "open",
       "reason": "New proper resolved focus-coordinate sub-operation; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-focus-coordinate/receipt.json"
+    },
+    {
+      "operation": "env-color-rgb-resolved",
+      "status": "open",
+      "reason": "New proper explicit public color-resolution or composed animation sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json"
+    },
+    {
+      "operation": "env-color-p3-matrix-resolved",
+      "status": "open",
+      "reason": "New proper explicit public color-resolution or composed animation sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json"
+    },
+    {
+      "operation": "env-color-modifiers-resolved",
+      "status": "open",
+      "reason": "New proper explicit public color-resolution or composed animation sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json"
+    },
+    {
+      "operation": "time-color-hdr-chain",
+      "status": "open",
+      "reason": "New proper explicit public color-resolution or composed animation sub-operation; immutable baseline denominator unchanged.",
+      "evidence": "evidence/qualification/native-color-resolution/receipt.json"
     }
   ]
 }
