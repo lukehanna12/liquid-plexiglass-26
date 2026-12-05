@@ -139,16 +139,19 @@ def summarize():
     return {'schema':'lp26-owned-gpu-extra-v1','scope':'All binary16 encodings; exact rational square-root, reciprocal and rigorous log2 rounding reference on positive finite nonzero inputs; vector mathematical and finite candidate-lowering comparison. Not native Glass instruction proof.',
         'input_hashes':{k:sha(v) for k,v in inp.items()},'positive_finite_nonzero_count':0x7bff,'raw_half_count':65536,'vector_count':4096,
         'profile_equal':{fn:raws['precise',fn]==raws['fast',fn] for fn in inp},
-        'reports':reports,'counterexamples':counterexamples,'sources':{name:sha((ROOT/'native/gpu-numeric'/name).read_bytes()) for name in ('Extra.m','Extra.metal','extra_cases.py','extra_capture.py','extra_verify.py')},'artifacts':{p.name:sha(p.read_bytes()) for p in sorted(E.iterdir()) if p.is_file() and p.name!='receipt.json'}}
+        'reports':reports,'counterexamples':counterexamples,'sources':{name:sha((ROOT/'native/gpu-numeric'/name).read_bytes()) for name in ('Extra.m','Extra.metal','extra_cases.py','extra_capture.py','extra_verify.py','relocation.py')},'artifacts':{p.name:sha(p.read_bytes()) for p in sorted(E.iterdir()) if p.is_file() and p.name!='receipt.json'}}
 def live():
     from extra_capture import capture
+    from relocation import compare_capture,compare_ir
     with tempfile.TemporaryDirectory(prefix='lp26-gpu-extra-') as tmp:
-        d=pathlib.Path(tmp);capture(d);assert json.loads((d/'capture.json').read_text())==json.loads((E/'capture.json').read_text())
+        d=pathlib.Path(tmp);capture(d)
+        compare_capture(json.loads((d/'capture.json').read_text()),json.loads((E/'capture.json').read_text()))
+        for p in ('precise','fast'):compare_ir(d/(p+'.ll'),E/(p+'.ll'),'Extra.metal')
         for p in ('precise','fast'):
             for fn in inputs():
                 raw=gzip.decompress((E/f'{p}-{fn}.bin.gz').read_bytes())
                 for i in range(2):assert (d/f'{p}-{fn}-{i}.bin').read_bytes()==raw
-        print('All 8 supplemental target process runs and compiler hashes reproduced exactly')
+        print('All 8 supplemental target process runs and linked metallib hashes reproduced exactly; IR agrees modulo source path')
 if __name__=='__main__':
     if '--live' in sys.argv:live()
     else:

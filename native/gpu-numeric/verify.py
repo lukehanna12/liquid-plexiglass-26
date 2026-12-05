@@ -118,6 +118,15 @@ def webgpu():
         reports[profile]=r
     return reports
 def summarize():
+    from relocation import canonical_ir
+    for path in (DATA,DATA/'extra'):
+        name='Extra.metal' if path.name=='extra' else 'Probe.metal'
+        for profile in ('precise','fast'):
+            text=(path/(profile+'.ll')).read_text()
+            relocated=text.replace('/private/tmp/lp26-pass09-b665584/repo/','/arbitrary/relocated/checkout/')
+            assert relocated!=text and canonical_ir(text,name)==canonical_ir(relocated,name)
+            changed=relocated.replace(' = load i32',' = load volatile i32',1)
+            assert changed!=relocated and canonical_ir(changed,name)!=canonical_ir(text,name)
     inp=inputs();cap=json.loads((DATA/'capture.json').read_text());counts={};sample_rows={}
     for profile in ('precise','fast'):
         for batch in ('discovery','heldout','ordinary','narrow'):
@@ -177,7 +186,7 @@ def summarize():
         assert 'air.fma.f32' in ll and 'air.fma.f16' in ll
     return {'schema':'lp26-owned-gpu-numeric-v1','target':cap['build']+' / '+cap['device'],'compiler':cap['compiler'],'inputs':hashes,'counts':counts,'counterexamples':sample_rows,
             'webgpu':webgpu(),
-            'sources':{p:sha((ROOT/p).read_bytes()) for p in ['native/gpu-numeric/'+x for x in ('Probe.metal','Probe.m','Probe.wgsl','cases.py','capture.py','verify.py','replay.py','inventory.py','foreground.py','live.py','Extra.m','Extra.metal','extra_cases.py','extra_capture.py','extra_verify.py')] + ['native/numeric/exact.py','tests/native-gpu-numeric.test.mjs','tests/native_gpu_numeric.rs','scripts/gpu-numeric-check.mjs']},
+            'sources':{p:sha((ROOT/p).read_bytes()) for p in ['native/gpu-numeric/'+x for x in ('Probe.metal','Probe.m','Probe.wgsl','cases.py','capture.py','verify.py','replay.py','inventory.py','foreground.py','live.py','Extra.m','Extra.metal','extra_cases.py','extra_capture.py','extra_verify.py','relocation.py')] + ['native/numeric/exact.py','tests/native-gpu-numeric.test.mjs','tests/native_gpu_numeric.rs','scripts/gpu-numeric-check.mjs']},
             'artifacts':{str(p.relative_to(DATA)):sha(p.read_bytes()) for p in sorted(DATA.rglob('*')) if p.is_file() and p!=DATA/'receipt.json'},
             'scope':'Owned source-compiled Metal kernels; exact finite reference and observed ULP differences, not G14G instruction semantics or actual native Glass arithmetic.'}
 if __name__=='__main__':
