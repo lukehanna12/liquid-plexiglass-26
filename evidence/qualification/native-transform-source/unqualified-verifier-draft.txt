@@ -1,0 +1,142 @@
+"""Pass 05 replay. Only retained instruction bytes and owned public observations."""
+import argparse,gzip,hashlib,json,lzma,math,pathlib,struct,subprocess,tempfile
+from cases import I,cases,public_cases,mul,fma
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+DATA=ROOT/'evidence/qualification/native-transform-source'
+MOUNTED=[('discovery',51821,12,True),('heldout',892142,48,False),('confirmation',1257982,24,False)]
+PUBLIC=[('public-discovery',923027,4096),('public-confirm',4913691,8192)]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def word(x):return struct.pack('>d',x).hex()
+def val(x):return struct.unpack('>d',bytes.fromhex(x))[0]
+def words(v):return ','.join(map(word,v))
+def read(b):return [json.loads(l) for l in b.splitlines()]
+def raw(batch,kind):return gzip.decompress((DATA/f'{batch}-{kind}.jsonl.gz').read_bytes())
+def pt(t,p):
+    a,b,c,d,x,y=t;u,v=p
+    return [fma(a,u,c*v)+x,fma(b,u,d*v)+y]
+def wrap(t,base,w,rtl):
+    a,b,c,d,x,y=t
+    return [a,-b if rtl else b,-c if rtl else c,d,base[0]+(w-(a*w+x) if rtl else x),base[1]+(w*b+y if rtl else y)]
+def chain(ts,base,w,rtl):
+    comp=I;local=[0.,0.];p=base;discarded=0
+    for t in ts:
+        a,b,c,d,*_=t
+        if a*d-b*c==0:discarded+=1;continue
+        p=pt(wrap(t,base,w,rtl),local)
+        local=pt(wrap(t,[0.,0.],w,rtl),local)
+        comp=mul(comp,t)
+    return [x+0. for x in wrap(comp,[0.,0.],w,rtl)[:4]]+p,discarded
+def mat(l):
+    a=list(map(val,l['transform']))
+    assert [a[i] for i in [2,3,6,7,8,9,10,11,14,15]]==[0.,0.,0.,0.,0.,0.,1.,0.,0.,1.]
+    return [a[i] for i in [0,1,4,5,12,13]]
+def layer_point(p,l):
+    x,y,w,h=map(val,l['bounds']);ax,ay=map(val,l['anchor']);pos=list(map(val,l['position']))
+    q=pt(mat(l),[p[0]-x-ax*w,p[1]-y-ay*h])
+    return [q[i]+pos[i] for i in range(2)]
+def root_point(p,l,layers):
+    path=l['path']
+    while path!='0':
+        p=layer_point(p,layers[path]);path=path.rsplit('/',1)[0]
+    return p
+def report():
+    body=(ROOT/'evidence/qualification/native-sdf-joins/emit_sdf_bounds_internal.bin').read_bytes()
+    assert len(body)==2932 and sha(body)=='69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42'
+    blocks=[(0x98,0x124,'4c9e58491fc5b85e8b5d0a8172887bae4c191ea965ebc7f6d6f86e2f30b3c307'),(0x31c,0x344,'4be600bb1c43aa82e0c9762c8f2ef3ec4300e8c293b34d639ccecb4fe8e7561a'),(0x5c4,0x608,'c287880737e96295e894e04016bfa2c7c8a89c51bf218435772c6cce64bc11'),(0x60c,0x638,'a41501c77009c05a2e49d72f78ec6379da9bc5afd5d508f398442b8131be0efb')]
+    for s,e,h in blocks:assert sha(body[s:e])==h
+    # Structural loads, conversion, nullable branch and output store order;
+    # no runtime address or object identity is inferred from these bytes.
+    expected={0x98:0xf9400ac8,0x9c:0xf9401d08,0xa0:0xb4000348,0xa4:0x6d401504,0xa8:0x1e624084,0xac:0x1e6240a5,0xb0:0x6d421d06,0xb4:0x1e6240c6,0xb8:0x1e6240e7,0xe8:0x1e300a30,0xf0:0xbd006fe4,0xf4:0x1e270a28,0xf8:0x1e3188af,0x100:0xbd0053e4,0x108:0x6f00e404,0x120:0x1e2e1010,0x320:0x1e22c221,0x328:0x4fc19000,0x32c:0x0e616803,0x340:0x0e23cc4e,0x5e0:0xbd01a108,0x5e8:0xbd01a50f,0x5f0:0xbd01a90f,0x5f8:0xbd01ad08,0x61c:0x2d183e88,0x62c:0x2d19228f}
+    assert all(struct.unpack_from('<I',body,i)[0]==x for i,x in expected.items())
+    retained=ROOT/'evidence/qualification/native-sdf-joins/live_mode_joins.json.xz'
+    live=json.loads(lzma.decompress(retained.read_bytes()))
+    assert len(live['rows'])==8
+    for row in live['rows']:
+        prefix=bytes.fromhex(row['upload']['source48_hex'])
+        assert struct.unpack_from('<4f',prefix,16)==(1.,0.,0.,1.)
+        # Those rows do not record the transform object or its null guard.
+        assert 'transform_pointer' not in row['entry']
+    oracle=ROOT/'evidence/oracle/model/derived_evidence/public_native_mipmap_transition_matrix.json'
+    o=json.loads(oracle.read_text());mismatch=[]
+    for m in o['matrices']:
+        for c in m['cases']:
+            requested=c['requested_child_affine_scale']
+            consumed=struct.unpack('<d',bytes.fromhex(c['native_transform_f64_le']))[0]
+            if requested!=consumed:mismatch.append([m['id'],c['case_index'],requested,consumed])
+    r=dict(target='25F80 / Apple M2 / G14G',parent='c579838c4c8c20d81d1153893d5dab50a9ddb77b',scope='Explicit public wrapper and nullable resolved SDF consumer; no private object writer or live nonidentity SDF branch.',instruction_ranges=blocks,retained_identity_prefix_rows=8,retained_identity_receipt_sha256=sha(retained.read_bytes()),oracle_blur_only_mismatches=mismatch,oracle_sha256=sha(oracle.read_bytes()),batches={})
+    mounted_replay=[];public_replay=[]
+    for batch,seed,count,legacy in MOUNTED:
+        a,b=raw(batch,'inputs'),raw(batch,'native');cs,ns=read(a),read(b)
+        assert cs==list(cases(seed,count,legacy)) and len(cs)==len(ns)==count*5
+        stats=dict(contexts=len(cs),matrix_words=0,position_words=0,max_position_error=0.,point_words=0,point_total=0,max_point_error=0.,clip_rows=0,clip_point_words=0,max_clip_point_error=0.,discarded_modifiers=0,position_residuals=[])
+        for c,n in zip(cs,ns):
+            j,k=divmod(c['id'],5);assert n['id']==c['id'] and not(n['active'] or n['key'] or n['main']) and val(n['backingScale'])==2
+            base=ns[j*5]['graph'][2];origin=list(map(val,base['position']));width=val(base['bounds'][2])
+            stages=[c['inner'],c['outer']] if k==3 else [c['outer']] if k==4 else [c['inner']]
+            p,discarded=chain(stages,origin,width,c['rtl'])
+            actual=n['graph'][2];q=mat(actual)[:4]+list(map(val,actual['position']))
+            # Native CALayer canonicalizes zero matrix lanes.
+            assert words(p[:4])==words([x+0. for x in q[:4]]),(batch,c['id'])
+            stats['matrix_words']+=4;stats['discarded_modifiers']+=discarded
+            stats['position_words']+=sum(word(x)==word(y) for x,y in zip(p[4:],q[4:]))
+            if p[4:]!=q[4:]:stats['position_residuals'].append(dict(id=c['id'],predicted=words(p[4:]),actual=words(q[4:])))
+            stats['max_position_error']=max(stats['max_position_error'],max(abs(x-y) for x,y in zip(p[4:],q[4:])))
+            sdf=next(l for l in n['graph'] if l['class']=='SwiftUI.SDFLayer');layers={l['path']:l for l in n['graph']}
+            assert all(l['sublayerTransform']==n['graph'][0]['sublayerTransform'] for l in n['graph'])
+            assert all(val(n['graph'][0]['sublayerTransform'][i])==(1. if i in [0,5,10,15] else 0.) for i in range(16))
+            for p0,e in zip([[0,0],[1,0],[0,1],[3.25,-7.5]],sdf['toRoot']):
+                pp=root_point(p0,sdf,layers);qq=list(map(val,e));stats['point_words']+=sum(word(x)==word(y) for x,y in zip(pp,qq));stats['point_total']+=2
+                stats['max_point_error']=max(stats['max_point_error'],max(abs(x-y) for x,y in zip(pp,qq)))
+            if k==4:
+                clips=[l for l in n['graph'] if l['clip'] and sdf['path'].startswith(l['path']+'/')]
+                assert len(clips)==1;stats['clip_rows']+=1
+                other=next(l for l in ns[j*5+3]['graph'] if l['class']=='SwiftUI.SDFLayer')
+                aa=[val(x) for p0 in sdf['toRoot'] for x in p0];bb=[val(x) for p0 in other['toRoot'] for x in p0]
+                stats['clip_point_words']+=sum(word(x)==word(y) for x,y in zip(aa,bb))
+                stats['max_clip_point_error']=max(stats['max_clip_point_error'],max(abs(x-y) for x,y in zip(aa,bb)))
+            mounted_replay.append('\t'.join([batch,str(c['id']),words(origin),word(width),str(int(c['rtl'])),str(len(stages)),words(v for t in stages for v in t),words(p),str(discarded),words(q)]))
+        assert stats['matrix_words']==len(cs)*4 and max(stats['max_position_error'],stats['max_point_error'],stats['max_clip_point_error'])<=1e-12
+        r['batches'][batch]=dict(stats,input_sha256=sha(a),native_sha256=sha(b))
+    for batch,seed,count in PUBLIC:
+        a,b=raw(batch,'inputs'),raw(batch,'native');cs,ns=read(a),read(b)
+        assert cs==list(public_cases(seed,count)) and len(cs)==len(ns)==count
+        for c,n in zip(cs,ns):
+            assert c['id']==n['id']
+            assert words(mul(c['a'],c['b']))==','.join(n['concatenated'])
+            assert words(pt(c['a'],c['p']))==','.join(n['applied'])
+            # The inverse is retained as raw evidence; no exact inversion claim.
+            public_replay.append('\t'.join([batch,str(c['id']),words(c['a']),words(c['b']),words(c['p']),','.join(n['concatenated']),','.join(n['applied'])]))
+        r['batches'][batch]=dict(contexts=count,exact_words=count*8,input_sha256=sha(a),native_sha256=sha(b))
+    rec=(DATA/'resolved-record.tsv').read_bytes()
+    lines=rec.splitlines();assert len(lines)==8192
+    ok=sum(line.split()[1]==b'1' for line in lines)
+    assert ok==4818
+    r['synthetic_record']=dict(contexts=len(lines),accepted=ok,rejected=len(lines)-ok,exact_f32_words=6*ok,sha256=sha(rec),classification='owned compiled arithmetic on synthetic records, NOT live private record observation')
+    rr={'mounted-replay.tsv':('\n'.join(mounted_replay)+'\n').encode(),'public-replay.tsv':('\n'.join(public_replay)+'\n').encode()}
+    r['sources']={p:sha((ROOT/p).read_bytes()) for p in ['native/transform/MountedAffine.swift','native/transform/PublicAffine.swift','native/transform/cases.py','native/transform/ResolvedRecord.c','native/transform/verify.py']}
+    r['replay']={p:sha(v) for p,v in rr.items()}
+    return json.loads(json.dumps(r)),rr
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--live',action='store_true');args=p.parse_args()
+    r,rr=report()
+    if args.write:
+        (DATA/'receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+        for k,v in rr.items():(DATA/k).write_bytes(v)
+    else:
+        assert r==json.loads((DATA/'receipt.json').read_text())
+        for k,v in rr.items():assert v==(DATA/k).read_bytes()
+    with tempfile.TemporaryDirectory(prefix='lp26-transform-record-') as tmp:
+        d=pathlib.Path(tmp);exe=d/'record'
+        subprocess.run(['cc','-std=c11','-O2','-ffp-contract=off','-fno-fast-math',str(ROOT/'native/transform/ResolvedRecord.c'),'-lm','-o',str(exe)],check=True)
+        assert subprocess.check_output([str(exe)])==(DATA/'resolved-record.tsv').read_bytes()
+        if args.live:
+            assert subprocess.check_output(['sw_vers','-buildVersion'],text=True).strip()=='25F80'
+            assert subprocess.check_output(['uname','-m'],text=True).strip()=='arm64'
+            for name,batches,module in [('PublicAffine',PUBLIC,'PublicAffinePass05'),('MountedAffine',MOUNTED,'TransformPass05')]:
+                probe=d/name
+                subprocess.run(['xcrun','swiftc','-module-name',module,'-module-cache-path',str(d/'swift-cache'),'-Xcc','-fmodules-cache-path='+str(d/'clang-cache'),str(ROOT/f'native/transform/{name}.swift'),'-o',str(probe)],check=True)
+                for batch,*_ in batches:
+                    a,b=raw(batch,'inputs'),raw(batch,'native')
+                    for _ in range(2):assert subprocess.check_output([str(probe)],input=a,timeout=180)==b,batch
+    print(json.dumps(dict(mounted_contexts=sum(r['batches'][b]['contexts'] for b,*_ in MOUNTED),public_contexts=sum(r['batches'][b]['contexts'] for b,*_ in PUBLIC),matrix_words=sum(r['batches'][b]['matrix_words'] for b,*_ in MOUNTED),position_words=sum(r['batches'][b]['position_words'] for b,*_ in MOUNTED),position_residuals=sum(len(r['batches'][b]['position_residuals']) for b,*_ in MOUNTED),synthetic_record=r['synthetic_record'],scope=r['scope'])))
+if __name__=='__main__':main()

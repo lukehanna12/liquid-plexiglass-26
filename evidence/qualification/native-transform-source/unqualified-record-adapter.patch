@@ -1,0 +1,22 @@
+diff --git a/web/native-field.mjs b/web/native-field.mjs
+index 929913f..cd851a9 100644
+--- a/web/native-field.mjs
++++ b/web/native-field.mjs
+@@ -186,6 +186,17 @@ export function nativeFma32(a,b,c){
+  return s===(q+adjacent)/2?n:q;
+ }
+ const sdfFma32=nativeFma32;
++// 25F80 retained consumer: layer+0x10 -> owner+0x38 -> nullable
++// transform record. This accepts only caller-resolved bytes, not a pointer,
++// CALayer wrapper or a guessed public transform. Slots 2 and 3 are unused.
++export function nativeSdfTransformOperands(record){
++ if(record===null)return null;
++ if(!(record instanceof Uint8Array)||record.byteLength!==48)throw RangeError("Expected resolved 48-byte SDF transform record");
++ const v=new DataView(record.buffer,record.byteOffset,record.byteLength);
++ const lanes=[0,8,32,40].map(i=>v.getFloat64(i,true));
++ if(!lanes.every(x=>Number.isFinite(x)&&Number.isFinite(Math.fround(x))))throw RangeError("Invalid resolved SDF transform lanes");
++ return Object.freeze(lanes);
++}
+ export function nativeSdfTransform(transform=null){
+  const f=Math.fround;
+  if(transform===null)return Object.freeze({normalMatrix:Object.freeze([1,0,0,1]),areaScale:1,reciprocalAxisScale:1});

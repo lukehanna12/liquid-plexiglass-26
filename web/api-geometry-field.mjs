@@ -6,5 +6,5 @@ export {prepareVectorPath} from "./vector-field.mjs";
 export {roundedBoxField} from "./reference.mjs";
 export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";
 
-export {nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./public-scalars.mjs";
+export {nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeMountedAffineChain,nativePublicAffineConcat,nativePublicAffinePoint,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./public-scalars.mjs";
 export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./vector-field.mjs";

@@ -377,3 +377,17 @@ distance for the private optical field.
 ### Explicit finite public Path commands
 
 `nativePublicPathElements(elements, transform)` and Rust `native_public_path_elements` are additive root and geometry/field interfaces. Element kinds 0/1/2/3/4 mean move/line/quadratic/cubic/close; supply original control points and explicit nonempty closed subpaths. All lanes of each command and the affine are independently compacted only within the observed inclusive 32767 threshold, followed by ordered binary64 fused affine evaluation. This opt-in finite adapter is not a native fill or raster engine. The built-in nativePublicPath models the observed finite collapse; nativePublicOutline bypasses that collapse for continuous geometry. See [Pass 04B](NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md) for exact evidence and residuals.
+
+### Explicit public affine composition
+
+The root and geometry/field interfaces add nativePublicAffineConcat,
+nativePublicAffinePoint and nativeMountedAffineChain, with independent
+Rust snake_case counterparts and typed chain results. Composition applies
+the first transform then the second. Adjacent public modifier groups use
+the qualified ordered binary64 arithmetic, with observed exact-zero
+rounded determinant discard and staged layout-direction placement.
+Do not flatten across clipping or assume all singular descriptions
+are equivalent. Use actual native position readback when exact placement
+is required: four words retain small residuals. These are explicit
+opt-in public producers, not private transform selection or GPU input
+inference. See [Pass 05](NATIVE_TRANSFORM_SOURCE.md).

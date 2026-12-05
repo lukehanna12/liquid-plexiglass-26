@@ -1,3 +1,4 @@
+import {sdfFma64} from "./native-field.mjs";
 // Direct finite public relations from DoFinances' sidebar-glass-oracle.js.
 // The general final blur scale is open in the Oracle.
 export function nativePublicBlurRadius(style,width,height){
@@ -129,6 +130,45 @@ export function nativeMountedShapeElement(shape,style,backdropBounds,radius,disp
  const cornerRadius=contents||shape==="rectangle"?0:shape==="circle"||shape==="capsule"?d/2:Math.min(radius,d/2);
  const scalars=Object.freeze({snappedSize:Object.freeze([w,h]),innerAmount:q.innerAmount,innerHeight:q.innerHeight,bleedAmount:q.bleedAmount,bleedHeight:q.bleedHeight,shadowAmount:q.shadowAmount,shadowHeight:q.shadowHeight,radius:q.radius,refractionDistance0:-1,refractionDistance1:end});
  return Object.freeze({mode:contents?"contents":"bounds",cornerCurve:shape==="capsule"||shape==="continuous"?"continuous":"circular",elementBounds:Object.freeze([0,0,...extent]),elementPosition:Object.freeze(pos),cornerRadius,contentsOneValueDistance:contents?-q.innerHeight:1,contentsZeroValueDistance:contents?8:0,scalars});
+}
+
+// Direct public CoreGraphics binary64 composition: first a, then b.
+// Finite arithmetic only; not a private transform-object producer.
+export function nativePublicAffineConcat(a,b){
+ if(!mountedVector(a,6)||!mountedVector(b,6))throw RangeError("Invalid public affine");
+ const [x,y,z,w,u,v]=a,[A,B,C,D,U,V]=b;
+ const out=[sdfFma64(A,x,C*y),sdfFma64(B,x,D*y),sdfFma64(A,z,C*w),sdfFma64(B,z,D*w),sdfFma64(A,u,C*v)+U,sdfFma64(B,u,D*v)+V];
+ if(!out.every(Number.isFinite))throw RangeError("Public affine composition exhausted");
+ return Object.freeze(out);
+}
+export function nativePublicAffinePoint(t,p){
+ if(!mountedVector(t,6)||!mountedVector(p,2))throw RangeError("Invalid public affine point");
+ const [a,b,c,d,tx,ty]=t,[x,y]=p;
+ const out=[sdfFma64(a,x,c*y)+tx,sdfFma64(b,x,d*y)+ty];
+ if(!out.every(Number.isFinite))throw RangeError("Public affine point exhausted");
+ return Object.freeze(out);
+}
+// Adjacent mounted transformEffect modifiers in application order. A clip
+// boundary is a separate stage and must not be fused into this group.
+// Exact-zero rounded determinant was discarded on the observed public route.
+// Position is a bounded reconstruction; read-back is required for exact joins.
+export function nativeMountedAffineChain(stages,baseOrigin,layoutWidth,rtl=false){
+ if(!Array.isArray(stages)||stages.length>1024||!Array.from(stages).every(t=>mountedVector(t,6)))throw RangeError("Invalid mounted affine chain");
+ const I=[1,0,0,1,0,0],origin=nativeMountedAffine(I,baseOrigin,layoutWidth,rtl);
+ let composed=I,local=[0,0],position=origin.position,discarded=0;
+ for(const t of stages){
+  const [a,b,c,d]=t,det=a*d-b*c;
+  if(!Number.isFinite(det))throw RangeError("Mounted affine determinant exhausted");
+  if(det===0){discarded++;continue;}
+  const step=nativeMountedAffine(t,[0,0],layoutWidth,rtl);
+  const absolute=nativeMountedAffine(t,baseOrigin,layoutWidth,rtl);
+  const [A,B,C,D]=step.lanes,[x,y]=local;
+  position=nativePublicAffinePoint([A,B,C,D,...absolute.position],local);
+  local=nativePublicAffinePoint([A,B,C,D,...step.position],local);
+  composed=nativePublicAffineConcat(composed,t);
+ }
+ const lanes=nativeMountedAffine(composed,[0,0],layoutWidth,rtl).lanes;
+ return Object.freeze({lanes,position,discarded});
 }
 
 // Explicit requested public affine, paired native identity layout origin

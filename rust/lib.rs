@@ -498,6 +498,89 @@ pub struct MountedAffine {
     pub lanes: [f64; 4],
     pub position: Vec2,
 }
+/// Direct public CoreGraphics binary64 composition: first a, then b.
+pub fn native_public_affine_concat(a: [f64; 6], b: [f64; 6]) -> Result<[f64; 6]> {
+    if !finite(&a) || !finite(&b) {
+        return Err(Error("invalid public affine"));
+    }
+    let [x, y, z, w, u, v] = a;
+    let [aa, bb, cc, dd, tx, ty] = b;
+    let out = [
+        aa.mul_add(x, cc * y),
+        bb.mul_add(x, dd * y),
+        aa.mul_add(z, cc * w),
+        bb.mul_add(z, dd * w),
+        aa.mul_add(u, cc * v) + tx,
+        bb.mul_add(u, dd * v) + ty,
+    ];
+    if !finite(&out) {
+        return Err(Error("public affine composition exhausted"));
+    }
+    Ok(out)
+}
+pub fn native_public_affine_point(t: [f64; 6], p: Vec2) -> Result<Vec2> {
+    if !finite(&t) || !finite(&p) {
+        return Err(Error("invalid public affine point"));
+    }
+    let [a, b, c, d, tx, ty] = t;
+    let [x, y] = p;
+    let out = [a.mul_add(x, c * y) + tx, b.mul_add(x, d * y) + ty];
+    if !finite(&out) {
+        return Err(Error("public affine point exhausted"));
+    }
+    Ok(out)
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MountedAffineChain {
+    pub lanes: [f64; 4],
+    pub position: Vec2,
+    pub discarded: usize,
+}
+/// Adjacent public transformEffect modifiers, not across a clip boundary.
+/// Position is a bounded model; exact downstream state requires read-back.
+pub fn native_mounted_affine_chain(
+    stages: &[[f64; 6]],
+    base_origin: Vec2,
+    layout_width: f64,
+    rtl: bool,
+) -> Result<MountedAffineChain> {
+    if stages.len() > 1024 || stages.iter().any(|t| !finite(t)) {
+        return Err(Error("invalid mounted affine chain"));
+    }
+    let identity = [1., 0., 0., 1., 0., 0.];
+    let origin = native_mounted_affine(identity, base_origin, layout_width, rtl)?;
+    let mut composed = identity;
+    let mut local = [0., 0.];
+    let mut position = origin.position;
+    let mut discarded = 0;
+    for &t in stages {
+        let [a, b, c, d, _, _] = t;
+        let det = a * d - b * c;
+        if !det.is_finite() {
+            return Err(Error("mounted affine determinant exhausted"));
+        }
+        if det == 0. {
+            discarded += 1;
+            continue;
+        }
+        let step = native_mounted_affine(t, [0., 0.], layout_width, rtl)?;
+        let absolute = native_mounted_affine(t, base_origin, layout_width, rtl)?;
+        let [a, b, c, d] = step.lanes;
+        position = native_public_affine_point(
+            [a, b, c, d, absolute.position[0], absolute.position[1]],
+            local,
+        )?;
+        local =
+            native_public_affine_point([a, b, c, d, step.position[0], step.position[1]], local)?;
+        composed = native_public_affine_concat(composed, t)?;
+    }
+    let lanes = native_mounted_affine(composed, [0., 0.], layout_width, rtl)?.lanes;
+    Ok(MountedAffineChain {
+        lanes,
+        position,
+        discarded,
+    })
+}
 /// Explicit public affine to mounted wrapper; no private SDF transform selection.
 pub fn native_mounted_affine(
     affine: [f64; 6],
@@ -1325,8 +1408,9 @@ pub mod geometry {
         pub use crate::Shape;
         pub use crate::Vec2;
         pub use crate::{
-            native_mounted_affine, native_observed_sdf_content_image, MountedAffine,
-            ObservedSdfContentImage,
+            native_mounted_affine, native_mounted_affine_chain, native_observed_sdf_content_image,
+            native_public_affine_concat, native_public_affine_point, MountedAffine,
+            MountedAffineChain, ObservedSdfContentImage,
         };
         pub use crate::{
             native_mounted_shape_bounds, native_mounted_shape_element,

@@ -1,0 +1,154 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned public CoreGraphics and inactive SwiftUI model layer geometry; no private caller/clip/execution qualification",
+  "batches": {
+    "public-discovery": {
+      "contexts": 4096,
+      "exact_words": 32768,
+      "input_sha256": "e2fce0092df7d9007aac0331287051f1faa1bcbbb2b2a55ab4d2dc95f13a0abd",
+      "native_sha256": "edb9c9c4235038a7fb7da010236eb464fe90ea54c26197dda4e7eb00c1d22f1f"
+    },
+    "public-confirm": {
+      "contexts": 8192,
+      "exact_words": 65536,
+      "input_sha256": "1dc5e682ff46554a8444f36d1b2780f37046b71989874c22d4e46f5e5baf064d",
+      "native_sha256": "10a08ff7d43e0203ca5ad9a28a18910f8cfa7e20feb6e5462ddb2fa60294bfd7"
+    },
+    "discovery": {
+      "contexts": 60,
+      "matrix_words": 240,
+      "position_words": 120,
+      "max_position_error": 0.0,
+      "position_residuals": [],
+      "discarded_modifiers": 6,
+      "point_words": 473,
+      "point_total": 480,
+      "max_point_error": 2.842170943040401e-14,
+      "clip_rows": 12,
+      "clip_point_words": 95,
+      "max_clip_point_error": 8.881784197001252e-16,
+      "equivalent_direct_nested_exact_rows": 10,
+      "direct_nested_max_error": 18.357954545454547,
+      "direct_nested_residuals": [
+        {
+          "id": 43,
+          "max_error": 5.75
+        },
+        {
+          "id": 48,
+          "max_error": 18.357954545454547
+        }
+      ],
+      "input_sha256": "c97586a7ffb3db14383c62938a52025653b1247df52de71065f393af34d74ac9",
+      "native_sha256": "abb65c5215e46a4feead71030944c60a38269a0ff76196a6209e4eb819fdde09"
+    },
+    "heldout": {
+      "contexts": 240,
+      "matrix_words": 960,
+      "position_words": 477,
+      "max_position_error": 2.842170943040401e-14,
+      "position_residuals": [
+        {
+          "id": 68,
+          "model": "406b239997b7b4b5,4004439a13d392b2",
+          "native": "406b239997b7b4b6,4004439a13d392b3"
+        },
+        {
+          "id": 128,
+          "model": "406bb3fab64a5ee7,40367e8e329b9774",
+          "native": "406bb3fab64a5ee6,40367e8e329b9774"
+        }
+      ],
+      "discarded_modifiers": 16,
+      "point_words": 1783,
+      "point_total": 1920,
+      "max_point_error": 5.684341886080802e-14,
+      "clip_rows": 48,
+      "clip_point_words": 352,
+      "max_clip_point_error": 5.684341886080802e-14,
+      "equivalent_direct_nested_exact_rows": 22,
+      "direct_nested_max_error": 303.4487112792244,
+      "direct_nested_residuals": [
+        {
+          "id": 43,
+          "max_error": 5.749999999999993
+        },
+        {
+          "id": 48,
+          "max_error": 24.448863636363654
+        },
+        {
+          "id": 118,
+          "max_error": 83.9783187985629
+        },
+        {
+          "id": 178,
+          "max_error": 146.52573795314044
+        },
+        {
+          "id": 228,
+          "max_error": 303.4487112792244
+        },
+        {
+          "id": 238,
+          "max_error": 19.097174296880304
+        }
+      ],
+      "input_sha256": "05ac8b536ae2cd29a91363be8261d1fed8c214e88f0c73b6aef4a1496341a752",
+      "native_sha256": "5f994107647ebf35711a4fb80c931d6ae19d307b80ae8030f591100c21c2d3d3"
+    },
+    "confirmation": {
+      "contexts": 120,
+      "matrix_words": 480,
+      "position_words": 239,
+      "max_position_error": 5.684341886080802e-14,
+      "position_residuals": [
+        {
+          "id": 68,
+          "model": "4072fff8d28d7a93,404ae1dc49e81824",
+          "native": "4072fff8d28d7a92,404ae1dc49e81824"
+        }
+      ],
+      "discarded_modifiers": 10,
+      "point_words": 928,
+      "point_total": 960,
+      "max_point_error": 5.684341886080802e-14,
+      "clip_rows": 24,
+      "clip_point_words": 186,
+      "max_clip_point_error": 5.684341886080802e-14,
+      "equivalent_direct_nested_exact_rows": 16,
+      "direct_nested_max_error": 77.9043887258936,
+      "direct_nested_residuals": [
+        {
+          "id": 43,
+          "max_error": 5.75
+        },
+        {
+          "id": 48,
+          "max_error": 20.539772727272734
+        },
+        {
+          "id": 108,
+          "max_error": 33.70825540465323
+        },
+        {
+          "id": 118,
+          "max_error": 77.9043887258936
+        }
+      ],
+      "input_sha256": "bfc855024d9d8b649db705f5dd32e3b0d6c11591f2492876925627c2eed86c3b",
+      "native_sha256": "072524fcbbbc9579eaec5cc63407dda034061201f5e92314b26b83da89222b67"
+    }
+  },
+  "sources": {
+    "native/transform/PublicAffine.swift": "a68add0593c0f190d6888b53cbc063605ff809e766da5e12c5a002ecaebbf0ec",
+    "native/transform/MountedAffine.swift": "b0af2b9ffd7e7afc9c14e83a3ab1ca59f4927d4519596eb73bab082f3b57a9ab",
+    "native/transform/cases.py": "5f6cb2536742be2ef95e236a692140cc5f8a06a6c57d506cfc502d1106b5aad9",
+    "native/transform/verify_public.py": "bebc495cfd6e30be79769e7641976c9157f2e173bd811eaa49cf24b6d89cc7ea"
+  },
+  "replay": {
+    "public-replay.tsv": "281caff66a6b5e858fd8acb7da29ff00a65735ceb56dcc32a2256fd66eee7fb6",
+    "mounted-replay.tsv": "15d484c2013fc1b7428eec0f5f6e8096b807b74e7a7966570c5dd3d086d99671",
+    "coordinate-replay.tsv": "920d822805920ec472692813fcff60358c3b9b9a2201f32a8322a53763076255"
+  }
+}

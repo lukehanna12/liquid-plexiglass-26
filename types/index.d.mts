@@ -454,6 +454,11 @@ export function nativeMountedShapeBounds(shape:MountedShape,layoutSize:Vec2):Vec
 export function nativeMountedShapeElement(shape:MountedShape,style:OpticalStyle,backdropBounds:Vec4,radius:number,displayScale:number):MountedShapeElement;
 export interface MountedAffine {readonly lanes:Vec4;readonly position:Vec2}
 export function nativeMountedAffine(affine:readonly [number,number,number,number,number,number],baseOrigin:Vec2,layoutWidth:number,rtl?:boolean):MountedAffine;
+export type PublicAffine=readonly [number,number,number,number,number,number];
+export function nativePublicAffineConcat(first:PublicAffine,second:PublicAffine):PublicAffine;
+export function nativePublicAffinePoint(transform:PublicAffine,point:Vec2):Vec2;
+export interface MountedAffineChain extends MountedAffine {readonly discarded:number}
+export function nativeMountedAffineChain(stages:readonly PublicAffine[],baseOrigin:Vec2,layoutWidth:number,rtl?:boolean):MountedAffineChain;
 export interface ObservedSdfContentImage {readonly width:number;readonly height:number;readonly bytesPerRow:number;readonly bitsPerComponent:10;readonly bitsPerPixel:32;readonly alphaInfo:6;readonly colorSpace:"kCGColorSpaceSRGB"}
 export function nativeObservedSdfContentImage(elementSize:Vec2):ObservedSdfContentImage;
 export function nativeMountedTransformedShapeBounds(shape:MountedShape,layoutSize:Vec2,affine:readonly [number,number,number,number,number,number],displayScale:number):Vec4;

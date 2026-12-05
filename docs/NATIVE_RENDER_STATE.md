@@ -196,3 +196,15 @@ prior mounted triangle residuals resolve by public vertex conversion.
 Continuous outlines bypass finite collapse. All primary statuses and
 immutable denominator remain unchanged; private and exploratory residuals
 remain open.
+
+## Sequential program pass 05 | public affine and private source frontier
+
+See [NATIVE_TRANSFORM_SOURCE.md](NATIVE_TRANSFORM_SOURCE.md). 12,288
+direct native public affine cases match 98,304 binary64 words.
+420 independently repeated inactive mounted contexts match all 1,680
+matrix words and 836/840 positions, with 84 observed clip boundaries.
+Individual singular discard and nested/flattened non-equivalence are
+preserved; exact readback remains necessary. Private caller selection
+and nonidentity execution are not certified. The experimental private
+adapter and failed verifier are quarantined; no baseline status,
+denominator or Oracle obligation changes.

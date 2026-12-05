@@ -1,0 +1,18 @@
+/// Caller-resolved record at the retained nullable transform-object boundary.
+/// Only four binary64 lanes are consumed. This is not private object discovery.
+pub fn native_sdf_transform_operands(record: Option<&[u8]>) -> Result<Option<[f64; 4]>> {
+    let Some(record) = record else {
+        return Ok(None);
+    };
+    if record.len() != 48 {
+        return Err(Error("expected resolved 48-byte SDF transform record"));
+    }
+    let lanes = [0, 8, 32, 40].map(|i| f64::from_le_bytes(record[i..i + 8].try_into().unwrap()));
+    if !lanes
+        .iter()
+        .all(|x| x.is_finite() && (*x as f32).is_finite())
+    {
+        return Err(Error("invalid resolved SDF transform lanes"));
+    }
+    Ok(Some(lanes))
+}
