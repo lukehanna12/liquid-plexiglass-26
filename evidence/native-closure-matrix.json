@@ -1070,20 +1070,24 @@
       "prerequisites": [
         "numeric-gpu"
       ],
-      "remainingOrProofScope": "Native raster derivative reconstruction, coverage footprint and interpolation.",
+      "remainingOrProofScope": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open.",
       "evidence": [
-        "docs/native-sdf-frame-closure.md"
+        "docs/native-sdf-frame-closure.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/raster_verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
-      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Native raster derivative reconstruction, coverage footprint and interpolation."
+      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open."
     },
     {
       "id": "geometry-coverage",
       "family": "geometry",
       "baseline": true,
-      "status": "portable",
+      "status": "bounded-native",
       "ownerPass": 4,
       "relatedPasses": [
         10
@@ -1093,7 +1097,7 @@
         "geometry-sdf-field",
         "numeric-derivatives"
       ],
-      "remainingOrProofScope": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
+      "remainingOrProofScope": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
@@ -1101,12 +1105,16 @@
         "evidence/qualification/native-public-geometry/vector-receipt.json",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
-        "native/geometry/refinement/verify.py"
+        "native/geometry/refinement/verify.py",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/raster_verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open."
     },
     {
       "id": "comp-source-over",
@@ -3334,20 +3342,24 @@
       "id": "sdf.mesh-helper-execution",
       "family": "geometry",
       "baseline": true,
-      "status": "open",
+      "status": "bounded-native",
       "ownerPass": 10,
       "relatedPasses": [],
       "prerequisites": [
         "sdf.grid-helper-inputs"
       ],
-      "remainingOrProofScope": "External native mesh helper, index tables and vertex interpolation have not been reproduced.",
+      "remainingOrProofScope": "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open.",
       "evidence": [
-        "evidence/native-operation-inventory.json"
+        "evidence/native-operation-inventory.json",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/receipt.json",
+        "native/mesh/verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: External native mesh helper, index tables and vertex interpolation have not been reproduced."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open."
     },
     {
       "id": "sdf.gpu-finite-execution",
@@ -3362,14 +3374,18 @@
         "numeric-gpu",
         "numeric-derivatives"
       ],
-      "remainingOrProofScope": "Native G14G execution, derivatives and full pixel equivalence remain open.",
+      "remainingOrProofScope": "Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof.",
       "evidence": [
-        "evidence/native-operation-inventory.json"
+        "evidence/native-operation-inventory.json",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "native/mesh/fragment-replay.mjs",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native G14G execution, derivatives and full pixel equivalence remain open."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof."
     },
     {
       "id": "sdf.scissor",

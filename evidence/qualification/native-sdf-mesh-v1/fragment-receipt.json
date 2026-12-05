@@ -1,0 +1,541 @@
+{
+  "schema": "lp26-native-sdf-fragment-comparison-v1",
+  "scope": "Independent continuous AIR-derived SDF and no-bleed optical evaluator with explicit fine/coarse candidate footprint. Measured errors are residuals, not tolerances or proof of native finite semantics.",
+  "rows": 8830,
+  "stats": {
+    "mesh-face-0-64": {
+      "mode": "positive",
+      "pixels": 848,
+      "nonzero": 756,
+      "partial": 114,
+      "fullyOpaque": 642,
+      "seedChanged": 756,
+      "candidates": {
+        "real-fine": {
+          "lanes": 6784,
+          "exactHalf": 6498,
+          "maxAbsMicro": 489,
+          "interiorLanes": 5872,
+          "interiorExact": 5872
+        },
+        "real-coarse": {
+          "lanes": 6784,
+          "exactHalf": 6157,
+          "maxAbsMicro": 24903,
+          "interiorLanes": 5872,
+          "interiorExact": 5872
+        },
+        "half-distance-fine": {
+          "lanes": 6784,
+          "exactHalf": 6558,
+          "maxAbsMicro": 489,
+          "interiorLanes": 5872,
+          "interiorExact": 5872
+        },
+        "half-distance-coarse": {
+          "lanes": 6784,
+          "exactHalf": 6167,
+          "maxAbsMicro": 24903,
+          "interiorLanes": 5872,
+          "interiorExact": 5872
+        }
+      }
+    },
+    "mesh-shadow-0-64": {
+      "mode": "negative",
+      "pixels": 378,
+      "nonzero": 305,
+      "partial": 305,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 3024,
+          "exactHalf": 808,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 3024,
+          "exactHalf": 808,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 3024,
+          "exactHalf": 808,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 3024,
+          "exactHalf": 808,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-face-0-128": {
+      "mode": "positive",
+      "pixels": 3532,
+      "nonzero": 3108,
+      "partial": 234,
+      "fullyOpaque": 2874,
+      "seedChanged": 3108,
+      "candidates": {
+        "real-fine": {
+          "lanes": 28256,
+          "exactHalf": 27514,
+          "maxAbsMicro": 977,
+          "interiorLanes": 26352,
+          "interiorExact": 26352
+        },
+        "real-coarse": {
+          "lanes": 28256,
+          "exactHalf": 26895,
+          "maxAbsMicro": 14161,
+          "interiorLanes": 26352,
+          "interiorExact": 26352
+        },
+        "half-distance-fine": {
+          "lanes": 28256,
+          "exactHalf": 27564,
+          "maxAbsMicro": 977,
+          "interiorLanes": 26352,
+          "interiorExact": 26352
+        },
+        "half-distance-coarse": {
+          "lanes": 28256,
+          "exactHalf": 26968,
+          "maxAbsMicro": 14161,
+          "interiorLanes": 26352,
+          "interiorExact": 26352
+        }
+      }
+    },
+    "mesh-shadow-0-128": {
+      "mode": "negative",
+      "pixels": 1522,
+      "nonzero": 1267,
+      "partial": 1267,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 12176,
+          "exactHalf": 2204,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 12176,
+          "exactHalf": 2204,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 12176,
+          "exactHalf": 2204,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 12176,
+          "exactHalf": 2204,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-face-4-64": {
+      "mode": "positive",
+      "pixels": 552,
+      "nonzero": 466,
+      "partial": 90,
+      "fullyOpaque": 376,
+      "seedChanged": 466,
+      "candidates": {
+        "real-fine": {
+          "lanes": 4416,
+          "exactHalf": 4264,
+          "maxAbsMicro": 489,
+          "interiorLanes": 3696,
+          "interiorExact": 3696
+        },
+        "real-coarse": {
+          "lanes": 4416,
+          "exactHalf": 3914,
+          "maxAbsMicro": 20020,
+          "interiorLanes": 3696,
+          "interiorExact": 3696
+        },
+        "half-distance-fine": {
+          "lanes": 4416,
+          "exactHalf": 4328,
+          "maxAbsMicro": 489,
+          "interiorLanes": 3696,
+          "interiorExact": 3696
+        },
+        "half-distance-coarse": {
+          "lanes": 4416,
+          "exactHalf": 3940,
+          "maxAbsMicro": 20020,
+          "interiorLanes": 3696,
+          "interiorExact": 3696
+        }
+      }
+    },
+    "mesh-shadow-4-64": {
+      "mode": "negative",
+      "pixels": 184,
+      "nonzero": 139,
+      "partial": 139,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 1472,
+          "exactHalf": 204,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 1472,
+          "exactHalf": 204,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 1472,
+          "exactHalf": 204,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 1472,
+          "exactHalf": 204,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-shadow-13-64": {
+      "mode": "negative",
+      "pixels": 187,
+      "nonzero": 175,
+      "partial": 175,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 1496,
+          "exactHalf": 288,
+          "maxAbsMicro": 245,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 1496,
+          "exactHalf": 288,
+          "maxAbsMicro": 245,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 1496,
+          "exactHalf": 288,
+          "maxAbsMicro": 245,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 1496,
+          "exactHalf": 288,
+          "maxAbsMicro": 245,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-face-17-64": {
+      "mode": "positive",
+      "pixels": 9,
+      "nonzero": 9,
+      "partial": 7,
+      "fullyOpaque": 2,
+      "seedChanged": 9,
+      "candidates": {
+        "real-fine": {
+          "lanes": 72,
+          "exactHalf": 32,
+          "maxAbsMicro": 977,
+          "interiorLanes": 16,
+          "interiorExact": 16
+        },
+        "real-coarse": {
+          "lanes": 72,
+          "exactHalf": 16,
+          "maxAbsMicro": 28809,
+          "interiorLanes": 16,
+          "interiorExact": 16
+        },
+        "half-distance-fine": {
+          "lanes": 72,
+          "exactHalf": 27,
+          "maxAbsMicro": 977,
+          "interiorLanes": 16,
+          "interiorExact": 16
+        },
+        "half-distance-coarse": {
+          "lanes": 72,
+          "exactHalf": 16,
+          "maxAbsMicro": 28809,
+          "interiorLanes": 16,
+          "interiorExact": 16
+        }
+      }
+    },
+    "mesh-shadow-17-64": {
+      "mode": "negative",
+      "pixels": 79,
+      "nonzero": 75,
+      "partial": 75,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 632,
+          "exactHalf": 88,
+          "maxAbsMicro": 611,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 632,
+          "exactHalf": 88,
+          "maxAbsMicro": 611,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 632,
+          "exactHalf": 88,
+          "maxAbsMicro": 611,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 632,
+          "exactHalf": 88,
+          "maxAbsMicro": 611,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-face-17-128": {
+      "mode": "positive",
+      "pixels": 49,
+      "nonzero": 46,
+      "partial": 21,
+      "fullyOpaque": 25,
+      "seedChanged": 46,
+      "candidates": {
+        "real-fine": {
+          "lanes": 392,
+          "exactHalf": 253,
+          "maxAbsMicro": 1465,
+          "interiorLanes": 224,
+          "interiorExact": 224
+        },
+        "real-coarse": {
+          "lanes": 392,
+          "exactHalf": 237,
+          "maxAbsMicro": 44434,
+          "interiorLanes": 232,
+          "interiorExact": 224
+        },
+        "half-distance-fine": {
+          "lanes": 392,
+          "exactHalf": 242,
+          "maxAbsMicro": 1465,
+          "interiorLanes": 224,
+          "interiorExact": 224
+        },
+        "half-distance-coarse": {
+          "lanes": 392,
+          "exactHalf": 229,
+          "maxAbsMicro": 44434,
+          "interiorLanes": 232,
+          "interiorExact": 224
+        }
+      }
+    },
+    "mesh-shadow-17-128": {
+      "mode": "negative",
+      "pixels": 331,
+      "nonzero": 312,
+      "partial": 312,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 2648,
+          "exactHalf": 492,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 2648,
+          "exactHalf": 492,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 2648,
+          "exactHalf": 492,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 2648,
+          "exactHalf": 492,
+          "maxAbsMicro": 489,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-shadow-22-64": {
+      "mode": "negative",
+      "pixels": 259,
+      "nonzero": 241,
+      "partial": 241,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 2072,
+          "exactHalf": 400,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 2072,
+          "exactHalf": 400,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 2072,
+          "exactHalf": 400,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 2072,
+          "exactHalf": 400,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    },
+    "mesh-face-24-64": {
+      "mode": "positive",
+      "pixels": 592,
+      "nonzero": 548,
+      "partial": 68,
+      "fullyOpaque": 480,
+      "seedChanged": 548,
+      "candidates": {
+        "real-fine": {
+          "lanes": 4736,
+          "exactHalf": 4477,
+          "maxAbsMicro": 489,
+          "interiorLanes": 4192,
+          "interiorExact": 4192
+        },
+        "real-coarse": {
+          "lanes": 4736,
+          "exactHalf": 4380,
+          "maxAbsMicro": 24903,
+          "interiorLanes": 4192,
+          "interiorExact": 4192
+        },
+        "half-distance-fine": {
+          "lanes": 4736,
+          "exactHalf": 4485,
+          "maxAbsMicro": 977,
+          "interiorLanes": 4192,
+          "interiorExact": 4192
+        },
+        "half-distance-coarse": {
+          "lanes": 4736,
+          "exactHalf": 4385,
+          "maxAbsMicro": 24903,
+          "interiorLanes": 4192,
+          "interiorExact": 4192
+        }
+      }
+    },
+    "mesh-shadow-24-64": {
+      "mode": "negative",
+      "pixels": 308,
+      "nonzero": 282,
+      "partial": 282,
+      "fullyOpaque": 0,
+      "seedChanged": 0,
+      "candidates": {
+        "real-fine": {
+          "lanes": 2464,
+          "exactHalf": 612,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "real-coarse": {
+          "lanes": 2464,
+          "exactHalf": 612,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-fine": {
+          "lanes": 2464,
+          "exactHalf": 612,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        },
+        "half-distance-coarse": {
+          "lanes": 2464,
+          "exactHalf": 612,
+          "maxAbsMicro": 367,
+          "interiorLanes": 0,
+          "interiorExact": 0
+        }
+      }
+    }
+  },
+  "sourceSHA256": "0cfe55bd03c837bfaf49bc73db0783d965c780d330eeb3837f20a275f99ac3d8",
+  "inputSHA256": "dd2620a376e2ea23f5ac2461fe60d31c413bad808382f82ddc49749441050e4b"
+}

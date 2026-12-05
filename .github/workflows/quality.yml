@@ -49,6 +49,10 @@ jobs:
       - run: python3 native/radius/verify.py
       - run: python3 native/radius/verify_materializer.py
       - run: python3 native/prefix/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/raster_verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/backend_verify.py
+      - run: node native/mesh/fragment-replay.mjs
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/observation/closure_matrix.py
       - run: python3 native/numeric/contracts.py
@@ -133,6 +137,7 @@ jobs:
       - run: node scripts/air-optics-gpu-check.mjs
       - run: node scripts/window-activation-gpu-check.mjs
       - run: node scripts/gpu-numeric-check.mjs
+      - run: node scripts/native-sdf-mesh-gpu-check.mjs
       - run: node scripts/half-sampler-gpu-check.mjs
       - run: node scripts/bgra8-native-gpu-check.mjs
       - run: node scripts/shell-gpu-check.mjs

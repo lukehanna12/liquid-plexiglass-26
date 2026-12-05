@@ -225,9 +225,13 @@
         "numeric-gpu"
       ],
       "evidence": [
-        "docs/native-sdf-frame-closure.md"
+        "docs/native-sdf-frame-closure.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/raster_verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
-      "limitation": "Native raster derivative reconstruction, coverage footprint and interpolation."
+      "limitation": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open."
     },
     {
       "id": "geometry-public",
@@ -329,7 +333,7 @@
     {
       "id": "geometry-coverage",
       "family": "geometry",
-      "status": "portable",
+      "status": "bounded-native",
       "dependencies": [
         "geometry-vector",
         "geometry-sdf-field",
@@ -342,9 +346,13 @@
         "evidence/qualification/native-public-geometry/vector-receipt.json",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
-        "native/geometry/refinement/verify.py"
+        "native/geometry/refinement/verify.py",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/raster_verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
-      "limitation": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
+      "limitation": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open."
     },
     {
       "id": "geometry-container-group",
@@ -1919,14 +1927,18 @@
     {
       "id": "sdf.mesh-helper-execution",
       "family": "geometry",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.grid-helper-inputs"
       ],
       "evidence": [
-        "evidence/native-operation-inventory.json"
+        "evidence/native-operation-inventory.json",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/receipt.json",
+        "native/mesh/verify.py",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
-      "limitation": "External native mesh helper, index tables and vertex interpolation have not been reproduced.",
+      "limitation": "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open.",
       "legacyOperation": "mesh-helper-execution"
     },
     {
@@ -1940,9 +1952,13 @@
         "numeric-derivatives"
       ],
       "evidence": [
-        "evidence/native-operation-inventory.json"
+        "evidence/native-operation-inventory.json",
+        "docs/NATIVE_SDF_MESH_V1.md",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "native/mesh/fragment-replay.mjs",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
       ],
-      "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open.",
+      "limitation": "Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof.",
       "legacyOperation": "gpu-finite-execution"
     },
     {
@@ -2965,7 +2981,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "0d1c8114c816e4562f6dac7f154a0d09672ccf04",
+      "gitBlob": "e898e9c9dbbf5ddbdb8410ad045d260f19f5628f",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -2984,6 +3000,7 @@
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
+        "sdf.mesh-helper-execution",
         "sdf.prefix-assembly",
         "sdf.radius-source",
         "sdf.rectangle-expansion-union",
@@ -3308,7 +3325,7 @@
     },
     {
       "path": "types/api-geometry-field.d.mts",
-      "gitBlob": "d54c012e1dbf45de36a448da801e4d872e22b783",
+      "gitBlob": "b014fced241cade79d1645fb5215b4305fcd8102",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3504,7 +3521,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "a6393a6744a90487c99b5bd711ceb325b85fcb42",
+      "gitBlob": "4aed5d7edbc0c96f7452f25dab1fcac355ff3475",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3514,6 +3531,7 @@
         "sdf.corner-mode-selection",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
+        "sdf.mesh-helper-execution",
         "sdf.prefix-assembly",
         "sdf.radius-source",
         "sdf.resolved-prefix-handoff",
@@ -3826,7 +3844,7 @@
     },
     {
       "path": "web/api-geometry-field.mjs",
-      "gitBlob": "668c86a63a56bfcadda5ec5d6cd65c2572be6e6d",
+      "gitBlob": "9029a978723d9ae968cd50f79838be47a93a157b",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4383,7 +4401,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "9401dba12b4c83c6286dc2268b74dbe0b804325f",
+      "gitBlob": "59100eb4e5706e0ea69d727b76d28a7615c8e826",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4493,7 +4511,7 @@
     },
     {
       "path": "web/native-field.mjs",
-      "gitBlob": "a84b6d1066247edb6d91e7f09fb41a36d5ef1b6e",
+      "gitBlob": "fb05f0495e79acce15a5642983f7dfe43f7c7e08",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -4505,6 +4523,7 @@
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
+        "sdf.mesh-helper-execution",
         "sdf.prefix-assembly",
         "sdf.resolved-prefix-handoff",
         "sdf.scalar-radius-selection",
@@ -5325,7 +5344,7 @@
       ]
     },
     {
-      "annotationSHA256": "12c8ef4204c5c2a89889e5bbc5d9bdf23b42043f8378370e7cd2ae45d57f322e",
+      "annotationSHA256": "28eee332b20f4680a12e7a3283d8d3480755db3c5c09cbde5bb3b5825bd1b94b",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5826,7 +5845,7 @@
       ]
     },
     {
-      "annotationSHA256": "a57ab4dcbea59f0da0a90cc960149c262d445be3b1355903d413be2767db4a89",
+      "annotationSHA256": "96409a8b9fdc957a0f902f35f52696bb7ec90028ea4af5aa149d00695ef9d502",
       "path": "web/native-field.mjs",
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
       "operations": [
@@ -6076,7 +6095,7 @@
       ]
     },
     {
-      "annotationSHA256": "2c5b1c4976a37eb9a2f8f3e71077057c619f310ae9e35ba739f4ad7ae98fd011",
+      "annotationSHA256": "07c3f2bb1183737cd67f923352f6b377c7491b6141cd4dbe3c131e26b808d4a5",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6733,7 +6752,7 @@
       ]
     },
     {
-      "annotationSHA256": "de38af3a1017a71a76a098ed9165136afd83a55936c6fc4ce0da649c1f427851",
+      "annotationSHA256": "36f1b888bb79fa4a2d8d953e3bf64c5d414e8e4bdd5c656ea37877d9bb23164f",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6795,7 +6814,7 @@
       ]
     },
     {
-      "annotationSHA256": "dfd8851a5bc0040f92a36a2b1bff1e44d3354c142626c8c42a3989dbe4bca0f2",
+      "annotationSHA256": "cb862b3f98337bcf48a7d1cdf297dc234ab87476425734c147e0622ff575ad2a",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6959,7 +6978,7 @@
       ]
     },
     {
-      "annotationSHA256": "5ebab92a7b57e8f5e071858f3d2eebee8c9801c8355d8e76bf9230dbed3509e1",
+      "annotationSHA256": "e51517b1c5d25e0637827f761fbdeecf7b5260e7490410bbef11f77a1711c013",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7029,7 +7048,7 @@
       ]
     },
     {
-      "annotationSHA256": "b512bd5a3370408059cc127df803bb569591cfa000ad52b6eef4a5bc44c0082a",
+      "annotationSHA256": "56eace012e0c4aa795205619d0c88bbba8dee7571b6214d8268f9b8441a1cbec",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7187,7 +7206,7 @@
       ]
     },
     {
-      "annotationSHA256": "2c7d0bb55d9e03dbf7852b0d1a9193dd789deae4ef1f3aaaab38f88258d7e949",
+      "annotationSHA256": "c9939d3373b5d833e6164e6bc234940c76e4b852694585b4c94441435c519647",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7288,7 +7307,7 @@
       ]
     },
     {
-      "annotationSHA256": "f233705c9b3e325afdf01ea4b6b02cd3b899e923bbca298ef9ca61393ab2de7c",
+      "annotationSHA256": "5656755c456b418206a1ddbef8bc2261298b3fd6462199c6265afb6c6b6e98ac",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7371,7 +7390,7 @@
       ]
     },
     {
-      "annotationSHA256": "736256426d2be9d017b09a0991e75acd4fc00e271c630a3c9801cd9366e1f2f4",
+      "annotationSHA256": "89f3639b482fde9a768495023c68419691ed87297c67c56121102c3f2b412cfa",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7446,7 +7465,7 @@
       ]
     },
     {
-      "annotationSHA256": "f4338d171cd157e0a4749928961da3c46486dc5702e382911854fb20754b9a14",
+      "annotationSHA256": "7a38b7191aa6f4fb98bb5c3d212041502e5245c5749378a5b930b1e0da9cf11d",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7455,7 +7474,7 @@
       ]
     },
     {
-      "annotationSHA256": "5c868fbed01dc21635925d4b21e97ec26cbc2fa69d3be58e3b2c71646a25c7d2",
+      "annotationSHA256": "582f63c0417ec6642c1bc27e164f5bfc497cf9ab01a3314bda27c73e782e6956",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7484,7 +7503,7 @@
       ]
     },
     {
-      "annotationSHA256": "b9f8f2707e1f71b354c019d6bea1fb88694858700d8a0f5511d0bf0f218d993e",
+      "annotationSHA256": "2dc7241bc61e84b8ee12fbf63b6aa4448a438b2a70e3ac6167c378987ad7d8d5",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10141,7 +10160,7 @@
       ]
     },
     {
-      "annotationSHA256": "234bc8ea0cd6c52dcb6537d35ee6adc5d48e7f12551b46d3059353548ce80506",
+      "annotationSHA256": "8c296727e27191effead77103345ab24a58c15395b373d32ec20d62ba0afbee3",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10483,7 +10502,7 @@
       ]
     },
     {
-      "annotationSHA256": "09018fc88e041e9548105e5ea48066749d126249ab08c24187182003984d62ec",
+      "annotationSHA256": "1bad06e079cbacbcd480f17f52aff1b478ae44a76e0d4bd20ff40f75f01ec9c4",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -11040,7 +11059,7 @@
       ]
     },
     {
-      "annotationSHA256": "92dfac5841eba2c9948fb6185d34d47334f191fe405b56913015eba30045ee87",
+      "annotationSHA256": "2d8140fdc46d1316f1bcffd56e302220337d0684c1155d717a759a9be4468ceb",
       "path": "web/native-field.mjs",
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
       "operations": [
@@ -11061,7 +11080,7 @@
       ]
     },
     {
-      "annotationSHA256": "4402000b600294af90128a742fa855a421b5a605a78d2c97adf87251bb2abfac",
+      "annotationSHA256": "ee77cbb8544d88df62f06df64ed6473516c18cb1bd5b581493e7aa6d7ff1b219",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -11090,7 +11109,7 @@
       ]
     },
     {
-      "annotationSHA256": "c7c93742193a663e7cbcd00c14a7e3e346eff874d3099a5b6107f0b230c6f2ef",
+      "annotationSHA256": "37fbd99700091da5415133c89c11019ac917ff4761c725011ef186f07e7cf2f4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11119,7 +11138,7 @@
       ]
     },
     {
-      "annotationSHA256": "c714be9a6b93d2674299fa055d10a47c59dba0699291bf7c25555623b141c7ba",
+      "annotationSHA256": "423c5b7c739aeb9badd945eb2a9f3280e46b729c2c8c9f708759f70b9bfd0f4d",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfMaterialize(",
       "operations": [
@@ -11140,7 +11159,7 @@
       ]
     },
     {
-      "annotationSHA256": "fad0e457d159d53eb5d12ab685a35c174e7ed5fa74864931927d981f11481ce6",
+      "annotationSHA256": "72b676e44da513ee8d9ea42c09b3ba9257da462afe397500dbb9c44a5622fb2f",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfTransform",
       "operations": [
@@ -11161,7 +11180,7 @@
       ]
     },
     {
-      "annotationSHA256": "6f48d1709884fa34df77ca100e5fe8a29dad5b9ef1de3b48a5ba13e1b894a526",
+      "annotationSHA256": "117a0808c222de39e557b52485fad4aa85452bdac26e06e7a40a19ad27ee0d27",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11190,7 +11209,7 @@
       ]
     },
     {
-      "annotationSHA256": "203a56af766e8ebf63125c8b3b48e7ccccff414322e78c8f54ea89eedaacfdab",
+      "annotationSHA256": "2062c987da7e898f3d21149b368e01bff11a80c4bdb418825172a3f01b454fec",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfSelectShape",
       "operations": [
@@ -11211,7 +11230,7 @@
       ]
     },
     {
-      "annotationSHA256": "db5286428d30e88c8c1436ef004d33d128522f2cf3fc46df9ef3e9a797b545d3",
+      "annotationSHA256": "ac09d7464d1c8795a7d7fe337a1787124b015a258d45338448cb48a1af35cbba",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11240,7 +11259,7 @@
       ]
     },
     {
-      "annotationSHA256": "12244b7e3bc98fb7849e697e9ceb08a98b37f49e9d687b5cb190e3877c558745",
+      "annotationSHA256": "41c544282225c9392c7c8a8ef21c1036a103a835cbe4ca487790cbaedaafbead",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfBounds",
       "operations": [
@@ -11261,7 +11280,7 @@
       ]
     },
     {
-      "annotationSHA256": "f032cbee1bdc11af642db5f29d2b58dab2b4e0b01ea523d184facfa98d27c26f",
+      "annotationSHA256": "0f19e1993dd14060fb398835068383267d736908a2f643fda44b13a17561f69e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11290,7 +11309,7 @@
       ]
     },
     {
-      "annotationSHA256": "54810b9b3e3666919351c907100ea909e1847c59423cdf285195a22bb438811d",
+      "annotationSHA256": "605755927c153ca93bcf654696bd59f44830557bcbd3255542a038064b6a7c6a",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfPrepare",
       "operations": [
@@ -11311,7 +11330,7 @@
       ]
     },
     {
-      "annotationSHA256": "e7d823620d6d251f639b5b24931a315d57b1495f84fb0bdd100c8751c921510b",
+      "annotationSHA256": "0f08b823fe26c48ab6694ee2fdf6f359e80d733fd9e2b573dec3795206056471",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11340,7 +11359,7 @@
       ]
     },
     {
-      "annotationSHA256": "c4e9ef1655130792bbcb181c4018ce37608f96106c40b06965071faeebdf513a",
+      "annotationSHA256": "cfca9df7c969a0511379352080df8252e2d6cc9c14f03420ecba4b54c632cb63",
       "path": "web/native-field.mjs",
       "anchor": "function sdfResolvedGrid",
       "operations": [
@@ -11361,7 +11380,7 @@
       ]
     },
     {
-      "annotationSHA256": "9c2103e36ee3dfb49a5d022114f080965dcfcfd82336f9682ff10546ea3af049",
+      "annotationSHA256": "f09b2158d90e91115634066ba9f020df06ced5c7be660ef5c735fd2ec87b0230",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11390,7 +11409,7 @@
       ]
     },
     {
-      "annotationSHA256": "859b152ffd6267ba2023970530b1bf714a7fcdca5b44c36632deb8b4438aa76f",
+      "annotationSHA256": "33a5eea396be49719f17ed2c5a87234d38cdbbfcd08a3f30e4b84c4e053dd97a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -11401,7 +11420,7 @@
       ]
     },
     {
-      "annotationSHA256": "f07320ffc8ad6021234f811da761823a56c42f166b6319d97aa227a21e9f84c0",
+      "annotationSHA256": "b589d304b430e74d9d6be5825edc4b4085f01ad24ac6643d8f386ef33b5f6138",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -11434,7 +11453,7 @@
       ]
     },
     {
-      "annotationSHA256": "7aae1574a91c669a25ecf32dc2f1c7d9462a158c1aa1f8def065b35438d0dd43",
+      "annotationSHA256": "7afdaf7dae20b1a7a78d190815ecc72bc26a9995811d56b66c8c825e94c4cc3e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -11447,7 +11466,7 @@
       ]
     },
     {
-      "annotationSHA256": "71327f24220591a068b02fec1e8aa0b2c639d2d1dba8907a9cf9d817e867d26d",
+      "annotationSHA256": "f5d353cc89f37a02fcd8310b41ef58869103fdfb322a6f55d679c3ed27aaeff9",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -11486,7 +11505,7 @@
       ]
     },
     {
-      "annotationSHA256": "d0c5cc4b8db7ae8910c723298769151f8811bf712f5efe4305e4ab4ffd908686",
+      "annotationSHA256": "99474ed2655e8a7b7951041c2556f3e8db00c0b3c2ff0ab25086992a312ccba4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -11497,7 +11516,7 @@
       ]
     },
     {
-      "annotationSHA256": "7fd1197b1e9124031ca9ba36823dd1da119c672434d14f6bb5ab0e4a2099276b",
+      "annotationSHA256": "90651b4aeff0fbe42dc9c3e87c5063e01048882e4b12591426446a11acecfe58",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -11508,7 +11527,7 @@
       ]
     },
     {
-      "annotationSHA256": "1b31f6628f86c138414a20938f87aea0b9deff35f58d3bdcdb146c71358ec38e",
+      "annotationSHA256": "76d4cd09e429e8ceb972d9207270610435bc0f0736af80d29196bda3977e45ea",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfResolvedGridV1",
       "operations": [
@@ -11519,7 +11538,7 @@
       ]
     },
     {
-      "annotationSHA256": "e3fbad468187912cad972c863ef98d156a99b5d9c205ff7d8c6d6e49a9b6da9c",
+      "annotationSHA256": "5a37c4ad5129b1e7a192072c0c9ef26e546e2697a545a0416b98992d311ec10f",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfDrawBindingsV1",
       "operations": [
@@ -11527,6 +11546,26 @@
         "sdf.draw-topology",
         "sdf.resolved-prefix-handoff",
         "sdf.grid-helper-inputs"
+      ]
+    },
+    {
+      "annotationSHA256": "6b82683f921bee574d14c5ca74f81ba510d5939a67a8034a2118225a047eace1",
+      "path": "rust/lib.rs",
+      "anchor": "pub fn native_sdf_mesh_v1(",
+      "operations": [
+        "sdf.mesh-helper-execution",
+        "geometry-coverage",
+        "numeric-transport"
+      ]
+    },
+    {
+      "annotationSHA256": "13db4a75610f94bd91d1c28abca65789558165c843437aaee77deba81d4f4a4c",
+      "path": "web/native-field.mjs",
+      "anchor": "export function nativeSdfMeshV1(",
+      "operations": [
+        "sdf.mesh-helper-execution",
+        "geometry-coverage",
+        "numeric-transport"
       ]
     }
   ],
@@ -12916,6 +12955,34 @@
       "remaining": "52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved.",
       "qualifiedSubclaims": [
         "52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved."
+      ]
+    },
+    {
+      "id": "geometry-coverage-pass10-25f80",
+      "operation": "geometry-coverage",
+      "from": "portable",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+      "sha256": "4a2336acb70ee5107d7b775f1001cf1466a03ea716afcd39461eb2ab3a86e811",
+      "check": "native/mesh/raster_verify.py",
+      "remaining": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open.",
+      "qualifiedSubclaims": [
+        "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open."
+      ]
+    },
+    {
+      "id": "sdf-mesh-helper-execution-pass10-25f80",
+      "operation": "sdf.mesh-helper-execution",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-sdf-mesh-v1/receipt.json",
+      "sha256": "2d880f9281fb6bf8ca5857041c47f8cb3c49a9999413ec50c7a1e5c3eb747d21",
+      "check": "native/mesh/verify.py",
+      "remaining": "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open.",
+      "qualifiedSubclaims": [
+        "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open."
       ]
     }
   ],

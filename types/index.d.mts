@@ -483,6 +483,8 @@ export type NativeSdfDrawRoute="split-shifted"|"split-face"|"whole-shifted"|"who
 export interface NativeSdfDrawBindingV1 {readonly mode:4|-4|5|-5|0|1;readonly helper:"quad-indices"|"one-part-rect";readonly argument3:number;readonly argument4:number;readonly binding:Uint8Array}
 export function nativeSdfResolvedGridV1(bounds:ReturnType<typeof nativeSdfBounds>,scale:number,half:Vec2,threshold:number,route:NativeSdfDrawRoute):Readonly<NativeSdfGrid>|null;
 export function nativeSdfDrawBindingsV1(template:Uint8Array,options:{prefix:Uint8Array;route:NativeSdfDrawRoute;backend:false;splitFaceComparator?:Vec2}):readonly NativeSdfDrawBindingV1[];
+export interface NativeSdfMeshV1 {readonly vertexStride:32;readonly vertices:Float32Array;readonly draws:readonly Readonly<{quads:Uint16Array;indices:Uint16Array}>[]}
+export function nativeSdfMeshV1(grid:NativeSdfGrid,options:{transformedPositions:readonly Vec4[];reciprocal:Vec2;negativeOrigin:Vec2;scale:number;route:"split-shifted"|"whole-shifted"}):Readonly<NativeSdfMeshV1>;
 export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:number;opticalNormal:Vec2};
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;
 /** Bounded native public Path controls; not the private optical field. */

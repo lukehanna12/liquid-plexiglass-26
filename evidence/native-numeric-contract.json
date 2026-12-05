@@ -26,10 +26,11 @@
       "id": "comp-frame",
       "ledgerStatus": "portable",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/COMPOSITOR.md",
         "docs/EVIDENCE_POLICY.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -494,10 +495,11 @@
       "id": "event-hit-test",
       "ledgerStatus": "portable",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_CONTROLS.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -713,17 +715,21 @@
     },
     {
       "id": "geometry-coverage",
-      "ledgerStatus": "portable",
+      "ledgerStatus": "bounded-native",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/geometry/refinement/verify.py",
+        "native/mesh/raster_verify.py",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -742,7 +748,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
+      "residual": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open."
     },
     {
       "id": "geometry-public",
@@ -798,7 +804,7 @@
       "id": "geometry-sdf-field",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -811,6 +817,8 @@
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/geometry/refinement/verify.py"
       ],
       "registeredSourcePaths": [
@@ -827,7 +835,7 @@
       "id": "geometry-sdf-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -841,6 +849,8 @@
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/geometry/refinement/verify.py"
       ],
       "registeredSourcePaths": [
@@ -853,7 +863,7 @@
       "id": "geometry-vector",
       "ledgerStatus": "portable",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
@@ -862,6 +872,7 @@
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/geometry/refinement/verify.py",
         "web/precision.mjs"
       ],
@@ -1120,15 +1131,20 @@
       "id": "numeric-derivatives",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
         "docs/native-sdf-frame-closure.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/raster_verify.py"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1137,13 +1153,13 @@
         "web/air-optics.wgsl",
         "web/air-uniforms.mjs"
       ],
-      "residual": "Native raster derivative reconstruction, coverage footprint and interpolation."
+      "residual": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open."
     },
     {
       "id": "numeric-gpu",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -1154,6 +1170,8 @@
         "evidence/qualification/native-gpu-numeric-v1/foreground/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/program-inventory.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/gpu-numeric/extra_verify.py",
         "native/gpu-numeric/verify.py"
       ],
@@ -1225,7 +1243,7 @@
       "id": "optics-bleed",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1233,7 +1251,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1250,7 +1270,7 @@
       "id": "optics-envelope",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1258,7 +1278,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1274,7 +1296,7 @@
       "id": "optics-face-mix",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1282,7 +1304,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1299,7 +1323,7 @@
       "id": "optics-foreground",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1307,7 +1331,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_foreground.rs",
@@ -1324,7 +1350,7 @@
       "id": "optics-holding-clamp",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1332,7 +1358,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1349,7 +1377,7 @@
       "id": "optics-inner-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1357,7 +1385,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1372,7 +1402,7 @@
       "id": "optics-key-fill",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -1380,7 +1410,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/native_appearance.rs",
@@ -1394,7 +1426,7 @@
       "id": "optics-outer-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1404,6 +1436,8 @@
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/verify-native-mounted-scale.py"
       ],
       "registeredSourcePaths": [
@@ -1421,10 +1455,11 @@
       "id": "optics-presentation",
       "ledgerStatus": "portable",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -1453,7 +1488,7 @@
       "id": "optics-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1462,7 +1497,9 @@
         "evidence/native-input-provider-scope.json",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1477,7 +1514,7 @@
       "id": "optics-vibrancy",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -1485,7 +1522,9 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/native_appearance.rs",
@@ -1614,18 +1653,23 @@
       "id": "sdf.gpu-finite-execution",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/mesh/fragment-replay.mjs"
       ],
       "registeredSourcePaths": [],
-      "residual": "Native G14G execution, derivatives and full pixel equivalence remain open."
+      "residual": "Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof."
     },
     {
       "id": "sdf.grid-helper-inputs",
@@ -1674,20 +1718,22 @@
     },
     {
       "id": "sdf.mesh-helper-execution",
-      "ledgerStatus": "open",
-      "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
+      "ledgerStatus": "bounded-native",
+      "contract": "mesh",
+      "rule": "Observed shifted-grid vertex transport: explicit actual binary64 transformed point4 narrowed to binary32, Float32 SDF arrays, UV fused Float32 position*scale+negativeOrigin then separately rounded multiply by supplied reciprocal; ordered u16 quad triangle expansion. Native 48-byte tail unqualified; compact eight lanes only. Other routes, transform/Surface producer and GPU binding remain open.",
       "evidence": [
-        "docs/EVIDENCE_POLICY.md",
-        "docs/NATIVE-SDF-PREFIX.md",
-        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/native-operation-inventory.json",
-        "evidence/oracle/model/OPEN_PROOFS.json",
-        "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
-        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-sdf-mesh-v1/receipt.json",
+        "native/mesh/verify.py"
       ],
-      "registeredSourcePaths": [],
-      "residual": "External native mesh helper, index tables and vertex interpolation have not been reproduced."
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "types/index.d.mts",
+        "web/native-field.mjs"
+      ],
+      "residual": "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open."
     },
     {
       "id": "sdf.prefix-assembly",
@@ -2121,9 +2167,10 @@
       "id": "source-continuous",
       "ledgerStatus": "portable",
       "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [

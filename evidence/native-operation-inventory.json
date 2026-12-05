@@ -7,6 +7,30 @@
       "path": "evidence/qualification/native-sdf-joins/emit_sdf_bounds_internal.bin",
       "bytes": 2932,
       "sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42"
+    },
+    {
+      "id": "mesh-v1-grid",
+      "path": "evidence/qualification/native-sdf-mesh-v1/grid.bin",
+      "bytes": 324,
+      "sha256": "79496899e2eabc3e8093f0a5da399801527e84cacfff20f438d08397a615827e"
+    },
+    {
+      "id": "mesh-v1-quad",
+      "path": "evidence/qualification/native-sdf-mesh-v1/quad.bin",
+      "bytes": 464,
+      "sha256": "7f47ea492d1c9d19dcf3d248b48d5f7847c58e121898a38f765e09c913ba8535"
+    },
+    {
+      "id": "mesh-v1-transform",
+      "path": "evidence/qualification/native-sdf-mesh-v1/transform.bin",
+      "bytes": 156,
+      "sha256": "5fa459e64b6156c2a1330d1530c6631eaac0b97113ceac4b6d13139c38624867"
+    },
+    {
+      "id": "mesh-v1-indices",
+      "path": "evidence/qualification/native-sdf-mesh-v1/indices.bin",
+      "bytes": 128,
+      "sha256": "26dd7c35cfebcdaee59eed5d331eb4c54d6aef1bdcfde8c9e46c3d894036d546"
     }
   ],
   "operations": [
@@ -337,11 +361,22 @@
     },
     {
       "id": "mesh-helper-execution",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "grid-helper-inputs"
       ],
-      "limitation": "External native mesh helper, index tables and vertex interpolation have not been reproduced."
+      "limitation": "Exact bounded native local shifted 4/6 grid helper execution, transformed point4 and UV operands, 58 invocations and 162 ordered quad calls; 14,784 written Float32 lanes, 7,548 triangle index words. Eight written lanes only; 16-byte native tail, other routes, mode5, strip4, private transform/Surface producer, actual GPU binding and interpolation remain open.",
+      "body": "mesh-v1-grid",
+      "ranges": [
+        [
+          0,
+          324
+        ]
+      ],
+      "checks": [
+        "native/mesh/verify.py",
+        "native/mesh/trace.py"
+      ]
     },
     {
       "id": "gpu-finite-execution",
@@ -350,7 +385,7 @@
         "prefix-assembly",
         "mesh-helper-execution"
       ],
-      "limitation": "Native G14G execution, derivatives and full pixel equivalence remain open."
+      "limitation": "Actual native vertex and no-bleed fragment functions executed with captured compact CPU mesh/prefix, explicit projection, diagnostic suffix/source/EDR. 8,830 unique safe positive/negative samples compared independently; finite residuals and backend counterexamples retained. No complete actual compositor encoder binding or authoritative G14G shader execution/derivative/full-pixel proof."
     }
   ],
   "libraryLedger": "evidence/native-render-state-ledger.json"

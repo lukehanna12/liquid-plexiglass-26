@@ -1,0 +1,50 @@
+{
+  "schema": "lp26-native-sdf-mesh-v1",
+  "target": "25F80 / Apple M2 / G14G",
+  "counts": {
+    "processes": 52,
+    "pairs": 26,
+    "identical_pairs": 26,
+    "invocations": 58,
+    "split-shifted": 46,
+    "vertex_records": 1848,
+    "vertex_words": 14784,
+    "quad_words": 5032,
+    "expanded_index_words": 7548,
+    "draws": 162,
+    "pass08_exact_grid_prefix_joins": 28,
+    "incomplete_invocations": 0,
+    "whole-shifted": 12,
+    "heldout_invocations": 30,
+    "nonaxis_row_invocations": 10
+  },
+  "bodies": {
+    "grid": [
+      324,
+      "79496899e2eabc3e8093f0a5da399801527e84cacfff20f438d08397a615827e"
+    ],
+    "quad": [
+      464,
+      "7f47ea492d1c9d19dcf3d248b48d5f7847c58e121898a38f765e09c913ba8535"
+    ],
+    "transform": [
+      156,
+      "5fa459e64b6156c2a1330d1530c6631eaac0b97113ceac4b6d13139c38624867"
+    ],
+    "indices": [
+      128,
+      "26dd7c35cfebcdaee59eed5d331eb4c54d6aef1bdcfde8c9e46c3d894036d546"
+    ]
+  },
+  "capture_sha256": "462a65d7cce1ac95f28c1fbeb1070cdfe90662129b6273fc0e73a01e558e53f5",
+  "replay_sha256": "184a3c01d570ae5176f0c86f7edeaf9966fc10a8f28d5521b8defc61d183736e",
+  "tsv_sha256": "100cfd9087b427ee7b4b0e389862d5d62a74914293e0903fac248cf806f81ce8",
+  "sources": {
+    "native/mesh/trace.py": "47fb99839f39cbb7ee4522039e0f5187e3109681b663d6fb791694c2d0d3d02b",
+    "native/mesh/capture.py": "a368485b0186a50cf91cdf89f8594b7f602fbbcdd79c7fff4aef9fd918847f59",
+    "native/mesh/cases.py": "add76df6a87810824557158894a2b151272a747e89121a8665ef730cae511213",
+    "native/mesh/PublicMesh.swift": "7369f6d9e855f666824bdb9996363ad314450bd94af54471e4bfd09e77b660d4",
+    "native/mesh/verify.py": "21495dbd108848fd149ae89e4f1ea372d0c41f7061320033cd0876db4eabfaac"
+  },
+  "scope": "Local shifted public mode 4, resolved transformed points and UV operands; written CPU vertex lanes and helper indices only, not complete native draw submission or shader semantics."
+}

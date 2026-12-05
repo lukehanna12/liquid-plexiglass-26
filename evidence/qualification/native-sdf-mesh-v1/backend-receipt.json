@@ -1,0 +1,239 @@
+{
+  "schema": "lp26-native-sdf-mesh-backends-v1",
+  "target": "25F80 / Apple M2 / G14G",
+  "nativeLibrarySHA256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a",
+  "nativeFunctions": [
+    "sdf_filter_vert_lph",
+    "glass_background_sdf_no_bleed_lph"
+  ],
+  "sdk": "26.5",
+  "compiler": "Apple metal version 32023.883 (metalfe-32023.883)\nTarget: air64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /private/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.42.0.DXbKYq/Metal.xctoolchain/usr/metal/current/bin",
+  "sources": {
+    "native/mesh/Raster.swift": "5ed12f708dc0d9ca3c0ad74e80e0d1fb08ee0ba4c4a77d333c7a026aa73082f2",
+    "native/mesh/Raster.metal": "3e19e7758f8e7c4fbd640400e6f70d2336fcf36011c7898500a6320349cb77eb",
+    "native/mesh/Raster.wgsl": "bd1374d84964c70bcaeb552dcd3bce06f3a4832e2ae2cf5723ea88a551a7006f",
+    "scripts/native-sdf-mesh-gpu-check.mjs": "858c528c592ed9bb9753efaa6831cce70f319f7226eb032bf76d971222f027ad",
+    "native/mesh/fragment-replay.mjs": "0cfe55bd03c837bfaf49bc73db0783d965c780d330eeb3837f20a275f99ac3d8"
+  },
+  "profiles": [
+    {
+      "profile": "apple-metal-webgpu",
+      "adapter": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "device": "",
+        "description": "",
+        "isFallbackAdapter": false
+      },
+      "report": [
+        {
+          "case": "mesh-0-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 1510,
+          "interpolation": 0.00022321240417610966,
+          "derivative": 4.067077115155193e-05,
+          "withinNativeGuard": true,
+          "outputSHA256": "667a56e4cf2ccee97df131bb1c3159257f657875f2130f004658d4e3ec19c128"
+        },
+        {
+          "case": "mesh-4-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 736,
+          "interpolation": 1.9073486328125e-06,
+          "derivative": 0,
+          "withinNativeGuard": true,
+          "outputSHA256": "20c7f19b1f13d4b2693dfae387544201ff46eee88ba56e8aa062da71cac06b37"
+        },
+        {
+          "case": "mesh-17-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 867,
+          "interpolation": 0.007305719732276117,
+          "derivative": 0.011446349976804271,
+          "withinNativeGuard": true,
+          "outputSHA256": "2cbad76e38f62199fecc14cd5ef0e6d679587d487ff4af7e7597c9ba000e3927"
+        },
+        {
+          "case": "mesh-17-128",
+          "pixels": 16384,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 3550,
+          "interpolation": 0.004134841875881534,
+          "derivative": 0.0019483300412258542,
+          "withinNativeGuard": true,
+          "outputSHA256": "e2d4bf460a8b87085fe86439b2f9ccf608b0e5f1da3901ff2d5c96683fb80c8b"
+        },
+        {
+          "case": "mesh-20-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 916,
+          "interpolation": 0.010856980329720045,
+          "derivative": 0.004256184503966587,
+          "withinNativeGuard": true,
+          "outputSHA256": "80ceab71ef2f40da607d3b057b1a2b933cc313091af38a78601e43a544941c57"
+        },
+        {
+          "case": "mesh-22-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 307,
+          "interpolation": 0.00031585446480630885,
+          "derivative": 0.00012635370685146197,
+          "withinNativeGuard": true,
+          "outputSHA256": "eb73479ecfc2309cd0a37f92dcf32f0d641166962fa86ffca7e2b7b107e55e80"
+        },
+        {
+          "case": "ties-half",
+          "pixels": 1024,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 278,
+          "interpolation": 9.5367431640625e-07,
+          "derivative": 9.5367431640625e-07,
+          "withinNativeGuard": true,
+          "outputSHA256": "543b8957053b9efb272f65b581ef21eaa28555320e0822f57750feb24ad816a7"
+        },
+        {
+          "case": "ties-eighth",
+          "pixels": 1024,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 328,
+          "interpolation": 9.5367431640625e-07,
+          "derivative": 4.76837158203125e-07,
+          "withinNativeGuard": true,
+          "outputSHA256": "62cf85eb20142479fd3d52ca650a98561db3b0fd29cadc2e4339e9c3ea04e709"
+        }
+      ],
+      "scope": "Owned WebGPU raster diagnostics, exact ideal coverage away from explicit edge-sensitive region; finite native guard; transformed portable counterexamples explicitly reported."
+    },
+    {
+      "profile": "portable-webgpu",
+      "adapter": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "device": "",
+        "description": "",
+        "isFallbackAdapter": true
+      },
+      "report": [
+        {
+          "case": "mesh-0-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 1510,
+          "interpolation": 0.030331559019163734,
+          "derivative": 0.0055149589590730574,
+          "withinNativeGuard": true,
+          "outputSHA256": "d62c59bfb911be91318992063b2cf9a022f2e43f71d665dc3f22453817597808"
+        },
+        {
+          "case": "mesh-4-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 736,
+          "interpolation": 0,
+          "derivative": 0,
+          "withinNativeGuard": true,
+          "outputSHA256": "84f1f13e40e10febe598abefa119bbb0195853bcefc6768d49f7c89b74bb9858"
+        },
+        {
+          "case": "mesh-17-64",
+          "pixels": 4096,
+          "mismatches": 3,
+          "near": 3,
+          "far": 0,
+          "checked": 867,
+          "interpolation": 0.15763645266558513,
+          "derivative": 0.24181543683692563,
+          "withinNativeGuard": false,
+          "outputSHA256": "fccc58b23536bfd52706a0e925baae0c4a4b10dbb5256c951f320e1bd85b1355"
+        },
+        {
+          "case": "mesh-17-128",
+          "pixels": 16384,
+          "mismatches": 1,
+          "near": 1,
+          "far": 0,
+          "checked": 3550,
+          "interpolation": 0.07679014591708722,
+          "derivative": 0.047707733093870885,
+          "withinNativeGuard": false,
+          "outputSHA256": "c600f7e42d983bbc8a000b2c7b29f6a79138fd7e4e0d77c734ef84e11cef244a"
+        },
+        {
+          "case": "mesh-20-64",
+          "pixels": 4096,
+          "mismatches": 2,
+          "near": 2,
+          "far": 0,
+          "checked": 916,
+          "interpolation": 0.13574480940359734,
+          "derivative": 0.16525493238694544,
+          "withinNativeGuard": false,
+          "outputSHA256": "35adfba807b08fa3fcd3ab0587b265d2da39daeed5ee6cc266593df9521acb22"
+        },
+        {
+          "case": "mesh-22-64",
+          "pixels": 4096,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 307,
+          "interpolation": 0.0029378627884757424,
+          "derivative": 0.0011751570363192354,
+          "withinNativeGuard": true,
+          "outputSHA256": "223e168f21643df4d4a02f36c804998eb23a29d531d2f994d12d7ec2dddfadbb"
+        },
+        {
+          "case": "ties-half",
+          "pixels": 1024,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 278,
+          "interpolation": 9.5367431640625e-07,
+          "derivative": 9.5367431640625e-07,
+          "withinNativeGuard": true,
+          "outputSHA256": "6a5a0aef863fe798e7daddf9be52818eec57925ba4920951b3c9ac05e32e9aa7"
+        },
+        {
+          "case": "ties-eighth",
+          "pixels": 1024,
+          "mismatches": 0,
+          "near": 0,
+          "far": 0,
+          "checked": 328,
+          "interpolation": 9.5367431640625e-07,
+          "derivative": 9.5367431640625e-07,
+          "withinNativeGuard": true,
+          "outputSHA256": "638ea36f67428fd4a691a5209a4ca54783175e0650819c79a2854600e1305dc6"
+        }
+      ],
+      "scope": "Owned WebGPU raster diagnostics, exact ideal coverage away from explicit edge-sensitive region; finite native guard; transformed portable counterexamples explicitly reported."
+    }
+  ],
+  "scope": "Native Metal functions invoked through owned diagnostic pipeline; not the actual compositor encoder binding or native ISA identity. Owned WGSL profiles separate, with portable guard failures retained."
+}

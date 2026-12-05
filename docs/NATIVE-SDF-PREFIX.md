@@ -64,3 +64,5 @@ and grid-helper ABI. The additive versioned draw binding helper handles
 0/1 transport modes without relaxing analytic decoding. It preserves
 the entire caller-supplied optical suffix and rejects the unqualified
 backend branch. Actual helper arguments are not native mesh outputs.
+
+Pass 10: [Native SDF mesh v1](NATIVE_SDF_MESH_V1.md) joins the observed local shifted mode-4 prefix sequence to actual helper-written compact position/SDF/UV lanes and ordered triangle expansion. Explicit diagnostic optical suffix and projection permit native vertex/fragment execution comparisons, not a recovered live compositor binding.

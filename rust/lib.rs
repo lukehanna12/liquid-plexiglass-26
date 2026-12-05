@@ -1645,10 +1645,10 @@ pub mod geometry {
             PublicMountedShapeRoute, PublicMountedShapeState,
         };
         pub use crate::{
-            native_sdf_bind_prefix, native_sdf_draw_bindings_v1, native_sdf_prepare,
-            native_sdf_resolved_grid_v1, NativeSdfDescriptorInput, NativeSdfDrawBindingV1,
-            NativeSdfDrawHelperV1, NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared,
-            NativeSdfReady,
+            native_sdf_bind_prefix, native_sdf_draw_bindings_v1, native_sdf_mesh_v1,
+            native_sdf_prepare, native_sdf_resolved_grid_v1, NativeSdfDescriptorInput,
+            NativeSdfDrawBindingV1, NativeSdfDrawHelperV1, NativeSdfDrawRoute, NativeSdfGrid,
+            NativeSdfMeshDrawV1, NativeSdfMeshV1, NativeSdfPrepared, NativeSdfReady,
         };
         pub use crate::{
             native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput,
@@ -2907,3 +2907,118 @@ impl NativeSdfPrefix {
 
 #[cfg(feature = "extensions")]
 pub mod extensions;
+
+/// Eight actually written lanes of the observed local shifted grid. The
+/// native 48-byte record's unused/unqualified tail is not manufactured.
+/// The transformed point4 outputs and UV operands must be supplied by caller.
+#[derive(Clone, Debug, PartialEq)]
+pub struct NativeSdfMeshV1 {
+    pub vertices: Vec<[f32; 8]>,
+    pub draws: Vec<NativeSdfMeshDrawV1>,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NativeSdfMeshDrawV1 {
+    pub quads: Vec<u16>,
+    pub indices: Vec<u16>,
+}
+pub fn native_sdf_mesh_v1(
+    grid: &NativeSdfGrid,
+    transformed_positions: &[[f64; 4]],
+    reciprocal: [f32; 2],
+    negative_origin: [f32; 2],
+    scale: f32,
+    route: NativeSdfDrawRoute,
+) -> Result<NativeSdfMeshV1> {
+    let n = match route {
+        NativeSdfDrawRoute::SplitShifted => 6usize,
+        NativeSdfDrawRoute::WholeShifted => 4usize,
+        _ => return Err(Error("unsupported local shifted mesh route")),
+    };
+    if usize::from(grid.count) != n
+        || transformed_positions.len() != n * n
+        || !finite(&grid.x[..n])
+        || !finite(&grid.y[..n])
+        || !grid.sdf_x[..n]
+            .iter()
+            .chain(&grid.sdf_y[..n])
+            .all(|x| x.is_finite())
+        || !reciprocal.iter().all(|x| x.is_finite() && *x > 0.)
+        || !negative_origin.iter().all(|x| x.is_finite())
+        || !scale.is_finite()
+        || scale <= 0.
+    {
+        return Err(Error(
+            "explicit finite local shifted mesh operands required",
+        ));
+    }
+    let mut vertices = Vec::with_capacity(n * n);
+    for (i, p) in transformed_positions.iter().enumerate() {
+        let q = p.map(|v| v as f32);
+        let u = q[0].mul_add(scale, negative_origin[0]) * reciprocal[0];
+        let v = q[1].mul_add(scale, negative_origin[1]) * reciprocal[1];
+        if !q.iter().all(|x| x.is_finite()) || !u.is_finite() || !v.is_finite() {
+            return Err(Error("SDF mesh coordinate precision exhausted"));
+        }
+        vertices.push([
+            q[0],
+            q[1],
+            q[2],
+            q[3],
+            grid.sdf_x[i % n],
+            grid.sdf_y[i / n],
+            u,
+            v,
+        ]);
+    }
+    // Cell origins and rotations are ordered native helper table entries;
+    // do not reorder quads, or assume positive winding for other routes.
+    const SPLIT: &[&[(u16, usize)]] = &[
+        &[(7, 0), (9, 0), (21, 0), (19, 0)],
+        &[
+            (2, 0),
+            (26, 0),
+            (12, 0),
+            (16, 0),
+            (0, 0),
+            (1, 0),
+            (6, 0),
+            (4, 0),
+            (3, 0),
+            (10, 0),
+            (28, 0),
+            (27, 0),
+            (22, 0),
+            (24, 0),
+            (25, 0),
+            (18, 0),
+        ],
+        &[(14, 0), (8, 0), (20, 0), (13, 0), (15, 0)],
+    ];
+    const WHOLE: &[&[(u16, usize)]] = &[
+        &[(5, 0)],
+        &[
+            (0, 0),
+            (2, 1),
+            (10, 0),
+            (8, 1),
+            (1, 0),
+            (4, 0),
+            (6, 0),
+            (9, 0),
+        ],
+    ];
+    let groups = if n == 6 { SPLIT } else { WHOLE };
+    let mut draws = Vec::with_capacity(groups.len());
+    for group in groups {
+        let mut quads = Vec::with_capacity(group.len() * 4);
+        let mut indices = Vec::with_capacity(group.len() * 6);
+        for &(i, rotate) in *group {
+            let mut q = [i, i + 1, i + n as u16 + 1, i + n as u16];
+            q.rotate_left(rotate);
+            quads.extend(q);
+            indices.extend([q[0], q[1], q[2], q[2], q[3], q[0]]);
+        }
+        draws.push(NativeSdfMeshDrawV1 { quads, indices });
+    }
+    Ok(NativeSdfMeshV1 { vertices, draws })
+}

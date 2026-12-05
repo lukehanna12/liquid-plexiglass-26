@@ -428,3 +428,34 @@ export function nativeSdfAirPoint(prefix,{position,uv,fwidth,shadowOffset=[0,0]}
  }
  return {uv:[...uv],normal,distance,shadowDistance,coverage,shadowShapeOpacity};
 }
+
+// 25F80 local shifted-grid output, with the actual resolved point4 transform
+// outputs and UV operands supplied explicitly. No inferred raster/clip state.
+// Return only the eight written lanes, never the unqualified 16-byte tail.
+export function nativeSdfMeshV1(grid,{transformedPositions,reciprocal,negativeOrigin,scale,route}={}){
+ const n=route==="split-shifted"?6:route==="whole-shifted"?4:0;
+ const lane=(a,k,cast=x=>x)=>Array.isArray(a)&&a.length===k&&Array.from(a).every(x=>typeof x==="number"&&Number.isFinite(cast(x)));
+ const f=Math.fround;
+ if(!n||!grid||!lane(grid.x,n)||!lane(grid.y,n)||!lane(grid.sdfX,n,f)||!lane(grid.sdfY,n,f)||
+ !Array.isArray(transformedPositions)||transformedPositions.length!==n*n||!Array.from(transformedPositions).every(p=>lane(p,4,f))||
+ !lane(reciprocal,2,f)||!reciprocal.every(x=>f(x)>0)||!lane(negativeOrigin,2,f)||typeof scale!=="number"||!Number.isFinite(f(scale))||f(scale)<=0)
+  throw RangeError("Explicit finite local shifted mesh operands required");
+ const vertices=new Float32Array(n*n*8);
+ for(let i=0;i<n*n;i++){
+  const p=transformedPositions[i].map(f),u=f(nativeFma32(p[0],f(scale),f(negativeOrigin[0]))*f(reciprocal[0])),v=f(nativeFma32(p[1],f(scale),f(negativeOrigin[1]))*f(reciprocal[1]));
+  if(!Number.isFinite(u)||!Number.isFinite(v))throw RangeError("SDF mesh UV precision exhausted");
+  vertices.set([...p,f(grid.sdfX[i%n]),f(grid.sdfY[Math.floor(i/n)]),u,v],i*8);
+ }
+ const cell=(i,rotate=0)=>{
+  const q=[i,i+1,i+n+1,i+n];return q.slice(rotate).concat(q.slice(0,rotate));
+ };
+ const groups=n===6?[[7,9,21,19],[2,26,12,16,0,1,6,4,3,10,28,27,22,24,25,18],[14,8,20,13,15]]:
+ [[5],[0,[2,1],10,[8,1],1,4,6,9]];
+ const draws=groups.map(group=>{
+  const quads=group.flatMap(i=>Array.isArray(i)?cell(...i):cell(i));
+  const indices=[];
+  for(let i=0;i<quads.length;i+=4){const [a,b,c,d]=quads.slice(i,i+4);indices.push(a,b,c,c,d,a);}
+  return Object.freeze({quads:Uint16Array.from(quads),indices:Uint16Array.from(indices)});
+ });
+ return Object.freeze({vertexStride:32,vertices,draws:Object.freeze(draws)});
+}
