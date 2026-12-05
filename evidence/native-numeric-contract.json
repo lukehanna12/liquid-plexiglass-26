@@ -925,6 +925,7 @@
       ],
       "registeredSourcePaths": [
         "rust/public.rs",
+        "types/index.d.mts",
         "web/air-mip-source.mjs",
         "web/api-core.mjs",
         "web/continuous.wgsl",
@@ -2149,9 +2150,12 @@
       "rule": "Actual crop, origin, format, density, resource identity and coordinate producer unestablished.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
         "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-capture-descriptor/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/observation/verify_capture_descriptor.py",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py"
       ],
@@ -2159,9 +2163,12 @@
         "demo/index.html",
         "demo/studio.mjs",
         "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open."
     },
     {
       "id": "source-continuous",
@@ -2282,14 +2289,20 @@
       "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-capture-descriptor/receipt.json",
+        "native/observation/verify_capture_descriptor.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy."
+      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred."
     },
     {
       "id": "time-animation-merge-dispatch",
