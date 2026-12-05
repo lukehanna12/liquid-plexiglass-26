@@ -177,6 +177,7 @@ export class AirMipSource {
  static fromHalfWords(levels:readonly {width:number;height:number;words:ArrayLike<number>}[]):AirMipSource;
  static fromBGRA8Bytes(levels:readonly MipLevel[]):AirMipSource;
  static fromFixedMipScenes(entries:readonly FixedMipEntry[]):AirMipSource;
+ sampleBGRA8Float32(uv:Vec2,lod:number):RGBA;
  sample(uv:Vec2,lod:number):RGBA;transport():{texels:Float32Array;meta:Uint32Array;words:Uint32Array|null};
 }
 export function decodeAirNoBleedUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number}):AirUniforms;
@@ -412,6 +413,10 @@ export function nativeControlForegroundQuery(layout:NativeControlLayout,layer:"t
 export function renderNativeControlFrame(layout:NativeControlLayout,scene:ContinuousScene|null,viewport:Viewport,options?:BackendOptions&{source?:{source:AirMipSource;sourceRect:Rect;edr?:number}|null;bindings?:Readonly<Record<string,{uniforms:AirUniforms;bleed?:AirBleed|null;foreground?:AirForegroundUniforms;sourceRect?:Rect}>>}):Promise<Float32Array>;
 
 /** Finite public Metal blit model; not private Glass blur selection. */
+/** One separately submitted public blit level; fused multi-level generation is not inferred. */
+export function nativePublicBlitXRDownsample(bytes:Uint8Array,width:number,height:number,format:"bgra10XR"|"bgra10XR_sRGB"):{width:number;height:number;values:Uint8Array};
+export function nativePublicBlitBGRA8SRGBDownsample(bytes:Uint8Array,width:number,height:number):{width:number;height:number;values:Uint8Array};
+export function nativePublicBlitBGRA8Downsample(bytes:Uint8Array,width:number,height:number):{width:number;height:number;values:Uint8Array};
 export function nativePublicBlitHalfDownsample(words:ArrayLike<number>,width:number,height:number):{width:number;height:number;words:Uint16Array};
 
 /** Host-resolved public toolbar controls, independent of private geometry generation. */
@@ -508,3 +513,12 @@ export function nativeCaptureGridRect(bounds:Rect,gridStep:number,bypass?:boolea
 export interface CaptureSurfaceWords {readonly gateWords:readonly [number,number];readonly heightWord:number;readonly bounds:Rect;}
 /** Null denotes the retained early-return branch, not an absent existing cached resource. */
 export function nativeCaptureSurfaceDescriptor(options:{surface:CaptureSurfaceWords|null;rawLayerScale:number;preMipmapScale:number;rendererReciprocal?:number;radius:number;otherRadius:number;readbackAffine:readonly [number,number,number,number];globalMipGate?:number;surfaceFlags:number}):(BlurCallerResult&{readonly paddedBounds:Rect;readonly preMipmapScale:number})|null;
+
+/** Explicit public encoded source contract. No automatic Glass source selection. */
+export type NativeEncodedFormat = "bgra8Unorm" | "bgra8Unorm_sRGB" | "bgra10XR" | "bgra10XR_sRGB";
+export class NativeEncodedMipTexture {
+ constructor(format:NativeEncodedFormat,levels:ReadonlyArray<{width:number;height:number;values:Uint8Array}>);
+ readonly format:NativeEncodedFormat; readonly count:number;
+ sampleFloat32(u:number,v:number,lod:number):RGBA;
+ sampleHalf(u:number,v:number,lod:number):RGBA;
+}

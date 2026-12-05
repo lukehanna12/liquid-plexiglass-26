@@ -356,6 +356,50 @@ fn decode_bgra_half(word: u16) -> f64 {
     }
 }
 
+// Resolved native BGRA8 encoded intensity in Q4 units. All native optical
+// callers still return half; the owned public Float32 path is separate.
+fn bgra8_q4(levels: &[(usize, usize, Vec<u8>)], uv: Vec2, lod: f64) -> Result<[u32; 4]> {
+    let last = levels.len() - 1;
+    // Native Float32 shader transport precedes half LOD conversion.
+    let z = f64::from(lod as f32).clamp(0., last as f64);
+    let q = (decode_bgra_half(crate::output_color::half_bits(z)) * 64.).floor() as usize;
+    let a = q / 64;
+    let b = (a + 1).min(last);
+    let fraction = (q % 64) as u32;
+    let weighted = |index: usize, weight: u32| -> Result<[u32; 4]> {
+        if weight == 0 {
+            return Ok([0; 4]);
+        }
+        let (w, h, bytes) = &levels[index];
+        let axis = |u: f64, n: usize| {
+            let x = ((u as f32 * n as f32) as f64 - 0.5).clamp(0., (n - 1) as f64);
+            let a = x.floor() as usize;
+            (
+                a,
+                (a + 1).min(n - 1),
+                ((x - a as f64) * 256. + 0.5).floor() as u32,
+            )
+        };
+        let (x, x1, p) = axis(uv[0], *w);
+        let (y, y1, q) = axis(uv[1], *h);
+        let weights = crate::half_sampler::mip_weights(p, q, weight)?;
+        let indices = [
+            (y * w + x) * 4,
+            (y * w + x1) * 4,
+            (y1 * w + x) * 4,
+            (y1 * w + x1) * 4,
+        ];
+        Ok(std::array::from_fn(|c| {
+            (0..4)
+                .map(|j| u32::from(bytes[indices[j] + c]) * weights[j])
+                .sum()
+        }))
+    };
+    let a = weighted(a, 64 - fraction)?;
+    let b = weighted(b, fraction)?;
+    Ok(std::array::from_fn(|c| (a[c] + b[c] + 2048) / 4096))
+}
+
 /// Immutable fixed-source mip lattice with continuous normalized sampling.
 #[derive(Clone, Debug)]
 pub struct MipSource {
@@ -441,6 +485,17 @@ impl MipSource {
             native_bgra8: levels,
         })
     }
+    /// Public standalone encoded BGRA8 Float32 texture return, not the native
+    /// Glass half optical consumer. The source must be encoded BGRA8Unorm.
+    /// Public standalone encoded BGRA8 Float32 texture return, not the native
+    /// Glass half optical consumer. The source must be encoded BGRA8Unorm.
+    pub fn sample_bgra8_float32(&self, uv: Vec2, lod: f64) -> Result<[f32; 4]> {
+        if self.native_bgra8.is_empty() || !finite(&uv) || !lod.is_finite() {
+            return Err(Error("invalid resolved BGRA8 Float32 sample"));
+        }
+        let codes = bgra8_q4(&self.native_bgra8, uv, lod)?;
+        Ok([2, 1, 0, 3].map(|c| (f64::from(codes[c]) / 4080.) as f32))
+    }
     pub fn dimensions(&self) -> [usize; 2] {
         if let Some((w, h, _)) = self.native_bgra8.first() {
             return [*w, *h];
@@ -455,42 +510,10 @@ impl MipSource {
             return Err(Error("invalid AIR source coordinate"));
         }
         if !self.native_bgra8.is_empty() {
-            let last = self.native_bgra8.len() - 1;
-            // Native Float32 shader transport precedes half LOD conversion.
-            let z = f64::from(lod as f32).clamp(0., last as f64);
-            let word = crate::output_color::half_bits(z);
-            let q = (decode_bgra_half(word) * 64.).floor() as usize;
-            let a = q / 64;
-            let b = (a + 1).min(last);
-            let fraction = (q % 64) as u32;
-            let weighted = |index: usize, weight: u32, channel: usize| -> Result<u32> {
-                let (w, h, bytes) = &self.native_bgra8[index];
-                let axis = |u: f64, n: usize| {
-                    let x = ((u as f32 * n as f32) as f64 - 0.5).clamp(0., (n - 1) as f64);
-                    let a = x.floor() as usize;
-                    (
-                        a,
-                        (a + 1).min(n - 1),
-                        ((x - a as f64) * 256. + 0.5).floor() as u32,
-                    )
-                };
-                let (x, x1, p) = axis(uv[0], *w);
-                let (y, y1, q) = axis(uv[1], *h);
-                let weights = crate::half_sampler::mip_weights(p, q, weight)?;
-                let at = |x, y| u32::from(bytes[(y * w + x) * 4 + channel]);
-                Ok(at(x, y) * weights[0]
-                    + at(x1, y) * weights[1]
-                    + at(x, y1) * weights[2]
-                    + at(x1, y1) * weights[3])
-            };
-            let mut out = [0.; 4];
-            for (i, channel) in [2, 1, 0, 3].into_iter().enumerate() {
-                let code =
-                    (weighted(a, 64 - fraction, channel)? + weighted(b, fraction, channel)? + 2048)
-                        / 4096;
-                out[i] = decode_bgra_half(crate::output_color::half_bits(f64::from(code) / 4080.));
-            }
-            return Ok(out);
+            let codes = bgra8_q4(&self.native_bgra8, uv, lod)?;
+            return Ok([2, 1, 0, 3].map(|c| {
+                decode_bgra_half(crate::output_color::half_bits(f64::from(codes[c]) / 4080.))
+            }));
         }
         if let Some(source) = &self.native_half {
             let mut out = [0.; 4];
@@ -554,4 +577,286 @@ impl MipSource {
     ) -> Result<Color> {
         crate::air_foreground::evaluate(p, u, |uv, lod| self.sample(uv, lod))
     }
+}
+
+/// One independently submitted public BGRA8Unorm blit stage; not the private
+/// Glass diamond or a fused multi-level generation contract.
+pub fn public_blit_bgra8_downsample(
+    bytes: &[u8],
+    width: usize,
+    height: usize,
+) -> Result<(usize, usize, Vec<u8>)> {
+    if width == 0
+        || height == 0
+        || width > 4096
+        || height > 4096
+        || width.max(height) < 2
+        || bytes.len() != width * height * 4
+    {
+        return Err(Error("invalid public BGRA8 mip source"));
+    }
+    let levels = [(width, height, bytes.to_vec())];
+    let (w, h) = ((width / 2).max(1), (height / 2).max(1));
+    let mut out = vec![0; w * h * 4];
+    for y in 0..h {
+        for x in 0..w {
+            let uv = [
+                f64::from((x as f32 + 0.5) / w as f32),
+                f64::from((y as f32 + 0.5) / h as f32),
+            ];
+            let codes = bgra8_q4(&levels, uv, 0.)?;
+            for c in 0..4 {
+                let q = codes[c];
+                let v = (f64::from(q) / 4080.) as f32;
+                out[(y * w + x) * 4 + c] =
+                    (f64::from(v) * 255.).round_ties_even().clamp(0., 255.) as u8;
+            }
+        }
+    }
+    Ok((w, h, out))
+}
+
+fn decode_encoded_srgb(raw: usize, xr: bool) -> i64 {
+    use std::sync::OnceLock;
+    static SRGB: OnceLock<[i64; 256]> = OnceLock::new();
+    static XR: OnceLock<[i64; 1024]> = OnceLock::new();
+    if xr {
+        XR.get_or_init(|| {
+            std::array::from_fn(|i| {
+                (crate::output_color::decode_srgb((i as f64 - 384.) / 510.).expect("finite scalar")
+                    * 8192.
+                    + 0.5)
+                    .floor() as i64
+            })
+        })[raw]
+    } else {
+        SRGB.get_or_init(|| {
+            std::array::from_fn(|i| {
+                (crate::output_color::decode_srgb(i as f64 / 255.).expect("finite scalar") * 4095.
+                    + 0.5)
+                    .floor() as i64
+            })
+        })[raw]
+    }
+}
+
+/// Explicit owned encoded texture sampling, independent of automatic Glass
+/// source format selection, premultiplication or color management.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EncodedFormat {
+    Bgra8Unorm,
+    Bgra8UnormSrgb,
+    Bgra10Xr,
+    Bgra10XrSrgb,
+}
+#[derive(Clone, Debug)]
+pub struct EncodedMipTexture {
+    format: EncodedFormat,
+    levels: Vec<(usize, usize, Vec<u8>)>,
+}
+impl EncodedMipTexture {
+    pub fn new(format: EncodedFormat, levels: Vec<(usize, usize, Vec<u8>)>) -> Result<Self> {
+        let xr = matches!(
+            format,
+            EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb
+        );
+        if levels.is_empty() || levels.len() > 12 {
+            return Err(Error("invalid encoded mip count"));
+        }
+        let mut total = 0usize;
+        for (i, (w, h, bytes)) in levels.iter().enumerate() {
+            if *w == 0
+                || *h == 0
+                || *w > 4096
+                || *h > 4096
+                || bytes.len() != w * h * if xr { 8 } else { 4 }
+                || (i > 0
+                    && (*w != (levels[i - 1].0 / 2).max(1) || *h != (levels[i - 1].1 / 2).max(1)))
+            {
+                return Err(Error("invalid encoded mip dimensions or bytes"));
+            }
+            total += w * h;
+            if total > 16_777_216 || (xr && bytes.iter().step_by(2).any(|b| b & 63 != 0)) {
+                return Err(Error("invalid encoded mip budget or XR words"));
+            }
+        }
+        Ok(Self { format, levels })
+    }
+    fn values(&self, uv: Vec2, lod: f64) -> Result<[f64; 4]> {
+        if !finite(&uv) || !lod.is_finite() {
+            return Err(Error("finite encoded sample coordinates required"));
+        }
+        let last = self.levels.len() - 1;
+        let l = f64::from(lod as f32).clamp(0., last as f64);
+        let q = (decode_bgra_half(crate::output_color::half_bits(l)) * 64.).floor() as usize;
+        let a = q / 64;
+        let b = (a + 1).min(last);
+        let r = (q % 64) as u32;
+        let xr = matches!(
+            self.format,
+            EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb
+        );
+        let weighted = |i: usize, r: u32, c: usize| -> Result<i64> {
+            if r == 0 {
+                return Ok(0);
+            }
+            let (w, h, bytes) = &self.levels[i];
+            let axis = |u: f64, n: usize| {
+                let x = (f64::from(u as f32 * n as f32) - 0.5).clamp(0., (n - 1) as f64);
+                let a = x.floor() as usize;
+                (
+                    a,
+                    (a + 1).min(n - 1),
+                    ((x - a as f64) * 256. + 0.5).floor() as u32,
+                )
+            };
+            let (x, x1, p) = axis(uv[0], *w);
+            let (y, y1, q) = axis(uv[1], *h);
+            let ws = crate::half_sampler::mip_weights(p, q, r)?;
+            let shift = if c == 3 {
+                0
+            } else {
+                match self.format {
+                    EncodedFormat::Bgra8Unorm => 0,
+                    EncodedFormat::Bgra8UnormSrgb => 4,
+                    EncodedFormat::Bgra10Xr => 3,
+                    EncodedFormat::Bgra10XrSrgb => 7,
+                }
+            };
+            let mut sum = 0i64;
+            for ((x, y), weight) in [(x, y), (x1, y), (x, y1), (x1, y1)].into_iter().zip(ws) {
+                let at = (y * w + x) * 4 + c;
+                let raw = if xr {
+                    i64::from(u16::from_le_bytes([bytes[at * 2], bytes[at * 2 + 1]]) >> 6)
+                } else {
+                    i64::from(bytes[at])
+                };
+                let v = if c == 3 {
+                    if xr {
+                        raw.clamp(384, 894)
+                    } else {
+                        raw
+                    }
+                } else {
+                    match self.format {
+                        EncodedFormat::Bgra8Unorm | EncodedFormat::Bgra10Xr => raw,
+                        EncodedFormat::Bgra8UnormSrgb => decode_encoded_srgb(raw as usize, false),
+                        EncodedFormat::Bgra10XrSrgb => decode_encoded_srgb(raw as usize, true),
+                    }
+                };
+                sum += (v * i64::from(weight)) >> shift;
+            }
+            Ok(sum)
+        };
+        let mut out = [0.; 4];
+        for (j, c) in [2, 1, 0, 3].into_iter().enumerate() {
+            let sum = weighted(a, 64 - r, c)? + weighted(b, r, c)?;
+            out[j] = if xr && c == 3 {
+                (((sum + 4096) >> 13) - 3072) as f64 / 4080.
+            } else {
+                match self.format {
+                    EncodedFormat::Bgra8Unorm => ((sum + 2048) >> 12) as f64 / 4080.,
+                    EncodedFormat::Bgra8UnormSrgb => {
+                        ((sum + 2048) >> 12) as f64 / if c == 3 { 4080. } else { 4095. }
+                    }
+                    EncodedFormat::Bgra10Xr => (((sum + 256) >> 9) - 6144) as f64 / 8160.,
+                    EncodedFormat::Bgra10XrSrgb => ((sum + 256) >> 9) as f64 / 8192.,
+                }
+            };
+        }
+        Ok(out)
+    }
+    pub fn sample_float32(&self, uv: Vec2, lod: f64) -> Result<[f32; 4]> {
+        Ok(self.values(uv, lod)?.map(|x| x as f32))
+    }
+    pub fn sample_half(&self, uv: Vec2, lod: f64) -> Result<[f64; 4]> {
+        let v = self.values(uv, lod)?;
+        Ok(std::array::from_fn(|i| {
+            let x = v[i];
+            if self.format == EncodedFormat::Bgra10XrSrgb && i < 3 {
+                let a = x.abs();
+                let step = if a == 0. {
+                    2f64.powi(-24)
+                } else {
+                    2f64.powi(((a.log2().floor() as i32) - 10).max(-24))
+                };
+                x.signum() * (a / step + 0.5).floor() * step
+            } else {
+                let w = crate::output_color::half_bits(x);
+                if w & 0x8000 != 0 {
+                    -decode_bgra_half(w)
+                } else {
+                    decode_bgra_half(w)
+                }
+            }
+        }))
+    }
+}
+
+/// Independently submitted public BGRA8 sRGB stage using decoded source
+/// sampling followed by the retained fixed-target sRGB store conversion.
+pub fn public_blit_bgra8_srgb_downsample(
+    bytes: &[u8],
+    width: usize,
+    height: usize,
+) -> Result<(usize, usize, Vec<u8>)> {
+    if width.max(height) < 2 {
+        return Err(Error("invalid public sRGB mip source"));
+    }
+    let t = EncodedMipTexture::new(
+        EncodedFormat::Bgra8UnormSrgb,
+        vec![(width, height, bytes.to_vec())],
+    )?;
+    let w = (width / 2).max(1);
+    let h = (height / 2).max(1);
+    let mut out = Vec::with_capacity(w * h * 4);
+    for y in 0..h {
+        for x in 0..w {
+            let uv = [
+                f64::from(((x as f64 + 0.5) / w as f64) as f32),
+                f64::from(((y as f64 + 0.5) / h as f64) as f32),
+            ];
+            let rgba = t.sample_float32(uv, 0.)?.map(f64::from);
+            out.extend_from_slice(&crate::output_color::encode_fixed_output(
+                rgba,
+                crate::output_color::Format::Bgra8UnormSrgb,
+            )?);
+        }
+    }
+    Ok((w, h, out))
+}
+
+/// Independently submitted public XR level. The source sampler returns half
+/// before the fixed-target store; XR sRGB uses its native midpoint-away rule.
+pub fn public_blit_xr_downsample(
+    bytes: &[u8],
+    width: usize,
+    height: usize,
+    format: EncodedFormat,
+) -> Result<(usize, usize, Vec<u8>)> {
+    let target = match format {
+        EncodedFormat::Bgra10Xr => crate::output_color::Format::Bgra10Xr,
+        EncodedFormat::Bgra10XrSrgb => crate::output_color::Format::Bgra10XrSrgb,
+        _ => return Err(Error("invalid public XR mip format")),
+    };
+    if width.max(height) < 2 {
+        return Err(Error("invalid public XR mip source"));
+    }
+    let t = EncodedMipTexture::new(format, vec![(width, height, bytes.to_vec())])?;
+    let w = (width / 2).max(1);
+    let h = (height / 2).max(1);
+    let mut out = Vec::with_capacity(w * h * 8);
+    for y in 0..h {
+        for x in 0..w {
+            let uv = [
+                f64::from(((x as f64 + 0.5) / w as f64) as f32),
+                f64::from(((y as f64 + 0.5) / h as f64) as f32),
+            ];
+            out.extend_from_slice(&crate::output_color::encode_fixed_output(
+                t.sample_half(uv, 0.)?,
+                target,
+            )?);
+        }
+    }
+    Ok((w, h, out))
 }

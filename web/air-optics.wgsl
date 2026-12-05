@@ -118,7 +118,7 @@ fn nativeHalfMip(uv:vec2<f32>,z:f32)->vec4<f32>{
   let ta=halfTaps(uv,a,c);let tb=halfTaps(uv,b,c);
   let w=halfBlend(HalfQuery(ta.words,tb.words,vec4<u32>(ta.weights,tb.weights),vec4<u32>(r,0u,0u,0u)));
   if(w>65535u){return vec4<f32>(0.0,0.0,0.0,-1.0);}
-  out[c]=unpack2x16float(w).x;
+  out[c]=unpack2x16float(select(w,0u,(w&32767u)==0u)).x;
  }
  return out;
 }
@@ -261,4 +261,13 @@ fn bgra8Witness(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&queries)){
   let p=queries[gid.x].point;results[gid.x]=Result(sampleAir(p.xy,p.z,2.0),vec4<f32>(0.0),vec4<f32>(0.0));
  }
+}
+
+// Explicit owned source-return witness, independent of optical uniforms.
+@compute @workgroup_size(64)
+fn halfSourceWitness(@builtin(global_invocation_id) gid:vec3<u32>){
+ let i=gid.x;if(i>=arrayLength(&queries)){return;}
+ let q=queries[i];
+ let c=nativeHalfMip(q.point.xy,q.point.z);
+ results[i]=Result(c,vec4<f32>(0.0),vec4<f32>(0.0));
 }

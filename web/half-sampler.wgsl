@@ -64,3 +64,13 @@ fn blend(q:Query)->u32{
 fn main(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&rows)){words[gid.x]=blend(rows[gid.x]);}
 }
+
+// The independently submitted public blit stores zero as positive zero.
+// The optical sampler main entry keeps its original signed-half behavior.
+@compute @workgroup_size(64)
+fn publicBlitHalf(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x<arrayLength(&rows)){
+  let b=blend(rows[gid.x]);
+  words[gid.x]=select(b,0u,(b&32767u)==0u);
+ }
+}

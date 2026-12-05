@@ -1,7 +1,7 @@
 // A fixed, explicit mip lattice. Continuous normalized sampling is independent
 // of display pixels. No implicit GPU-generated mipmaps or optical field cache.
 import {NativeHalfTexture,NativeHalfMipTexture,copyHalfTransport} from "./half-sampler.mjs";
-import {sampleBGRA8Mip} from "./bgra8-sampler.mjs";
+import {sampleBGRA8Mip,sampleBGRA8MipFloat32} from "./bgra8-sampler.mjs";
 const MAX_TEXELS=16_777_216;
 export const gpuTransport=Symbol("internal AIR GPU transport");
 const halfInput=Symbol("validated native half input");
@@ -68,6 +68,12 @@ export class AirMipSource{
    return [0,1,2,3].map(c=>mix(mix(at(ix,iy,c),at(jx,iy,c),u),mix(at(ix,jy,c),at(jx,jy,c),u),v));
   };
   const x=sampleLevel(a);if(a===b||t===0)return x;const y=sampleLevel(b);return x.map((v,i)=>mix(v,y[i],t));
+ }
+ // Explicit public Float32 encoded BGRA8 return. The AIR sample method
+ // still uses native half-return compatibility arithmetic.
+ sampleBGRA8Float32(uv,lod){
+  if(this.sampling!=="native-bgra8"||!finite(uv,2)||!Number.isFinite(lod))throw RangeError("Invalid resolved BGRA8 Float32 sample");
+  return [2,1,0,3].map(c=>sampleBGRA8MipFloat32(this.#levels,uv[0],uv[1],lod,c));
  }
  // The public transport retains both defensive arrays. GPU upload needs only
  // the actual shader operand, so native routes need not materialize unused f32 texels.

@@ -1777,6 +1777,10 @@ pub mod sampling {
     }
     pub mod mipmaps {
         pub use crate::air_optics::MipSource;
+        pub use crate::air_optics::{
+            public_blit_bgra8_downsample, public_blit_bgra8_srgb_downsample,
+            public_blit_xr_downsample, EncodedFormat, EncodedMipTexture,
+        };
         pub use crate::half_sampler::public_blit_half_downsample;
         pub use crate::public::native_mip_capture_bounds;
         pub use crate::public::native_mip_selection;

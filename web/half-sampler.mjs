@@ -56,6 +56,7 @@ export function nativeHalfAxis(u,n){
  if(!Number.isFinite(z))throw RangeError("Half coordinate transport overflow");
  const i=Math.floor(z);return [i,Math.min(i+1,n-1),Math.round((z-i)*256)];
 }
+const textureWord=w=>(w&0x7fff)===0?0:w;
 export const copyHalfTransport=Symbol("internal half texture transport");
 export class NativeHalfTexture{
  #words;
@@ -78,7 +79,7 @@ export class NativeHalfTexture{
   const [a,b,x]=nativeHalfAxis(u,this.width),[d,e,y]=nativeHalfAxis(v,this.height),w=this.width,t=this.#words;
   return {words:[t[(d*w+a)*4+c],t[(d*w+b)*4+c],t[(e*w+a)*4+c],t[(e*w+b)*4+c]],kx:x,ky:y};
  }
- sampleBits(u,v,c){const t=this.taps(u,v,c);return blend(t.words,t.kx,t.ky);}
+ sampleBits(u,v,c){const t=this.taps(u,v,c);return textureWord(blend(t.words,t.kx,t.ky));}
  sample(u,v,c){return decodeBinary16(this.sampleBits(u,v,c));}
 }
 
@@ -91,40 +92,29 @@ export class NativeHalfMipTexture{
  sampleBits(u,v,lod,c){
   if(!Number.isFinite(lod))throw RangeError("Finite mip LOD required");
   const q=Math.floor(Math.max(0,Math.min(this.count-1,decodeBinary16(binary16Bits(Math.fround(lod)))))*64),a=Math.floor(q/64),r=q%64;
-  const t=this.#levels[a].taps(u,v,c);if(!r)return blend(t.words,t.kx,t.ky);
+  const t=this.#levels[a].taps(u,v,c);if(!r)return textureWord(blend(t.words,t.kx,t.ky));
   const b=this.#levels[Math.min(a+1,this.count-1)].taps(u,v,c);
-  return nativeHalfTrilinearBits(t.words,b.words,t.kx,t.ky,b.kx,b.ky,r);
+  return textureWord(nativeHalfTrilinearBits(t.words,b.words,t.kx,t.ky,b.kx,b.ky,r));
  }
  sample(u,v,lod,c){return decodeBinary16(this.sampleBits(u,v,lod,c));}
 }
 
-// Public MTLBlit generateMipmaps finite witness, distinct from the private
-// variable-blur diamond. Center-aligned Q8 spatial weights; no output DPI.
+// One explicitly submitted public Metal blit stage, not a fused multi-mip
+// dispatch. The sampled half value is stored with canonical positive zero.
 export function nativePublicBlitHalfDownsample(words,width,height){
  if(![width,height].every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||Math.max(width,height)<2||words?.length!==width*height*4||!Array.from(words).every(validWord))throw RangeError("Invalid public half mip source");
  const w=Math.max(1,Math.floor(width/2)),h=Math.max(1,Math.floor(height/2)),out=new Uint16Array(w*h*4);
- const axis=(i,n,d)=>{
-  const den=2*d,num=Math.max(0,Math.min((n-1)*den,(2*i+1)*n-d)),lo=Math.floor(num/den),v=(num%den)*256,q=Math.floor(v/den),r=v%den;
-  return [lo,Math.min(lo+1,n-1),q+Number(2*r>den||2*r===den&&q%2===1)];
- };
- // All finite binary16 values are signed integer multiples of 2^-24.
- // Q16 products accumulate exactly in a signed dyadic sum of unit 2^-40.
- const integer=b=>{const e=(b>>>10)&31,m=BigInt((b&1023)+(e?1024:0));return (b&32768?-m:m)<<BigInt(e?e-1:0);};
- const round=n=>{
-  if(n===0n)return 0;
-  const sign=n<0n?32768:0,m=n<0n?-n:n;
-  let e=m.toString(2).length-1-40,shift=BigInt(Math.max(16,e+30));
-  let s=Number((m+(1n<<(shift-1n)))>>shift);
-  if(!s)return 0;
-  if(e< -14)return sign|s;
-  if(s===2048){e++;s=1024;}
-  return sign|((e+15)<<10)|(s-1024);
- };
+ const f=Math.fround;
+ // Resolve each axis once; preserve native Float32 center transport.
+ const xs=Array.from({length:w},(_,i)=>nativeHalfAxis(f((i+.5)/w),width));
+ const ys=Array.from({length:h},(_,i)=>nativeHalfAxis(f((i+.5)/h),height));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const [a,b,k]=axis(x,width,w),[d,e,l]=axis(y,height,h);
-  const weights=[(256-k)*(256-l),k*(256-l),(256-k)*l,k*l].map(BigInt);
+  const [a,b,k]=xs[x],[d,e,l]=ys[y];
   const indices=[d*width+a,d*width+b,e*width+a,e*width+b];
-  for(let c=0;c<4;c++)out[(y*w+x)*4+c]=round(indices.reduce((sum,j,i)=>sum+integer(words[j*4+c])*weights[i],0n));
+  for(let c=0;c<4;c++){
+   const v=blend(indices.map(j=>words[j*4+c]),k,l);
+   out[(y*w+x)*4+c]=(v&0x7fff)===0?0:v;
+  }
  }
  return {width:w,height:h,words:out};
 }

@@ -2129,10 +2129,16 @@
       "evidence": [
         "docs/BGRA8_SOURCE.md",
         "docs/HALF_SAMPLER.md",
+        "docs/NATIVE_SOURCE_V1.md",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "scripts/bgra8-native-parity.mjs",
         "scripts/half-sampler-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/air_optics.rs",
         "web/air-mip-source.mjs",
         "web/bgra8-sampler.mjs",
         "web/bgra8-sampler.wgsl",
@@ -2141,7 +2147,7 @@
         "web/native-mip-scenes.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Finite BGRA8 trilinear controls; full native LOD and format selection."
+      "residual": "Finite BGRA8 trilinear controls; full native LOD and format selection. Pass 12: Explicit f32 normalized clamp-edge coordinates, Q8/Q6, actual owned mip operands and separate Float32/half returns across four encoded formats. 205096 repeated lanes per precision including half controls. No implicit private LOD or format selector."
     },
     {
       "id": "source-capture",
@@ -2185,7 +2191,12 @@
       "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE_SOURCE_V1.md",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -2202,7 +2213,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Logical reconstruction and final footprint are portable mathematical counterparts, not native texture pipeline."
+      "residual": "Logical reconstruction and final footprint are portable mathematical counterparts, not native texture pipeline. Pass 12: Explicit immutable source grid and normalized coordinate/LOD separate from output viewport and logical geometry. Actual Glass affine crop mapping and general native continuity not established."
     },
     {
       "id": "source-half",
@@ -2211,6 +2222,11 @@
       "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
       "evidence": [
         "docs/HALF_SAMPLER.md",
+        "docs/NATIVE_SOURCE_V1.md",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "scripts/bgra8-native-parity.mjs",
         "scripts/half-sampler-parity.mjs"
       ],
@@ -2225,7 +2241,7 @@
         "web/native-mip-scenes.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics."
+      "residual": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof."
     },
     {
       "id": "source-linear",
@@ -2235,17 +2251,23 @@
       "evidence": [
         "docs/BGRA8_SOURCE.md",
         "docs/HALF_SAMPLER.md",
+        "docs/NATIVE_SOURCE_V1.md",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "evidence/qualification/owned-observation/sampler.json.gz",
         "native/observation/observe.py",
         "scripts/bgra8-native-parity.mjs",
         "scripts/half-sampler-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/air_optics.rs",
         "web/bgra8-sampler.mjs",
         "web/bgra8-sampler.wgsl",
         "web/bgra8-trilinear.wgsl"
       ],
-      "residual": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls."
+      "residual": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection."
     },
     {
       "id": "source-mip-dimensions",
@@ -2254,18 +2276,26 @@
       "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_SOURCE_V1.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/air_optics.rs",
         "web/air-mip-source.mjs",
+        "web/bgra8-sampler.mjs",
+        "web/bgra8-trilinear.wgsl",
         "web/native-diamond.mjs",
         "web/native-mip-scenes.mjs",
         "web/public-scalars.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Finite mip dimension and helper alignment rules; unrestricted native allocation/producer."
+      "residual": "Finite mip dimension and helper alignment rules; unrestricted native allocation/producer. Pass 12: 1368 original observed mip dimensions plus independent XR dimensions exactly match floor-halving and minimum one. No internal allocation or size selector."
     },
     {
       "id": "source-mip-generation",
@@ -2274,12 +2304,20 @@
       "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
       "evidence": [
         "docs/HALF_SAMPLER.md",
+        "docs/NATIVE_SOURCE_V1.md",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "scripts/bgra8-native-parity.mjs",
         "scripts/half-sampler-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/air_optics.rs",
         "rust/half_sampler.rs",
         "web/air-mip-source.mjs",
+        "web/bgra8-sampler.mjs",
+        "web/bgra8-trilinear.wgsl",
         "web/binary16.mjs",
         "web/half-sampler-gpu.mjs",
         "web/half-sampler.mjs",
@@ -2288,7 +2326,7 @@
         "web/native-mip-scenes.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Retained half and odd mip witnesses; general mip production and format dispatch."
+      "residual": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified."
     },
     {
       "id": "source-scale",
@@ -2299,12 +2337,17 @@
         "docs/BLUR_HELPER.md",
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
         "docs/NATIVE_CAPTURE_GRID.md",
+        "docs/NATIVE_SOURCE_V1.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-capture-descriptor/receipt.json",
         "evidence/qualification/native-capture-grid/gpu-receipt.json",
         "evidence/qualification/native-capture-grid/receipt.json",
         "evidence/qualification/native-capture-grid/scene-receipt.json",
         "evidence/qualification/native-capture-grid/surface-receipt.json",
+        "evidence/qualification/native-source-v1/arithmetic-receipt.json",
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-source-v1/gpu-receipt.json",
+        "evidence/qualification/native-source-v1/receipt.json",
         "native/observation/verify_capture_descriptor.py",
         "native/observation/verify_capture_grid.py",
         "native/observation/verify_capture_grid_scenes.py",
@@ -2318,7 +2361,7 @@
         "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved."
+      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector."
     },
     {
       "id": "time-animation-merge-dispatch",

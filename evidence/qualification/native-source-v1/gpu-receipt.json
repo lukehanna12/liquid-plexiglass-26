@@ -1,0 +1,18 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "physical nonfallback Apple WebGPU, explicit owned Metal resource operands, overlapping return paths",
+  "comparisons": 874552,
+  "reportSHA256": "c473e566f3d706c9fca2e2a570975c6d4c637fdb4fa51fd40ba35013ce966798",
+  "sourceSHA256": {
+    "scripts/native-source-v1-gpu-check.mjs": "4afc79d0cfe45e663d4083355369915ad4763cfe162d1b8d3b8fe7eff5d38ca9",
+    "rust/air_optics.rs": "79519e0503a0a5b89b3d03bac5cba6773a2b2c765d86d6c5f1fff824531a4665",
+    "rust/half_sampler.rs": "f5f8893123d72ae9d5698a225301cdca6083ddfb72d8d9319a2637884a2d0592",
+    "web/half-sampler.mjs": "242a13d20ac382127d66977682f5aeb80a7467773e7345ed2720d967a59d6df2",
+    "web/half-sampler.wgsl": "d41a0bb5a2a5f428f4a454457385b90e9d189f28e7e09dd0450635b85b6c21e2",
+    "web/air-optics.wgsl": "f5c36c8d3fe15c85f54ac561e43079fe0886e546100e31164fc5132aec80c4b6",
+    "web/bgra8-sampler.mjs": "b35f1155ec498f4c2a80eda30fccce1b67e3693020ef889cbaf6ba5825670638",
+    "web/bgra8-trilinear.wgsl": "ed44e4400b98114eead95db10b5dd6a9870d58e6a17f4edd53f268d54c9cf5ff",
+    "web/air-mip-source.mjs": "103499c469bb7f236e5ad8d1c80323e68821fe3d8222383cc3c420a083003e59",
+    "web/output-color.mjs": "0598507a24b9c9d465e8018806e4546159ac5098e48d670aba182cfad8e61167"
+  }
+}

@@ -10,3 +10,6 @@ export type {MipLevel} from "./index.mjs";
 export type {MipSelection} from "./index.mjs";
 export type {FixedMipOptions} from "./index.mjs";
 export type {FixedMipEntry} from "./index.mjs";
+
+export {nativePublicBlitBGRA8Downsample,nativePublicBlitBGRA8SRGBDownsample,nativePublicBlitXRDownsample,NativeEncodedMipTexture} from "./index.mjs";
+export type {NativeEncodedFormat} from "./index.mjs";
