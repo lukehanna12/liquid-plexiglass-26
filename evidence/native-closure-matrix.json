@@ -197,7 +197,7 @@
         "env-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection.",
+      "remainingOrProofScope": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection. Pass 04B supersedes the retained finite collapse and seven triangle residuals: 4914/4914 original element topologies, 160495/189680 common exact words; 1885 predicted finite collapses exact, including original confirmation 1155. Remaining coordinate discrepancies, axis-swapped optimized paths and unqualified private selection remain open.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-mounted-scale/receipt.json",
@@ -206,12 +206,15 @@
         "native/verify-native-mounted-shape.py",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection. Pass 04B supersedes the retained finite collapse and seven triangle residuals: 4914/4914 original element topologies, 160495/189680 common exact words; 1885 predicted finite collapses exact, including original confirmation 1155. Remaining coordinate discrepancies, axis-swapped optimized paths and unqualified private selection remain open."
     },
     {
       "id": "geometry-container-group",
@@ -282,18 +285,21 @@
       "prerequisites": [
         "geometry-public"
       ],
-      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode.",
+      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "evidence": [
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "sdf.corner-mode-selection",
@@ -353,18 +359,21 @@
         "geometry-public",
         "source-capture"
       ],
-      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open.",
+      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open. Pass 04B public vertex conversion resolves all seven prior triangle extent residuals: all 40 retained transformed triangle rects exact, with 512 fresh public vertex/bounds controls. Private source obligation stays open.",
       "evidence": [
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open. Pass 04B public vertex conversion resolves all seven prior triangle extent residuals: all 40 retained transformed triangle rects exact, with 512 fresh public vertex/bounds controls. Private source obligation stays open."
     },
     {
       "id": "sdf.descriptor-bound-selection",
@@ -397,18 +406,21 @@
         "geometry-public",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified.",
+      "remainingOrProofScope": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "evidence": [
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/4",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "sdf.transform",
@@ -593,17 +605,20 @@
         "sdf.resolved-prefix-handoff",
         "numeric-gpu"
       ],
-      "remainingOrProofScope": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force.",
+      "remainingOrProofScope": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "evidence": [
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "geometry-container-union",
@@ -926,17 +941,20 @@
         "geometry-public",
         "numeric-transport"
       ],
-      "remainingOrProofScope": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open.",
+      "remainingOrProofScope": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open. Explicit finite original-degree command storage and ordered affine FMA match 24136 coordinate words in 1724 new public contexts. No additional winding, Boolean topology, boundary, stroke or raster claim.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open. Explicit finite original-degree command storage and ordered affine FMA match 24136 coordinate words in 1724 new public contexts. No additional winding, Boolean topology, boundary, stroke or raster claim."
     },
     {
       "id": "numeric-derivatives",
@@ -971,17 +989,20 @@
         "geometry-sdf-field",
         "numeric-derivatives"
       ],
-      "remainingOrProofScope": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved.",
+      "remainingOrProofScope": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "comp-source-over",
@@ -2442,17 +2463,20 @@
         "geometry-sdf-field",
         "sdf.draw-topology"
       ],
-      "remainingOrProofScope": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open.",
+      "remainingOrProofScope": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "evidence": [
         "docs/native-sdf-frame-closure.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "optics-shadow",

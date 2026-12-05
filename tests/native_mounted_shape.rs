@@ -139,7 +139,6 @@ use liquid_plexiglass_26::geometry::field::native_mounted_transformed_shape_boun
 #[test]
 fn transformed_bounds() {
     let mut n = 0;
-    let mut residual = 0;
     for l in include_str!("../evidence/qualification/native-mounted-shape/projection.tsv").lines() {
         let a: Vec<_> = l.split_whitespace().collect();
         let shape = match a[0] {
@@ -156,18 +155,7 @@ fn transformed_bounds() {
         let e = v::<4>(a[4]);
         match shape {
             Shape::Uneven => assert_eq!(words(z), a[4], "{l}"),
-            Shape::Triangle => {
-                assert_eq!(z[..2], e[..2]);
-                for i in 2..4 {
-                    assert!(
-                        (z[i] as f32).to_bits().abs_diff((e[i] as f32).to_bits()) <= 1,
-                        "{l}"
-                    );
-                }
-                if words(z) != a[4] {
-                    residual += 1;
-                }
-            }
+            Shape::Triangle => assert_eq!(words(z), a[4], "{l}"),
             _ => {
                 for i in 0..4 {
                     assert!((z[i] - e[i]).abs() <= 1e-10, "{l}");
@@ -176,7 +164,7 @@ fn transformed_bounds() {
         }
         n += 1;
     }
-    assert_eq!((n, residual), (256, 7));
+    assert_eq!(n, 256);
     assert!(project(Shape::Circle, [10., 10.], [0.; 6], 1.).is_err());
     assert!(project(Shape::Triangle, [10., 10.], [1., 0., 0., 1., 0., 0.], 0.).is_err());
 }

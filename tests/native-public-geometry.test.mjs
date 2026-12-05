@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nativePublicPath,nativePublicOutline,contourField,prepareVectorPath} from "../web/index.mjs";
+import {nativePublicPath,nativePublicOutline,nativePublicPathElements,contourField,prepareVectorPath} from "../web/index.mjs";
 const decode=w=>Buffer.from(w,"hex").readDoubleBE();
 const numbers=s=>s.split(",").map(decode);
 test("all public path model controls replay independently",()=>{
  let count=0;
- for(const line of readFileSync(new URL("../evidence/qualification/native-public-geometry/replay.tsv",import.meta.url),"utf8").trimEnd().split("\n")){
+ for(const line of readFileSync(new URL("../evidence/qualification/native-public-geometry-refinement/shape-replay.tsv",import.meta.url),"utf8").trimEnd().split("\n")){
   const [batch,id,shape,r,v,t,expected]=line.split("\t");
   const rect=numbers(r),radii=numbers(v),transform=numbers(t),out=nativePublicPath(shape,rect,radii,transform);
   const elements=expected.split(";");assert.equal(out.length,elements.length,batch+":"+id);
@@ -16,7 +16,7 @@ test("all public path model controls replay independently",()=>{
    const a=out[i].points.flat(),b=words?numbers(words):[];assert.equal(a.length,b.length);
    for(let j=0;j<a.length;j++)assert.ok(Math.abs(a[j]-b[j])<=scale*4e-15,batch+":"+id+":"+i+":"+j);
   }count++;
- }assert.equal(count,4914);
+ }assert.equal(count,14130);
 });
 test("outline geometry, affine reflection, scale and degeneracy",()=>{
  for(const shape of ["rectangle","circle","capsule","capsule-circular","continuous","circular","uneven-continuous","uneven-circular"]){
@@ -63,4 +63,38 @@ test("owned CoreGraphics winding and even-odd decisions",()=>{
    });
   }
  }assert.equal(count,3456);
+});
+
+test("finite public command materialization: exact original-degree controls and affine",()=>{
+ let count=0,words=0;
+ for(const line of readFileSync(new URL("../evidence/qualification/native-public-geometry-refinement/point-replay.tsv",import.meta.url),"utf8").trimEnd().split("\n")){
+  const [batch,id,t,p,expected]=line.split("\t"),v=numbers(p),pts=Array.from({length:7},(_,i)=>v.slice(i*2,i*2+2));
+  const cmds=[{kind:0,points:pts.slice(0,1)},{kind:1,points:pts.slice(1,2)},{kind:2,points:pts.slice(2,4)},{kind:3,points:pts.slice(4,7)},{kind:4,points:[]}];
+  const got=nativePublicPathElements(cmds,numbers(t));
+  for(const [i,e] of expected.split(";").entries()){
+   const [kind,lanes]=e.split(":");assert.equal(got[i].kind,+kind);
+   const w=got[i].points.flat().map(v=>{const b=Buffer.alloc(8);b.writeDoubleBE(v);return b.toString("hex");});
+   assert.equal(w.join(","),lanes,batch+":"+id+":"+i);words+=w.length;
+  }count++;
+ }
+ assert.equal(count,1724);assert.equal(words,24136);
+ assert.throws(()=>nativePublicPathElements([{kind:0,points:[[0,0]]},{kind:2,points:[[1,1]]},{kind:4,points:[]}]));
+ assert.throws(()=>nativePublicPathElements([{kind:0,points:[[0,0]]},{kind:1,points:[[1,1]]},{kind:0,points:[[2,2]]}]));
+ assert.throws(()=>nativePublicPathElements([{kind:0,points:[Array(2)]},{kind:1,points:[[1,1]]},{kind:4,points:[]}]));
+});
+test("native finite collapse is not continuous geometry",()=>{
+ const r=[-4.423348213286244e-6,5.435677055432733e-6,1.038342213722716e-10,1.0632624268520612e-7],t=[.05948486038096101,.6165584708365384,.8284687431429649,-1.575088466027899,-6.777662985274024e-6,4.473971107979249e-6];
+ const v=nativePublicPath("capsule-circular",r,[0,0,0,0],t);
+ assert.deepEqual(v.map(e=>e.kind),[0,1,1,1,1,4]);assert.ok(v.flatMap(e=>e.points).every(p=>p[0]===Math.fround(t[4])&&p[1]===Math.fround(t[5])));
+ const outline=nativePublicOutline("capsule-circular",r,[0,0,0,0],t);assert.ok(outline[0].length>=4);
+ const direct=nativePublicPath("rectangle",[0,0,1e-8,2e-8]);assert.notDeepEqual(direct[0].points,direct[2].points);
+});
+test("public triangle command precision: fresh controls and extent",()=>{
+ let count=0;
+ for(const line of readFileSync(new URL("../evidence/qualification/native-public-geometry-refinement/triangle-replay.tsv",import.meta.url),"utf8").trimEnd().split("\n")){
+  const [id,rs,b]=line.split("\t"),[x,y,w,h]=numbers(rs);
+  const q=nativePublicPathElements([{kind:0,points:[[x+w/2,y]]},{kind:1,points:[[x+w,y+h]]},{kind:1,points:[[x,y+h]]},{kind:4,points:[]}]).flatMap(e=>e.points);
+  const lo=[Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1]))],hi=[Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))];
+  assert.deepEqual([...lo,hi[0]-lo[0],hi[1]-lo[1]],numbers(b),id);count++;
+ }assert.equal(count,512);
 });

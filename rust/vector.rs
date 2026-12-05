@@ -476,11 +476,161 @@ pub struct PublicPathElement {
     pub kind: u8,
     pub points: Vec<Vec2>,
 }
+fn compact_path_words<const N: usize>(v: [f64; N]) -> [f64; N] {
+    if v.iter().all(|x| x.abs() <= 32767.) {
+        v.map(|x| f64::from(x as f32))
+    } else {
+        v
+    }
+}
+fn path_affine_point([a, b, c, d, tx, ty]: [f64; 6], [x, y]: Vec2) -> Result<Vec2> {
+    let p = [
+        c.mul_add(y, a.mul_add(x, tx)),
+        d.mul_add(y, b.mul_add(x, ty)),
+    ];
+    if finite(&p) {
+        Ok(p)
+    } else {
+        Err(Error("public Path affine exhausted"))
+    }
+}
+/// Finite public Path command storage; original-degree controls only.
+/// Explicit nonempty closed subpaths, with a 1024-command budget.
+pub fn native_public_path_elements(
+    elements: &[PublicPathElement],
+    transform: [f64; 6],
+) -> Result<Vec<PublicPathElement>> {
+    if elements.len() < 3 || elements.len() > 1024 || !finite(&transform) {
+        return Err(Error("invalid public Path commands"));
+    }
+    let matrix = compact_path_words(transform);
+    let mut open = false;
+    let mut drawn = false;
+    let mut out = Vec::with_capacity(elements.len());
+    for el in elements {
+        let count = match el.kind {
+            0 | 1 => 1,
+            2 => 2,
+            3 => 3,
+            4 => 0,
+            _ => return Err(Error("invalid public Path element")),
+        };
+        if el.points.len() != count || el.points.iter().any(|p| !finite(p)) {
+            return Err(Error("invalid public Path element"));
+        }
+        match el.kind {
+            0 => {
+                if open {
+                    return Err(Error("unclosed public Path subpath"));
+                }
+                open = true;
+                drawn = false;
+            }
+            _ if !open => return Err(Error("missing public Path move")),
+            4 => {
+                if !drawn {
+                    return Err(Error("empty public Path subpath"));
+                }
+                open = false;
+            }
+            _ => drawn = true,
+        }
+        let compact = el.points.iter().flatten().all(|x| x.abs() <= 32767.);
+        let points = el
+            .points
+            .iter()
+            .map(|p| {
+                path_affine_point(
+                    matrix,
+                    if compact {
+                        p.map(|x| f64::from(x as f32))
+                    } else {
+                        *p
+                    },
+                )
+            })
+            .collect::<Result<Vec<_>>>()?;
+        out.push(PublicPathElement {
+            kind: el.kind,
+            points,
+        });
+    }
+    if open {
+        return Err(Error("unclosed public Path subpath"));
+    }
+    Ok(out)
+}
+fn collapsed_public_path(
+    shape: PublicPathShape,
+    rect: [f64; 4],
+    radii: [f64; 4],
+    transform: [f64; 6],
+) -> Option<Vec<PublicPathElement>> {
+    use PublicPathShape::*;
+    let uneven = matches!(shape, UnevenContinuous | UnevenCircular);
+    if !uneven
+        && ((transform[1] == 0. && transform[2] == 0.)
+            || (transform[0] == 0. && transform[3] == 0.))
+    {
+        return None;
+    }
+    let [mut x, mut y, mut w, mut h] = rect;
+    if shape == Circle {
+        let d = w.abs().min(h.abs());
+        x += (w.abs() - d) / 2.;
+        y += (h.abs() - d) / 2.;
+        w = d;
+        h = d;
+    }
+    let extra = if uneven {
+        &radii[..]
+    } else if matches!(shape, Continuous | Circular) {
+        &radii[..2]
+    } else {
+        &radii[..0]
+    };
+    if [x, y, w, h]
+        .iter()
+        .chain(extra)
+        .any(|v| v.abs() > f64::from(1e-5f32))
+    {
+        return None;
+    }
+    let [_, _, _, _, tx, ty] = compact_path_words(transform);
+    let kinds: &[u8] = if shape == Circle {
+        &[0, 3, 3, 3, 3, 4]
+    } else if shape == Rectangle
+        || matches!(shape, Capsule | CircularCapsule) && w.abs().min(h.abs()) == 0.
+        || matches!(shape, Continuous | Circular) && radii[0] == 0. && radii[1] == 0.
+    {
+        &[0, 1, 1, 1, 4]
+    } else {
+        &[0, 1, 1, 1, 1, 4]
+    };
+    Some(
+        kinds
+            .iter()
+            .map(|&kind| PublicPathElement {
+                kind,
+                points: vec![[tx, ty]; [1, 1, 2, 3, 0][kind as usize]],
+            })
+            .collect(),
+    )
+}
 pub fn native_public_path(
     shape: PublicPathShape,
     rect: [f64; 4],
     radii: [f64; 4],
     transform: [f64; 6],
+) -> Result<Vec<PublicPathElement>> {
+    public_path_model(shape, rect, radii, transform, true)
+}
+fn public_path_model(
+    shape: PublicPathShape,
+    rect: [f64; 4],
+    radii: [f64; 4],
+    transform: [f64; 6],
+    native_storage: bool,
 ) -> Result<Vec<PublicPathElement>> {
     use PublicPathShape::*;
     if !rect
@@ -491,18 +641,30 @@ pub fn native_public_path(
     {
         return Err(Error("invalid public path inputs"));
     }
+    if native_storage {
+        if let Some(path) = collapsed_public_path(shape, rect, radii, transform) {
+            return Ok(path);
+        }
+    }
     let f = |v: f64| (v as f32) as f64;
     let uneven = matches!(shape, UnevenContinuous | UnevenCircular);
     let continuous = matches!(shape, Capsule | Continuous | UnevenContinuous);
     let capsule = matches!(shape, Capsule | CircularCapsule);
     let materialized = transform[1] != 0. || transform[2] != 0.;
-    let [ox, oy, mut w, mut h] = if materialized && !uneven {
-        rect.map(f)
+    let mut radii = radii;
+    let [ox, oy, mut w, mut h] = if materialized && matches!(shape, Continuous | Circular) {
+        let [x, y, w, h, rx, ry] =
+            compact_path_words([rect[0], rect[1], rect[2], rect[3], radii[0], radii[1]]);
+        radii[0] = rx;
+        radii[1] = ry;
+        [x, y, w, h]
+    } else if materialized && !uneven && shape != Circle {
+        compact_path_words(rect)
     } else {
         rect
     };
     let [a, b, c, d, tx, ty] = if uneven || materialized {
-        transform.map(f)
+        compact_path_words(transform)
     } else {
         transform
     };
@@ -510,11 +672,16 @@ pub fn native_public_path(
     w = w.abs();
     h = h.abs();
     let mut out = Vec::new();
+    let matrix = [a, b, c, d, tx, ty];
+    let identity = matrix == [1., 0., 0., 1., 0., 0.];
     let mut add = |kind, pts: &[Vec2]| -> Result<()> {
-        let points: Vec<_> = pts
-            .iter()
-            .map(|&[u, v]| [a * u + c * v + tx, b * u + d * v + ty])
-            .collect();
+        let points: Vec<_> = if identity {
+            pts.iter().map(|p| p.map(|v| v + 0.)).collect()
+        } else {
+            pts.iter()
+                .map(|&p| path_affine_point(matrix, p))
+                .collect::<Result<Vec<_>>>()?
+        };
         if !points.iter().flatten().all(|v| v.is_finite()) {
             return Err(Error("public path precision exhausted"));
         }
@@ -540,7 +707,7 @@ pub fn native_public_path(
     }
     let q = 0.5522847498;
     if shape == Circle {
-        let r = w.min(h) / 2.;
+        let mut r = w.min(h) / 2.;
         if w > h {
             x = ox + (w / 2. - r);
         }
@@ -549,6 +716,10 @@ pub fn native_public_path(
         }
         w = 2. * r;
         h = w;
+        if materialized {
+            [x, y, w, h] = compact_path_words([x, y, w, h]);
+            r = w / 2.;
+        }
         add(0, &[[x + w, y + r]])?;
         for (cx, cy, sx, sy, rev) in [
             (x + w, y + h, -1., -1., false),
@@ -617,12 +788,12 @@ pub fn native_public_path(
         if r == 0. {
             return [0.; 7];
         }
-        let e = (k * r).min(l * r / (r + adj));
+        let e = (k * r).min(l / (r + adj) * r);
         let t = ((e / r - 1.) / (k - 1.)).clamp(0., 1.);
         [
             e,
-            r * (u + (f(1.08849) - u) * t),
-            r * (v + (f(0.868407) - v) * t),
+            r * f(u + f(f(f(1.08849) - u) * t)),
+            r * f(v + f(f(f(0.868407) - v) * t)),
             r * f(0.631494),
             r * f(0.372824),
             r * f(0.16906),
@@ -676,7 +847,7 @@ pub fn native_public_outline(
     radii: [f64; 4],
     transform: [f64; 6],
 ) -> Result<Vec<Vec<Vec<Vec2>>>> {
-    let elements = native_public_path(shape, rect, radii, transform)?;
+    let elements = public_path_model(shape, rect, radii, transform, false)?;
     let first = usize::from(elements[1].kind == 1 && elements.len() > 5);
     let start = elements[first].points[0];
     let mut last = start;

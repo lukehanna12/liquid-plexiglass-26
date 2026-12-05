@@ -1,3 +1,4 @@
+import {sdfFma64} from "./native-field.mjs";
 // Continuous vector reference: closed line/quadratic/cubic Bézier contours.
 // No raster distance field or fixed tessellation. Bounds are mathematical AABB/control-hull
 // bounds with conservative floating-point padding, not interval-arithmetic certification.
@@ -172,25 +173,74 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
  return Object.freeze({origin:Object.freeze(origin),scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5&&Math.fround(scale)>=2**-126&&[...origin,scale,normalizedTolerance].every(v=>Number.isFinite(Math.fround(v))),get curves(){return transport.slice();},contours,fillRule});
 }
 
+// Public Path compact element storage: all lanes of one command are tested
+// together. The same convention is used for an explicit affine record.
+const compactPathWords=v=>v.every(x=>Math.abs(x)<=32767)?v.map(Math.fround):v;
+const finiteArray=(v,n)=>Array.isArray(v)&&v.length===n&&Array.from(v).every(Number.isFinite);
+const affinePathPoint=([a,b,c,d,tx,ty],[x,y])=>{
+ const p=[sdfFma64(c,y,sdfFma64(a,x,tx)),sdfFma64(d,y,sdfFma64(b,x,ty))];
+ point(p);return p;
+};
+// This is a finite materialization adapter, not the continuous outline solver.
+// Each supplied subpath is explicit and nonempty, with a move and close.
+export function nativePublicPathElements(elements,transform=[1,0,0,1,0,0]){
+ if(!Array.isArray(elements)||elements.length<3||elements.length>1024||!finiteArray(transform,6))throw new RangeError("Invalid public Path commands");
+ const matrix=compactPathWords(transform),counts=[1,1,2,3,0],out=[];
+ let open=false,drawn=false;
+ for(const el of elements){
+  if(!el||!Number.isInteger(el.kind)||el.kind<0||el.kind>4||!Array.isArray(el.points)||el.points.length!==counts[el.kind]||!Array.from(el.points).every(p=>finiteArray(p,2)))throw new RangeError("Invalid public Path element");
+  if(el.kind===0){if(open)throw new RangeError("Unclosed subpath");open=true;drawn=false;}
+  else if(!open)throw new RangeError("Missing public Path move");
+  else if(el.kind===4){if(!drawn)throw new RangeError("Empty public Path subpath");open=false;}
+  else drawn=true;
+  const lanes=compactPathWords(el.points.flat()),points=[];
+  for(let i=0;i<lanes.length;i+=2)points.push(affinePathPoint(matrix,[lanes[i],lanes[i+1]]));
+  out.push({kind:el.kind,points});
+ }
+ if(open)throw new RangeError("Unclosed public Path subpath");
+ return out;
+}
+// Separate observed near-zero storage branch. Axis-aligned and axis-swap
+// optimized built-in paths are not assumed to materialize here.
+function collapsedPublicPath(shape,rect,radii,transform){
+ const uneven=shape.startsWith("uneven");
+ if(!uneven&&((transform[1]===0&&transform[2]===0)||(transform[0]===0&&transform[3]===0)))return null;
+ let [x,y,w,h]=rect;
+ if(shape==="circle"){const d=Math.min(Math.abs(w),Math.abs(h));x+=(Math.abs(w)-d)/2;y+=(Math.abs(h)-d)/2;w=h=d;}
+ const extra=uneven?radii:["continuous","circular"].includes(shape)?radii.slice(0,2):[];
+ if([...extra,x,y,w,h].some(v=>Math.abs(v)>Math.fround(1e-5)))return null;
+ const [,,,,tx,ty]=compactPathWords(transform);
+ const kinds=shape==="circle"?[0,3,3,3,3,4]:shape==="rectangle"||shape.startsWith("capsule")&&Math.min(Math.abs(w),Math.abs(h))===0||["continuous","circular"].includes(shape)&&radii[0]===0&&radii[1]===0?[0,1,1,1,4]:[0,1,1,1,1,4];
+ return kinds.map(kind=>({kind,points:Array.from({length:[1,1,2,3,0][kind]},()=>[tx,ty])}));
+}
 // Bounded 25F80 public Path control producer. Not the private glass SDF.
 // Raw element order is retained, including degenerate elements.
 export function nativePublicPath(shape,rect,radii=[0,0,0,0],transform=[1,0,0,1,0,0]){
+ return publicPathModel(shape,rect,radii,transform,true);
+}
+function publicPathModel(shape,rect,radii=[0,0,0,0],transform=[1,0,0,1,0,0],nativeStorage=false){
  const kinds=["rectangle","circle","capsule","capsule-circular","continuous","circular","uneven-continuous","uneven-circular"];
  const valid=(v,n)=>Array.isArray(v)&&v.length===n&&Array.from(v).every(Number.isFinite);
  if(!kinds.includes(shape)||!valid(rect,4)||!valid(radii,4)||!valid(transform,6))throw new RangeError("Invalid public path inputs");
+ if(nativeStorage){const collapsed=collapsedPublicPath(shape,rect,radii,transform);if(collapsed)return collapsed;}
  const f=Math.fround,uneven=shape.startsWith("uneven"),materialized=transform[1]!==0||transform[2]!==0;
  const continuous=["continuous","capsule","uneven-continuous"].includes(shape),capsule=shape.startsWith("capsule");
- let [ox,oy,w,h]=materialized&&!uneven?rect.map(f):rect;
- const [a,b,c,d,tx,ty]=materialized||uneven?transform.map(f):transform;
+ let [ox,oy,w,h]=rect;
+ if(materialized&&["continuous","circular"].includes(shape)){
+  const z=compactPathWords([...rect,...radii.slice(0,2)]);[ox,oy,w,h]=z.slice(0,4);radii=z.slice(4);
+ }else if(materialized&&!uneven&&shape!=="circle"){[ox,oy,w,h]=compactPathWords(rect);}
+ const [a,b,c,d,tx,ty]=materialized||uneven?compactPathWords(transform):transform;
  if(![ox,oy,w,h,a,b,c,d,tx,ty].every(Number.isFinite))throw new RangeError("Public path precision exhausted");
  let x=ox+Math.min(w,0),y=oy+Math.min(h,0);w=Math.abs(w);h=Math.abs(h);
- const out=[],add=(kind,...points)=>out.push({kind,points:points.map(([u,v])=>{const p=[a*u+c*v+tx,b*u+d*v+ty];point(p);return p;})});
+ const matrix=[a,b,c,d,tx,ty],identity=a===1&&b===0&&c===0&&d===1&&tx===0&&ty===0;
+ const out=[],add=(kind,...points)=>out.push({kind,points:points.map(p=>{if(identity){point(p);return p.map(v=>v+0);}return affinePathPoint(matrix,p);})});
  const box=()=>{add(0,[x,y]);add(1,[x+w,y]);add(1,[x+w,y+h]);add(1,[x,y+h]);add(4);return out;};
  if(shape==="rectangle")return box();
  const q=.5522847498;
  if(shape==="circle"){
-  const r=Math.min(w,h)/2;
+  let r=Math.min(w,h)/2;
   if(w>h)x=ox+(w/2-r);if(h>w)y=oy+(h/2-r);w=h=2*r;
+  if(materialized){[x,y,w,h]=compactPathWords([x,y,w,h]);r=w/2;}
   add(0,[x+w,y+r]);
   for(const [cx,cy,sx,sy,rev] of [[x+w,y+h,-1,-1,false],[x,y+h,1,-1,true],[x,y,1,1,false],[x+w,y,-1,1,true]]){
    const pts=rev?[[r*(1-q),0],[0,r*(1-q)],[0,r]]:[[0,r*(1-q)],[r*(1-q),0],[r,0]];
@@ -221,8 +271,8 @@ export function nativePublicPath(shape,rect,radii=[0,0,0,0],transform=[1,0,0,1,0
  const axis=(r,l,adj)=>{
   if(!continuous)return [r,r*(1-q),0];
   if(r===0)return Array(7).fill(0);
-  const e=Math.min(k*r,l*r/(r+adj)),t=Math.max(0,Math.min(1,(e/r-1)/(k-1)));
-  return [e,r*(u+(f(1.08849)-u)*t),r*(v+(f(.868407)-v)*t),r*f(.631494),r*f(.372824),r*f(.16906),r*f(.0749114)];
+  const e=Math.min(k*r,l/(r+adj)*r),t=Math.max(0,Math.min(1,(e/r-1)/(k-1)));
+  return [e,r*f(u+f(f(f(1.08849)-u)*t)),r*f(v+f(f(f(.868407)-v)*t)),r*f(.631494),r*f(.372824),r*f(.16906),r*f(.0749114)];
  };
  add(0,[x+w,y+(h+ry[1]-ry[2])/2]);
  for(const [i,cx,cy,sx,sy,rev] of [[2,x+w,y+h,-1,-1,false],[3,x,y+h,1,-1,true],[0,x,y,1,1,false],[1,x+w,y,-1,1,true]]){
@@ -236,7 +286,7 @@ export function nativePublicPath(shape,rect,radii=[0,0,0,0],transform=[1,0,0,1,0
 // Convert built-in shapes to original-degree closed contours. The initial
 // right-edge move is only a split/retrace of a straight edge; omit it.
 export function nativePublicOutline(shape,rect,radii,transform){
- const e=nativePublicPath(shape,rect,radii,transform);
+ const e=publicPathModel(shape,rect,radii,transform,false);
  const rounded=e[1].kind===1&&e.length>5;
  const start=e[rounded?1:0].points[0];let last=start,curves=[];
  for(const el of e.slice(rounded?2:1)){

@@ -1,0 +1,8470 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Finite public Path command storage, ordered affine FMA, compact built-in shape refinement and mounted triangle projection. No private SDF or raster proof.",
+  "batches": {
+    "parent-discovery": {
+      "contexts": 240,
+      "matching_topology": 240,
+      "exact_words": 8001,
+      "compared_words": 8500,
+      "prior_exact_on_common_topology": 7965,
+      "refined_exact_on_common_topology": 8001,
+      "common_words": 8500,
+      "exact_rows": 186,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 2.6490953312456138e-08,
+      "max_control_bound": 1.5894571987473682e-06,
+      "topology_exceptions": [],
+      "input_sha256": "4d99c75882c2e667a4a3a7fd7419469b4eea286a7c099545b9cdb8e82572dff5",
+      "native_sha256": "321a0b8ddb304e988f8a551fcd767bd7ab3b71ade7f83cf3ca68cf0d7a367456"
+    },
+    "parent-extra": {
+      "contexts": 180,
+      "matching_topology": 180,
+      "exact_words": 7640,
+      "compared_words": 7960,
+      "prior_exact_on_common_topology": 7628,
+      "refined_exact_on_common_topology": 7640,
+      "common_words": 7960,
+      "exact_rows": 143,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 3.8366208225208234e-08,
+      "max_control_bound": 1.150986246756247e-06,
+      "topology_exceptions": [],
+      "input_sha256": "deeb1ea1f3af917f6e586dea2eb0db2ae581fd44afcc1815b65d8c0b019cbd09",
+      "native_sha256": "76e82783ddef85a582b3f6f1ec5c2ad2894be1d3e752ba8f267f75208ede6bca"
+    },
+    "parent-coeff": {
+      "contexts": 22,
+      "matching_topology": 22,
+      "exact_words": 1795,
+      "compared_words": 1804,
+      "prior_exact_on_common_topology": 1699,
+      "refined_exact_on_common_topology": 1795,
+      "common_words": 1804,
+      "exact_rows": 19,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 6.413459791021481e-09,
+      "max_control_bound": 5.1307678328171846e-08,
+      "topology_exceptions": [],
+      "input_sha256": "f6785dacb3bea27ba9bbfc7915417e2cada9f121c1dda9f3ef49aba8fef66919",
+      "native_sha256": "e2ab1a59537c16cce27f1bcd0f24c67dad556fddc99ce1102319c57613aa546d"
+    },
+    "parent-limits": {
+      "contexts": 360,
+      "matching_topology": 360,
+      "exact_words": 10997,
+      "compared_words": 11268,
+      "prior_exact_on_common_topology": 10933,
+      "refined_exact_on_common_topology": 10997,
+      "common_words": 11268,
+      "exact_rows": 293,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 7.947285970052083e-09,
+      "max_control_bound": 9.5367431640625e-07,
+      "topology_exceptions": [],
+      "input_sha256": "56e4e6b6000eded17ceaec60a372958c254704554c1ebdd64a27704694e4daef",
+      "native_sha256": "187c9f024549465c1997bbedbf20c173fef9211d41c0e1740f284c7ff8ccd786"
+    },
+    "parent-affine": {
+      "contexts": 16,
+      "matching_topology": 16,
+      "exact_words": 707,
+      "compared_words": 792,
+      "prior_exact_on_common_topology": 587,
+      "refined_exact_on_common_topology": 707,
+      "common_words": 792,
+      "exact_rows": 10,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 4.316547159023188e-16,
+      "max_control_bound": 5.329070518200751e-15,
+      "topology_exceptions": [],
+      "input_sha256": "e3e5add420c59e0dab09cc441bf075b1049855889c43b37ef6ea08a097710da6",
+      "native_sha256": "4b93183737b4f54aebc459fe964f66195c2822d6de8a23abd4b4f34e3685ee14"
+    },
+    "parent-heldout": {
+      "contexts": 2048,
+      "matching_topology": 2048,
+      "exact_words": 65745,
+      "compared_words": 79948,
+      "prior_exact_on_common_topology": 56404,
+      "refined_exact_on_common_topology": 65745,
+      "common_words": 79948,
+      "exact_rows": 1119,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 1.5369414094016557e-07,
+      "max_control_bound": 13.799169395118952,
+      "topology_exceptions": [],
+      "input_sha256": "ed826cc193bece9ceb48e9f9ced7e25d19bc85bee87fcf4d3be30fe8b4b4ce31",
+      "native_sha256": "77b4f0ce99ffd088629086be3241ccc0f6f1df184812c0a4a0e7759b65997822"
+    },
+    "parent-confirmation": {
+      "contexts": 2048,
+      "matching_topology": 2048,
+      "exact_words": 65620,
+      "compared_words": 79418,
+      "prior_exact_on_common_topology": 55860,
+      "refined_exact_on_common_topology": 65610,
+      "common_words": 79408,
+      "exact_rows": 1161,
+      "collapsed_rows": 1,
+      "max_normalized_control_bound": 2.0232580863943528e-07,
+      "max_control_bound": 7.542919316561893,
+      "topology_exceptions": [],
+      "input_sha256": "6a347556edbb067c5977d26b21626930341ba1ec3bcd89de2bdae1c665b83770",
+      "native_sha256": "23780f1a3f6fd794a973ecf3053fdf81a23b84b1cffaa658db61164db2b7b7d5"
+    },
+    "collapse": {
+      "contexts": 2016,
+      "input_sha256": "348f4db128100c4d59650b95ac373139935a51547758aac705466402114568de",
+      "native_sha256": "d45dfc1b43eda3b5c1f740bcc55c570ec96a0f833ba74ef29176578d5f0b7ce1",
+      "matching_topology": 1780,
+      "exact_words": 41645,
+      "compared_words": 43624,
+      "prior_exact_on_common_topology": 29620,
+      "refined_exact_on_common_topology": 35485,
+      "common_words": 37464,
+      "exact_rows": 1590,
+      "collapsed_rows": 930,
+      "max_normalized_control_bound": 1.5529091419830277e-05,
+      "max_control_bound": 1.5529091419830277e-05,
+      "topology_exceptions": [
+        {
+          "id": 43,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 44,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 45,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 46,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 47,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 67,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 68,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 69,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 70,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 71,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 91,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 92,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 93,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 94,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 95,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 115,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 116,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 117,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 118,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 119,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 139,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 140,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 141,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 142,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 143,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 163,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 164,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 165,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 166,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 167,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 187,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 188,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 189,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 190,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 191,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 211,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 212,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 213,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 214,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 215,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 235,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 236,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 238,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 239,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 259,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 260,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 262,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 263,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 331,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 332,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 334,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 335,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 355,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 356,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 358,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 359,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 379,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 380,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 382,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 383,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 403,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 404,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 406,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 407,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 427,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 428,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 430,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 431,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 451,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 452,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 454,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 455,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 475,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 476,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 478,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 479,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 499,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 500,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 502,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 503,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 523,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 524,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 526,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 527,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 547,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 548,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 550,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 551,
+          "shape": "capsule",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 907,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 908,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 909,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 910,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 911,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 931,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 932,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 933,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 934,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 935,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 955,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 956,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 957,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 958,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 959,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 979,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 980,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 981,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 982,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 983,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1003,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1004,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1005,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1006,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1007,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1027,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1028,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1029,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1030,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1031,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1051,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1052,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1053,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1054,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1055,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1075,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1076,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1077,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1078,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1079,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1099,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1100,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1102,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1103,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1123,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1124,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1126,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1127,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1195,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1196,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1198,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1199,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1219,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1220,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1222,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1223,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1243,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1244,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1246,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1247,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1267,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1268,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1270,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1271,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1291,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1292,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1294,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1295,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1315,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1316,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1318,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1319,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1339,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1340,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1342,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1343,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1363,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1364,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1366,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1367,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1387,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1388,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1390,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1391,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1411,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1412,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1414,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1415,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1482,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1483,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1484,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1485,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1486,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1487,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1506,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1507,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1508,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1509,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1510,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1511,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1530,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1531,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1532,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1533,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1534,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1535,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1554,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1555,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1556,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1557,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1558,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1559,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1578,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1579,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1580,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1581,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1582,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1583,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1602,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1603,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1604,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1605,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1606,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1607,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1626,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1627,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1628,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1629,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1630,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1631,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1650,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1651,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1652,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1653,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1654,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1655,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1674,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1675,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1676,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1677,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1678,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1679,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1698,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1699,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1700,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1701,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1702,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1703,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "threshold": {
+      "contexts": 448,
+      "input_sha256": "8f26c2e6e2881fa44088da1a531d8a2f5a779a98d189e5cd224ebf4e1813e10a",
+      "native_sha256": "a1eebfe786ff849e7e3d1dec6606fb9b4898158a9fd02598e519dffdfc985b9a",
+      "matching_topology": 418,
+      "exact_words": 6704,
+      "compared_words": 7332,
+      "prior_exact_on_common_topology": 4942,
+      "refined_exact_on_common_topology": 6424,
+      "common_words": 7052,
+      "exact_rows": 355,
+      "collapsed_rows": 97,
+      "max_normalized_control_bound": 2.09808349609375e-07,
+      "max_control_bound": 0.00209808349609375,
+      "topology_exceptions": [
+        {
+          "id": 228,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 230,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 231,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 236,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 238,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 239,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 244,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 246,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 247,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 252,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 254,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 255,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 261,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 285,
+          "shape": "capsule-circular",
+          "native_kinds": [
+            0,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 340,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 341,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 342,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 343,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 348,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 349,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 350,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 351,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 356,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 357,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 358,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 359,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 364,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 365,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 366,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 367,
+          "shape": "uneven-circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "contexts": 1584,
+      "input_sha256": "d6cdcb66795a59e10005f77a019f84c15b0c73fadb8646847cbcdd750ab6d772",
+      "native_sha256": "a24bec89df7c20716d1f868ca91bc43a5a8751f91e77d333a69b00b9cf6a6c0a",
+      "matching_topology": 1584,
+      "exact_words": 46356,
+      "compared_words": 50628,
+      "prior_exact_on_common_topology": 38390,
+      "refined_exact_on_common_topology": 45956,
+      "common_words": 50228,
+      "exact_rows": 1050,
+      "collapsed_rows": 137,
+      "max_normalized_control_bound": 4.876906959080688e-08,
+      "max_control_bound": 5.364597654988756e-13,
+      "topology_exceptions": []
+    },
+    "origin": {
+      "contexts": 720,
+      "input_sha256": "10def1857540c6bc988eb4b5649ba665d9136b0130c0d99878746cb5ccf6a8a3",
+      "native_sha256": "75821e20a91329b25add447b68f1feccc21500477849f7d25c5c82908be58070",
+      "matching_topology": 720,
+      "exact_words": 18088,
+      "compared_words": 19188,
+      "prior_exact_on_common_topology": 15265,
+      "refined_exact_on_common_topology": 17288,
+      "common_words": 18388,
+      "exact_rows": 574,
+      "collapsed_rows": 190,
+      "max_normalized_control_bound": 7.105427357601002e-08,
+      "max_control_bound": 7.105427357601002e-13,
+      "topology_exceptions": []
+    },
+    "swap": {
+      "contexts": 1024,
+      "input_sha256": "1b2037f25296483db741224d935ea4bf732ebcc5be51fca5b1947e86b28c9547",
+      "native_sha256": "5137d57902675b5255051c26df349f667f9f4dad609e19dad863d37b39464787",
+      "matching_topology": 1024,
+      "exact_words": 26175,
+      "compared_words": 48896,
+      "prior_exact_on_common_topology": 25575,
+      "refined_exact_on_common_topology": 26175,
+      "common_words": 48896,
+      "exact_rows": 200,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 1.9283162724066292,
+      "max_control_bound": 183.26161191749313,
+      "topology_exceptions": []
+    },
+    "coeff2": {
+      "contexts": 126,
+      "input_sha256": "94ef0575e6b90e299d243aabc2606588b7e1eab206b15bcbc665731ff2ca6558",
+      "native_sha256": "c410321295538e3858612c8bfcdca5a5ee92b7091cf9812d56dd5723b9183d0f",
+      "matching_topology": 126,
+      "exact_words": 5580,
+      "compared_words": 6132,
+      "prior_exact_on_common_topology": 5504,
+      "refined_exact_on_common_topology": 5580,
+      "common_words": 6132,
+      "exact_rows": 80,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 1.9868214962137642e-08,
+      "max_control_bound": 6.130763470224565e-07,
+      "topology_exceptions": []
+    },
+    "point-boundary": {
+      "contexts": 448,
+      "input_sha256": "714ef6eb98f1a90f87fd0780ebe15d41ccd553895454a279592cf9af55787070",
+      "native_sha256": "fed5cb0ea9ace687348f9a3642acec2bc4f94e8e333043ca36b98161ef5d03a7",
+      "exact_control_words": 6272
+    },
+    "point-limit": {
+      "contexts": 252,
+      "input_sha256": "9b78765c29e31a91f98d264e2ea38960f3e9d408bed4f32a68367041bd94e11c",
+      "native_sha256": "9a5f9ac99ecfc92ee31031105dbde05f20f862e783a99f1a26259f905353e742",
+      "exact_control_words": 3528
+    },
+    "point-affine": {
+      "contexts": 1024,
+      "input_sha256": "86feebea1f4f376223ab81dec42bf6632596a711a59b1f59663febef3fcfa60a",
+      "native_sha256": "d4be640801ff875e1ebab396cf28d8030061b2898e9ef2b6fb45c423ff11581c",
+      "exact_control_words": 14336
+    },
+    "confirm": {
+      "contexts": 3072,
+      "input_sha256": "08bc7643a384552efef2e6543f31a1d196a0016cd528ffd89f9b6c087b42ed3d",
+      "native_sha256": "1de632b77d9f0d19c99f677c2e03d9684ee2fb0396677a1e8f21c50af76ae681",
+      "matching_topology": 3072,
+      "exact_words": 117791,
+      "compared_words": 146088,
+      "prior_exact_on_common_topology": 103579,
+      "refined_exact_on_common_topology": 117361,
+      "common_words": 145658,
+      "exact_rows": 1163,
+      "collapsed_rows": 147,
+      "max_normalized_control_bound": 1.7797394186392628e-07,
+      "max_control_bound": 0.00015757537516947195,
+      "topology_exceptions": []
+    },
+    "triangle-confirm": {
+      "contexts": 512,
+      "input_sha256": "8886f60a3799d2562113afaa7e7faac7669f89a027b75c7feb745d2adaa76fb3",
+      "native_sha256": "9505c5662d6a95eeabcdd79e400ad1262827a57b1ce28b2d48bcf429f834bea5",
+      "exact_vertex_words": 3072,
+      "exact_bounds_words": 2048
+    },
+    "triangle": {
+      "contexts": 160,
+      "input_sha256": "13ffc37cbda93b925c232b2bbfecfce96f9461f67bdeceb66aa56186240453ad",
+      "native_sha256": "7e68032c17db8588e07b02f76ed44a3cafbe77538a0b6864aa601b1246539767",
+      "exact_mounted_joins": 40
+    },
+    "affine-confirm": {
+      "contexts": 2048,
+      "input_sha256": "0610af0ef9b20b633bda56d693d677867611923bf6b97f551f34e9df3e51326d",
+      "native_sha256": "b97702e36da8ed77d8b6a487887b951ca8e24b3419377babc214325ac12b5e19",
+      "matching_topology": 2048,
+      "exact_words": 77337,
+      "compared_words": 91970,
+      "prior_exact_on_common_topology": 41201,
+      "refined_exact_on_common_topology": 77337,
+      "common_words": 91970,
+      "exact_rows": 1307,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 1.8187770524940146e-07,
+      "max_control_bound": 2.4905325956642628,
+      "topology_exceptions": []
+    },
+    "collapse-confirm": {
+      "contexts": 2048,
+      "input_sha256": "5cf32e7505409ff88cb997dd4bbb821ebeca7e94ff85bc218532eafe2e6ca2b6",
+      "native_sha256": "1c6fd167fc136c74bee45dd09f3d13fa7c9457f7b3b215350f3a0603c2dcae83",
+      "matching_topology": 2048,
+      "exact_words": 89381,
+      "compared_words": 95200,
+      "prior_exact_on_common_topology": 74408,
+      "refined_exact_on_common_topology": 88821,
+      "common_words": 94640,
+      "exact_rows": 1385,
+      "collapsed_rows": 127,
+      "max_normalized_control_bound": 9.358634826311727e-08,
+      "max_control_bound": 1.5281109710940655e-12,
+      "topology_exceptions": []
+    },
+    "collapse-signed": {
+      "contexts": 576,
+      "input_sha256": "04867a7dc9a45eb4531a4ab249f4afce784a32f98a8814f33e68041d7fbf2cdb",
+      "native_sha256": "e95da682688e28838af4e12efefcf7a7a8fcedba9845dfd2b4b8766048d784b5",
+      "matching_topology": 528,
+      "exact_words": 6312,
+      "compared_words": 9552,
+      "prior_exact_on_common_topology": 4714,
+      "refined_exact_on_common_topology": 5352,
+      "common_words": 8592,
+      "exact_rows": 412,
+      "collapsed_rows": 256,
+      "max_normalized_control_bound": 1.600000019707659,
+      "max_control_bound": 8.000000098538295e-06,
+      "topology_exceptions": [
+        {
+          "id": 5,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 14,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 17,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 20,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 29,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 35,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 38,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 41,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            1,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 44,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 53,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 56,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 59,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 62,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 65,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 68,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 71,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 77,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 80,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 83,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 86,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 89,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 92,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 95,
+          "shape": "continuous",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 101,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 107,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 110,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 113,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 116,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 125,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 131,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 134,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 137,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 140,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 149,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 152,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 155,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 158,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 161,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 164,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 167,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 173,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 176,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 179,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 182,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 185,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 188,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 191,
+          "shape": "circular",
+          "native_kinds": [
+            0,
+            1,
+            1,
+            1,
+            4
+          ],
+          "model_kinds": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    "final-confirm": {
+      "contexts": 2048,
+      "input_sha256": "7287298629c64b18b5407409afea03ee50150366eb88df3de81f363c38697200",
+      "native_sha256": "9ceaa771962a59cff437be33609cfdff312322dd2c0437158a7ae4f5939d2925",
+      "matching_topology": 2048,
+      "exact_words": 71869,
+      "compared_words": 87796,
+      "prior_exact_on_common_topology": 51677,
+      "refined_exact_on_common_topology": 71869,
+      "common_words": 87796,
+      "exact_rows": 1197,
+      "collapsed_rows": 0,
+      "max_normalized_control_bound": 2.5234499115762753e-07,
+      "max_control_bound": 5.439790651202202,
+      "topology_exceptions": []
+    }
+  },
+  "mounted_projection": {
+    "triangle": 40,
+    "uneven": 40,
+    "other": 176,
+    "previous_triangle_residuals": 7
+  },
+  "sources": {
+    "native/geometry/refinement/Paths.swift": "bc476c0e81987a8f7d0feee7759c4151c3de4ad219f588ee8ed07d6f9606188c",
+    "native/geometry/refinement/model.py": "be4a51b389820ed975b36cafac3ae2dfb5542cb47edfbc3a6a7144bb57eb1da0",
+    "native/geometry/refinement/cases.py": "adf2e89c16c39f5718d496650660fca4e5830f390b4a24b6984c478a2812ab60",
+    "native/geometry/model.py": "607e022e3ff1e58c23cfdc6818b24d90ef4bf1ea97349062bb675da5ba3b8239",
+    "native/verify-native-mounted-shape.py": "0d112f44602cb32939c733e77bc29e02738157d7646bb701ea25750409f68d33"
+  },
+  "replay": {
+    "shape-replay.tsv": "5c842a887c13271f33049b80ce3e30110310532a8c8a033c5482abf0b858321f",
+    "point-replay.tsv": "1d7bfe4142ea5a615913776c5f16e604ff41403fbe706f3eca44417c1978caa7",
+    "triangle-replay.tsv": "c92ea5da6bfdb840cc7a6027344c139c4c336d02889f8968d5d16800a2ba2a6d"
+  }
+}

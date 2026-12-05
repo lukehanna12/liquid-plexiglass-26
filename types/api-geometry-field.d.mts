@@ -19,5 +19,5 @@ export type {NativeSdfDescriptorInput,NativeSdfPrepared,NativeSdfGrid} from "./i
 
 export {nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./index.mjs";
 export type {MountedShape,MountedShapeElement,MountedAffine,ObservedSdfContentImage} from "./index.mjs";
-export {nativePublicPath,nativePublicOutline} from "./index.mjs";
+export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./index.mjs";
 export type {PublicPathShape,PublicPathElement} from "./index.mjs";

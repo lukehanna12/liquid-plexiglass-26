@@ -401,6 +401,24 @@ pub fn native_mounted_transformed_shape_bounds(
     if shape.contents() {
         out = out.map(|v| f64::from(v as f32));
     }
+    if shape == MountedShape::Triangle {
+        let [x, y, w, h] = out;
+        let points = [[x + w / 2., y], [x + w, y + h], [x, y + h]].map(|p| {
+            if p.iter().all(|x| x.abs() <= 32767.) {
+                p.map(|x| f64::from(x as f32))
+            } else {
+                p
+            }
+        });
+        let (mut lo, mut hi) = (points[0], points[0]);
+        for p in points.iter().skip(1) {
+            for i in 0..2 {
+                lo[i] = lo[i].min(p[i]);
+                hi[i] = hi[i].max(p[i]);
+            }
+        }
+        out = [lo[0], lo[1], hi[0] - lo[0], hi[1] - lo[1]].map(|v| f64::from(v as f32));
+    }
     if !finite(&out) || out[2] <= 0. || out[3] <= 0. {
         return Err(Error("mounted projection exhausted"));
     }
@@ -1300,7 +1318,8 @@ pub mod geometry {
         pub use crate::vector::FillRule;
         pub use crate::vector::Path;
         pub use crate::vector::{
-            native_public_outline, native_public_path, PublicPathElement, PublicPathShape,
+            native_public_outline, native_public_path, native_public_path_elements,
+            PublicPathElement, PublicPathShape,
         };
         pub use crate::Field;
         pub use crate::Shape;

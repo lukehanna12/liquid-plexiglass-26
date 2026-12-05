@@ -233,9 +233,12 @@
         "native/verify-native-mounted-shape.py",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection."
+      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection. Pass 04B supersedes the retained finite collapse and seven triangle residuals: 4914/4914 original element topologies, 160495/189680 common exact words; 1885 predicted finite collapses exact, including original confirmation 1155. Remaining coordinate discrepancies, axis-swapped optimized paths and unqualified private selection remain open."
     },
     {
       "id": "geometry-vector",
@@ -249,9 +252,12 @@
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open."
+      "limitation": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open. Explicit finite original-degree command storage and ordered affine FMA match 24136 coordinate words in 1724 new public contexts. No additional winding, Boolean topology, boundary, stroke or raster claim."
     },
     {
       "id": "geometry-sdf-field",
@@ -265,9 +271,12 @@
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force."
+      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "geometry-sdf-shadow",
@@ -281,9 +290,12 @@
         "docs/native-sdf-frame-closure.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open."
+      "limitation": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "geometry-coverage",
@@ -298,9 +310,12 @@
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "evidence/qualification/native-public-geometry/receipt.json",
-        "evidence/qualification/native-public-geometry/vector-receipt.json"
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved."
+      "limitation": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
     },
     {
       "id": "geometry-container-group",
@@ -1505,9 +1520,12 @@
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified.",
+      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "legacyOperation": "transform-source",
       "qualification": "60 discovery plus 112 independently varied paired native identity/transformed controls, 1032 exact affine fields, independent Python/Rust/JS replay. Signed zero canonicalized for matrix storage. 84 fresh independent matrix checks."
     },
@@ -1540,9 +1558,12 @@
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open.",
+      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open. Pass 04B public vertex conversion resolves all seven prior triangle extent residuals: all 40 retained transformed triangle rects exact, with 512 fresh public vertex/bounds controls. Private source obligation stays open.",
       "legacyOperation": "bounds-source",
       "qualification": "663 mounted contexts including 256 affine cases, independent fresh 84-context affine controls. All 5967 resolved optical and 5967 model-element fields exact in Python/Rust/JS. 20 actual content CGImage metadata observations (2x image scale, tightly packed 32bpp/10bpc), 30 nil content controls. No image pixels or actual GPU allocation inferred."
     },
@@ -1633,9 +1654,12 @@
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
+        "evidence/qualification/native-public-geometry-refinement/receipt.json",
+        "native/geometry/refinement/verify.py"
       ],
-      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode.",
+      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
       "legacyOperation": "radius-source",
       "qualification": "663 actual mounted native cases: 461 bounds and 202 content routes, exact mode and radius/element fields, 558 actual corner-curve reads, independent Python/Rust/JS readback replay."
     },
@@ -2811,7 +2835,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "6ff3ef31b2862115ee3908eae3cfb59251868553",
+      "gitBlob": "227a46747f66a7b9af4ff2f19aa9561e1e5f6316",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -2998,7 +3022,7 @@
     },
     {
       "path": "rust/vector.rs",
-      "gitBlob": "b1c32a850b6af259d5fb836ecb4ce409847b9347",
+      "gitBlob": "d668ebe859dd49d1df632c4051ec2c4737beefb5",
       "classification": "mixed",
       "operations": [
         "geometry-container-union",
@@ -3149,7 +3173,7 @@
     },
     {
       "path": "types/api-geometry-field.d.mts",
-      "gitBlob": "e216ee477ac749e72babe58d23b2de8c786cda7e",
+      "gitBlob": "9e3946973043623118e2d5ca45e9ed4faeaad467",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3345,7 +3369,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "d171524aa9747719820bf5271b58e156b0ebb5ee",
+      "gitBlob": "2462780683d0d113df0f4a68113aad5bc98d4fda",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3657,7 +3681,7 @@
     },
     {
       "path": "web/api-geometry-field.mjs",
-      "gitBlob": "0fe4f625cc2edf270d3bb37571db80b98769fe51",
+      "gitBlob": "07284e330b53acde819aa6dda283205e24997981",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4214,7 +4238,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "e08d76dbd10b681bbace474a31e27fd4ec79174b",
+      "gitBlob": "1682fa226b6bf66f785f65f5ad993fb80fff351c",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4424,7 +4448,7 @@
     },
     {
       "path": "web/public-scalars.mjs",
-      "gitBlob": "114b93e3a4d46b5fd5a909af93906b376f4ccfb8",
+      "gitBlob": "87d60a383cd0f4c2919e9e1a53ec9126afcdbaa2",
       "classification": "bounded-native",
       "operations": [
         "comp-topology",
@@ -4548,7 +4572,7 @@
     },
     {
       "path": "web/vector-field.mjs",
-      "gitBlob": "7be8b959bd877993e16de098443a5b69646707da",
+      "gitBlob": "b1bbe6515d7755f5f1d814bfc3c39981c17cab8d",
       "classification": "mixed",
       "operations": [
         "geometry-container-union",
@@ -4641,7 +4665,7 @@
       ]
     },
     {
-      "annotationSHA256": "ad163307e1aff9a727de345b6e0355840e7733eeea3ca22e76f53281f0390b51",
+      "annotationSHA256": "260bf1afe4aa53c7ebc616d7ed2076ae8309a509811cc0f5e4cfca753495d78e",
       "path": "web/vector-field.mjs",
       "anchor": "floating-point padding",
       "operations": [
@@ -4732,7 +4756,7 @@
       ]
     },
     {
-      "annotationSHA256": "6419312b5ed9a9531b9f508c70c9d1f5be95bb787adfdf02010fa07a47d2ecc3",
+      "annotationSHA256": "a01cee666d82605976003ce8e8213d122f804a062b5bba785594e36393482b93",
       "path": "web/public-scalars.mjs",
       "anchor": "Explicit native caller ABI",
       "operations": [
@@ -5149,7 +5173,7 @@
       ]
     },
     {
-      "annotationSHA256": "05418ba8339672ed8b2d86a63b8e4342cfb1609a3469245b8f15048e724c8803",
+      "annotationSHA256": "9d9fd37ceda36b96087e7a6e2c854a09976317808d014d0352698c53528a0ea4",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5178,7 +5202,7 @@
       ]
     },
     {
-      "annotationSHA256": "540e705fbc9db7749d4fa7ac9ac0394176b2cf510f4adb83a23ec1ee1541d989",
+      "annotationSHA256": "22ca56c0cae53c04a2ade995e020d993063011e9d1cbf200726f66986acc8b68",
       "path": "rust/vector.rs",
       "anchor": "pub fn sample",
       "operations": [
@@ -5900,7 +5924,7 @@
       ]
     },
     {
-      "annotationSHA256": "0e3aac53a7caf055679c546ab204454978d6c1246b5b0fe2f91226149a8a4364",
+      "annotationSHA256": "0d13bf1bc5a6cc6bb43b5cf707544fa0b607fe560d5a2abba58bffaa643c304d",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6064,7 +6088,7 @@
       ]
     },
     {
-      "annotationSHA256": "68ce6c8018f7453706cf0d3d326a1727d199247ba39b80e2d1cf21650a2b0a23",
+      "annotationSHA256": "e61f44217de560488edf60cf3f919aca76c6f7299a527c3fbd808c613edc0f20",
       "path": "rust/vector.rs",
       "anchor": "fn nearest(",
       "operations": [
@@ -6557,7 +6581,7 @@
       ]
     },
     {
-      "annotationSHA256": "c56b2ec203a06bc0826aaf54d7466c1663515f44bad6250131d3d0faa405c0c7",
+      "annotationSHA256": "9f661e97debe440d391d266f514e7310f0e643b819ec0a83efc2ee5eb289caac",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6619,7 +6643,7 @@
       ]
     },
     {
-      "annotationSHA256": "301eef407320b22ad906c39ef60d802efde006ddabaa6231ed1ba885b504d7f4",
+      "annotationSHA256": "1e137a230ca9f8c12f644ba10ef8dbd0afabde3379bc717a4ebb853f153218c5",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6783,7 +6807,7 @@
       ]
     },
     {
-      "annotationSHA256": "792a0ed42af6d7bf6357a7b73fc5b024389aceb7fac32e36998fc96ef2053f51",
+      "annotationSHA256": "5a8eb0298000968dd0c1c50c992bc3071b8909df2576a1f6b6ba97f3bb1ca870",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6853,7 +6877,7 @@
       ]
     },
     {
-      "annotationSHA256": "7158cea2fdd533a3a449d9f8d4dd8b4563839772152eeb305ced3d3f638235cf",
+      "annotationSHA256": "f2261d682e59cd2ab73b3b33c2d1e8703d582ab4144a2877579a3927b351f86b",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7011,7 +7035,7 @@
       ]
     },
     {
-      "annotationSHA256": "9becbd6c18ef9ff37956d98ed7f57fffef8b3f7e273e830cb81ea3cc972590c8",
+      "annotationSHA256": "7bbc9c54219404d2c94a7fd4e53b3d97c39ba1fcefa80c2a898f06118a28dc12",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7112,7 +7136,7 @@
       ]
     },
     {
-      "annotationSHA256": "f4badd6e25f4c4aed74b91a11b6756c1546a3fb04f071d0e8f54274245bc837d",
+      "annotationSHA256": "5b41af036ba628a3e0e11778f4bac90d800992370853fc0c9bd068429aa8ee1e",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7195,7 +7219,7 @@
       ]
     },
     {
-      "annotationSHA256": "4d87336360c92904c99550a93ef73305d8ac765d830308baed6a456b0ac6a465",
+      "annotationSHA256": "077c1b4c2ff2fc06d8c72749c98e39ef8edaefd5ea0a94d7318f701df2ed1b27",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7270,7 +7294,7 @@
       ]
     },
     {
-      "annotationSHA256": "e1922eaee45d8d8bfdbb7e136258e0a5a4dfc3e918ad36a7effcef1b6a92e35c",
+      "annotationSHA256": "5c618bf9294203202adf298f593d565d6154e910c5fb978ed1fd03ffce082d6c",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7279,7 +7303,7 @@
       ]
     },
     {
-      "annotationSHA256": "9f4802fd9a0c0c3408aba4fd31d3c6af1fd0bec981110be0dadb69b19b651558",
+      "annotationSHA256": "14c35d4492192968796253a1859452f9a0a9181c1374ce36291d8e9ae0f61bef",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7308,7 +7332,7 @@
       ]
     },
     {
-      "annotationSHA256": "a6958ab07e2f4b07263ad5db5e07e5c5487c81ea8f94126ae3ac9dce25481342",
+      "annotationSHA256": "8317e560b52a342f952c2ba66569160bf08ff909148ce6e1bf2a61f21307a08a",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -8161,7 +8185,7 @@
       ]
     },
     {
-      "annotationSHA256": "fc0510523cb7ae1f5a31ee36e96b7ec89ecadb063ccbbb50aab2e3bf86beed4f",
+      "annotationSHA256": "8bfb2ddf28419fb616bc79a60f8072b2ea30079121e52b725f5c4740a25f9665",
       "path": "rust/vector.rs",
       "anchor": "pub fn within_rect",
       "operations": [
@@ -8954,7 +8978,7 @@
       ]
     },
     {
-      "annotationSHA256": "2ab393651f35e54a33d21a833953f846f1da8a6398541c3b223039bb45aeff76",
+      "annotationSHA256": "fe559a683f17e91a3e5191af3a857b384972b73b2cd83cce5beb1f9a64b6d03a",
       "path": "web/public-scalars.mjs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
@@ -9965,7 +9989,7 @@
       ]
     },
     {
-      "annotationSHA256": "0c6f2026574347f722e0d98d8b970e9387307122b1506c683959844b24f2f607",
+      "annotationSHA256": "f6e7874b60aec0a3c9cfe63dbc85b2aa1d3dfb520e2d61be1bf7cfa8e24b6a95",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -9994,7 +10018,7 @@
       ]
     },
     {
-      "annotationSHA256": "4698bf440d2d74d3d9d9806cf501f67215f0fd72289b8b581dafad15a50d1dd7",
+      "annotationSHA256": "a022245c9e90539de3942e12fdfcd116aaf93665e17b6d3b4b37bb0b402eaba5",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeReadbackTransformScale",
       "operations": [
@@ -10014,7 +10038,7 @@
       ]
     },
     {
-      "annotationSHA256": "e1c424783ea58b03598abc3a8e9bd5db8473c8729de0b5ddcd9cefdef0b75353",
+      "annotationSHA256": "efcfc302604139cd00f03859133d7ea83dd839938d994367692eb6700c8361be",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeResolvedBlur",
       "operations": [
@@ -10130,7 +10154,7 @@
       ]
     },
     {
-      "annotationSHA256": "c8a3106678625fc2d51c4d391b2fec5320e02baeb5b6201b82b39ab185d467ec",
+      "annotationSHA256": "6b36e6b1ed6c78da75e2a032bf0380210f4cb76753de6cb9e5ce8e026a693c78",
       "path": "web/public-scalars.mjs",
       "anchor": "const dimension=Math.floor(f(Math.log2(f(Math.max(width,height)))))+1;",
       "operations": [
@@ -10174,7 +10198,7 @@
       ]
     },
     {
-      "annotationSHA256": "7d4e2dbe3ed7daf513d055f25047cf4635a6102749cf602dd36ac68616e74080",
+      "annotationSHA256": "bacaa9bd1b4f804ebdf35b7ed936a4492e202403ba8f864a45eb49c4e9a68442",
       "path": "web/public-scalars.mjs",
       "anchor": "const [a,b,c,d]=affine,squared=",
       "operations": [
@@ -10307,7 +10331,7 @@
       ]
     },
     {
-      "annotationSHA256": "16e590c11f3adbbe238772368dc08f52344c6cf11120f30310fe1a8d080a54ba",
+      "annotationSHA256": "dbde1420067d3e3a0d66a4793a9a1a602720b0a8b4425991c97ac8476b6da4c2",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10885,7 +10909,7 @@
       ]
     },
     {
-      "annotationSHA256": "93c9946ccc5f591b3bd827cd0e5dda58aeb5d8cab1ad6d2334a416801aa45d64",
+      "annotationSHA256": "9fc0c8266ebecee336e450f4685825b7a3b13232e24644f5eb28de0a0df263b9",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10914,7 +10938,7 @@
       ]
     },
     {
-      "annotationSHA256": "3368318ee11ada7ce1f9c5ebbe04f5b237181314b3476e93596301324853ebcc",
+      "annotationSHA256": "644687e76d1310f505b1bacbbdade2dc4bea2af15c016fcfa16b9ee4d4b8c567",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10985,7 +11009,7 @@
       ]
     },
     {
-      "annotationSHA256": "5ebe80d424ecff8d5f2c73979653e19ebd5f716d81e6fc7911a7380b0985b58f",
+      "annotationSHA256": "452b9036bde172be46f9c08a28943989083e5beafb99baeea78418bb9ee9e284",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11035,7 +11059,7 @@
       ]
     },
     {
-      "annotationSHA256": "338d7ef445b2cb986b6b0242916e66e5e23ad6d4d4765c9da5bc489a3d3961a4",
+      "annotationSHA256": "5bf634e6798b49499d2f5b8318c60148b5f8fafb228998499c5f4419d0050813",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11085,7 +11109,7 @@
       ]
     },
     {
-      "annotationSHA256": "2fb65b16c7bc2c40d65317ed5716be99cfa7b0737c2cd5afd4a08cd724e04ca9",
+      "annotationSHA256": "d1c95a2a177a2f77bbd68590e59def6b57097e699c0b39c1009de1448ecab427",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11135,7 +11159,7 @@
       ]
     },
     {
-      "annotationSHA256": "a5119b288be39c60a374f68a549e554ce551800b29b868d73d9f241530915da6",
+      "annotationSHA256": "d3f811ec2e93aba46caafdc87d4e4ab0e023a929d38ee89ed793c42fffd161d0",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11185,7 +11209,7 @@
       ]
     },
     {
-      "annotationSHA256": "bd33fe7468bd7fac33ddc81855fdfb3b74f2c151f38c2fc40389db5de6fc4c18",
+      "annotationSHA256": "a70f6ef911871a56f03ef0f1a12ca58317ffde60ce35b09d0433ce83029a8828",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [

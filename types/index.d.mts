@@ -470,6 +470,9 @@ export function nativeSdfField(prefix:NativeSdfPrefix,point:Vec2):{distance:numb
 export function nativeSdfAirPoint(prefix:NativeSdfPrefix,options:{position:Vec2;uv:Vec2;fwidth:number;shadowOffset?:Vec2}):AirPoint;
 /** Bounded native public Path controls; not the private optical field. */
 export type PublicPathShape = "rectangle"|"circle"|"capsule"|"capsule-circular"|"continuous"|"circular"|"uneven-continuous"|"uneven-circular";
-export interface PublicPathElement {kind:0|1|3|4;points:Vec2[]}
+export interface PublicPathElement {kind:0|1|2|3|4;points:Vec2[]}
 export function nativePublicPath(shape:PublicPathShape,rect:Vec4,radii?:Vec4,transform?:readonly [number,number,number,number,number,number]):PublicPathElement[];
 export function nativePublicOutline(shape:PublicPathShape,rect:Vec4,radii?:Vec4,transform?:readonly [number,number,number,number,number,number]):Contours;
+
+/** Explicit finite native Path command storage; nonempty closed subpaths. */
+export function nativePublicPathElements(elements:readonly PublicPathElement[],transform?:readonly [number,number,number,number,number,number]):PublicPathElement[];

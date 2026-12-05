@@ -184,3 +184,15 @@ rational control-displacement bounds justify continuous polynomial
 representation for matched topology, not native private SDF selection,
 arbitrary topology, normals, finite derivatives or coverage execution.
 All five primary statuses and the immutable denominator remain unchanged.
+
+## Sequential program pass 04B | public path storage refinement
+
+See [NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md](NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md).
+18,106 new native contexts with independent exact recaptures refine joint
+compact command storage and affine FMA order, built-in corner coefficients
+and the finite near-zero branch. The original 4,914 topologies now match
+and common exact coordinate agreement improves by 19,419 words. The seven
+prior mounted triangle residuals resolve by public vertex conversion.
+Continuous outlines bypass finite collapse. All primary statuses and
+immutable denominator remain unchanged; private and exploratory residuals
+remain open.

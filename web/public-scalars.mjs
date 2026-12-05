@@ -108,6 +108,12 @@ export function nativeMountedTransformedShapeBounds(shape,layoutSize,affine,disp
  let out=project(project([left,top,right-left,bottom-top],affine),inv);
  if(shape==="circle"){const [x,y,w,h]=out,d=Math.min(w,h);out=[x+(w-d)/2,y+(h-d)/2,d,d];}
  if(contents)out=out.map(Math.fround);
+ if(shape==="triangle"){
+  const [x,y,w,h]=out;
+  const v=[[x+w/2,y],[x+w,y+h],[x,y+h]].map(p=>p.every(a=>Math.abs(a)<=32767)?p.map(Math.fround):p);
+  const lo=[Math.min(...v.map(p=>p[0])),Math.min(...v.map(p=>p[1]))],hi=[Math.max(...v.map(p=>p[0])),Math.max(...v.map(p=>p[1]))];
+  out=[...lo,hi[0]-lo[0],hi[1]-lo[1]].map(Math.fround);
+ }
  if(!out.every(Number.isFinite)||out[2]<=0||out[3]<=0)throw RangeError("Mounted projection exhausted");
  return Object.freeze(out);
 }

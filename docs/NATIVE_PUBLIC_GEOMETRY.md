@@ -132,3 +132,11 @@ independent model replay; `--live` repeats both owned public probes.
 Rust/JS tests consume the retained replay rows; the vector GPU suite
 exercises generated shape contours. Existing native-mounted-shape and
 SDF prefix/frame checks remain applicable.
+
+## Pass 04B follow-up
+
+[Public geometry refinement](NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md) supersedes
+the original tiny-collapse and seven triangle residuals within the retained
+finite domains, without altering this historical receipt. It distinguishes
+explicit finite path storage from continuous outlines and records the
+remaining optimized/signed shape counterexamples.

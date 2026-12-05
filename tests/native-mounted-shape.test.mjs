@@ -47,19 +47,14 @@ test("paired native affine and content image metadata",()=>{
 
 import {nativeMountedTransformedShapeBounds as project} from '../web/index.mjs';
 test("native twice projected bounds and independent held-out controls",()=>{
- const word=x=>{const b=Buffer.alloc(4);b.writeFloatBE(x);return b.readUInt32BE()};
- let n=0,residual=0;
+ let n=0;
  for(const l of readFileSync(new URL('../evidence/qualification/native-mounted-shape/projection.tsv',import.meta.url),'utf8').trim().split('\n')){
   const [shape,size,t,s,b]=l.split(' '),z=project(shape,v(size),v(t),D(s)),e=v(b);
   if(shape==="uneven")assert.equal(words(z),b,l);
-  else if(shape==="triangle"){
-   assert.deepEqual(z.slice(0,2).map(x=>x===0?0:x),e.slice(0,2).map(x=>x===0?0:x));
-   for(let i=2;i<4;i++)assert.ok(Math.abs(word(z[i])-word(e[i]))<=1,l);
-   if(words(z)!==b)residual++;
-  }else for(let i=0;i<4;i++)assert.ok(Math.abs(z[i]-e[i])<=1e-10,l);
+  else if(shape==="triangle")assert.equal(words(z),b,l);else for(let i=0;i<4;i++)assert.ok(Math.abs(z[i]-e[i])<=1e-10,l);
   n++;
  }
- assert.equal(n,256);assert.equal(residual,7);
+ assert.equal(n,256);
  assert.throws(()=>project("circle",[10,10],[0,0,0,0,0,0],1));
  assert.throws(()=>project("triangle",[10,10],[1,0,0,1,0,0],0));
 });
