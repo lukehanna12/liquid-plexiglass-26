@@ -22,7 +22,7 @@ export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeCaptureScale,nativeCaptureDescriptor,nativeCaptureGridRect,nativeCaptureSurfaceDescriptor,nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur} from "./public-scalars.mjs";
-import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint} from "./native-tint.mjs";
+import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint,nativeInactiveTintHalf,nativeInactiveTintPlan,validateInactiveUniformTintSource} from "./native-tint.mjs";
 export {nativeInactiveTintPlan,nativeInactiveTintHalf,nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
@@ -297,6 +297,15 @@ function uniformFaceChannel(row,c,hc){
  for(let i=0;i<3;i++)a=uniformHalf(a+row[i]*hc[i]);
  a=uniformHalf(a+row[3]);
  return Number.isFinite(a)?a:row[0]*c[0]+row[1]*c[1]+row[2]*c[2]+row[3];
+}
+// Explicit owned inactive uniform source-to-face-to-tint handoff.
+export function nativeInactiveUniformTintHalf(options){
+ nativeInactiveTintPlan(options);
+ validateInactiveUniformTintSource(options.size,options.source);
+ const c=Array.from(options.source).slice(0,3).map(decodeBinary16);
+ const rows=options.style==="regular"?decodeFaceHalfRows(nativeStaticRegularFaceBinding(options.scheme)):resolveClearFace(options.scheme);
+ const background=[0,1,2].map(i=>binary16Bits(Math.max(-.75,Math.min(1,uniformFaceChannel(rows.slice(i*4,i*4+4),c,c)))));
+ return nativeInactiveTintHalf({...options,background:[...background,0x3c00]});
 }
 // Exact offscreen zero-alpha optical identity at 128x84. Retain the
 // explicitly present tint descriptor; only the selected optical layer is inert.

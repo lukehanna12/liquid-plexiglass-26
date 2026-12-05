@@ -96,3 +96,10 @@ export function nativeInactiveTintHalf(options){
  });
  return [...out,0x3c00];
 }
+
+// Source words are opaque encoded sRGB on the qualified 1/32 lattice.
+export function validateInactiveUniformTintSource(size,source){
+ if(size?.length!==2||size[0]!==128||size[1]!==84||source?.length!==4||source[3]!==0x3c00||
+    Array.from(source).slice(0,3).some(w=>!Number.isInteger(w)||w<0||w>0x3c00||!Number.isInteger(decodeBinary16(w)*32)))
+  throw RangeError("Expected qualified opaque encoded sRGB lattice source");
+}

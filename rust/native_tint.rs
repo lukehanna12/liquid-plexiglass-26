@@ -234,3 +234,45 @@ pub fn inactive_tint_half(
     }
     Ok(out)
 }
+
+/// Confirmed inactive 128x84 capsule with opaque encoded sRGB 1/32 lattice source.
+pub fn inactive_uniform_tint_half(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    source: [u16; 4],
+) -> Result<[u16; 4]> {
+    inactive_tint_plan(style, scheme, active, size, color)?;
+    if size != [128., 84.]
+        || source[3] != 0x3c00
+        || source[..3]
+            .iter()
+            .any(|&w| w > 0x3c00 || (inactive_half_decode(w) * 32.).fract() != 0.)
+    {
+        return Err(Error(
+            "expected qualified opaque encoded sRGB lattice source",
+        ));
+    }
+    let (white, black, alpha, fill) = match (style, scheme) {
+        (Style::Regular, Scheme::Light) => (0.95, 0.5, 0.35, 0.35),
+        (Style::Regular, Scheme::Dark) => (0.6, 0.2, 0.35, 0.),
+        (Style::Clear, Scheme::Light) => (0.95, 0.2, 0.1, 0.1),
+        (Style::Clear, Scheme::Dark) => (0.8, 0.05, 0.05, 0.05),
+        _ => return Err(Error("invalid inactive style")),
+    };
+    let rows = public::native_face_words(white, black, 1., [fill, fill, fill, alpha])?;
+    let h = |x| inactive_half_decode(crate::output_color::half_bits(x));
+    let mut face = [0x3c00; 4];
+    for i in 0..3 {
+        let mut v = 0.;
+        for j in 0..3 {
+            v = h(inactive_half_decode(rows[i][j]).mul_add(inactive_half_decode(source[j]), v));
+        }
+        face[i] = crate::output_color::half_bits(
+            h(v + inactive_half_decode(rows[i][3])).clamp(-0.75, 1.),
+        );
+    }
+    inactive_tint_half(style, scheme, active, size, color, face)
+}

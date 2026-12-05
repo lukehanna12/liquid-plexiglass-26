@@ -102,9 +102,26 @@ fn inactiveTint(q:Query)->Output{
  }
  return Output(out,vec4<u32>(0u));
 }
+// Static qualified face rows, independently selected in the shader.
+fn inactiveUniformTint(q:Query)->Output{
+ var r=array<u32,12>(0x3898u,0xb417u,0xa698u,0x3966u,0xacddu,0x364fu,0xa69du,0x3966u,0xacdeu,0xb417u,0x38feu,0x3966u);
+ if(q.a.y==1u){r=array<u32,12>(0x3889u,0xb477u,0xa732u,0x3029u,0xad4eu,0x35f0u,0xa736u,0x3029u,0xad4fu,0xb476u,0x38fau,0x3029u);}
+ if(q.a.w==1u){
+  r=array<u32,12>(0x3ad1u,0xb127u,0xa424u,0x347bu,0xaa1fu,0x39eau,0xa42au,0x347bu,0xaa21u,0xb126u,0x3b12u,0x347bu);
+  if(q.a.y==1u){r=array<u32,12>(0x3b32u,0xb170u,0xa45fu,0x2e3du,0xaa76u,0x3a3eu,0xa465u,0x2e3du,0xaa78u,0xb16fu,0x3b76u,0x2e3du);}
+ }
+ var face=vec4<u32>(0x3c00u);
+ for(var i=0u;i<3u;i++){
+  var v=0u;
+  for(var j=0u;j<3u;j++){v=tintFused(r[i*4u+j],q.b[j],v);}
+  face[i]=bits(clamp(value(bits(value(v)+value(r[i*4u+3u]))),-0.75,1.0));
+ }
+ return inactiveTint(Query(q.a,face,q.c,q.d));
+}
 fn evaluate(q:Query)->Output{
  let mode=q.a.x;
  if(mode==2u){return inactiveTint(q);}
+ if(mode==3u){return inactiveUniformTint(q);}
  let s=vec4<u32>(q.a.yzw,q.b.x);let d=vec4<u32>(q.b.yzw,q.c.x);
  let other=vec4<u32>(q.c.yzw,q.d.x);
  var out=d;
