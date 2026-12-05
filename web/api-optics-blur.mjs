@@ -7,3 +7,5 @@ export {publicFilterScalars,nativeMountedFilterScalars} from "./public-scalars.m
 export {nativeCaptureScale,nativeCaptureDescriptor,nativeCaptureGridRect,nativeCaptureSurfaceDescriptor,nativeBlurCaller} from "./public-scalars.mjs";
 export {nativeBlurContext} from "./public-scalars.mjs";
 export {nativeBlurAlpha} from "./public-scalars.mjs";
+
+export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurChain,nativeBindMaterialBlurWord} from "./public-scalars.mjs";

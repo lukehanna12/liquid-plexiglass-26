@@ -1695,6 +1695,11 @@ pub mod optics {
         pub use crate::public::BlurContext;
         pub use crate::public::ResolvedBlurContext;
         pub use crate::public::ResolvedBlurResult;
+        pub use crate::public::{
+            native_appkit_inactive_material, native_bind_material_blur_word,
+            native_material_blur_chain, native_material_scalars, NativeAppKitInactiveMaterial,
+            NativeMaterialBlurChainInput, NativeMaterialBlurChainResult, NativeMaterialScalars,
+        };
         pub use crate::{native_mounted_filter_scalars, MountedFilterScalars};
     }
     pub mod bindings {

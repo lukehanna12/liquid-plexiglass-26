@@ -295,3 +295,13 @@ namespace-specific explicit union ownership, inactive profile, explicit
 generation snapshots and preserved residuals. No baseline operation is
 promoted to native-proof; private source/material/clock and arbitrary
 replacement/merger producers remain unresolved.
+
+### Pass 15 | Material scalar and blur producer
+
+See [NATIVE_MATERIAL_V1.md](NATIVE_MATERIAL_V1.md). Finite inactive public
+AppKit and mounted group geometry, retained active 2x arithmetic, exact
+resolved scalar words, and 12 ordinary-copy offscreen causal radius/cache
+chains with 36 actual encoder joins. All five primary operations remain
+bounded-native and LG-P-SCALARS stays OPEN. The 90 Pass 14 temporal
+material discrepancies and 48 unresolved groups are explicitly isolated.
+No new active fractional-scale analysis or unrestricted producer claim.

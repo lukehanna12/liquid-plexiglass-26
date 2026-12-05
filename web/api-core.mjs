@@ -979,3 +979,5 @@ export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";
 
 
 export {nativePublicBlitBGRA8Downsample,nativePublicBlitBGRA8SRGBDownsample,nativePublicBlitXRDownsample,NativeEncodedMipTexture} from "./bgra8-sampler.mjs";
+
+export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurChain,nativeBindMaterialBlurWord} from "./public-scalars.mjs";

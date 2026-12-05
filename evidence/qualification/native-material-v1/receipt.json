@@ -1,0 +1,57 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "oracleCommit": "db696c3a43f0d1284103e4059c1cfe01ef7ca484",
+  "counts": {
+    "appkit-discovery": 68,
+    "exactScalarWords": 15947,
+    "exactBooleanFields": 862,
+    "emptyModels": 8,
+    "negativeSizes": 16,
+    "appkit-heldout": 56,
+    "mounted": 32,
+    "mountedElements": 48,
+    "mountedF64NotF32": 12,
+    "retained-active": 241,
+    "retained-reactivation": 22,
+    "effectiveNonidentityAffines": 5,
+    "requestedAffineNotRealized": 7,
+    "chain-discovery": 6,
+    "radiusWriterAfterJoins": 11,
+    "encoderByteJoins": 36,
+    "ordinaryCacheJoins": 12,
+    "radiusWordJoins": 12,
+    "chain-heldout": 6,
+    "integerBoundsJoins": 6,
+    "directGlobalGateJoins": 6
+  },
+  "pass14ResidualIsolation": {
+    "observations": 26,
+    "fields": {
+      "temporalExtrema": 80,
+      "temporalInsertMinOrPhase": 10
+    },
+    "unresolvedGroups": 48
+  },
+  "activeClampObservedWords": {
+    "000000000000f03f": 94,
+    "00000020228ff03f": 1,
+    "00000040a9a6f03f": 1,
+    "00000060e4f4f03f": 1,
+    "000000801f1df13f": 50,
+    "000000805ea8f03f": 1,
+    "000000806003f63f": 112,
+    "000000a0a6d6f03f": 1,
+    "000000c0987ef03f": 1,
+    "000000e07c02f13f": 1
+  },
+  "unresolved": [
+    "unrestricted activation, geometry history, interaction and material branch selection",
+    "one discovery radius post-write checkpoint; caller entry still observed",
+    "capture crop/allocation and integer dimensions producer",
+    "unobserved alternate scale writers, global gate producer and radius-5 branch",
+    "active fractional-scale diagnostic remains blocked; no retry",
+    "actual native source texture and capture timing",
+    "adaptive active clamp, color matrices and headroom selection not inferred"
+  ],
+  "scope": "Explicit resolved extrema and ordinary offscreen blur copy path; not unrestricted scalar selection or native texture equivalence"
+}

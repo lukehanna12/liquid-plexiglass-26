@@ -3452,3 +3452,277 @@ pub fn native_capture_surface_descriptor(
         pre_mipmap_scale: resolved.capture_scale,
     }))
 }
+
+// Pass 15: bounded scalar arithmetic on explicit material extrema. The
+// profile and dimensions are not inferred from activation or presentation.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeMaterialScalars {
+    pub style: Style,
+    pub scheme: Scheme,
+    pub profile: ContainerMaterialProfile,
+    pub filter: ContainerFilterScalars,
+    pub refraction_distance0: f64,
+    pub refraction_distance1: f64,
+    pub blur_distances: [f64; 5],
+    pub blur_opacities: [f64; 5],
+    pub refraction_opacity: f64,
+    pub sdr_gradient_distances: [f64; 2],
+    pub sdr_holding_tone_enabled: bool,
+    pub sdr_holding_tone_white: f64,
+    pub shadow_distance_offset: f64,
+    pub face_opacity: f64,
+    pub bleed_distances: [f64; 2],
+    pub clamp_preserve_hue: bool,
+    pub max_headroom: f64,
+}
+pub fn native_material_scalars(
+    style: Style,
+    scheme: Scheme,
+    profile: ContainerMaterialProfile,
+    lo: f64,
+    hi: f64,
+    display_scale: f64,
+) -> Result<NativeMaterialScalars> {
+    let active = profile == ContainerMaterialProfile::Active;
+    if style == Style::Identity
+        || !finite(&[lo, hi, display_scale])
+        || lo < 0.
+        || hi < lo
+        || hi > 380.
+        || !(0.625..=6.25).contains(&display_scale)
+        || active && (lo < 8. || hi > 200. || display_scale != 2.)
+    {
+        return Err(Error("outside qualified material operands"));
+    }
+    let regular = style == Style::Regular;
+    let t = ((hi - 48.) / 112.).clamp(0., 1.);
+    let b = ((hi - 64.) / 96.).clamp(0., 1.);
+    let shadow = if scheme == Scheme::Light {
+        0.5f32
+    } else {
+        0.4f32
+    };
+    let bleed = if scheme == Scheme::Light {
+        0.5f32
+    } else {
+        0.8f32
+    };
+    let filter = ContainerFilterScalars {
+        min_dimension: lo,
+        max_dimension: hi,
+        blur_radius: if active {
+            if regular {
+                4. / 3. + (4. - 4. / 3.) * t
+            } else {
+                1.
+            }
+        } else {
+            native_public_blur_radius(regular, [hi, hi])?
+        },
+        inner_amount: if lo == 0. {
+            0.
+        } else {
+            ((if regular { -0.8 } else { -1. }) * lo).max(-60.)
+        },
+        inner_height: ((if regular { 0.25 } else { 0.36 }) * lo).min(20.),
+        outer_amount: if active { 0.2 * hi } else { 0. },
+        outer_height: if active { 0.125 * hi } else { 0. },
+        bleed_amount: if regular { 0.35 * hi } else { 0. },
+        bleed_height: if regular { 0.35 * hi } else { 0. },
+        bleed_blur_radius: if active && regular && hi > 64. {
+            0.7 * hi
+        } else {
+            0.
+        },
+        bleed_opacity: if active && regular {
+            f64::from(bleed * (b as f32))
+        } else {
+            0.
+        },
+        shadow_amount: (0.625 * hi).min(75.),
+        shadow_height: 0.4 * hi,
+        shadow_radius: if active && regular { 24. } else { 0. },
+        shadow_blur_radius: if active && regular && hi > 64. {
+            40.
+        } else {
+            0.
+        },
+        shadow_opacity: if active && regular {
+            f64::from(0.25f32 + (shadow - 0.25f32) * ((1. - t) as f32))
+        } else {
+            0.
+        },
+        shadow_vibrancy_contribution: if active && regular { b } else { 0. },
+        sdr_shadow_opacity: if active {
+            f64::from(0.08f32 + 0.16f32 * (t as f32))
+        } else {
+            0.
+        },
+        blur_distance0: if active { -0.5 * lo } else { 0. },
+        blur_distance4: if active && regular { 0.2 * hi } else { 0. },
+    };
+    Ok(NativeMaterialScalars {
+        style,
+        scheme,
+        profile,
+        filter,
+        refraction_distance0: -1.,
+        refraction_distance1: 1. / display_scale - 1.,
+        blur_distances: [
+            filter.blur_distance0,
+            if active { -1. } else { 0. },
+            0.,
+            0.,
+            filter.blur_distance4,
+        ],
+        blur_opacities: [
+            1.,
+            if active { 0.5 } else { 1. },
+            if active { 0.5 } else { 1. },
+            1.,
+            1.,
+        ],
+        refraction_opacity: if active && regular {
+            f64::from(0.3f32)
+        } else {
+            0.
+        },
+        sdr_gradient_distances: if active { [-1., -0.5] } else { [0., 0.] },
+        sdr_holding_tone_enabled: active,
+        sdr_holding_tone_white: if active { f64::from(0.97f32) } else { 1. },
+        shadow_distance_offset: 0.,
+        face_opacity: 1.,
+        bleed_distances: [1., 0.],
+        clamp_preserve_hue: false,
+        max_headroom: 9999.,
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeAppKitInactiveMaterial {
+    pub frame: [f64; 4],
+    pub material: NativeMaterialScalars,
+    pub raw_layer_scale: f32,
+    pub empty: bool,
+}
+/// Fresh hidden/non-key AppKit single-element material. Empty standardized
+/// model rectangles are allowed, without implying a drawable capture.
+pub fn native_appkit_inactive_material(
+    style: Style,
+    scheme: Scheme,
+    rect: [f64; 4],
+) -> Result<NativeAppKitInactiveMaterial> {
+    let frame = native_public_standard_rect(rect)?;
+    let d = frame[2].min(frame[3]);
+    Ok(NativeAppKitInactiveMaterial {
+        frame,
+        material: native_material_scalars(
+            style,
+            scheme,
+            ContainerMaterialProfile::Inactive,
+            d,
+            d,
+            2.,
+        )?,
+        raw_layer_scale: if style == Style::Regular { 0.25 } else { 0.5 },
+        empty: frame[2] == 0. || frame[3] == 0.,
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeMaterialBlurChainInput {
+    pub radius: f64,
+    pub other_radius: f64,
+    pub raw_layer_scale: f32,
+    pub renderer_reciprocal: u32,
+    pub helper_width: u32,
+    pub helper_height: u32,
+    pub readback_affine: [f64; 4],
+    pub global_mip_gate: u8,
+    pub pre_mipmap_scale: Option<f64>,
+    pub render_affine: Option<[f64; 4]>,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeMaterialBlurChainResult {
+    pub mip: MipSelection,
+    pub factor: f32,
+    pub radius_operand: f32,
+    pub other_operand: f32,
+    pub physical_radius: f64,
+    pub group_radius: f32,
+    pub group_other_radius: f32,
+    pub capture_scale: f32,
+    pub pre_mipmap_scale: f32,
+    pub transform_scale: f64,
+    pub render_transform_scale: f64,
+    pub selected_surface_scale: f64,
+    pub uniform_factor: f32,
+    pub blur_word: f32,
+    pub blur_word_bits: u32,
+}
+/// Explicit ordinary copy path, or a separate supplied pre-mipmap scale
+/// for alternate writers. Helper dimensions/global gate remain operands.
+pub fn native_material_blur_chain(
+    c: NativeMaterialBlurChainInput,
+) -> Result<NativeMaterialBlurChainResult> {
+    if !c.radius.is_finite()
+        || c.radius.is_sign_negative()
+        || !c.other_radius.is_finite()
+        || !((c.other_radius as f32) > 0.)
+        || !((c.radius as f32).is_finite() && (c.other_radius as f32).is_finite())
+    {
+        return Err(Error("invalid ordinary material chain radius operands"));
+    }
+    let capture_scale = native_capture_scale(c.raw_layer_scale, c.renderer_reciprocal)?;
+    let transform_scale = native_readback_transform_scale(c.readback_affine)?;
+    let helper = native_blur_caller_with_gate(
+        BlurCaller {
+            helper_width: c.helper_width,
+            helper_height: c.helper_height,
+            radius: c.radius,
+            other_radius: c.other_radius,
+            capture_scale: f64::from(capture_scale),
+            transform_scale,
+        },
+        c.global_mip_gate,
+    )?;
+    let resolved = native_resolved_blur(
+        c.radius,
+        ResolvedBlurContext {
+            readback_affine: c.render_affine.unwrap_or(c.readback_affine),
+            pre_mipmap_scale: c.pre_mipmap_scale.unwrap_or(f64::from(capture_scale)),
+            surface_flags: helper.mip.surface_flags as u16,
+        },
+    )?;
+    let uniform_factor =
+        (resolved.transform_scale * resolved.selected_surface_scale) as f32 * 1.6f32;
+    Ok(NativeMaterialBlurChainResult {
+        mip: helper.mip,
+        factor: helper.factor,
+        radius_operand: helper.radius_operand,
+        other_operand: helper.other_operand,
+        physical_radius: c.radius,
+        group_radius: c.radius as f32,
+        group_other_radius: c.other_radius as f32,
+        capture_scale,
+        pre_mipmap_scale: resolved.capture_scale,
+        transform_scale,
+        render_transform_scale: resolved.transform_scale,
+        selected_surface_scale: resolved.selected_surface_scale,
+        uniform_factor,
+        blur_word: resolved.blur_word,
+        blur_word_bits: resolved.blur_word.to_bits(),
+    })
+}
+
+/// Transport exactly the blur word without modifying any other byte. The
+/// template is an independently resolved binding, not an automatic encoder.
+pub fn native_bind_material_blur_word(template: &[u8], blur_word_bits: u32) -> Result<Vec<u8>> {
+    if !matches!(template.len(), 224 | 264 | 272) || blur_word_bits > 0x7f7fffff {
+        return Err(Error("invalid resolved blur binding"));
+    }
+    let mut out = template.to_vec();
+    let offset = if out.len() == 224 { 40 } else { 88 };
+    out[offset..offset + 4].copy_from_slice(&blur_word_bits.to_le_bytes());
+    Ok(out)
+}

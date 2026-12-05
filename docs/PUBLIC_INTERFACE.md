@@ -414,3 +414,21 @@ nativeResolvedContainerOwnership / native_resolved_container_ownership compares
 two explicit snapshots; it does not predict native allocation lifetime.
 The default rendering paths are unchanged. See NATIVE_CONTAINER_V1.md for the
 bounded evidence domain, 90 material-field residuals and open producer joins.
+
+### Bounded material scalar and blur chain (Pass 15)
+
+The root and optics/blur entrypoints expose nativeMaterialScalars,
+nativeAppKitInactiveMaterial, nativeMaterialBlurChain and
+nativeBindMaterialBlurWord (Rust snake_case equivalents). The exact
+resolved profile, min/max dimension and display scale inputs must be
+provided; active fractional display scales are rejected. Fresh inactive
+AppKit rectangle standardization is a distinct route, not a mounted
+SwiftUI geometry selector. The ordinary blur chain takes explicit integer
+helper dimensions, global gate, raw layer scale and renderer reciprocal,
+physical/other radius and read-back affine. Alternate pre-mipmap scale
+and render affine are separate optional resolved operands. The result
+distinguishes Double physical radius, Float32 group words, helper inputs,
+capture/pre-mip/selected scales, factor and uniform word bits.
+The word binder preserves every other template byte, and rejects invalid
+layout size or nonfinite/negative word. See NATIVE_MATERIAL_V1.md for
+exact finite qualification and remaining selector/transport limitations.

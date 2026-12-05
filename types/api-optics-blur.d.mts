@@ -14,3 +14,6 @@ export type {PublicFilterScalars} from "./index.mjs";
 export type {BlurCallerResult} from "./index.mjs";
 
 export type {MountedFilterScalars} from "./index.mjs";
+
+export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurChain,nativeBindMaterialBlurWord} from "./index.mjs";
+export type {NativeMaterialScalars,NativeMaterialBlurChainOptions,NativeMaterialBlurChainResult} from "./index.mjs";

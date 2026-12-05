@@ -7,7 +7,7 @@ export function decodeAirBackgroundUniforms(bytes,{layout,edr}={}){
  const offset=layout==="base224"?0:48,d=new DataView(bytes.buffer,bytes.byteOffset+offset,bytes.byteLength-offset);
  const f=i=>d.getFloat32(i,true),h=i=>decodeBinary16(d.getUint16(i,true));
  const amount=f(48),inv=f(52),opacity=h(180);
- const bleed=Object.freeze({rows:Object.freeze(Array.from({length:12},(_,i)=>h(104+2*i))),darken:Object.freeze([h(184),h(186)]),amount,height:opacity===0&&!(inv>0)?1:1/inv,blurWord:f(44),start:h(176),end:h(178),opacity});
+ const bleed=Object.freeze({rows:Object.freeze(Array.from({length:12},(_,i)=>h(104+2*i))),darken:Object.freeze([h(184),h(186)]),amount,height:opacity===0&&(!(inv>0)||amount===0&&inv===Infinity)?1:1/inv,blurWord:f(44),start:h(176),end:h(178),opacity});
  validateAirBleed(bleed);
  const noBleed=Uint8Array.from(bytes);new DataView(noBleed.buffer).setUint16(offset+180,0,true);
  return Object.freeze({uniforms:decodeAirNoBleedUniforms(noBleed,{layout,edr}),bleed});

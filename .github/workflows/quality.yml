@@ -59,6 +59,7 @@ jobs:
       - run: python3 native/observation/verify_capture_grid_scenes.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/container-v1/verify.py
+      - run: python3 native/material-v1/verify.py
       - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py
       - run: python3 native/source-v1/arithmetic.py
@@ -162,6 +163,7 @@ jobs:
       - run: node scripts/native-clock-scale-gpu-check.mjs
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs
+      - run: node scripts/native-material-v1-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
       - run: npm run check:extensions:gpu
       - uses: actions/upload-artifact@v4

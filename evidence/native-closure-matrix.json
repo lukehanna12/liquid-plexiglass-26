@@ -868,14 +868,18 @@
         "env-public",
         "geometry-public"
       ],
-      "remainingOrProofScope": "Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs.",
+      "remainingOrProofScope": "Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs. Pass 15: 124 fresh hidden AppKit observations (16 negative size standardizations, eight empty models), 32 mounted non-key inactive groups with 48 elements, tint/enabled/interactive descriptor and fractional scale controls; explicit inactive AppKit descriptor and resolved material profile. General public geometry/environment, actual interaction/activation and historical group extrema producers remain unestablished.",
       "evidence": [
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "evidence/qualification/native-material-v1/gpu-receipt.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs. Pass 15: 124 fresh hidden AppKit observations (16 negative size standardizations, eight empty models), 32 mounted non-key inactive groups with 48 elements, tint/enabled/interactive descriptor and fractional scale controls; explicit inactive AppKit descriptor and resolved material profile. General public geometry/environment, actual interaction/activation and historical group extrema producers remain unestablished."
     },
     {
       "id": "material-face-selector",
@@ -936,7 +940,7 @@
       "prerequisites": [
         "source-capture"
       ],
-      "remainingOrProofScope": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector.",
+      "remainingOrProofScope": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector. Pass 15: 12 new ordinary zero-reciprocal cache chains to actual encoder words, six direct global gate reads; alternate writers and actual source resource remain open.",
       "evidence": [
         "docs/BLUR_HELPER.md",
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
@@ -954,12 +958,14 @@
         "evidence/qualification/native-source-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
-        "evidence/qualification/native-source-v1/fused-frontier.json"
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector. Pass 15: 12 new ordinary zero-reciprocal cache chains to actual encoder words, six direct global gate reads; alternate writers and actual source resource remain open."
     },
     {
       "id": "material-filter-scalar",
@@ -975,16 +981,20 @@
         "source-scale",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously.",
       "evidence": [
         "docs/RESOLVED_FILTER.md",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "evidence/qualification/native-material-v1/gpu-receipt.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously."
     },
     {
       "id": "material-bind-layout",
@@ -3294,17 +3304,19 @@
         "geometry-container-bounds",
         "material-filter-scalar"
       ],
-      "remainingOrProofScope": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open.",
+      "remainingOrProofScope": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open. Pass 15: finite static resolved profile scalar precision verified; prior 90 residuals isolated as 80 temporal extrema and 10 insertion min/phase fields, 48 unresolved groups. No historical selector inferred.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_CONTAINER_V1.md",
         "evidence/qualification/native-container-v1/receipt.json",
-        "native/container-v1/verify.py"
+        "native/container-v1/verify.py",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
-      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
+      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open. Pass 15: finite static resolved profile scalar precision verified; prior 90 residuals isolated as 80 temporal extrema and 10 insertion min/phase fields, 48 unresolved groups. No historical selector inferred."
     },
     {
       "id": "material-blur-radius",
@@ -3317,14 +3329,18 @@
         "material-public",
         "geometry-public"
       ],
-      "remainingOrProofScope": "Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved.",
+      "remainingOrProofScope": "Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved. Pass 15: fresh hidden AppKit public min dimension, mounted resolved group max and retained active interpolation/clamp order, 12 DesignLibrary Double return and SDFStyle +152 doubled-radius joins, 12 caller radius words, 11 observed group radius post-writes (one checkpoint absent). Bounded interpolation and explicit geometry; unrestricted private radius/size selector, temporal material and radius-5 regime lineage unresolved.",
       "evidence": [
-        "docs/BLUR_HELPER.md"
+        "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "evidence/qualification/native-material-v1/gpu-receipt.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved. Pass 15: fresh hidden AppKit public min dimension, mounted resolved group max and retained active interpolation/clamp order, 12 DesignLibrary Double return and SDFStyle +152 doubled-radius joins, 12 caller radius words, 11 observed group radius post-writes (one checkpoint absent). Bounded interpolation and explicit geometry; unrestricted private radius/size selector, temporal material and radius-5 regime lineage unresolved."
     },
     {
       "id": "material-blur-word",
@@ -3338,14 +3354,18 @@
         "source-scale",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Retained radius/transform/Surface words; general upstream selection remains.",
+      "remainingOrProofScope": "Retained radius/transform/Surface words; general upstream selection remains. Pass 15: 12 ordinary cache-to-CPU word chains, five effective nonidentity affines, 36 actual complete 264-byte mapped/encoder joins. Explicit separate capture/pre-mip scale, render affine, bit7 and Float32 products; raw four-byte binder preserves opaque half/float lanes. Clear dead +Inf inverse bleed accepted only at zero amount/opacity. Physical Apple GPU 72 words, 24 synthetic-source composed frames; no native compositor/source texture equivalence. Alternate writers and actual resource/timing lineage open.",
       "evidence": [
-        "docs/BLUR_HELPER.md"
+        "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "evidence/qualification/native-material-v1/gpu-receipt.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Retained radius/transform/Surface words; general upstream selection remains."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Retained radius/transform/Surface words; general upstream selection remains. Pass 15: 12 ordinary cache-to-CPU word chains, five effective nonidentity affines, 36 actual complete 264-byte mapped/encoder joins. Explicit separate capture/pre-mip scale, render affine, bit7 and Float32 products; raw four-byte binder preserves opaque half/float lanes. Clear dead +Inf inverse bleed accepted only at zero amount/opacity. Physical Apple GPU 72 words, 24 synthetic-source composed frames; no native compositor/source texture equivalence. Alternate writers and actual resource/timing lineage open."
     },
     {
       "id": "material-blur-helper",
@@ -3358,14 +3378,18 @@
         "material-blur-word",
         "source-mip-dimensions"
       ],
-      "remainingOrProofScope": "Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline.",
+      "remainingOrProofScope": "Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline. Pass 15: 12 actual same-thread helper size/operand/level/count/Surface joins, six direct copied integer bounds and six global gate reads (zero), two observed flag branches; actual crop/allocation/helper dimensions and unrestricted gate/secondary-radius/alternate writer producer not established.",
       "evidence": [
-        "docs/BLUR_HELPER.md"
+        "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "evidence/qualification/native-material-v1/gpu-receipt.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline. Pass 15: 12 actual same-thread helper size/operand/level/count/Surface joins, six direct copied integer bounds and six global gate reads (zero), two observed flag branches; actual crop/allocation/helper dimensions and unrestricted gate/secondary-radius/alternate writer producer not established."
     },
     {
       "id": "sdf.clip",

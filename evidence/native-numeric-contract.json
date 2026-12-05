@@ -711,11 +711,13 @@
       "id": "geometry-container-material",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Explicit inactive min/max and phase arithmetic bounded by mounted controls (90 field residuals retained); active phase 1 only in new API. Actual dimension/phase selection and offscreen binding producer unestablished.",
+      "rule": "Explicit inactive min/max and phase arithmetic bounded by mounted controls (90 field residuals retained); active phase 1 only in new API. Pass 15 independently confirms finite static extrema arithmetic; historical dimension/phase selection and general offscreen producer remain unestablished.",
       "evidence": [
         "docs/NATIVE_CONTAINER_V1.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-container-v1/receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
         "native/container-v1/verify.py"
       ],
       "registeredSourcePaths": [
@@ -724,7 +726,7 @@
         "types/index.d.mts",
         "web/api-core.mjs"
       ],
-      "residual": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
+      "residual": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open. Pass 15: finite static resolved profile scalar precision verified; prior 90 residuals isolated as 80 temporal extrema and 10 insertion min/phase fields, 48 unresolved groups. No historical selector inferred."
     },
     {
       "id": "geometry-container-union",
@@ -954,17 +956,24 @@
       "id": "material-blur-helper",
       "ledgerStatus": "bounded-native",
       "contract": "blur",
-      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Pass 15: 12 ordinary offscreen causal chains with exact Double radius and Float32 helper/cache/encoder word, six actual bounds/global gate reads, 36 mapped byte joins. Separate pre-mipmap scale and render affine operands; two separate Float32 products for uniform factor and word. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale, alternate writers or actual integer dimensions.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-material-v1/gpu-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/native_filter.rs",
         "rust/public.rs",
         "types/index.d.mts",
         "web/air-mip-source.mjs",
+        "web/air-uniforms.mjs",
         "web/api-core.mjs",
         "web/continuous.wgsl",
         "web/dashboard-glass-material.js",
@@ -975,41 +984,59 @@
         "web/public-scalars.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline."
+      "residual": "Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline. Pass 15: 12 actual same-thread helper size/operand/level/count/Surface joins, six direct copied integer bounds and six global gate reads (zero), two observed flag branches; actual crop/allocation/helper dimensions and unrestricted gate/secondary-radius/alternate writer producer not established."
     },
     {
       "id": "material-blur-radius",
       "ledgerStatus": "bounded-native",
       "contract": "blur",
-      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Pass 15: 12 ordinary offscreen causal chains with exact Double radius and Float32 helper/cache/encoder word, six actual bounds/global gate reads, 36 mapped byte joins. Separate pre-mipmap scale and render affine operands; two separate Float32 products for uniform factor and word. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale, alternate writers or actual integer dimensions.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-material-v1/gpu-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/native_filter.rs",
         "rust/public.rs",
+        "types/index.d.mts",
+        "web/air-uniforms.mjs",
         "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved."
+      "residual": "Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved. Pass 15: fresh hidden AppKit public min dimension, mounted resolved group max and retained active interpolation/clamp order, 12 DesignLibrary Double return and SDFStyle +152 doubled-radius joins, 12 caller radius words, 11 observed group radius post-writes (one checkpoint absent). Bounded interpolation and explicit geometry; unrestricted private radius/size selector, temporal material and radius-5 regime lineage unresolved."
     },
     {
       "id": "material-blur-word",
       "ledgerStatus": "bounded-native",
       "contract": "blur",
-      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Pass 15: 12 ordinary offscreen causal chains with exact Double radius and Float32 helper/cache/encoder word, six actual bounds/global gate reads, 36 mapped byte joins. Separate pre-mipmap scale and render affine operands; two separate Float32 products for uniform factor and word. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale, alternate writers or actual integer dimensions.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-material-v1/gpu-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/native_filter.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/air-uniforms.mjs",
+        "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Retained radius/transform/Surface words; general upstream selection remains."
+      "residual": "Retained radius/transform/Surface words; general upstream selection remains. Pass 15: 12 ordinary cache-to-CPU word chains, five effective nonidentity affines, 36 actual complete 264-byte mapped/encoder joins. Explicit separate capture/pre-mip scale, render affine, bit7 and Float32 products; raw four-byte binder preserves opaque half/float lanes. Clear dead +Inf inverse bleed accepted only at zero amount/opacity. Physical Apple GPU 72 words, 24 synthetic-source composed frames; no native compositor/source texture equivalence. Alternate writers and actual resource/timing lineage open."
     },
     {
       "id": "material-clear-face",
@@ -1070,36 +1097,53 @@
       "id": "material-filter-scalar",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite resolved scalar rows; actual private input selection and order unestablished.",
+      "rule": "431 finite material rows: 15,947 exact numeric words, 862 Boolean fields; active Regular binary64 endpoint difference and separate Float32 opacity interpolation; explicit min/max and display scale, active 2x only. 90 historical residual fields isolated; private adaptive clamp, color, phase and input selection unestablished.",
       "evidence": [
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/RESOLVED_FILTER.md",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-material-v1/gpu-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/native_filter.rs",
         "rust/public.rs",
+        "types/index.d.mts",
+        "web/air-uniforms.mjs",
         "web/api-core.mjs",
-        "web/native-filter.mjs"
+        "web/native-filter.mjs",
+        "web/public-scalars.mjs"
       ],
-      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously."
     },
     {
       "id": "material-public",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Public descriptor selection, native resolved numeric inputs and arbitrary environment unestablished.",
+      "rule": "Fresh hidden AppKit signed rectangle standardization and inactive style descriptor; mounted realized binary64 extrema separate from standalone snapped Float32 content geometry. Unrestricted public layout, environment and material history unestablished.",
       "evidence": [
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "docs/NATIVE_MATERIAL_V1.md",
+        "evidence/qualification/native-material-v1/gpu-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
+        "native/material-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/native_filter.rs",
         "rust/public.rs",
+        "types/index.d.mts",
+        "web/air-uniforms.mjs",
         "web/api-core.mjs",
         "web/continuous.wgsl",
         "web/dashboard-glass-material.js",
         "web/dashboard-glass-model.js",
-        "web/gpu-evaluator.mjs"
+        "web/gpu-evaluator.mjs",
+        "web/public-scalars.mjs"
       ],
-      "residual": "Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs."
+      "residual": "Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs. Pass 15: 124 fresh hidden AppKit observations (16 negative size standardizations, eight empty models), 32 mounted non-key inactive groups with 48 elements, tint/enabled/interactive descriptor and fractional scale controls; explicit inactive AppKit descriptor and resolved material profile. General public geometry/environment, actual interaction/activation and historical group extrema producers remain unestablished."
     },
     {
       "id": "material-tint-graph",
@@ -1297,6 +1341,7 @@
       "registeredSourcePaths": [
         "rust/air_material.rs",
         "rust/air_optics.rs",
+        "rust/native_filter.rs",
         "web/air-material.mjs",
         "web/air-optics-gpu.mjs",
         "web/air-optics.mjs",
@@ -2311,15 +2356,17 @@
       "id": "source-mip-dimensions",
       "ledgerStatus": "bounded-native",
       "contract": "blur",
-      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Pass 15: 12 ordinary offscreen causal chains with exact Double radius and Float32 helper/cache/encoder word, six actual bounds/global gate reads, 36 mapped byte joins. Separate pre-mipmap scale and render affine operands; two separate Float32 products for uniform factor and word. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale, alternate writers or actual integer dimensions.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/NATIVE_SOURCE_V1.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
         "evidence/qualification/native-source-v1/receipt.json",
+        "native/material-v1/verify.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
@@ -2370,11 +2417,12 @@
       "id": "source-scale",
       "ledgerStatus": "bounded-native",
       "contract": "blur",
-      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Pass 15: 12 ordinary offscreen causal chains with exact Double radius and Float32 helper/cache/encoder word, six actual bounds/global gate reads, 36 mapped byte joins. Separate pre-mipmap scale and render affine operands; two separate Float32 products for uniform factor and word. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale, alternate writers or actual integer dimensions.",
       "evidence": [
         "docs/BLUR_HELPER.md",
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
         "docs/NATIVE_CAPTURE_GRID.md",
+        "docs/NATIVE_MATERIAL_V1.md",
         "docs/NATIVE_SOURCE_V1.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-capture-descriptor/receipt.json",
@@ -2382,10 +2430,12 @@
         "evidence/qualification/native-capture-grid/receipt.json",
         "evidence/qualification/native-capture-grid/scene-receipt.json",
         "evidence/qualification/native-capture-grid/surface-receipt.json",
+        "evidence/qualification/native-material-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
         "evidence/qualification/native-source-v1/receipt.json",
+        "native/material-v1/verify.py",
         "native/observation/verify_capture_descriptor.py",
         "native/observation/verify_capture_grid.py",
         "native/observation/verify_capture_grid_scenes.py",
@@ -2399,7 +2449,7 @@
         "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector."
+      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 12: Reuses Pass 11 explicit scale/flags; no new actual Glass source scale or allocation join. Public sampling does not establish native scale/selector. Pass 15: 12 new ordinary zero-reciprocal cache chains to actual encoder words, six direct global gate reads; alternate writers and actual source resource remain open."
     },
     {
       "id": "time-animation-merge-dispatch",

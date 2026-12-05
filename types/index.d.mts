@@ -543,3 +543,12 @@ export function nativeResolvedBackdropReduction(input:ResolvedBackdropReduction)
 export function nativeBackdropObserverTarget(notification:number):number;
 /** Admission is explicitly host supplied; native scheduler is not inferred. */
 export function resolvedBackdropDelivery(input:ResolvedBackdropReduction,delivery:"accepted"|"stale"|"cancelled"):Readonly<{delivery:"accepted"|"stale"|"cancelled";raw:number|null;notification:number|null;target:number|null}>;
+
+
+export interface NativeMaterialScalars {readonly style:OpticalStyle;readonly scheme:Scheme;readonly profile:"active"|"inactive";readonly filter:ContainerFilterScalars;readonly refractionDistance0:number;readonly refractionDistance1:number;readonly blurDistances:readonly number[];readonly blurOpacities:readonly number[];readonly refractionOpacity:number;readonly sdrGradientDistances:Vec2;readonly sdrHoldingToneEnabled:boolean;readonly sdrHoldingToneWhite:number;readonly shadowDistanceOffset:number;readonly faceOpacity:number;readonly bleedDistances:Vec2;readonly clampPreserveHue:boolean;readonly maxHeadroom:number}
+export function nativeMaterialScalars(style:OpticalStyle,scheme:Scheme,profile:"active"|"inactive",minDimension:number,maxDimension:number,displayScale:number):NativeMaterialScalars;
+export function nativeAppKitInactiveMaterial(style:OpticalStyle,scheme:Scheme,rect:Rect):Readonly<{frame:Rect;material:NativeMaterialScalars;rawLayerScale:number;empty:boolean}>;
+export interface NativeMaterialBlurChainOptions {radius:number;otherRadius:number;rawLayerScale:number;rendererReciprocal:number;helperWidth:number;helperHeight:number;readbackAffine:Vec4;globalMipGate:number;preMipmapScale?:number;renderAffine?:Vec4}
+export interface NativeMaterialBlurChainResult extends BlurCallerResult {readonly physicalRadius:number;readonly groupRadius:number;readonly groupOtherRadius:number;readonly preMipmapScale:number;readonly renderTransformScale:number;readonly uniformFactor:number;readonly blurWordBits:number}
+export function nativeMaterialBlurChain(options:NativeMaterialBlurChainOptions):NativeMaterialBlurChainResult;
+export function nativeBindMaterialBlurWord(template:Uint8Array,blurWordBits:number):Uint8Array;

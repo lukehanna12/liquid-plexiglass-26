@@ -369,3 +369,74 @@ export function nativeCaptureSurfaceDescriptor({surface,...options}){
  const resolved=nativeResolvedBlur(options.radius,{readbackAffine:options.readbackAffine,preMipmapScale:options.preMipmapScale,surfaceFlags:options.surfaceFlags});
  return Object.freeze({...descriptor,preMipmapScale:resolved.captureScale,selectedSurfaceScale:resolved.selectedSurfaceScale,blurWord:resolved.blurWord});
 }
+
+
+// Pass 15: exact scalar arithmetic on explicitly resolved material extrema.
+// Container analytic bounds retain Double; content-backed standalone layout
+// may narrow to Float32 before this entry. The activation/size producer is
+// deliberately not inferred from a current presentation rectangle.
+export function nativeMaterialScalars(style,scheme,profile,minDimension,maxDimension,displayScale){
+ if(!["regular","clear"].includes(style)||!["dark","light"].includes(scheme)||!["active","inactive"].includes(profile)||
+    ![minDimension,maxDimension,displayScale].every(Number.isFinite)||minDimension<0||maxDimension<minDimension||
+    maxDimension>380||displayScale<.625||displayScale>6.25||
+    profile==="active"&&(minDimension<8||maxDimension>200||displayScale!==2))throw RangeError("Outside qualified material operands");
+ const regular=style==="regular",active=profile==="active",lo=minDimension,hi=maxDimension,f=Math.fround;
+ const t=Math.max(0,Math.min(1,(hi-48)/112)),b=Math.max(0,Math.min(1,(hi-64)/96));
+ const filter=Object.freeze({
+  minDimension:lo,maxDimension:hi,
+  blurRadius:active?(regular?4/3+(4-4/3)*t:1):nativePublicBlurRadius(style,hi,hi),
+  innerAmount:lo===0?0:Math.max(-60,(regular?-.8:-1)*lo),innerHeight:Math.min(20,(regular?.25:.36)*lo),
+  outerAmount:active?.2*hi:0,outerHeight:active?.125*hi:0,
+  bleedAmount:regular?.35*hi:0,bleedHeight:regular?.35*hi:0,
+  bleedBlurRadius:active&&regular&&hi>64?.7*hi:0,bleedOpacity:active&&regular?f(f(scheme==="light"?.5:.8)*f(b)):0,
+  shadowAmount:Math.min(75,.625*hi),shadowHeight:.4*hi,shadowRadius:active&&regular?24:0,
+  shadowBlurRadius:active&&regular&&hi>64?40:0,
+  shadowOpacity:active&&regular?f(.25+f(f(f(scheme==="light"?.5:.4)-.25)*f(1-t))):0,
+  shadowVibrancyContribution:active&&regular?b:0,
+  sdrShadowOpacity:active?f(f(.08)+f(f(.16)*f(t))):0,
+  blurDistance0:active?-.5*lo:0,blurDistance4:active&&regular?.2*hi:0
+ });
+ return Object.freeze({style,scheme,profile,filter,refractionDistance0:-1,refractionDistance1:1/displayScale-1,
+  blurDistances:Object.freeze([filter.blurDistance0,active?-1:0,0,0,filter.blurDistance4]),
+  blurOpacities:Object.freeze([1,active?.5:1,active?.5:1,1,1]),
+  refractionOpacity:active&&regular?f(.3):0,
+  sdrGradientDistances:Object.freeze(active?[-1,-.5]:[0,0]),
+  sdrHoldingToneEnabled:active,sdrHoldingToneWhite:active?f(.97):1,
+  shadowDistanceOffset:0,faceOpacity:1,bleedDistances:Object.freeze([1,0]),clampPreserveHue:false,maxHeadroom:9999
+ });
+}
+
+// Fresh offscreen NSGlassEffectView, non-key inactive, no active inference.
+// A standardized empty model may have filter scalars but not a drawable
+// capture. A display zoom is not a material dimension or surface scale.
+export function nativeAppKitInactiveMaterial(style,scheme,rect){
+ const frame=nativePublicStandardRect(rect),d=Math.min(frame[2],frame[3]);
+ const material=nativeMaterialScalars(style,scheme,"inactive",d,d,2);
+ return Object.freeze({frame,material,rawLayerScale:style==="regular"?.25:.5,empty:frame[2]===0||frame[3]===0});
+}
+
+// Explicit producer chain. Ordinary +0x18 -> +0x1c copy is the default;
+// alternate writers and distinct render affine must be supplied explicitly.
+// The global gate and actual integer helper dimensions are never inferred.
+export function nativeMaterialBlurChain({radius,otherRadius,rawLayerScale,rendererReciprocal,helperWidth,helperHeight,readbackAffine,globalMipGate,preMipmapScale,renderAffine}){
+ if(![radius,otherRadius].every(v=>Number.isFinite(v)&&v>=0&&Number.isFinite(Math.fround(v)))||
+    Object.is(radius,-0)||!(Math.fround(otherRadius)>0)||!Number.isInteger(rendererReciprocal)||!Number.isInteger(globalMipGate))throw RangeError("Invalid explicit material chain operands");
+ const f=Math.fround,captureScale=nativeCaptureScale(rawLayerScale,rendererReciprocal),transformScale=nativeReadbackTransformScale(readbackAffine);
+ const h=nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale,globalMipGate});
+ const resolved=nativeResolvedBlur(radius,{readbackAffine:renderAffine??readbackAffine,preMipmapScale:preMipmapScale??captureScale,surfaceFlags:h.surfaceFlags});
+ const uniformFactor=f(f(resolved.transformScale*resolved.selectedSurfaceScale)*f(1.6)),word=resolved.blurWord;
+ const v=new DataView(new ArrayBuffer(4));v.setFloat32(0,word,true);
+ return Object.freeze({...h,physicalRadius:radius,groupRadius:f(radius),groupOtherRadius:f(otherRadius),
+  preMipmapScale:resolved.captureScale,renderTransformScale:resolved.transformScale,selectedSurfaceScale:resolved.selectedSurfaceScale,
+  uniformFactor,blurWord:word,blurWordBits:v.getUint32(0,true)});
+}
+
+// A word transport only: retain every non-blur byte, including opaque half
+// fields and SDF prefix. The template must already belong to this layout.
+export function nativeBindMaterialBlurWord(template,blurWordBits){
+ if(!(template instanceof Uint8Array)||![224,264,272].includes(template.length)||!Number.isInteger(blurWordBits)||blurWordBits<0||blurWordBits>0x7f7fffff)
+  throw RangeError("Invalid resolved blur binding");
+ const out=Uint8Array.from(template),offset=out.length===224?40:88;
+ new DataView(out.buffer).setUint32(offset,blurWordBits,true);
+ return out;
+}

@@ -106,7 +106,7 @@ pub fn decode(bytes: &[u8], layout: Layout, edr: f64) -> Result<Binding> {
         rows: rows(104),
         darken: [h(184), h(186)],
         amount: f(48),
-        height: if opacity == 0. && !(f(52) > 0.) {
+        height: if opacity == 0. && (!(f(52) > 0.) || f(48) == 0. && f(52) == f64::INFINITY) {
             1.
         } else if f(52).is_finite() && f(52) > 0. {
             1. / f(52)
