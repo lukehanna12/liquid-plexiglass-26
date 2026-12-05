@@ -12,3 +12,4 @@ export {planPresentation,presentationRGBA8,createFramePresenter} from "./present
 export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./native-field.mjs";
 
 export {nativeMountedFilterScalars,nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./public-scalars.mjs";
+export {nativePublicPath,nativePublicOutline} from "./vector-field.mjs";

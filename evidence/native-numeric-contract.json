@@ -710,6 +710,9 @@
       "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -728,7 +731,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Continuous final pixel quadrature preserves RI, not native raster execution."
+      "residual": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved."
     },
     {
       "id": "geometry-public",
@@ -736,23 +739,28 @@
       "contract": "geometry-public",
       "rule": "Public layout/affine and model coordinates remain f64; explicit native layout scale separately rounds edges, ties toward +infinity in observed paths, then divides and narrows content/snapped dimensions to f32 where observed. AABB projection uses separate operations; seven triangle extents differ by one f32 step. No arbitrary layout or private operand reachability.",
       "evidence": [
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
         "rust/public.rs",
+        "rust/vector.rs",
         "web/api-core.mjs",
         "web/continuous.wgsl",
         "web/dashboard-glass-material.js",
         "web/dashboard-glass-model.js",
         "web/gpu-evaluator.mjs",
-        "web/public-scalars.mjs"
+        "web/public-scalars.mjs",
+        "web/vector-field.mjs"
       ],
-      "residual": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open."
+      "residual": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection."
     },
     {
       "id": "geometry-sdf-field",
@@ -762,7 +770,10 @@
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -772,7 +783,7 @@
         "web/gpu-evaluator.mjs",
         "web/native-field.mjs"
       ],
-      "residual": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes."
+      "residual": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force."
     },
     {
       "id": "geometry-sdf-shadow",
@@ -782,14 +793,17 @@
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/native-sdf-frame-closure.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
         "web/native-field.mjs"
       ],
-      "residual": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open."
+      "residual": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open."
     },
     {
       "id": "geometry-vector",
@@ -798,7 +812,10 @@
       "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
@@ -811,7 +828,7 @@
         "web/vector-field.mjs",
         "web/vector-path.wgsl"
       ],
-      "residual": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown."
+      "residual": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open."
     },
     {
       "id": "material-bind-layout",

@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const report=await page.evaluate(async()=>{
-  const {ContinuousScene,Glass,glassEffect,prepareVectorPath,createEvaluator,makeQuery,field,sample,renderUnion,sampleUnion,renderReference,render}=await import("/web/index.mjs");
+  const {ContinuousScene,Glass,glassEffect,prepareVectorPath,nativePublicOutline,createEvaluator,makeQuery,field,sample,renderUnion,sampleUnion,renderReference,render}=await import("/web/index.mjs");
   const source=new ContinuousScene(32,32,Float64Array.from({length:32*32*4},(_,i)=>i%4===3?1:((i*37)%251)/250),{step:[3,3]});
   const line=(a,b)=>[a,b],square=(a,b,c,d)=>[line([a,b],[c,b]),line([c,b],[c,d]),line([c,d],[a,d]),line([a,d],[a,b])];
   const outer=[line([-14,-20],[14,-20]),[[14,-20],[20,-20],[20,-14]],line([20,-14],[20,14]),[[20,14],[20,20],[14,20]],line([14,20],[-14,20]),[[-14,20],[-20,20],[-20,14]],line([-20,14],[-20,-14]),[[-20,-14],[-20,-20],[-14,-20]]];
@@ -38,6 +38,24 @@ try{
    for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>.005)throw Error("Vector frame mismatch");
   }
   if(count<18)throw Error("Insufficient resolved vector queries");
+  let publicPathQueries=0,publicPathMax=0;
+  for(const shape of ["rectangle","circle","capsule","capsule-circular","continuous","circular","uneven-continuous","uneven-circular"]){
+   const contours=nativePublicOutline(shape,[-20,-16,40,32],[5,7,9,3]);
+   const path=prepareVectorPath(contours,{tolerance:.002});
+   const surface=glassEffect({id:"public",rect:[10,10,60,60],shape:"path",path,glass:Glass.clear});
+   const points=[[42.7,41.3],[46.2,42.3],[50.2,37.8],[64.2,42.8],[40.3,62.2]];
+   const gpu=await createEvaluator(source,{path,kernel:"diamond"});adapter=gpu.adapter;
+   try{
+    const actual=await gpu.evaluate(points.map(([x,y])=>makeQuery(surface,x,y)));
+    for(let i=0;i<points.length;i++){
+     const [x,y]=points[i],f=field(surface,x,y),out=actual.subarray(i*16,i*16+16);
+     if(out[11]<0)throw Error("Generated public path unresolved "+shape+" at "+points[i]);
+     const err=Math.abs(out[0]-f.distance);publicPathMax=Math.max(publicPathMax,err);
+     if(err>.004||Math.sign(out[0])!==Math.sign(f.distance))throw Error("Generated public path mismatch "+shape+" "+err);
+     publicPathQueries++;
+    }
+   }finally{gpu.dispose();}
+  }
   const group=[glassEffect({id:"left",rect:[10,10,35,28],shape:"capsule",glass:Glass.regular}),glassEffect({id:"right",rect:[39,14,35,28],shape:"capsule",glass:Glass.regular})];
   let unionMax=0,unionCount=0;
   for(const spacing of [0,8]){
@@ -45,7 +63,7 @@ try{
    const a=await renderUnion(group,source,view,{spacing});
    for(let y=0;y<8;y++)for(let x=0;x<8;x++){const b=sampleUnion(group,source,view.origin[0]+x+.5,view.origin[1]+y+.5,{spacing});for(let k=0;k<4;k++){const e=Math.abs(a[(y*8+x)*4+k]-b[k]);unionMax=Math.max(unionMax,e);if(e>.005)throw Error("Union mismatch "+e);}unionCount++;}
   }
-  return {adapter,resolvedVectorQueries:count,unresolvedVectorQueries:unresolved,exactBoundaryRejections:2,maxDistance,maxColor,unionCount,unionMax,scope:"owned GPU/CPU continuous vector and authored union parity; not native vector or merger equivalence"};
+  return {adapter,resolvedVectorQueries:count,unresolvedVectorQueries:unresolved,exactBoundaryRejections:2,maxDistance,maxColor,publicPathQueries,publicPathMax,unionCount,unionMax,scope:"owned GPU/CPU continuous vector and authored union parity; not native vector or merger equivalence"};
  });
  if(native)assert.ok(!report.adapter.isFallbackAdapter&&/apple/i.test(JSON.stringify(report.adapter)));
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/"+(native?"native-":"")+"vector-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));

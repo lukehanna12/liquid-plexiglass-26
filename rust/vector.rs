@@ -44,7 +44,11 @@ fn lower(c: &[Vec2]) -> f64 {
             hi[k] = hi[k].max(p[k]);
         }
     }
-    let pad = 64. * f64::EPSILON * lo.iter().chain(hi.iter()).fold(1f64, |a, b| a.max(b.abs()));
+    let pad = 64.
+        * f64::EPSILON
+        * lo.iter()
+            .chain(hi.iter())
+            .fold(f64::MIN_POSITIVE, |a, b| a.max(b.abs()));
     (lo[0].max(-hi[0]).max(0.).hypot(lo[1].max(-hi[1]).max(0.)) - pad).max(0.)
 }
 fn nearest(c: &[Vec2], tolerance: f64) -> Result<Vec2> {
@@ -55,7 +59,14 @@ fn nearest(c: &[Vec2], tolerance: f64) -> Result<Vec2> {
         let t = if d == 0. {
             0.
         } else {
-            sat(-(a[0] * b[0] + a[1] * b[1]) / (d * d))
+            let numerator = -(a[0] * b[0] + a[1] * b[1]);
+            let denominator = d * d;
+            if numerator.is_finite() && denominator.is_finite() && denominator >= f64::MIN_POSITIVE
+            {
+                sat(numerator / denominator)
+            } else {
+                sat((-a[0] * (b[0] / d) - a[1] * (b[1] / d)) / d)
+            }
         };
         return Ok(lerp(c[0], c[1], t));
     }
@@ -141,7 +152,7 @@ fn crossing(c: &[Vec2]) -> Result<i32> {
         * f64::EPSILON
         * c.iter()
             .flat_map(|x| x.iter())
-            .fold(1f64, |a, b| a.max(b.abs()));
+            .fold(f64::MIN_POSITIVE, |a, b| a.max(b.abs()));
     for w in ts.windows(2) {
         let (mut lo, mut hi) = (w[0], w[1]);
         let a = at(c, lo)[1];
@@ -175,9 +186,24 @@ fn crossing(c: &[Vec2]) -> Result<i32> {
 fn area(contour: &[Vec<Vec2>]) -> f64 {
     let o = contour[0][0];
     let g = (3f64 / 5.).sqrt() / 2.;
+    // Only orientation is consumed; normalize extremes before products.
+    let extent = contour.iter().flatten().fold(0f64, |m, p| {
+        m.max((p[0] - o[0]).abs()).max((p[1] - o[1]).abs())
+    });
+    if !extent.is_finite() {
+        return f64::NAN;
+    }
+    let unit = if extent > 1e100 || (extent > 0. && extent < 1e-100) {
+        extent
+    } else {
+        1.
+    };
     let mut sum = 0.;
     for c in contour {
-        let a: Vec<Vec2> = c.iter().map(|p| [p[0] - o[0], p[1] - o[1]]).collect();
+        let a: Vec<Vec2> = c
+            .iter()
+            .map(|p| [(p[0] - o[0]) / unit, (p[1] - o[1]) / unit])
+            .collect();
         let n = (a.len() - 1) as f64;
         let d: Vec<Vec2> = a
             .windows(2)
@@ -431,4 +457,248 @@ mod render_tests {
             assert_eq!(path.render(&surface, &scene, &v).unwrap()[0], expected);
         }
     }
+}
+
+/// Bounded public SwiftUI Path element producer, not the private native glass SDF.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PublicPathShape {
+    Rectangle,
+    Circle,
+    Capsule,
+    CircularCapsule,
+    Continuous,
+    Circular,
+    UnevenContinuous,
+    UnevenCircular,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PublicPathElement {
+    pub kind: u8,
+    pub points: Vec<Vec2>,
+}
+pub fn native_public_path(
+    shape: PublicPathShape,
+    rect: [f64; 4],
+    radii: [f64; 4],
+    transform: [f64; 6],
+) -> Result<Vec<PublicPathElement>> {
+    use PublicPathShape::*;
+    if !rect
+        .iter()
+        .chain(&radii)
+        .chain(&transform)
+        .all(|v| v.is_finite())
+    {
+        return Err(Error("invalid public path inputs"));
+    }
+    let f = |v: f64| (v as f32) as f64;
+    let uneven = matches!(shape, UnevenContinuous | UnevenCircular);
+    let continuous = matches!(shape, Capsule | Continuous | UnevenContinuous);
+    let capsule = matches!(shape, Capsule | CircularCapsule);
+    let materialized = transform[1] != 0. || transform[2] != 0.;
+    let [ox, oy, mut w, mut h] = if materialized && !uneven {
+        rect.map(f)
+    } else {
+        rect
+    };
+    let [a, b, c, d, tx, ty] = if uneven || materialized {
+        transform.map(f)
+    } else {
+        transform
+    };
+    let (mut x, mut y) = (ox + w.min(0.), oy + h.min(0.));
+    w = w.abs();
+    h = h.abs();
+    let mut out = Vec::new();
+    let mut add = |kind, pts: &[Vec2]| -> Result<()> {
+        let points: Vec<_> = pts
+            .iter()
+            .map(|&[u, v]| [a * u + c * v + tx, b * u + d * v + ty])
+            .collect();
+        if !points.iter().flatten().all(|v| v.is_finite()) {
+            return Err(Error("public path precision exhausted"));
+        }
+        out.push(PublicPathElement { kind, points });
+        Ok(())
+    };
+    let box_path = |add: &mut dyn FnMut(u8, &[Vec2]) -> Result<()>, x, y, w, h| -> Result<()> {
+        add(0, &[[x, y]])?;
+        add(1, &[[x + w, y]])?;
+        add(1, &[[x + w, y + h]])?;
+        add(1, &[[x, y + h]])?;
+        add(4, &[])
+    };
+    if ![ox, oy, w, h, a, b, c, d, tx, ty]
+        .iter()
+        .all(|v| v.is_finite())
+    {
+        return Err(Error("public path precision exhausted"));
+    }
+    if shape == Rectangle {
+        box_path(&mut add, x, y, w, h)?;
+        return Ok(out);
+    }
+    let q = 0.5522847498;
+    if shape == Circle {
+        let r = w.min(h) / 2.;
+        if w > h {
+            x = ox + (w / 2. - r);
+        }
+        if h > w {
+            y = oy + (h / 2. - r);
+        }
+        w = 2. * r;
+        h = w;
+        add(0, &[[x + w, y + r]])?;
+        for (cx, cy, sx, sy, rev) in [
+            (x + w, y + h, -1., -1., false),
+            (x, y + h, 1., -1., true),
+            (x, y, 1., 1., false),
+            (x + w, y, -1., 1., true),
+        ] {
+            let s = r * (1. - q);
+            let pts = if rev {
+                [[s, 0.], [0., s], [0., r]]
+            } else {
+                [[0., s], [s, 0.], [r, 0.]]
+            };
+            add(3, &pts.map(|[u, v]| [cx + sx * u, cy + sy * v]))?;
+        }
+        add(4, &[])?;
+        return Ok(out);
+    }
+    let (mut rx, mut ry);
+    if uneven {
+        [x, y, w, h] = [x, y, w, h].map(f);
+        let r = radii.map(|v| f(v.max(0.)));
+        if !r.iter().all(|v| v.is_finite()) {
+            return Err(Error("public path precision exhausted"));
+        }
+        let r: [f64; 4] = std::array::from_fn(|i| r[i].min((w / 2.).max(w - r[i ^ 1])));
+        let r: [f64; 4] = std::array::from_fn(|i| r[i].min((h / 2.).max(h - r[3 - i])));
+        rx = r;
+        ry = r;
+    } else {
+        let r = w.min(h) / 2.;
+        rx = [if capsule { r } else { r.min(radii[0]) }; 4];
+        ry = [if capsule { r } else { r.min(radii[1]) }; 4];
+        if rx.iter().chain(&ry).any(|&v| v <= 0.) {
+            if !materialized || capsule || (radii[0] == 0. && radii[1] == 0.) {
+                box_path(&mut add, x, y, w, h)?;
+                return Ok(out);
+            }
+            rx = rx.map(|v| v.max(0.));
+            ry = ry.map(|v| v.max(0.));
+        }
+    }
+    if ![x, y, w, h]
+        .iter()
+        .chain(&rx)
+        .chain(&ry)
+        .all(|v| v.is_finite())
+    {
+        return Err(Error("public path precision exhausted"));
+    }
+    if rx.iter().chain(&ry).all(|&v| v == 0.) {
+        add(0, &[[x + w, y + h / 2.]])?;
+        for p in [[x + w, y + h], [x, y + h], [x, y], [x + w, y]] {
+            add(1, &[p])?;
+        }
+        add(4, &[])?;
+        return Ok(out);
+    }
+    let k = f(1.528665);
+    let u = f(0.96);
+    let v = f(0.82);
+    let axis = |r: f64, l: f64, adj: f64| -> [f64; 7] {
+        if !continuous {
+            return [r, r * (1. - q), 0., 0., 0., 0., 0.];
+        }
+        if r == 0. {
+            return [0.; 7];
+        }
+        let e = (k * r).min(l * r / (r + adj));
+        let t = ((e / r - 1.) / (k - 1.)).clamp(0., 1.);
+        [
+            e,
+            r * (u + (f(1.08849) - u) * t),
+            r * (v + (f(0.868407) - v) * t),
+            r * f(0.631494),
+            r * f(0.372824),
+            r * f(0.16906),
+            r * f(0.0749114),
+        ]
+    };
+    add(0, &[[x + w, y + (h + ry[1] - ry[2]) / 2.]])?;
+    for (i, cx, cy, sx, sy, rev) in [
+        (2, x + w, y + h, -1., -1., false),
+        (3, x, y + h, 1., -1., true),
+        (0, x, y, 1., 1., false),
+        (1, x + w, y, -1., 1., true),
+    ] {
+        let xx = axis(rx[i], w, rx[i ^ 1]);
+        let yy = axis(ry[i], h, ry[3 - i]);
+        let mut pts = if continuous {
+            vec![
+                [0., yy[0]],
+                [0., yy[1]],
+                [0., yy[2]],
+                [xx[6], yy[3]],
+                [xx[5], yy[4]],
+                [xx[4], yy[5]],
+                [xx[3], yy[6]],
+                [xx[2], 0.],
+                [xx[1], 0.],
+                [xx[0], 0.],
+            ]
+        } else {
+            vec![[0., yy[0]], [0., yy[1]], [xx[1], 0.], [xx[0], 0.]]
+        };
+        if rev {
+            pts.reverse();
+        }
+        for p in &mut pts {
+            *p = [cx + sx * p[0], cy + sy * p[1]];
+        }
+        add(1, &pts[..1])?;
+        for chunk in pts[1..].chunks_exact(3) {
+            add(3, chunk)?;
+        }
+    }
+    add(4, &[])?;
+    Ok(out)
+}
+
+/// Original-degree outline for a built-in public shape. No fixed tessellation.
+pub fn native_public_outline(
+    shape: PublicPathShape,
+    rect: [f64; 4],
+    radii: [f64; 4],
+    transform: [f64; 6],
+) -> Result<Vec<Vec<Vec<Vec2>>>> {
+    let elements = native_public_path(shape, rect, radii, transform)?;
+    let first = usize::from(elements[1].kind == 1 && elements.len() > 5);
+    let start = elements[first].points[0];
+    let mut last = start;
+    let mut curves = Vec::new();
+    for el in &elements[first + 1..] {
+        let mut curve = vec![last];
+        if el.kind == 4 {
+            curve.push(start);
+        } else {
+            curve.extend_from_slice(&el.points);
+        }
+        if curve.iter().any(|p| *p != last) {
+            curves.push(curve.clone());
+        }
+        last = *curve.last().unwrap();
+    }
+    if curves.is_empty() {
+        return Err(Error("degenerate public outline"));
+    }
+    let value = area(&curves);
+    if !value.is_finite() || value == 0. {
+        return Err(Error("degenerate public outline"));
+    }
+    Ok(vec![curves])
 }

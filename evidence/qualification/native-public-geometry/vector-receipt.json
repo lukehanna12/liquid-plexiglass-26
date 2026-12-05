@@ -1,0 +1,16 @@
+{
+  "target": "25F80 / Apple M2",
+  "contexts": 192,
+  "query_points": 1728,
+  "fill_decisions": 3456,
+  "repeats": 2,
+  "files": {
+    "vector-input.jsonl": "cec77138ec7f58e3964d57f6c470b1b7e1854bdde6c2216536386ef7216e3d74",
+    "vector-native.jsonl": "06c89fe64f8df343b2c2a06ec4afbd0c6df3e27c92497a45b138aec896886c33",
+    "vector-replay.tsv": "b3d5b48c0d8e4cd1427213598f4a71bb575a5f2e62ba45d96cd5542cf199431e"
+  },
+  "sources": {
+    "native/geometry/VectorContainment.swift": "5d8cbdd1062b2f3efbce4b482bd999e1901f68cdffe339727f401abd7f4eba6b",
+    "native/geometry/vector_cases.py": "e3a55bc49ffc79d58827b8db6cc50cec292a291ea666aa16800e374fbdb3ddff"
+  }
+}

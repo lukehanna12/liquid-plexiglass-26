@@ -5,7 +5,7 @@
 // not stroke centerlines. Overlapping/self-intersecting paths are outside this contract.
 const lerp=(a,b,t)=>[(1-t)*a[0]+t*b[0],(1-t)*a[1]+t*b[1]];
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-function point(p){if(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))throw new RangeError("Finite 2D point required");}
+function point(p){if(!Array.isArray(p)||p.length!==2||!Number.isFinite(p[0])||!Number.isFinite(p[1]))throw new RangeError("Finite 2D point required");}
 function segment(c){if(!Array.isArray(c)||c.length<2||c.length>4)throw new RangeError("Line, quadratic or cubic controls required");c.forEach(point);}
 function split(c,t=.5){
  let row=c.slice(),left=[row[0]],right=[row.at(-1)];
@@ -16,7 +16,7 @@ export function evaluate(c,t){segment(c);if(!Number.isFinite(t)||t<0||t>1)throw 
 function bounds(c,p){
  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
  for(const [x,y] of c){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
- const pad=64*Number.EPSILON*Math.max(1,Math.abs(x0),Math.abs(x1),Math.abs(y0),Math.abs(y1),Math.abs(p[0]),Math.abs(p[1]));
+ const pad=64*Number.EPSILON*Math.max(Number.MIN_VALUE,Math.abs(x0),Math.abs(x1),Math.abs(y0),Math.abs(y1),Math.abs(p[0]),Math.abs(p[1]));
  return Math.max(0,Math.hypot(Math.max(x0-p[0],0,p[0]-x1),Math.max(y0-p[1],0,p[1]-y1))-pad);
 }
 function closestLine(c,p){
@@ -63,7 +63,7 @@ function extremaY(c){
 function crossing(c,p){
  const local=c.map(a=>[a[0]-p[0],a[1]-p[1]]);
  const ts=[0,...extremaY(local),1];let winding=0,uncertain=false;
- const eps=128*Number.EPSILON*Math.max(1,...local.flat().map(Math.abs));
+ const eps=128*Number.EPSILON*Math.max(Number.MIN_VALUE,...local.flat().map(Math.abs));
  for(let i=1;i<ts.length;i++){
   let lo=ts[i-1],hi=ts[i],a=evaluate(local,lo)[1],b=evaluate(local,hi)[1];
   const dir=a<=0&&b>0?1:b<=0&&a>0?-1:0;if(!dir)continue;
@@ -76,10 +76,14 @@ function crossing(c,p){
 }
 function signedArea(c){
  const origin=c[0][0],g=Math.sqrt(3/5)/2;
+ // Only orientation is used. Normalize extreme coordinate magnitudes before products.
+ const extent=c.reduce((m,s)=>s.reduce((m,q)=>Math.max(m,Math.abs(q[0]-origin[0]),Math.abs(q[1]-origin[1])),m),0);
+ if(!Number.isFinite(extent))return NaN;
+ const unit=extent>1e100||extent<1e-100&&extent>0?extent:1;
  const nodes=[.5-g,.5,.5+g],weights=[5/18,4/9,5/18];
  let area=0;
  for(const s of c){
-  const a=s.map(q=>[q[0]-origin[0],q[1]-origin[1]]),n=a.length-1;
+  const a=s.map(q=>[(q[0]-origin[0])/unit,(q[1]-origin[1])/unit]),n=a.length-1;
   const derivative=a.slice(1).map((q,i)=>[(q[0]-a[i][0])*n,(q[1]-a[i][1])*n]);
   for(let i=0;i<3;i++){
    const q=evaluate(a,nodes[i]),d=derivative.length===1?derivative[0]:evaluate(derivative,nodes[i]);
@@ -146,7 +150,8 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
   if(fillRule==="evenodd"||(winding===0)!==(winding+sign===0))active.push(c);
  }
  const coords=active.flat(2),minX=Math.min(...coords.map(p=>p[0])),maxX=Math.max(...coords.map(p=>p[0])),minY=Math.min(...coords.map(p=>p[1])),maxY=Math.max(...coords.map(p=>p[1]));
- const origin=[(minX+maxX)/2,(minY+maxY)/2],scale=Math.max(maxX-minX,maxY-minY);
+ const middle=(a,b)=>Number.isFinite(a+b)?(a+b)/2:a/2+b/2;
+ const origin=[middle(minX,maxX),middle(minY,maxY)],scale=Math.max(maxX-minX,maxY-minY);
  if(!Number.isFinite(scale)||scale<=0)throw new RangeError("Degenerate path scale");
  const rows=[];
  for(const c of active)for(const s of c){
@@ -164,5 +169,84 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
  if(!rows.length||rows.length>1024*12)throw new RangeError("Path segment budget exceeded");
  const normalizedTolerance=tolerance/scale;
  const transport=Float32Array.from(rows);
- return Object.freeze({origin:Object.freeze(origin),scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5,get curves(){return transport.slice();},contours,fillRule});
+ return Object.freeze({origin:Object.freeze(origin),scale,tolerance,normalizedTolerance,gpuEligible:normalizedTolerance>=1e-5&&Math.fround(scale)>=2**-126&&[...origin,scale,normalizedTolerance].every(v=>Number.isFinite(Math.fround(v))),get curves(){return transport.slice();},contours,fillRule});
+}
+
+// Bounded 25F80 public Path control producer. Not the private glass SDF.
+// Raw element order is retained, including degenerate elements.
+export function nativePublicPath(shape,rect,radii=[0,0,0,0],transform=[1,0,0,1,0,0]){
+ const kinds=["rectangle","circle","capsule","capsule-circular","continuous","circular","uneven-continuous","uneven-circular"];
+ const valid=(v,n)=>Array.isArray(v)&&v.length===n&&Array.from(v).every(Number.isFinite);
+ if(!kinds.includes(shape)||!valid(rect,4)||!valid(radii,4)||!valid(transform,6))throw new RangeError("Invalid public path inputs");
+ const f=Math.fround,uneven=shape.startsWith("uneven"),materialized=transform[1]!==0||transform[2]!==0;
+ const continuous=["continuous","capsule","uneven-continuous"].includes(shape),capsule=shape.startsWith("capsule");
+ let [ox,oy,w,h]=materialized&&!uneven?rect.map(f):rect;
+ const [a,b,c,d,tx,ty]=materialized||uneven?transform.map(f):transform;
+ if(![ox,oy,w,h,a,b,c,d,tx,ty].every(Number.isFinite))throw new RangeError("Public path precision exhausted");
+ let x=ox+Math.min(w,0),y=oy+Math.min(h,0);w=Math.abs(w);h=Math.abs(h);
+ const out=[],add=(kind,...points)=>out.push({kind,points:points.map(([u,v])=>{const p=[a*u+c*v+tx,b*u+d*v+ty];point(p);return p;})});
+ const box=()=>{add(0,[x,y]);add(1,[x+w,y]);add(1,[x+w,y+h]);add(1,[x,y+h]);add(4);return out;};
+ if(shape==="rectangle")return box();
+ const q=.5522847498;
+ if(shape==="circle"){
+  const r=Math.min(w,h)/2;
+  if(w>h)x=ox+(w/2-r);if(h>w)y=oy+(h/2-r);w=h=2*r;
+  add(0,[x+w,y+r]);
+  for(const [cx,cy,sx,sy,rev] of [[x+w,y+h,-1,-1,false],[x,y+h,1,-1,true],[x,y,1,1,false],[x+w,y,-1,1,true]]){
+   const pts=rev?[[r*(1-q),0],[0,r*(1-q)],[0,r]]:[[0,r*(1-q)],[r*(1-q),0],[r,0]];
+   add(3,...pts.map(([u,v])=>[cx+sx*u,cy+sy*v]));
+  }add(4);return out;
+ }
+ let rx,ry;
+ if(uneven){
+  [x,y,w,h]=[x,y,w,h].map(f);
+  let r=radii.map(v=>f(Math.max(0,v)));
+  if(!r.every(Number.isFinite))throw new RangeError("Public path precision exhausted");
+  r=r.map((v,i)=>Math.min(v,Math.max(w/2,w-r[i^1])));
+  r=r.map((v,i)=>Math.min(v,Math.max(h/2,h-r[3-i])));
+  rx=ry=r;
+ }else{
+  const r=Math.min(w,h)/2;
+  rx=Array(4).fill(capsule?r:Math.min(r,radii[0]));ry=Array(4).fill(capsule?r:Math.min(r,radii[1]));
+  if(Math.min(...rx,...ry)<=0){
+   if(!materialized||capsule||(radii[0]===0&&radii[1]===0))return box();
+   rx=rx.map(v=>Math.max(0,v));ry=ry.map(v=>Math.max(0,v));
+  }
+ }
+ if(![x,y,w,h,...rx,...ry].every(Number.isFinite))throw new RangeError("Public path precision exhausted");
+ if([...rx,...ry].every(v=>v===0)){
+  add(0,[x+w,y+h/2]);add(1,[x+w,y+h]);add(1,[x,y+h]);add(1,[x,y]);add(1,[x+w,y]);add(4);return out;
+ }
+ const k=f(1.528665),u=f(.96),v=f(.82);
+ const axis=(r,l,adj)=>{
+  if(!continuous)return [r,r*(1-q),0];
+  if(r===0)return Array(7).fill(0);
+  const e=Math.min(k*r,l*r/(r+adj)),t=Math.max(0,Math.min(1,(e/r-1)/(k-1)));
+  return [e,r*(u+(f(1.08849)-u)*t),r*(v+(f(.868407)-v)*t),r*f(.631494),r*f(.372824),r*f(.16906),r*f(.0749114)];
+ };
+ add(0,[x+w,y+(h+ry[1]-ry[2])/2]);
+ for(const [i,cx,cy,sx,sy,rev] of [[2,x+w,y+h,-1,-1,false],[3,x,y+h,1,-1,true],[0,x,y,1,1,false],[1,x+w,y,-1,1,true]]){
+  const X=axis(rx[i],w,rx[i^1]),Y=axis(ry[i],h,ry[3-i]);
+  const pts=continuous?[[0,Y[0]],[0,Y[1]],[0,Y[2]],[X[6],Y[3]],[X[5],Y[4]],[X[4],Y[5]],[X[3],Y[6]],[X[2],0],[X[1],0],[X[0],0]]:[[0,Y[0]],[0,Y[1]],[X[1],0],[X[0],0]];
+  if(rev)pts.reverse();const p=pts.map(([u,v])=>[cx+sx*u,cy+sy*v]);add(1,p[0]);
+  for(let j=1;j<p.length;j+=3)add(3,...p.slice(j,j+3));
+ }add(4);return out;
+}
+
+// Convert built-in shapes to original-degree closed contours. The initial
+// right-edge move is only a split/retrace of a straight edge; omit it.
+export function nativePublicOutline(shape,rect,radii,transform){
+ const e=nativePublicPath(shape,rect,radii,transform);
+ const rounded=e[1].kind===1&&e.length>5;
+ const start=e[rounded?1:0].points[0];let last=start,curves=[];
+ for(const el of e.slice(rounded?2:1)){
+  const p=el.kind===4?[start]:el.points;
+  if(el.kind===4||el.kind===1||el.kind===3){
+   const c=[last,...p];if(c.some(v=>v[0]!==last[0]||v[1]!==last[1]))curves.push(c);
+   last=c.at(-1);
+  }
+ }
+ const area=curves.length?signedArea(curves):0;
+ if(!Number.isFinite(area)||area===0)throw new RangeError("Degenerate public outline");
+ return [curves];
 }

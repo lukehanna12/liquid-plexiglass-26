@@ -55,3 +55,17 @@ test("indirect equality preserves explicit signed floor; shadow distance does no
  const q=nativeSdfAirPoint(h,{position:[1,0],uv:[0,0],fwidth:1,shadowOffset:[-1,0]});
  assert.equal(q.coverage,0);assert.ok(Number.isFinite(q.shadowDistance));
 });
+
+test("continuous face distance, optical normal and explicit derivative-width/shadow domains",()=>{
+ for(const mode of [4,-4]){
+  const prefix=decodeNativeSdfPrefix(bytes([40,24,mode,0,0,-1,1,0,0,0,8,0]));
+  const distance=nativeSdfField(prefix,[40.25,0]);near(distance.distance,.25);assert.deepEqual(distance.opticalNormal,[0,1]);
+  for(const [width,coverage] of [[.25,0],[1,.25],[2,.375]]){
+   const q=nativeSdfAirPoint(prefix,{position:[40.25,0],uv:[0,0],fwidth:width,shadowOffset:[-1,0]});
+   near(q.coverage,mode>0?coverage:0);near(q.shadowDistance,-.75);assert.equal(q.shadowShapeOpacity,1);
+   near(q.distance,mode>0?.25:0);
+  }
+  const inside=nativeSdfAirPoint(prefix,{position:[39,0],uv:[0,0],fwidth:1,shadowOffset:[-1,0]});
+  assert.equal(inside.shadowShapeOpacity,mode>0?0:1);
+ }
+});

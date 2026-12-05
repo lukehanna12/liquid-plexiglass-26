@@ -170,3 +170,17 @@ conditional cancellation-safe intervals qualify the portable corpus
 without claiming universal host transcendental equivalence. All five
 primary nodes remain bounded-native, no baseline uncertainty or Oracle
 obligation is closed, and authored extensions are unchanged.
+
+## Sequential program pass 04 | public continuous geometry
+
+See [NATIVE_PUBLIC_GEOMETRY.md](NATIVE_PUBLIC_GEOMETRY.md). The two
+public path producers expose original polynomial controls, independent
+axis compression, ordered uneven corner limiting and observed finite
+affine materialization. 4,914 raw path contexts and 3,456 direct public
+fill decisions are preserved with independent repeats and cross-language
+replay. One transformed tiny capsule collapse is retained as a counterexample;
+the previous seven mounted triangle extent residuals remain. Exact
+rational control-displacement bounds justify continuous polynomial
+representation for matched topology, not native private SDF selection,
+arbitrary topology, normals, finite derivatives or coverage execution.
+All five primary statuses and the immutable denominator remain unchanged.

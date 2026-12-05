@@ -42,6 +42,9 @@ with tempfile.TemporaryDirectory(prefix="lp26-crate-") as temp:
     (consumer / "src/lib.rs").write_text("""
 #[test]
 fn standalone_consumer() {
+    use liquid_plexiglass_26::geometry::field::{native_public_outline,PublicPathShape,Path};
+    let outline=native_public_outline(PublicPathShape::Continuous,[-20.,-10.,40.,20.],[4.,6.,0.,0.],[1.,0.,0.,1.,0.,0.]).unwrap();
+    assert!(Path::new(outline,1e-4).unwrap().field([0.,0.]).unwrap().distance<0.);
     use liquid_plexiglass_26::{Scene, Interaction, Viewport, public::{Glass, PublicShape, Scheme, native_luma_notification, native_regular_capsule_notification_binding, Effect}};
     let scene = Scene::new(1,1,vec![[0.2,0.4,0.6,1.]],[0.,0.],[1.,1.]).unwrap();
     let surface = Glass::REGULAR.surface([0.,0.,320.,64.],PublicShape::Capsule,Interaction::default()).unwrap();

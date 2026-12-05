@@ -60,6 +60,7 @@ export function packPrefix(width,height,source){
 export async function createEvaluator(scene,{path=null,integrator="prefix",kernel="box"}={}){
  if(!["box","diamond"].includes(kernel)||!["prefix","direct"].includes(integrator))throw new RangeError("Invalid kernel");
  if(!(scene instanceof ContinuousScene))throw new TypeError("Fixed source required");
+ if(path&&(!(Math.fround(path.scale)>=2**-126)||![...path.origin,path.scale,path.normalizedTolerance].every(v=>Number.isFinite(Math.fround(v)))))throw new RangeError("Vector path exceeds finite GPU coordinate domain");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
  const shaderSource=startShaderLoad(()=>Promise.all(["./vector-path.wgsl","./continuous.wgsl"].map(async name=>{const r=await fetch(new URL(name,import.meta.url));if(!r.ok)throw Error("Shader unavailable: "+name);return r.text();})));

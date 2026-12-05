@@ -1,0 +1,288 @@
+{
+  "target": "macOS 26.5.1 / 25F80 / Apple M2",
+  "scope": "owned public Path controls, not private glass SDF; finite observations; two independently launched identical captures per batch; exact L1 control difference rounded outward bounds corresponding curve displacement",
+  "sources": {
+    "native/geometry/PublicPaths.swift": "a28350af512e58d169ca7b3f9321797cc72701f9b07c2aa9c46054103a491496",
+    "native/geometry/model.py": "607e022e3ff1e58c23cfdc6818b24d90ef4bf1ea97349062bb675da5ba3b8239",
+    "native/geometry/cases.py": "b416be738504a9bbe93c2b44d8c4f14b395f25ed752a2cb9b93c4fc2f4badcca"
+  },
+  "batches": {
+    "discovery": {
+      "contexts": 240,
+      "matching_topology": 240,
+      "exact_words": 7965,
+      "compared_words": 8500,
+      "exact_control_rows": 184,
+      "max_control_distance": 1.7411976926950956e-06,
+      "max_normalized_control_distance": 2.901996154491826e-08,
+      "input_sha256": "4d99c75882c2e667a4a3a7fd7419469b4eea286a7c099545b9cdb8e82572dff5",
+      "native_sha256": "321a0b8ddb304e988f8a551fcd767bd7ab3b71ade7f83cf3ca68cf0d7a367456"
+    },
+    "extra": {
+      "contexts": 180,
+      "matching_topology": 180,
+      "exact_words": 7628,
+      "compared_words": 7960,
+      "exact_control_rows": 143,
+      "max_control_distance": 1.1509862432035334e-06,
+      "max_normalized_control_distance": 3.8366208106784445e-08,
+      "input_sha256": "deeb1ea1f3af917f6e586dea2eb0db2ae581fd44afcc1815b65d8c0b019cbd09",
+      "native_sha256": "76e82783ddef85a582b3f6f1ec5c2ad2894be1d3e752ba8f267f75208ede6bca"
+    },
+    "coeff": {
+      "contexts": 22,
+      "matching_topology": 22,
+      "exact_words": 1699,
+      "compared_words": 1804,
+      "exact_control_rows": 9,
+      "max_control_distance": 5.1307678328171846e-08,
+      "max_normalized_control_distance": 6.413459791021481e-09,
+      "input_sha256": "f6785dacb3bea27ba9bbfc7915417e2cada9f121c1dda9f3ef49aba8fef66919",
+      "native_sha256": "e2ab1a59537c16cce27f1bcd0f24c67dad556fddc99ce1102319c57613aa546d"
+    },
+    "limits": {
+      "contexts": 360,
+      "matching_topology": 360,
+      "exact_words": 10933,
+      "compared_words": 11268,
+      "exact_control_rows": 290,
+      "max_control_distance": 1.0420623368645465e-06,
+      "max_normalized_control_distance": 8.683852807204554e-09,
+      "input_sha256": "56e4e6b6000eded17ceaec60a372958c254704554c1ebdd64a27704694e4daef",
+      "native_sha256": "187c9f024549465c1997bbedbf20c173fef9211d41c0e1740f284c7ff8ccd786"
+    },
+    "affine": {
+      "contexts": 16,
+      "matching_topology": 16,
+      "exact_words": 587,
+      "compared_words": 792,
+      "exact_control_rows": 7,
+      "max_control_distance": 4.249590546123727e-07,
+      "max_normalized_control_distance": 3.4421683736839516e-08,
+      "input_sha256": "e3e5add420c59e0dab09cc441bf075b1049855889c43b37ef6ea08a097710da6",
+      "native_sha256": "4b93183737b4f54aebc459fe964f66195c2822d6de8a23abd4b4f34e3685ee14"
+    },
+    "heldout": {
+      "contexts": 2048,
+      "matching_topology": 2048,
+      "exact_words": 56404,
+      "compared_words": 79948,
+      "exact_control_rows": 793,
+      "max_control_distance": 18.270667105913162,
+      "max_normalized_control_distance": 2.5059808971180857e-07,
+      "input_sha256": "ed826cc193bece9ceb48e9f9ced7e25d19bc85bee87fcf4d3be30fe8b4b4ce31",
+      "native_sha256": "77b4f0ce99ffd088629086be3241ccc0f6f1df184812c0a4a0e7759b65997822"
+    },
+    "confirmation": {
+      "contexts": 2048,
+      "matching_topology": 2047,
+      "exact_words": 55860,
+      "compared_words": 79408,
+      "exact_control_rows": 818,
+      "max_control_distance": 12.087999522686005,
+      "max_normalized_control_distance": 2.0232580863943528e-07,
+      "input_sha256": "6a347556edbb067c5977d26b21626930341ba1ec3bcd89de2bdae1c665b83770",
+      "native_sha256": "23780f1a3f6fd794a973ecf3053fdf81a23b84b1cffaa658db61164db2b7b7d5"
+    }
+  },
+  "exceptions": [
+    {
+      "batch": "confirmation",
+      "id": 1155,
+      "case": {
+        "id": 1155,
+        "shape": "capsule-circular",
+        "rect": [
+          -4.423348213286244e-06,
+          5.435677055432733e-06,
+          1.038342213722716e-10,
+          1.0632624268520612e-07
+        ],
+        "radii": [
+          8.138388563606428e-07,
+          8.138388563606428e-07,
+          8.138388563606428e-07,
+          8.138388563606428e-07
+        ],
+        "transform": [
+          0.05948486038096101,
+          0.6165584708365384,
+          0.8284687431429649,
+          -1.575088466027899,
+          -6.777662985274024e-06,
+          4.473971107979249e-06
+        ]
+      },
+      "native": {
+        "bounds": [
+          "bedc6d75e0000000",
+          "3ed2c3e3e0000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "elements": [
+          {
+            "kind": 0,
+            "words": [
+              "bedc6d75e0000000",
+              "3ed2c3e3e0000000"
+            ]
+          },
+          {
+            "kind": 1,
+            "words": [
+              "bedc6d75e0000000",
+              "3ed2c3e3e0000000"
+            ]
+          },
+          {
+            "kind": 1,
+            "words": [
+              "bedc6d75e0000000",
+              "3ed2c3e3e0000000"
+            ]
+          },
+          {
+            "kind": 1,
+            "words": [
+              "bedc6d75e0000000",
+              "3ed2c3e3e0000000"
+            ]
+          },
+          {
+            "kind": 1,
+            "words": [
+              "bedc6d75e0000000",
+              "3ed2c3e3e0000000"
+            ]
+          },
+          {
+            "kind": 4,
+            "words": []
+          }
+        ],
+        "id": 1155
+      },
+      "predicted": [
+        [
+          0,
+          [
+            [
+              -2.493446885592035e-06,
+              -6.898626531903189e-06
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -2.449445914147825e-06,
+              -6.982281377051249e-06
+            ]
+          ]
+        ],
+        [
+          3,
+          [
+            [
+              -2.449422159440586e-06,
+              -6.982326539607674e-06
+            ],
+            [
+              -2.4494042851165195e-06,
+              -6.982377482429373e-06
+            ],
+            [
+              -2.449405990727617e-06,
+              -6.982395161028179e-06
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -2.449405990727617e-06,
+              -6.982395161028179e-06
+            ]
+          ]
+        ],
+        [
+          3,
+          [
+            [
+              -2.4494076963387147e-06,
+              -6.982412839626985e-06
+            ],
+            [
+              -2.449428336004753e-06,
+              -6.982390559477178e-06
+            ],
+            [
+              -2.449452090711992e-06,
+              -6.982345396920753e-06
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -2.537454033600411e-06,
+              -6.815035706624633e-06
+            ]
+          ]
+        ],
+        [
+          3,
+          [
+            [
+              -2.53747778830765e-06,
+              -6.814990544068208e-06
+            ],
+            [
+              -2.5374956626317167e-06,
+              -6.814939601246508e-06
+            ],
+            [
+              -2.537493957020619e-06,
+              -6.814921922647703e-06
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -2.537493957020619e-06,
+              -6.814921922647703e-06
+            ]
+          ]
+        ],
+        [
+          3,
+          [
+            [
+              -2.5374922514095216e-06,
+              -6.814904244048897e-06
+            ],
+            [
+              -2.5374716117434835e-06,
+              -6.814926524198704e-06
+            ],
+            [
+              -2.5374478570362444e-06,
+              -6.814971686755129e-06
+            ]
+          ]
+        ],
+        [
+          4,
+          []
+        ]
+      ]
+    }
+  ],
+  "replay_sha256": "ce88de6be9b1f89be01b5ef8a9061e70c9f91681db60a024fbb446b3ce6be2bd"
+}

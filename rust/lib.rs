@@ -1299,6 +1299,9 @@ pub mod geometry {
         pub use crate::shell::Rect;
         pub use crate::vector::FillRule;
         pub use crate::vector::Path;
+        pub use crate::vector::{
+            native_public_outline, native_public_path, PublicPathElement, PublicPathShape,
+        };
         pub use crate::Field;
         pub use crate::Shape;
         pub use crate::Vec2;

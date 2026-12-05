@@ -362,3 +362,14 @@ The root and optics/blur bindings expose nativeMountedFilterScalars(style, rect,
 The root and geometry/field bindings expose nativeMountedShapeBounds, nativeMountedShapeElement, nativeMountedAffine, nativeObservedSdfContentImage and nativeMountedTransformedShapeBounds, with independent snake_case Rust counterparts and typed mounted-state results. These are explicit inactive Regular/Clear model-layer producers, not a replacement for continuous renderer geometry. Supported shape identities are rectangle, capsule, circle, continuous and circular rounded rectangle, uneven rounded rectangle and the sampled simple triangle. Resolved bounds-backed extents retain binary64 precision; contents-backed rect lanes narrow to Float32. The circle fits the centered minimum extent. For an actual resolved backdrop rect, bounds-backed element size and position follow that rect; radius is zero, half the minimum extent, or the requested radius limited to half the minimum extent. Content-backed integer edges expand outward by eight points on each side, with distance range from negative innerHeight to eight. Its sampled image metadata is 2x padded extent, tightly packed 32 bits per pixel, 10 bits per component, alphaInfo 6, sRGB. This is an observed content image contract, not backdrop capture allocation or a raster-cache policy.
 
 The affine function consumes explicit requested affine, actual paired identity-layout origin, snapped width and layout direction. The transformed bounds function consumes the effective wrapper affine and actual display scale, independently projects the local AABB forward and inverse, snaps the local edges, then repeats the forward/inverse projection before shape fitting. It rejects singular or exhausted inputs. Static and transformed analytic bounds retain measured binary64 residuals; seven transformed triangle cases retain one Float32-step extent differences. Use the exact read-back rect for the qualified downstream scalar handoff, rather than assuming those predicted bounds are exact. All 663 observed contexts were inactive/non-key. Private SDF descriptor flags, raw radius sentinels, caller operands, arbitrary path handling, GPU draw/resource lineage, active-window optics and native presentation remain unqualified.
+
+### Bounded public Path geometry producer
+
+`nativePublicPath` and `nativePublicOutline` are available at the root
+and `geometry/field` entrypoints; Rust exposes
+`geometry::field::{native_public_path,native_public_outline,PublicPathShape,PublicPathElement}`.
+See [Native public geometry](NATIVE_PUBLIC_GEOMETRY.md) for radius order,
+transform conventions, qualified domains and the preserved native collapse
+counterexample. These are explicit opt-in original-control producers;
+they do not alter existing Glass default geometry or substitute Euclidean
+distance for the private optical field.

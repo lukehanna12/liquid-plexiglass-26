@@ -230,9 +230,12 @@
         "evidence/qualification/native-mounted-scale/receipt.json",
         "native/verify-native-mounted-scale.py",
         "evidence/qualification/native-mounted-shape/receipt.json",
-        "native/verify-native-mounted-shape.py"
+        "native/verify-native-mounted-shape.py",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
-      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open."
+      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection."
     },
     {
       "id": "geometry-vector",
@@ -243,9 +246,12 @@
         "numeric-transport"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
-      "limitation": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown."
+      "limitation": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown. 3,456 direct native public fill decisions across 192 simple nested/disjoint line/quadratic/cubic paths replay in JS and Rust. Polynomial control representation and exact L1 displacement bounds preserve the continuous domain; private winding/topology, intersecting contours, boundary containment, stroke expansion and finite raster execution remain open."
     },
     {
       "id": "geometry-sdf-field",
@@ -256,9 +262,12 @@
         "numeric-gpu"
       ],
       "evidence": [
-        "docs/NATIVE-SDF-PREFIX.md"
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
-      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes."
+      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force."
     },
     {
       "id": "geometry-sdf-shadow",
@@ -269,9 +278,12 @@
         "sdf.draw-topology"
       ],
       "evidence": [
-        "docs/native-sdf-frame-closure.md"
+        "docs/native-sdf-frame-closure.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
-      "limitation": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open."
+      "limitation": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open. Existing explicit signed mode face suppression and shifted shadow retained; unrelated external OS shadow acquisition excluded per Pass 03. Native pass ordering/coverage still open."
     },
     {
       "id": "geometry-coverage",
@@ -283,9 +295,12 @@
         "numeric-derivatives"
       ],
       "evidence": [
-        "docs/EVIDENCE_POLICY.md"
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE_PUBLIC_GEOMETRY.md",
+        "evidence/qualification/native-public-geometry/receipt.json",
+        "evidence/qualification/native-public-geometry/vector-receipt.json"
       ],
-      "limitation": "Continuous final pixel quadrature preserves RI, not native raster execution."
+      "limitation": "Continuous final pixel quadrature preserves RI, not native raster execution. Extreme continuous solver scale tests and generated original-control vector GPU checks exercise portable integration. Native finite sample/derivative/AA policy remains unresolved."
     },
     {
       "id": "geometry-container-group",
@@ -2796,7 +2811,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "55354f42036566092968e044923e795196321115",
+      "gitBlob": "6ff3ef31b2862115ee3908eae3cfb59251868553",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -2983,13 +2998,14 @@
     },
     {
       "path": "rust/vector.rs",
-      "gitBlob": "0a37773bca40d636d5b3d9cc7485f310e1aa8e90",
-      "classification": "portable",
+      "gitBlob": "b1c32a850b6af259d5fb836ecb4ce409847b9347",
+      "classification": "mixed",
       "operations": [
         "geometry-container-union",
         "geometry-coverage",
         "geometry-vector",
-        "numeric-transport"
+        "numeric-transport",
+        "geometry-public"
       ],
       "exclusion": null
     },
@@ -3133,7 +3149,7 @@
     },
     {
       "path": "types/api-geometry-field.d.mts",
-      "gitBlob": "c5dab0adee04c0631486b95d17ea6c8c28142ce2",
+      "gitBlob": "e216ee477ac749e72babe58d23b2de8c786cda7e",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3329,7 +3345,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "5d45996802ff6b8a5539a748d2e980f65816c749",
+      "gitBlob": "d171524aa9747719820bf5271b58e156b0ebb5ee",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3641,7 +3657,7 @@
     },
     {
       "path": "web/api-geometry-field.mjs",
-      "gitBlob": "9db865b85c7ec1ea9d562388e3f51ab096c4afc8",
+      "gitBlob": "0fe4f625cc2edf270d3bb37571db80b98769fe51",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4145,7 +4161,7 @@
     },
     {
       "path": "web/gpu-evaluator.mjs",
-      "gitBlob": "fb84f379640cf56b5a16f3c59830dadcb47a1552",
+      "gitBlob": "e63eb66b3f703648ecefa3ae49749c54fec62db0",
       "classification": "mixed",
       "operations": [
         "event-optics",
@@ -4198,7 +4214,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "9a3e8dd25a71b2dd34dcb24b2e13076daa5361ec",
+      "gitBlob": "e08d76dbd10b681bbace474a31e27fd4ec79174b",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4532,13 +4548,14 @@
     },
     {
       "path": "web/vector-field.mjs",
-      "gitBlob": "7a7b82793e14e513d5bd66fdac92c97439a4dd6e",
-      "classification": "portable",
+      "gitBlob": "7be8b959bd877993e16de098443a5b69646707da",
+      "classification": "mixed",
       "operations": [
         "geometry-container-union",
         "geometry-coverage",
         "geometry-vector",
-        "numeric-transport"
+        "numeric-transport",
+        "geometry-public"
       ],
       "exclusion": null
     },
@@ -4624,7 +4641,7 @@
       ]
     },
     {
-      "annotationSHA256": "92e5dda2f81f1916675a95bbd535aa3081f54f6608e0382381ed093e4bd89bd3",
+      "annotationSHA256": "ad163307e1aff9a727de345b6e0355840e7733eeea3ca22e76f53281f0390b51",
       "path": "web/vector-field.mjs",
       "anchor": "floating-point padding",
       "operations": [
@@ -4799,7 +4816,7 @@
       ]
     },
     {
-      "annotationSHA256": "3af07b17932e43a80196bd0507a1d00d4ef9f9d48f9bd303f74842822428d593",
+      "annotationSHA256": "54796be5944600fde3b7ee01003a795284a95507cebce7f87a73234d6facd8c2",
       "path": "web/gpu-evaluator.mjs",
       "anchor": "Split each f64 sum",
       "operations": [
@@ -5132,7 +5149,7 @@
       ]
     },
     {
-      "annotationSHA256": "cb0c938586e465c55f30923cf43b23802996cda8aaa27d39483b8cff29527ccd",
+      "annotationSHA256": "05418ba8339672ed8b2d86a63b8e4342cfb1609a3469245b8f15048e724c8803",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5161,7 +5178,7 @@
       ]
     },
     {
-      "annotationSHA256": "9997331aba10a59876d6b50b5d12bc659ff05263598863ab5ffe09804aa54513",
+      "annotationSHA256": "540e705fbc9db7749d4fa7ac9ac0394176b2cf510f4adb83a23ec1ee1541d989",
       "path": "rust/vector.rs",
       "anchor": "pub fn sample",
       "operations": [
@@ -5774,7 +5791,7 @@
       ]
     },
     {
-      "annotationSHA256": "6cf1836925a010c2647cb2a20db077cf0feb48456bf95d743597ae10d208bfe5",
+      "annotationSHA256": "a35f55323cb1ef1bf9c36bc0bcb8413b34ff79ae170d6ce983aa491a5ac91c2f",
       "path": "web/gpu-evaluator.mjs",
       "anchor": "Host availability is distinct from shader, device and validation failures.",
       "operations": [
@@ -5883,7 +5900,7 @@
       ]
     },
     {
-      "annotationSHA256": "43458c79d019595507e7c73c59bb164daa79f9438881c93c8d722555467718a5",
+      "annotationSHA256": "0e3aac53a7caf055679c546ab204454978d6c1246b5b0fe2f91226149a8a4364",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -5912,7 +5929,7 @@
       ]
     },
     {
-      "annotationSHA256": "14a363978a0463042dc5a0e0ef78b0732409206bd7b3ead8b582ad19f32495c6",
+      "annotationSHA256": "bcd9c5a1b9e1aad350c11c00565530e25b5c2e9b31f75cb8138d15078d86432a",
       "path": "web/gpu-evaluator.mjs",
       "anchor": "const dim=Math.min(w,h),baseReach=",
       "operations": [
@@ -6047,7 +6064,7 @@
       ]
     },
     {
-      "annotationSHA256": "20d60380858df375739dfc51698537da17ea2006f7b596248ca614d31e3a165b",
+      "annotationSHA256": "68ce6c8018f7453706cf0d3d326a1727d199247ba39b80e2d1cf21650a2b0a23",
       "path": "rust/vector.rs",
       "anchor": "fn nearest(",
       "operations": [
@@ -6540,7 +6557,7 @@
       ]
     },
     {
-      "annotationSHA256": "7245d9bb4a88781b487a30125fe1da8c09a0edcf5a46038feeccde73124c6f88",
+      "annotationSHA256": "c56b2ec203a06bc0826aaf54d7466c1663515f44bad6250131d3d0faa405c0c7",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6602,7 +6619,7 @@
       ]
     },
     {
-      "annotationSHA256": "41c0d2e07baa3e22d083790e44b8fb8434242d5ea1b7ae203b4f567d4e6dd973",
+      "annotationSHA256": "301eef407320b22ad906c39ef60d802efde006ddabaa6231ed1ba885b504d7f4",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6766,7 +6783,7 @@
       ]
     },
     {
-      "annotationSHA256": "a5f13e367921976067f11ea6be8b9fd3e308d7d8d4963f803f5b89e38ddb7444",
+      "annotationSHA256": "792a0ed42af6d7bf6357a7b73fc5b024389aceb7fac32e36998fc96ef2053f51",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6836,7 +6853,7 @@
       ]
     },
     {
-      "annotationSHA256": "17a029ac0a92b99f9d92322683eb09d269fa5bd4c061b593d946255a4c447190",
+      "annotationSHA256": "7158cea2fdd533a3a449d9f8d4dd8b4563839772152eeb305ced3d3f638235cf",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6994,7 +7011,7 @@
       ]
     },
     {
-      "annotationSHA256": "c6279bbb9636657ac8b161bf70b99b3572894b09663cf2aeaea8fa4a13d03647",
+      "annotationSHA256": "9becbd6c18ef9ff37956d98ed7f57fffef8b3f7e273e830cb81ea3cc972590c8",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7095,7 +7112,7 @@
       ]
     },
     {
-      "annotationSHA256": "d02da8456e13f202bccda29d165327d3f29ea900471684141d04a8cc95611200",
+      "annotationSHA256": "f4badd6e25f4c4aed74b91a11b6756c1546a3fb04f071d0e8f54274245bc837d",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7178,7 +7195,7 @@
       ]
     },
     {
-      "annotationSHA256": "d62f731c868ef42235a8370df1937e4ac3a84895dec306c6b58f7322c9c04a41",
+      "annotationSHA256": "4d87336360c92904c99550a93ef73305d8ac765d830308baed6a456b0ac6a465",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7253,7 +7270,7 @@
       ]
     },
     {
-      "annotationSHA256": "4eb8822a96702cd5a00e8d0240dd3f9f95711e34dee572726a49dfe039cc6c97",
+      "annotationSHA256": "e1922eaee45d8d8bfdbb7e136258e0a5a4dfc3e918ad36a7effcef1b6a92e35c",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7262,7 +7279,7 @@
       ]
     },
     {
-      "annotationSHA256": "31a549f986cc41dee8263e631eb35183ef1be6e390b00409bd760ed0b37cbb57",
+      "annotationSHA256": "9f4802fd9a0c0c3408aba4fd31d3c6af1fd0bec981110be0dadb69b19b651558",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7291,7 +7308,7 @@
       ]
     },
     {
-      "annotationSHA256": "5074676f4da3da334f693f76e8cf620c4fe470da95237b5820e4ee37fa31a265",
+      "annotationSHA256": "a6958ab07e2f4b07263ad5db5e07e5c5487c81ea8f94126ae3ac9dce25481342",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -8144,7 +8161,7 @@
       ]
     },
     {
-      "annotationSHA256": "2cbf0a5ed2331610235dd027ae9d5f892e9b638611b906a9e947c766c7321bea",
+      "annotationSHA256": "fc0510523cb7ae1f5a31ee36e96b7ec89ecadb063ccbbb50aab2e3bf86beed4f",
       "path": "rust/vector.rs",
       "anchor": "pub fn within_rect",
       "operations": [
@@ -9799,7 +9816,7 @@
       ]
     },
     {
-      "annotationSHA256": "2e525852f42f61aba2c14a0089ae56a6582afc4bd4634d750e3dd2af34c4cd15",
+      "annotationSHA256": "caf0270edb1160b6596b545cfaccc0eebfbb895002e6f47178e5de39b674e5a4",
       "path": "web/gpu-evaluator.mjs",
       "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
       "operations": [
@@ -9856,7 +9873,7 @@
       ]
     },
     {
-      "annotationSHA256": "74232bf548a4c11377c5b4377257664d41168d2646a143c7efef56a29f39467f",
+      "annotationSHA256": "c2fb18c1575483769fed20e83f52946a09991091cee727fe9b657f742eb9917b",
       "path": "web/gpu-evaluator.mjs",
       "anchor": "// Owned GPU query and tile evaluation. The production renderer never imports this module.",
       "operations": [
@@ -9948,7 +9965,7 @@
       ]
     },
     {
-      "annotationSHA256": "b8fe2c1f2b9a77ff3d7350b7d5298f783ba84570f771609606e23363a480fcf5",
+      "annotationSHA256": "0c6f2026574347f722e0d98d8b970e9387307122b1506c683959844b24f2f607",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10290,7 +10307,7 @@
       ]
     },
     {
-      "annotationSHA256": "cbb12b7ab35d67825fae72087d291242ad3ae11cc5e16f6554296093f19c54e9",
+      "annotationSHA256": "16e590c11f3adbbe238772368dc08f52344c6cf11120f30310fe1a8d080a54ba",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10868,7 +10885,7 @@
       ]
     },
     {
-      "annotationSHA256": "45d6f69fb27405c21c1cab8b91bbb6545fc254cc9e98ead2e20697c97c4fcb1f",
+      "annotationSHA256": "93c9946ccc5f591b3bd827cd0e5dda58aeb5d8cab1ad6d2334a416801aa45d64",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10897,7 +10914,7 @@
       ]
     },
     {
-      "annotationSHA256": "a668e025e64d7e04d1e301a0b213704ab2f481b19696e576ecea5abfe7e45a5d",
+      "annotationSHA256": "3368318ee11ada7ce1f9c5ebbe04f5b237181314b3476e93596301324853ebcc",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -10968,7 +10985,7 @@
       ]
     },
     {
-      "annotationSHA256": "b41caa49e5ea9e30aed5f55f48b49ec0e7478b547c795eb12c984a48ad9d9674",
+      "annotationSHA256": "5ebe80d424ecff8d5f2c73979653e19ebd5f716d81e6fc7911a7380b0985b58f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11018,7 +11035,7 @@
       ]
     },
     {
-      "annotationSHA256": "1e491769d14dcae7df1b71464d260654f3e8889a41003c1ff46541d2c523e84d",
+      "annotationSHA256": "338d7ef445b2cb986b6b0242916e66e5e23ad6d4d4765c9da5bc489a3d3961a4",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11068,7 +11085,7 @@
       ]
     },
     {
-      "annotationSHA256": "b0e5e48d0c4893ab2ef019053a46bbf708ee1359df9d9ca533a72e209d3624bd",
+      "annotationSHA256": "2fb65b16c7bc2c40d65317ed5716be99cfa7b0737c2cd5afd4a08cd724e04ca9",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11118,7 +11135,7 @@
       ]
     },
     {
-      "annotationSHA256": "5d57c0218fcb766cb668ea20c4d82db1357181cf349527fe0c949a3c2a2ac0e9",
+      "annotationSHA256": "a5119b288be39c60a374f68a549e554ce551800b29b868d73d9f241530915da6",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11168,7 +11185,7 @@
       ]
     },
     {
-      "annotationSHA256": "69b80cccb8a75c6e2e936cbc02a5fa3442f43adbcf92003220e5e98a552bd34b",
+      "annotationSHA256": "bd33fe7468bd7fac33ddc81855fdfb3b74f2c151f38c2fc40389db5de6fc4c18",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [

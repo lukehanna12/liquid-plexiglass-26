@@ -39,6 +39,8 @@ import {roundedBoxField} from "@dofinances/liquid-plexiglass-26/reference";
 import {createEvaluator} from "@dofinances/liquid-plexiglass-26/webgpu";
 import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine";
 assert.equal(nativeAffineMatrix(.75,.25,1).length,20);
+import {nativePublicOutline,contourField} from "@dofinances/liquid-plexiglass-26/geometry/field";
+assert.equal(contourField(nativePublicOutline("continuous",[-20,-10,40,20],[4,6,0,0]),[0,0]).inside,true);
 import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
 import {evaluateMosaic,mosaicShaderURL} from "@dofinances/liquid-plexiglass-26/extensions/materials/mosaic";
 import {materials} from "@dofinances/liquid-plexiglass-26/extensions";

@@ -96,3 +96,29 @@ fn recovered_static_floor_25f80() {
         );
     }
 }
+
+#[test]
+fn explicit_face_coverage_and_shadow_domains() {
+    for mode in [4., -4.] {
+        let prefix = NativeSdfPrefix::decode(&bytes([
+            40., 24., mode, 0., 0., -1., 1., 0., 0., 0., 8., 0.,
+        ]))
+        .unwrap();
+        let distance = prefix.field([40.25, 0.]).unwrap();
+        near(distance.distance, 0.25);
+        assert_eq!(distance.normal, [0., 1.]);
+        for (width, coverage) in [(0.25, 0.), (1., 0.25), (2., 0.375)] {
+            let q = prefix
+                .air_point([40.25, 0.], [0., 0.], width, [-1., 0.])
+                .unwrap();
+            near(q.coverage, if mode > 0. { coverage } else { 0. });
+            near(q.shadow_distance, -0.75);
+            near(q.distance, if mode > 0. { 0.25 } else { 0. });
+            assert_eq!(q.shadow_shape_opacity, 1.);
+        }
+        let q = prefix
+            .air_point([39., 0.], [0., 0.], 1., [-1., 0.])
+            .unwrap();
+        assert_eq!(q.shadow_shape_opacity, if mode > 0. { 0. } else { 1. });
+    }
+}
