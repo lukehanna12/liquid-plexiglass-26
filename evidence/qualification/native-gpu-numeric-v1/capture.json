@@ -1,0 +1,217 @@
+{
+  "build": "25F80",
+  "device": "Apple M2",
+  "compiler": "Apple metal version 32023.883 (metalfe-32023.883)",
+  "xcode": "Xcode 26.5\nBuild version 17F42",
+  "profiles": {
+    "precise": {
+      "flags": [
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ],
+      "air_sha256": "211b2e263e8983c2bf0487fbff8eb816cc8e19e4c636ca2f65a736a7a9c9255c",
+      "metallib_sha256": "969a848d1844296650fb9d9e2775cc7c62223132732dea5cb838a008143f01d1"
+    },
+    "fast": {
+      "flags": [
+        "-ffast-math"
+      ],
+      "air_sha256": "348b018383fb9b13a091fca48aeb6be0fac421409c3f0a4e198b22982414ad3d",
+      "metallib_sha256": "24a6ee18f6628dd2b725787a8986e0d0fa66b5bb186a18a4ddd9c83cf8cf585c"
+    }
+  },
+  "runs": [
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 3265,
+      "words": 130600,
+      "profile": "precise",
+      "batch": "discovery",
+      "repeat": 0,
+      "sha256": "e1635d4cad32c72b44fdf6f1fb0be864dd3088ce6b93c40d34a84373d58bcafc"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 3265,
+      "words": 130600,
+      "profile": "precise",
+      "batch": "discovery",
+      "repeat": 1,
+      "sha256": "e1635d4cad32c72b44fdf6f1fb0be864dd3088ce6b93c40d34a84373d58bcafc"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "precise",
+      "batch": "heldout",
+      "repeat": 0,
+      "sha256": "c92b067e383716bfa3882603077a59f4c8e4f5475b71b77c80386111eeafe734"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "precise",
+      "batch": "heldout",
+      "repeat": 1,
+      "sha256": "c92b067e383716bfa3882603077a59f4c8e4f5475b71b77c80386111eeafe734"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "precise",
+      "batch": "ordinary",
+      "repeat": 0,
+      "sha256": "79ac550dad679539e03600bd300f7690d66f26313ca98569df5feedc9ba71041"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "precise",
+      "batch": "ordinary",
+      "repeat": 1,
+      "sha256": "79ac550dad679539e03600bd300f7690d66f26313ca98569df5feedc9ba71041"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "narrow",
+      "rows": 190526,
+      "words": 381052,
+      "profile": "precise",
+      "batch": "narrow",
+      "repeat": 0,
+      "sha256": "dd6f7ef02d0a0aa1fca773bb8e5303b167f2814cba2e9162d66ed6b503bf19da"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "narrow",
+      "rows": 190526,
+      "words": 381052,
+      "profile": "precise",
+      "batch": "narrow",
+      "repeat": 1,
+      "sha256": "dd6f7ef02d0a0aa1fca773bb8e5303b167f2814cba2e9162d66ed6b503bf19da"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 3265,
+      "words": 130600,
+      "profile": "fast",
+      "batch": "discovery",
+      "repeat": 0,
+      "sha256": "343655a2c6851b5196b98709aa3c66b42769888468648a478a68327ed7ad999a"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 3265,
+      "words": 130600,
+      "profile": "fast",
+      "batch": "discovery",
+      "repeat": 1,
+      "sha256": "343655a2c6851b5196b98709aa3c66b42769888468648a478a68327ed7ad999a"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "fast",
+      "batch": "heldout",
+      "repeat": 0,
+      "sha256": "db67b4a17b6c46ed4961c0ccbdf055608157ff1743ed8cca1bedafdc6350f28e"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "fast",
+      "batch": "heldout",
+      "repeat": 1,
+      "sha256": "db67b4a17b6c46ed4961c0ccbdf055608157ff1743ed8cca1bedafdc6350f28e"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "fast",
+      "batch": "ordinary",
+      "repeat": 0,
+      "sha256": "4d46d885d86ae8866379acd99bdeb451f8b36bcfd5e6c1af926fc08619a85f9f"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "primitives",
+      "rows": 2048,
+      "words": 81920,
+      "profile": "fast",
+      "batch": "ordinary",
+      "repeat": 1,
+      "sha256": "4d46d885d86ae8866379acd99bdeb451f8b36bcfd5e6c1af926fc08619a85f9f"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "narrow",
+      "rows": 190526,
+      "words": 381052,
+      "profile": "fast",
+      "batch": "narrow",
+      "repeat": 0,
+      "sha256": "dd6f7ef02d0a0aa1fca773bb8e5303b167f2814cba2e9162d66ed6b503bf19da"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "narrow",
+      "rows": 190526,
+      "words": 381052,
+      "profile": "fast",
+      "batch": "narrow",
+      "repeat": 1,
+      "sha256": "dd6f7ef02d0a0aa1fca773bb8e5303b167f2814cba2e9162d66ed6b503bf19da"
+    }
+  ]
+}

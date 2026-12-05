@@ -288,14 +288,19 @@
       "ownerPass": 9,
       "relatedPasses": [],
       "prerequisites": [],
-      "remainingOrProofScope": "G14G instruction semantics, FP modes, fast math, DAZ/FTZ and half rounding across all executed paths.",
+      "remainingOrProofScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (16 runs; 2,701,968 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved.",
       "evidence": [
-        "docs/NATIVE_GATE.md"
+        "docs/NATIVE_GATE.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-gpu-numeric-v1/program-inventory.json",
+        "evidence/qualification/native-gpu-numeric-v1/foreground/receipt.json",
+        "native/gpu-numeric/verify.py"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/8",
-      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: G14G instruction semantics, FP modes, fast math, DAZ/FTZ and half rounding across all executed paths."
+      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Pass 09: target-pinned owned Metal precise/fast primitive corpus (16 runs; 2,701,968 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved."
     },
     {
       "id": "sdf.radius-source",
@@ -3655,7 +3660,16 @@
       "remaining": "Pair the retained native-only nonvacuous glass_foreground_sdf_lph configuration with independently evaluated AIR reference outputs; validate authoritative G14G descriptor/instruction semantics over every used path, and mechanically prove all 11 AIR/native semantic relations (or retain another exhaustive/formal proof). Finite matching outputs alone do not close this obligation.",
       "known": "All 11 current native body classes have exact retained byte identity bridges, locally retained representative object bytes, unambiguous AIR counterparts, and full-text candidate partitions. v5 adds 24/24 exact AIR\u2194current-native paired outputs across six LPH Glass entrypoints, modes 4/5 and two seeds; this is finite counterexample-search evidence only. The four glass_foreground_sdf_lph pairs remain vacuous (one output hash), 10/11 classes have nonvacuous direct configurations, and authoritative G14G instruction semantics plus mechanical AIR/native equivalence remain unproved. A bounded pinned G13-derived decoder census now inventories forty candidate mnemonic forms and thirty-five candidate descriptor families across all eleven exact native text classes with no unparsed candidate forms. This is hypothesis-scoped disassembly only and neither validates authoritative executed G14G semantics nor discharges any AIR\u2194native equivalence obligation. Independent same-event driver-level native evidence now retains two 8-case SwiftUI Clear runs with 24 per-run live CPU\u2192264-byte argument buffer\u2192MTL encoder\u2192AGX render-driver-draw byte-equality joins and repeated pipeline-state labels for five actual native draws per case. This establishes the finite submitted argument identity, not authoritative shader program/ISA semantics, internal pipeline-to-AIR equivalence, or executed GPU numerical behavior. A finite owned-resource target experiment (E-N-G14G-FOREGROUND-SDF-NONVACUOUS-DIRECT) executes glass_foreground_sdf_lph using the BGRA10_XR premultiplied-blend pipeline key from an owned archive containing the exact retained native text 3cd1ce31 once. Eighteen mode/seed runs yield nine distinct output hashes with byte-identical independent repeats. This supplies nonvacuous native-only execution, not paired AIR output, validated G14G instruction semantics or semantic equivalence. The structural checker regenerates the eleven-class gap census; 0/11 relations are proved.",
       "falsifier": "Any uncovered required path, missing causal join, or counterexample to the required evidence prevents closure.",
-      "evidence": "evidence/qualification/owned-observation/oracle-frontier.json"
+      "evidence": "evidence/qualification/owned-observation/oracle-frontier.json",
+      "localEvidence": [
+        "docs/NATIVE_GATE.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-gpu-numeric-v1/program-inventory.json",
+        "evidence/qualification/native-gpu-numeric-v1/foreground/receipt.json",
+        "native/gpu-numeric/verify.py"
+      ],
+      "localScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (16 runs; 2,701,968 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved."
     },
     {
       "id": "LG-Q-NUMERICAL",

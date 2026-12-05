@@ -252,3 +252,7 @@ bounded-native; no immutable baseline closure. Backend, unshifted native
 routes, unrestricted upstream private operands and optical producers
 remain open. No mesh execution, native GPU numerical proof or default
 renderer change.
+
+### Pass 09 | Target GPU numerical qualification
+
+See [NATIVE_GPU_NUMERIC_V1.md](NATIVE_GPU_NUMERIC_V1.md). Added reusable target-pinned owned Metal precise/fast and WGSL word corpora, exact rational/independent Rust/JS replay, compiler artifacts, measured error and counterexample contract, and a provenance-verified retained execution/AIR/candidate ISA inventory. The 36 actual foreground native-only draws reproduced nine distinct Oracle hashes and retained archive text identity. No authoritative G14G instruction proof, complete dynamic program inventory, or nonvacuous independent foreground AIR pairing is established. `numeric-gpu` and LG-SR-NATIVE remain open; baseline/status counts unchanged. The portable and physical qualification gates are distinct from native research closure.

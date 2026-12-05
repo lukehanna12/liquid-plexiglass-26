@@ -1,0 +1,22 @@
+{
+  "rows": 2048,
+  "words": 32768,
+  "exact": 32768,
+  "zeroSign": 0,
+  "distinctFma": 926,
+  "fmaFused": 926,
+  "fmaSeparate": 0,
+  "exprFused": 0,
+  "exprSeparate": 926,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "profile": "apple-metal-webgpu",
+  "shaderSHA256": "5a233adfcb4940ea79c4630b9e8338c89b3b850170de25bb0836e6dff5ef16df",
+  "outputSHA256": "3d2aee767334c050367d2c5f0276c11000ecc2c321d0f3193bca9e8cc54d8d25",
+  "scope": "Owned WGSL finite normal operands; fma permits fused or separate; signed zero not globally guaranteed. Not G14G native Glass instruction evidence."
+}

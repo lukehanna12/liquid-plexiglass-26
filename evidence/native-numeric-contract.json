@@ -798,13 +798,15 @@
       "id": "geometry-sdf-field",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
@@ -824,14 +826,16 @@
       "id": "geometry-sdf-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "docs/native-sdf-frame-closure.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
@@ -1114,12 +1118,14 @@
       "id": "numeric-derivatives",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "docs/native-sdf-frame-closure.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1134,12 +1140,17 @@
       "id": "numeric-gpu",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_GATE.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/foreground/receipt.json",
+        "evidence/qualification/native-gpu-numeric-v1/program-inventory.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "native/gpu-numeric/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1164,7 +1175,7 @@
         "web/native-compositor-gpu.mjs",
         "web/native-compositor.wgsl"
       ],
-      "residual": "G14G instruction semantics, FP modes, fast math, DAZ/FTZ and half rounding across all executed paths."
+      "residual": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (16 runs; 2,701,968 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved."
     },
     {
       "id": "numeric-transport",
@@ -1209,12 +1220,14 @@
       "id": "optics-bleed",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1231,12 +1244,14 @@
       "id": "optics-envelope",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1252,12 +1267,14 @@
       "id": "optics-face-mix",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1274,12 +1291,14 @@
       "id": "optics-foreground",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_foreground.rs",
@@ -1296,12 +1315,14 @@
       "id": "optics-holding-clamp",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_material.rs",
@@ -1318,12 +1339,14 @@
       "id": "optics-inner-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1338,12 +1361,14 @@
       "id": "optics-key-fill",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_APPEARANCE.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/native_appearance.rs",
@@ -1357,12 +1382,14 @@
       "id": "optics-outer-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "native/verify-native-mounted-scale.py"
       ],
@@ -1413,13 +1440,15 @@
       "id": "optics-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/native-input-provider-scope.json",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -1434,12 +1463,14 @@
       "id": "optics-vibrancy",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_APPEARANCE.md",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/native_appearance.rs",
@@ -1568,12 +1599,14 @@
       "id": "sdf.gpu-finite-execution",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/native-operation-inventory.json",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [],
       "residual": "Native G14G execution, derivatives and full pixel equivalence remain open."
@@ -1627,12 +1660,14 @@
       "id": "sdf.mesh-helper-execution",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. No universal GPU mode, native instruction semantics or global error bound follows. Retain existing admitted domains; pass 10 and later optical passes own remaining proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/native-operation-inventory.json",
-        "evidence/oracle/model/OPEN_PROOFS.json"
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-gpu-numeric-v1/receipt.json"
       ],
       "registeredSourcePaths": [],
       "residual": "External native mesh helper, index tables and vertex interpolation have not been reproduced."

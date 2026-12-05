@@ -1,0 +1,22 @@
+{
+  "rows": 2048,
+  "words": 32768,
+  "exact": 31842,
+  "zeroSign": 0,
+  "distinctFma": 926,
+  "fmaFused": 926,
+  "fmaSeparate": 0,
+  "exprFused": 926,
+  "exprSeparate": 0,
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": true
+  },
+  "profile": "portable-webgpu",
+  "shaderSHA256": "5a233adfcb4940ea79c4630b9e8338c89b3b850170de25bb0836e6dff5ef16df",
+  "outputSHA256": "34983305254abd6761d89f006e3b24ca8d7ae5cf5a178e8e00bc0e450c0e1743",
+  "scope": "Owned WGSL finite normal operands; fma permits fused or separate; signed zero not globally guaranteed. Not G14G native Glass instruction evidence."
+}

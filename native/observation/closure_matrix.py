@@ -98,7 +98,8 @@ def build():
                             "prerequisites":ledger["oracleObligations"][i],
                             "remaining":r["required_evidence"], "known":r["known"],
                             "falsifier":"Any uncovered required path, missing causal join, or counterexample to the required evidence prevents closure.",
-                            "evidence":"evidence/qualification/owned-observation/oracle-frontier.json"})
+                            "evidence":"evidence/qualification/owned-observation/oracle-frontier.json",
+                            **({"localEvidence":ops["numeric-gpu"]["evidence"],"localScope":ops["numeric-gpu"]["limitation"]} if i=="LG-SR-NATIVE" else {})})
     return {"schema":1, "target":ledger["target"], "baselineSHA256":ledger["baselineSHA256"],
             "baselineCount":len(ledger["baseline"]), "currentCount":len(rows),
             "inputProviderScope":ledger["inputProviderScope"],
