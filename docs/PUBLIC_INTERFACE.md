@@ -432,3 +432,16 @@ capture/pre-mip/selected scales, factor and uniform word bits.
 The word binder preserves every other template byte, and rejects invalid
 layout size or nonfinite/negative word. See NATIVE_MATERIAL_V1.md for
 exact finite qualification and remaining selector/transport limitations.
+
+## Bounded inactive positive tint
+
+See [NATIVE_TINT_V4.md](NATIVE_TINT_V4.md). Ordinary single-effect
+rendering can select the qualified static uniform byte interior when
+the host explicitly supplies `windowActive:false` (Rust:
+`with_window_activity(Some(false))`). Unknown or active state retains
+the established projection. Explicit `nativeInactiveUniformTintHalf`
+now accepts the qualified broader shapes and finite nonnegative half
+source words, not a 1/32 lattice. Separate `nativeInactiveUniformTintBytes`
+and `nativeInactiveTintBytes` preserve encoded byte transport.
+An optional resolved face on the 128x84 half capsule accepts actual
+per-effect animated operands, not an animation endpoint or a clock.

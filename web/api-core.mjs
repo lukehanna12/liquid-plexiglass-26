@@ -1,3 +1,5 @@
+import {halfDiamond} from "./native-diamond.mjs";
+import {unormByte} from "./bgra8-sampler.mjs";
 import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
@@ -22,8 +24,8 @@ export {createHalfSamplerEvaluator} from "./half-sampler-gpu.mjs";
 export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBits,nativeHalfMipWeights,nativeHalfAxis,NativeHalfTexture,NativeHalfMipTexture} from "./half-sampler.mjs";
 export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeCaptureScale,nativeCaptureDescriptor,nativeCaptureGridRect,nativeCaptureSurfaceDescriptor,nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur} from "./public-scalars.mjs";
-import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint,nativeInactiveTintHalf,nativeInactiveTintPlan,validateInactiveUniformTintSource} from "./native-tint.mjs";
-export {nativeInactiveTintPlan,nativeInactiveTintHalf,nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
+import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint,nativeInactiveTintHalf,nativeInactiveTintPlan,nativeInactiveTintBytes,nativeInactiveUniformTintGeometry,validateInactiveUniformTintSource} from "./native-tint.mjs";
+export {nativeInactiveTintPlan,nativeInactiveTintHalf,nativeInactiveTintBytes,nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
 export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";
@@ -299,13 +301,25 @@ function uniformFaceChannel(row,c,hc){
  return Number.isFinite(a)?a:row[0]*c[0]+row[1]*c[1]+row[2]*c[2]+row[3];
 }
 // Explicit owned inactive uniform source-to-face-to-tint handoff.
-export function nativeInactiveUniformTintHalf(options){
+// One effective uniform half diamond accounts for the observed pre-face
+// word changes, including cancellation. BGRA8 stores preserve byte operands.
+function inactiveUniformFace(options,byte){
  nativeInactiveTintPlan(options);
- validateInactiveUniformTintSource(options.size,options.source);
- const c=Array.from(options.source).slice(0,3).map(decodeBinary16);
- const rows=options.style==="regular"?decodeFaceHalfRows(nativeStaticRegularFaceBinding(options.scheme)):resolveClearFace(options.scheme);
- const background=[0,1,2].map(i=>binary16Bits(Math.max(-.75,Math.min(1,uniformFaceChannel(rows.slice(i*4,i*4+4),c,c)))));
- return nativeInactiveTintHalf({...options,background:[...background,0x3c00]});
+ validateInactiveUniformTintSource(options,options.source,byte);
+ const c=Array.from(options.source).slice(0,3).map(w=>byte?uniformHalf(w/255):(()=>{const x=decodeBinary16(w),eps=decodeBinary16(0x068e);if(options.style==="regular"&&x<eps)return 0;const y=halfDiamond(()=>x);return options.style==="clear"&&y<eps?0:y;})());
+ const resolved=options.resolvedFace;
+ if(resolved!==undefined&&(byte||options.shape!==undefined&&options.shape!=="capsule"||options.size[0]!==128||options.size[1]!==84))throw RangeError("Resolved animated face requires qualified 128x84 half capsule");
+ const rows=resolved!==undefined?decodeFaceHalfRows(nativeFaceMatrix(resolved).nativeFaceBinding):
+  options.style==="regular"?decodeFaceHalfRows(nativeStaticRegularFaceBinding(options.scheme)):resolveClearFace(options.scheme);
+ return [0,1,2].map(i=>Math.max(-.75,Math.min(1,uniformFaceChannel(rows.slice(i*4,i*4+4),c,c))));
+}
+export function nativeInactiveUniformTintHalf(options){
+ const face=inactiveUniformFace(options,false);
+ return nativeInactiveTintHalf({...options,background:[...face.map(binary16Bits),0x3c00]});
+}
+export function nativeInactiveUniformTintBytes(options){
+ const face=inactiveUniformFace(options,true);
+ return nativeInactiveTintBytes({...options,background:[...face.map(unormByte),255]});
 }
 // Exact offscreen zero-alpha optical identity at 128x84. Retain the
 // explicitly present tint descriptor; only the selected optical layer is inert.
@@ -315,19 +329,51 @@ function observedTransparentTint(surface){
   !surface.path&&!surface.blurContext&&surface.union===null;
 }
 const sceneMaterials=new WeakMap();
+const inactiveInteriorBindings=new WeakMap();
+function resolveInactiveInterior(surface,scene){
+ // No state inference: the public host explicitly establishes inactivity.
+ if(surface.windowActive!==false||!surface.glass.hasTint||surface.glass.rgba[3]<=0||
+    surface.glass.isInteractive||surface.path||surface.blurContext||surface.union!==null||
+    surface.projection!=="presentation"||surface.nativeFaceBinding!==undefined||
+    !nativeInactiveUniformTintGeometry(surface.glass.style,surface.shape,surface.rect.slice(2),surface.radii))return null;
+ const codes=nativeByteRGB(scene.uniformRGB);
+ if(codes===null)return null;
+ // Public Glass tint metadata is retained. In the observed inactive graph
+ // only alpha enters the neutral matrix; RGB conversion remains explicit.
+ const color={linearRGBA:surface.glass.rgba.map(Math.fround),headroom:null};
+ const options={style:surface.glass.style,scheme:surface.glass.scheme,active:false,
+  size:surface.rect.slice(2),shape:surface.shape,radii:surface.radii,color,source:[...codes,255]};
+ const rgb=nativeInactiveUniformTintBytes(options).slice(0,3).map(v=>decodeSRGB(v/255));
+ return Object.freeze({rgb:Object.freeze(rgb),radius:surface.geometry.radius,codes:Object.freeze(codes)});
+}
+
 // Default single-effect route selects the strongest applicable retained face.
-// Explicit binding, projection, positive tint, interaction, merged groups,
-// and unknown sources retain the existing route. No general native luma producer.
+// Host-confirmed inactive positive tint uses the qualified uniform-byte interior.
+// Explicit bindings, unknown activity/sources, interaction and merged groups
+// retain their existing routes. No general native luma producer.
 export function resolveSceneMaterial(surface,scene){
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
+ const bound=inactiveInteriorBindings.get(surface);
+ if(bound){
+  const codes=nativeByteRGB(scene.uniformRGB);
+  if(codes===null||!codes.every((v,i)=>v===bound.codes[i])){
+   // Re-resolve from descriptor on source mutation; never retain stale colors.
+   surface=glassEffect({...surface});
+  }else{return surface;}
+ }
  if(surface.nativeUniformSRGB!==undefined){
   const rgb=scene.uniformRGB;
   if(!rgb||!rgb.every((v,i)=>Math.abs(255*encodeSRGB(v)-surface.nativeUniformSRGB[i])<=.50001))throw RangeError("Resolved native uniform source does not match scene");
   return surface;
  }
- if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint&&!observedTransparentTint(surface)||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule"&&!observedStaticRegularGeometry(surface))||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
+ const interior=resolveInactiveInterior(surface,scene);
+ if(interior){
+  const result=glassEffect({...surface});
+  inactiveInteriorBindings.set(result,interior);cache.set(surface,result);return result;
+ }
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint&&!observedTransparentTint(surface)||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule"&&!observedStaticRegularGeometry(surface))||surface.path||surface.blurContext||surface.union!==null)return surface;
  const [, ,w,h]=surface.rect;
  const colored=observedColoredState(scene);
  let result=surface;
@@ -372,7 +418,7 @@ const freezeData=value=>{
 };
 const sameMaterial=(a,b)=>a.glass.style===b.glass.style&&a.glass.scheme===b.glass.scheme&&
  a.glass.isInteractive===b.glass.isInteractive&&a.glass.hasTint===b.glass.hasTint&&a.glass.rgba.every((v,i)=>v===b.glass.rgba[i])&&
- a.nativeFaceBinding===b.nativeFaceBinding&&a.projection===b.projection&&String(a.nativeUniformSRGB)===String(b.nativeUniformSRGB)&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate","preMipmapScale","surfaceFlags"].every(k=>a.blurContext?.[k]===b.blurContext?.[k])&&
+ a.nativeFaceBinding===b.nativeFaceBinding&&a.windowActive===b.windowActive&&a.projection===b.projection&&String(a.nativeUniformSRGB)===String(b.nativeUniformSRGB)&&["helperWidth","helperHeight","otherRadius","transformScale","globalMipGate","preMipmapScale","surfaceFlags"].every(k=>a.blurContext?.[k]===b.blurContext?.[k])&&
  (a.blurContext?.readbackAffine??[]).length===(b.blurContext?.readbackAffine??[]).length&&(a.blurContext?.readbackAffine??[]).every((v,i)=>v===b.blurContext?.readbackAffine?.[i]);
 export class Glass {
  constructor({style="regular",tint=null,interactive=false,scheme="dark"}={}){
@@ -387,12 +433,13 @@ export class Glass {
  interactive(enabled=true){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:enabled,scheme:this.scheme});}
  appearance(scheme){return new Glass({style:this.style,tint:this.hasTint?this.rgba:null,interactive:this.isInteractive,scheme});}
 }
-export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null,nativeUniformSRGB=null}){
+export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rectangle",radii=[12,12,12,12],path=null,union=null,namespace="default",unionNamespace=null,blurContext=null,projection="presentation",nativeFaceBinding=null,nativeUniformSRGB=null,windowActive=null}){
  if(!optionalKey(id)||!finite(rect)||rect.length!==4||rect[2]<=0||rect[3]<=0||!(glass instanceof Glass)||!key(namespace)||!optionalKey(union)||!optionalKey(unionNamespace))throw RangeError("Invalid surface");
  // SwiftUI Circle is centered in its rectangular layout proposal.
  if(shape==="circle"){const [x,y,w,h]=rect,d=Math.min(w,h);rect=[x+(w-d)/2,y+(h-d)/2,d,d];}
  if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
+ if(windowActive!==null&&typeof windowActive!=="boolean")throw RangeError("Explicit window activity must be boolean or null");
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
  const transparent=nativeUniformSRGB!==null&&observedTransparentTint({glass,shape,rect,path,blurContext,union});
  if(projection==="air-background"&&(glass.isInteractive||glass.hasTint&&!transparent))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
@@ -414,7 +461,7 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
    if(glass.style!=="identity")nativeBlurContext(glass.style,rect[2],rect[3],context);
   }
  }
- return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(nativeFaceBinding===null?{}:{nativeFaceBinding}),...(nativeUniformSRGB===null?{}:{nativeUniformSRGB:Object.freeze(nativeUniformSRGB.slice())})});
+ return Object.freeze({id,rect:Object.freeze(rect.slice()),glass,shape,radii:Object.freeze(radii.slice()),geometry,path,union,namespace,unionNamespace,blurContext:context,projection,...(windowActive===null?{}:{windowActive}),...(nativeFaceBinding===null?{}:{nativeFaceBinding}),...(nativeUniformSRGB===null?{}:{nativeUniformSRGB:Object.freeze(nativeUniformSRGB.slice())})});
 }
 // Explicit native-default shape counterpart; keep the existing browser constructor stable.
 export function defaultGlassEffect(options){return glassEffect({...options,shape:options?.shape??"capsule"});}
@@ -473,7 +520,8 @@ export function makeQuery(surface,x,y,{pointer=[0,0,0,0],hover=0,press=0}={}){
  const m=material(surface);if(!m)throw RangeError("Identity has no optical query");
  if(!finite(pointer)||pointer.length!==4||!unit(hover)||!unit(press))throw RangeError("Invalid interaction");
  const [left,top,w,h]=surface.rect,g=surface.geometry,px=x-left-w/2,py=y-top-h/2;
- return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.renderRows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
+ const inactiveInterior=inactiveInteriorBindings.get(surface);
+ return query({x:px,y:py,w,h,r:g.radius,mode:surface.path?7:g.renderMode===6||g.radius===0&&g.nativeMode===4?6:g.nativeMode,radii:g.cornerLanes,amount:m.amount,depth:m.depth,sceneX:x,sceneY:y,blur:[m.pitch,m.pitch],diamondStep:[m.pitch,m.pitch],regular:m.useFaceMatrix,airBackground:m.airBackground,inactiveInterior,face:m.face,tint:surface.glass.rgba,film:m.film,rows:m.renderRows,pointer:[pointer[0]-left-w/2,pointer[1]-top-h/2,pointer[2],pointer[3]],hover:surface.glass.isInteractive?hover:0,press:surface.glass.isInteractive?press:0});
 }
 export function sample(surface,scene,x,y,state){
  if(!(scene instanceof ContinuousScene)||![x,y].every(Number.isFinite))throw RangeError("Finite logical point and fixed source required");

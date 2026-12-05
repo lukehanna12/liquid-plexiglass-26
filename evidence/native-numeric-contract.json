@@ -1042,21 +1042,25 @@
       "id": "material-clear-face",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Measured Clear geometry/face rows; Pass 16 includes the 128x84 uniform byte-source capsule. V3 also qualifies the encoded dyadic half source and positive tint. Unrestricted selection and active native input words unestablished.",
+      "rule": "Measured Clear geometry/face rows; Pass 16 includes the 128x84 uniform byte-source capsule. V3 also qualifies the encoded dyadic half source and positive tint. V4 uses an effective half diamond followed by Clear RGB snap (Regular snap precedes diamond); broader finite shape controls. Unrestricted selection and active native input words unestablished.",
       "evidence": [
         "docs/NATIVE_APPEARANCE.md",
         "docs/NATIVE_TINT_V1.md",
         "docs/NATIVE_TINT_V2.md",
         "docs/NATIVE_TINT_V3.md",
+        "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-tint-v1/receipt.json",
         "evidence/qualification/native-tint-v1/webgpu-apple.json",
         "evidence/qualification/native-tint-v2/receipt.json",
         "evidence/qualification/native-tint-v2/webgpu-apple.json",
         "evidence/qualification/native-tint-v3/receipt.json",
         "evidence/qualification/native-tint-v3/webgpu-apple.json",
+        "evidence/qualification/native-tint-v4/receipt.json",
+        "evidence/qualification/native-tint-v4/webgpu-apple.json",
         "native/tint-v1/verify.py",
         "native/tint-v2/verify.py",
-        "native/tint-v3/verify.py"
+        "native/tint-v3/verify.py",
+        "native/tint-v4/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/public.rs",
@@ -1066,17 +1070,18 @@
         "web/dashboard-glass-model.js",
         "web/gpu-evaluator.mjs"
       ],
-      "residual": "Measured Clear rows and geometry frontiers; unrestricted selection not established. Pass 16: 128x84 capsule exact static automatic face and zero-alpha identity; no unrestricted selection. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved."
+      "residual": "Measured Clear rows and geometry frontiers; unrestricted selection not established. Pass 16: 128x84 capsule exact static automatic face and zero-alpha identity; no unrestricted selection. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open."
     },
     {
       "id": "material-face-matrix",
       "ledgerStatus": "bounded-native",
       "contract": "face",
-      "rule": "Resolved f32 YCC affine constructor uses retained sparse FMA order; direct f64-to-half nearest-even for value codec, or explicit f32 narrowing before half where native ABI requires. Do not apply new FMA to separate operations; automatic scalar selection stays bounded.",
+      "rule": "Resolved f32 YCC affine constructor uses retained sparse FMA order; direct f64-to-half nearest-even for value codec, or explicit f32 narrowing before half where native ABI requires. Do not apply new FMA to separate operations; V4 resolves actual per-effect animated face from resolved readbacks and original uniform half source, retaining sparse f32 constructor and half face accumulation. Automatic scalar/clock selection stays bounded.",
       "evidence": [
         "docs/NATIVE_TINT_V1.md",
         "docs/NATIVE_TINT_V2.md",
         "docs/NATIVE_TINT_V3.md",
+        "docs/NATIVE_TINT_V4.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
@@ -1086,10 +1091,13 @@
         "evidence/qualification/native-tint-v2/webgpu-apple.json",
         "evidence/qualification/native-tint-v3/receipt.json",
         "evidence/qualification/native-tint-v3/webgpu-apple.json",
+        "evidence/qualification/native-tint-v4/receipt.json",
+        "evidence/qualification/native-tint-v4/webgpu-apple.json",
         "native/numeric/verify.py",
         "native/tint-v1/verify.py",
         "native/tint-v2/verify.py",
-        "native/tint-v3/verify.py"
+        "native/tint-v3/verify.py",
+        "native/tint-v4/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/public.rs",
@@ -1100,18 +1108,19 @@
         "web/gpu-evaluator.mjs",
         "web/native-affine.mjs"
       ],
-      "residual": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved."
+      "residual": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open."
     },
     {
       "id": "material-face-selector",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite lattice and off-grid selection; Pass 16 adds bounded exact uniform byte-source selection for the 128x84 capsule, including explicit zero tint. V3 exact 1/32 encoded sRGB lattice automatic half-face to tint at confirmed inactive 128x84. General native threshold and color/geometry domain unestablished.",
+      "rule": "Finite lattice and off-grid selection; Pass 16 adds bounded exact uniform byte-source selection for the 128x84 capsule, including explicit zero tint. V3 exact 1/32 encoded sRGB lattice automatic half-face to tint at confirmed inactive 128x84. V4 removes the source lattice gate, qualifies 18 realized static style/shape/size domains, exact uniform byte and half source arithmetic. General native selector and nonuniform/active domain unestablished.",
       "evidence": [
         "docs/AUTOMATIC_MATERIAL.md",
         "docs/NATIVE_TINT_V1.md",
         "docs/NATIVE_TINT_V2.md",
         "docs/NATIVE_TINT_V3.md",
+        "docs/NATIVE_TINT_V4.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-tint-v1/receipt.json",
         "evidence/qualification/native-tint-v1/webgpu-apple.json",
@@ -1119,15 +1128,18 @@
         "evidence/qualification/native-tint-v2/webgpu-apple.json",
         "evidence/qualification/native-tint-v3/receipt.json",
         "evidence/qualification/native-tint-v3/webgpu-apple.json",
+        "evidence/qualification/native-tint-v4/receipt.json",
+        "evidence/qualification/native-tint-v4/webgpu-apple.json",
         "native/tint-v1/verify.py",
         "native/tint-v2/verify.py",
-        "native/tint-v3/verify.py"
+        "native/tint-v3/verify.py",
+        "native/tint-v4/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/public.rs",
         "web/api-core.mjs"
       ],
-      "residual": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved."
+      "residual": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open."
     },
     {
       "id": "material-filter-scalar",
@@ -1185,21 +1197,25 @@
       "id": "material-tint-graph",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite static tint and matrix endpoints; Pass 16 observes inactive tint presence and exact Float32 alpha lane, gradient/mask sibling ownership, and hidden vibrancy. Continuation: exact inactive opaque half center, bias-first G/R/B fused-half, rounded premultiplication and fused source-over. V3 automatic qualified uniform source-to-face handoff and paired interior scope. Actual GPU resource binding and active hue unestablished.",
+      "rule": "Finite static tint and matrix endpoints; Pass 16 observes inactive tint presence and exact Float32 alpha lane, gradient/mask sibling ownership, and hidden vibrancy. Continuation: exact inactive opaque half center, bias-first G/R/B fused-half, rounded premultiplication and fused source-over. V3 automatic qualified uniform source-to-face handoff and paired interior scope. V4 distinct BGRA8 premultiplied tint and alpha stores, half sampling, fused half source-over, byte store; exact static source-only interiors and resolved per-effect animated source/face join. Actual GPU resource binding, clock and active hue unestablished.",
       "evidence": [
         "docs/NATIVE_APPEARANCE.md",
         "docs/NATIVE_TINT_V1.md",
         "docs/NATIVE_TINT_V2.md",
         "docs/NATIVE_TINT_V3.md",
+        "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-tint-v1/receipt.json",
         "evidence/qualification/native-tint-v1/webgpu-apple.json",
         "evidence/qualification/native-tint-v2/receipt.json",
         "evidence/qualification/native-tint-v2/webgpu-apple.json",
         "evidence/qualification/native-tint-v3/receipt.json",
         "evidence/qualification/native-tint-v3/webgpu-apple.json",
+        "evidence/qualification/native-tint-v4/receipt.json",
+        "evidence/qualification/native-tint-v4/webgpu-apple.json",
         "native/tint-v1/verify.py",
         "native/tint-v2/verify.py",
-        "native/tint-v3/verify.py"
+        "native/tint-v3/verify.py",
+        "native/tint-v4/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1215,18 +1231,19 @@
         "web/native-compositor.wgsl",
         "web/native-tint.mjs"
       ],
-      "residual": "Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order. Pass 16: 104 inactive model cases, 4,000 exact matrix words; distinct tint gradient, destIn sibling and inactive vibrancy ownership. Host-confirmed descriptor-to-matrix and zero-alpha automatic optical route, actual positive-opacity executed layer binding remains open. Continuation: confirmed inactive resolved public alpha to exact neutral graph, 37,440 filter words; exact opaque positive half-float center execution on three qualified geometries; resource identity and arbitrary mask remain open. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved."
+      "residual": "Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order. Pass 16: 104 inactive model cases, 4,000 exact matrix words; distinct tint gradient, destIn sibling and inactive vibrancy ownership. Host-confirmed descriptor-to-matrix and zero-alpha automatic optical route, actual positive-opacity executed layer binding remains open. Continuation: confirmed inactive resolved public alpha to exact neutral graph, 37,440 filter words; exact opaque positive half-float center execution on three qualified geometries; resource identity and arbitrary mask remain open. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open."
     },
     {
       "id": "material-tint-hue",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Native hue/optical matrix producer unestablished; do not conflate with explicit HDR coordinates. Pass 16 inactive neutral graph is not an active hue law. Positive-alpha half center is exact over supplied pre-tint face, including same-frame mutations. Byte candidate improves to 9 retained prior residuals and 11 new ones; active hue remains open.",
+      "rule": "Native hue/optical matrix producer unestablished; do not conflate with explicit HDR coordinates. Pass 16 inactive neutral graph is not an active hue law. Positive-alpha half center is exact over supplied pre-tint face, including same-frame mutations. V4 explains all retained byte discrepancies with intermediate quantization and all earlier nine half face residuals with the existing diamond operation. Active hue remains open.",
       "evidence": [
         "docs/NATIVE_APPEARANCE.md",
         "docs/NATIVE_TINT_V1.md",
         "docs/NATIVE_TINT_V2.md",
         "docs/NATIVE_TINT_V3.md",
+        "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
         "evidence/qualification/native-tint-v1/receipt.json",
@@ -1235,9 +1252,12 @@
         "evidence/qualification/native-tint-v2/webgpu-apple.json",
         "evidence/qualification/native-tint-v3/receipt.json",
         "evidence/qualification/native-tint-v3/webgpu-apple.json",
+        "evidence/qualification/native-tint-v4/receipt.json",
+        "evidence/qualification/native-tint-v4/webgpu-apple.json",
         "native/tint-v1/verify.py",
         "native/tint-v2/verify.py",
         "native/tint-v3/verify.py",
+        "native/tint-v4/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py"
       ],
@@ -1250,7 +1270,7 @@
         "web/native-compositor.wgsl",
         "web/native-tint.mjs"
       ],
-      "residual": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open. Pass 16: inactive red/blue full frames identical in tested domain; retained active matrices differ. Positive tint candidate 25/576 held-out one-code residuals, all retained. Active hue, extended/headroom optical handoff, custom fill/glow, actual GPU source/destination and dynamic feedback remain open. Continuation: bounded inactive hue/headroom invariance and exact public resolved alpha-to-optics composition, 1,104 half4 centers including 144 same-frame pairs across 24 settled mutations. Active hue-dependent producer, native resource identity, general mask, feedback and temporal composition remain open. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved."
+      "residual": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open. Pass 16: inactive red/blue full frames identical in tested domain; retained active matrices differ. Positive tint candidate 25/576 held-out one-code residuals, all retained. Active hue, extended/headroom optical handoff, custom fill/glow, actual GPU source/destination and dynamic feedback remain open. Continuation: bounded inactive hue/headroom invariance and exact public resolved alpha-to-optics composition, 1,104 half4 centers including 144 same-frame pairs across 24 settled mutations. Active hue-dependent producer, native resource identity, general mask, feedback and temporal composition remain open. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open."
     },
     {
       "id": "numeric-cpu",

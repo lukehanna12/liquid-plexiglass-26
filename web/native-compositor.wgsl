@@ -84,12 +84,24 @@ fn tintFused(a:u32,b:u32,c:u32)->u32{
  }
  return fused(a,b,c);
 }
+// Encoded byte code transport: exact half values round to UNORM8
+// nearest-even, and the normalized byte is sampled as a half word.
+fn byteCode(w:u32)->u32{
+ let x=clamp(value(w),0.0,1.0)*255.0;let n=u32(floor(x));let f=x-f32(n);
+ return min(255u,n+select(0u,1u,f>0.5||(f==0.5&&(n&1u)!=0u)));
+}
+fn byteHalf(b:u32)->u32{return bits(f32(b)/255.0);}
 fn inactiveTint(q:Query)->Output{
- let d=q.b;let a=q.a.z;let dark=q.a.y!=0u;
+ let byte=q.a.x==4u||q.a.x==5u;
+ var d=q.b;let a=q.a.z;let dark=q.a.y!=0u;
  if((a&0x7fffu)==0u){return Output(d,vec4<u32>(0u));}
  let mr=array<u32,9>(0x3f438716u,0x3e5ba804u,0x3cb1dd2eu,0x3d82a470u,0x3f6a2071u,0x3cb16024u,0x3d828c18u,0x3e5bbf20u,0x3f38beb6u);
- let inv=bits(1.0-value(a));
+ var inv=bits(1.0-value(a));
  var out=d;
+ if(byte){
+  for(var i=0u;i<4u;i++){d[i]=byteHalf(d[i]);}
+  inv=bits(1.0-value(byteHalf(byteCode(a))));
+ }
  for(var i=0u;i<3u;i++){
   let bias=select(0xbdccccd0u,select(0x3dccccc8u,0x3dccccd0u,i==0u),dark);
   var v=bits(bitcast<f32>(bias));
@@ -97,10 +109,44 @@ fn inactiveTint(q:Query)->Output{
   v=tintFused(bits(bitcast<f32>(mr[i*3u])),d.x,v);
   v=tintFused(bits(bitcast<f32>(mr[i*3u+2u])),d.z,v);
   let srcBits=bits(value(v)*value(a));
-  let src=select(srcBits,(v^a)&0x8000u,(srcBits&0x7fffu)==0u);
+  var src=select(srcBits,(v^a)&0x8000u,(srcBits&0x7fffu)==0u);
+  if(byte){src=byteHalf(byteCode(src));}
   out[i]=tintFused(inv,d[i],src);
+  if(byte){out[i]=byteCode(out[i]);}
  }
  return Output(out,vec4<u32>(0u));
+}
+fn uniformDiamond(w:u32)->u32{
+ let x=value(w);
+ let g=bits(value(bits(value(bits(x+x))+x))+x);
+ var v=bits(x*0.10546875);
+ v=tintFused(g,bits(0.07708740234375),v);
+ v=tintFused(g,bits(0.0902099609375),v);
+ return tintFused(g,bits(0.05633544921875),v);
+}
+// Independent sparse native affine constructor with resolved animation operands.
+// Explicit f32 FMA order; no assertion of automatic timeline/clock generation.
+fn resolvedFaceRows(q:Query)->array<u32,12>{
+ let white=bitcast<f32>(q.c.x);let black=bitcast<f32>(q.c.y);let sat=bitcast<f32>(q.c.z);
+ let fill=vec4<f32>(bitcast<f32>(q.c.w),bitcast<f32>(q.d.x),bitcast<f32>(q.d.y),bitcast<f32>(q.d.z));
+ let t=white-black;let z=0.5-0.5*sat;let hh=fma(sat,0.5,z);
+ let a=fma(t,bitcast<f32>(0x3e59b3d0u),0.0);let b=fma(t,bitcast<f32>(0x3f371759u),0.0);let c=fma(t,bitcast<f32>(0x3d93dd98u),0.0);
+ let u=fma(sat,bitcast<f32>(0xbdeab368u),0.0);let v=fma(sat,bitcast<f32>(0xbec55326u),0.0);let w=fma(sat,0.5,0.0);
+ let x=w;let y=fma(sat,bitcast<f32>(0xbee88ce7u),0.0);let zz=fma(sat,bitcast<f32>(0xbd3b98c8u),0.0);
+ let rr=bitcast<f32>(0x3fc9930cu);let gb=bitcast<f32>(0xbe3fd1ddu);let gr=bitcast<f32>(0xbeefadf3u);let bb=bitcast<f32>(0x3fed844du);
+ var m=array<f32,12>(
+  fma(1.0,a,fma(rr,x,0.0)),fma(1.0,b,fma(rr,y,0.0)),fma(1.0,c,fma(rr,zz,0.0)),fma(1.0,black,fma(rr,hh,bitcast<f32>(0xbf49930cu))),
+  fma(1.0,a,fma(gb,u,fma(gr,x,0.0))),fma(1.0,b,fma(gb,v,fma(gr,y,0.0))),fma(1.0,c,fma(gb,w,fma(gr,zz,0.0))),fma(1.0,black,fma(gb,hh,fma(gr,hh,bitcast<f32>(0x3ea7cb71u)))),
+  fma(1.0,a,fma(bb,u,0.0)),fma(1.0,b,fma(bb,v,0.0)),fma(1.0,c,fma(bb,w,0.0)),fma(bb,hh,fma(1.0,black,bitcast<f32>(0xbf6d844du))));
+ var out:array<u32,12>;let scale=1.0-fill.a;
+ for(var i=0u;i<12u;i++){
+  let scaled=m[i]*scale;
+  // Force the multiply to round before the fill addition.
+  var val=bitcast<f32>(bitcast<u32>(scaled));
+  if(i%4u==3u){val=val+fill[i/4u];}
+  out[i]=bits(val);
+ }
+ return out;
 }
 // Static qualified face rows, independently selected in the shader.
 fn inactiveUniformTint(q:Query)->Output{
@@ -110,18 +156,25 @@ fn inactiveUniformTint(q:Query)->Output{
   r=array<u32,12>(0x3ad1u,0xb127u,0xa424u,0x347bu,0xaa1fu,0x39eau,0xa42au,0x347bu,0xaa21u,0xb126u,0x3b12u,0x347bu);
   if(q.a.y==1u){r=array<u32,12>(0x3b32u,0xb170u,0xa45fu,0x2e3du,0xaa76u,0x3a3eu,0xa465u,0x2e3du,0xaa78u,0xb16fu,0x3b76u,0x2e3du);}
  }
- var face=vec4<u32>(0x3c00u);
+ if(q.a.x==6u){r=resolvedFaceRows(q);}
+ let byte=q.a.x==5u;
+ var source=q.b;
+ for(var j=0u;j<3u;j++){
+  if(byte){source[j]=byteHalf(source[j]);}else{if(q.a.w==0u&&source[j]<0x068eu){source[j]=0u;}source[j]=uniformDiamond(source[j]);if(q.a.w==1u&&source[j]<0x068eu){source[j]=0u;}}
+ }
+ var face=vec4<u32>(select(0x3c00u,255u,byte));
  for(var i=0u;i<3u;i++){
   var v=0u;
-  for(var j=0u;j<3u;j++){v=tintFused(r[i*4u+j],q.b[j],v);}
+  for(var j=0u;j<3u;j++){v=tintFused(r[i*4u+j],source[j],v);}
   face[i]=bits(clamp(value(bits(value(v)+value(r[i*4u+3u]))),-0.75,1.0));
+  if(byte){face[i]=byteCode(face[i]);}
  }
  return inactiveTint(Query(q.a,face,q.c,q.d));
 }
 fn evaluate(q:Query)->Output{
  let mode=q.a.x;
- if(mode==2u){return inactiveTint(q);}
- if(mode==3u){return inactiveUniformTint(q);}
+ if(mode==2u||mode==4u){return inactiveTint(q);}
+ if(mode==3u||mode==5u||mode==6u){return inactiveUniformTint(q);}
  let s=vec4<u32>(q.a.yzw,q.b.x);let d=vec4<u32>(q.b.yzw,q.c.x);
  let other=vec4<u32>(q.c.yzw,q.d.x);
  var out=d;

@@ -22,5 +22,5 @@ test("native inactive automatic uniform face and positive tint",()=>{
 });
 test("uniform handoff rejects unqualified source and geometry",()=>{
  const o=rows[0].options;
- for(const q of [{...o,active:true},{...o,size:[128,48]},{...o,source:[1,0,0,0x3c00]},{...o,source:[0x8000,0,0,0x3c00]},{...o,source:[0,0,0,0x3800]}])assert.throws(()=>nativeInactiveUniformTintHalf(q));
+ for(const q of [{...o,active:true},{...o,size:[128,48]},{...o,source:[0x3c01,0,0,0x3c00]},{...o,source:[0x8000,0,0,0x3c00]},{...o,source:[0,0,0,0x3800]}])assert.throws(()=>nativeInactiveUniformTintHalf(q));
 });

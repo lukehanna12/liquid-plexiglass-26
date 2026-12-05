@@ -224,6 +224,14 @@ fn evaluateQuery(q:Query)->Result{
   color=vec3<f32>(q.material.y)+clamp(src.rgb+vec3<f32>(edge+light),vec3<f32>(0.0),vec3<f32>(1.0))*(q.material.z-q.material.y);
  }
  color=mix(color,q.tint.rgb,sat(q.tint.a)*q.material.w);
+ if(q.interaction.z==2.0){
+  let radius=q.geometry.x;
+  let v=abs(q.pointSize.xy)-q.pointSize.zw*.5+vec2<f32>(radius);
+  let distance=length(max(v,vec2<f32>(0.0)))+min(max(v.x,v.y),0.0)-radius;
+  let t=clamp(-distance/2.0,0.0,1.0);let weight=t*t*(3.0-2.0*t);
+  let exact=vec3<f32>(q.material.y,q.material.z,q.interaction.w);
+  color=select(mix(color,exact,weight),exact,weight==1.0);
+ }
  return Result(vec4<f32>(f,disp),src,vec4<f32>(color,select(0.0,1.0,f.x<=0.0)),bounds);
 }
 

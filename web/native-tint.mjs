@@ -1,4 +1,5 @@
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
+import {unormByte} from "./bgra8-sampler.mjs";
 // Finite mounted SwiftUI tint/environment filter graph, not native hue rendering.
 // The 19 invariant lanes and lane 18 alpha are directly observed native bytes.
 const TINT=Object.freeze({
@@ -60,9 +61,22 @@ export function projectContainerTint(base,distance,m){
 // Explicit, host-confirmed inactive opaque RGBA16Float center composition.
 // The matrix coefficients and half arithmetic are independently witnessed;
 // the supplied background is the already composed face, not a source guess.
-export function nativeInactiveTintPlan({style,scheme,active,size,color}){
- if(active!==false||size?.length!==2||!((size[0]===128&&(size[1]===84||size[1]===48))||(size[0]===320&&size[1]===64)))
-  throw RangeError("Inactive tint requires confirmed inactive qualified capsule");
+// Exact realized geometry list, not a universal threshold or active-state selector.
+export function nativeInactiveUniformTintGeometry(style,shape,size,radii=[12,12,12,12]){
+ if(!["regular","clear"].includes(style)||size?.length!==2)return false;
+ const [w,h]=size;
+ if(shape==="capsule")return w===128&&h===84||w===180&&h===80||(style==="regular"?w===240&&h===120:w===100&&h===36);
+ if(shape==="circle")return w===h&&(w===80||w===(style==="regular"?96:48));
+ if(shape==="rectangle"||shape==="rounded-rectangle"){
+  if(shape==="rounded-rectangle"&&(radii?.length!==4||!Array.from(radii).every(x=>x===12)))return false;
+  return style==="regular"?w===180&&h===80||h===96&&w===(shape==="rectangle"?120:240):w===180&&h===60||w===120&&h===64;
+ }
+ return false;
+}
+export function nativeInactiveTintPlan({style,scheme,active,size,color,shape="capsule",radii=[12,12,12,12]}){
+ if(active!==false||!nativeInactiveUniformTintGeometry(style,shape,size,radii)&&
+    !(shape==="capsule"&&size?.length===2&&((size[0]===128&&size[1]===48)||(size[0]===320&&size[1]===64))))
+  throw RangeError("Inactive tint requires confirmed inactive qualified geometry");
  if(color!==null&&(!color||color.linearRGBA?.length!==4||
     !Array.from(color.linearRGBA).every(x=>Number.isFinite(x)&&Math.fround(x)===x)||
     color.linearRGBA.slice(0,3).some(x=>Math.abs(x)>4)||
@@ -72,7 +86,7 @@ export function nativeInactiveTintPlan({style,scheme,active,size,color}){
  const graph=nativeStaticTintGraph({style,scheme,opacity:color===null?null:color.linearRGBA[3]});
  return Object.freeze({...graph,matrixHalf:graph.tintMatrix===null?null:Object.freeze(graph.tintMatrix.map(binary16Bits)),
   color:color===null?null:Object.freeze({linearRGBA:Object.freeze(Array.from(color.linearRGBA)),headroom:color.headroom}),
-  scope:"host-confirmed inactive qualified capsule, opaque half-float center; pre-tint face supplied"});
+  scope:"host-confirmed inactive qualified geometry, opaque full-coverage face; pre-tint face supplied"});
 }
 export function validateInactiveTintBackground(background){
  if(background?.length!==4||!Array.from(background).every(w=>Number.isInteger(w)&&w>=0&&w<=65535&&(w&0x7c00)!==0x7c00)||
@@ -97,9 +111,31 @@ export function nativeInactiveTintHalf(options){
  return [...out,0x3c00];
 }
 
-// Source words are opaque encoded sRGB on the qualified 1/32 lattice.
-export function validateInactiveUniformTintSource(size,source){
- if(size?.length!==2||size[0]!==128||size[1]!==84||source?.length!==4||source[3]!==0x3c00||
-    Array.from(source).slice(0,3).some(w=>!Number.isInteger(w)||w<0||w>0x3c00||!Number.isInteger(decodeBinary16(w)*32)))
-  throw RangeError("Expected qualified opaque encoded sRGB lattice source");
+// Original opaque encoded sRGB source. Native uniform half diamond has
+// a real numerical effect; it is not replaced by an ideal unit-sum kernel.
+export function validateInactiveUniformTintSource(options,source,byte=false){
+ if(!nativeInactiveUniformTintGeometry(options.style,options.shape??"capsule",options.size,options.radii)||
+    source?.length!==4||source[3]!== (byte?255:0x3c00)||
+    Array.from(source).slice(0,3).some(w=>!Number.isInteger(w)||w<0||w>(byte?255:0x3c00)))
+  throw RangeError("Expected qualified opaque encoded sRGB source and geometry");
+}
+export function validateInactiveTintBytes(background){
+ if(background?.length!==4||background[3]!==255||!Array.from(background).every(w=>Number.isInteger(w)&&w>=0&&w<=255))
+  throw RangeError("Opaque BGRA8 encoded RGBA byte operands required");
+}
+// Target-specific observed byte chain: premultiplied tint stored into
+// BGRA8, sampled back as half; inverse sampled alpha and fused half blend.
+export function nativeInactiveTintBytes(options){
+ const plan=nativeInactiveTintPlan(options),d=Array.from(options.background);
+ validateInactiveTintBytes(d);
+ const m=plan.matrixHalf;
+ if(m===null||!(m[18]&0x7fff))return d;
+ const H=x=>decodeBinary16(binary16Bits(x)),a=decodeBinary16(m[18]),inv=H(1-H(unormByte(a)/255)),rgb=d.slice(0,3).map(v=>H(v/255));
+ const out=rgb.map((x,i)=>{
+  const row=m.slice(i*5,i*5+5).map(decodeBinary16);let v=row[4];
+  for(const j of [1,0,2])v=H(v+row[j]*rgb[j]);
+  const src=H(unormByte(H(v*a))/255);
+  return unormByte(H(src+inv*x));
+ });
+ return [...out,255];
 }

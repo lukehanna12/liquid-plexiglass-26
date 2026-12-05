@@ -1153,9 +1153,23 @@ pub enum Kernel {
 }
 #[derive(Clone, Copy, Debug)]
 pub enum Face {
-    Clear { black: f64, white: f64 },
-    Regular { rows: [[f64; 4]; 3] },
-    AirBackground { rows: [[f64; 4]; 3] },
+    Clear {
+        black: f64,
+        white: f64,
+    },
+    Regular {
+        rows: [[f64; 4]; 3],
+    },
+    AirBackground {
+        rows: [[f64; 4]; 3],
+    },
+    /// Ordinary renderer projection with an independently qualified inactive
+    /// full-coverage byte interior; fringe retains portable interpolation.
+    InactiveInterior {
+        rows: [[f64; 4]; 3],
+        rgb: [f64; 3],
+        radius: f64,
+    },
     Identity,
 }
 #[derive(Clone, Copy, Debug)]
@@ -1253,7 +1267,8 @@ impl Surface {
                 Face::Clear { black, white } => {
                     black + sat(src[k] + edge + light) * (white - black)
                 }
-                Face::Regular { rows } => sat(src[0] * rows[k][0]
+                Face::Regular { rows } | Face::InactiveInterior { rows, .. } => sat(src[0]
+                    * rows[k][0]
                     + src[1] * rows[k][1]
                     + src[2] * rows[k][2]
                     + rows[k][3]
@@ -1262,6 +1277,22 @@ impl Surface {
                 Face::Identity => 0.,
             };
             color[k] = mix(c, m.tint[k], m.tint[3] * m.film)
+        }
+        if let Face::InactiveInterior { rgb, radius, .. } = m.face {
+            let q = [
+                (p[0] - self.center[0]).abs() - self.size[0] / 2. + radius,
+                (p[1] - self.center[1]).abs() - self.size[1] / 2. + radius,
+            ];
+            let distance = q[0].max(0.).hypot(q[1].max(0.)) + q[0].max(q[1]).min(0.) - radius;
+            let t = (-distance / 2.).clamp(0., 1.);
+            let w = t * t * (3. - 2. * t);
+            for k in 0..3 {
+                color[k] = if w == 1. {
+                    rgb[k]
+                } else {
+                    color[k] + (rgb[k] - color[k]) * w
+                };
+            }
         }
         color[3] = 1.;
         if !finite(&color) {
@@ -1876,7 +1907,10 @@ pub mod appearance {
         pub use crate::native_tint::StaticTintGraph;
         pub use crate::native_tint::CONTAINER_TINT_CURVE;
         pub use crate::native_tint::{
-            inactive_tint_half, inactive_tint_plan, inactive_uniform_tint_half, InactiveTintPlan,
+            inactive_resolved_uniform_tint_half, inactive_tint_bytes, inactive_tint_half,
+            inactive_tint_half_for_shape, inactive_tint_plan, inactive_tint_plan_for_shape,
+            inactive_uniform_tint_bytes, inactive_uniform_tint_half,
+            inactive_uniform_tint_half_for_shape, InactiveTintPlan, ResolvedInactiveFace,
         };
         pub use crate::public::container_appearance_plan;
         pub use crate::public::ContainerTintLayer;

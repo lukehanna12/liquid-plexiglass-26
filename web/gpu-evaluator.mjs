@@ -32,11 +32,27 @@ export function pointReference(a,scene,{kernel="box",lod=null,field=null,precisi
   const c=a[16]===1?clamp((0+src[0]*a[j]+src[1]*a[j+1]+src[2]*a[j+2])+a[j+3]+(edge+light)*.75,0,1):a[17]+clamp(src[i]+edge+light,0,1)*(a[18]-a[17]);
   color[i]=c+(a[24+i]-c)*tint;
  }
+ if(a[42]===2){
+  // Only points two logical units inside the circular-radius shape are
+  // qualified. The old edge projection remains at the boundary; interpolate
+  // in the unresolved fringe without a hard optical discontinuity.
+  const inside=roundedBoxField(x,y,w,h,r).distance;
+  const t=clamp(-inside/2,0,1),weight=t*t*(3-2*t);
+  const qualified=[a[17],a[18],a[43]];
+  for(let j=0;j<3;j++)color[j]=weight===1?qualified[j]:color[j]+(qualified[j]-color[j])*weight;
+ }
  return [d,...n,disp,...src,...color,d<=0?1:0];
 }
 function stagePitch(a){const s=a.logical?.diamondStep;if(!s||s.length!==2||!s.every(x=>Number.isFinite(x)&&x>0))throw new RangeError("Explicit logical diamondStep required");return s;}
-export function query({x,y,w,h,r,mode=4,radii=[-r,-r,-r,-r],amount=-60,depth=20,sceneX=x,sceneY=y,blur=[4,4],diamondStep=null,regular=false,airBackground=false,face=[.05,.8],tint=[0,0,0,0],film=.25,pointer=[0,0,0,0],hover=0,press=0,rows=[1,0,0,0,0,1,0,0,0,0,1,0]}){
+export function query({x,y,w,h,r,mode=4,radii=[-r,-r,-r,-r],amount=-60,depth=20,sceneX=x,sceneY=y,blur=[4,4],diamondStep=null,regular=false,airBackground=false,inactiveInterior=null,face=[.05,.8],tint=[0,0,0,0],film=.25,pointer=[0,0,0,0],hover=0,press=0,rows=[1,0,0,0,0,1,0,0,0,0,1,0]}){
  const lanes=Float64Array.of(x,y,w,h,r,mode,amount,depth,...radii,sceneX,sceneY,...blur,regular?1:0,...face,film,x-pointer[0],y-pointer[1],pointer[2],pointer[3],...tint,...rows,hover,press,airBackground?1:0,0,x-w/2,-x-w/2,y-h/2,-y-h/2,0,0,0,0,0,0,0,0);
+ if(inactiveInterior){
+  if(airBackground||!regular||hover!==0||press!==0||inactiveInterior.rgb?.length!==3||
+    !inactiveInterior.rgb.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||inactiveInterior.radius!==r)
+   throw RangeError("Invalid qualified inactive interior");
+  lanes[17]=inactiveInterior.rgb[0];lanes[18]=inactiveInterior.rgb[1];
+  lanes[42]=2;lanes[43]=inactiveInterior.rgb[2];
+ }
  const a=Float32Array.from(lanes);
  Object.defineProperty(a,"logical",{value:{geometry:[x,y,w,h,r],source:[sceneX,sceneY],diamondStep,lanes}});
  if(a.length!==LANES||!a.every(Number.isFinite)||w<=0||h<=0||depth<=0||blur.some(v=>v<0)||![4,5,6,7].includes(mode)||r<0||(mode===4&&r===0)||(mode===5&&radii.some(v=>v===0))||(mode===6&&r>Math.min(w,h)/2))throw new RangeError("Invalid experimental query");

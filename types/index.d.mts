@@ -70,10 +70,13 @@ export interface SurfaceOptions {
   unionNamespace?: Key | null;
   blurContext?: BlurContext | ResolvedBlurContext | null;
   projection?: "presentation" | "air-background";
+  /** Explicit host-confirmed window activity; null/omitted retains portable positive tint. */
+  windowActive?: boolean | null;
   nativeFaceBinding?: string | null;
   nativeUniformSRGB?: readonly [number,number,number] | null;
 }
-export interface Surface extends Readonly<Required<Omit<SurfaceOptions,"nativeFaceBinding"|"nativeUniformSRGB">>> {
+export interface Surface extends Readonly<Required<Omit<SurfaceOptions,"nativeFaceBinding"|"nativeUniformSRGB"|"windowActive">>> {
+  readonly windowActive?: boolean;
   readonly nativeFaceBinding?: string;
   readonly nativeUniformSRGB?: readonly [number,number,number];
   readonly geometry: Readonly<{ shape:Exclude<Shape,"path"|"auto">;minDimension:number;layer:number;backdrop:string;content:string;material:OpticalStyle;source:string;geometryScope:string;radius: number; radii: Vec4; cornerLanes: Vec4; renderMode: number; nativeMode: number; width: number; height: number }>;
@@ -363,11 +366,14 @@ export function nativeRegularCapsuleEffect(options:SurfaceOptions&{glass:Glass},
 
 /** Exact retained half-word C-stage compatibility, explicit unit alpha and resolved mask. */
 /** Host-confirmed inactive opaque RGBA16Float capsule center; already composed face supplied. */
-export interface NativeInactiveTintOptions {style:OpticalStyle;scheme:Scheme;active:false;size:readonly [128,84]|readonly [128,48]|readonly [320,64];color:ResolvedMaterialHDRColor|null}
+export interface NativeInactiveTintOptions {style:OpticalStyle;scheme:Scheme;active:false;size:Vec2;shape?:"capsule"|"circle"|"rectangle"|"rounded-rectangle";radii?:Vec4;color:ResolvedMaterialHDRColor|null}
 export function nativeInactiveTintPlan(options:NativeInactiveTintOptions):Readonly<ReturnType<typeof nativeStaticTintGraph>&{matrixHalf:readonly number[]|null;color:ResolvedMaterialHDRColor|null}>;
 export function nativeInactiveTintHalf(options:NativeInactiveTintOptions&{background:ArrayLike<number>}):number[];
-export function nativeInactiveUniformTintHalf(options:NativeInactiveTintOptions&{size:readonly [128,84];source:ArrayLike<number>}):number[];
-export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean}|(NativeInactiveTintOptions&{kind:"inactiveTint";background:ArrayLike<number>})|(NativeInactiveTintOptions&{kind:"inactiveUniformTint";size:readonly [128,84];source:ArrayLike<number>});
+export interface ResolvedInactiveFace {white:number;black:number;saturation:number;premultipliedFill:Vec4}
+export function nativeInactiveUniformTintHalf(options:NativeInactiveTintOptions&{source:ArrayLike<number>;resolvedFace?:ResolvedInactiveFace}):number[];
+export function nativeInactiveTintBytes(options:NativeInactiveTintOptions&{background:ArrayLike<number>}):number[];
+export function nativeInactiveUniformTintBytes(options:NativeInactiveTintOptions&{source:ArrayLike<number>}):number[];
+export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean}|(NativeInactiveTintOptions&{kind:"inactiveTint";background:ArrayLike<number>})|(NativeInactiveTintOptions&{kind:"inactiveUniformTint";source:ArrayLike<number>;resolvedFace?:ResolvedInactiveFace})|(NativeInactiveTintOptions&{kind:"inactiveTintBytes";background:ArrayLike<number>})|(NativeInactiveTintOptions&{kind:"inactiveUniformTintBytes";source:ArrayLike<number>});
 export function createNativeCompositorEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly NativeCompositorQuery[]):Promise<{color0:RGBA;color1:RGBA}[]>;dispose():void}>;
 
 export interface ResolvedFilterMatrix {white:number;black:number;saturation:number;premultipliedFill:Vec4}

@@ -1,6 +1,6 @@
 //! Finite static SwiftUI tint graph, not executed native hue rendering.
 use super::*;
-use public::{Scheme, Style};
+use public::{PublicShape, Scheme, Style};
 #[derive(Clone, Debug, PartialEq)]
 pub struct StaticTintGraph {
     pub layer_count: u32,
@@ -156,6 +156,43 @@ pub struct InactiveTintPlan {
     pub matrix_half: Option<[u16; 20]>,
     pub color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
 }
+/// Exact realized static inactive geometry scope, not a size threshold.
+pub fn inactive_uniform_tint_geometry(style: Style, shape: PublicShape, size: [f64; 2]) -> bool {
+    let [w, h] = size;
+    if style == Style::Identity {
+        return false;
+    }
+    match shape {
+        PublicShape::Capsule => {
+            size == [128., 84.]
+                || size == [180., 80.]
+                || size
+                    == if style == Style::Regular {
+                        [240., 120.]
+                    } else {
+                        [100., 36.]
+                    }
+        }
+        PublicShape::Circle => {
+            w == h && (w == 80. || w == if style == Style::Regular { 96. } else { 48. })
+        }
+        PublicShape::Rectangle => {
+            if style == Style::Regular {
+                size == [180., 80.] || size == [120., 96.]
+            } else {
+                size == [180., 60.] || size == [120., 64.]
+            }
+        }
+        PublicShape::Rounded(r) => {
+            r == [12.; 4]
+                && if style == Style::Regular {
+                    size == [180., 80.] || size == [240., 96.]
+                } else {
+                    size == [180., 60.] || size == [120., 64.]
+                }
+        }
+    }
+}
 pub fn inactive_tint_plan(
     style: Style,
     scheme: Scheme,
@@ -163,7 +200,20 @@ pub fn inactive_tint_plan(
     size: [f64; 2],
     color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
 ) -> Result<InactiveTintPlan> {
-    if active || ![[128., 84.], [128., 48.], [320., 64.]].contains(&size) {
+    inactive_tint_plan_for_shape(style, scheme, active, PublicShape::Capsule, size, color)
+}
+pub fn inactive_tint_plan_for_shape(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    shape: PublicShape,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+) -> Result<InactiveTintPlan> {
+    if active
+        || !(inactive_uniform_tint_geometry(style, shape, size)
+            || shape == PublicShape::Capsule && [[128., 48.], [320., 64.]].contains(&size))
+    {
         return Err(Error("inactive tint context outside qualification"));
     }
     if let Some(c) = color {
@@ -204,7 +254,26 @@ pub fn inactive_tint_half(
     color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
     background: [u16; 4],
 ) -> Result<[u16; 4]> {
-    let plan = inactive_tint_plan(style, scheme, active, size, color)?;
+    inactive_tint_half_for_shape(
+        style,
+        scheme,
+        active,
+        PublicShape::Capsule,
+        size,
+        color,
+        background,
+    )
+}
+pub fn inactive_tint_half_for_shape(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    shape: PublicShape,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    background: [u16; 4],
+) -> Result<[u16; 4]> {
+    let plan = inactive_tint_plan_for_shape(style, scheme, active, shape, size, color)?;
     if background[3] != 0x3c00
         || background[..3]
             .iter()
@@ -235,26 +304,27 @@ pub fn inactive_tint_half(
     Ok(out)
 }
 
-/// Confirmed inactive 128x84 capsule with opaque encoded sRGB 1/32 lattice source.
-pub fn inactive_uniform_tint_half(
-    style: Style,
-    scheme: Scheme,
-    active: bool,
-    size: [f64; 2],
-    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
-    source: [u16; 4],
-) -> Result<[u16; 4]> {
-    inactive_tint_plan(style, scheme, active, size, color)?;
-    if size != [128., 84.]
-        || source[3] != 0x3c00
-        || source[..3]
-            .iter()
-            .any(|&w| w > 0x3c00 || (inactive_half_decode(w) * 32.).fract() != 0.)
-    {
-        return Err(Error(
-            "expected qualified opaque encoded sRGB lattice source",
-        ));
+// Effective half diamond for a constant opaque source. Same retained
+// weights and rounded operation boundaries as the native copy/blur path.
+// The sub-threshold RGB snap is applied to the filtered half operand.
+fn uniform_half_diamond(w: u16, style: Style) -> f64 {
+    let x = inactive_half_decode(w);
+    if style == Style::Regular && x < inactive_half_decode(0x068e) {
+        return 0.;
     }
+    let h = |v| inactive_half_decode(crate::output_color::half_bits(v));
+    let g = h(h(h(x + x) + x) + x);
+    let mut v = h(x * 0.10546875);
+    v = h(g.mul_add(0.07708740234375, v));
+    v = h(g.mul_add(0.0902099609375, v));
+    v = h(g.mul_add(0.05633544921875, v));
+    if style == Style::Clear && v < inactive_half_decode(0x068e) {
+        0.
+    } else {
+        v
+    }
+}
+fn uniform_face(style: Style, scheme: Scheme, c: [f64; 3]) -> Result<[f64; 3]> {
     let (white, black, alpha, fill) = match (style, scheme) {
         (Style::Regular, Scheme::Light) => (0.95, 0.5, 0.35, 0.35),
         (Style::Regular, Scheme::Dark) => (0.6, 0.2, 0.35, 0.),
@@ -263,16 +333,166 @@ pub fn inactive_uniform_tint_half(
         _ => return Err(Error("invalid inactive style")),
     };
     let rows = public::native_face_words(white, black, 1., [fill, fill, fill, alpha])?;
+    Ok(uniform_face_rows(rows, c))
+}
+fn uniform_face_rows(rows: [[u16; 4]; 3], c: [f64; 3]) -> [f64; 3] {
     let h = |x| inactive_half_decode(crate::output_color::half_bits(x));
-    let mut face = [0x3c00; 4];
-    for i in 0..3 {
+    std::array::from_fn(|i| {
         let mut v = 0.;
         for j in 0..3 {
-            v = h(inactive_half_decode(rows[i][j]).mul_add(inactive_half_decode(source[j]), v));
+            v = h(inactive_half_decode(rows[i][j]).mul_add(c[j], v));
         }
-        face[i] = crate::output_color::half_bits(
-            h(v + inactive_half_decode(rows[i][3])).clamp(-0.75, 1.),
-        );
+        h(v + inactive_half_decode(rows[i][3])).clamp(-0.75, 1.)
+    })
+}
+/// Host-resolved per-effect animated face inputs. The caller owns the
+/// effective animation state, not just the requested endpoint.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedInactiveFace {
+    pub white: f32,
+    pub black: f32,
+    pub saturation: f32,
+    pub premultiplied_fill: [f32; 4],
+}
+pub fn inactive_resolved_uniform_tint_half(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    source: [u16; 4],
+    resolved: ResolvedInactiveFace,
+) -> Result<[u16; 4]> {
+    if size != [128., 84.] || source[3] != 0x3c00 || source[..3].iter().any(|&w| w > 0x3c00) {
+        return Err(Error("qualified resolved animated half capsule required"));
     }
-    inactive_tint_half(style, scheme, active, size, color, face)
+    let rows = public::native_face_words(
+        resolved.white,
+        resolved.black,
+        resolved.saturation,
+        resolved.premultiplied_fill,
+    )?;
+    let c = std::array::from_fn(|j| uniform_half_diamond(source[j], style));
+    let f = uniform_face_rows(rows, c).map(crate::output_color::half_bits);
+    inactive_tint_half(
+        style,
+        scheme,
+        active,
+        size,
+        color,
+        [f[0], f[1], f[2], 0x3c00],
+    )
+}
+/// Confirmed inactive qualified capsule with opaque encoded sRGB half source.
+pub fn inactive_uniform_tint_half(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    source: [u16; 4],
+) -> Result<[u16; 4]> {
+    inactive_uniform_tint_half_for_shape(
+        style,
+        scheme,
+        active,
+        PublicShape::Capsule,
+        size,
+        color,
+        source,
+    )
+}
+pub fn inactive_uniform_tint_half_for_shape(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    shape: PublicShape,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    source: [u16; 4],
+) -> Result<[u16; 4]> {
+    if !inactive_uniform_tint_geometry(style, shape, size)
+        || source[3] != 0x3c00
+        || source[..3].iter().any(|&w| w > 0x3c00)
+    {
+        return Err(Error("expected qualified opaque encoded sRGB half source"));
+    }
+    let c = std::array::from_fn(|j| uniform_half_diamond(source[j], style));
+    let f = uniform_face(style, scheme, c)?;
+    let face = [
+        crate::output_color::half_bits(f[0]),
+        crate::output_color::half_bits(f[1]),
+        crate::output_color::half_bits(f[2]),
+        0x3c00,
+    ];
+    inactive_tint_half_for_shape(style, scheme, active, shape, size, color, face)
+}
+fn tint_byte(x: f64) -> u8 {
+    (x.clamp(0., 1.) * 255.).round_ties_even() as u8
+}
+fn tint_byte_half(x: u8) -> f64 {
+    inactive_half_decode(crate::output_color::half_bits(f64::from(x) / 255.))
+}
+/// Confirmed inactive opaque full-coverage byte face; source alpha is
+/// narrowed to half, stored with premultiplied tint into BGRA8, then sampled
+/// as half before the separately rounded source-over stage.
+pub fn inactive_tint_bytes(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    shape: PublicShape,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    background: [u8; 4],
+) -> Result<[u8; 4]> {
+    let plan = inactive_tint_plan_for_shape(style, scheme, active, shape, size, color)?;
+    if background[3] != 255 {
+        return Err(Error("opaque BGRA8 destination required"));
+    }
+    let Some(m) = plan.matrix_half else {
+        return Ok(background);
+    };
+    if m[18] & 0x7fff == 0 {
+        return Ok(background);
+    }
+    let h = |v| inactive_half_decode(crate::output_color::half_bits(v));
+    let a = inactive_half_decode(m[18]);
+    let inv = h(1. - tint_byte_half(tint_byte(a)));
+    let d = background.map(tint_byte_half);
+    let mut out = background;
+    for i in 0..3 {
+        let q = &m[i * 5..i * 5 + 5];
+        let mut v = inactive_half_decode(q[4]);
+        for j in [1, 0, 2] {
+            v = h(inactive_half_decode(q[j]).mul_add(d[j], v));
+        }
+        let s = tint_byte_half(tint_byte(h(v * a)));
+        out[i] = tint_byte(h(inv.mul_add(d[i], s)));
+    }
+    Ok(out)
+}
+/// Complete uniform byte source-to-face-to-tint, not native edge coverage.
+pub fn inactive_uniform_tint_bytes(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    shape: PublicShape,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    source: [u8; 4],
+) -> Result<[u8; 4]> {
+    if !inactive_uniform_tint_geometry(style, shape, size) || source[3] != 255 {
+        return Err(Error("expected qualified opaque encoded BGRA8 source"));
+    }
+    let c = std::array::from_fn(|i| tint_byte_half(source[i]));
+    let f = uniform_face(style, scheme, c)?.map(tint_byte);
+    inactive_tint_bytes(
+        style,
+        scheme,
+        active,
+        shape,
+        size,
+        color,
+        [f[0], f[1], f[2], 255],
+    )
 }

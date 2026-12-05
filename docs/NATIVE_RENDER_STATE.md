@@ -324,3 +324,19 @@ extensions and immutable baseline are unchanged.
 ### Pass 16 continuation
 
 See [NATIVE_TINT_V2.md](NATIVE_TINT_V2.md): exact positive inactive half-float center composition in 1,104 cases; 24 same-frame mutation phases and 37,440 filter words. Public HDR color handoff and independently implemented Rust/JS/WGSL. No active hue or general dynamic resource identity claim.
+
+### Pass 16 follow-up | V4
+
+See [NATIVE_TINT_V4.md](NATIVE_TINT_V4.md). 348 owned invisible grids,
+20,592 independent center RGB and 199,019,712 source-only interior RGB
+comparisons, all exact on the declared domain. Effective uniform half
+diamond and style-specific snap explain the earlier nine half residuals;
+separately stored BGRA8 tint/alpha and fused half composition explain the
+earlier byte residuals. Automatic ordinary positive tint selects the
+qualified interior with explicit host-confirmed inactivity; the fringe
+remains portable. 399 actual animated frame observations, exact 4,788
+RGB comparisons from each effect's own resolved source and face operands;
+222 counterexamples to substituting a separate untinted effect during
+a combined transition. Not a recovered continuous clock or active hue
+producer. All five material operation statuses remain bounded-native;
+no baseline denominator change or new unrestricted closure.

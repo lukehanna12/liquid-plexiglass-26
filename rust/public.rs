@@ -1071,6 +1071,14 @@ mod public_semantics {
 
 /// Immutable high-level descriptor. Transitions recompute the material at each
 /// logical size, rather than interpolating already-resolved optical constants.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct InactiveInteriorBinding {
+    source: [u8; 3],
+    rgb: [f64; 3],
+    shape: PublicShape,
+    size: [f64; 2],
+    glass: Glass,
+}
 #[derive(Clone, Debug)]
 pub struct Effect {
     id: String,
@@ -1086,6 +1094,8 @@ pub struct Effect {
     air_background: bool,
     native_face_binding: Option<[[u16; 4]; 3]>,
     native_uniform_srgb: Option<[u8; 3]>,
+    window_active: Option<bool>,
+    inactive_interior: Option<InactiveInteriorBinding>,
 }
 impl Effect {
     pub fn new(
@@ -1108,6 +1118,8 @@ impl Effect {
             air_background: false,
             native_face_binding: None,
             native_uniform_srgb: None,
+            window_active: None,
+            inactive_interior: None,
         };
         if effect.id.is_empty() {
             return Err(Error("empty identity"));
@@ -1139,6 +1151,7 @@ impl Effect {
         Ok(Self::new("anonymous", rect, glass, shape)?.without_identity())
     }
     pub fn with_vector(mut self, path: crate::vector::Path) -> Result<Self> {
+        self.inactive_interior = None;
         self.shape = PublicShape::Rectangle;
         self.path = Some(std::sync::Arc::new(path));
         self.resolve(Interaction::default())?;
@@ -1160,10 +1173,12 @@ impl Effect {
         if union.as_ref().is_some_and(|s| s.is_empty()) {
             return Err(Error("empty union"));
         }
+        self.inactive_interior = None;
         self.union = union;
         Ok(self)
     }
     pub fn with_context(mut self, context: BlurContext) -> Result<Self> {
+        self.inactive_interior = None;
         self.context = Some(context);
         self.resolved_blur = None;
         self.resolve(Interaction::default())?;
@@ -1173,17 +1188,28 @@ impl Effect {
     pub fn with_resolved_blur(mut self, context: ResolvedBlurContext) -> Result<Self> {
         native_resolved_blur(0., context)?;
         self.context = None;
+        self.inactive_interior = None;
         self.resolved_blur = Some(context);
         self.resolve(Interaction::default())?;
         Ok(self)
     }
+    /// Host-confirmed window activity. No private window-state inference.
+    /// Clear the derived binding when the host changes this descriptor.
+    pub fn with_window_activity(mut self, active: Option<bool>) -> Result<Self> {
+        self.window_active = active;
+        self.inactive_interior = None;
+        self.resolve(Interaction::default())?;
+        Ok(self)
+    }
     pub fn with_air_background(mut self, enabled: bool) -> Result<Self> {
+        self.inactive_interior = None;
         self.air_background = enabled;
         self.resolve(Interaction::default())?;
         Ok(self)
     }
     /// Host-resolved native half rows. Selection and timing are not inferred.
     pub fn with_native_face_binding(mut self, words: Option<[[u16; 4]; 3]>) -> Result<Self> {
+        self.inactive_interior = None;
         self.native_face_binding = words;
         self.resolve(Interaction::default())?;
         Ok(self)
@@ -1219,6 +1245,7 @@ impl Effect {
                 "resolved native sRGB source requires static AIR background",
             ));
         }
+        self.inactive_interior = None;
         self.native_uniform_srgb = Some(codes);
         self.resolve(Interaction::default())?;
         Ok(self)
@@ -1308,6 +1335,30 @@ impl Effect {
                 return Err(Error("resolved native sRGB source requires AIR background"));
             }
         }
+        if let Some(b) = self.inactive_interior.filter(|b| {
+            self.window_active == Some(false)
+                && b.shape == self.shape
+                && b.size == self.rect[2..]
+                && b.glass == self.glass
+                && self.path.is_none()
+                && self.context.is_none()
+                && self.resolved_blur.is_none()
+                && !self.air_background
+                && self.native_face_binding.is_none()
+                && self.union.is_none()
+        }) {
+            let rgb = b.rgb;
+            let radius = match self.shape {
+                PublicShape::Capsule | PublicShape::Circle => s.size[0].min(s.size[1]) / 2.,
+                PublicShape::Rectangle => 0.,
+                PublicShape::Rounded(r) => r[0],
+            };
+            if let Face::Regular { rows } = s.material.face {
+                s.material.face = Face::InactiveInterior { rows, rgb, radius };
+            } else {
+                return Err(Error("invalid inactive interior face"));
+            }
+        }
         Ok(s)
     }
     /// Derive the observed inactive mounted capsule foreground from this public
@@ -1371,6 +1422,70 @@ impl Effect {
     /// Bind the measured settled native grayscale lattice only on the exact
     /// observed source/geometry domain; no arbitrary source reduction.
     pub fn resolve_scene_material(&self, scene: &Scene) -> Result<Option<Self>> {
+        if self.window_active == Some(false)
+            && self.glass.has_tint
+            && self.glass.rgba[3] > 0.
+            && !self.glass.interactive
+            && !self.air_background
+            && self.native_face_binding.is_none()
+            && self.path.is_none()
+            && self.context.is_none()
+            && self.resolved_blur.is_none()
+            && self.union.is_none()
+        {
+            let size = [self.rect[2], self.rect[3]];
+            if crate::native_tint::inactive_uniform_tint_geometry(
+                self.glass.style,
+                self.shape,
+                size,
+            ) {
+                if let Some(rgb) = scene.uniform_rgb() {
+                    let mut codes = [0; 3];
+                    let mut exact = true;
+                    for i in 0..3 {
+                        codes[i] = (255. * crate::output_color::encode_srgb(rgb[i])?).round() as u8;
+                        let d = crate::output_color::decode_srgb(f64::from(codes[i]) / 255.)?;
+                        exact &= rgb[i] == d
+                            || rgb[i] == f64::from(d as f32)
+                            || rgb[i].to_bits().abs_diff(d.to_bits()) <= 2;
+                    }
+                    if exact {
+                        let color = crate::backdrop_feedback::ResolvedMaterialHDRColor {
+                            linear_rgba: self.glass.rgba.map(|x| x as f32),
+                            headroom: None,
+                        };
+                        let result = crate::native_tint::inactive_uniform_tint_bytes(
+                            self.glass.style,
+                            self.glass.scheme,
+                            false,
+                            self.shape,
+                            size,
+                            Some(color),
+                            [codes[0], codes[1], codes[2], 255],
+                        )?;
+                        let mut rgb = [0.; 3];
+                        for i in 0..3 {
+                            rgb[i] = crate::output_color::decode_srgb(f64::from(result[i]) / 255.)?;
+                        }
+                        let mut resolved = self.clone();
+                        resolved.inactive_interior = Some(InactiveInteriorBinding {
+                            source: codes,
+                            rgb,
+                            shape: self.shape,
+                            size,
+                            glass: self.glass,
+                        });
+                        return Ok(Some(resolved));
+                    }
+                }
+            }
+        }
+        // A resolved descriptor must not retain a stale source-specific binding.
+        if self.inactive_interior.is_some() {
+            let mut cleared = self.clone();
+            cleared.inactive_interior = None;
+            return Ok(Some(cleared));
+        }
         if let Some(codes) = self.native_uniform_srgb {
             let rgb = scene
                 .uniform_rgb()
@@ -1761,6 +1876,8 @@ impl Effect {
             && self.air_background == other.air_background
             && self.native_face_binding == other.native_face_binding
             && self.native_uniform_srgb == other.native_uniform_srgb
+            && self.window_active == other.window_active
+            && self.inactive_interior == other.inactive_interior
     }
 }
 fn normalized_radii(r: [f64; 4], w: f64, h: f64) -> [f64; 4] {
@@ -3010,7 +3127,9 @@ impl EffectContainer {
                         if group.len() == 1 {
                             e.resolve_for_scene(scene, interaction)
                         } else {
-                            e.resolve(interaction)
+                            let mut unbound = (*e).clone();
+                            unbound.inactive_interior = None;
+                            unbound.resolve(interaction)
                         }
                     })
                     .collect::<Result<_>>()?;

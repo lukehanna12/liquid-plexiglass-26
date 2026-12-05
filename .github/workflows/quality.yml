@@ -63,6 +63,7 @@ jobs:
       - run: python3 native/tint-v1/verify.py
       - run: python3 native/tint-v2/verify.py
       - run: python3 native/tint-v3/verify.py
+      - run: python3 native/tint-v4/verify.py
       - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py
       - run: python3 native/source-v1/arithmetic.py
@@ -172,6 +173,7 @@ jobs:
       - run: node scripts/native-tint-v1-gpu-check.mjs
       - run: node scripts/native-tint-v2-gpu-check.mjs
       - run: node scripts/native-tint-v3-gpu-check.mjs
+      - run: node scripts/native-tint-v4-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
       - run: npm run check:extensions:gpu
       - uses: actions/upload-artifact@v4
