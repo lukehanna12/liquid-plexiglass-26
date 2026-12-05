@@ -220,7 +220,7 @@
     },
     {
       "id": "prefix-assembly",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -238,13 +238,14 @@
       ],
       "checks": [
         "native/verify-sdf-transform.py",
-        "scripts/check-native-sdf-joins.py"
+        "scripts/check-native-sdf-joins.py",
+        "native/prefix/verify.py"
       ],
-      "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+      "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized. 52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved."
     },
     {
       "id": "draw-topology",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -273,13 +274,14 @@
         "rectangle-expansion-union"
       ],
       "checks": [
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "native/prefix/verify.py"
       ],
-      "limitation": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
+      "limitation": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved. 40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved."
     },
     {
       "id": "resolved-prefix-handoff",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -295,13 +297,14 @@
         "prefix-assembly"
       ],
       "checks": [
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "native/prefix/verify.py"
       ],
-      "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
+      "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence. 144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved."
     },
     {
       "id": "grid-helper-inputs",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -327,9 +330,10 @@
         "transform"
       ],
       "checks": [
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "native/prefix/verify.py"
       ],
-      "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
+      "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open. 52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved."
     },
     {
       "id": "mesh-helper-execution",

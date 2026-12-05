@@ -1645,8 +1645,10 @@ pub mod geometry {
             PublicMountedShapeRoute, PublicMountedShapeState,
         };
         pub use crate::{
-            native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,
-            NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared, NativeSdfReady,
+            native_sdf_bind_prefix, native_sdf_draw_bindings_v1, native_sdf_prepare,
+            native_sdf_resolved_grid_v1, NativeSdfDescriptorInput, NativeSdfDrawBindingV1,
+            NativeSdfDrawHelperV1, NativeSdfDrawRoute, NativeSdfGrid, NativeSdfPrepared,
+            NativeSdfReady,
         };
         pub use crate::{
             native_sdf_bounds, native_sdf_scissor, NativeSdfBounds, NativeSdfBoundsInput,
@@ -2638,6 +2640,103 @@ pub fn native_sdf_prepare(q: NativeSdfDescriptorInput) -> Result<NativeSdfPrepar
         grid,
         prefix,
     }))
+}
+
+/// Explicit logical grid boundary for an already resolved draw route. This
+/// does not select private clipping, infer a native descriptor or emit a mesh.
+pub fn native_sdf_resolved_grid_v1(
+    bounds: NativeSdfBounds,
+    scale: f32,
+    half: [f32; 2],
+    threshold: f64,
+    route: NativeSdfDrawRoute,
+) -> Result<Option<NativeSdfGrid>> {
+    let valid = |r: [f64; 4]| finite(&r) && r[2] >= 0. && r[3] >= 0.;
+    if !valid(bounds.face_bounds)
+        || !valid(bounds.shifted_bounds)
+        || !valid(bounds.union_bounds)
+        || !scale.is_finite()
+        || scale <= 0.
+        || half.iter().any(|v| !v.is_finite() || *v <= 0.)
+        || !threshold.is_finite()
+    {
+        return Err(Error("invalid resolved logical SDF grid"));
+    }
+    native_sdf_grid(bounds, scale, half, threshold, route)
+}
+
+/// Caller-resolved local-context draw branch. Argument words describe the
+/// retained helper ABI, NOT a count of executed native indices or vertices.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeSdfDrawHelperV1 {
+    QuadIndices,
+    OnePartRect,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NativeSdfDrawBindingV1 {
+    pub mode: i32,
+    pub helper: NativeSdfDrawHelperV1,
+    pub argument3: u32,
+    pub argument4: u32,
+    pub binding: Vec<u8>,
+}
+
+/// 25F80 local context (backend flag clear) prefix/binding transport v1.
+/// `split_face_comparator` is the resolved pair at the final 0xafc compare
+/// (material extent, caller limit), needed only for SplitFace. Optical
+/// suffix bytes are opaque; mode 0/1 are transport, not analytic decoding.
+pub fn native_sdf_draw_bindings_v1(
+    template: &[u8],
+    prefix: &[u8],
+    route: NativeSdfDrawRoute,
+    backend: bool,
+    split_face_comparator: Option<[f64; 2]>,
+) -> Result<Vec<NativeSdfDrawBindingV1>> {
+    use NativeSdfDrawHelperV1::*;
+    use NativeSdfDrawRoute::*;
+    if backend || !matches!(template.len(), 264 | 272) || prefix.len() != 48 {
+        return Err(Error("unsupported SDF draw binding v1 context or size"));
+    }
+    let mode = NativeSdfPrefix::decode(prefix)?.mode();
+    if mode < 0 || mode == 4 && prefix[44..48] != [0; 4] {
+        return Err(Error("expected canonical positive SDF prefix"));
+    }
+    let mut entries = Vec::with_capacity(3);
+    let mut add = |mode: i32, helper, argument3, argument4| {
+        let mut binding = template.to_vec();
+        binding[..48].copy_from_slice(prefix);
+        binding[8..12].copy_from_slice(&(mode as f32).to_le_bytes());
+        entries.push(NativeSdfDrawBindingV1 {
+            mode,
+            helper,
+            argument3,
+            argument4,
+            binding,
+        });
+    };
+    match route {
+        SplitShifted => {
+            add(mode, QuadIndices, 16, 36);
+            add(-mode, QuadIndices, 64, 36);
+            add(mode - 4, QuadIndices, 20, 36);
+        }
+        WholeShifted => {
+            add(mode, QuadIndices, 4, 16);
+            add(-mode, QuadIndices, 32, 16);
+        }
+        SplitFace => {
+            let [extent, limit] =
+                split_face_comparator.ok_or(Error("missing resolved split-face comparison"))?;
+            if !extent.is_finite() || !limit.is_finite() || extent <= 0. {
+                return Err(Error("invalid resolved split-face comparison"));
+            }
+            add(mode, QuadIndices, 16, 16);
+            add(0, QuadIndices, if extent >= limit { 16 } else { 20 }, 16);
+        }
+        WholeFace => add(mode, QuadIndices, 4, 4),
+        Direct => add(mode, OnePartRect, 0, 0),
+    }
+    Ok(entries)
 }
 
 /// Patch only a validated analytic geometry prefix; all optical bytes are preserved.

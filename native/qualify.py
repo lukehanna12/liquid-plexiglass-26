@@ -78,6 +78,7 @@ def main():
         run("native-public-rectangles",[sys.executable,"native/bounds/verify.py","--live"],limit=180)
         run("native-public-shape-routes",[sys.executable,"native/radius/verify.py","--live"],limit=240)
         run("native-public-radius-producer-smoke",[sys.executable,"native/radius/verify_materializer.py","--live-smoke"],limit=180)
+        run("native-prefix-v1-smoke",[sys.executable,"native/prefix/live.py"],limit=240)
         run("native-clear-geometry-frontier",["node","native/verify-clear-geometry-frontier.mjs"],limit=240)
         run("native-regular-geometry-frontier",["node","native/verify-regular-geometry-frontier.mjs"],limit=180)
         run("apple-clear-geometry-frontier",["node","scripts/native-clear-geometry-frontier-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})

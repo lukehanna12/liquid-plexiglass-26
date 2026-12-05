@@ -362,6 +362,41 @@ export function nativeSdfBindPrefix(template,prefix){
  const bytes=Uint8Array.from(template);bytes.set(prefix);return bytes;
 }
 
+// Versioned explicit logical grid transport. No native clip or mesh selection.
+export function nativeSdfResolvedGridV1(bounds,scale,half,threshold,route){
+ const valid=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[2]>=0&&r[3]>=0;
+ if(!bounds||![bounds.faceBounds,bounds.shiftedBounds,bounds.unionBounds].every(valid)||!Number.isFinite(Math.fround(scale))||Math.fround(scale)<=0||
+ !Array.isArray(half)||half.length!==2||!half.every(x=>Number.isFinite(Math.fround(x))&&Math.fround(x)>0)||!Number.isFinite(threshold)||
+ !["split-shifted","split-face","whole-shifted","whole-face","direct"].includes(route))
+  throw RangeError("Invalid resolved logical SDF grid");
+ return sdfResolvedGrid(bounds,Math.fround(scale),half.map(Math.fround),threshold,route);
+}
+// Local-context (backend flag clear) 25F80 pass binding transport v1.
+// Mode 0/1 bytes are opaque transport, not analytic SDF prefixes.
+export function nativeSdfDrawBindingsV1(template,{prefix,route,backend,splitFaceComparator}={}){
+ if(backend!==false||!(template instanceof Uint8Array)||![264,272].includes(template.length)||!(prefix instanceof Uint8Array)||prefix.length!==48)
+  throw RangeError("Unsupported SDF draw binding v1 context or size");
+ const p=decodeNativeSdfPrefix(prefix),m=p.mode;
+ if(m<0||m===4&&prefix.slice(44).some(x=>x!==0))throw RangeError("Expected canonical positive SDF prefix");
+ let specs;
+ switch(route){
+  case "split-shifted":specs=[[m,16,36],[-m,64,36],[m-4,20,36]];break;
+  case "whole-shifted":specs=[[m,4,16],[-m,32,16]];break;
+  case "split-face":{
+   if(!Array.isArray(splitFaceComparator)||splitFaceComparator.length!==2||!splitFaceComparator.every(Number.isFinite)||splitFaceComparator[0]<=0)
+    throw RangeError("Invalid resolved split-face comparison");
+   specs=[[m,16,16],[0,splitFaceComparator[0]>=splitFaceComparator[1]?16:20,16]];break;
+  }
+  case "whole-face":specs=[[m,4,4]];break;
+  case "direct":specs=[[m,0,0]];break;
+  default:throw RangeError("Unsupported resolved SDF route");
+ }
+ return Object.freeze(specs.map(([mode,argument3,argument4])=>{
+  const binding=Uint8Array.from(template);binding.set(prefix);new DataView(binding.buffer).setFloat32(8,mode,true);
+  return Object.freeze({mode,helper:route==="direct"?"one-part-rect":"quad-indices",argument3,argument4,binding});
+ }));
+}
+
 // AIR 864–1045: native centered coordinates, not public layout coordinates.
 export function nativeSdfField(prefix,point){return boundSdfField(prefix,point,false);}
 function boundSdfField(prefix,point,shadow){

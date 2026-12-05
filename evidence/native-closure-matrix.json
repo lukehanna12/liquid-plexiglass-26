@@ -643,43 +643,53 @@
       "id": "sdf.prefix-assembly",
       "family": "geometry",
       "baseline": true,
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "ownerPass": 8,
       "relatedPasses": [],
       "prerequisites": [
         "sdf.shape-materialization",
         "sdf.transform"
       ],
-      "remainingOrProofScope": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized.",
+      "remainingOrProofScope": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized. 52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved.",
       "evidence": [
         "evidence/native-operation-inventory.json",
         "native/verify-sdf-transform.py",
-        "scripts/check-native-sdf-joins.py"
+        "scripts/check-native-sdf-joins.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized. 52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved."
     },
     {
       "id": "sdf.resolved-prefix-handoff",
       "family": "geometry",
       "baseline": true,
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "ownerPass": 8,
       "relatedPasses": [],
       "prerequisites": [
         "sdf.prefix-assembly"
       ],
-      "remainingOrProofScope": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence.",
+      "remainingOrProofScope": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence. 144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved.",
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence. 144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved."
     },
     {
       "id": "geometry-sdf-field",
@@ -2522,22 +2532,27 @@
       "id": "sdf.draw-topology",
       "family": "geometry",
       "baseline": true,
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "ownerPass": 8,
       "relatedPasses": [],
       "prerequisites": [
         "sdf.shape-materialization",
         "sdf.rectangle-expansion-union"
       ],
-      "remainingOrProofScope": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved.",
+      "remainingOrProofScope": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved. 40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved.",
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved. 40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved."
     },
     {
       "id": "geometry-sdf-shadow",
@@ -3283,7 +3298,7 @@
       "id": "sdf.grid-helper-inputs",
       "family": "geometry",
       "baseline": true,
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "ownerPass": 8,
       "relatedPasses": [],
       "prerequisites": [
@@ -3291,17 +3306,22 @@
         "sdf.rectangle-expansion-union",
         "sdf.transform"
       ],
-      "remainingOrProofScope": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open.",
+      "remainingOrProofScope": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open. 52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved.",
       "evidence": [
         "evidence/native-operation-inventory.json",
         "native/verify-sdf-descriptor.py",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
-      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
+      "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open. 52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved."
     },
     {
       "id": "sdf.mesh-helper-execution",

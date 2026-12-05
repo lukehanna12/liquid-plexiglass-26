@@ -48,6 +48,7 @@ jobs:
       - run: python3 native/bounds/verify.py
       - run: python3 native/radius/verify.py
       - run: python3 native/radius/verify_materializer.py
+      - run: python3 native/prefix/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/observation/closure_matrix.py
       - run: python3 native/numeric/contracts.py

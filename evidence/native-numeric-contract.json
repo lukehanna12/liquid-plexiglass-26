@@ -1170,14 +1170,15 @@
       "id": "numeric-transport",
       "ledgerStatus": "portable",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_NUMERIC_CONTRACT.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "native/prefix/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1543,19 +1544,25 @@
     },
     {
       "id": "sdf.draw-topology",
-      "ledgerStatus": "instruction-derived",
+      "ledgerStatus": "bounded-native",
       "contract": "geometry-grid",
-      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution.",
+      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution. Pass 08 observes 52 grid calls with exact 576 Double and 576 Float32 words on the local shifted routes.",
       "evidence": [
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/verify-sdf-descriptor.py"
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "native/verify-sdf-descriptor.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "types/index.d.mts",
         "web/native-field.mjs"
       ],
-      "residual": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
+      "residual": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved. 40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved."
     },
     {
       "id": "sdf.gpu-finite-execution",
@@ -1573,20 +1580,26 @@
     },
     {
       "id": "sdf.grid-helper-inputs",
-      "ledgerStatus": "instruction-derived",
+      "ledgerStatus": "bounded-native",
       "contract": "geometry-grid",
-      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution.",
+      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution. Pass 08 observes 52 grid calls with exact 576 Double and 576 Float32 words on the local shifted routes.",
       "evidence": [
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-prefix-v1/receipt.json",
         "native/numeric/verify.py",
-        "native/verify-sdf-descriptor.py"
+        "native/prefix/verify.py",
+        "native/verify-sdf-descriptor.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "types/index.d.mts",
         "web/native-field.mjs"
       ],
-      "residual": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
+      "residual": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open. 52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved."
     },
     {
       "id": "sdf.half-extents",
@@ -1626,23 +1639,29 @@
     },
     {
       "id": "sdf.prefix-assembly",
-      "ledgerStatus": "instruction-derived",
+      "ledgerStatus": "bounded-native",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-prefix-v1/receipt.json",
         "native/numeric/verify.py",
+        "native/prefix/verify.py",
         "native/verify-sdf-transform.py",
-        "scripts/check-native-sdf-joins.py"
+        "scripts/check-native-sdf-joins.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "types/index.d.mts",
         "web/native-field.mjs"
       ],
-      "residual": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+      "residual": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized. 52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved."
     },
     {
       "id": "sdf.radius-source",
@@ -1697,22 +1716,30 @@
     },
     {
       "id": "sdf.resolved-prefix-handoff",
-      "ledgerStatus": "instruction-derived",
+      "ledgerStatus": "bounded-native",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-prefix-v1/receipt.json",
         "native/numeric/verify.py",
-        "native/verify-sdf-descriptor.py"
+        "native/prefix/verify.py",
+        "native/verify-sdf-descriptor.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/native_filter.rs",
+        "types/index.d.mts",
+        "web/native-field.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
+      "residual": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence. 144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved."
     },
     {
       "id": "sdf.scalar-radius-selection",

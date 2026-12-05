@@ -238,3 +238,17 @@ remain bounded-native. Automatic sentinel, cache-set and indirect public
 producers, arbitrary descriptor writer, private bounds/transform/clip
 and GPU lineage are not inferred. No baseline closure or authored
 extension/default renderer changes.
+
+## Sequential program pass 08 | resolved prefix and draw binding v1
+
+See [NATIVE_PREFIX_BINDING_V1.md](NATIVE_PREFIX_BINDING_V1.md).
+52 repeated native producer invocations join actual register assembly,
+stored prefix, logical grid call arrays, draw-helper arguments and 144
+full 264-byte CPU upload source arguments. All 2,496 initial bytes, 1,152
+grid words and 38,016 upload bytes replay exactly with supplied optical
+suffix. Public mode 4 and separately scoped diagnostic mode 5 support
+signed and 0/1 transport sequences. Four primary nodes advance to
+bounded-native; no immutable baseline closure. Backend, unshifted native
+routes, unrestricted upstream private operands and optical producers
+remain open. No mesh execution, native GPU numerical proof or default
+renderer change.

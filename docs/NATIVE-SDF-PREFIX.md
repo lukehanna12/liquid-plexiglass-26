@@ -55,3 +55,12 @@ The candidate never returns private presence flags or automatic radius
 sentinel. Resolved cache and indirect inputs still use the existing
 private selector; content-backed and collapsed candidates are absent,
 not inferred analytic shapes. No change to default continuous rendering.
+
+## Pass 08 versioned local draw binding
+
+[NATIVE_PREFIX_BINDING_V1.md](NATIVE_PREFIX_BINDING_V1.md) defines
+the observed local-context signed draw schedule, exact prefix bytes
+and grid-helper ABI. The additive versioned draw binding helper handles
+0/1 transport modes without relaxing analytic decoding. It preserves
+the entire caller-supplied optical suffix and rejects the unqualified
+backend branch. Actual helper arguments are not native mesh outputs.

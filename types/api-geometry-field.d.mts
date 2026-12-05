@@ -13,7 +13,7 @@ export type {Contours} from "./index.mjs";
 export type {PreparedPath} from "./index.mjs";
 export type {Field} from "./index.mjs";
 export type {ContourResult} from "./index.mjs";
-export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfField,nativeSdfAirPoint} from "./index.mjs";
+export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransform,nativeSdfHalfExtents,nativeSdfSelectShape,nativeSdfBounds,nativeSdfScissor,nativeSdfResolvedPrefix,nativeSdfPrepare,nativeSdfBindPrefix,nativeSdfDrawBindingsV1,nativeSdfResolvedGridV1,nativeSdfField,nativeSdfAirPoint} from "./index.mjs";
 export type {NativeSdfPrefix} from "./index.mjs";
 export type {NativeSdfDescriptorInput,NativeSdfPrepared,NativeSdfGrid} from "./index.mjs";
 
@@ -21,3 +21,5 @@ export {nativeMountedShapeBounds,nativeMountedShapeElement,nativePublicMountedSh
 export type {MountedShape,MountedShapeElement,PublicMountedShapeRoute,PublicMountedShapeState,PublicAnalyticRadiusCandidate,MountedAffine,NativePublicRectRelations,ObservedSdfContentImage} from "./index.mjs";
 export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./index.mjs";
 export type {PublicPathShape,PublicPathElement} from "./index.mjs";
+
+export type {NativeSdfDrawBindingV1,NativeSdfDrawRoute} from "./index.mjs";

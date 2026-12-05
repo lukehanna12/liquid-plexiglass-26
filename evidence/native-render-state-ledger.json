@@ -1825,7 +1825,7 @@
     {
       "id": "sdf.prefix-assembly",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.shape-materialization",
         "sdf.transform"
@@ -1833,44 +1833,62 @@
       "evidence": [
         "evidence/native-operation-inventory.json",
         "native/verify-sdf-transform.py",
-        "scripts/check-native-sdf-joins.py"
+        "scripts/check-native-sdf-joins.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
-      "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized.",
-      "legacyOperation": "prefix-assembly"
+      "limitation": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized. 52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved.",
+      "legacyOperation": "prefix-assembly",
+      "qualification": "Repeated same-invocation target native call-boundary evidence and independent exact C/Python/Rust/JS replay."
     },
     {
       "id": "sdf.draw-topology",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.shape-materialization",
         "sdf.rectangle-expansion-union"
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
-      "limitation": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved.",
-      "legacyOperation": "draw-topology"
+      "limitation": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved. 40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved.",
+      "legacyOperation": "draw-topology",
+      "qualification": "Repeated same-invocation target native call-boundary evidence and independent exact C/Python/Rust/JS replay."
     },
     {
       "id": "sdf.resolved-prefix-handoff",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.prefix-assembly"
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
-      "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence.",
-      "legacyOperation": "resolved-prefix-handoff"
+      "limitation": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence. 144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved.",
+      "legacyOperation": "resolved-prefix-handoff",
+      "qualification": "Repeated same-invocation target native call-boundary evidence and independent exact C/Python/Rust/JS replay."
     },
     {
       "id": "sdf.grid-helper-inputs",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.draw-topology",
         "sdf.rectangle-expansion-union",
@@ -1880,10 +1898,16 @@
         "evidence/native-operation-inventory.json",
         "native/verify-sdf-descriptor.py",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "docs/NATIVE_PREFIX_BINDING_V1.md",
+        "evidence/qualification/native-prefix-v1/receipt.json",
+        "native/prefix/verify.py",
+        "tests/native-prefix-v1.test.mjs",
+        "tests/native_prefix_v1.rs"
       ],
-      "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open.",
-      "legacyOperation": "grid-helper-inputs"
+      "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open. 52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved.",
+      "legacyOperation": "grid-helper-inputs",
+      "qualification": "Repeated same-invocation target native call-boundary evidence and independent exact C/Python/Rust/JS replay."
     },
     {
       "id": "sdf.mesh-helper-execution",
@@ -2934,7 +2958,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "a280dd0bee4a4afa9c0b019c744189f9d0600b26",
+      "gitBlob": "0d1c8114c816e4562f6dac7f154a0d09672ccf04",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -2956,6 +2980,7 @@
         "sdf.prefix-assembly",
         "sdf.radius-source",
         "sdf.rectangle-expansion-union",
+        "sdf.resolved-prefix-handoff",
         "sdf.scalar-radius-selection",
         "sdf.shape-materialization",
         "sdf.shape-word-and-cache-dispatch",
@@ -3276,7 +3301,7 @@
     },
     {
       "path": "types/api-geometry-field.d.mts",
-      "gitBlob": "6b753132ea8dd9426bca43f01676f0320991433b",
+      "gitBlob": "d54c012e1dbf45de36a448da801e4d872e22b783",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3472,7 +3497,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "90c2bbec4d78e8dc9f7cabb8e0acd591fda4d39b",
+      "gitBlob": "a6393a6744a90487c99b5bd711ceb325b85fcb42",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3480,7 +3505,11 @@
         "material-bind-layout",
         "numeric-transport",
         "sdf.corner-mode-selection",
+        "sdf.draw-topology",
+        "sdf.grid-helper-inputs",
+        "sdf.prefix-assembly",
         "sdf.radius-source",
+        "sdf.resolved-prefix-handoff",
         "sdf.scalar-radius-selection",
         "sdf.shape-materialization",
         "sdf.shape-word-and-cache-dispatch"
@@ -3790,7 +3819,7 @@
     },
     {
       "path": "web/api-geometry-field.mjs",
-      "gitBlob": "fd80e4b71572835e40ac52a3c3444720cdefd0e8",
+      "gitBlob": "668c86a63a56bfcadda5ec5d6cd65c2572be6e6d",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4347,7 +4376,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "6a03332319494ebadf506d647d4863fe759c933a",
+      "gitBlob": "9401dba12b4c83c6286dc2268b74dbe0b804325f",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4457,7 +4486,7 @@
     },
     {
       "path": "web/native-field.mjs",
-      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
+      "gitBlob": "a84b6d1066247edb6d91e7f09fb41a36d5ef1b6e",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -4470,6 +4499,7 @@
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
         "sdf.prefix-assembly",
+        "sdf.resolved-prefix-handoff",
         "sdf.scalar-radius-selection",
         "sdf.shape-materialization",
         "sdf.transform",
@@ -5288,7 +5318,7 @@
       ]
     },
     {
-      "annotationSHA256": "ee8ad9c0b44f56a0fa8be52e0e7f1e3f5f857f0b38f341be86e526394d4cafd7",
+      "annotationSHA256": "12c8ef4204c5c2a89889e5bbc5d9bdf23b42043f8378370e7cd2ae45d57f322e",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5789,7 +5819,7 @@
       ]
     },
     {
-      "annotationSHA256": "111be358914317b859865aa5c12526e76f7dc3ed8910f84a46e270335d142aee",
+      "annotationSHA256": "a57ab4dcbea59f0da0a90cc960149c262d445be3b1355903d413be2767db4a89",
       "path": "web/native-field.mjs",
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
       "operations": [
@@ -6039,7 +6069,7 @@
       ]
     },
     {
-      "annotationSHA256": "56ced9e4d0ec48325022d6be5b033fda18e1389dc269dff9f9d05742baf64cc9",
+      "annotationSHA256": "2c5b1c4976a37eb9a2f8f3e71077057c619f310ae9e35ba739f4ad7ae98fd011",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6696,7 +6726,7 @@
       ]
     },
     {
-      "annotationSHA256": "1701290d69d18c5c985dbfb3a96b32124ac939bedeb22475c95fe188d1ca7552",
+      "annotationSHA256": "de38af3a1017a71a76a098ed9165136afd83a55936c6fc4ce0da649c1f427851",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6758,7 +6788,7 @@
       ]
     },
     {
-      "annotationSHA256": "80f65dcb5f5b62e0cdf65a5f21f408afa655ea11b13e2053d51a9a20d7fdc787",
+      "annotationSHA256": "dfd8851a5bc0040f92a36a2b1bff1e44d3354c142626c8c42a3989dbe4bca0f2",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6922,7 +6952,7 @@
       ]
     },
     {
-      "annotationSHA256": "83e1114e579c265af8f17f224da9cbaea3278c8308ad28afbb8be3a1635e6842",
+      "annotationSHA256": "5ebab92a7b57e8f5e071858f3d2eebee8c9801c8355d8e76bf9230dbed3509e1",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6992,7 +7022,7 @@
       ]
     },
     {
-      "annotationSHA256": "f01e6629b569527a566961c21d8d436b864a451d5972dfdcfb279274798e0689",
+      "annotationSHA256": "b512bd5a3370408059cc127df803bb569591cfa000ad52b6eef4a5bc44c0082a",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7150,7 +7180,7 @@
       ]
     },
     {
-      "annotationSHA256": "c26b5f7ff565a7c81ba2b0bdee3bfd65a7d49a3d2359f6cb8777f2488a2d429e",
+      "annotationSHA256": "2c7d0bb55d9e03dbf7852b0d1a9193dd789deae4ef1f3aaaab38f88258d7e949",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7251,7 +7281,7 @@
       ]
     },
     {
-      "annotationSHA256": "974244698c7ca76afb2c5107fb52993ee74e129abc69e7216d0a8a508ae15047",
+      "annotationSHA256": "f233705c9b3e325afdf01ea4b6b02cd3b899e923bbca298ef9ca61393ab2de7c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7334,7 +7364,7 @@
       ]
     },
     {
-      "annotationSHA256": "de6247e5351d9d5649f102095b48b93bed2add1e825ec5450eb664cab1106068",
+      "annotationSHA256": "736256426d2be9d017b09a0991e75acd4fc00e271c630a3c9801cd9366e1f2f4",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7409,7 +7439,7 @@
       ]
     },
     {
-      "annotationSHA256": "eb3c2d13935a905b01cd01a81ae033ffbb5c8f70eb4db0f89c95b91619ef3bf1",
+      "annotationSHA256": "f4338d171cd157e0a4749928961da3c46486dc5702e382911854fb20754b9a14",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7418,7 +7448,7 @@
       ]
     },
     {
-      "annotationSHA256": "d896b2bc78b05d6d1e9f027278abe3429031b130ad72ead94039f0e63a00bcb8",
+      "annotationSHA256": "5c868fbed01dc21635925d4b21e97ec26cbc2fa69d3be58e3b2c71646a25c7d2",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7447,7 +7477,7 @@
       ]
     },
     {
-      "annotationSHA256": "f983b097e446378b99c2d1712b4774ad139938de438411ba2bdfa73472ae09f4",
+      "annotationSHA256": "b9f8f2707e1f71b354c019d6bea1fb88694858700d8a0f5511d0bf0f218d993e",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10104,7 +10134,7 @@
       ]
     },
     {
-      "annotationSHA256": "905728d4032ecf18a3565382fe633453f9e8a5c0f8fa550d6d440cdd00a77b93",
+      "annotationSHA256": "234bc8ea0cd6c52dcb6537d35ee6adc5d48e7f12551b46d3059353548ce80506",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10446,7 +10476,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc91038b557eb2eebf3c4803152434561788c61ebae406ce68bd5f1899f8bc79",
+      "annotationSHA256": "09018fc88e041e9548105e5ea48066749d126249ab08c24187182003984d62ec",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -11003,7 +11033,7 @@
       ]
     },
     {
-      "annotationSHA256": "85512f13ddb9497eac914812fa191fa00fcf6ed9cba04656842b902a7a05f857",
+      "annotationSHA256": "92dfac5841eba2c9948fb6185d34d47334f191fe405b56913015eba30045ee87",
       "path": "web/native-field.mjs",
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
       "operations": [
@@ -11024,7 +11054,7 @@
       ]
     },
     {
-      "annotationSHA256": "18dccded3a8a7e4f5988a5988c2ce944af4d67d6a5ac9ff91d51928277e18973",
+      "annotationSHA256": "4402000b600294af90128a742fa855a421b5a605a78d2c97adf87251bb2abfac",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -11053,7 +11083,7 @@
       ]
     },
     {
-      "annotationSHA256": "bc048e9aad5a9281ca48eec1bb81c6b7b8d4c67144ff18df28377b74f4dcf454",
+      "annotationSHA256": "c7c93742193a663e7cbcd00c14a7e3e346eff874d3099a5b6107f0b230c6f2ef",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11082,7 +11112,7 @@
       ]
     },
     {
-      "annotationSHA256": "3ebd0d6fefc00f9299192939ef720326c885590864409a6a86854756b6fa1306",
+      "annotationSHA256": "c714be9a6b93d2674299fa055d10a47c59dba0699291bf7c25555623b141c7ba",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfMaterialize(",
       "operations": [
@@ -11103,7 +11133,7 @@
       ]
     },
     {
-      "annotationSHA256": "018cdeb73d3843db7d9b85162fa08f1ae13e5facf43d0cffdf47b96b3a0c9df2",
+      "annotationSHA256": "fad0e457d159d53eb5d12ab685a35c174e7ed5fa74864931927d981f11481ce6",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfTransform",
       "operations": [
@@ -11124,7 +11154,7 @@
       ]
     },
     {
-      "annotationSHA256": "c55e501546fa574e6aab62875f921872eeaf06d820ad48d34f175ca4bb67e94b",
+      "annotationSHA256": "6f48d1709884fa34df77ca100e5fe8a29dad5b9ef1de3b48a5ba13e1b894a526",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11153,7 +11183,7 @@
       ]
     },
     {
-      "annotationSHA256": "ab1cdc7ec0274a0344379c686ab0166f6543b3a36116bd2bbf585f731a804a1f",
+      "annotationSHA256": "203a56af766e8ebf63125c8b3b48e7ccccff414322e78c8f54ea89eedaacfdab",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfSelectShape",
       "operations": [
@@ -11174,7 +11204,7 @@
       ]
     },
     {
-      "annotationSHA256": "168f777924dadb211e0972c4ce5069f425f5d995ae60e10fb9df30fffb84aa22",
+      "annotationSHA256": "db5286428d30e88c8c1436ef004d33d128522f2cf3fc46df9ef3e9a797b545d3",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11203,7 +11233,7 @@
       ]
     },
     {
-      "annotationSHA256": "3696f027a7be13bdd2bd8a145802d496c4ff5d67ae6555d159b421c7fc7c08b5",
+      "annotationSHA256": "12244b7e3bc98fb7849e697e9ceb08a98b37f49e9d687b5cb190e3877c558745",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfBounds",
       "operations": [
@@ -11224,7 +11254,7 @@
       ]
     },
     {
-      "annotationSHA256": "af74ba9cbc1bf57ff49d8896e225e0b8d6d8c3059d4d9f78e84a2e584776f274",
+      "annotationSHA256": "f032cbee1bdc11af642db5f29d2b58dab2b4e0b01ea523d184facfa98d27c26f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11253,7 +11283,7 @@
       ]
     },
     {
-      "annotationSHA256": "54282dd4efdc07d588f997c22a7a7a4314f6523ebf901e256356a515ad373500",
+      "annotationSHA256": "54810b9b3e3666919351c907100ea909e1847c59423cdf285195a22bb438811d",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfPrepare",
       "operations": [
@@ -11274,7 +11304,7 @@
       ]
     },
     {
-      "annotationSHA256": "c91d67935e7839c6b08e0eb187e66c05f73c53ff468eae87dccae74a72722a47",
+      "annotationSHA256": "e7d823620d6d251f639b5b24931a315d57b1495f84fb0bdd100c8751c921510b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11303,7 +11333,7 @@
       ]
     },
     {
-      "annotationSHA256": "0dec884b80f6007ed57ebea583624711c0121dff5161dc7d19eeaa5e3d47e4da",
+      "annotationSHA256": "c4e9ef1655130792bbcb181c4018ce37608f96106c40b06965071faeebdf513a",
       "path": "web/native-field.mjs",
       "anchor": "function sdfResolvedGrid",
       "operations": [
@@ -11324,7 +11354,7 @@
       ]
     },
     {
-      "annotationSHA256": "a7c31e2f3edc51dd57f7a0ee0586fd2e059a914eee09c66f4b1d986c8578617d",
+      "annotationSHA256": "9c2103e36ee3dfb49a5d022114f080965dcfcfd82336f9682ff10546ea3af049",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11353,7 +11383,7 @@
       ]
     },
     {
-      "annotationSHA256": "ac3fa73ac3b6da18f4b8e4aba11090bd169bc660ea681313f89312065a011d1a",
+      "annotationSHA256": "859b152ffd6267ba2023970530b1bf714a7fcdca5b44c36632deb8b4438aa76f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -11364,7 +11394,7 @@
       ]
     },
     {
-      "annotationSHA256": "f5b4b91c2bde84b3f49ebc098c10bf81c4f1662c25de17d2a6fb68a287000002",
+      "annotationSHA256": "f07320ffc8ad6021234f811da761823a56c42f166b6319d97aa227a21e9f84c0",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -11397,7 +11427,7 @@
       ]
     },
     {
-      "annotationSHA256": "a705d618e94a87453c64eda4d9a96c2a25aec110f4b0e4b729482311ab7e73de",
+      "annotationSHA256": "7aae1574a91c669a25ecf32dc2f1c7d9462a158c1aa1f8def065b35438d0dd43",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -11410,7 +11440,7 @@
       ]
     },
     {
-      "annotationSHA256": "af74d028b6a38ce7fcecfbf556fa1776eb934152974ccb3d7c0b55c3b1658573",
+      "annotationSHA256": "71327f24220591a068b02fec1e8aa0b2c639d2d1dba8907a9cf9d817e867d26d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -11446,6 +11476,50 @@
         "sdf.corner-mode-selection",
         "sdf.shape-word-and-cache-dispatch",
         "sdf.shape-materialization"
+      ]
+    },
+    {
+      "annotationSHA256": "d0c5cc4b8db7ae8910c723298769151f8811bf712f5efe4305e4ab4ffd908686",
+      "path": "rust/lib.rs",
+      "anchor": "pub fn native_sdf_resolved_grid_v1",
+      "operations": [
+        "sdf.prefix-assembly",
+        "sdf.draw-topology",
+        "sdf.resolved-prefix-handoff",
+        "sdf.grid-helper-inputs"
+      ]
+    },
+    {
+      "annotationSHA256": "7fd1197b1e9124031ca9ba36823dd1da119c672434d14f6bb5ab0e4a2099276b",
+      "path": "rust/lib.rs",
+      "anchor": "pub fn native_sdf_draw_bindings_v1",
+      "operations": [
+        "sdf.prefix-assembly",
+        "sdf.draw-topology",
+        "sdf.resolved-prefix-handoff",
+        "sdf.grid-helper-inputs"
+      ]
+    },
+    {
+      "annotationSHA256": "1b31f6628f86c138414a20938f87aea0b9deff35f58d3bdcdb146c71358ec38e",
+      "path": "web/native-field.mjs",
+      "anchor": "export function nativeSdfResolvedGridV1",
+      "operations": [
+        "sdf.prefix-assembly",
+        "sdf.draw-topology",
+        "sdf.resolved-prefix-handoff",
+        "sdf.grid-helper-inputs"
+      ]
+    },
+    {
+      "annotationSHA256": "e3fbad468187912cad972c863ef98d156a99b5d9c205ff7d8c6d6e49a9b6da9c",
+      "path": "web/native-field.mjs",
+      "anchor": "export function nativeSdfDrawBindingsV1",
+      "operations": [
+        "sdf.prefix-assembly",
+        "sdf.draw-topology",
+        "sdf.resolved-prefix-handoff",
+        "sdf.grid-helper-inputs"
       ]
     }
   ],
@@ -12779,6 +12853,62 @@
       "remaining": "56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch remain unresolved.",
       "qualifiedSubclaims": [
         "56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch"
+      ]
+    },
+    {
+      "id": "sdf-prefix-assembly-live-prefix-v1-25f80",
+      "operation": "sdf.prefix-assembly",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-prefix-v1/receipt.json",
+      "sha256": "f97f6a393576b541136864dcf1f5146b1450460191e64eb53f730b1dc3d3da02",
+      "check": "native/prefix/verify.py",
+      "remaining": "52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved.",
+      "qualifiedSubclaims": [
+        "52 actual initial prefix register-to-store joins (2496 exact bytes), identity transform, zero normal blend, mode 4 public and mode 5 diagnostic. Alternate backend, nonidentity, unrestricted upstream operands unresolved."
+      ]
+    },
+    {
+      "id": "sdf-draw-topology-live-prefix-v1-25f80",
+      "operation": "sdf.draw-topology",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-prefix-v1/receipt.json",
+      "sha256": "f97f6a393576b541136864dcf1f5146b1450460191e64eb53f730b1dc3d3da02",
+      "check": "native/prefix/verify.py",
+      "remaining": "40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved.",
+      "qualifiedSubclaims": [
+        "40 split-shifted and 12 whole-shifted local invocations have actual logical grid and draw-call argument sequences, with m,-m,m-4 or m,-m. Other routes and backend structurally modeled only; actual mesh and final GPU execution unproved."
+      ]
+    },
+    {
+      "id": "sdf-resolved-prefix-handoff-live-prefix-v1-25f80",
+      "operation": "sdf.resolved-prefix-handoff",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-prefix-v1/receipt.json",
+      "sha256": "f97f6a393576b541136864dcf1f5146b1450460191e64eb53f730b1dc3d3da02",
+      "check": "native/prefix/verify.py",
+      "remaining": "144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved.",
+      "qualifiedSubclaims": [
+        "144 actual 264-byte index-1 source uploads, alignment argument 16, 38016 exact bytes with opaque optical suffix supplied from first upload; same producer invocation. No new encoder or draw-time readback; retained eight separate causal joins remain. Native 272-byte route, optical suffix writers and all consumed fields unresolved."
+      ]
+    },
+    {
+      "id": "sdf-grid-helper-inputs-live-prefix-v1-25f80",
+      "operation": "sdf.grid-helper-inputs",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-prefix-v1/receipt.json",
+      "sha256": "f97f6a393576b541136864dcf1f5146b1450460191e64eb53f730b1dc3d3da02",
+      "check": "native/prefix/verify.py",
+      "remaining": "52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved.",
+      "qualifiedSubclaims": [
+        "52 live grid calls reproduce 576 binary64 positions and 576 binary32 SDF words exactly; 4/6 coordinate shifted routes, identity scale. Other routes only resolved arithmetic; mesh/index/vertex and nonidentity native execution unresolved."
       ]
     }
   ],
