@@ -1,0 +1,28 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "sourcePath": "evidence/oracle/model/derived_evidence/public_blur_caller_inputs_80_case.json",
+  "sourceBlob": "bbfa62c892378487e4c03fe631b119ad1970b653",
+  "callerSHA256": "8c34adba7c990324ea0bdbf018998e4b707913c5643f891a6c123ea31a05d1ea",
+  "windows": [
+    {
+      "start": "0x18a8ef9dc",
+      "endExclusive": "0x18a8efa1c",
+      "sha256": "6124f746cb0851e03d890c4df16c5d6bd291dd5e32e53ccf9e2665a7d6fce5ce"
+    },
+    {
+      "start": "0x18a8efab4",
+      "endExclusive": "0x18a8efad0",
+      "sha256": "ae84ec2e0b12eab177b5be1721d26f6e211576e24154ba1ac4df6c89a9a5c13a"
+    },
+    {
+      "start": "0x18a8efae4",
+      "endExclusive": "0x18a8efb78",
+      "sha256": "326b1cf44421fc8f09256f6ad61bb203c1821edb9ef64d6b8cd382d878e7312c"
+    }
+  ],
+  "sourceToHelperJoins": 160,
+  "repeatedNativeProcesses": 6,
+  "vectorsSHA256": "af264cc7805362054c34fa9ea1247186795c71b1f0985dae5e3353c53b901153",
+  "scope": "Retained exact local Surface field and ABI transport; actual helper dimension words and scale operands replayed, origin/bounds memory and gate values not retained. No new native observation.",
+  "actualSourceResourceJoins": 0
+}

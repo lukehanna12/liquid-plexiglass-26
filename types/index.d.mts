@@ -500,3 +500,11 @@ export function nativePublicPathElements(elements:readonly PublicPathElement[],t
 export function nativeCaptureScale(rawLayerScale:number,rendererReciprocal?:number):number;
 /** Explicit helper coordinates and flags; no resource allocation or viewport density inferred. */
 export function nativeCaptureDescriptor(options:{rawLayerScale:number;rendererReciprocal?:number;helperWidth:number;helperHeight:number;bounds:Rect;radius:number;otherRadius:number;readbackAffine:readonly [number,number,number,number];globalMipGate?:number;surfaceFlags:number}):BlurCallerResult&{readonly paddedBounds:Rect};
+
+/** Resolved local binary64 capture-grid snap; not the native resource allocation descriptor. */
+export function nativeCaptureGridRect(bounds:Rect,gridStep:number,bypass?:boolean):Rect;
+
+/** Resolved caller Surface fields, not allocation dimensions or a Metal resource identity. */
+export interface CaptureSurfaceWords {readonly gateWords:readonly [number,number];readonly heightWord:number;readonly bounds:Rect;}
+/** Null denotes the retained early-return branch, not an absent existing cached resource. */
+export function nativeCaptureSurfaceDescriptor(options:{surface:CaptureSurfaceWords|null;rawLayerScale:number;preMipmapScale:number;rendererReciprocal?:number;radius:number;otherRadius:number;readbackAffine:readonly [number,number,number,number];globalMipGate?:number;surfaceFlags:number}):(BlurCallerResult&{readonly paddedBounds:Rect;readonly preMipmapScale:number})|null;

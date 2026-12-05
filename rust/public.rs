@@ -2873,3 +2873,134 @@ pub fn native_capture_descriptor(c: CaptureDescriptorInput) -> Result<CaptureDes
         padded_bounds: helper.padded_bounds,
     })
 }
+
+/// Local retained capture rectangle snapping in explicitly resolved Double grid
+/// coordinates. This is not an allocation, source density or resource selector.
+pub fn native_capture_grid_rect(
+    bounds: [f64; 4],
+    grid_step: f64,
+    bypass: bool,
+) -> Result<[f64; 4]> {
+    if !finite(&bounds)
+        || bounds.iter().any(|v| v.abs() >= f64::MAX)
+        || bounds[2] <= 0.
+        || bounds[3] <= 0.
+        || !grid_step.is_finite()
+        || grid_step <= 0.
+    {
+        return Err(Error("invalid resolved capture grid"));
+    }
+    if bypass || grid_step == 1. {
+        return Ok(bounds);
+    }
+    let inv = 1. / grid_step;
+    if !inv.is_finite() {
+        return Err(Error("exhausted capture grid reciprocal"));
+    }
+    let [x, y, w, h] = if inv == 1. {
+        bounds
+    } else {
+        bounds.map(|v| v * inv)
+    };
+    if !finite(&[x, y, w, h])
+        || [x, y, w, h].iter().any(|v| v.abs() >= f64::MAX)
+        || w <= 0.
+        || h <= 0.
+    {
+        return Err(Error("exhausted capture grid rectangle"));
+    }
+    let sx = x.floor();
+    let sy = y.floor();
+    let sw = (x + w).ceil() - sx;
+    let sh = (y + h).ceil() - sy;
+    let out = [
+        sx * grid_step,
+        sy * grid_step,
+        sw * grid_step,
+        sh * grid_step,
+    ];
+    if !finite(&out) {
+        return Err(Error("exhausted capture grid output"));
+    }
+    Ok(out)
+}
+
+/// Resolved Surface fields read by prepare_blur_mipmap, not Metal allocation
+/// dimensions. Height is an independent earlier uint32 read, not a guessed
+/// equality to the subsequently copied rectangle's height lane.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CaptureSurfaceWords {
+    pub gate_words: [u32; 2],
+    pub height_word: u32,
+    pub bounds: [i32; 4],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CaptureSurfaceDescriptorInput {
+    pub surface: Option<CaptureSurfaceWords>,
+    pub raw_layer_scale: f32,
+    /// Actual pre-mipmap cache +0x1c word, independent of capture +0x18.
+    pub pre_mipmap_scale: f64,
+    pub renderer_reciprocal: u32,
+    pub radius: f64,
+    pub other_radius: f64,
+    pub readback_affine: [f64; 4],
+    pub global_mip_gate: u8,
+    pub surface_flags: u16,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CaptureSurfaceDescriptor {
+    pub caller: BlurCallerResult,
+    pub padded_bounds: [i32; 4],
+    pub pre_mipmap_scale: f32,
+}
+
+/// Resolve the retained caller's early bypass gates and same-rectangle
+/// helper input. None means no helper invocation on this admitted branch.
+pub fn native_capture_surface_descriptor(
+    c: CaptureSurfaceDescriptorInput,
+) -> Result<Option<CaptureSurfaceDescriptor>> {
+    let Some(surface) = c.surface else {
+        return Ok(None);
+    };
+    if surface.gate_words.contains(&0) {
+        return Ok(None);
+    }
+    let other = c.other_radius as f32;
+    if !other.is_finite() || c.other_radius < 0. {
+        return Err(Error("invalid resolved backdrop group other word"));
+    }
+    if other == 0. {
+        return Ok(None);
+    }
+    let width = u32::try_from(surface.bounds[2])
+        .map_err(|_| Error("invalid resolved capture Surface width"))?;
+    let mut descriptor = native_capture_descriptor(CaptureDescriptorInput {
+        raw_layer_scale: c.raw_layer_scale,
+        renderer_reciprocal: c.renderer_reciprocal,
+        helper_width: width,
+        helper_height: surface.height_word,
+        bounds: surface.bounds,
+        radius: c.radius,
+        other_radius: c.other_radius,
+        readback_affine: c.readback_affine,
+        global_mip_gate: c.global_mip_gate,
+        surface_flags: c.surface_flags,
+    })?;
+    let resolved = native_resolved_blur(
+        c.radius,
+        ResolvedBlurContext {
+            readback_affine: c.readback_affine,
+            pre_mipmap_scale: c.pre_mipmap_scale,
+            surface_flags: c.surface_flags,
+        },
+    )?;
+    descriptor.caller.selected_surface_scale = resolved.selected_surface_scale;
+    descriptor.caller.blur_word = resolved.blur_word;
+    Ok(Some(CaptureSurfaceDescriptor {
+        caller: descriptor.caller,
+        padded_bounds: descriptor.padded_bounds,
+        pre_mipmap_scale: resolved.capture_scale,
+    }))
+}

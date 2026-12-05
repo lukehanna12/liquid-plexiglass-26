@@ -331,3 +331,41 @@ export function nativeCaptureDescriptor({rawLayerScale,rendererReciprocal=0,help
  const helper=nativeMipCaptureBounds(helperWidth,helperHeight,caller.radiusOperand,caller.otherOperand,bounds);
  return Object.freeze({...caller,paddedBounds:helper.paddedBounds});
 }
+
+
+// Retained capture_backdrop local rectangle snap, with resolved grid step
+// and bypass (alternate path or capture selector bit 0) supplied by the host.
+// This is a Double coordinate operation, not the actual allocation producer.
+export function nativeCaptureGridRect(bounds,gridStep,bypass=false){
+ if(!Array.isArray(bounds)||bounds.length!==4||!Array.from(bounds).every(v=>Number.isFinite(v)&&Math.abs(v)<Number.MAX_VALUE)||bounds[2]<=0||bounds[3]<=0||!Number.isFinite(gridStep)||gridStep<=0||typeof bypass!=="boolean")throw RangeError("Invalid resolved capture grid");
+ if(bypass||gridStep===1)return Object.freeze([...bounds]);
+ const inv=1/gridStep;
+ if(!Number.isFinite(inv))throw RangeError("Exhausted capture grid reciprocal");
+ const [x,y,w,h]=inv===1?bounds:bounds.map(v=>v*inv);
+ if(![x,y,w,h].every(v=>Number.isFinite(v)&&Math.abs(v)<Number.MAX_VALUE)||w<=0||h<=0)throw RangeError("Exhausted capture grid rectangle");
+ const sx=Math.floor(x),sy=Math.floor(y);
+ const sw=Math.ceil(x+w)-sx,sh=Math.ceil(y+h)-sy;
+ const out=[sx*gridStep,sy*gridStep,sw*gridStep,sh*gridStep];
+ if(!out.every(Number.isFinite))throw RangeError("Exhausted capture grid output");
+ return Object.freeze(out);
+}
+
+
+// Retained prepare_blur_mipmap entry uses Surface gate words, separately
+// loaded height and the copied 16-byte bounds. No texture allocation or
+// native resource identity is inferred from these CPU fields.
+export function nativeCaptureSurfaceDescriptor({surface,...options}){
+ if(surface===null)return null;
+ if(!surface||!Array.isArray(surface.gateWords)||surface.gateWords.length!==2||!Array.from(surface.gateWords).every(v=>Number.isInteger(v)&&v>=0&&v<=0xffffffff))throw RangeError("Invalid resolved capture Surface gates");
+ if(surface.gateWords.includes(0))return null;
+ const other=options.otherRadius;
+ if(typeof other!=="number"||!Number.isFinite(Math.fround(other))||other<0)throw RangeError("Invalid resolved backdrop group other word");
+ if(Math.fround(other)===0)return null;
+ const {bounds,heightWord}=surface;
+ if(!Array.isArray(bounds)||bounds.length!==4||!Array.from(bounds).every(Number.isInteger)||!Number.isInteger(heightWord)||heightWord<=0||heightWord>0xffffffff)throw RangeError("Invalid resolved capture Surface rectangle");
+ const descriptor=nativeCaptureDescriptor({...options,helperWidth:bounds[2],helperHeight:heightWord,bounds});
+ // +0x18 feeds helper operands; +0x1c is independently read before
+ // optional mipmap halving. Never substitute the raw capture word for it.
+ const resolved=nativeResolvedBlur(options.radius,{readbackAffine:options.readbackAffine,preMipmapScale:options.preMipmapScale,surfaceFlags:options.surfaceFlags});
+ return Object.freeze({...descriptor,preMipmapScale:resolved.captureScale,selectedSurfaceScale:resolved.selectedSurfaceScale,blurWord:resolved.blurWord});
+}

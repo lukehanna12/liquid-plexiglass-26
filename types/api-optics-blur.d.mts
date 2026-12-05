@@ -4,7 +4,7 @@ export {nativeResolvedBlur} from "./index.mjs";
 export {observedBlurWord} from "./index.mjs";
 export {airTextureMipLOD} from "./index.mjs";
 export {publicFilterScalars,nativeMountedFilterScalars} from "./index.mjs";
-export {nativeCaptureScale,nativeCaptureDescriptor,nativeBlurCaller} from "./index.mjs";
+export {nativeCaptureScale,nativeCaptureDescriptor,nativeCaptureGridRect,nativeCaptureSurfaceDescriptor,nativeBlurCaller} from "./index.mjs";
 export {nativeBlurContext} from "./index.mjs";
 export {nativeBlurAlpha} from "./index.mjs";
 export type {BlurContext} from "./index.mjs";

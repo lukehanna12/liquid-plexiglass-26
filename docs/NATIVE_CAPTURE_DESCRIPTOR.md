@@ -87,3 +87,5 @@ source density, timing, and binding to the consumer with independent
 nonvacuous inputs. Neither model bounds, SDF content CGImage metadata, nor
 the public destination texture can establish that. Preserve these residuals
 for downstream sampling, feedback, blur and compositing passes.
+
+Continuation evidence and the narrowed local grid/Surface ABI are documented in [NATIVE_CAPTURE_GRID.md](NATIVE_CAPTURE_GRID.md).

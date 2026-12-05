@@ -1,0 +1,161 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "discoveryCases": 96,
+  "heldoutCasesPerProcess": 768,
+  "independentFullProcesses": 2,
+  "totalFullObservations": 1536,
+  "nonidentityReadbacks": 1280,
+  "nonzeroReadbacks": 1536,
+  "timedOwnedReadbacks": 1536,
+  "contentDiscriminations": 768,
+  "sixGeometryHashGroups": 256,
+  "sameSourceAcrossProcessPairs": 768,
+  "sameDestinationAcrossProcessPairs": 760,
+  "repeatDestinationResiduals": [
+    {
+      "case": [
+        "single",
+        2,
+        2,
+        115,
+        "regular",
+        1,
+        0
+      ],
+      "first": "9c1ebd132c135e4e645ad0a59bde949c70537d8a9720d80bb08c6d9b5ee23bba",
+      "second": "6d39fec4ac682a929664c3b2048f92c041105b27246ba51368728faad47c2034"
+    },
+    {
+      "case": [
+        "overlap",
+        2,
+        2,
+        115,
+        "clear",
+        1,
+        0
+      ],
+      "first": "489f22589cfbdcb9656864ce42dbd617c97502489c49254e1c5fc2c83481fc08",
+      "second": "404e1d611d75c46130cfcaf796687da9558d81b6fb3185fa6879512eeecd85e8"
+    },
+    {
+      "case": [
+        "overlap",
+        2,
+        2,
+        115,
+        "clear",
+        1,
+        1
+      ],
+      "first": "8bf94a33806804ea46564a41d0dbe560cc341e7e653a4d22063fd5e7772bcb2b",
+      "second": "2e6f9d26d8c4b7ab7c32b1ae3f77900cb14f4319665478158ce609edea236ca3"
+    },
+    {
+      "case": [
+        "nested",
+        1,
+        1,
+        80,
+        "clear",
+        1,
+        0
+      ],
+      "first": "887ea70cc11ec98757d1f3ef4cc60194485bd52729a250602d762e400aff6693",
+      "second": "ebb24c2e4921869425885e34019c22952ae1f6c0955634fb2399a961b4dd0537"
+    },
+    {
+      "case": [
+        "nested",
+        1,
+        1,
+        115,
+        "regular",
+        1,
+        0
+      ],
+      "first": "334cf3d154e1e4dd4a27dd0d13529825a1a03a2e9df6e2c574db2cdae22e316d",
+      "second": "04a685434c8f440911a070a47afa87e7af67d93d424129663d04fd26a9c5c481"
+    },
+    {
+      "case": [
+        "clip",
+        1,
+        1,
+        115,
+        "regular",
+        1,
+        0
+      ],
+      "first": "389a46dc58ae674e8bf7f7a25d7f653c8f859e469414343135c2205d869320f5",
+      "second": "8d0e844c7f06dde08be81399e9841085ec8f5a56af231c7d248c0a6e67a6c5e7"
+    },
+    {
+      "case": [
+        "clip",
+        1,
+        1,
+        115,
+        "clear",
+        1,
+        0
+      ],
+      "first": "cf52f8cd508457819e9956e5834aab78ffc46f2fadbe620f46bb3daadd6b4b60",
+      "second": "0827321e281a7ea27655b46d61e042f969f795d78b70901cb6364d073493a12a"
+    },
+    {
+      "case": [
+        "clip",
+        1,
+        2,
+        80,
+        "regular",
+        1,
+        0
+      ],
+      "first": "4851f49c49b014527f6fec6c255972879766e982e78b86c2867f4744bbb70183",
+      "second": "3164cf6722df1a6026cf6c68e077f1d5f2ad5049b064a165d903987d68df198a"
+    }
+  ],
+  "allocationObservations": [
+    {
+      "pixelFormat": 80,
+      "requestedDestinationDensity": 1,
+      "allocatedBytes": 114688,
+      "observations": 384
+    },
+    {
+      "pixelFormat": 80,
+      "requestedDestinationDensity": 2,
+      "allocatedBytes": 409600,
+      "observations": 384
+    },
+    {
+      "pixelFormat": 115,
+      "requestedDestinationDensity": 1,
+      "allocatedBytes": 212992,
+      "observations": 384
+    },
+    {
+      "pixelFormat": 115,
+      "requestedDestinationDensity": 2,
+      "allocatedBytes": 802816,
+      "observations": 384
+    }
+  ],
+  "distinctPublicResourceIDPerProcess": 1,
+  "actualNativeSourceResourceJoins": 0,
+  "actualNativeCaptureTimeJoins": 0,
+  "sha256": {
+    "native/observation/CaptureGridScenes.m": "101c3f239812a4400530b62f8167465898cc08b05c4398c26924bb8e7260c9e1",
+    "evidence/qualification/native-capture-grid/CaptureGridScenes.discovery.m": "607916cca9eb814a64b680e0bb00b81c6d3e7af93620fb5af9f62ff52df07e53",
+    "evidence/qualification/native-capture-grid/discovery-scenes.jsonl": "cac3a156d32f5e723fd59d683e3fac6e46361dd8c6a669628124c455851e1769",
+    "evidence/qualification/native-capture-grid/full-scenes-1.jsonl.gz": "cd8aca457d099cf6ba89c9d54f07961f5735370a13a7caf93d9562c9d1206881",
+    "evidence/qualification/native-capture-grid/full-scenes-2.jsonl.gz": "3b4b9900552fa0ddaf598e2a6f5fa6b86277e2e5550a394e07db05b2b46c99d0"
+  },
+  "rawFullSHA256": [
+    "255f8dcb4dd5ab46b2a3f4344a9df2ced70d30ec6dcacfffd4d800ccb9588a4b",
+    "9bad067b1bc81072d98dd8cc956eb4b095845cea6174e55191576a6e66ddab06"
+  ],
+  "scope": "Public owned CGImage source, persistent public model glass affine, actual owned destination texture metadata and queue-ordered readback only. Opaque resource ID is reused across sequential lifetimes and cannot identify native backdrop. Working space coupled to destination format. All non-key; no internal capture time/texture join. Eight repeat destination residuals retained without fitting or inferred cause."
+}

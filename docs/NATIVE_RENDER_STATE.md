@@ -266,3 +266,5 @@ See [NATIVE_SDF_MESH_V1.md](NATIVE_SDF_MESH_V1.md). Actual repeated native grid/
 ### Pass 11 | Resolved capture descriptor (partial)
 
 See [NATIVE_CAPTURE_DESCRIPTOR.md](NATIVE_CAPTURE_DESCRIPTOR.md). The explicit CPU scale/clamp/reciprocal and helper bounds descriptor preserves source density separately from viewport density. Twenty retained actual cache/Surface scale joins replay exactly. Two independent owned public offscreen runs yielded 96 nonzero destination diagnostics; 48 paired destination hashes repeat and 48 seed changes distinguish content. Actual native source identity, crop, format, density, allocation and timing were not observed. Public Metal capture destinations are unavailable; the attempted affine read back identity and all windows were non-key. Source-capture and LG-P-SCALARS stay open, source-scale stays bounded-native. No baseline closure or authored extension change.
+
+Pass 11 continuation: see [resolved capture grid and Surface transport](NATIVE_CAPTURE_GRID.md). The local arithmetic and owned diagnostics narrow the residual; actual native source lineage remains open.

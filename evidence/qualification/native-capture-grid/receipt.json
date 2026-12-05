@@ -1,0 +1,61 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "oracleCommit": "db696c3a43f0d1284103e4059c1cfe01ef7ca484",
+  "oraclePath": "model/derived_evidence/backdrop_scale_store_census.json",
+  "oracleBlob": "8dec488775af6f69f2a6d8a0565da9d1f43038d7",
+  "oracleSHA256": "13200edd7e6a7edc47596a962ba735fb0f65fda9a174625a66c11bf5733bc539",
+  "captureBodySHA256": "6a8a8d9b2a2d93ba2e056e9c4a8588d8177884c6871730025bd300f8055cd7c6",
+  "windows": [
+    {
+      "start": "0x18a6812a8",
+      "endExclusive": "0x18a6812b0",
+      "sha256": "df538b73aedac0b3c26ed00cf198040a66153eab4b96433aa959055faa63da08"
+    },
+    {
+      "start": "0x18a681404",
+      "endExclusive": "0x18a681424",
+      "sha256": "e2dd38ab388da9300a12268ee713fc3b5838f574178eb0649020451a7b15db09"
+    },
+    {
+      "start": "0x18a681564",
+      "endExclusive": "0x18a681578",
+      "sha256": "373b5d6d4e083ed1062a667b8d4370adb1ff37a5b9fb6a5ce9eaef3593b1c681"
+    },
+    {
+      "start": "0x18a681618",
+      "endExclusive": "0x18a681638",
+      "sha256": "4bbd4f729a1d363c05f4a1b97694e91daf2f76c769f21a063b2820eacbf9c2dd"
+    },
+    {
+      "start": "0x18a681814",
+      "endExclusive": "0x18a681838",
+      "sha256": "d8d353b9e8e1667a8fbeb9ed9b710076ebf425dab60df6e5ba0729d506ec6bb4"
+    },
+    {
+      "start": "0x18a681dbc",
+      "endExclusive": "0x18a681de0",
+      "sha256": "15ebdbe8125c945c7e434253a975bfae46672ad6467a725e158f4b5d4759df06"
+    },
+    {
+      "start": "0x18a681e8c",
+      "endExclusive": "0x18a681e94",
+      "sha256": "78377c5cef58a26e982cb84b359a925b480d8545faa1e5dafa9d630ba2f701c6"
+    },
+    {
+      "start": "0x18a681ea4",
+      "endExclusive": "0x18a681fc4",
+      "sha256": "60a1737720906efade62d6b955d3f41d898082a0530adaec461ded19e12cc7e0"
+    }
+  ],
+  "cases": {
+    "discovery": 261,
+    "held-out": 512,
+    "directDivisionDiffers": 160,
+    "rescaledEndsDiffers": 308
+  },
+  "vectorsSHA256": "5f9cabc48a816712c2004359596b1f1220a94e420226dd37d006304bdd32f51c",
+  "authority": "Retained instruction-derived local rectangle snap with explicit resolved operands; independent dyadic arithmetic, no fresh native execution.",
+  "pointerScope": "Within the selected rectangle accumulation branch, sp+0x240 is assigned x20+0x228, then read at the two earlier unresolved field sites. The stores target a group-owned rectangle, not a direct BackdropBuffer scale slot in this branch. No unrestricted alias/callee proof.",
+  "actualNativeSourceResourceJoins": 0,
+  "statusChanges": 0
+}

@@ -54,6 +54,9 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/backend_verify.py
       - run: node native/mesh/fragment-replay.mjs
       - run: python3 native/observation/verify_capture_descriptor.py
+      - run: python3 native/observation/verify_capture_grid.py
+      - run: python3 native/observation/verify_capture_surface.py
+      - run: python3 native/observation/verify_capture_grid_scenes.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/observation/closure_matrix.py
       - run: python3 native/numeric/contracts.py
@@ -122,6 +125,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
       - run: node scripts/native-capture-descriptor-gpu-check.mjs
+      - run: node scripts/native-capture-grid-gpu-check.mjs
       - run: node scripts/presentation-gpu-check.mjs
       - run: node scripts/point-specialization-check.mjs
       - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs

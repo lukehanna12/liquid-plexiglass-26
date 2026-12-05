@@ -2151,11 +2151,19 @@
       "evidence": [
         "docs/BLUR_HELPER.md",
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
+        "docs/NATIVE_CAPTURE_GRID.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-capture-descriptor/receipt.json",
+        "evidence/qualification/native-capture-grid/gpu-receipt.json",
+        "evidence/qualification/native-capture-grid/receipt.json",
+        "evidence/qualification/native-capture-grid/scene-receipt.json",
+        "evidence/qualification/native-capture-grid/surface-receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/observation/verify_capture_descriptor.py",
+        "native/observation/verify_capture_grid.py",
+        "native/observation/verify_capture_grid_scenes.py",
+        "native/observation/verify_capture_surface.py",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py"
       ],
@@ -2168,7 +2176,7 @@
         "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open."
+      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved."
     },
     {
       "id": "source-continuous",
@@ -2290,9 +2298,17 @@
       "evidence": [
         "docs/BLUR_HELPER.md",
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
+        "docs/NATIVE_CAPTURE_GRID.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-capture-descriptor/receipt.json",
+        "evidence/qualification/native-capture-grid/gpu-receipt.json",
+        "evidence/qualification/native-capture-grid/receipt.json",
+        "evidence/qualification/native-capture-grid/scene-receipt.json",
+        "evidence/qualification/native-capture-grid/surface-receipt.json",
         "native/observation/verify_capture_descriptor.py",
+        "native/observation/verify_capture_grid.py",
+        "native/observation/verify_capture_grid_scenes.py",
+        "native/observation/verify_capture_surface.py",
         "native/verify-blur-helper.mjs",
         "scripts/blur-helper-parity.mjs"
       ],
@@ -2302,7 +2318,7 @@
         "web/api-core.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred."
+      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved."
     },
     {
       "id": "time-animation-merge-dispatch",
