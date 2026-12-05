@@ -1,0 +1,19 @@
+{
+  "target": "25F80 Apple M2 G14G",
+  "counts": {
+    "allDraws": 72,
+    "allBytes": 19008,
+    "distinctCaseDraws": 48,
+    "distinctCaseBytes": 12672
+  },
+  "distinctDescriptors": 16,
+  "foregroundDirectRuns": 18,
+  "foregroundDistinctOutputs": 9,
+  "nonvacuousDirectBackgroundRows": {
+    "glass_background_lph": 16,
+    "glass_background_no_bleed_lph": 16,
+    "glass_background_sdf_lph": 37,
+    "glass_background_sdf_no_bleed_lph": 4
+  },
+  "scope": "Exact finite independent analytic inactive producer and driver bytes; private source contents and upstream cache selection not joined; foreground/direct background execution are explicit diagnostic inputs, not live automatic producers. Repeat extra upstream checkpoints absent."
+}

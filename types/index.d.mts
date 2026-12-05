@@ -117,6 +117,7 @@ export function makeQuery(surface:Surface,x:number,y:number,state?:Interaction):
 export function sample(surface:Surface,scene:ContinuousScene,x:number,y:number,state?:Interaction): RGBA;
 export function renderReference(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction): Float32Array;
 export function render(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:BackendOptions): Promise<Float32Array>;
+export function render(surface:Surface,scene:AirMipSource,viewport:Viewport,state:undefined,options:BackendOptions&{nativeCapture:AppKitCaptureV2}):Promise<Float32Array>;
 export interface RebaseOptions {anchor?:Vec2;originOffset?:Vec2}
 export interface RebasedFrame {readonly surface:Surface;readonly scene:ContinuousScene;readonly viewport:Viewport;readonly state:Interaction}
 export function rebaseFrame(surface:Surface,scene:ContinuousScene,viewport:Viewport,state?:Interaction,options?:RebaseOptions): RebasedFrame;
@@ -209,7 +210,7 @@ export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"ba
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
-export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;dispose():void}>;
+export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
@@ -385,6 +386,11 @@ export interface ResolvedFilterInputs {
 export function resolveNativeFilter(template:Uint8Array,inputs:ResolvedFilterInputs):Readonly<{bytes:Uint8Array;uniforms:AirUniforms;bleed:AirBleed;scope:string}>;
 
 export interface CapturedSdfFrameMapping {center:Vec2;unitsPerPoint:number;ySign:1|-1;fwidth:number}
+export interface AppKitBindingContextV2 {readbackAffine:Vec4;selectedSurfaceScale:.125|.25;edrWord:15360;clampWord:15360;appearance:"settled-inactive";shadowFillAlpha?:.05|.1|null}
+export interface AppKitBindingInputsV2 extends AppKitBindingContextV2 {style:OpticalStyle;scheme:Scheme;rect:Rect;cornerRadius:number;sourceDimensions:Vec2}
+export interface AppKitCaptureV2 extends AppKitBindingContextV2 {sourceRect:Rect;capturedSdf:CapturedSdfFrameMapping}
+export function resolveNativeAppKitBindingV2(input:AppKitBindingInputsV2):ReturnType<typeof resolveNativeFilter>&{readonly program:NativeBindingProgramV1;readonly sourceDimensions:Vec2};
+export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:null,inputs:AppKitBindingContextV2,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;capturedSdf:CapturedSdfFrameMapping}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export function renderResolvedFilterFrame(surface:Surface,source:AirMipSource,template:Uint8Array,inputs:ResolvedFilterInputs,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;capturedSdf?:CapturedSdfFrameMapping}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 
 export function resolveContainerBatchFilter(group:readonly Surface[],template:Uint8Array,inputs:ResolvedFilterInputs):ReturnType<typeof resolveNativeFilter>;

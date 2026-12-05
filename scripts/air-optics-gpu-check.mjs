@@ -11,7 +11,7 @@ const clockBinding=[...await readFile(new URL("../evidence/qualification/shell-s
 const native=process.env.LP_NATIVE==="1";if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
 const server=await startServer();let browser;
 try{
- browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
+ browser=await chromium.launch({channel:"chromium",headless:!native||process.env.LP_NATIVE_HEADLESS==="1",args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async ({halfLevels,bleedCases,foreground,resolvedTemplate,resolvedInputs,clockBinding,sdfRows})=>{
   const {makeSource,controls}=await import("/demo/air-fixtures.mjs");

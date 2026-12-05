@@ -496,6 +496,9 @@ impl MipSource {
         let codes = bgra8_q4(&self.native_bgra8, uv, lod)?;
         Ok([2, 1, 0, 3].map(|c| (f64::from(codes[c]) / 4080.) as f32))
     }
+    pub(crate) fn is_native_bgra8(&self) -> bool {
+        !self.native_bgra8.is_empty()
+    }
     pub fn dimensions(&self) -> [usize; 2] {
         if let Some((w, h, _)) = self.native_bgra8.first() {
             return [*w, *h];

@@ -16,3 +16,6 @@ export type {ResolvedBackdropReduction} from "./index.mjs";
 
 export {nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1,createNativeBindingEvaluatorV1} from "./index.mjs";
 export type {NativeBindingLayoutV1,NativeBindingFieldV1,NativeBindingWordsV1,NativeBindingRouteV1,NativeBindingProgramV1,BackgroundScalarsV1} from "./index.mjs";
+
+export {resolveNativeAppKitBindingV2} from "./index.mjs";
+export type {AppKitBindingInputsV2,AppKitBindingContextV2,AppKitCaptureV2} from "./index.mjs";

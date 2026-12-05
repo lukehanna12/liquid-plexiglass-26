@@ -213,9 +213,20 @@ fn rows(b: &mut [u8], i: usize, m: Matrix) -> Result<()> {
 /// Selected-input model, including the held-out v5 scalar families. Does not
 /// infer unobserved transforms, surface selection, or private adaptive state.
 pub fn resolve(template: &[u8], layout: Layout, edr: f64, q: Inputs) -> Result<Binding> {
+    resolve_core(template, layout, edr, q, None)
+}
+fn resolve_core(
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    q: Inputs,
+    analytic: Option<[f64; 4]>,
+) -> Result<Binding> {
     if template.len() != layout.size()
         || q.source_dimensions.contains(&0)
-        || q.transform_scale != 1.
+        || (analytic.is_none() && q.transform_scale != 1.)
+        || !q.transform_scale.is_finite()
+        || q.transform_scale <= 0.
         || !(q.selected_surface_scale > 0. && q.selected_surface_scale <= 1.)
         || !(q.gamma.is_finite() && q.gamma > 0.)
         || !q.shadow_offset.iter().all(|x| x.is_finite())
@@ -243,10 +254,22 @@ pub fn resolve(template: &[u8], layout: Layout, edr: f64, q: Inputs) -> Result<B
     }
     let mut bytes = template.to_vec();
     let b = &mut bytes[layout.offset()..];
-    put(b, 0, 1. / (4. * f64::from(q.source_dimensions[0])))?;
-    put(b, 4, 0.)?;
-    put(b, 8, 0.)?;
-    put(b, 12, -1. / (4. * f64::from(q.source_dimensions[1])))?;
+    if let Some([a, b0, c, d]) = analytic {
+        let [w, h] = q.source_dimensions.map(f64::from);
+        let s = q.selected_surface_scale;
+        for (i, x) in [a * s / w, -c * s / w, b0 * s / h, -d * s / h]
+            .into_iter()
+            .enumerate()
+        {
+            put(b, 4 * i, if x == 0. { 0. } else { x })?;
+        }
+        put(b, 156, f64::from(q.shadow.premultiplied_fill[3]))?;
+    } else {
+        put(b, 0, 1. / (4. * f64::from(q.source_dimensions[0])))?;
+        put(b, 4, 0.)?;
+        put(b, 8, 0.)?;
+        put(b, 12, -1. / (4. * f64::from(q.source_dimensions[1])))?;
+    }
     let factor = (q.transform_scale * q.selected_surface_scale) as f32 * 1.6f32;
     put(b, 40, f64::from(q.blur_radius as f32 * factor))?;
     if let Some(a) = q.resolved_auxiliary_blur_words {
@@ -966,6 +989,15 @@ pub fn resolve_background_binding_v1(
     q: Inputs,
     s: BackgroundScalarsV1,
 ) -> Result<Binding> {
+    resolve_background(words, edr, q, s, None)
+}
+fn resolve_background(
+    words: &BindingWordsV1,
+    edr: f64,
+    q: Inputs,
+    s: BackgroundScalarsV1,
+    analytic: Option<[f64; 4]>,
+) -> Result<Binding> {
     let layout = words.layout.background()?;
     let mut bytes = words.pack()?;
     let b = &mut bytes[layout.offset()..];
@@ -1038,7 +1070,7 @@ pub fn resolve_background_binding_v1(
     ] {
         put_half(b, o, v)?;
     }
-    resolve(&bytes, layout, edr, q)
+    resolve_core(&bytes, layout, edr, q, analytic)
 }
 /// Exact instruction-level noncontracted IEEE half reference; not a native
 /// fast-math/denormal guarantee or a replacement for the continuous model.
@@ -1076,4 +1108,177 @@ pub fn binding_displacement_v1(affine: [f64; 4], dimensions: [u32; 2]) -> Result
         out[i * 4..i * 4 + 4].copy_from_slice(&y.to_le_bytes());
     }
     Ok(out)
+}
+
+/// Resolved, explicitly selected settled inactive AppKit capture context.
+/// Not inferred from render density, logical dimensions or activation alone.
+#[derive(Clone, Copy, Debug)]
+pub struct AppKitBindingContextV2 {
+    pub corner_radius: f64,
+    pub readback_affine: [f64; 4],
+    pub selected_surface_scale: f64,
+    pub edr_word: u16,
+    pub clamp_word: u16,
+    pub settled_inactive: bool,
+    /// Clear/light only: unresolved selection between observed 0.05/0.1.
+    pub shadow_fill_alpha: Option<f32>,
+}
+/// Complete consumed analytic background lanes, composed from the existing
+/// material and SDF producers and selected appearance. No template.
+pub fn resolve_appkit_binding_v2(
+    style: crate::public::Style,
+    scheme: crate::public::Scheme,
+    rect: [f64; 4],
+    source_dimensions: [u32; 2],
+    ctx: AppKitBindingContextV2,
+) -> Result<Binding> {
+    use crate::public::{
+        native_appkit_inactive_material, native_readback_transform_scale, Scheme, Style,
+    };
+    if !ctx.settled_inactive
+        || ctx.edr_word != 0x3c00
+        || ctx.clamp_word != 0x3c00
+        || !rect.iter().all(|x| x.is_finite())
+        || rect[2] <= 0.
+        || rect[3] <= 0.
+        || ![0.125, 0.25].contains(&ctx.selected_surface_scale)
+        || !ctx.corner_radius.is_finite()
+        || ctx.corner_radius < 0.
+        || ctx.corner_radius > rect[2].min(rect[3]) / 2.
+    {
+        return Err(Error("unqualified AppKit analytic binding context"));
+    }
+    let model = native_appkit_inactive_material(style, scheme, rect)?;
+    let m = model.material;
+    let p = m.filter;
+    let d = p.min_dimension;
+    let regular = style == Style::Regular;
+    let dark = scheme == Scheme::Dark;
+    if model.empty
+        || rect[2].max(rect[3]) > 380.
+        || (if regular {
+            !(76. ..=111.).contains(&d)
+        } else {
+            !(16. ..=70.).contains(&d)
+        })
+    {
+        return Err(Error("outside qualified settled appearance dimensions"));
+    }
+    let variable = !regular && !dark;
+    if if variable {
+        !matches!(ctx.shadow_fill_alpha, Some(0.05 | 0.1))
+    } else {
+        ctx.shadow_fill_alpha.is_some()
+    } {
+        return Err(Error("unresolved or extraneous shadow profile"));
+    }
+    let matrix = |white, black, saturation, alpha, white_fill| Matrix {
+        white,
+        black,
+        saturation,
+        premultiplied_fill: [
+            if white_fill { alpha } else { 0. },
+            if white_fill { alpha } else { 0. },
+            if white_fill { alpha } else { 0. },
+            alpha,
+        ],
+    };
+    let face = if regular {
+        if dark {
+            matrix(0.6, 0.2, 1., 0.35, false)
+        } else {
+            matrix(0.95, 0.5, 1., 0.35, true)
+        }
+    } else if dark {
+        matrix(0.8, 0.05, 1., 0.05, true)
+    } else {
+        matrix(0.95, 0.2, 1., 0.1, true)
+    };
+    let bleed = if regular {
+        if dark {
+            matrix(0.5, 0., 1., 0., false)
+        } else {
+            matrix(1., 0.9, 1.2, 0., false)
+        }
+    } else {
+        matrix(1., 0.75, 1.2, 0., false)
+    };
+    let shadow = if regular {
+        if dark {
+            matrix(0.5, 0., 1., 0., false)
+        } else {
+            matrix(1., 0., 1.8, 0.12, false)
+        }
+    } else {
+        matrix(
+            1.,
+            0.,
+            1.2,
+            if dark {
+                0.3
+            } else {
+                ctx.shadow_fill_alpha.unwrap()
+            },
+            false,
+        )
+    };
+    let prefix = crate::native_sdf_resolved_prefix(crate::NativeSdfResolvedGeometry {
+        transform: None,
+        size: [rect[2], rect[3]],
+        inset: 0.,
+        normal_blend: 0.,
+        shape_flags: if ctx.corner_radius == 0. { 0 } else { 1 },
+        face_enabled: true,
+        materializer: crate::NativeSdfMaterializer::Mode4 {
+            radius: f64::from(ctx.corner_radius.max(0.01) as f32),
+        },
+    })?;
+    let mut bytes = vec![0; 264];
+    bytes[..48].copy_from_slice(&prefix);
+    let words = BindingWordsV1::unpack(&bytes, BindingLayoutV1::Sdf264)?;
+    let inputs = Inputs {
+        source_dimensions,
+        transform_scale: native_readback_transform_scale(ctx.readback_affine)?,
+        selected_surface_scale: ctx.selected_surface_scale,
+        blur_radius: p.blur_radius,
+        bleed_opacity: p.bleed_opacity,
+        bleed_blur_radius: p.bleed_blur_radius,
+        shadow_opacity: p.shadow_opacity,
+        shadow_blur_radius: p.shadow_blur_radius,
+        shadow_offset: [0., 8.],
+        face,
+        bleed,
+        shadow,
+        bleed_darken: !regular || !dark,
+        holding_tone_enabled: m.sdr_holding_tone_enabled,
+        clamp: 1.,
+        gamma: 1.,
+        debug_clamp_override: 0.,
+        resolved_auxiliary_blur_words: Some([0., 0.]),
+    };
+    let scalars = BackgroundScalarsV1 {
+        inner_amount: p.inner_amount,
+        inner_height: p.inner_height,
+        outer_amount: p.outer_amount,
+        outer_height: p.outer_height,
+        thresholds: [m.refraction_distance0, m.refraction_distance1],
+        bleed_amount: p.bleed_amount,
+        bleed_height: p.bleed_height,
+        shadow_amount: p.shadow_amount,
+        shadow_height: p.shadow_height,
+        shadow_radius: p.shadow_radius,
+        shadow_contribution: p.shadow_vibrancy_contribution,
+        blur_alphas: m.blur_opacities[..4].try_into().unwrap(),
+        blur_distances: m.blur_distances[..4].try_into().unwrap(),
+        bleed_distances: m.bleed_distances,
+        face_opacity: m.face_opacity,
+        shadow_distance_offset: m.shadow_distance_offset,
+        refraction_opacity: m.refraction_opacity,
+        holding_distances: m.sdr_gradient_distances,
+        holding_white: m.sdr_holding_tone_white,
+        preserve_hue: m.clamp_preserve_hue,
+    };
+    // Explicit branch and EDR validation through V1 program contract.
+    binding_program_v1(BindingLayoutV1::Sdf264, Some(false), ctx.edr_word)?;
+    resolve_background(&words, 1., inputs, scalars, Some(ctx.readback_affine))
 }

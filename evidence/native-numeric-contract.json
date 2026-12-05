@@ -932,13 +932,18 @@
       "id": "material-bind-layout",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Explicit 224/264/272-byte little-endian binding; active consumed fields require exact widths and finite validation; Pass 17 adds versioned raw 224/264/272 and foreground 80/128 layouts, exact cross-backend field/padding transport, twelve same-draw sampled snapshots and 934 independently derived words; actual upstream resource lineage and full automatic packing unestablished.",
+      "rule": "Explicit 224/264/272-byte little-endian binding; active consumed fields require exact widths and finite validation; Pass 17 adds versioned raw 224/264/272 and foreground 80/128 layouts, exact cross-backend field/padding transport, twelve same-draw sampled snapshots and 934 independently derived words; V2 independently constructs all 264 bytes for 48 distinct live analytic draws from resolved public geometry, material, selected cache and appearance context; actual upstream resource lineage and general automatic packing unestablished.",
       "evidence": [
         "docs/NATIVE_BINDING_V1.md",
+        "docs/NATIVE_BINDING_V2.md",
         "docs/RESOLVED_FILTER.md",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
-        "native/binding-v1/verify.py"
+        "evidence/qualification/native-binding-v2/physical-regressions.json",
+        "evidence/qualification/native-binding-v2/receipt.json",
+        "evidence/qualification/native-binding-v2/webgpu-apple.json",
+        "native/binding-v1/verify.py",
+        "native/binding-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -954,7 +959,7 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged."
+      "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2: template-free bounded static inactive AppKit analytic producer composes existing geometry/material/face/blur producers in Rust and JS. 72 exact live copy/bind/draw joins (48 distinct payloads, 12,672 bytes); independent same-draw cache scale, transformed CPU blur and analytic shadow offsets/alpha. Explicit resolved appearance, actual capture dimensions and selected scale, Clear/light shadow alpha and unit EDR/clamp required. Source texture slot identity joined at encoder but private source texels/lineage, automatic ordinary bleed/foreground producers and arbitrary Context remain unresolved."
     },
     {
       "id": "material-blur-helper",
@@ -1380,17 +1385,22 @@
       "id": "numeric-transport",
       "ledgerStatus": "portable",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. V2 independently decodes exact binding words in WGSL optical consumption for exact half EDR, retains the normalized path for nonrepresentable EDR, and selects bleed before half narrowing. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_BINDING_V1.md",
+        "docs/NATIVE_BINDING_V2.md",
         "docs/NATIVE_NUMERIC_CONTRACT.md",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
+        "evidence/qualification/native-binding-v2/physical-regressions.json",
+        "evidence/qualification/native-binding-v2/receipt.json",
+        "evidence/qualification/native-binding-v2/webgpu-apple.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
         "native/binding-v1/verify.py",
+        "native/binding-v2/verify.py",
         "native/numeric/verify.py",
         "native/prefix/verify.py"
       ],
@@ -1417,7 +1427,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged."
+      "residual": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 adds raw bound f32/half shader consumption (680 points / 40 bindings, six variants; bit-identical normalized GPU controls), ordinary resolved-filter/container integration with exact half EDR and fallback for nonrepresentable EDR. Positive bleed selection precedes opacity narrowing. No new native finite instruction claim."
     },
     {
       "id": "optics-bleed",
@@ -1457,15 +1467,20 @@
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_BINDING_V1.md",
+        "docs/NATIVE_BINDING_V2.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
+        "evidence/qualification/native-binding-v2/physical-regressions.json",
+        "evidence/qualification/native-binding-v2/receipt.json",
+        "evidence/qualification/native-binding-v2/webgpu-apple.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
-        "native/binding-v1/verify.py"
+        "native/binding-v1/verify.py",
+        "native/binding-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1475,7 +1490,7 @@
         "web/gpu-evaluator.mjs",
         "web/native-field.mjs"
       ],
-      "residual": "Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged."
+      "residual": "Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 routes raw validated bound words to the existing continuous optical kernel; all six branch controls agree with normalized WGSL. Exact native G14G contraction, envelope finite execution and full native raster/derivative proof remain open."
     },
     {
       "id": "optics-face-mix",
@@ -1661,17 +1676,22 @@
       "id": "optics-program-select",
       "ledgerStatus": "native-proof",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Target-scoped selector proof remains exactly its existing scope; Pass 17 reproduces all six LPH table entries, separates logical units from physical Metal slots 1/3/4/6, and observes sampled draw state. Not branch-complete producer proof or shader numerical execution.",
+      "rule": "Target-scoped selector proof remains exactly its existing scope; Pass 17 reproduces all six LPH table entries, separates logical units from physical Metal slots 1/3/4/6, and observes sampled draw state. V2 joins analytic slot 1/3/6 to the same encoder draw and routes the six selector IDs to independent bound continuous WGSL kernels; retained direct bleed/foreground execution is diagnostic only. Not branch-complete producer proof or shader numerical execution.",
       "evidence": [
         "docs/NATIVE_BINDING_V1.md",
+        "docs/NATIVE_BINDING_V2.md",
         "docs/NATIVE_GATE.md",
         "evidence/oracle/model/STATUS.json",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
-        "native/binding-v1/verify.py"
+        "evidence/qualification/native-binding-v2/physical-regressions.json",
+        "evidence/qualification/native-binding-v2/receipt.json",
+        "evidence/qualification/native-binding-v2/webgpu-apple.json",
+        "native/binding-v1/verify.py",
+        "native/binding-v2/verify.py"
       ],
       "registeredSourcePaths": [],
-      "residual": "Oracle target-locked LPF/LPH suffix selector structurally exhausted; this is selector proof only, not whole renderer closure. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged."
+      "residual": "Oracle target-locked LPF/LPH suffix selector structurally exhausted; this is selector proof only, not whole renderer closure. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 reobserves analytic no-bleed program with exact same-encoder argument/EDR/source slots and 4/-4/0 transport. Six selector variants independently dispatch to raw WGSL continuous consumers, not executed native shader proof. Retained nonvacuous direct bleed and foreground native diagnostics do not establish automatic ordinary producer-to-draw joins. Selector proof scope unchanged."
     },
     {
       "id": "optics-shadow",
@@ -1928,7 +1948,7 @@
       "id": "sdf.prefix-assembly",
       "ledgerStatus": "bounded-native",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. V2 independently decodes exact binding words in WGSL optical consumption for exact half EDR, retains the normalized path for nonrepresentable EDR, and selects bleed before half narrowing. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -2005,7 +2025,7 @@
       "id": "sdf.resolved-prefix-handoff",
       "ledgerStatus": "bounded-native",
       "contract": "transport",
-      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Pass 08 observes 144 actual 264-byte index-1 source arguments with alignment 16, signed Float32 modes and 0/1 transport; suffix preserved opaque; 272-byte native route not reobserved. Pass 17 explicit five-layout field/opaque-tail transport is byte-exact in JS/Rust/WGSL; noncontracted half reference is distinct from native lowering. V2 independently decodes exact binding words in WGSL optical consumption for exact half EDR, retains the normalized path for nonrepresentable EDR, and selects bleed before half narrowing. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",

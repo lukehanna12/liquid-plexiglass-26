@@ -1827,6 +1827,53 @@ impl Effect {
             viewport.render(&s, scene)
         }
     }
+    /// Render the bounded, resolved inactive AppKit analytic background
+    /// directly from this descriptor and the actual supplied mip source.
+    /// Tint/feedback and all portable ordinary Scene paths are unchanged.
+    pub fn render_native_analytic(
+        &self,
+        source: &crate::air_optics::MipSource,
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        mapping: crate::native_filter::CapturedSdfMapping,
+        context: crate::native_filter::AppKitBindingContextV2,
+    ) -> Result<Vec<Color>> {
+        if !source.is_native_bgra8()
+            || self.window_active != Some(false)
+            || self.glass.interactive
+            || self.glass.has_tint
+            || self.path.is_some()
+            || self.union.is_some()
+            || self.context.is_some()
+            || self.resolved_blur.is_some()
+            || self.native_face_binding.is_some()
+        {
+            return Err(Error(
+                "native analytic capture requires settled untinted inactive surface",
+            ));
+        }
+        let radius = match self.shape {
+            PublicShape::Rectangle => 0.,
+            PublicShape::Rounded(r) if r.iter().all(|v| *v == r[0]) => r[0],
+            _ => return Err(Error("unsupported resolved AppKit analytic geometry")),
+        };
+        if context.corner_radius != radius {
+            return Err(Error("resolved analytic radius does not match surface"));
+        }
+        let dims = source.dimensions();
+        let dimensions = [
+            u32::try_from(dims[0]).map_err(|_| Error("capture width overflow"))?,
+            u32::try_from(dims[1]).map_err(|_| Error("capture height overflow"))?,
+        ];
+        crate::native_filter::resolve_appkit_binding_v2(
+            self.glass.style,
+            self.glass.scheme,
+            self.rect,
+            dimensions,
+            context,
+        )?
+        .render_captured_sdf(self, source, viewport, source_rect, mapping)
+    }
     /// Explicit no-bleed AIR frame counterpart to WebGPU renderAirFrame.
     /// Uniforms, capture rectangle and shadow offset are host-resolved.
     /// Binary coverage at final logical subsamples is portable quadrature,

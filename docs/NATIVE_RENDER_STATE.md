@@ -344,3 +344,19 @@ no baseline denominator change or new unrestricted closure.
 ### Pass 17 | Binding transport and resolved draw joins
 
 See [NATIVE_BINDING_V1.md](NATIVE_BINDING_V1.md). Five explicit versioned layouts, six retained target LPH programs, 270 transport cases (65,424 bytes), twelve new sampled draw snapshots with 934 independently derived uniform words (2,320 bytes) and separate EDR half words; ten complete diagonal payload reconstructions with explicit unresolved operands. Twenty-four retained analytic copy-bind-driver joins remain distinct. Noncontracted half envelope reference: 24,000 queries, 120,000 words; native execution lowering remains open. No complete native producer/resource or temporal join is claimed. All four operation statuses remain unchanged.
+
+### Pass 17 continuation | Integrated analytic background and raw optical consumer
+
+See [NATIVE_BINDING_V2.md](NATIVE_BINDING_V2.md). Template-free explicit
+settled AppKit inactive profile and native capture context compose prior
+material, geometry, face and blur producers into the ordinary Rust/JS
+background render path. Independent WGSL consumes raw bound words in
+resolved filter/container frames with exact half EDR, retaining the
+normalized fallback outside that transport. 72 exact same-draw analytic
+copy/bind/driver joins (19,008 bytes), 48 distinct payloads from 16
+descriptors (12,672 bytes), including transformed blur and the .125 cache
+scale. Source resource slot 3 identity is joined at the encoder; private
+upstream selection/texels are not. Retained independent direct
+bleed/foreground executions remain diagnostic, not automatic live
+producer joins. All six program variants pass bound-vs-normalized GPU
+controls and prior V4 regression. No status promotion or baseline change.

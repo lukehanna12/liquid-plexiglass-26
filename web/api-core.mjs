@@ -4,10 +4,10 @@ import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} 
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
-import {resolveNativeFilter} from "./native-filter.mjs";
+import {resolveNativeFilter,resolveNativeAppKitBindingV2} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
-export {resolveNativeFilter};
+export {resolveNativeFilter,resolveNativeAppKitBindingV2};
 export {nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1} from "./native-filter.mjs";
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
@@ -410,6 +410,13 @@ const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
 const key=v=>typeof v==="string"&&v.length>0||typeof v==="number"&&Number.isFinite(v)||typeof v==="bigint"||typeof v==="boolean"||typeof v==="symbol";
 const optionalKey=v=>v===null||key(v);
 const materials=new WeakMap();
+const rawFrameBinding=Symbol("resolved native frame binding");
+// Only exact binary16 EDR transport belongs to the LPH ABI. Preserve the
+// original continuous host path for nonrepresentable resolved EDR values.
+function frameBinding(bytes,layout,edr,bleedPositive){
+ const edrWord=binary16Bits(edr);
+ return decodeBinary16(edrWord)===edr?{bytes,route:{layout,edrWord,bleedPositive}}:null;
+}
 const freezeData=value=>{
  if(value&&typeof value==="object"&&!Object.isFrozen(value)&&!ArrayBuffer.isView(value)){
   for(const child of Object.values(value))freezeData(child);
@@ -565,8 +572,13 @@ export function renderReference(surface,scene,viewport,state){
 }
 // Host backend routing; never mask shader, validation or device-loss errors.
 function requireBackend(backend){if(!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid rendering backend");}
-export async function render(surface,scene,viewport,state,{backend="auto"}={}){
+export async function render(surface,scene,viewport,state,{backend="auto",nativeCapture=null}={}){
  requireBackend(backend);
+ if(nativeCapture!==null){
+  if(!(scene instanceof AirMipSource)||!(surface?.glass instanceof Glass)||surface.path||surface.glass.isInteractive||surface.glass.hasTint||surface.windowActive!==false||state&&Object.keys(state).length)throw RangeError("Native analytic capture requires a settled untinted inactive surface and explicit mip source");
+  const {sourceRect,capturedSdf,...inputs}=nativeCapture;
+  return (await renderResolvedFilterFrame(surface,scene,null,inputs,viewport,{sourceRect,capturedSdf,backend})).rgba;
+ }
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
  surface=resolveSceneMaterial(surface,scene);
  const options={samples:4,...viewport};const plan=precisionPlan(surface,scene,options);
@@ -845,11 +857,18 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
 // Bind the current resolved filter state on every frame, including during
 // interaction. The supplied native template is authoritative for other lanes.
 export async function renderResolvedFilterFrame(surface,source,template,inputs,viewport,options){
+ if(template===null){
+  if(!(source instanceof AirMipSource)||source.sampling!=="native-bgra8"||!options?.capturedSdf||!(surface?.glass instanceof Glass)||surface.windowActive!==false||surface.path||surface.union!==null||surface.blurContext||surface.nativeFaceBinding!==undefined||surface.glass.isInteractive)throw RangeError("Resolved analytic source, compatible geometry and mapping required");
+  const radius=surface.shape==="rectangle"?0:surface.shape==="rounded-rectangle"&&surface.radii.every(r=>r===surface.radii[0])?surface.radii[0]:null;
+  if(radius===null||inputs?.cornerRadius!==undefined&&inputs.cornerRadius!==radius)throw RangeError("Resolved analytic radius does not match surface");
+  const a=resolveNativeAppKitBindingV2({...inputs,style:surface.glass.style,scheme:surface.glass.scheme,rect:surface.rect,cornerRadius:radius,sourceDimensions:[source.width,source.height]});
+  return renderAirFrame(surface,source,a.uniforms,viewport,{...options,capturedSdf:{...options.capturedSdf,prefix:decodeNativeSdfPrefix(a.bytes)},bleed:a.bleed,shadowOffset:a.uniforms.shadowOffset,[rawFrameBinding]:frameBinding(a.bytes,"sdf264",a.uniforms.edr,false)});
+ }
  const {uniforms,bleed,bytes}=resolveNativeFilter(template,inputs);
  if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
  const mapping=options?.capturedSdf;
  const capturedSdf=mapping===undefined?undefined:{...mapping,prefix:decodeNativeSdfPrefix(bytes)};
- return renderAirFrame(surface,source,uniforms,viewport,{...options,capturedSdf,bleed,shadowOffset:uniforms.shadowOffset});
+ return renderAirFrame(surface,source,uniforms,viewport,{...options,capturedSdf,bleed,shadowOffset:uniforms.shadowOffset,[rawFrameBinding]:frameBinding(bytes,inputs.layout,inputs.edr,inputs.bleedOpacity>0)});
 }
 
 /** Resolve observed container geometry operands onto a host-supplied LPH template.
@@ -885,7 +904,9 @@ export function resolveMaterializationFilter(surface,progress,template,inputs,ge
 export async function renderResolvedContainerBatchFrame(group,spacing,source,template,inputs,viewport,options){
  if(source?.width!==inputs.sourceDimensions[0]||source?.height!==inputs.sourceDimensions[1])throw RangeError("Resolved filter source dimensions mismatch");
  const a=resolveContainerBatchFilter(group,template,inputs);
- return renderAirUnionFrame(group,spacing,source,a.uniforms,viewport,{...options,bleed:a.bleed,shadowOffset:a.uniforms.shadowOffset});
+ // Select from the actual container scalar producer, before half narrowing.
+ const dims=group.map(shortDimension),p=nativeContainerFilterScalars(group[0].glass.style,Math.min(...dims),Math.max(...dims),group[0].glass.scheme);
+ return renderAirUnionFrame(group,spacing,source,a.uniforms,viewport,{...options,bleed:a.bleed,shadowOffset:a.uniforms.shadowOffset,[rawFrameBinding]:frameBinding(a.bytes,inputs.layout,inputs.edr,p.bleedOpacity>0)});
 }
 /** Static native appearance layer plan over an already collapsed backdrop batch.
  * Each gradient retains the batch geometry and hides elements of other tints.
@@ -908,7 +929,7 @@ export function nativeContainerAppearancePlan(group){
 export function renderAirFrame(surface,source,uniforms,viewport,options){
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
-export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined}={}){
+export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null}={}){
  if(!Array.isArray(group)||!group.length||!Number.isFinite(spacing)||spacing<0||group.some(s=>!(s?.glass instanceof Glass)||s.glass.style==="identity"))throw RangeError("Invalid AIR union geometry");
  if(!(source instanceof AirMipSource)||!finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!finite(shadowOffset)||shadowOffset.length!==2||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid explicit AIR frame");
  if(typeof tintProjection!=="boolean")throw RangeError("Invalid tint projection");
@@ -946,7 +967,7 @@ export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport
  };
  let batch=[],indices=[],positions=[];
  const accumulate=(i,c)=>{if(!c.every(Number.isFinite))throw Error("Nonfinite AIR frame");for(let k=0;k<4;k++)out[4*i+k]+=c[k]/count;};
- const flush=async()=>{if(!batch.length)return;const results=await gpu.evaluate(batch,uniforms,bleed);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
+ const flush=async()=>{if(!batch.length)return;const results=rawBinding===null?await gpu.evaluate(batch,uniforms,bleed):await gpu.evaluateBinding(batch,rawBinding.bytes,rawBinding.route);results.forEach((r,i)=>accumulate(indices[i],appearance(r.rgba,batch[i],...positions[i])));batch=[];indices=[];positions=[];};
  try{
   for(let y=0;y<height;y++)for(let x=0;x<width;x++)for(let sy=0;sy<samples;sy++)for(let sx=0;sx<samples;sx++){
    const px=origin[0]+(x+(sx+.5)/samples)/rate,py=origin[1]+(y+(sy+.5)/samples)/rate,uv=[(px-left)/w,(py-top)/h];

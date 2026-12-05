@@ -1,0 +1,79 @@
+{
+  "native-binding-v1-gpu-check": {
+    "native": true,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "bindings": 270,
+    "bytes": 65424,
+    "envelopeCases": 24000,
+    "envelopeWords": 120000
+  },
+  "air-optics-gpu-check": {
+    "capturedFrames": 8,
+    "maxCapturedFrame": 0,
+    "sdfCases": 24,
+    "maxSdf": 1.469131455378303e-07,
+    "clockCases": 12,
+    "maxClock": 2.0765015662504993e-07,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "bgraCases": 882,
+    "bgraFrames": 5,
+    "maxBGRA": 1.2809652716327946e-07,
+    "resolvedFrames": 3,
+    "maxResolved": 5.960464477539063e-08,
+    "cases": 168,
+    "discarded": 7,
+    "maxColor": 1.6123018764524488e-07,
+    "maxDiagnostic": 2.5236794365390836e-07,
+    "framePixels": 192,
+    "maxFrame": 1.7881393432617188e-07,
+    "halfCases": 168,
+    "maxHalfColor": 1.5515996598658433e-07,
+    "maxHalfFrame": 1.1920928955078125e-07,
+    "bleedCount": 1008,
+    "foregroundCount": 420,
+    "maxBleed": 1.925645722877789e-07,
+    "maxForeground": 1.656317643872196e-07,
+    "maxBleedFrame": 1.7881393432617188e-07,
+    "scope": "explicit LPH background/bleed and foreground continuous algebra, with optional retained half or BGRA8 sampling; not executed native Glass"
+  },
+  "container-gpu-check": {
+    "max": 1.7881393432617188e-07,
+    "count": 1888,
+    "phaseMax": 5.960464477539063e-08,
+    "phaseChannels": 768,
+    "airMax": 5.960464477539063e-08,
+    "airChannels": 512,
+    "tintMax": 5.960464477539063e-08,
+    "tintChannels": 512,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "deepZoom": 1000000,
+    "scope": "portable container composition at final subsamples; not native compositor"
+  },
+  "native-tint-v4-gpu-check": {
+    "native": true,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "cases": 8460,
+    "nativeWords": 33840,
+    "composedWords": 19328,
+    "temporalWords": 6384,
+    "publicWords": 144,
+    "canvasBytes": 144,
+    "publicCases": 36
+  }
+}

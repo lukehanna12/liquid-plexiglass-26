@@ -1,0 +1,248 @@
+{
+ "air_native_pair_compared": false,
+ "configuration": {
+  "edr_scale_buffer": "Reflected two-byte Float16 scalar; aligned 16-byte buffer with all seven padding halfwords initialized to zero in the reproducer.",
+  "fragment_bindings_from_reflection": {
+   "edr_scale": 6,
+   "source_texture": 3,
+   "u": 1
+  },
+  "mode_source": "AIR: mode = int(abs(u.sdf.arg.z)); the harness writes float(mode) at byte offset 8",
+  "modes": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "pipeline_construction": "render pipeline compiled into an owned MTLBinaryArchive, serialized, then the executed pipeline state was built from that archive with MTLPipelineOptionFailOnBinaryArchiveMiss",
+  "render_target": "owned MTLTexture MTLPixelFormatBGRA10_XR 32x32, clear (0,0,0,0), blending one/oneMinusSourceAlpha for RGB and alpha, one full-screen triangle",
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "uniform_layout_from_reflection": {
+   "u.glass": {
+    "members": [
+     "displacement_mat@0",
+     "refraction_amount@16",
+     "inv_refraction_height@20",
+     "refraction_offset@24",
+     "aberration_amount@28",
+     "inv_aberration_height@32",
+     "aberration_offset@36",
+     "aberration_angle_x@40",
+     "aberration_angle_y@44",
+     "edge_start@48",
+     "edge_end@52",
+     "edge_opacity_start@56",
+     "edge_opacity_end@60",
+     "refraction_angle_x@64",
+     "refraction_angle_y@68"
+    ],
+    "offset": 48
+   },
+   "u.sdf": {
+    "members": {
+     "arg": 0,
+     "arg2": 32,
+     "tr": 16
+    },
+    "offset": 0
+   }
+  },
+  "vertex_inputs": "stage_in buffer 30 stride 32: position float4 @0, sdf_uv float2 @16, src_uv float2 @24; mvp_matrix (buffer 2) identity; texmat (buffer 3) float4(1,0,0,1)"
+ },
+ "distinct_output_count": 9,
+ "entrypoint": "glass_foreground_sdf_lph",
+ "executed_pipeline_archive": {
+  "bytes": 58128,
+  "path": "model/primary_evidence/target_gpu/foreground_sdf_direct/pipeline_archive.bin.xz",
+  "retained_native_text_occurrences": 1,
+  "retained_native_text_offset": 28944,
+  "retained_native_text_sha256": "3cd1ce31f1d16a0c9d9f0a507c3ef0b3fcecb7be2ca28735826ac5b625600d2e",
+  "retained_object": "model/primary_evidence/target_gpu/native_bridges/3cd1ce31f1d16a0c9d9f0a507c3ef0b3fcecb7be2ca28735826ac5b625600d2e.object.bin.xz",
+  "sha256": "6aa3712469e3dc67b14145571abbf0f261de185bca3b9fe0fd19ebe62512cc49",
+  "text_bytes": 4790,
+  "text_offset_in_object": 768
+ },
+ "harness": "model/probes/foreground_sdf_direct_probe.swift",
+ "input_generator": "model/foreground_sdf_direct_inputs.py",
+ "metallib_sha256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a",
+ "native_text_identity_established": true,
+ "native_text_identity_scope": "The serialized archive from which the executed pipeline was built contains the exact retained 4790-byte native text 3cd1ce31 exactly once. The archive container format and the dispatched code region are not independently decoded; identity is established as exact text containment in the executed archive.",
+ "nonvacuous": true,
+ "observations": {
+  "explanation": "AIR compute_sdf_with_mode branches only on mode<4, ==4, else; modes 0..3 take the same path and the mode value is not otherwise consumed, so identical outputs for modes 0..3 at fixed seed are expected; seeds change texture, uniforms and edr_scale and produce distinct outputs in every mode.",
+  "modes_0_to_3_identical_per_seed": true,
+  "vacuity_diagnosis": "glass_foreground_base returns zeroinitializer when SDF result w < 0.001 (AIR block 216) and its sample loop divides texture rg by max(texture a, 0xH068E); with zero SDF coverage or an input-independent source texture the output is input-independent. The prior v5 harness configuration is not retained, so its exact cause is not attributable; this configuration supplies seeded nonuniform owned texture, uniforms and edr_scale with nonzero SDF coverage."
+ },
+ "pipeline_key_counterevidence": "Exact text containment is established for the retained BGRA10_XR premultiplied-blend archive only. Other pipeline keys are not covered by this witness.",
+ "repeat_run_byte_identical": true,
+ "runs": [
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 0,
+   "output_sha256": "8b41896824b009e207a87e9614339d4e1222192b5c0204fabe7a5ddb1a543565",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s1.out.bin.xz",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "903c36f6fb70ecedca69d7465cd429519c9dcc839520ec754a93397956b67a9f"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 0,
+   "output_sha256": "0337beb433038425271de36941cdd72501ed6607e5bf403b65536b50e6a3f595",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s2.out.bin.xz",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "7fb45668be317008e1b38bb7f97c86a35dc88e5fe88f74de02f520c472a7bfaf"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 0,
+   "output_sha256": "9cef80201911a34bc05a03be4c9a00c1eb232a38f6a0752cf690e75fdfd9337b",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m0_s3.out.bin.xz",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "3261e438562c5e2b99e31bc3ed3fb4671ab22ba08b91014316aacd2853d2b33e"
+  },
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 1,
+   "output_sha256": "8b41896824b009e207a87e9614339d4e1222192b5c0204fabe7a5ddb1a543565",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "680320bcd8b76c8e4af3a5e347cc2b311029395b9781d9bdda446d905e248e89"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 1,
+   "output_sha256": "0337beb433038425271de36941cdd72501ed6607e5bf403b65536b50e6a3f595",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "7245d2c33c7592d63d958cfe4c95f67636937340bd1ee432445c6484fa0ddc52"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 1,
+   "output_sha256": "9cef80201911a34bc05a03be4c9a00c1eb232a38f6a0752cf690e75fdfd9337b",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "2eb910bc439dacf2825ce62ad0e1f4cbdf9cd04740a55c4ef462dfaba6e8cb12"
+  },
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 2,
+   "output_sha256": "8b41896824b009e207a87e9614339d4e1222192b5c0204fabe7a5ddb1a543565",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "c2bf814b07febf2e4ff5b1eafbb7e1af2dc2e2c760782083a588a6d0f097ee20"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 2,
+   "output_sha256": "0337beb433038425271de36941cdd72501ed6607e5bf403b65536b50e6a3f595",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "ceda378ca12acc6c27f4a800603e358e1e663bef43bfc0453c1b99147fbf1574"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 2,
+   "output_sha256": "9cef80201911a34bc05a03be4c9a00c1eb232a38f6a0752cf690e75fdfd9337b",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "607e51f218c0b53e98eed50d536ed4975b1a5b3dbb463e3b8eabc59167323ac2"
+  },
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 3,
+   "output_sha256": "8b41896824b009e207a87e9614339d4e1222192b5c0204fabe7a5ddb1a543565",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "a3f78779c1984cf55cb6f8274fa40950ef839d215299845a620c3822015d6306"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 3,
+   "output_sha256": "0337beb433038425271de36941cdd72501ed6607e5bf403b65536b50e6a3f595",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "24a801e4b1c19e857ab68b582e708ce8b2d35a7e7d226aaa54966033a133be72"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 3,
+   "output_sha256": "9cef80201911a34bc05a03be4c9a00c1eb232a38f6a0752cf690e75fdfd9337b",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "5e45ec6069b6908b61f810af4d693ef6ad1dcf61463c9d9226c2b1deea4aea97"
+  },
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 4,
+   "output_sha256": "7c15b06720c72a7d31b911d13e4becabfaf18331fce3cec3bd6642fd9d891d62",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s1.out.bin.xz",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "4ea6b5c9fc8fab06c35ac9d3e23f112d13e85e7409d2b890bc4ef07ce50a43f6"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 4,
+   "output_sha256": "64bd2bbde0446fce92d20a666aba4940da02f80d05bde007fd9c27bf75514718",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s2.out.bin.xz",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "d220f1a5f8794b8b50663bcdd1809fbd440dc3e1aaa27404d33f28b6043b5fc6"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 4,
+   "output_sha256": "3d4e5b2ad6dc4f6750248d243b475c1b60d249f15bf4baadd64faf1347771688",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m4_s3.out.bin.xz",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "3035725c0c60f7e2c25e637afe872530f41c309ecf962f2e802f50b5be09da82"
+  },
+  {
+   "edr_scale_sha256": "8b84a7a3257a2561fff349f9261b21853adb5716dbe93bf702c9472d56f5eb31",
+   "mode": 5,
+   "output_sha256": "1dcd70ef284a5c82b2fe37a4b7db0c2228b14b027af42ad4da15010c78c57a06",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s1.out.bin.xz",
+   "seed": 1,
+   "texture_sha256": "e3cf65d3ffeb0f0feb5fd73fe1e3efa3430d473659af9f525122c8701330c220",
+   "uniform_sha256": "01fa7f6750220f20f79b402051119a0c11a9adea906f77231d6a2e27ca7f558c"
+  },
+  {
+   "edr_scale_sha256": "ba7e7eb1ae6a87992c7bbc82796af7214f21576aeb4e4088053980a8ece0f4bc",
+   "mode": 5,
+   "output_sha256": "29c77d4b73faae94b3c6e544f516750e1b08cd555ccccb20d80ec3e6a79eafdf",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s2.out.bin.xz",
+   "seed": 2,
+   "texture_sha256": "70fe2d8cb0059c9af6d113475b4e972d2e9f88613a23214bc37b2c3a78f76242",
+   "uniform_sha256": "4c4e6a1538925518a3512ef7366f430c62d8e808db92da20dda7572f3ae15f0f"
+  },
+  {
+   "edr_scale_sha256": "871bed621746db319c058f6b5459ad9fa9663ab8d259fa3beb15ce46c9fe5788",
+   "mode": 5,
+   "output_sha256": "3c8f5db079a4bd58b02248dc0a1391387e06beaddcb3e95683e70360f6bd0265",
+   "retained_output": "model/primary_evidence/target_gpu/foreground_sdf_direct/m5_s3.out.bin.xz",
+   "seed": 3,
+   "texture_sha256": "7e9b9567b59fe483a1e486e541095eeccf4f8f32f6208ad20cc2f41c0aab6cf0",
+   "uniform_sha256": "48aa8f9a6cd2abd381e6ef1d30106d6f4b0b27af2878135ebb5971af674eb62c"
+  }
+ ],
+ "schema": "liquid-plexiglass-foreground-sdf-direct-nonvacuous-v1",
+ "scope": "Finite owned-resource native execution on the target with the specified pipeline key and retained exact text containment. Two independent fresh reproductions match all 18 input/output hash configurations and archive text containment. No decoded dispatch-region identity, AIR-reference pairing, authoritative instruction semantics, or AIR/native equivalence.",
+ "target": {
+  "build": "25F80",
+  "device": "Apple M2",
+  "gpu": "G14G"
+ },
+ "verifier": "model/test_foreground_sdf_direct_nonvacuous.py",
+ "vertex_entrypoint": "sdf_filter_vert_lph"
+}

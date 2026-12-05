@@ -1,0 +1,31 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "bindings": 40,
+  "groups": {
+    "analytic-live": 16,
+    "sampled-live": 12,
+    "resolved-background": 6,
+    "oracle-foreground": 3,
+    "explicit-foreground": 3
+  },
+  "points": 680,
+  "programs": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+  ],
+  "invalidForeground": 6,
+  "frames": 6,
+  "fallbackFrames": 2,
+  "maxCPU": 1.2122059833696852e-7,
+  "maxNormalized": 0,
+  "maxFrame": 5.960464477539063e-8
+}

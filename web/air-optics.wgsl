@@ -271,3 +271,72 @@ fn halfSourceWitness(@builtin(global_invocation_id) gid:vec3<u32>){
  let c=nativeHalfMip(q.point.xy,q.point.z);
  results[i]=Result(c,vec4<f32>(0.0),vec4<f32>(0.0));
 }
+
+// V2 bound execution: eight point/shape lanes followed by the original
+// LPH argument words (up to 272 bytes), then layout/program/EDR/source
+// metadata. This entry consumes raw F32/half lanes independently; existing
+// portable normalized-query dispatch remains unchanged.
+fn bf(raw:array<vec4<u32>,17>,base:u32,off:u32)->f32{
+ let i=base+off/4u;return bitcast<f32>(raw[i/4u][i%4u]);
+}
+fn bh(raw:array<vec4<u32>,17>,base:u32,off:u32)->f32{
+ let i=base+off/4u;return unpack2x16float(raw[i/4u][i%4u])[(off%4u)/2u];
+}
+fn bf4(raw:array<vec4<u32>,17>,base:u32,off:u32)->vec4<f32>{
+ return vec4<f32>(bf(raw,base,off),bf(raw,base,off+4u),bf(raw,base,off+8u),bf(raw,base,off+12u));
+}
+fn bh4(raw:array<vec4<u32>,17>,base:u32,off:u32)->vec4<f32>{
+ return vec4<f32>(bh(raw,base,off),bh(raw,base,off+2u),bh(raw,base,off+4u),bh(raw,base,off+6u));
+}
+fn boundHeight(amount:f32,inv:f32)->f32{
+ // Mirrors the separately validated dormant inverse-height contract.
+ if(amount==0.0 && (!(inv>0.0) || bitcast<u32>(inv)==0x7f800000u)){return 1.0;}
+ return 1.0/inv;
+}
+fn decodeBound(q0:Query)->Query{
+ let raw=array<vec4<u32>,17>(
+ bitcast<vec4<u32>>(q0.normalMatrix),bitcast<vec4<u32>>(q0.face0),bitcast<vec4<u32>>(q0.face1),bitcast<vec4<u32>>(q0.face2),
+ bitcast<vec4<u32>>(q0.shadow0),bitcast<vec4<u32>>(q0.shadow1),bitcast<vec4<u32>>(q0.shadow2),
+ bitcast<vec4<u32>>(q0.weights),bitcast<vec4<u32>>(q0.distances),bitcast<vec4<u32>>(q0.lens),bitcast<vec4<u32>>(q0.blurShadow),
+ bitcast<vec4<u32>>(q0.opacity),bitcast<vec4<u32>>(q0.outer),bitcast<vec4<u32>>(q0.holding),bitcast<vec4<u32>>(q0.output),
+ bitcast<vec4<u32>>(q0.flags),bitcast<vec4<u32>>(q0.bleed0));
+ let m=bitcast<vec4<u32>>(q0.bleed1);let base=m.x;let id=m.y;
+ let edr=unpack2x16float(m.z).x;let source=f32(m.w);
+ var q=q0;
+ q.normalMatrix=bf4(raw,base,0u);
+ if(id>=0x48u){
+  q.face0=vec4<f32>(bf(raw,base,16u),bf(raw,base,20u),bf(raw,base,24u),0.0);
+  q.face1=vec4<f32>(bf(raw,base,28u),bf(raw,base,32u),bf(raw,base,36u),0.0);
+  q.face2=vec4<f32>(bf(raw,base,64u),bf(raw,base,68u),bf(raw,base,40u),bf(raw,base,44u));
+  q.shadow0=bf4(raw,base,48u);q.shadow1=vec4<f32>(edr,0.0,0.0,0.0);
+  q.flags=vec4<f32>(0.0,source,0.0,1.0);
+  return q;
+ }
+ q.face0=bh4(raw,base,80u);q.face1=bh4(raw,base,88u);q.face2=bh4(raw,base,96u);
+ q.shadow0=bh4(raw,base,128u);q.shadow1=bh4(raw,base,136u);q.shadow2=bh4(raw,base,144u);
+ q.weights=bh4(raw,base,160u);q.distances=bh4(raw,base,168u);
+ let inner=bf(raw,base,16u);let outer=bf(raw,base,24u);let shadow=bf(raw,base,56u);
+ q.lens=vec4<f32>(inner,boundHeight(inner,bf(raw,base,20u)),outer,boundHeight(outer,bf(raw,base,28u)));
+ q.blurShadow=vec4<f32>(bf(raw,base,40u),shadow,boundHeight(shadow,bf(raw,base,60u)),bh(raw,base,188u));
+ let so=bh(raw,base,190u);let inv=bf(raw,base,76u);
+ q.opacity=vec4<f32>(select(inv,0.0,so==0.0&&bitcast<u32>(inv)==0x7f800000u),bf(raw,base,72u),bh(raw,base,182u),so);
+ q.outer=vec4<f32>(bf(raw,base,152u),bf(raw,base,156u),bh(raw,base,192u),bf(raw,base,32u));
+ q.holding=vec4<f32>(bf(raw,base,36u),bh(raw,base,208u),bh(raw,base,194u),bh(raw,base,196u));
+ q.output=vec4<f32>(bh(raw,base,198u),bh(raw,base,204u),bh(raw,base,200u),edr);
+ let enabled=id==0x44u||id==0x45u;
+ q.flags=vec4<f32>(bh(raw,base,202u),source,select(0.0,1.0,enabled),0.0);
+ q.bleed0=bh4(raw,base,104u);q.bleed1=bh4(raw,base,112u);q.bleed2=bh4(raw,base,120u);
+ let amount=bf(raw,base,48u);let binv=bf(raw,base,52u);let opacity=bh(raw,base,180u);
+ var height=1.0/binv;
+ if(opacity==0.0&&(!(binv>0.0)||(amount==0.0&&bitcast<u32>(binv)==0x7f800000u))){height=1.0;}
+ q.bleedParameters=vec4<f32>(amount,height,bf(raw,base,44u),opacity);
+ q.bleedEdge=vec4<f32>(bh(raw,base,176u),bh(raw,base,178u),bh(raw,base,184u),bh(raw,base,186u));
+ return q;
+}
+@compute @workgroup_size(64)
+fn bindingMain(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x<arrayLength(&queries)){
+  let q=decodeBound(queries[gid.x]);
+  if(q.flags.w==1.0){results[gid.x]=foreground(q);}else{results[gid.x]=evaluate(q);}
+ }
+}

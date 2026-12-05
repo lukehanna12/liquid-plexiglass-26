@@ -1778,8 +1778,8 @@ pub mod optics {
         pub use crate::native_filter::Matrix;
         pub use crate::native_filter::{
             binding_displacement_v1, binding_fields_v1, binding_program_v1, envelope_half_v1,
-            resolve_background_binding_v1, BackgroundScalarsV1, BindingFieldV1, BindingLayoutV1,
-            BindingProgramV1, BindingWordsV1,
+            resolve_appkit_binding_v2, resolve_background_binding_v1, AppKitBindingContextV2,
+            BackgroundScalarsV1, BindingFieldV1, BindingLayoutV1, BindingProgramV1, BindingWordsV1,
         };
         pub use crate::public::container_batch_filter_scalars;
         pub use crate::public::native_container_filter_scalars;
