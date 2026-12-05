@@ -69,6 +69,7 @@
       "rule": "Static model-layer graph, not actual GPU draw/resource order.",
       "evidence": [
         "docs/COMPOSITOR.md",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
@@ -82,7 +83,7 @@
         "web/native-compositor.wgsl",
         "web/public-scalars.mjs"
       ],
-      "residual": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open."
+      "residual": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "control-button",
@@ -394,6 +395,7 @@
         "docs/NATIVE_ENVIRONMENT.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-environment-contract.json",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
@@ -416,7 +418,7 @@
         "web/public-scalars.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
+      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "env-public",
@@ -427,6 +429,7 @@
         "docs/NATIVE_ENVIRONMENT.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-environment-contract.json",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
@@ -446,7 +449,7 @@
         "web/api-core.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
+      "residual": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "event-activation",
@@ -454,13 +457,14 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Actual native activation state and clock unestablished; blocked analysis not retried.",
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "registeredSourcePaths": [
         "rust/native_interaction.rs",
         "web/native-interaction.mjs"
       ],
-      "residual": "Observed click/activation counts and finite release semantics; complete platform dispatch."
+      "residual": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "event-dispatch",
@@ -569,13 +573,14 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-numeric-contract/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved."
+      "residual": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "feedback-footprint",
@@ -917,6 +922,7 @@
       "rule": "Resolved f32 YCC affine constructor uses retained sparse FMA order; direct f64-to-half nearest-even for value codec, or explicit f32 narrowing before half where native ABI requires. Do not apply new FMA to separate operations; automatic scalar selection stays bounded.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "native/numeric/verify.py"
       ],
@@ -929,7 +935,7 @@
         "web/gpu-evaluator.mjs",
         "web/native-affine.mjs"
       ],
-      "residual": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
+      "residual": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-face-selector",
@@ -937,13 +943,14 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite lattice and off-grid selection; general native threshold and color/geometry domain unestablished.",
       "evidence": [
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "registeredSourcePaths": [
         "rust/public.rs",
         "web/api-core.mjs"
       ],
-      "residual": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior."
+      "residual": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-filter-scalar",
@@ -951,7 +958,8 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite resolved scalar rows; actual private input selection and order unestablished.",
       "evidence": [
-        "docs/RESOLVED_FILTER.md"
+        "docs/RESOLVED_FILTER.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "registeredSourcePaths": [
         "rust/native_filter.rs",
@@ -959,7 +967,7 @@
         "web/api-core.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing."
+      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-public",
@@ -1351,6 +1359,7 @@
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/native-input-provider-scope.json",
         "evidence/oracle/model/OPEN_PROOFS.json"
       ],
       "registeredSourcePaths": [
@@ -1360,7 +1369,7 @@
         "web/air-optics.wgsl",
         "web/air-uniforms.mjs"
       ],
-      "residual": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved."
+      "residual": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "optics-vibrancy",
@@ -1854,6 +1863,7 @@
       "rule": "Actual crop, origin, format, density, resource identity and coordinate producer unestablished.",
       "evidence": [
         "docs/BLUR_HELPER.md",
+        "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-scale.py",
@@ -1865,7 +1875,7 @@
         "rust/lib.rs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage."
+      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "source-continuous",
@@ -2895,7 +2905,8 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite measured profiles and inactive scale; actual activation-dependent optical producer unestablished.",
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "registeredSourcePaths": [
         "rust/shell_native_material.rs",
@@ -2903,7 +2914,7 @@
         "web/shell-native-material.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection."
+      "residual": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "window-state",
@@ -2911,7 +2922,8 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite state/activation observations; current blocked active analysis not retried.",
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "registeredSourcePaths": [
         "rust/public_sdk.rs",
@@ -2919,7 +2931,7 @@
         "web/public-sdk.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Captured active/inactive endpoints and host commit model; real activation timing."
+      "residual": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     }
   ],
   "ownedCPUReceipt": "evidence/qualification/native-numeric-contract/receipt.json",

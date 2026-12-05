@@ -4,6 +4,7 @@
   "baselineSHA256": "ed128827b40bbb0c833b05dbb9147bb3635e555be143d6d49464de5f7decddc9",
   "baselineCount": 116,
   "currentCount": 153,
+  "inputProviderScope": "evidence/native-input-provider-scope.json",
   "dependencyOrder": "prerequisites before consumers; scheduled passes may revisit downstream resolved inputs",
   "operations": [
     {
@@ -122,7 +123,7 @@
         "env-color-p3-matrix-resolved",
         "env-color-modifiers-resolved"
       ],
-      "remainingOrProofScope": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "remainingOrProofScope": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-color-resolution/receipt.json",
@@ -133,13 +134,15 @@
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "native/environment/recapture.py",
-        "native/environment/settled_sources.py"
+        "native/environment/settled_sources.py",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
-      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: 192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
+      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: 192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "env-platform",
@@ -154,7 +157,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "remainingOrProofScope": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-color-resolution/receipt.json",
@@ -171,13 +174,15 @@
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "native/environment/recapture.py",
-        "native/environment/settled_sources.py"
+        "native/environment/settled_sources.py",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
-      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
+      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "geometry-public",
@@ -319,18 +324,20 @@
         "env-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage.",
+      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
         "docs/BLUR_HELPER.md",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "native/verify-native-mounted-scale.py",
         "evidence/qualification/native-mounted-shape/receipt.json",
-        "native/verify-native-mounted-shape.py"
+        "native/verify-native-mounted-shape.py",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "sdf.bounds-source",
@@ -725,14 +732,16 @@
         "feedback-notification",
         "feedback-branch"
       ],
-      "remainingOrProofScope": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior.",
+      "remainingOrProofScope": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-face-matrix",
@@ -745,16 +754,18 @@
         "material-face-selector",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls.",
+      "remainingOrProofScope": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "source-scale",
@@ -791,14 +802,16 @@
         "source-scale",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved v5 scalar relations and retained rows; automatic private input selection missing.",
+      "remainingOrProofScope": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/RESOLVED_FILTER.md"
+        "docs/RESOLVED_FILTER.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Resolved v5 scalar relations and retained rows; automatic private input selection missing."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-bind-layout",
@@ -856,18 +869,20 @@
         "material-bind-layout",
         "optics-program-select"
       ],
-      "remainingOrProofScope": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open.",
+      "remainingOrProofScope": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
         "docs/COMPOSITOR.md",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "numeric-transport",
@@ -2263,14 +2278,16 @@
         "time-finish",
         "time-retarget"
       ],
-      "remainingOrProofScope": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved.",
+      "remainingOrProofScope": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "event-optics",
@@ -2434,14 +2451,16 @@
         "material-bind-layout",
         "source-mip-generation"
       ],
-      "remainingOrProofScope": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved.",
+      "remainingOrProofScope": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
-      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Shifted shadow, polynomial and matrix; native raster and pass order unresolved."
+      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "optics-vibrancy",
@@ -2522,14 +2541,16 @@
         "event-press",
         "event-dispatch"
       ],
-      "remainingOrProofScope": "Observed click/activation counts and finite release semantics; complete platform dispatch.",
+      "remainingOrProofScope": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
-      "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Observed click/activation counts and finite release semantics; complete platform dispatch."
+      "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "control-button",
@@ -3429,14 +3450,16 @@
         "time-transaction",
         "time-retarget"
       ],
-      "remainingOrProofScope": "Captured active/inactive endpoints and host commit model; real activation timing.",
+      "remainingOrProofScope": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
-      "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Captured active/inactive endpoints and host commit model; real activation timing."
+      "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "window-material",
@@ -3449,14 +3472,16 @@
         "window-state",
         "material-bind-layout"
       ],
-      "remainingOrProofScope": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection.",
+      "remainingOrProofScope": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
+      "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
-      "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection."
+      "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     }
   ],
   "oracleObligations": [

@@ -25,9 +25,10 @@
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "native/environment/recapture.py",
-        "native/environment/settled_sources.py"
+        "native/environment/settled_sources.py",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "limitation": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "qualification": "Two initial independent process-identical captures for each mounted batch; 112 paired single-variable SwiftUI controls and 64 factorial held-out contexts, plus AppKit full descriptor factorial. See environment resolution table. Later raw counterexamples are preserved and the exact admitted-field repeat gate rejects all other differences."
     },
     {
@@ -53,9 +54,10 @@
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "native/environment/recapture.py",
-        "native/environment/settled_sources.py"
+        "native/environment/settled_sources.py",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "qualification": "Prior 260 mounted contexts plus 192 SwiftUI and 64 AppKit new initially process-identical contexts, 2304 exact new filter fields and explicit bounds. Actual public environment scale separate from backing scale and viewport zoom. Later raw counterexamples are preserved and the exact admitted-field repeat gate rejects all other differences."
     },
     {
@@ -71,9 +73,10 @@
         "evidence/qualification/native-mounted-scale/receipt.json",
         "native/verify-native-mounted-scale.py",
         "evidence/qualification/native-mounted-shape/receipt.json",
-        "native/verify-native-mounted-shape.py"
+        "native/verify-native-mounted-shape.py",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage."
+      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "source-scale",
@@ -359,9 +362,10 @@
         "numeric-cpu"
       ],
       "evidence": [
-        "docs/RESOLVED_FILTER.md"
+        "docs/RESOLVED_FILTER.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Resolved v5 scalar relations and retained rows; automatic private input selection missing."
+      "limitation": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-blur-radius",
@@ -413,9 +417,10 @@
         "feedback-branch"
       ],
       "evidence": [
-        "docs/AUTOMATIC_MATERIAL.md"
+        "docs/AUTOMATIC_MATERIAL.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior."
+      "limitation": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-face-matrix",
@@ -428,9 +433,10 @@
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
+      "limitation": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "material-clear-face",
@@ -567,9 +573,10 @@
         "time-retarget"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved."
+      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "time-clock",
@@ -873,9 +880,10 @@
         "event-dispatch"
       ],
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Observed click/activation counts and finite release semantics; complete platform dispatch."
+      "limitation": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "event-optics",
@@ -1129,9 +1137,10 @@
         "time-retarget"
       ],
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Captured active/inactive endpoints and host commit model; real activation timing."
+      "limitation": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "window-material",
@@ -1142,9 +1151,10 @@
         "material-bind-layout"
       ],
       "evidence": [
-        "docs/INACTIVE_WINDOW.md"
+        "docs/INACTIVE_WINDOW.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection."
+      "limitation": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "optics-program-select",
@@ -1215,9 +1225,10 @@
         "source-mip-generation"
       ],
       "evidence": [
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved."
+      "limitation": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
     },
     {
       "id": "optics-bleed",
@@ -1335,9 +1346,10 @@
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
-        "tests/native_mounted_shape.rs"
+        "tests/native_mounted_shape.rs",
+        "evidence/native-input-provider-scope.json"
       ],
-      "limitation": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open.",
+      "limitation": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
       "qualification": "663 native full graph observations with identical 13-node path/class/filter topology, source-name and output/highlight effect checks, independent retained receipt verification. 20 content-image metadata and 30 nil-content checks."
     },
     {
@@ -12715,5 +12727,6 @@
     }
   ],
   "precisionContract": "evidence/native-numeric-contract.json",
-  "environmentContract": "evidence/native-environment-contract.json"
+  "environmentContract": "evidence/native-environment-contract.json",
+  "inputProviderScope": "evidence/native-input-provider-scope.json"
 }

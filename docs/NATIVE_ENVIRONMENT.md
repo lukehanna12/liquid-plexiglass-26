@@ -185,6 +185,29 @@ qualified geometry value and must be rejected. A different actual
 environment is a different evidence domain, not an excuse to overwrite
 the original receipts.
 
+## External OS-window shadow input boundary
+
+The project owner reported on 2026-12-04 that an adjacent, partially
+overlapping OS window cast a shadow onto the inactive diagnostic window.
+This is an owner-observed explanation, not an independently isolated
+causal proof of all four changing automatic material operands.
+The authoritative machine-readable scope is
+`evidence/native-input-provider-scope.json`.
+
+A standard website does not have access to unrelated OS windows' live
+geometry, z-order, occlusion or cast-shadow fields. Acquisition of that
+external input provider is outside the LP26 equivalence requirement.
+This does not exclude page-owned/simulated windows and their shadows,
+host-supplied backdrop content (including existing shadows), native
+optical shadow response, active/inactive material transitions, or
+automatic material producers for supported inputs. Do not invent a
+provider, infer unobserved geometry, or treat a contaminated capture as
+a controlled optical comparison. Keep the raw evidence and all four
+automatic operand residuals; the admitted repeatability gate and strict
+full-graph diagnostic are unchanged. No baseline or Oracle closure is
+credited for the exclusion. Future passes use this boundary when
+designing matched-input evidence, not as a waiver of unrelated errors.
+
 ## Handoff
 
 Pass 04 uses geometry-public, geometry-vector, geometry-sdf-field,

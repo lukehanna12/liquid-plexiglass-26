@@ -2,6 +2,29 @@
 
 The objective is complete native render-state equivalence across logical space, continuous time and interaction, for the pinned macOS 26.5.1 / 25F80 / Apple M2 / G14G target. Deliberately authored extensions, including Mosaic, are excluded. This is the research objective; the existing six release gates remain necessary and distinct. A passing release or a portable approximation is never proof of complete native equivalence.
 
+## External OS-window shadow input boundary
+
+The project owner reported on 2026-12-04 that an adjacent, partially
+overlapping OS window cast a shadow onto the inactive diagnostic window.
+This is an owner-observed explanation, not an independently isolated
+causal proof of all four changing automatic material operands.
+The authoritative machine-readable scope is
+`evidence/native-input-provider-scope.json`.
+
+A standard website does not have access to unrelated OS windows' live
+geometry, z-order, occlusion or cast-shadow fields. Acquisition of that
+external input provider is outside the LP26 equivalence requirement.
+This does not exclude page-owned/simulated windows and their shadows,
+host-supplied backdrop content (including existing shadows), native
+optical shadow response, active/inactive material transitions, or
+automatic material producers for supported inputs. Do not invent a
+provider, infer unobserved geometry, or treat a contaminated capture as
+a controlled optical comparison. Keep the raw evidence and all four
+automatic operand residuals; the admitted repeatability gate and strict
+full-graph diagnostic are unchanged. No baseline or Oracle closure is
+credited for the exclusion. Future passes use this boundary when
+designing matched-input evidence, not as a waiver of unrelated errors.
+
 ## Inventory and measurement
 
 The existing 19 QuartzCore SDF producer operations remain in native-operation-inventory.json. Its libraryLedger pointer extends that inventory to evidence/native-render-state-ledger.json. Baseline f214de60 records 116 operation nodes and 265 dependency edges, cross-references all 192 registered runtime/source entries (explicit exclusions for maintenance, diagnostics and authored extensions), all 404 recorded assumption annotations and all 86 retained Oracle capabilities and three open obligations. It is an initial comprehensive **family/sub-operation** baseline, not a claim that every unknown internal instruction has been discovered. Module/annotation links are conservative associations, not a claim of one-to-one semantic proof. Future discoveries must be added without removing or silently splitting baseline IDs. No global fidelity percentage is inferred from counts.

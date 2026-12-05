@@ -14,6 +14,9 @@ def read(path):
 def build():
     ledger = read("evidence/native-render-state-ledger.json")
     ownership = read("evidence/native-pass-ownership.json")
+    scope = read(ledger["inputProviderScope"])
+    if ownership["inputProviderScope"] != ledger["inputProviderScope"]:
+        raise ValueError("Input-provider scope mismatch")
     capabilities = read("evidence/qualification/owned-observation/capabilities.json")
     frontier = read("evidence/qualification/owned-observation/oracle-frontier.json")
     ops = {r["id"]: r for r in ledger["operations"]}
@@ -81,6 +84,7 @@ def build():
             "prerequisites": op["dependencies"], "remainingOrProofScope": op["limitation"],
             "evidence": op["evidence"], "measurementDomain": domain,
             "precisionContract": ledger["precisionContract"],
+            **({"inputProviderScope": ledger["inputProviderScope"]} if key in scope["affectedOperations"] else {}),
             **({"environmentContract": ledger["environmentContract"]} if key.startswith("env-") or key in ("time-color-hdr-chain","time-material-hdr-encode-resolved") else {}),
             "testDomainRef": f"evidence/native-pass-ownership.json#/testDomains/{passes[0]-1}",
             "falsifier": falsifiers[family] + " Evaluate specifically against: " + op["limitation"],
@@ -97,6 +101,7 @@ def build():
                             "evidence":"evidence/qualification/owned-observation/oracle-frontier.json"})
     return {"schema":1, "target":ledger["target"], "baselineSHA256":ledger["baselineSHA256"],
             "baselineCount":len(ledger["baseline"]), "currentCount":len(rows),
+            "inputProviderScope":ledger["inputProviderScope"],
             "dependencyOrder":"prerequisites before consumers; scheduled passes may revisit downstream resolved inputs",
             "operations":rows, "oracleObligations":obligations, "measurementCapabilities":capabilities["domains"],
             "upstreamOracleCommit":frontier["commit"], "pinnedOracleCommit":frontier["pinnedCommit"]}

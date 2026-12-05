@@ -20,6 +20,10 @@ Native 26.5 SDK controls: Circle in 120x40 is centered with 40x40 bounds; in 40x
 
 Container composition evaluates logical fields at actual final subsamples, composites in group order, then integrates the final pixels. The portable grouping and ordering policy is explicit and not a recovered native compositor.
 
+## External window input boundary
+
+Unrelated OS-window geometry, stacking, occlusion and cast-shadow acquisition are not required input providers. Host-supplied shadowed backdrop content, page-owned and simulated window shadows, optical response and active/inactive material behavior remain in scope. See [Native environment](NATIVE_ENVIRONMENT.md) and the explicit input-provider scope record. No additional public API or browser permission is introduced.
+
 ## Explicit host-resolved native face bindings
 
 The portable static untinted Regular surface supports an optional

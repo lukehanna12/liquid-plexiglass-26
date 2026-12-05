@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "decisionDate": "2026-12-04",
+  "decisionAuthority": "project owner, explicit scope instruction",
+  "parentCommit": "2b4532ef365a763ab7e50dfe57b4d88722719cd9",
+  "target": "25F80 / Apple M2 / G14G",
+  "excludedProvider": {
+    "id": "external-os-window-shadow",
+    "status": "excluded-input-provider",
+    "scope": "Acquisition of live geometry, stacking order, occlusion and cast-shadow fields of unrelated OS windows; not exposed to a standard website. No required private OS or browser workaround."
+  },
+  "observation": {
+    "attribution": "project-owner-observed",
+    "causalVerification": "not independently isolated",
+    "description": "The inactive diagnostic window was partially overlapped by an adjacent window whose cast shadow fell onto the diagnostic window. This is a plausible external input for the observed darkening; no claim that all four automatic graph operand differences are caused by it.",
+    "residuals": [
+      "inputFaceColorMatrixBlack",
+      "inputFaceColorMatrixWhite",
+      "inputFaceColorMatrixFillColor/components/3",
+      "inputShadowColorMatrixFillColor/components/3"
+    ]
+  },
+  "requiredInScope": [
+    "host-supplied backdrop content including preexisting shadows",
+    "page-owned or simulated window geometry, stacking, occlusion and cast shadows",
+    "native-derived glass shadow/refraction/bleed/face response to explicit inputs",
+    "native active/inactive material, activation state and transitions",
+    "automatic material producers on supported or explicitly resolved inputs",
+    "existing strict full-graph diagnostic and admitted exact-field gate"
+  ],
+  "qualificationPolicy": {
+    "baselineDenominatorChanged": false,
+    "operationStatusesChanged": false,
+    "oracleObligationsChanged": false,
+    "rawEvidenceChanged": false,
+    "strictGraphGateRelaxed": false,
+    "newNumericalTolerance": false,
+    "rule": "Record external-window contamination or unknown external state as a distinct input condition; do not infer optical equivalence, normalize raw words, or use this exclusion to waive any unrelated mismatch. Compare matched supported inputs and qualify in-scope automatic producers independently. No new acquisition dependency is required for unrelated OS windows. No blocked experiment may be retried or bypassed."
+  },
+  "affectedOperations": [
+    "env-public",
+    "env-platform",
+    "source-capture",
+    "feedback-dynamic-face",
+    "material-filter-scalar",
+    "material-face-selector",
+    "material-face-matrix",
+    "optics-shadow",
+    "comp-topology",
+    "window-state",
+    "window-material",
+    "event-activation"
+  ],
+  "retainedEvidenceSHA256": {
+    "evidence/qualification/native-environment/appkit.gz": "5bba6278d30fb888083fd28faffd0c284a32b477885a8eb3b43a56d1e87a9246",
+    "evidence/qualification/native-environment/colors.gz": "36454c46d88ae2ca967b464bddb206a63718f587ec9bf2c7f62b56fc36aaf34b",
+    "evidence/qualification/native-environment/mounted.gz": "1d51efa8e3f57d4518fd2e0f2e37341b774ac2fd448b876bb043e628feaae160",
+    "evidence/qualification/native-environment/recapture/appkit-settled-1.gz": "be9661cd16de7449a21773079cf4a6566f913c5cacba62eb1922a8e49df139a3",
+    "evidence/qualification/native-environment/recapture/appkit-settled-2.gz": "51fd969fb8d22a8b9ec835e6e1cf21b3000f613c1150f431d0159d4a616a36a4",
+    "evidence/qualification/native-environment/recapture/appkit-unsettled-1.gz": "5d2619899b1336dfb325286b9c8f54408f80a14559323f5ffd0bca3562ced56c",
+    "evidence/qualification/native-environment/recapture/appkit-unsettled-2.gz": "c7c065de3aa9353ebe3a78f36480a5896b79c6476eb6a9e58e1ee3b3af88e825",
+    "evidence/qualification/native-environment/recapture/mounted-settled-1.gz": "6e480143e0a2db7cd0fe2f6366ca9b65b328ce7d2d150d5628a5fe8693158e76",
+    "evidence/qualification/native-environment/recapture/mounted-settled-2.gz": "3050e6e723340f211960d5e4eed19988e40d11a9935c5125ae3452d2b4377145",
+    "evidence/qualification/native-environment/recapture/mounted-unsettled-1.gz": "ee4c939b11325a0b731d15fd6a7079c301dc3049183b8d800b5824fcfee71ab8",
+    "evidence/qualification/native-environment/recapture/mounted-unsettled-2.gz": "948e92b3982f64d3690e9205c75f338a23f2eeffa8ed26846be6a9eed27ad560",
+    "evidence/qualification/native-environment/recapture/receipt.json": "bc5a6aa5ea66c3a2d67f8a6d0e26f82f64d4c8e39cafe57d87771b88a7976aca",
+    "evidence/qualification/native-environment/receipt.json": "4ee0ffb3025e6e6d5e6555732d2b33c8475eec89bfdb7feab0850ce010ba4200",
+    "evidence/qualification/native-environment/retained.gz": "38f2c4454362779991bc4a4e16d4425ab5ac266454c4a8eaec77df9023cdaffa"
+  }
+}
