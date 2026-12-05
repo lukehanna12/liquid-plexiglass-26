@@ -129,3 +129,19 @@ No original operation or Oracle obligation is fully closed; the parent
 numeric-transport remains portable. Corrected FMA and signed-zero handling,
 exact integer binary16 value conversion and fixed-width operand validation
 do not change the continuous geometry, GPU shader or authored extensions.
+
+## Sequential program pass 03 | public environment and signed color producers
+
+See [NATIVE_ENVIRONMENT.md](NATIVE_ENVIRONMENT.md) and
+`evidence/native-environment-contract.json`. 192 new confirmed inactive
+SwiftUI mounted and 64 AppKit descriptor contexts retain actual public
+state, resolved semantic colors, full model graphs and exact selected
+filter/geometry joins. The high-contrast requests did not establish
+increased contrast; no blocked active analysis was retried. Corrected
+signed reciprocal/affine transfer and sparse P3 signed-zero transport
+qualify 11,928 new direct public color contexts and 59,640 exact target
+HDR payload fields. Independent directed integer power bounds and
+conditional cancellation-safe intervals qualify the portable corpus
+without claiming universal host transcendental equivalence. All five
+primary nodes remain bounded-native, no baseline uncertainty or Oracle
+obligation is closed, and authored extensions are unchanged.

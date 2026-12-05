@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / arm64",
+  "scope": "owned inactive model-layer and public value controls; not private selection, GPU execution or display lineage",
+  "sources": {
+    "native/environment/AppKitEnvironment.swift": "65ecd8cb37ef8f690a96d3361fececde338b1bbf58346f10bdff724d224e5ac2",
+    "native/environment/ColorBoundary.swift": "bc2c469deafa380e3e59259249d9061133753597c2a0a24df474db3632ad5747",
+    "native/environment/MountedEnvironment.swift": "e28ef2d37bcb407748447509f4c3e5c3e472f23a3bce901c66edb6ad53a8c2aa",
+    "native/environment/OwnedPow.c": "1c63b84b72fce9c9b43d5fcd4b78bed1b9d67637749b71e16695c8ff1130d29e",
+    "native/environment/color_cases.py": "d142ba43ce27a1b98aa8ac4663790c09af3003c8c6d6fa2da53e64581e842171",
+    "native/environment/mounted_cases.py": "a4cf40467418639bde39dc4e14fd24e14cbee591a09e582c1cc60609b254b575",
+    "native/environment/power_interval.py": "f9bb8d0cd70c029c58861ba2ea792420c9b0e7484349c22aad24bd644b369514",
+    "native/environment/retained_cases.py": "366b934771434018ff3ebae1a0d634c9b8f80c2ad3819d13325141d559c7a386",
+    "native/numeric/exact.py": "5ef52467aa2935c8d9c85303ba5d159ddd53912725d8ea1255d95c3b23126d2d"
+  },
+  "batches": {
+    "colors": {
+      "path": "colors.gz",
+      "rawSHA256": "0c13cf186ad622ff181b78d4fcf3c6fbde75a1e1db72812a6dc4a68f1abd1ac4",
+      "lines": 11928,
+      "replicates": 2
+    },
+    "retained": {
+      "path": "retained.gz",
+      "rawSHA256": "523a13350543191b2d0cb142c202b17a0369488434818fce475c9ff0dc20848c",
+      "lines": 23751,
+      "replicates": 2
+    },
+    "mounted": {
+      "path": "mounted.gz",
+      "rawSHA256": "55a81ed0e823c00b56ebbcf63a6b8a1b04a10ca715a180be9c00021c3738f221",
+      "lines": 192,
+      "replicates": 2
+    },
+    "appkit": {
+      "path": "appkit.gz",
+      "rawSHA256": "8e94e29843aa43b1887ca04773a577a9376ee07561d372bdb2b6639798cfdcc5",
+      "lines": 64,
+      "replicates": 2
+    }
+  },
+  "counts": {
+    "powerResults": 93347,
+    "mathematicalNearestEven": 92806,
+    "colorContexts": 11928,
+    "phase:discovery": 3976,
+    "nativeHDRFields": 59640,
+    "modifierFields": 59640,
+    "matrixFields": 10008,
+    "phase:heldout": 3976,
+    "phase:confirmation": 3976,
+    "uniquePowerArguments": 47450,
+    "mountedContexts": 192,
+    "mountedFilterFields": 1728,
+    "singleVariablePairs:rtl": 16,
+    "singleVariablePairs:enabled": 16,
+    "singleVariablePairs:scale": 16,
+    "singleVariablePairs:bold": 16,
+    "singleVariablePairs:interactive": 16,
+    "singleVariablePairs:scene": 16,
+    "singleVariablePairs:accessibility": 16,
+    "appkitContexts": 64,
+    "appkitFilterFields": 576
+  },
+  "compiler": "Apple Swift version 6.3.2 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)",
+  "inputs": {
+    "colors": "cba2efaf379fdbb46ce28589781f3aad351443ce52fbbc63c08bac9e66b8ca7e",
+    "mounted": "e0c6718e3ab735b36390c3f7ab9d6c35b3f1db838bdb96bf614da323dc3b27cc",
+    "retained": "113bb1ee3a861e86c9e1e7746a52f894674c9316b2df24b1b7440233cb569dba"
+  },
+  "retainedColorReceiptSHA256": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab"
+}

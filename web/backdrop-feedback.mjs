@@ -187,14 +187,19 @@ const materialP3=Object.freeze([0x3f9cc986,0xbe6617c2,0,0xbd2c0831,0x3f855cfb,0,
 export function resolvedMaterialLinearP3(rgb){
  if(!finiteVector(rgb,3)||!rgb.every(x=>Math.fround(x)===x))throw RangeError("Invalid linear P3 input");
  const f=Math.fround,m=materialP3;
- const out=[0,3,6].map(i=>f(f(f(m[i]*rgb[0])+f(m[i+1]*rgb[1]))+f(m[i+2]*rgb[2])));
+ const out=[0,3,6].map(i=>{const rg=f(f(m[i]*rgb[0])+f(m[i+1]*rgb[1]));return i===6?f(rg+f(m[i+2]*rgb[2])):rg;});
  if(!out.every(Number.isFinite))throw RangeError("P3 conversion overflow");
  return Object.freeze(out);
 }
+const materialTransferConstants=Object.freeze([0x3d25aee6,0x3d9e8391,0x3f72a76f,0x3d55891a,0x4019999a].map(hdrWord));
 export function resolvedMaterialColor(space,rgba,opacityFactors=[],headroom=null){
  const f=Math.fround;
  if(!["srgb","linear","p3"].includes(space)||!finiteVector(rgba,4)||!rgba.every(x=>f(x)===x)||!Array.isArray(opacityFactors)||opacityFactors.length>4096||!Array.from(opacityFactors).every(x=>Number.isFinite(x)&&f(x)===x)||!(headroom===null||Number.isFinite(headroom)&&f(headroom)===headroom))throw RangeError("Invalid resolved material color");
- const transfer=x=>{const a=Math.abs(x),v=a<=f(.04045)?f(a/f(12.92)):f(Math.pow(f(f(a+f(.055))/f(1.055)),f(2.4)));return x<0||Object.is(x,-0)?-v:v;};
+ // Target public Color resolution uses separate Float32 affine steps,
+ // not division by 1.055 after adding 0.055. The target powf and portable
+ // host power functions have separately documented word-level domains.
+ const [threshold,low,slope,bias,power]=materialTransferConstants;
+ const transfer=x=>{const a=Math.abs(x),v=a<=threshold?f(a*low):f(Math.pow(f(f(a*slope)+bias),power));return x<0||Object.is(x,-0)?-v:v;};
  let rgb=rgba.slice(0,3);if(space!=="linear")rgb=rgb.map(transfer);if(space==="p3")rgb=resolvedMaterialLinearP3(rgb);
  let a=rgba[3];for(const v of opacityFactors){a=f(a*v);if(!Number.isFinite(a))throw RangeError("Opacity overflow");}
  const linearRGBA=[...rgb,a];if(!linearRGBA.every(Number.isFinite))throw RangeError("Color resolution overflow");

@@ -476,7 +476,12 @@ pub fn resolved_material_linear_p3(rgb: [f32; 3]) -> Result<[f32; 3]> {
     .map(f32::from_bits);
     let out = std::array::from_fn(|i| {
         let j = i * 3;
-        ((m[j] * rgb[0]) + (m[j + 1] * rgb[1])) + (m[j + 2] * rgb[2])
+        let rg = (m[j] * rgb[0]) + (m[j + 1] * rgb[1]);
+        if i == 2 {
+            rg + (m[j + 2] * rgb[2])
+        } else {
+            rg
+        }
     });
     if !out.into_iter().all(f32::is_finite) {
         return Err(Error("P3 conversion overflow"));
@@ -505,10 +510,14 @@ pub fn resolved_material_color(
     }
     let transfer = |x: f32| {
         let a = x.abs();
-        let v = if a <= 0.04045 {
-            a / 12.92
+        // The observed target uses a rounded reciprocal and separate
+        // Float32 affine steps. powf is target-library-dependent; see the
+        // environment qualification for the independent arithmetic envelope.
+        let v = if a <= f32::from_bits(0x3d25aee6) {
+            a * f32::from_bits(0x3d9e8391)
         } else {
-            ((a + 0.055) / 1.055).powf(2.4)
+            (a * f32::from_bits(0x3f72a76f) + f32::from_bits(0x3d55891a))
+                .powf(f32::from_bits(0x4019999a))
         };
         v.copysign(x)
     };

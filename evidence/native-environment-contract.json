@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / arm64",
+  "scope": "Supported public environment inputs and host-state boundaries; finite evidence, not automatic selection or unrestricted equivalence.",
+  "receipt": "evidence/qualification/native-environment/receipt.json",
+  "verifier": "native/environment/verify.py",
+  "rows": [
+    {
+      "input": "scheme",
+      "publicAPI": "SwiftUI colorScheme writable, AppKit window/view appearance",
+      "observedDomain": "light/dark mounted readback; both explicit schemes independent of requested appearance",
+      "causalJoin": "55 filter inputs plus same-context color words; actual AppKit effective appearance",
+      "residual": "automatic system theme changes and general palette selection"
+    },
+    {
+      "input": "contrast",
+      "publicAPI": "SwiftUI colorSchemeContrast public read-only; AppKit bestMatch",
+      "observedDomain": "standard only; high-contrast named requests resolved base Aqua/DarkAqua",
+      "causalJoin": "effective appearance and contrast readback, no high-contrast optical inference",
+      "residual": "actual increased contrast, no private setter or system preference change"
+    },
+    {
+      "input": "enabled",
+      "publicAPI": "SwiftUI isEnabled writable; AppKit content NSButton.isEnabled",
+      "observedDomain": "true/false confirmed in owned inactive contexts",
+      "causalJoin": "16 paired SwiftUI graphs unchanged; AppKit descriptor and graph retained",
+      "residual": "disabled active events and arbitrary controls"
+    },
+    {
+      "input": "interaction",
+      "publicAPI": "Glass.interactive() explicit descriptor",
+      "observedDomain": "static interactive true/false pairs",
+      "causalJoin": "16 matched inactive full graphs; retained Oracle finite static graph",
+      "residual": "actual hover, press, focus or hit-test producer; isHoverEffectEnabled unavailable on macOS"
+    },
+    {
+      "input": "layout-direction",
+      "publicAPI": "SwiftUI layoutDirection writable; AppKit view direction",
+      "observedDomain": "LTR/RTL confirmed",
+      "causalJoin": "16 matched inactive graph pairs for fixed uneven shape; prior mounted affine domain",
+      "residual": "arbitrary layout/RTL transforms and event locations"
+    },
+    {
+      "input": "native-scale",
+      "publicAPI": "SwiftUI displayScale and derived pixelLength; AppKit backingScaleFactor",
+      "observedDomain": "SwiftUI explicit 1/2, pixelLength reciprocal; actual backing scale 2",
+      "causalJoin": "all nine geometry/optical scalars and backdrop extent; 16 scale pairs change refractionDistance1",
+      "residual": "fractional active-window analysis blocked; displayScale is not viewport density"
+    },
+    {
+      "input": "legibility",
+      "publicAPI": "SwiftUI legibilityWeight writable",
+      "observedDomain": "regular/bold confirmed",
+      "causalJoin": "16 paired inactive graphs unchanged",
+      "residual": "automatic dynamic type and typography selection"
+    },
+    {
+      "input": "focus",
+      "publicAPI": "SwiftUI isFocused public read-only",
+      "observedDomain": "false in all confirmed inactive windows",
+      "causalJoin": "no inferred focus-coordinate producer",
+      "residual": "positive focus and event-to-optics"
+    },
+    {
+      "input": "accessibility-enabled",
+      "publicAPI": "SwiftUI accessibilityEnabled writable",
+      "observedDomain": "true/false confirmed",
+      "causalJoin": "16 paired inactive graphs unchanged",
+      "residual": "actual assistive interaction and automatic accessibility selection"
+    },
+    {
+      "input": "accessibility-flags",
+      "publicAPI": "SwiftUI reduceMotion, reduceTransparency, differentiateWithoutColor, invertColors, showBorders public read-only",
+      "observedDomain": "false readbacks only",
+      "causalJoin": "same-context public state and model graph, no intervention",
+      "residual": "true states and system-setting transitions; no underscore setter"
+    },
+    {
+      "input": "scene-phase",
+      "publicAPI": "SwiftUI scenePhase writable",
+      "observedDomain": "inactive/background confirmed",
+      "causalJoin": "16 paired inactive graphs unchanged",
+      "residual": "actual active scene, physical scheduling"
+    },
+    {
+      "input": "window-app-state",
+      "publicAPI": "AppKit isActive, isKeyWindow, isMainWindow, isVisible; SwiftUI appearsActive",
+      "observedDomain": "visible, inactive, non-key, non-main and appearsActive false",
+      "causalJoin": "confirmed actual state per capture; no activation request",
+      "residual": "active-window optical lineage and arbitrary focus/app changes"
+    },
+    {
+      "input": "semantic-color",
+      "publicAPI": "SwiftUI Color.resolveHDR and AppKit NSColor.usingColorSpace",
+      "observedDomain": "primary secondary accent red blue explicit; label secondaryLabel accent systemRed systemBlue tint availability",
+      "causalJoin": "actual raw resolved words in mounted environment, no universal palette",
+      "residual": "configuration-dependent accents, arbitrary semantic colors and private automatic selectors"
+    },
+    {
+      "input": "glass-descriptor",
+      "publicAPI": "SwiftUI Regular/Clear and interactive; AppKit style/cornerRadius/contentView/tintColor",
+      "observedDomain": "AppKit style/radius 8 or 21/content identity/tint absent or systemRed alpha 0.5",
+      "causalJoin": "64 actual descriptors, nine selected filter fields, tint adds one filter; retained full graphs",
+      "residual": "arbitrary hue transform, identity/container grouping and automatic material producer separate later scope"
+    },
+    {
+      "input": "color-numeric",
+      "publicAPI": "explicit finite sRGBLinear/sRGB/displayP3 Float32 RGBA, sequential opacity and final headroom",
+      "observedDomain": "11928 new direct contexts and retained color receipt",
+      "causalJoin": "corrected signed reciprocal/affine + target powf, sparse P3 signed zero, exact modified and HDR payload fields",
+      "residual": "host transcendental rounding bounded by verified corpus, unrestricted native private selection open"
+    }
+  ]
+}

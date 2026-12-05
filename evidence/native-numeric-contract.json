@@ -323,9 +323,13 @@
       "id": "env-color-modifiers-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb-exact",
-      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-color-resolution.test.mjs",
@@ -335,15 +339,19 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit finite opacity factors applied sequentially as Float32 products, RGB preserved; last explicit headroom replaces previous metadata, including negative and zero. Automatic tint headroom selection and arbitrary modifiers excluded."
+      "residual": "Sequential Float32 opacity products; last explicit headroom replaces previous metadata including signed zero. 11928 new contexts exact, but automatic modifier/metadata selection and unrestricted exceptional inputs remain open."
     },
     {
       "id": "env-color-p3-matrix-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb-exact",
-      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-color-resolution.test.mjs",
@@ -353,15 +361,19 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit linear P3 to extended linear sRGB Float32 matrix, with separate rounded multiplies and ordered additions. Exact in admitted native linear-channel pairs; no unrestricted matrix instruction proof or ColorSync/output-space selection."
+      "residual": "Sparse separate Float32 P3 matrix preserves signed zero by omitting the zero blue terms in first two rows. All new native decoded operand joins exact; unrestricted private matrix instruction body and output color-space selection unproved."
     },
     {
       "id": "env-color-rgb-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-color-resolution.test.mjs",
@@ -371,7 +383,7 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit native finite linear/sRGB/P3 input spaces; linear path and opacity exact on admitted controls. Signed nonlinear transfer remains host power-function bounded (sRGB 5e-7, P3 full resolution 2e-6 normalized). No automatic environment palette or arbitrary color source."
+      "residual": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open."
     },
     {
       "id": "env-platform",
@@ -379,10 +391,14 @@
       "contract": "geometry-public",
       "rule": "Public layout/affine and model coordinates remain f64; explicit native layout scale separately rounds edges, ties toward +infinity in observed paths, then divides and narrows content/snapped dimensions to f32 where observed. AABB projection uses separate operations; seven triangle extents differ by one f32 step. No arbitrary layout or private operand reachability.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py",
@@ -397,16 +413,20 @@
         "web/public-scalars.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Explicit mounted inactive native Regular/Clear environment-to-geometry/optical scalar branch: positive layout edges independently round at supplied display scale, difference divided by scale and narrowed to Float32; refraction endpoints -1 and reciprocal scale minus 1. Actual graph observed under public direction, enabled, legibility and scale overrides. Only 31/32 direction and 30/32 each enabled/legibility pairs have identical full graph; no general invariance inferred. Active-window attempt remained inactive. Event source, focus, accessibility, dynamic palette/environment selection, arbitrary native coordinate/geometry and active optical execution remain unresolved. The explicit RTL affine matrix and paired translation producer now matches 172 mounted contexts; raw layout selection outside sampled controls remains unresolved."
+      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated."
     },
     {
       "id": "env-public",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Environment descriptor/semantic selection and host-supplied actual state; exact native numeric producer unestablished.",
+      "rule": "Confirmed mounted public environment/descriptor inputs and same-context semantic words in finite inactive domain; automatic palette, actual high contrast, positive focus/accessibility/active state remain unestablished.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
         "docs/PUBLIC_INTERFACE.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py"
       ],
       "registeredSourcePaths": [
@@ -420,7 +440,7 @@
         "web/api-core.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Public descriptor values and observed equality/layout; unrestricted environment and accessibility state producers remain open. Explicit finite RGB-space resolution, opacity modifiers and headroom transport now separately qualified; automatic semantic colors and accessibility/environment selection remain unresolved."
+      "residual": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved."
     },
     {
       "id": "event-activation",
@@ -2056,9 +2076,13 @@
       "id": "time-color-hdr-chain",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
+        "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-color-resolution.test.mjs",
@@ -2068,7 +2092,7 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence."
+      "residual": "Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection."
     },
     {
       "id": "time-cubic-animation-resolved",
@@ -2313,9 +2337,11 @@
       "id": "time-material-hdr-decode-resolved",
       "ledgerStatus": "native-proof",
       "contract": "rgb-exact",
-      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-hdr-producer.test.mjs",
@@ -2331,9 +2357,13 @@
       "id": "time-material-hdr-encode-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
       "evidence": [
+        "docs/NATIVE_ENVIRONMENT.md",
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-hdr-producer.test.mjs",
@@ -2343,15 +2373,17 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded."
+      "residual": "Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved."
     },
     {
       "id": "time-material-hdr-metadata-resolved",
       "ledgerStatus": "native-proof",
       "contract": "rgb-exact",
-      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
         "tests/native-hdr-producer.test.mjs",

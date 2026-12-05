@@ -81,6 +81,7 @@ def build():
             "prerequisites": op["dependencies"], "remainingOrProofScope": op["limitation"],
             "evidence": op["evidence"], "measurementDomain": domain,
             "precisionContract": ledger["precisionContract"],
+            **({"environmentContract": ledger["environmentContract"]} if key.startswith("env-") or key in ("time-color-hdr-chain","time-material-hdr-encode-resolved") else {}),
             "testDomainRef": f"evidence/native-pass-ownership.json#/testDomains/{passes[0]-1}",
             "falsifier": falsifiers[family] + " Evaluate specifically against: " + op["limitation"],
         })

@@ -8,9 +8,9 @@ F=lambda x:struct.unpack('>f',struct.pack('>f',x))[0]
 W=lambda x:struct.pack('>f',x).hex()
 def transfer(x):
     a=abs(x)
-    return math.copysign(F(a/F(12.92)) if a<=F(.04045) else F(F(F(a+F(.055))/F(1.055))**F(2.4)),x)
+    return math.copysign(F(a*D("3d9e8391")) if a<=D("3d25aee6") else F(F(F(a*D("3f72a76f"))+D("3d55891a"))**D("4019999a")),x)
 def matrix(v,m):
-    return [F(F(F(a[0]*v[0])+F(a[1]*v[1]))+F(a[2]*v[2])) for a in m]
+    return [F(F(F(a[0]*v[0])+F(a[1]*v[1]))+F(a[2]*v[2])) if a[2]!=0 else F(F(a[0]*v[0])+F(a[1]*v[1])) for a in m]
 def csv(x):return ','.join(x)
 def main():
     d=json.loads((P/'receipt.json').read_text())

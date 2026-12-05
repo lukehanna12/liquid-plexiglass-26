@@ -46,6 +46,7 @@ jobs:
       - run: python3 native/observation/closure_matrix.py
       - run: python3 native/numeric/contracts.py
       - run: python3 native/numeric/verify.py
+      - run: python3 native/environment/verify.py
       - run: python3 -m unittest discover -s native/observation -p 'test_*.py'
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
