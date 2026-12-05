@@ -6,21 +6,21 @@ db696c3a43f0d1284103e4059c1cfe01ef7ca484.
 
 ## Evidence and independent replay
 
-Eight owned, mounted SwiftUI captures in a non-key visible window cover dark and
+Ten owned, mounted SwiftUI captures in a non-key visible window cover dark and
 light, discovery, independent held-out size/layout controls, confirmation of the
-inactive blur relation, and extended mutation histories. The raw compressed
+inactive blur relation, extended mutation histories, and independent mixed-style order/replacement controls. The raw compressed
 model and presentation graphs, exact public stimuli, two probe sources and
 independent Python replay are under evidence/qualification/native-container-v1
 and native/container-v1. Each capture has a raw SHA-256; the manifest also binds
 the compressed bytes, receipts and replay fixtures. Weak object tokens are local
 to one process and do not retain native layer objects.
 
-* 636 frames, 792 named filter-to-direct-SDF source joins, 792 model bounds and
-  792 presentation bounds joins, 1,618 realized element observations, eight
+* 728 frames, 956 named filter-to-direct-SDF source joins, 956 model bounds and
+  956 presentation bounds joins, 1,918 realized element observations, eight
   empty groups. Every source uses the observed CASDFOutputEffect with ordered
   bounds-mode union children and non-merged elements.
-* 286 static/settled input plans (618 elements) and 68 history final plans
-  (190 elements) replay the grouped shape, ordered child bounds, radius, and
+* 286 static/settled input plans (618 elements) and 146 history plans
+  (434 elements) replay the grouped shape, ordered child bounds, radius, and
   first current member's union material ownership. 54 visible and 32 all-hidden
   gradient masks are distinguished, not counted as extra material owners.
 * Separation controls show a single shared eligible backdrop even far beyond
@@ -32,10 +32,16 @@ to one process and do not retain native layer objects.
   on public reordering, movement, removal and equal-position controls.
   Reversing explicit union members changes first current material owner without
   reversing retained union order. Mixed ten-member reverse controls preserve
-  per-style element order. Geometry alone is insufficient to recover identity.
-* Explicit observed group/source/element generations replay all 636 frames:
-  360 group creation and 350 removal observations, 432 retained groups; 638
-  element creations, 620 removals and 980 retained elements. These counts
+  per-style element order. Additional mixed-style controls flip group order
+  with the current first style without changing retained per-style element
+  tokens. Nonanimated identity replacement removes the old logical key and
+  appends the new one, even when native layer slots are reused. Animated
+  reorder/replacement can recreate layers; the caller-resolved replacement
+  policy is not an automatic transaction selector. Equal union keys still
+  separate Regular and Clear. Geometry alone is insufficient to recover identity.
+* Explicit observed group/source/element generations replay all 728 frames:
+  382 group creation and 368 removal observations, 574 retained groups; 684
+  element creations, 658 removals and 1,234 retained elements. These counts
   include initial admissions and exclude synthetic process-end removals.
   No retained model token transferred to a different parent/source in these
   traces. Group recreation occurs on removal and identity replacement; an
@@ -56,9 +62,9 @@ is not inferred here. The new
 separate from the prior active profile and not an environment selector.
 
 Using independently derived eligible style and actual realized geometry
-extrema plus observed inputFaceOpacity, 730 of 756 candidate group observations
-match all 18 fields within 1e-6. 13,518 fields match; 90 differ in 26 groups.
-28 nonempty groups are outside the admitted candidate domain. The initial
+extrema plus observed inputFaceOpacity, 874 of 900 candidate group observations
+match all 18 fields within 1e-6. 16,110 fields match; 90 differ in 26 groups.
+48 nonempty groups are outside the admitted candidate domain. The initial
 unphased receipt is preserved; the phase explains its held-out insertion
 residuals, but does not resolve the distinct material size selection during
 removal, early insertion and some reorder histories. In particular a realized
@@ -70,8 +76,9 @@ to manufacture a producer or assume settled geometry implies settled material.
 
 The opt-in JS and Rust container descriptors preserve logical geometry and
 membership, original owner identity, current first-member union material,
-and bounded retained-order replay. Simultaneous identity replacement with
-surviving peers and anonymous prior identities are rejected rather than guessed.
+and bounded retained-order replay. Simultaneous identity replacement with surviving peers is rejected by default;
+the caller can explicitly select the observed nonanimated remove/append order.
+Anonymous prior identities are rejected rather than guessed.
 Logical style/scheme groups are not native object IDs. The resolved-group API
 accepts independently provided generation identities, realized rectangles,
 material extrema and phase. The ownership API compares supplied snapshots,

@@ -399,8 +399,11 @@ EffectContainer::backdrop_descriptors()/backdrop_descriptors_after() expose
 eligible logical style/scheme grouping, ordered collapsed elements, member
 identities, first current material owner, bounds and short-dimension extrema.
 Prior named elements retain their order and new registrations append in the
-admitted domain. Ambiguous simultaneous replacement and anonymous stateful
-identities are rejected. These are logical groups, not native layer handles.
+admitted domain, while groups follow current traversal. Ambiguous simultaneous
+replacement is rejected by default; the caller may explicitly supply the
+observed nonanimated remove/append order (JS replacement option or Rust
+backdrop_descriptors_after_with_replacement). Anonymous stateful identities
+are rejected. These are logical groups, not native layer handles.
 
 nativeResolvedContainerGroup / native_resolved_container_group accepts
 caller-resolved group and source generation IDs, ordered realized rectangles,

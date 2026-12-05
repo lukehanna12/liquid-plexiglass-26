@@ -144,7 +144,7 @@ export class GlassEffectContainer {
   groups():Surface[][];
   batches():Surface[][];
   backdropBatches():Surface[][];
-  backdropDescriptors(previous?:readonly ContainerGroupDescriptor[]):readonly ContainerGroupDescriptor[];
+  backdropDescriptors(previous?:readonly ContainerGroupDescriptor[],options?:{readonly replacement?:"reject"|"remove-append"}):readonly ContainerGroupDescriptor[];
 }
 export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
   constructor(options?:{spacing?:number;contentView?:T});

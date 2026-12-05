@@ -1,29 +1,30 @@
 {
   "counts": {
-    "frames": 636,
-    "groups": 792,
-    "sourceNameJoins": 792,
-    "modelBoundsJoins": 792,
-    "presentationBoundsJoins": 792,
-    "elements": 1618,
+    "frames": 728,
+    "groups": 956,
+    "sourceNameJoins": 956,
+    "modelBoundsJoins": 956,
+    "presentationBoundsJoins": 956,
+    "elements": 1918,
     "emptyGroups": 8,
-    "groupCreated": 360,
-    "elementCreated": 638,
+    "groupCreated": 382,
+    "elementCreated": 684,
     "staticGeometryFrames": 286,
     "staticElements": 618,
     "visibleTintMasks": 54,
     "allHiddenTintMasks": 32,
-    "candidateMaterialGroups": 756,
-    "materialMatchingFields": 13518,
+    "candidateMaterialGroups": 900,
+    "materialMatchingFields": 16110,
     "materialResidualFields": 90,
-    "qualifiedMaterialGroups": 730,
-    "groupRetained": 432,
-    "elementRetained": 980,
-    "groupRemoved": 350,
-    "elementRemoved": 620,
-    "materialUnresolvedGroups": 28,
-    "historyGeometryFrames": 68,
-    "historyElements": 190
+    "qualifiedMaterialGroups": 874,
+    "groupRetained": 574,
+    "elementRetained": 1234,
+    "groupRemoved": 368,
+    "elementRemoved": 658,
+    "materialUnresolvedGroups": 48,
+    "historyGeometryFrames": 146,
+    "historyElements": 434,
+    "geometryAttributedMixedGroups": 8
   },
   "materialResiduals": [
     {
@@ -790,6 +791,20 @@
         1,
         1
       ],
+      "emptyFinalGroupCount": 0
+    },
+    {
+      "capture": "group-order-dark.jsonl.gz",
+      "groupOrderFlipsWithCurrentTraversal": true,
+      "staticReplacementReusesLayerSlots": true,
+      "animatedOrderRecreatesLayers": true,
+      "emptyFinalGroupCount": 0
+    },
+    {
+      "capture": "group-order-light.jsonl.gz",
+      "groupOrderFlipsWithCurrentTraversal": true,
+      "staticReplacementReusesLayerSlots": true,
+      "animatedOrderRecreatesLayers": true,
       "emptyFinalGroupCount": 0
     }
   ],

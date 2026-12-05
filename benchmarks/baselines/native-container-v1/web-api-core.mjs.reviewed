@@ -600,13 +600,13 @@ const sameContainerDescriptorIdentity=(a,b)=>{
 // Bounded retained-order replay: surviving named elements retain their
 // order; new ones append. Replacement with simultaneous addition/removal
 // and surviving peers needs explicit resolved order, not a guess.
-function retainContainerDescriptorOrder(elements,previous){
+function retainContainerDescriptorOrder(elements,previous,replacement){
  if(!previous?.length)return elements;
  if([...elements,...previous].some(e=>e.unionIdentity===null&&e.materialOwner.id===null))throw RangeError("Stateful order requires named element identities");
  if(previous.some((p,i)=>previous.slice(0,i).some(q=>sameContainerDescriptorIdentity(p,q))))throw RangeError("Duplicate prior container element identity");
  const retained=previous.map(p=>elements.find(e=>sameContainerDescriptorIdentity(p,e))).filter(Boolean);
  const added=elements.filter(e=>!retained.includes(e));
- if(retained.length&&added.length&&retained.length!==previous.length)throw RangeError("Unresolved simultaneous container identity replacement");
+ if(replacement!=="remove-append"&&retained.length&&added.length&&retained.length!==previous.length)throw RangeError("Unresolved simultaneous container identity replacement");
  return [...retained,...added];
 }
 function collapseContainerUnion(group){
@@ -626,7 +626,8 @@ export class GlassEffectContainer {
  }
  // Static eligible group membership with logical identity and original owners.
  // The style/scheme pair is local to this container, not a native object token.
- backdropDescriptors(previous=[]){
+ backdropDescriptors(previous=[],{replacement="reject"}={}){
+  if(!["reject","remove-append"].includes(replacement))throw RangeError("Invalid resolved replacement order");
   if(!Array.isArray(previous)||previous.some((p,i)=>!p||!Array.isArray(p.elements)||previous.slice(0,i).some(q=>p.style===q.style&&p.scheme===q.scheme)))throw RangeError("Invalid or duplicate prior container descriptors");
   const groups=[];
   for(let index=0;index<this.surfaces.length;index++){
@@ -642,7 +643,7 @@ export class GlassEffectContainer {
   return freezeData(groups.map(g=>{
    const parts=g.parts.map(e=>({unionIdentity:e.unionIdentity,members:e.members,materialOwner:e.members[0],surface:collapseContainerUnion(e.surfaces)}));
    const prior=previous.find(p=>p.style===g.style&&p.scheme===g.scheme);
-   const elements=retainContainerDescriptorOrder(parts,prior?.elements);
+   const elements=retainContainerDescriptorOrder(parts,prior?.elements,replacement);
    const geometry=resolvedContainerGeometry(elements.map(e=>e.surface.rect));
    return {style:g.style,scheme:g.scheme,spacing:this.spacing,elements,...geometry};
   }));

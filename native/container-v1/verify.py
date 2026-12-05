@@ -132,7 +132,7 @@ def replay(captures):
         rows = [json.loads(l) for l in raw.splitlines()]
         assert len(rows) == cap["rows"]
         by_stage = {}
-        history = cap["stimuli"] == "history.json"
+        history = cap["stimuli"] in ("history.json","group-order.json")
         prior = {}
         history_expected = [public_plan(stage,prior) for stage in stage_list] if history else []
         last = {r["stage"]:r["frame"] for r in rows}
@@ -153,7 +153,7 @@ def replay(captures):
             qualified = ((not stage["animated"] and all(not i["angle"] and i["scale"]==1 for i in stage["items"])) or
                          (stage["animated"] and row["frame"] == 5))
             if history:
-                qualified = row["frame"] == last[row["stage"]]
+                qualified = row["frame"] == last[row["stage"]] or (cap["stimuli"] == "group-order.json" and not stage["animated"])
             new_groups = {g["token"]:(src["token"],i) for i,(g,src,els,f,masks) in enumerate(actual)}
             new_elements = {e["token"]:(g["token"],src["token"],j) for g,src,els,f,masks in actual for j,e in enumerate(els)}
             ow = [cap["file"],row["stage"],row["frame"]]
@@ -210,6 +210,14 @@ def replay(captures):
                 if not els:
                     continue
                 candidate = candidates.get(g["token"])
+                if candidate is None and cap["stimuli"] == "group-order.json":
+                    matches = [(style,parts) for style,parts in history_expected[row["stage"]]
+                               if len(parts)==len(els) and all(close(p[1],rect(e)) and abs(p[2]-e["model"]["radius"])<EPS for p,e in zip(parts,els))]
+                    if len(matches)==1:
+                        style,parts=matches[0]
+                        ds=[min(p[1][2:]) for p in parts]
+                        candidate=(style,min(ds),max(ds))
+                        counts["geometryAttributedMixedGroups"] += 1
                 if candidate is None and len(styles)==1:
                     ds = [min(rect(e)[2:]) for e in els]
                     candidate = (next(iter(styles)),min(ds),max(ds))
@@ -265,6 +273,21 @@ def replay(captures):
             lifetimes.append({"capture":cap["file"],"crossingStableFrames":len(crossing),
                               "removalGroupCounts":[len(gs) for gs in by_stage[29]],
                               "emptyFinalGroupCount":len(by_stage[30][-1])})
+        elif cap["stimuli"] == "group-order.json":
+            def tokens(i):
+                return [(g["token"],[e["token"] for e in els]) for g,src,els,f,m in by_stage[i][-1]]
+            initial = tokens(0)
+            assert tokens(1) == initial[::-1]
+            assert tokens(2) == initial
+            assert tokens(3) != initial[::-1] # animated reorder can recreate layers
+            assert tokens(6) == tokens(5)[::-1]
+            assert tokens(9) == tokens(8) and tokens(10) == tokens(9)
+            assert tokens(14) == tokens(13)[::-1]
+            assert tokens(17) == []
+            assert tokens(19) == tokens(18)[::-1]
+            lifetimes.append({"capture":cap["file"],"groupOrderFlipsWithCurrentTraversal":True,
+                              "staticReplacementReusesLayerSlots":True,
+                              "animatedOrderRecreatesLayers":True,"emptyFinalGroupCount":0})
     # Deliberately preserve every candidate residual. Do not substitute a
     # guessed dynamic material dimension or report this as GPU resource lineage.
     report = {"counts":dict(counts),"materialResiduals":residuals,"lifetimes":lifetimes,
@@ -278,7 +301,7 @@ def main():
     manifest_path = DIR/"manifest.json"
     if args.write:
         captures = []
-        for prefix,stim in (("","stimuli.json"),("heldout-","heldout.json"),("confirmation-","confirmation.json"),("history-","history.json")):
+        for prefix,stim in (("","stimuli.json"),("heldout-","heldout.json"),("confirmation-","confirmation.json"),("history-","history.json"),("group-order-","group-order.json")):
             for scheme in ("dark","light"):
                 name = prefix+scheme+".jsonl.gz"
                 b = gzip.decompress((DIR/name).read_bytes())

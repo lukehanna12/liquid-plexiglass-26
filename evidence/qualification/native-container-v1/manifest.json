@@ -49,6 +49,18 @@
       "stimuli": "history.json",
       "rawSHA256": "b45b0e3ce1cfa924cef226e207256f0c49e2faeced7d55676d26c94064fe8d50",
       "rows": 128
+    },
+    {
+      "file": "group-order-dark.jsonl.gz",
+      "stimuli": "group-order.json",
+      "rawSHA256": "3428d9aaa9cac2b88efa4e2ff65eb55f95d0cc2839c8e18ebf0ade7aecf2d1e8",
+      "rows": 46
+    },
+    {
+      "file": "group-order-light.jsonl.gz",
+      "stimuli": "group-order.json",
+      "rawSHA256": "00b2318271fc13f2d5bdb630b982b483577a97c4051c226ca8fe48d5ba019fac",
+      "rows": 46
     }
   ],
   "files": {
@@ -56,23 +68,26 @@
     "evidence/qualification/native-container-v1/confirmation-light.jsonl.gz": "641d423c46002355ec246b5a056ba06c6c50f8c4948ec94d1b04ef8951bc37d2",
     "evidence/qualification/native-container-v1/confirmation.json": "466e9878aedb03a7725bf8bd3757ce8e7719f1a7764e6fbd40e18d877f7020fb",
     "evidence/qualification/native-container-v1/dark.jsonl.gz": "b18820bae79bcfb6610a0ab9ef2d6ee73f0d0ba402ae0c3c83f052be2a03080f",
-    "evidence/qualification/native-container-v1/groups.tsv": "0c0146b13eda3781ec02ed62e8ed50a7f29e7c7172dc6c38d8848cd147c1ab73",
+    "evidence/qualification/native-container-v1/group-order-dark.jsonl.gz": "584f3c25949bcdc4a05c672cbd22a26fa1ef6601be3d9dd763a2feada8b873ab",
+    "evidence/qualification/native-container-v1/group-order-light.jsonl.gz": "14327324e68caa4074ad50a60631cae827eba875cb34d0ad1977e22acf430656",
+    "evidence/qualification/native-container-v1/group-order.json": "60706e911e078dfb873a4b0b4042fc63470617f56d4efad5967488669f0986a6",
+    "evidence/qualification/native-container-v1/groups.tsv": "622afa00fa88bab8d2e6eee12f138c07382108517b843f03a070c6a9dd131d46",
     "evidence/qualification/native-container-v1/heldout-dark.jsonl.gz": "6fcf1fa18cdbbba28d39f1e259b5b454c03258e34ca1310c05bbd8171aaae83e",
     "evidence/qualification/native-container-v1/heldout-light.jsonl.gz": "2cf742ff55e8c7f6cdaf7de016e05a83c2c3341650939703b56b10c23838648f",
     "evidence/qualification/native-container-v1/heldout.json": "0d59ad60df9e5cc118f3452f3dc13f19e68148712e9d05568cd92cd28430ace8",
     "evidence/qualification/native-container-v1/history-dark.jsonl.gz": "0a843e03a8ecc702f0fe899229444b97d04a7c1bb9652a9b3274a3a4a07f9c98",
     "evidence/qualification/native-container-v1/history-light.jsonl.gz": "da4a08e6bbdf7c6a7b5c9748e56c62675c0d294308c321965af727cca2e9ea7b",
-    "evidence/qualification/native-container-v1/history-plans.tsv": "71fc806dc50bba6e827479e5d58202916741ae1f5cdb85d553f37d2152e75e45",
+    "evidence/qualification/native-container-v1/history-plans.tsv": "ed949224a53108f3e6b038ad06ca274337c6ce5b68cabb49c18a66bc32771bba",
     "evidence/qualification/native-container-v1/history.json": "be2bad8a23290e38aa46b7743e1cc0161294460e20f99ab474a9c93e4cf9938b",
     "evidence/qualification/native-container-v1/initial-receipt.json": "959b43b520c03a09ca62aa10c10810880e8b7ea770ce54a5fd90a4b02fda2af1",
     "evidence/qualification/native-container-v1/light.jsonl.gz": "5cef03b88c0d32bc8e8a7bb77869593ca963fcb2aa1e16bce38eed21e23a1423",
-    "evidence/qualification/native-container-v1/ownership.tsv": "ab6c75adde3a316cf9e4d9ca56e1b6ab70fbb231ea323dd98493d602b5e51427",
+    "evidence/qualification/native-container-v1/ownership.tsv": "5aa5b68d99114d06d4f0851d294e308a8c17909eb2e224a0bf65d5386f51454e",
     "evidence/qualification/native-container-v1/physical-webgpu.json": "2a0d37557668b9a5469c511e10d9bf7b182976a64c6b86b5a686510ec9200cf4",
     "evidence/qualification/native-container-v1/plans.tsv": "ceaf33669979c7dea1633557504a4f964c48c64353a1209c58fb28675eb16ce1",
-    "evidence/qualification/native-container-v1/receipt.json": "df84eb3cf9fa5151b08842661efc78b2c4b592f193f03df063d5ed6381a124b9",
+    "evidence/qualification/native-container-v1/receipt.json": "99e4fa26dbce96b076b76433500bb0349565a384fb3201a2495b04f77944b81e",
     "evidence/qualification/native-container-v1/stimuli.json": "20d86daed89759f0a6c1dcbc3dee98e0e5d972917db4961aa9e9cd70717d5aa5",
     "native/container-v1/OwnedContainer.swift": "f1b58c78a8a39caab6999707cf1a37d3b9a88d9a9228b4315533eb232cd3893e",
     "native/container-v1/OwnedContainerHistory.swift": "ef204fab730a92be4c464c6e46e68feeae4faa7e27c4a46a60c4bbb11a42cc04",
-    "native/container-v1/verify.py": "020746066bf2cbfd6e9ff90c0acdddc913680ccc16e6a895d78225bd8995eca0"
+    "native/container-v1/verify.py": "c61fe46b60026e10b9f018e7a7cc323d30921d13a9898f7e49e1b6b609f6d835"
   }
 }

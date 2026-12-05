@@ -251,7 +251,7 @@
         "geometry-public",
         "env-public"
       ],
-      "remainingOrProofScope": "636 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, retained registration order for named members; arbitrary private registration, replacement, active/interacting scenes and generation allocation open.",
+      "remainingOrProofScope": "728 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, current traversal group order, retained registration order for named members, explicitly resolved nonanimated remove/append replacement; arbitrary private registration, animated replacement, active/interacting scenes and generation allocation open.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_CONTAINER_V1.md",
@@ -261,7 +261,7 @@
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
-      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 636 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, retained registration order for named members; arbitrary private registration, replacement, active/interacting scenes and generation allocation open."
+      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 728 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, current traversal group order, retained registration order for named members, explicitly resolved nonanimated remove/append replacement; arbitrary private registration, animated replacement, active/interacting scenes and generation allocation open."
     },
     {
       "id": "geometry-container-bounds",
@@ -274,7 +274,7 @@
         "geometry-container-group",
         "geometry-public"
       ],
-      "remainingOrProofScope": "792 exact named model and presentation bounds joins, 354 public static/settled and history plans with 808 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open.",
+      "remainingOrProofScope": "956 exact named model and presentation bounds joins, 432 public static/settled and history plans with 1052 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_CONTAINER_V1.md",
@@ -284,7 +284,7 @@
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
-      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 792 exact named model and presentation bounds joins, 354 public static/settled and history plans with 808 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open."
+      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 956 exact named model and presentation bounds joins, 432 public static/settled and history plans with 1052 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open."
     },
     {
       "id": "numeric-gpu",
@@ -752,7 +752,7 @@
         "geometry-container-bounds",
         "geometry-sdf-field"
       ],
-      "remainingOrProofScope": "Recovered angular SDF union plus bounded retained-order and first current member ownership; 54 visible and 32 all-hidden masks; general native union selection, smoothing and dynamic identity replacement unresolved.",
+      "remainingOrProofScope": "Recovered angular SDF union plus bounded retained-order and first current member ownership, cross-style union isolation; 54 visible and 32 all-hidden masks; general native union selection, smoothing and animated identity replacement unresolved.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_CONTAINER_V1.md",
@@ -762,7 +762,7 @@
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
-      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: Recovered angular SDF union plus bounded retained-order and first current member ownership; 54 visible and 32 all-hidden masks; general native union selection, smoothing and dynamic identity replacement unresolved."
+      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: Recovered angular SDF union plus bounded retained-order and first current member ownership, cross-style union isolation; 54 visible and 32 all-hidden masks; general native union selection, smoothing and animated identity replacement unresolved."
     },
     {
       "id": "feedback-footprint",
@@ -3294,7 +3294,7 @@
         "geometry-container-bounds",
         "material-filter-scalar"
       ],
-      "remainingOrProofScope": "730/756 candidate inactive group scalar matches (13,518/13,608 fields), 90 residual fields in 26 groups, 28 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open.",
+      "remainingOrProofScope": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "docs/NATIVE_CONTAINER_V1.md",
@@ -3304,7 +3304,7 @@
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
-      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 730/756 candidate inactive group scalar matches (13,518/13,608 fields), 90 residual fields in 26 groups, 28 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
+      "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: 874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
     },
     {
       "id": "material-blur-radius",

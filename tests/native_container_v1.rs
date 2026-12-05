@@ -137,7 +137,7 @@ fn resolved_model_geometry_and_explicit_material() {
     }
     assert_eq!(
         (groups, elements, empty, qualified, residual, matching),
-        (792, 1618, 8, 730, 90, 13518)
+        (956, 1918, 8, 874, 90, 16110)
     );
 }
 #[test]
@@ -287,7 +287,16 @@ fn history_retained_order_and_current_union_owner() {
             previous.clear();
         }
         last_file = file;
-        let ds = c.backdrop_descriptors_after(&previous).unwrap();
+        let ds = c
+            .backdrop_descriptors_after_with_replacement(
+                &previous,
+                if file.starts_with("group-order-") && (stage == 9. || stage == 10.) {
+                    ContainerReplacementOrder::RemoveAppend
+                } else {
+                    ContainerReplacementOrder::Reject
+                },
+            )
+            .unwrap();
         assert_eq!(ds.len(), n(&mut it) as usize, "{file} {stage}");
         for d in &ds {
             assert_eq!(d.style, style(n(&mut it) as usize));
@@ -320,7 +329,7 @@ fn history_retained_order_and_current_union_owner() {
         frames += 1;
         previous = ds;
     }
-    assert_eq!((frames, elements), (68, 190));
+    assert_eq!((frames, elements), (146, 434));
 }
 
 #[test]
@@ -402,7 +411,7 @@ fn resolved_ownership_replays_every_frame() {
         previous = current;
         count += 1;
     }
-    assert_eq!(count, 636);
+    assert_eq!(count, 728);
 }
 #[test]
 fn explicit_dimensions_and_validation() {

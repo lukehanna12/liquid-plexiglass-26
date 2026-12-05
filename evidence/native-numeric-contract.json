@@ -671,57 +671,77 @@
       "id": "geometry-container-bounds",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Observed extrema, arbitrary native bound producer and coordinate order unestablished.",
+      "rule": "Realized rectangle envelopes use ordered f64 logical offsets and extrema; exact model/presentation joins within observed domain. Arbitrary private bounds/coordinate producer unestablished.",
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/NATIVE_CONTAINER_V1.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/public.rs",
+        "types/index.d.mts",
         "web/api-core.mjs"
       ],
-      "residual": "First-member bounding shape and size extrema on measured domain; general union producer."
+      "residual": "956 exact named model and presentation bounds joins, 432 public static/settled and history plans with 1052 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open."
     },
     {
       "id": "geometry-container-group",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Native identity, spacing comparisons and dynamic group selection remain bounded.",
+      "rule": "Bounded mounted style/scheme group membership, current group order and retained element registration; explicit nonanimated remove/append and generation inputs. Arbitrary private group selection, animation and identity producers unestablished.",
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/NATIVE_CONTAINER_V1.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/public.rs",
         "rust/public_sdk.rs",
+        "types/index.d.mts",
         "web/api-core.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Observed static eligible shared batches, spacing and namespace keys; arbitrary scene/order and interaction."
+      "residual": "728 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, current traversal group order, retained registration order for named members, explicitly resolved nonanimated remove/append replacement; arbitrary private registration, animated replacement, active/interacting scenes and generation allocation open."
     },
     {
       "id": "geometry-container-material",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite min/max scalar projection; actual offscreen binding producer unestablished.",
+      "rule": "Explicit inactive min/max and phase arithmetic bounded by mounted controls (90 field residuals retained); active phase 1 only in new API. Actual dimension/phase selection and offscreen binding producer unestablished.",
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/NATIVE_CONTAINER_V1.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/public.rs",
+        "types/index.d.mts",
         "web/api-core.mjs"
       ],
-      "residual": "Observed min/max scalar projection; native raw offscreen material handoff not unrestricted."
+      "residual": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
     },
     {
       "id": "geometry-container-union",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite observed union topology; unrestricted order and native finite raster/derivative arithmetic unestablished.",
+      "rule": "Finite observed union topology, first current member ownership and retained registration order; unrestricted native ordering, merger and finite raster/derivative arithmetic unestablished.",
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/NATIVE_CONTAINER_V1.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
       "registeredSourcePaths": [
+        "rust/lib.rs",
         "rust/public.rs",
         "rust/vector.rs",
+        "types/index.d.mts",
         "web/api-core.mjs",
         "web/reference.mjs",
         "web/stroke-union.mjs",
@@ -729,7 +749,7 @@
         "web/vector-field.mjs",
         "web/vector-path.wgsl"
       ],
-      "residual": "Recovered angular SDF union and finite native topology; dynamic merging and general topology."
+      "residual": "Recovered angular SDF union plus bounded retained-order and first current member ownership, cross-style union isolation; 54 visible and 32 all-hidden masks; general native union selection, smoothing and animated identity replacement unresolved."
     },
     {
       "id": "geometry-coverage",

@@ -33,13 +33,13 @@ test("public-input grouping and first-member union geometry independently match 
   const q=cursor(line),file=q.s(),stage=q.n(),frame=q.n(),scheme=q.s(),spacing=q.n(),n=q.n(),c=new GlassEffectContainer({spacing}),ss=[];
   for(let i=0;i<n;i++){
    const id=q.s(),rect=q.v(4),g=style(q.n()),t=q.n(),u=q.n(),shape=["capsule","rounded-rectangle","circle"][q.n()];
-   const history=file.startsWith("history-"),effectId=history?q.s():id,namespace=history?q.s():"test",unionNs=history?q.s():"test",interactive=history?!!q.n():false;
+   const history=(file.startsWith("history-")||file.startsWith("group-order-")),effectId=history?q.s():id,namespace=history?q.s():"test",unionNs=history?q.s():"test",interactive=history?!!q.n():false;
    let glass=Glass[g].appearance(scheme);if(t)glass=glass.tint(tint(t));if(interactive)glass=glass.interactive();
    let s=glassEffect({id:effectId,rect,glass,shape,radii:[7,7,7,7],namespace});
    if(u>=0)s=glassEffectUnion(s,u,unionNs);ss.push(s);c.add(s);
   }
-  const history=file.startsWith("history-");if(file!==lastFile)prior=[];lastFile=file;
-  const ds=c.backdropDescriptors(history?prior:[]),legacy=c.backdropBatches();if(history)prior=ds;assert.equal(ds.length,q.n(),file+" "+stage+" "+frame);assert.equal(ds.length,legacy.length);
+  const history=(file.startsWith("history-")||file.startsWith("group-order-"));if(file!==lastFile)prior=[];lastFile=file;
+  const ds=c.backdropDescriptors(history?prior:[],{replacement:file.startsWith("group-order-")&&[9,10].includes(stage)?"remove-append":"reject"}),legacy=c.backdropBatches();if(history)prior=ds;assert.equal(ds.length,q.n(),file+" "+stage+" "+frame);assert.equal(ds.length,legacy.length);
   ds.forEach((d,j)=>{
    const st=style(q.n()),b=q.v(4),ne=q.n();assert.equal(d.style,st);assert.equal(d.scheme,scheme);assert.equal(d.spacing,spacing);vec(d.bounds,b);assert.equal(d.elements.length,ne);
    d.elements.forEach((e,k)=>{
@@ -97,6 +97,7 @@ test("retained-order domain rejects ambiguous simultaneous replacement and anony
  const p=make(["a","b"]).backdropDescriptors();
  assert.deepEqual(make(["c","b","a"]).backdropDescriptors(p)[0].elements.map(e=>e.materialOwner.id),["a","b","c"]);
  assert.throws(()=>make(["c","b"]).backdropDescriptors(p),/Unresolved/);
+ assert.deepEqual(make(["c","b"]).backdropDescriptors(p,{replacement:"remove-append"})[0].elements.map(e=>e.materialOwner.id),["b","c"]);
  assert.throws(()=>make([null,"b"]).backdropDescriptors(p),/named/);
  assert.throws(()=>make(["a","b"]).backdropDescriptors([p[0],p[0]]),/duplicate/);
  assert.throws(()=>make(["a","b"]).backdropDescriptors([{...p[0],elements:[p[0].elements[0],p[0].elements[0]]}]),/Duplicate/);

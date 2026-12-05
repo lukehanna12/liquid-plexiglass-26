@@ -2303,6 +2303,13 @@ fn collapse_container_union(group: Vec<&Effect>) -> Effect {
     e
 }
 /// Deterministic transitive grouping of compatible effects.
+/// Explicit resolved registration replacement order. Nonanimated remove/append
+/// is observed; do not infer it for arbitrary animated identity replacement.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContainerReplacementOrder {
+    Reject,
+    RemoveAppend,
+}
 #[derive(Clone, Debug)]
 pub struct EffectContainer {
     spacing: f64,
@@ -2402,6 +2409,18 @@ impl EffectContainer {
     pub fn backdrop_descriptors_after(
         &self,
         previous: &[ContainerGroupDescriptor<'_>],
+    ) -> Result<Vec<ContainerGroupDescriptor<'_>>> {
+        self.backdrop_descriptors_after_with_replacement(
+            previous,
+            ContainerReplacementOrder::Reject,
+        )
+    }
+
+    /// Explicitly resolved nonanimated registration replacement order.
+    pub fn backdrop_descriptors_after_with_replacement(
+        &self,
+        previous: &[ContainerGroupDescriptor<'_>],
+        replacement: ContainerReplacementOrder,
     ) -> Result<Vec<ContainerGroupDescriptor<'_>>> {
         if previous.iter().enumerate().any(|(i, p)| {
             previous[..i]
@@ -2506,7 +2525,8 @@ impl EffectContainer {
                             ordered.push(elements.remove(i));
                         }
                     }
-                    if !ordered.is_empty()
+                    if replacement == ContainerReplacementOrder::Reject
+                        && !ordered.is_empty()
                         && !elements.is_empty()
                         && ordered.len() != prior.elements.len()
                     {

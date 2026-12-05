@@ -290,7 +290,7 @@ See [NATIVE_FEEDBACK_V1.md](NATIVE_FEEDBACK_V1.md). Signed/partial-group reducti
 ### Pass 14: bounded mounted container topology and resolved ownership
 
 See [NATIVE_CONTAINER_V1.md](NATIVE_CONTAINER_V1.md) for the independent
-636-frame model/presentation qualification, retained registration order,
+728-frame model/presentation qualification, retained registration order,
 namespace-specific explicit union ownership, inactive profile, explicit
 generation snapshots and preserved residuals. No baseline operation is
 promoted to native-proof; private source/material/clock and arbitrary
