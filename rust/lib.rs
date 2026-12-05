@@ -2905,9 +2905,6 @@ impl NativeSdfPrefix {
     }
 }
 
-#[cfg(feature = "extensions")]
-pub mod extensions;
-
 /// Eight actually written lanes of the observed local shifted grid. The
 /// native 48-byte record's unused/unqualified tail is not manufactured.
 /// The transformed point4 outputs and UV operands must be supplied by caller.
@@ -3022,3 +3019,6 @@ pub fn native_sdf_mesh_v1(
     }
     Ok(NativeSdfMeshV1 { vertices, draws })
 }
+
+#[cfg(feature = "extensions")]
+pub mod extensions;
