@@ -1,0 +1,68 @@
+completed case 0
+completed case 1
+completed case 2
+completed case 3
+completed case 4
+completed case 5
+completed case 6
+completed case 7
+completed case 8
+completed case 9
+completed case 10
+completed case 11
+completed case 12
+completed case 13
+completed case 14
+completed case 15
+completed case 16
+completed case 17
+completed case 18
+completed case 19
+(lldb) target create "/tmp/lp26-pass10-b50f84b/lp26-mesh-egbjkbc8/probe"
+Current executable set to '/tmp/lp26-pass10-b50f84b/lp26-mesh-egbjkbc8/probe' (arm64).
+(lldb) settings set -- target.run-args  "4" "7.25" "63.5" "31.125" "regular" "2" "0" "0" "0.75" "1.5" "-19" "0.375" "-0.625" "1" "2"
+(lldb) breakpoint set -n ready
+Breakpoint 1: 7 locations.
+(lldb) run
+2026-12-05 03:05:27.825975-0600 probe[15293:4614984] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826438-0600 probe[15293:4614984] [Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826328-0600 probe[15293:4614991] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826466-0600 probe[15293:4614991] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826657-0600 probe[15293:4614992] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826669-0600 probe[15293:4614992] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826946-0600 probe[15293:4614991] [Connection] Will NOT re-try to establish the connection
+2026-12-05 03:05:27.826987-0600 probe[15293:4614984] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-05 03:05:27.826998-0600 probe[15293:4614984] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+Process 15293 launched: '/tmp/lp26-pass10-b50f84b/lp26-mesh-egbjkbc8/probe' (arm64)
+Process 15293 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.2
+    frame #0: 0x00000001000034fc probe`ready() at PublicMesh.swift:6:53
+   3   	import SwiftUI
+   4   	import QuartzCore
+   5   	import Metal
+-> 6   	@_cdecl("ready") @inline(never) func ready(){ print("READY") }
+    	                                                    ^
+   7   	struct Triangle: Shape {
+   8   	 func path(in r:CGRect)->Path { Path { p in p.move(to:CGPoint(x:r.midX,y:r.minY));p.addLine(to:CGPoint(x:r.maxX,y:r.maxY));p.addLine(to:CGPoint(x:r.minX,y:r.maxY));p.closeSubpath() } }
+   9   	}
+Target 0: (probe) stopped.
+(lldb) script exec(open("/private/tmp/lp26-pass10-b50f84b/repo/native/mesh/trace.py").read())
+READY
+2026-12-05 03:05:28.015535-0600 probe[15293:4614963] [WindowTab] Cannot index window tabs due to missing main bundle identifier
+MODEL [{"bounds":[0,0,164.29747048321715,82.244819872777157],"contentsScale":1,"curve":"circular","hasContents":false,"radius":7.25},{"bounds":[0,0,39.5,23],"contentsScale":1,"curve":"continuous","hasContents":false,"radius":3.625}]
+Traceback (most recent call last):
+  File "<input>", line 1, in <module>
+  File "<string>", line 53, in <module>
+AssertionError
+
+Traceback (most recent call last):
+  File "/private/tmp/lp26-pass10-b50f84b/repo/native/mesh/live.py", line 15, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/lp26-pass10-b50f84b/repo/native/mesh/live.py", line 11, in main
+    out=pathlib.Path(t)/'capture.jsonl';capture(out,ids)
+                                        ~~~~~~~^^^^^^^^^
+  File "/private/tmp/lp26-pass10-b50f84b/repo/native/mesh/capture.py", line 19, in capture
+    print(run[-5000:]);raise RuntimeError((i,repeat))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: (20, 1)

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "sourceCommit": "f4029c6d972ac510f9ff78193eb73159522db320",
+  "target": "25F80 / Apple M2",
+  "hosted": {
+    "run": 47501561068,
+    "jobsPassed": 7,
+    "verifiedArtifactFiles": 28,
+    "artifactManifestSHA256": "cfee3bdffcd49259973c6079b4359136468b120bdbb39bb1977c4ed21cf2e15a"
+  },
+  "local": {
+    "portableCommandsPassed": 83,
+    "physicalChecksPassed": 23,
+    "javascriptPassed": 364,
+    "javascriptSkipped": 7,
+    "rustDefaultPassed": 169,
+    "rustAllFeaturesPassed": 172,
+    "rustIgnoredEach": 2,
+    "release": {
+      "schema": 1,
+      "sourceCommit": "f4029c6d972ac510f9ff78193eb73159522db320",
+      "version": "0.1.0-rc.6",
+      "private": true,
+      "verifiedArtifactFiles": 28,
+      "artifactManifestSHA256": "2320d3c54dad34d32f523e8a84632fd83bdac95a80d9f2095daddbfdbf02a888",
+      "gateScope": [
+        "resolution-independence",
+        "evidence-consistent-fidelity",
+        "public-interface",
+        "source-provenance",
+        "parity-production",
+        "general-maintenance"
+      ],
+      "verification": "source-bound private artifact integrity passed",
+      "workflowRun": null,
+      "scope": "Standalone release under the documented six gates; no fresh native measurements or unrestricted native equivalence certification."
+    }
+  },
+  "liveMesh": {
+    "confirmationProcesses": 52,
+    "exactRecords": 52,
+    "retainedSHA256": "462a65d7cce1ac95f28c1fbeb1070cdfe90662129b6273fc0e73a01e558e53f5",
+    "confirmationSHA256": "462a65d7cce1ac95f28c1fbeb1070cdfe90662129b6273fc0e73a01e558e53f5",
+    "observerAbortedAttempt": {
+      "case": 20,
+      "repeat": 1,
+      "completedCasePairs": 20,
+      "assertion": "native/mesh/trace.py:53: tid not in active",
+      "logSHA256": "7cad905bc724e925ba3d58547d2ac28acd47b0eb005e9572b989d78d5f3232b3",
+      "interpretation": "No complete comparable row emitted for the interrupted process; invocation pairing/observer limitation, not evidence of numerical divergence or access denial. A single independent full confirmation used unchanged source and acceptance criteria."
+    }
+  },
+  "sourceSHA256": {
+    "native/mesh/trace.py": "47fb99839f39cbb7ee4522039e0f5187e3109681b663d6fb791694c2d0d3d02b",
+    "native/mesh/capture.py": "a368485b0186a50cf91cdf89f8594b7f602fbbcdd79c7fff4aef9fd918847f59",
+    "native/mesh/PublicMesh.swift": "7369f6d9e855f666824bdb9996363ad314450bd94af54471e4bfd09e77b660d4"
+  },
+  "scope": "Post-commit qualification receipt. The main commit is unchanged. This does not advance the open native finite execution or derivative obligations."
+}
