@@ -121,7 +121,9 @@ jobs:
           path: benchmark-output/
   webgpu:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # The full GPU matrix exceeds 20 minutes on hosted software adapters.
+    # Preserve every regression and release gate; only increase the execution budget.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
