@@ -87,6 +87,7 @@ def main():
         run("native-regular-geometry-expansion",["node","native/verify-regular-geometry-expansion.mjs"],limit=180)
         run("apple-clear-geometry-expansion",["node","scripts/native-clear-geometry-expansion-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
         run("apple-regular-geometry-expansion",["node","scripts/native-regular-geometry-expansion-gpu-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})
+        run("native-gpu-numeric-extra-v1",[sys.executable,"native/gpu-numeric/extra_verify.py","--live"],limit=180,env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"})
         run("native-gpu-numeric-v1",[sys.executable,"native/gpu-numeric/live.py"],limit=180)
         run("native-foreground-nonvacuous",[sys.executable,"native/gpu-numeric/foreground.py","--live"],limit=180,env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"})
         run("apple-gpu-numeric-v1",["node","scripts/gpu-numeric-check.mjs"],limit=180,env={**os.environ,"LP_NATIVE":"1"})

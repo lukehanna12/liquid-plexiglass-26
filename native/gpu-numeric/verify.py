@@ -177,7 +177,7 @@ def summarize():
         assert 'air.fma.f32' in ll and 'air.fma.f16' in ll
     return {'schema':'lp26-owned-gpu-numeric-v1','target':cap['build']+' / '+cap['device'],'compiler':cap['compiler'],'inputs':hashes,'counts':counts,'counterexamples':sample_rows,
             'webgpu':webgpu(),
-            'sources':{p:sha((ROOT/p).read_bytes()) for p in ['native/gpu-numeric/'+x for x in ('Probe.metal','Probe.m','Probe.wgsl','cases.py','capture.py','verify.py','replay.py','inventory.py','foreground.py','live.py')] + ['native/numeric/exact.py','tests/native-gpu-numeric.test.mjs','tests/native_gpu_numeric.rs','scripts/gpu-numeric-check.mjs']},
+            'sources':{p:sha((ROOT/p).read_bytes()) for p in ['native/gpu-numeric/'+x for x in ('Probe.metal','Probe.m','Probe.wgsl','cases.py','capture.py','verify.py','replay.py','inventory.py','foreground.py','live.py','Extra.m','Extra.metal','extra_cases.py','extra_capture.py','extra_verify.py')] + ['native/numeric/exact.py','tests/native-gpu-numeric.test.mjs','tests/native_gpu_numeric.rs','scripts/gpu-numeric-check.mjs']},
             'artifacts':{str(p.relative_to(DATA)):sha(p.read_bytes()) for p in sorted(DATA.rglob('*')) if p.is_file() and p!=DATA/'receipt.json'},
             'scope':'Owned source-compiled Metal kernels; exact finite reference and observed ULP differences, not G14G instruction semantics or actual native Glass arithmetic.'}
 if __name__=='__main__':

@@ -1,0 +1,114 @@
+{
+  "build": "25F80",
+  "device": "Apple M2",
+  "compiler": "Apple metal version 32023.883 (metalfe-32023.883)",
+  "profiles": {
+    "precise": {
+      "flags": [
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ],
+      "air_sha256": "c697d88ebefc7b4974cb112a1265d54578b31729fb78c8447b2d8fcbb666a855",
+      "metallib_sha256": "8e724bfc7b2841ab7708b84248fb2a21aaaed2ed48bed8d3529bcc8f8a1218ea",
+      "ll_sha256": "038f66463235fed7fbba08ab01208d084de00d8559c9267f2993e4b1f849bb9a"
+    },
+    "fast": {
+      "flags": [
+        "-ffast-math"
+      ],
+      "air_sha256": "140d3605ff95f92b366453316d703d609ff8e96a4c068fef3638194a768e6b13",
+      "metallib_sha256": "dcb6a269ce7d8c44767c09a23c74d0b1cf51afb9177ecdedf119dac4a9c9b239",
+      "ll_sha256": "220189c7d86159534ca11baf075944a459d2efa8148ff3ca9422118f1d8dbd01"
+    }
+  },
+  "runs": [
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "half_unary",
+      "rows": 65536,
+      "words": 524288,
+      "profile": "precise",
+      "repeat": 0,
+      "sha256": "ac44d79d4f8d3517815a5293fa351979bdd6df4b598021f43cc1f54cb40a6994"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "half_unary",
+      "rows": 65536,
+      "words": 524288,
+      "profile": "precise",
+      "repeat": 1,
+      "sha256": "ac44d79d4f8d3517815a5293fa351979bdd6df4b598021f43cc1f54cb40a6994"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "vector_ops",
+      "rows": 4096,
+      "words": 131072,
+      "profile": "precise",
+      "repeat": 0,
+      "sha256": "25fd8f6e70063b070ae3f1cab7be5d063e70b6875274f244be1e0a8925af500b"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "vector_ops",
+      "rows": 4096,
+      "words": 131072,
+      "profile": "precise",
+      "repeat": 1,
+      "sha256": "25fd8f6e70063b070ae3f1cab7be5d063e70b6875274f244be1e0a8925af500b"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "half_unary",
+      "rows": 65536,
+      "words": 524288,
+      "profile": "fast",
+      "repeat": 0,
+      "sha256": "ac44d79d4f8d3517815a5293fa351979bdd6df4b598021f43cc1f54cb40a6994"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "half_unary",
+      "rows": 65536,
+      "words": 524288,
+      "profile": "fast",
+      "repeat": 1,
+      "sha256": "ac44d79d4f8d3517815a5293fa351979bdd6df4b598021f43cc1f54cb40a6994"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "vector_ops",
+      "rows": 4096,
+      "words": 131072,
+      "profile": "fast",
+      "repeat": 0,
+      "sha256": "25fd8f6e70063b070ae3f1cab7be5d063e70b6875274f244be1e0a8925af500b"
+    },
+    {
+      "device": "Apple M2",
+      "familyApple8": true,
+      "commandStatus": 4,
+      "function": "vector_ops",
+      "rows": 4096,
+      "words": 131072,
+      "profile": "fast",
+      "repeat": 1,
+      "sha256": "25fd8f6e70063b070ae3f1cab7be5d063e70b6875274f244be1e0a8925af500b"
+    }
+  ]
+}
