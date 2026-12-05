@@ -1,0 +1,217 @@
+{
+  "counts": {
+    "frames": 380,
+    "groups": 436,
+    "sourceNameJoins": 436,
+    "modelBoundsJoins": 436,
+    "presentationBoundsJoins": 436,
+    "elements": 888,
+    "emptyGroups": 8,
+    "staticGeometryFrames": 286,
+    "staticElements": 618,
+    "visibleTintMasks": 28,
+    "allHiddenTintMasks": 28,
+    "candidateMaterialGroups": 314,
+    "materialMatchingFields": 5630,
+    "materialResidualFields": 22,
+    "qualifiedMaterialGroups": 310
+  },
+  "materialResiduals": [
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 5,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 5,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "heldout-dark.jsonl.gz",
+      "stage": "heldout-insert",
+      "frame": 5,
+      "fields": [
+        {
+          "field": "BlurRadius",
+          "observed": 1.9578842322239147,
+          "predicted": 2
+        },
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -28.193532944024373,
+          "predicted": -28.8
+        },
+        {
+          "field": "InnerRefractionHeight",
+          "observed": 8.810479045007616,
+          "predicted": 9.0
+        },
+        {
+          "field": "BleedAmount",
+          "observed": 13.705189625567403,
+          "predicted": 14.0
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 13.705189625567403,
+          "predicted": 14.0
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 24.473552902798936,
+          "predicted": 25.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 15.663073857791318,
+          "predicted": 16.0
+        }
+      ]
+    },
+    {
+      "capture": "heldout-light.jsonl.gz",
+      "stage": "heldout-insert",
+      "frame": 5,
+      "fields": [
+        {
+          "field": "BlurRadius",
+          "observed": 1.9578842322239147,
+          "predicted": 2
+        },
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -28.193532944024373,
+          "predicted": -28.8
+        },
+        {
+          "field": "InnerRefractionHeight",
+          "observed": 8.810479045007616,
+          "predicted": 9.0
+        },
+        {
+          "field": "BleedAmount",
+          "observed": 13.705189625567403,
+          "predicted": 14.0
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 13.705189625567403,
+          "predicted": 14.0
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 24.473552902798936,
+          "predicted": 25.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 15.663073857791318,
+          "predicted": 16.0
+        }
+      ]
+    }
+  ],
+  "lifetimes": [
+    {
+      "capture": "dark.jsonl.gz",
+      "gapStableFrames": 20,
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "identityReplacementRecreated": true
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "gapStableFrames": 20,
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "identityReplacementRecreated": true
+    },
+    {
+      "capture": "heldout-dark.jsonl.gz",
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "emptyFinalGroupCount": 0
+    },
+    {
+      "capture": "heldout-light.jsonl.gz",
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "emptyFinalGroupCount": 0
+    }
+  ],
+  "actualNativeSourceResourceJoins": 0,
+  "actualNativeCaptureTimeJoins": 0
+}

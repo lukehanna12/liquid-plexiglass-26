@@ -286,3 +286,12 @@ closure or authored extension change.
 ### Pass 13 | Explicit backdrop reduction and observed target transport (partial)
 
 See [NATIVE_FEEDBACK_V1.md](NATIVE_FEEDBACK_V1.md). Signed/partial-group reduction matches 12,288 independently compiled ARM outputs in Rust, JS and Python; independent integer WGSL matches 4,096 tile words. Six first observer/settled face joins (two distinct lattice values), 156 nonvacuous owned destination readbacks and 4,608 resolved optical channel comparisons. Actual internal reduction resource/operand joins remain zero. The 52 prior dynamic-face word residuals and native async/cross-branch retarget producers remain open. No baseline status change.
+
+### Pass 14: bounded mounted container topology and resolved ownership
+
+See [NATIVE_CONTAINER_V1.md](NATIVE_CONTAINER_V1.md) for the independent
+636-frame model/presentation qualification, retained registration order,
+namespace-specific explicit union ownership, inactive profile, explicit
+generation snapshots and preserved residuals. No baseline operation is
+promoted to native-proof; private source/material/clock and arbitrary
+replacement/merger producers remain unresolved.

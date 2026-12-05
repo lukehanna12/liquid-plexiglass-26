@@ -124,6 +124,19 @@ export interface GlassView<T=unknown> {readonly contentView:T;readonly style:Opt
 export function glassEffectView<T=unknown>(options:{rect:Rect;style?:OpticalStyle;cornerRadius?:number;tintColor?:Vec4|null;contentView?:T;id?:Key|null;namespace?:Key;effectIsInteractive?:boolean}):GlassView<T|null>;
 export interface ContainerFilterScalars {readonly minDimension:number;readonly maxDimension:number;readonly blurRadius:number;readonly innerAmount:number;readonly innerHeight:number;readonly outerAmount:number;readonly outerHeight:number;readonly bleedAmount:number;readonly bleedHeight:number;readonly bleedBlurRadius:number;readonly bleedOpacity:number;readonly shadowAmount:number;readonly shadowHeight:number;readonly shadowRadius:number;readonly shadowBlurRadius:number;readonly shadowOpacity:number;readonly shadowVibrancyContribution:number;readonly sdrShadowOpacity:number;readonly blurDistance0:number;readonly blurDistance4:number}
 export function nativeContainerFilterScalars(style:"regular"|"clear",minDimension:number,maxDimension?:number,scheme?:"dark"|"light"):ContainerFilterScalars;
+export function nativeInactiveContainerFilterScalars(style:"regular"|"clear",minDimension:number,maxDimension?:number,scheme?:"dark"|"light"):ContainerFilterScalars;
+export interface ContainerMemberIdentity {readonly index:number;readonly id:Key|null;readonly namespace:Key}
+export interface ContainerElementDescriptor {readonly unionIdentity:Readonly<{id:Key;namespace:Key}>|null;readonly members:readonly ContainerMemberIdentity[];readonly materialOwner:ContainerMemberIdentity;readonly surface:Surface}
+export interface ContainerGroupDescriptor {readonly style:"regular"|"clear";readonly scheme:"dark"|"light";readonly spacing:number;readonly elements:readonly ContainerElementDescriptor[];readonly bounds:Rect;readonly geometryDimensions:Vec2}
+export interface ResolvedContainerElement {readonly id:Key;readonly rect:Rect}
+export interface ResolvedContainerMaterial {readonly style:"regular"|"clear";readonly scheme:"dark"|"light";readonly profile:"active"|"inactive";readonly minDimension:number;readonly maxDimension:number;readonly progress?:number}
+export interface ResolvedContainerGroup {readonly groupId:Key;readonly sourceId:Key;readonly spacing:number;readonly elements:readonly ResolvedContainerElement[];readonly bounds:Rect;readonly geometryDimensions:Vec2|null;readonly material:(ResolvedContainerMaterial&Readonly<{progress:number}>)|null;readonly filter:ContainerFilterScalars|null}
+export function nativeResolvedContainerGroup(input:{groupId:Key;sourceId:Key;spacing:number;elements:readonly ResolvedContainerElement[];material?:ResolvedContainerMaterial|null}):ResolvedContainerGroup;
+export interface ContainerGroupOwner {readonly sourceId:Key;readonly index:number}
+export interface ContainerElementOwner {readonly groupId:Key;readonly sourceId:Key;readonly index:number}
+export interface ContainerOwnershipChange<T> {readonly id:Key;readonly previous:T|null;readonly current:T|null}
+export interface ResolvedContainerOwnership {readonly groups:readonly ContainerOwnershipChange<ContainerGroupOwner>[];readonly elements:readonly ContainerOwnershipChange<ContainerElementOwner>[]}
+export function nativeResolvedContainerOwnership(previous:readonly ResolvedContainerGroup[],current:readonly ResolvedContainerGroup[]):ResolvedContainerOwnership;
 export class GlassEffectContainer {
   constructor(options?:{spacing?:number|null});
   spacing:number; surfaces:Surface[];
@@ -131,6 +144,7 @@ export class GlassEffectContainer {
   groups():Surface[][];
   batches():Surface[][];
   backdropBatches():Surface[][];
+  backdropDescriptors(previous?:readonly ContainerGroupDescriptor[]):readonly ContainerGroupDescriptor[];
 }
 export class GlassEffectContainerView<T=unknown> extends GlassEffectContainer {
   constructor(options?:{spacing?:number;contentView?:T});

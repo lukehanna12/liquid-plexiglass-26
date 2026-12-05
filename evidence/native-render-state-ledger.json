@@ -420,9 +420,12 @@
         "env-public"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "docs/NATIVE_CONTAINER_V1.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
-      "limitation": "Observed static eligible shared batches, spacing and namespace keys; arbitrary scene/order and interaction."
+      "limitation": "636 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, retained registration order for named members; arbitrary private registration, replacement, active/interacting scenes and generation allocation open."
     },
     {
       "id": "geometry-container-bounds",
@@ -433,9 +436,12 @@
         "geometry-public"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "docs/NATIVE_CONTAINER_V1.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
-      "limitation": "First-member bounding shape and size extrema on measured domain; general union producer."
+      "limitation": "792 exact named model and presentation bounds joins, 354 public static/settled and history plans with 808 elements; realized rectangles explicit for dynamic route; arbitrary union producer and private transform/clip lineage open."
     },
     {
       "id": "geometry-container-union",
@@ -446,9 +452,12 @@
         "geometry-sdf-field"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "docs/NATIVE_CONTAINER_V1.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
-      "limitation": "Recovered angular SDF union and finite native topology; dynamic merging and general topology."
+      "limitation": "Recovered angular SDF union plus bounded retained-order and first current member ownership; 54 visible and 32 all-hidden masks; general native union selection, smoothing and dynamic identity replacement unresolved."
     },
     {
       "id": "geometry-container-material",
@@ -459,9 +468,12 @@
         "material-filter-scalar"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "docs/NATIVE_CONTAINER_V1.md",
+        "evidence/qualification/native-container-v1/receipt.json",
+        "native/container-v1/verify.py"
       ],
-      "limitation": "Observed min/max scalar projection; native raw offscreen material handoff not unrestricted."
+      "limitation": "730/756 candidate inactive group scalar matches (13,518/13,608 fields), 90 residual fields in 26 groups, 28 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open."
     },
     {
       "id": "material-public",
@@ -3060,7 +3072,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "5171e94ace78861685a787f05006ba6fb18f6e89",
+      "gitBlob": "ce2f356c606dbc2424b88574e6770e6fc4ef3a1e",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -3090,7 +3102,11 @@
         "sdf.transform",
         "sdf.transform-source",
         "source-capture",
-        "source-continuous"
+        "source-continuous",
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
       ],
       "exclusion": null
     },
@@ -3186,7 +3202,7 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "e090816857c5ad5d9e7f978732f65fefe01cc9b3",
+      "gitBlob": "ef4eb36146c4947f9cc0ff21da4ccbc545f5a85a",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -3427,7 +3443,7 @@
     },
     {
       "path": "types/api-glass-container.d.mts",
-      "gitBlob": "3d3a2e0b1d64fc2e12374336e13e426cc91f8e6f",
+      "gitBlob": "95f19d049d9df89a1c241426ced92acc729cb38b",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3602,7 +3618,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "32c19f9e3aa7519a806a4f26ab17c56601798afa",
+      "gitBlob": "a42544cb851238f0a7729cc6b8d4755f8f9440f3",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3621,7 +3637,11 @@
         "sdf.shape-materialization",
         "sdf.shape-word-and-cache-dispatch",
         "source-capture",
-        "source-scale"
+        "source-scale",
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
       ],
       "exclusion": null
     },
@@ -3903,7 +3923,7 @@
     },
     {
       "path": "web/api-core.mjs",
-      "gitBlob": "3476241dff5992af3bee988231fd3878548fbd51",
+      "gitBlob": "160e01c9779570696faa09e9a15f5b19ffcd34bf",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -3951,7 +3971,7 @@
     },
     {
       "path": "web/api-glass-container.mjs",
-      "gitBlob": "e793053d58884e3c74c17583555802112819edb8",
+      "gitBlob": "eeb491cf38f69e00bc92888138ea5229aae400ae",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4937,7 +4957,7 @@
       ]
     },
     {
-      "annotationSHA256": "32bc93af1826e69a394c7fdcf5b35d0c2770b582d71d5b76fa0b82a58d3d2064",
+      "annotationSHA256": "e3086d2e71639745d0011e3a5c8e2d6b8278a536f6010b8db44ede53b2e86bd7",
       "path": "web/api-core.mjs",
       "anchor": "export function glassEffect",
       "operations": [
@@ -4993,7 +5013,7 @@
       ]
     },
     {
-      "annotationSHA256": "8c3c5a92063616f9189ab6f192f8e635d3d278d9b6dac6254bc99cc39580eebb",
+      "annotationSHA256": "7924d82242bdcd3549bc5f8790ad362431c8fa71644e671f43bb0a10a686b289",
       "path": "web/api-core.mjs",
       "anchor": "export function material",
       "operations": [
@@ -5130,7 +5150,7 @@
       ]
     },
     {
-      "annotationSHA256": "da87f71af2c24c43ef05893d9ee217b60858c27c51a4ad622df00dcebd2e854f",
+      "annotationSHA256": "e03c89466b80ae3ef0a55f2775d1fc58b2f6ac92175ddf7318e91fd38f04d35b",
       "path": "web/api-core.mjs",
       "anchor": "Explicit host mapping",
       "operations": [
@@ -5154,7 +5174,7 @@
       ]
     },
     {
-      "annotationSHA256": "61d99308210ff1737ca889238ab20f15bdf6c1bf5b5a464038eadfd36fc38034",
+      "annotationSHA256": "77512598d3aeb56dfaeebd559bbcf567a781b10ef384142ee9959314ee8a6d83",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectID",
       "operations": [
@@ -5178,7 +5198,7 @@
       ]
     },
     {
-      "annotationSHA256": "e13400ccd3babe00d12d3b5cea8715cb5eebf7c601c62a0d243c90ace7764df6",
+      "annotationSHA256": "542df701933ee5f96a8f48ec97250a504267332abd34830dc2337739a78f0209",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectTransition",
       "operations": [
@@ -5202,7 +5222,7 @@
       ]
     },
     {
-      "annotationSHA256": "e1dc48d0bbe1193ff569e530d66baf1c8562ed0454f7f387fae80f44b43f4fd8",
+      "annotationSHA256": "37a6849da6a96192df201cd40d61341396318edec34bd6213e3a094d2aba00cc",
       "path": "web/api-core.mjs",
       "anchor": "glassButtonStyle",
       "operations": [
@@ -5242,7 +5262,7 @@
       ]
     },
     {
-      "annotationSHA256": "997b8e81e5e9fed9daff6c84bb2cc87cfd7353b9ffa4b34524f76389803a7ce8",
+      "annotationSHA256": "a8a039fb6c3dc6594f9282894b721fe923c59cfbac9268fcea1cca468bd6f4f2",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeSDFUnionPair",
       "operations": [
@@ -5266,7 +5286,7 @@
       ]
     },
     {
-      "annotationSHA256": "8c570ddb14020aeba1a558a6d961d6b4420f3a9ca99f5ac5d0e2b547d050c147",
+      "annotationSHA256": "74b411ce6718665851f96c7d52782c3bafec1b4174697841fe0bd6bde180f681",
       "path": "web/api-core.mjs",
       "anchor": "Portable source-over",
       "operations": [
@@ -5290,7 +5310,7 @@
       ]
     },
     {
-      "annotationSHA256": "6ad583abce983b8ff30448fe9a1273a90258b7733464e8c3cd696d0ae8ed36c3",
+      "annotationSHA256": "18c7decf9790d14c6b6669ccaf9d3d243f641f8f00145975f2ba7588986bad0f",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectView",
       "operations": [
@@ -5314,7 +5334,7 @@
       ]
     },
     {
-      "annotationSHA256": "162b3500d83cab2c88cdb6bb1fa41bc56b89035c8c3472fcf92eb8ad60a66500",
+      "annotationSHA256": "c963e3634ed53213fdbd757b7d9556cc85d41bcd6ffe4bfa3ea68b8897469c3d",
       "path": "rust/public.rs",
       "anchor": "material_with_context",
       "operations": [
@@ -5338,7 +5358,7 @@
       ]
     },
     {
-      "annotationSHA256": "451105e830bcbc579c753f642443198ae0bf310d864ad8b1eb9d51011541ac04",
+      "annotationSHA256": "769991a71fc99f26c185d2286bedbde36ce27e0e99cd107b5d69d3c51c192f17",
       "path": "rust/public.rs",
       "anchor": "union_field",
       "operations": [
@@ -5362,7 +5382,7 @@
       ]
     },
     {
-      "annotationSHA256": "0283590c2e15922809f63639996150c609dc6ef4a6db55ca7329a6c6e5b450b7",
+      "annotationSHA256": "831a02de2a65c5fb01c61a0205167be741831f43777c89652a4312821dc060a8",
       "path": "rust/public.rs",
       "anchor": "Authored host transition",
       "operations": [
@@ -5386,7 +5406,7 @@
       ]
     },
     {
-      "annotationSHA256": "d87191a268f04f9e38112087bebfdf1d75b0fcd1aaf31f79ea45322677b6108a",
+      "annotationSHA256": "f1a0cc33812495f9fb13000c8ff898ff5e92ffcacbc755c7c4d203abdfa40d1a",
       "path": "rust/public.rs",
       "anchor": "interaction_step",
       "operations": [
@@ -5410,7 +5430,7 @@
       ]
     },
     {
-      "annotationSHA256": "2a7fab351bb60bfda4d0fb730483a3cd5cee08b395c879d3b78804fed667144c",
+      "annotationSHA256": "e1910ee3b7a8867417a12bedca380a04614b4483a8debd3e8420d42b5b9bedd1",
       "path": "rust/public.rs",
       "anchor": "sample_resolved_group",
       "operations": [
@@ -5434,7 +5454,7 @@
       ]
     },
     {
-      "annotationSHA256": "ce47ae1f073ae3898c838df43b4c1609a4107a41e0c8d6339cbf7c94097237a3",
+      "annotationSHA256": "577330cb469c6affe1226854259ea51f234b996a9dc326636ac84bb6bbf909d0",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5733,7 +5753,7 @@
       ]
     },
     {
-      "annotationSHA256": "7bef3cc432fd0450c57f598cdca2999e5187ad3c301e6c80cf16ca7ee90cfed1",
+      "annotationSHA256": "07c00df702886b98d6a32ec1781ffc07a9e816fc6e0494b6a61e259b43eda19f",
       "path": "web/api-core.mjs",
       "anchor": "Explicit host-supplied half rows, not a recovered automatic adaptive producer.",
       "operations": [
@@ -5757,7 +5777,7 @@
       ]
     },
     {
-      "annotationSHA256": "d88c6e38ba66ac91b4d0fc19a2bbcc742cce9d83afe372fc456ae87c9feed42d",
+      "annotationSHA256": "ecf027da87bbd83529d726a0b2c508a145a899b3caf356269f827a980be7ed52",
       "path": "rust/public.rs",
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "operations": [
@@ -5781,7 +5801,7 @@
       ]
     },
     {
-      "annotationSHA256": "e3575f451fc437ce55b59152bdb9a02414b24aeab419fd8a4dfe684151c63884",
+      "annotationSHA256": "abbda237eef8c00c437c7fe82ef27681f4048dc823ceb485d047af5e7ce9eda6",
       "path": "web/api-core.mjs",
       "anchor": "Target-observed QuartzCore affine YCC constructor.",
       "operations": [
@@ -5805,7 +5825,7 @@
       ]
     },
     {
-      "annotationSHA256": "f02614a5edb20ccc28cfd084a036ff237474f9dbc295f3c4546212f0ddf06ccb",
+      "annotationSHA256": "ce06cb4f9376aad72817b9a05c41d4ea8d74d1402be3bafc4395bb253aef3d29",
       "path": "rust/public.rs",
       "anchor": "Target-observed native YCC affine matrix constructor",
       "operations": [
@@ -5839,7 +5859,7 @@
       ]
     },
     {
-      "annotationSHA256": "eecb67e0cbb7825e9cb959e1daffe7efe466d0b1b24ab6a547dea0e70bd0083a",
+      "annotationSHA256": "30cec63c6ceaa65aa403fd530172a61dbabc219aa1483dfbb26603bce40253f2",
       "path": "rust/public.rs",
       "anchor": "Sparse target-observed native YCC affine constructor",
       "operations": [
@@ -5863,7 +5883,7 @@
       ]
     },
     {
-      "annotationSHA256": "a545725a8151e7b013d28dcd4d6ab2ad85d3b265408d2c6ed8dc6df892e04bf4",
+      "annotationSHA256": "8f363d393f0b2d1f8e7a70b3a3dfd188e135405f72f4f17b4bf3dfb191a09049",
       "path": "web/api-core.mjs",
       "anchor": "Bounded settled 320x64 static untinted Regular capsule selector.",
       "operations": [
@@ -5887,7 +5907,7 @@
       ]
     },
     {
-      "annotationSHA256": "761e7d1e2aad6ae5a477a913705419b39f33a72f58091b382baf4ddecfa222c5",
+      "annotationSHA256": "2561a53010a79e103928a2e03843d19ebba50ec9e2078b3b49d6ec7b79af0d75",
       "path": "rust/public.rs",
       "anchor": "Bounded settled 320x64 static untinted Regular capsule binding.",
       "operations": [
@@ -5956,7 +5976,7 @@
       ]
     },
     {
-      "annotationSHA256": "97b5bc277ebad0722c872d5f3f57bde368f7536e805863653074586229d0256c",
+      "annotationSHA256": "0a8dc2cf5ce399a197ba78572e00603e17b88bafb438e530b56982f6a8e87447",
       "path": "web/api-core.mjs",
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "operations": [
@@ -5980,7 +6000,7 @@
       ]
     },
     {
-      "annotationSHA256": "cba3653a7028d008d7645bfcbf7f2ae6883f3497413d7b29fa1341ef20e50a52",
+      "annotationSHA256": "a779130d7779b345d4285b47f9acdd83e7b10e00de196488a691e6c552865385",
       "path": "web/api-core.mjs",
       "anchor": "Bounded settled Regular capsule handoff",
       "operations": [
@@ -6004,7 +6024,7 @@
       ]
     },
     {
-      "annotationSHA256": "7b5b015de694f3898b38d23c86b7c52f22d487cb76d513bfb373cdaf2d7443d1",
+      "annotationSHA256": "deb7b6bb1dad28ee6ab4cd56a4113221a81416053177b46e7dfe577e1c4f1df1",
       "path": "rust/public.rs",
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "operations": [
@@ -6028,7 +6048,7 @@
       ]
     },
     {
-      "annotationSHA256": "f62c1d466b4b7d98e0873c00a9f2dc8723d85007eb44797472c648bb17519bc3",
+      "annotationSHA256": "63d879d20a8698ae7bdb4d7a86325a33f140422ccaeb4af18dd2aabc7635d06b",
       "path": "rust/public.rs",
       "anchor": "Bounded settled Regular capsule handoff",
       "operations": [
@@ -6052,7 +6072,7 @@
       ]
     },
     {
-      "annotationSHA256": "b3ced44cef1a5f28bbb5dda81fe03d49351af7fbf514dc0cb34b1ddbce0df976",
+      "annotationSHA256": "5bf368446832d9257dcb639c5d046cd2ffa806d3d3806f6d769501449da6184f",
       "path": "web/api-core.mjs",
       "anchor": "Host backend routing; never mask shader, validation or device-loss errors.",
       "operations": [
@@ -6133,7 +6153,7 @@
       ]
     },
     {
-      "annotationSHA256": "3c9e972f286f3d2ba0bf74f5d7c52e0e1e8e75f9b7e6771df48681e91bb2661c",
+      "annotationSHA256": "1b1b9df09267e1e3b5d714b6b59954818dab9e40bcff3c6a1ab688600afebb21",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_face_binding",
       "operations": [
@@ -6185,7 +6205,7 @@
       ]
     },
     {
-      "annotationSHA256": "ca40b8dc01cf793e144493b8524b91dee9fad57e42b55c395183f096f46bf4f3",
+      "annotationSHA256": "e8a5d4b6a02ca8e60b7a273ec03c6e60d339d83348b319bf72b5def6aadfccf0",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6393,7 +6413,7 @@
       ]
     },
     {
-      "annotationSHA256": "afa296fab3a4c3cf32610a79a69fe9bc6022b821cf1dff584a54693835c2e6d2",
+      "annotationSHA256": "cfbd598022a10a6ec4a70d6807df7b626ad253ac528a2d32b655c23513fb7084",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_frame(",
       "operations": [
@@ -6426,7 +6446,7 @@
       ]
     },
     {
-      "annotationSHA256": "f8967ae15339cd590f39e5901335f9c9522fd63355886e3feebf453a416874d0",
+      "annotationSHA256": "de592e6ad9a23ed5e030ffcf423938abf8bf5025db561bbdaeed7b26a2344c91",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeRegularCapsuleResolvedBinding",
       "operations": [
@@ -6450,7 +6470,7 @@
       ]
     },
     {
-      "annotationSHA256": "9a4eba539d6f3c09a9b8b26c3aa148aee05e3396c6ed3559063c5d5a8d09be90",
+      "annotationSHA256": "ae7278e65c318b22ff0a3d6fffa051b976349cc0b519a26442b56437abfbf6b7",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeRegularCapsuleEffect",
       "operations": [
@@ -6474,7 +6494,7 @@
       ]
     },
     {
-      "annotationSHA256": "4a7f73114bd81a5c6d1a407be35c826cc9f093a319313b7f067b92b982267295",
+      "annotationSHA256": "e5045a401063726b49cabcd2953b7ea3413c3924bbd06316ef81c9a1acf18e66",
       "path": "rust/public.rs",
       "anchor": "pub fn native_regular_capsule_resolved_binding",
       "operations": [
@@ -6498,7 +6518,7 @@
       ]
     },
     {
-      "annotationSHA256": "4563ef4f24729f4637c3804aecbcd11f1279ec24198a37bfa38c0b7072078a73",
+      "annotationSHA256": "6fa1d82ff89024e9e783bfebe3ac31e9f0f3c41d8dedbbf524ca5e11b24d20a7",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_native_luma",
       "operations": [
@@ -6790,7 +6810,7 @@
       ]
     },
     {
-      "annotationSHA256": "a8d6dde4fe076f7193058a5ef311dc29d364112d6ce0bbfde85563c67fceb9e4",
+      "annotationSHA256": "d417076ef62d3f55fda00600aaa4601f5393a13ad08cb33ba8ef4141c929be6e",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -6842,7 +6862,7 @@
       ]
     },
     {
-      "annotationSHA256": "29e54b9aa9dafc6cbe377e0adffd582716e3806d060606db89c7a06dbf834952",
+      "annotationSHA256": "6dc6ab7a553d7f46d6e5f72eae41216f98a5aa0192f4becaa3c9634728011ed1",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6880,7 +6900,7 @@
       ]
     },
     {
-      "annotationSHA256": "c486ede260ff491d1df6b5b23beb31d6f2e8fadda2e8802425e75f363f3f2bad",
+      "annotationSHA256": "0ca21209bed4f834f1db1ac74b13bf860cc64f9d3dde370f80d941b66ba213a0",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -6904,7 +6924,7 @@
       ]
     },
     {
-      "annotationSHA256": "0941f6c576372258f53b4e4ca1eb551e66d11f1d9df3827144d1f55f91f679f2",
+      "annotationSHA256": "72739a89fb178df4f45fb3ba428e3b5f865d95a54b6cdc3d611a48098030452f",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7020,7 +7040,7 @@
       ]
     },
     {
-      "annotationSHA256": "35094d0aecf5b1c68cf310b9c153db7dae7a83789efc6212fcd8e61d984a620f",
+      "annotationSHA256": "d32a888f5c039857f88437b65e8afbc45b21698f4012c5b7de449a67c33cd34c",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -7044,7 +7064,7 @@
       ]
     },
     {
-      "annotationSHA256": "b8cc025e02948947c68a51b6610868d51851f1a08823bf6680b850451b3b3712",
+      "annotationSHA256": "a9fed3c44ae8289df547dc57ca0681dc862ac0d9a5bf26e8fbe787b7466ca6ab",
       "path": "web/api-core.mjs",
       "anchor": "export async function renderResolvedFilterFrame",
       "operations": [
@@ -7068,7 +7088,7 @@
       ]
     },
     {
-      "annotationSHA256": "b4b059b4ef3283c6d25234e5f391af4332d5f5cb5c666542e37df0768e956207",
+      "annotationSHA256": "fcfdf6a37d012f91d7bee954a3b6e5eed3adbf02fc10088c686de284c6b29871",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7138,7 +7158,7 @@
       ]
     },
     {
-      "annotationSHA256": "58f1adf159b26844496af0838d59ecd389a5282a86cade5de64dd3301982d803",
+      "annotationSHA256": "9315b823d7159b3b83507f56e5a68d97cecf325a08296d10c54487077b5af046",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7174,7 +7194,7 @@
       ]
     },
     {
-      "annotationSHA256": "c641bd3b094d68d94060df3f5d09119ccc29da253a865755e6c3407d93ae3dc0",
+      "annotationSHA256": "51712b9a6b8376842d1582f27297778b916bd8cc32488f2e4c369157d58b2d59",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -7198,7 +7218,7 @@
       ]
     },
     {
-      "annotationSHA256": "a78f4b2a592b7cf4f6812ac943cd5efbd5384920926857e215950c7e2b5d99ce",
+      "annotationSHA256": "f0cdae3244fabc55f4d1106945d64c99eb0683f35da6208241a5903d37c5de20",
       "path": "web/api-core.mjs",
       "anchor": "function uniformLatticeLevel",
       "operations": [
@@ -7222,7 +7242,7 @@
       ]
     },
     {
-      "annotationSHA256": "588a07e460ecc52356e054006b9730331520da33f7233307600fa771fbb8d8d8",
+      "annotationSHA256": "d88337546a3733004fda97286562afbd51726fa6498ffb0fec4f46ea9fc70172",
       "path": "web/api-core.mjs",
       "anchor": "function observedCapsuleGeometry",
       "operations": [
@@ -7246,7 +7266,7 @@
       ]
     },
     {
-      "annotationSHA256": "79f5bee814c8fba246692420c20129f5494e3a74ecde273ebfb1c381764ebef9",
+      "annotationSHA256": "fd1dfbd62320f876e2c0504ae7c9992fc2bc7bb850fa0f57f8710d032010b09d",
       "path": "web/api-core.mjs",
       "anchor": "export function resolveSceneMaterial",
       "operations": [
@@ -7296,7 +7316,7 @@
       ]
     },
     {
-      "annotationSHA256": "205c7391d516f72601e1b59d109ba13bb79ca953cb2a511db4cf03f58d02ea0b",
+      "annotationSHA256": "9552278507174bdb03153fbf1822e2a7fbc418352d21332501cd9aae77cb2472",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7325,7 +7345,7 @@
       ]
     },
     {
-      "annotationSHA256": "553107ca69df7fa50947bdbdf2c73c01daeca24a39a149c3f0e04606ec17fb76",
+      "annotationSHA256": "7753e59a9b4ddc90aa8ac14c07d7b4962d7f3b6eebc6cc1f447628ee5c9085ba",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -7349,7 +7369,7 @@
       ]
     },
     {
-      "annotationSHA256": "291de58e806103ca3be5ecfc9de3a9be06c53c5f519ec627811158f1b93a52eb",
+      "annotationSHA256": "e42252a2eee34d6a85a23b7e9231c516bd43aa13555b5229e3dc645c18acf94c",
       "path": "rust/public.rs",
       "anchor": "pub fn resolve_scene_material",
       "operations": [
@@ -7373,7 +7393,7 @@
       ]
     },
     {
-      "annotationSHA256": "c469189c67d57d8d82b062f62cc6c15bf30179dcec073043ad473ea50807e184",
+      "annotationSHA256": "b9e7fe09acd9c10546c23e4a817d515bcf226c76d653c35a48a1d9160c5adebc",
       "path": "rust/public.rs",
       "anchor": "fn resolve_for_scene",
       "operations": [
@@ -7397,7 +7417,7 @@
       ]
     },
     {
-      "annotationSHA256": "55923239a5319e6c4837cf7d9352b3a9ccff83657f1ac809701cc1f0c97445a9",
+      "annotationSHA256": "e2120144b5a2a33f852c634ef55d24e48ecc76f152ad880325f4a2087d0e0c4d",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7480,7 +7500,7 @@
       ]
     },
     {
-      "annotationSHA256": "4d0a80dc3f797b454e4f790251dd07bb681fac0be50f39a4f80558ddcabf9b42",
+      "annotationSHA256": "98b79fd765c6147f839f42adaa6500c31e1ecbd4a1a1bf489f5415a599438411",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7490,7 +7510,7 @@
       ]
     },
     {
-      "annotationSHA256": "ced7ba0f51d2a02b295ddb9e8b269d49e7c970acebe91d8b793ed64de393e8f9",
+      "annotationSHA256": "b089fed515a20f78af8dbfe5ca37a58869eaf2474b092d028ba34769731f690f",
       "path": "web/api-core.mjs",
       "anchor": "function observedOffgridLevel",
       "operations": [
@@ -7514,7 +7534,7 @@
       ]
     },
     {
-      "annotationSHA256": "99343026b9275791743db742823663b1b3a4878f8cdbdc8ac7e59d5142213c63",
+      "annotationSHA256": "64dfc1b7f0acc616236ea92588806267e0171ba997c8a53c70c66ecc88a86179",
       "path": "rust/public.rs",
       "anchor": "const LIGHT: &[(f64, u8)]",
       "operations": [
@@ -7564,7 +7584,7 @@
       ]
     },
     {
-      "annotationSHA256": "d77ad3f83b1a49113470b417a288fbcf61048857a967b77a46178f4879c3b543",
+      "annotationSHA256": "e35940d6ea66775cf26c37163d9610929ee7238aa0c66a260bc2273a7cbb249e",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7593,7 +7613,7 @@
       ]
     },
     {
-      "annotationSHA256": "cb7a41eb7efc40c2d1d36a26cc051c2a6142b81e15972cbb5e06c1321fe7a927",
+      "annotationSHA256": "bb55b58ad75af3573df5028d17923cd07d67c06c31fe78781321821ff7837480",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9215,7 +9235,7 @@
       ]
     },
     {
-      "annotationSHA256": "174058e9f5eb33662f63deab39788551c8d3c273a68bb33998be89492f87d27e",
+      "annotationSHA256": "a2c6bb7cdd16bb8f3679277cbf14c253266a8c061010370efd1855e5f0ea67ef",
       "path": "rust/public.rs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
@@ -9585,7 +9605,7 @@
       ]
     },
     {
-      "annotationSHA256": "24a2f74bd102259d79de0d6ad8e5a6c3277bb834084d54423a81936845343c4c",
+      "annotationSHA256": "c5f3852b60b5f91af17f0d02e14666a1b9a7eac6f1caeabcdf97fd570157a130",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeContainerFilterScalars",
       "operations": [
@@ -9609,7 +9629,7 @@
       ]
     },
     {
-      "annotationSHA256": "3225d40ae62d8ee78875d733dc7362964e12243388417ccc32daa19769d07cd9",
+      "annotationSHA256": "87e5ff9d3c3894b0050aaee418d4d616b8bfc1007483fe95bb3a7196b2aee254",
       "path": "web/api-core.mjs",
       "anchor": "function collapseContainerUnion",
       "operations": [
@@ -9633,7 +9653,7 @@
       ]
     },
     {
-      "annotationSHA256": "ae5623fb9cf854c37d7ff88e8782f42a1221942640c2957dcf42484b81eeda3d",
+      "annotationSHA256": "9007aa4902557b081711d3d908cd00403f8c258f80789cdb5b99afd9446905f6",
       "path": "rust/public.rs",
       "anchor": "pub fn native_container_filter_scalars",
       "operations": [
@@ -9657,7 +9677,7 @@
       ]
     },
     {
-      "annotationSHA256": "9fffdc58b5eca9b3c67e8a8168b7f2bb3bb9b7fdfa06e58036be377e72c0edaa",
+      "annotationSHA256": "e04501e184680103b3caf4c0b0b4aae8e1a3861457c6019ad9e7652cfc2901ac",
       "path": "rust/public.rs",
       "anchor": "fn collapse_container_union",
       "operations": [
@@ -9681,7 +9701,7 @@
       ]
     },
     {
-      "annotationSHA256": "30406e419964147872fd353c3446593bf9c12d023112cf11f22801d318370c64",
+      "annotationSHA256": "d52a1e91c7b731c741bc01c580fb91048d197db15a704c686462124eed5cb910",
       "path": "web/api-core.mjs",
       "anchor": " backdropBatches(){",
       "operations": [
@@ -9705,7 +9725,7 @@
       ]
     },
     {
-      "annotationSHA256": "4d129c1504c3f4cca08fbc4aaf7537df38d66c9d2d10fd15ef0862fbca48d8cc",
+      "annotationSHA256": "e530409fa0ffc46c7a07985902885000ee399a81c2f947258240e205f5972893",
       "path": "web/api-core.mjs",
       "anchor": "export function resolveContainerBatchFilter",
       "operations": [
@@ -9729,7 +9749,7 @@
       ]
     },
     {
-      "annotationSHA256": "29a0a507fb7c0148c836ffb770cf1a36b9b618afd50b1d5ddc59bd6a4becd5e8",
+      "annotationSHA256": "bb289b085fc4f3c3115a551f54e3f31847129acaab2796d40fb1de3599aff1b2",
       "path": "web/api-core.mjs",
       "anchor": "export async function renderAirUnionFrame",
       "operations": [
@@ -9753,7 +9773,7 @@
       ]
     },
     {
-      "annotationSHA256": "367d4d5e9393cea0e6a1d058f612d631ffd082839f3ce2a43d87f69579279ca0",
+      "annotationSHA256": "a214e7f7930fa85f456a3c8db72132fa3dd3e47fa527b96e80cff66ad72c23a1",
       "path": "rust/public.rs",
       "anchor": "pub fn backdrop_batches",
       "operations": [
@@ -9777,7 +9797,7 @@
       ]
     },
     {
-      "annotationSHA256": "c363f0c8a2289dea0bbd4b85e3797dd174a2b10c84cfe413fdd14d297458d023",
+      "annotationSHA256": "8c6fa63dccc30de5772586bea3b190078d2cefe676d86d07fdd7ffdc9fc5fd23",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_frame",
       "operations": [
@@ -9811,7 +9831,7 @@
       ]
     },
     {
-      "annotationSHA256": "bc600675477be7e62d50509f46aaef65ba599fa552d7d0d2fd2bb4b0a619d3bf",
+      "annotationSHA256": "067cee48a53cc6b997dd52ffffb5fdb6a74bc01f33e48968aa73981b7fc1b5d7",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeContainerAppearancePlan",
       "operations": [
@@ -9855,7 +9875,7 @@
       ]
     },
     {
-      "annotationSHA256": "bdae2f4ca6b4b2a47e9a149156474e8ccea043724138c61f3f03033ab32c560f",
+      "annotationSHA256": "6ebed7bca6c12dcb6da2426ddc23da17117ed942d5ee4465ed5b43a81aafd5b9",
       "path": "rust/public.rs",
       "anchor": "pub fn container_appearance_plan",
       "operations": [
@@ -9879,7 +9899,7 @@
       ]
     },
     {
-      "annotationSHA256": "36594d54c29a2349bdc6f5adc2e2e2b6cfbc9698a20f5df8dbcf5f61093fa031",
+      "annotationSHA256": "5196dfb7dc5d4e882bf98de45b2789d4b0817fd1bdd55e2b8ae9b0204c733352",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_with_tint",
       "operations": [
@@ -9923,7 +9943,7 @@
       ]
     },
     {
-      "annotationSHA256": "389a58baf4c6b7a19474e1a27886cd27fa94356b8737d06e41cd9c0a972a7607",
+      "annotationSHA256": "e953ee3db6986b54fb1e90b5003679b93366cbf06a6876bd2b403d733cae8d05",
       "path": "rust/public.rs",
       "anchor": "pub fn native_sdf_union_pair",
       "operations": [
@@ -9947,7 +9967,7 @@
       ]
     },
     {
-      "annotationSHA256": "2d5f0117236c39cb8a7d589212b602252908861d13c6d888153576c441b4f554",
+      "annotationSHA256": "0f14341bd63f87e9d1321c94f0ee17cc3eed388eb06bbe99c483e9d9b614bce7",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeMaterializationPose",
       "operations": [
@@ -10006,7 +10026,7 @@
       ]
     },
     {
-      "annotationSHA256": "b5b68ad11abd4cf51753d32f2ea5abb5c7157479d759a721e9de823eb29ace91",
+      "annotationSHA256": "a4ac1dd8f6e9fae6bf13dd30f7cdde87692d7f07f08e59a7afc9c6706a4f6911",
       "path": "rust/public.rs",
       "anchor": "pub fn native_materialization_phases",
       "operations": [
@@ -10250,7 +10270,7 @@
       ]
     },
     {
-      "annotationSHA256": "27424831cf41b7d1b5c579863e649760a492f1107d297dceb4ada1e888851b84",
+      "annotationSHA256": "8916ec53a95ce25e82884f8a3289722c7dcaa08bfce0cf519bf8764695ed4385",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10319,7 +10339,7 @@
       ]
     },
     {
-      "annotationSHA256": "97bee4282a70ac5d61cadac41dd6b278a625fe01e129fc2cdfc0f10df7c8d89c",
+      "annotationSHA256": "d9f192e3992a6951b3225c2f3bddfa10b443f0f744c9c10b1de65b36d7c5e986",
       "path": "web/api-core.mjs",
       "anchor": "nativeResolvedBlur(0,blurContext)",
       "operations": [
@@ -10343,7 +10363,7 @@
       ]
     },
     {
-      "annotationSHA256": "1336a1f0a87229c2c3d9e91314393c71d8b9f713009a833b1553ba9951023a0b",
+      "annotationSHA256": "6b83b78b1eae9e41d242ac0418d293cd3deae9d443732ae3174a17eea1dd2171",
       "path": "rust/public.rs",
       "anchor": "pub fn native_readback_transform_scale",
       "operations": [
@@ -10367,7 +10387,7 @@
       ]
     },
     {
-      "annotationSHA256": "27adb64fa340c74d51673fda46e0dfc404cbccc4081f27964eae057369ca4570",
+      "annotationSHA256": "d545dc0455b458e5bac8d8f27c416c7b48b3794d66bddd41a6649c9890a8df26",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_blur",
       "operations": [
@@ -10391,7 +10411,7 @@
       ]
     },
     {
-      "annotationSHA256": "048ab1152377d5a0ece43e0ff2923a31061ab59392595a07570d54bc657ede79",
+      "annotationSHA256": "a87797ce8d9ee1daceda416dd8e5112a14dfee0ae329c21c19d15904f3092672",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_blur",
       "operations": [
@@ -10435,7 +10455,7 @@
       ]
     },
     {
-      "annotationSHA256": "67b80c0142695d019e0b083b6c3510bfcce649fd89de929a398f645042d0361f",
+      "annotationSHA256": "0f04ad45062547d6f574ec30cb3570b7eb88c669e2486b0138d6a43244804730",
       "path": "rust/public.rs",
       "anchor": "let dimension = (f64::from(width.max(height) as f32).log2() as f32).floor() as u32 + 1;",
       "operations": [
@@ -10479,7 +10499,7 @@
       ]
     },
     {
-      "annotationSHA256": "e12e27cc9f0ca2567a6b4db1ccf12da49e3420885ddb24c70e8faa1c9e4fa6af",
+      "annotationSHA256": "98e7c6a2ef1bcc0faa65ded45126722935109cae12fac1607f9c8361b44b394a",
       "path": "rust/public.rs",
       "anchor": "let squared = (a * a + b * b).max(c * c + d * d);",
       "operations": [
@@ -10555,7 +10575,7 @@
       ]
     },
     {
-      "annotationSHA256": "14a448867f5abfea99ff9ea7566f68fd84f8a1fd066acc2fc995cead556801b6",
+      "annotationSHA256": "047c875718658da87b304487e492052f4da2144504e6bf14dcaac64c60ff2a75",
       "path": "web/api-core.mjs",
       "anchor": "const observedColoredLevels",
       "operations": [
@@ -10592,7 +10612,7 @@
       ]
     },
     {
-      "annotationSHA256": "af1e2a5940923db810f3b2a95758f490321607f4bed346045710546c8d010e45",
+      "annotationSHA256": "4e8c4f61d2ce219950166aa2628c37fde347c8d2436d2806a48f519412b1382f",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10621,7 +10641,7 @@
       ]
     },
     {
-      "annotationSHA256": "fd857af9e636218f6fc655ac04576459f2258c83cc6bc4ebe4c6554c44ee4ebb",
+      "annotationSHA256": "069180a180b33d81f2b7e45877a0d5a9680e470c8985ec0a9363a32ee605f047",
       "path": "rust/public.rs",
       "anchor": "const COLORS:",
       "operations": [
@@ -10645,7 +10665,7 @@
       ]
     },
     {
-      "annotationSHA256": "5da69a60ec07b7a28cfb4fd0e03df1cfc622f6dbed572a86dd652bec02d96004",
+      "annotationSHA256": "a11303c30ea2f7d6e6a0aa083f5553ff8910f23b30075bf93cd5f789d7bd680b",
       "path": "web/api-core.mjs",
       "anchor": "let renderRows=rows",
       "operations": [
@@ -10669,7 +10689,7 @@
       ]
     },
     {
-      "annotationSHA256": "71ce366bb2087de190bca388a87ad5adc0a3bcabf3087e8bb80d61fbb606cd74",
+      "annotationSHA256": "d964567a5f7909f502eb54dfa3e8ee98690ce02c3f4df2106e4866a77c3c5936",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_uniform_srgb",
       "operations": [
@@ -10693,7 +10713,7 @@
       ]
     },
     {
-      "annotationSHA256": "4307b66d0111d7f09ba9d38b9c9c11f977cb999d5dc1ac8101fc3a1ce6bc7fb7",
+      "annotationSHA256": "49ff3b0cc730e5a83723ee2702f6bf0e078ca2e4459e67c752f4380e1d3bedbd",
       "path": "web/api-core.mjs",
       "anchor": "const observedGraySourceCodes",
       "operations": [
@@ -10717,7 +10737,7 @@
       ]
     },
     {
-      "annotationSHA256": "7e32f142af8f3b1a8107501c9a3a5d3f16bc707d1c858efa006dfea3466d42d9",
+      "annotationSHA256": "c77b8a073d58972ca1394c2b8b3d15c2036d5d7216062058287cf0e2669e668c",
       "path": "rust/public.rs",
       "anchor": "const GRAY_SOURCE_CODES",
       "operations": [
@@ -11005,7 +11025,7 @@
       ]
     },
     {
-      "annotationSHA256": "e1dec8afdc95a29a70c85ab75998e6fea841d3a619efc540676b5a872880b3c7",
+      "annotationSHA256": "bde379203c3189880d33186394d19e6b01b44213d0b00a87553bf89df00c12a5",
       "path": "web/api-core.mjs",
       "anchor": "function observedClearGeometry(surface)",
       "operations": [
@@ -11029,7 +11049,7 @@
       ]
     },
     {
-      "annotationSHA256": "3b6953ece2b9a7c7e12b4ebbd4d9cfe3b4794f543c94e9467e427f212374cc6f",
+      "annotationSHA256": "25e363f843f0cd23e010c370806406d70afda047ffc041e331ed352aaa15b87f",
       "path": "rust/public.rs",
       "anchor": "let observed = static_regular",
       "operations": [
@@ -11053,7 +11073,7 @@
       ]
     },
     {
-      "annotationSHA256": "bcd8e9104e0cd85b44fcea1c8bcc0d2b6ec2b9c5523d8333d874d76593316817",
+      "annotationSHA256": "5dcb4678720e3fc123b90c1e2e2cd05d3da13b77538165d1c1f3201b0ca99637",
       "path": "web/api-core.mjs",
       "anchor": "function observedStaticRegularGeometry(surface)",
       "operations": [
@@ -11077,7 +11097,7 @@
       ]
     },
     {
-      "annotationSHA256": "63c02a148f908a28daa206022c452a893751fcbb60288dc5e72286b730d9e793",
+      "annotationSHA256": "2be32f31b823c1f550e5fbcb5fa912437eb1a7d4d3636178e912edd0501aaff8",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -11101,7 +11121,7 @@
       ]
     },
     {
-      "annotationSHA256": "688f9fa65c3b11767d50b2d3a6b9dab5e3c03c51964069982871d30732c991ec",
+      "annotationSHA256": "4fbce9da9ebb4edcc4986ee61efd521a636d8a70a90aa331229ba1a9cc297407",
       "path": "web/api-core.mjs",
       "anchor": "function observedClearGeometry(surface)",
       "operations": [
@@ -11125,7 +11145,7 @@
       ]
     },
     {
-      "annotationSHA256": "9bdfcc24a8eac4a5c1ef4f46c2956898f9197712e0b18567aa477e8a3d1256b1",
+      "annotationSHA256": "68555cba396b87c608418dcb6f7be5b86d5b89bb1b52466fd88b6b0c60396d2d",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -11170,7 +11190,7 @@
       ]
     },
     {
-      "annotationSHA256": "2e88fec48b6e4cc8dff560bbbbafb10475c57b3dcf4d8dbb2c4e21752422fc02",
+      "annotationSHA256": "3b1b72a60383a947bb7e58b4da9f7445e2203392fb7e6eb35e2d457258ff8e6d",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -11199,7 +11219,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e774358a1110df64683b7c7dbac95430ef83e434922f915be7f1f6d6da599be",
+      "annotationSHA256": "f1467144481512bc9571df0e602398beff7a49e03d124ae562eb04a1f3c974ae",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11270,7 +11290,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc69ee1c0304cfd549b84ef14d70df0a9ed239e8677d87ca15dc61b7f140e366",
+      "annotationSHA256": "318cfeef0a2af7ab557c78e1272c7762af3d4b3c910a1e5a08642c83f5b0a479",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11320,7 +11340,7 @@
       ]
     },
     {
-      "annotationSHA256": "a7bfeb5a8dcee49d40d19108b0051b47446f5ddab3a79a6359e6199c2fe46cf7",
+      "annotationSHA256": "9ca8895f772e4f8c86b94dbf129e8eccbf718c344fcde3d5f70ce4bce961e1ad",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11370,7 +11390,7 @@
       ]
     },
     {
-      "annotationSHA256": "a64ac4b703fdb605b93e3eca4bc4b537df80ef234260404c276c2c571b476637",
+      "annotationSHA256": "d4744c59d44b70e849b53e10b4f537f905bee02ec9b5cf9ab867b48c789f9195",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11420,7 +11440,7 @@
       ]
     },
     {
-      "annotationSHA256": "30d3466e7d80d1652ad93d7a498f9e04e78f7367084de1dce3013fa2fd6a749f",
+      "annotationSHA256": "62447fd54e0d8b841c114a457fc1b77f798c70a8a08549cc455f5f8356efdb2d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11470,7 +11490,7 @@
       ]
     },
     {
-      "annotationSHA256": "3a2eccffd6d683cd653ea71ac154eaab5477788f13f793b595002253d0ab7175",
+      "annotationSHA256": "ac356548449a718c4d22119ab17218838c03151cbd4c3f33f0544aea6cac62e8",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11499,7 +11519,7 @@
       ]
     },
     {
-      "annotationSHA256": "30fb184ec0eafe2dd68386f7ed692c03bc0b8e5a536ada2c5f74196e9a119c20",
+      "annotationSHA256": "ddba592721311cd6fe58700d6d3dae72a66bfe12fed82440903160b8b054c16a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -11510,7 +11530,7 @@
       ]
     },
     {
-      "annotationSHA256": "a45caa9e17385350ba6438c97313739287e39f95000a04bf13fb7d1675cde4c8",
+      "annotationSHA256": "8a5f072909809b429a02b23d93b6f6dbd412c699b3ac21de132d9e19c57770c7",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -11543,7 +11563,7 @@
       ]
     },
     {
-      "annotationSHA256": "e58c8a1d702b7bdad347a71c34fd181ff84ae2ed1793f373c15ac045895c2515",
+      "annotationSHA256": "3d4744bd6a8fc1ebb0421228756812a140fcf177e9aabde910ae98ec295facf5",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -11556,7 +11576,7 @@
       ]
     },
     {
-      "annotationSHA256": "9d320802144fcd313fb0f4f40fab69cd72c026490eb7623fc77ce565b02138e2",
+      "annotationSHA256": "16cf75f0bb8f9a31c01d3d18c60f706341e39cfee862508b50462c2c8c361cef",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -11595,7 +11615,7 @@
       ]
     },
     {
-      "annotationSHA256": "9dec39c51f1a17e47011baf66986ec075890f5b7c04eb332554a5d291835d49e",
+      "annotationSHA256": "8c278f89699d882d73419972948dac98b6e4ac6ce21f8c8ebed782bafa8ecc4c",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -11606,7 +11626,7 @@
       ]
     },
     {
-      "annotationSHA256": "5477d92bcb2eec1b04d1ae5734c018cd644ba311c7fca7d54834c468536bf9c7",
+      "annotationSHA256": "d66cea3909a88f5b7ddc24b854373d5a95ffb1c87b5141ad57592d3d8b209d0a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -11639,7 +11659,7 @@
       ]
     },
     {
-      "annotationSHA256": "6875bd19e6ad2966904c92f8b841aa110a33d08b3754e92c8299927ca30fab1d",
+      "annotationSHA256": "0e922a0710a49c76b7ee512d9e6ac9b2d5dcaf98e399d1c9c1863308740150e8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -11669,7 +11689,7 @@
       ]
     },
     {
-      "annotationSHA256": "dda30c811066edb47c470f2bb07235172c1b67f382d97c4aa9f98fafda6af830",
+      "annotationSHA256": "f3ade803006e9230060bcd36e6707cd05d76942719e198da43d53acf9fab6778",
       "path": "web/api-core.mjs",
       "anchor": "export {nativeCaptureScale,nativeCaptureDescriptor",
       "operations": [
@@ -11679,7 +11699,7 @@
       ]
     },
     {
-      "annotationSHA256": "de4d9964ed92395afe7c4ac2de240df8acc58acf5c8c3f6901d32d77be0cc871",
+      "annotationSHA256": "ab00c26b375d970760d2cbe35385655cf9ac3dafbfe9c74c294c3033e9dec42e",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_descriptor",
       "operations": [
@@ -11689,7 +11709,7 @@
       ]
     },
     {
-      "annotationSHA256": "f0ed6af00af3509276e238cf4d22d47cb3075fe20741facde26df4011be816f0",
+      "annotationSHA256": "61d6e6663d8b8dbef3ee41a376e46866f0d831a47083a7d9593cf22c6855d081",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -11719,7 +11739,7 @@
       ]
     },
     {
-      "annotationSHA256": "55448b48c31f3b0fef20840c13da6aed5c33f30a48b3790ff84765ce4dd34c9d",
+      "annotationSHA256": "ac6c4f07f707d5ba13bdc2ef93d21b4ac448d75c37cb3fa03b3ae11447323025",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_grid_rect",
       "operations": [
@@ -11729,7 +11749,7 @@
       ]
     },
     {
-      "annotationSHA256": "71b60b8cb38c80b32ab674456e3ff9025237bd26340487b7ffae6e84cebeab16",
+      "annotationSHA256": "dba48bcbf2368661f15354636bb27956e07e08d88ad411b0c0e54c1350093d72",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_surface_descriptor",
       "operations": [
@@ -11759,7 +11779,7 @@
       ]
     },
     {
-      "annotationSHA256": "b0e7dc77dbef8124992bfac099a91c3436ae96a251e54d5e2e42f0489964edcf",
+      "annotationSHA256": "963c7a443700b7b368119bf0a049071f66a9f5176b8904483f260c71f24c404c",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -11769,7 +11789,7 @@
       ]
     },
     {
-      "annotationSHA256": "91f34b670791244c7ecdb1b73bb60accb0fb529c26a46f630c1c828b4881bc92",
+      "annotationSHA256": "fdd9d2d3059b068e05187677d985a688db5457f3bbb0b5ca666d169462a3931d",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -11843,7 +11863,7 @@
       ]
     },
     {
-      "annotationSHA256": "47745539c66d16050fdda2818f83e0476d8f3510cb0e93176d5b31de4b30cb97",
+      "annotationSHA256": "1c7c6cfe25f1034ea0517f7ac9c9753d4e868cf185e6901f3a9c7ad09797f75f",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -11904,12 +11924,78 @@
       ]
     },
     {
-      "annotationSHA256": "31af1d33e54cb24c9981047a2b363e22f105402a69c9a469386cd73bf1555297",
+      "annotationSHA256": "2ca71f010f8d24fd140bd42a217a9c59ae67ed6f6deb3f9c62b2131769d12946",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
         "feedback-notification",
         "feedback-reduction"
+      ]
+    },
+    {
+      "annotationSHA256": "d942ec84e7ef0a2b8dd424c1ff3805303e6ee09d861c9e0cd62da75463fe2907",
+      "path": "web/api-core.mjs",
+      "anchor": "function nativeResolvedContainerGroup",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
+      ]
+    },
+    {
+      "annotationSHA256": "78b44f8a971c27a587fadf93febeb5755f13d85614d9ce67c0bb24d2309ce448",
+      "path": "web/api-core.mjs",
+      "anchor": "function nativeResolvedContainerOwnership",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
+      ]
+    },
+    {
+      "annotationSHA256": "f04c2fe4858511f00b71918c32fcbd5dfeea952c0284719d182c9fcae7d8df1b",
+      "path": "web/api-core.mjs",
+      "anchor": "backdropDescriptors(previous=[]",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
+      ]
+    },
+    {
+      "annotationSHA256": "2f28244d9470f035fcc87b37be2328060dde6022b9b9fa3c8edb4566115b9f19",
+      "path": "rust/public.rs",
+      "anchor": "pub fn native_resolved_container_group",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
+      ]
+    },
+    {
+      "annotationSHA256": "f2549fe8a7675b30373553184842d3e4015ae61c8193283081712343f45a62a7",
+      "path": "rust/public.rs",
+      "anchor": "pub fn native_resolved_container_ownership",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
+      ]
+    },
+    {
+      "annotationSHA256": "865aaeb019d262f9744f6454202baa9de6b3fe7006f38976d1cbd89917f9b202",
+      "path": "rust/public.rs",
+      "anchor": "pub fn backdrop_descriptors_after",
+      "operations": [
+        "geometry-container-group",
+        "geometry-container-bounds",
+        "geometry-container-union",
+        "geometry-container-material"
       ]
     }
   ],

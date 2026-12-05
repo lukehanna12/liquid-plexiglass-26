@@ -1832,7 +1832,14 @@ pub mod glass {
         pub use crate::public::Transition;
     }
     pub mod container {
-        pub use crate::public::EffectContainer;
+        pub use crate::public::{
+            native_inactive_container_filter_scalars, native_resolved_container_group,
+            native_resolved_container_ownership, ContainerElementDescriptor, ContainerElementOwner,
+            ContainerGroupDescriptor, ContainerGroupOwner, ContainerMaterialProfile,
+            ContainerMemberIdentity, ContainerOwnershipChange, EffectContainer,
+            ResolvedContainerElement, ResolvedContainerGroup, ResolvedContainerMaterial,
+            ResolvedContainerOwnership,
+        };
         pub use crate::public_sdk::swiftui_glass_container;
         pub use crate::public_sdk::AppKitGlassContainerView;
     }

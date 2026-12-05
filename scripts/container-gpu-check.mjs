@@ -7,7 +7,7 @@ const native=process.env.LP_NATIVE==="1";
 const server=await startServer();let browser;
 try{
  const executablePath=process.env.LP_BROWSER;
- browser=await chromium.launch({...(executablePath?{executablePath}:{channel:"chromium"}),headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
+ browser=await chromium.launch({...(executablePath?{executablePath}:{channel:"chromium"}),headless:!native||process.env.LP_NATIVE_HEADLESS==="1",args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async ({native,t,q})=>{
   const {Glass,glassEffect,glassEffectUnion,GlassEffectContainer,ContinuousScene,renderContainer,renderContainerReference,prepareVectorPath,rebaseContainer,AirMipSource,renderResolvedContainerBatchFrame,renderAirFrame,resolveMaterializationFilter}=await import("/web/index.mjs");
@@ -35,8 +35,10 @@ try{
   if(deep.some((v,i)=>v!==near[i]))throw Error("Rebased deep container mismatch");
   const airSource=AirMipSource.fromHalfWords([{width:64,height:64,words:Array.from({length:4096},(_,i)=>[0x3000+(i%16)*32,0x3800,0x3a00,0x3c00]).flat()}]);
   const shared=new GlassEffectContainer({spacing:16}).add(glassEffect({rect:[0,0,24,24],shape:"capsule"})).add(glassEffect({rect:[31,0,80,80],shape:"capsule",glass:Glass.regular.tint([1,0,0,1])}));
-  const g=shared.backdropBatches()[0],view2={width:16,height:8,origin:[17,7],samples:2},opts={sourceRect:[-8,-8,128,128]};
+  const legacy=shared.backdropBatches()[0],g=shared.backdropDescriptors()[0].elements.map(e=>e.surface),view2={width:16,height:8,origin:[17,7],samples:2},opts={sourceRect:[-8,-8,128,128]};
   const ac=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"cpu"});
+  const prior=await renderResolvedContainerBatchFrame(legacy,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"cpu"});
+  if(prior.rgba.some((v,i)=>v!==ac.rgba[i]))throw Error("Descriptor handoff changed legacy CPU output");
   const ag=await renderResolvedContainerBatchFrame(g,16,airSource,Uint8Array.from(t),q,view2,{...opts,backend:"gpu"});
   let airMax=0;for(let i=0;i<ac.rgba.length;i++)airMax=Math.max(airMax,Math.abs(ac.rgba[i]-ag.rgba[i]));
   if(airMax>2e-4)throw Error("Shared AIR mismatch "+airMax);

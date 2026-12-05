@@ -528,6 +528,87 @@ export function nativeContainerFilterScalars(style,minDimension,maxDimension=min
  const regular=style==="regular",lo=minDimension,hi=maxDimension,t=Math.max(0,Math.min(1,(hi-48)/112)),bleed=Math.max(0,Math.min(1,(hi-64)/96));
  return Object.freeze({minDimension:lo,maxDimension:hi,blurRadius:regular?4/3+(8/3)*t:1,innerAmount:Math.max(-60,(regular?-.8:-1)*lo),innerHeight:Math.min(20,(regular?.25:.36)*lo),outerAmount:.2*hi,outerHeight:.125*hi,bleedAmount:regular?.35*hi:0,bleedHeight:regular?.35*hi:0,bleedBlurRadius:regular&&hi>64?.7*hi:0,bleedOpacity:regular?(scheme==="light"?.5:.8)*bleed:0,shadowAmount:Math.min(75,.625*hi),shadowHeight:.4*hi,shadowRadius:regular?24:0,shadowBlurRadius:regular&&hi>64?40:0,shadowOpacity:regular?(scheme==="light"?.5-.25*t:.4-.15*t):0,shadowVibrancyContribution:regular?bleed:0,sdrShadowOpacity:.08+.16*t,blurDistance0:-.5*lo,blurDistance4:regular?.2*hi:0});
 }
+// Bounded non-key mounted descriptor profile, not a native activation selector.
+// Dimensions are explicit material operands, independent of animated geometry.
+export function nativeInactiveContainerFilterScalars(style,minDimension,maxDimension=minDimension,scheme="dark"){
+ if(minDimension<1||maxDimension>200)throw RangeError("Outside measured inactive container dimensions");
+ const f=nativeContainerFilterScalars(style,minDimension,maxDimension,scheme),regular=style==="regular";
+ return Object.freeze({...f,blurRadius:regular?2+2*Math.max(0,Math.min(1,(maxDimension-48)/112)):5+5*Math.max(0,Math.min(1,(maxDimension-48)/72)),
+ outerAmount:0,outerHeight:0,bleedBlurRadius:0,bleedOpacity:0,shadowRadius:0,shadowBlurRadius:0,shadowOpacity:0,shadowVibrancyContribution:0,sdrShadowOpacity:0,blurDistance0:0,blurDistance4:0});
+}
+// Envelope of already realized logical element rects; empty native identity
+// placeholders have zero bounds. No layout rounding or source crop inference.
+function resolvedContainerGeometry(rects){
+ let x=Infinity,y=Infinity,lo=Infinity,hi=0,w=0,h=0;
+ for(const r of rects){
+  if(!Array.isArray(r)||r.length!==4||!finite(r)||r[2]<=0||r[3]<=0)throw RangeError("Invalid realized container rect");
+  x=Math.min(x,r[0]);y=Math.min(y,r[1]);const d=Math.min(r[2],r[3]);lo=Math.min(lo,d);hi=Math.max(hi,d);
+ }
+ if(rects.length===0)return {bounds:[0,0,0,0],geometryDimensions:null};
+ for(const r of rects){w=Math.max(w,r[0]-x+r[2]);h=Math.max(h,r[1]-y+r[3]);}
+ if(!Number.isFinite(w)||!Number.isFinite(h))throw RangeError("Container bounds overflow");
+ return {bounds:[x,y,w,h],geometryDimensions:[lo,hi]};
+}
+// Explicit mounted geometry-source ownership. Tokens are supplied by the
+// host, not inferred native object lifetimes or actual capture resources.
+export function nativeResolvedContainerGroup({groupId,sourceId,spacing,elements,material=null}){
+ if(!key(groupId)||!key(sourceId)||!Number.isFinite(spacing)||spacing<0||!Array.isArray(elements))throw RangeError("Invalid resolved container group");
+ const ids=new Set(),owned=elements.map(e=>{
+  if(!e||!key(e.id)||ids.has(e.id))throw RangeError("Invalid or duplicate resolved element identity");
+  ids.add(e.id);if(!Array.isArray(e.rect))throw RangeError("Invalid realized container rect");
+  return {id:e.id,rect:e.rect.slice()};
+ });
+ const geometry=resolvedContainerGeometry(owned.map(e=>e.rect));
+ let filter=null,materialState=null;
+ if(material!==null){
+  if(!owned.length||!["active","inactive"].includes(material.profile)||!["dark","light"].includes(material.scheme))throw RangeError("Invalid resolved container material");
+  const fn=material.profile==="active"?nativeContainerFilterScalars:nativeInactiveContainerFilterScalars;
+  if(!Number.isFinite(material.maxDimension))throw RangeError("Explicit material dimensions required");
+  const progress=material.progress??1;
+  if(!unit(progress)||(material.profile==="active"&&progress!==1))throw RangeError("Invalid or unqualified resolved material phase");
+  const base=fn(material.style,material.minDimension,material.maxDimension,material.scheme);
+  filter=progress===1?base:Object.freeze(Object.fromEntries(Object.entries(base).map(([k,v])=>[k,k==="minDimension"||k==="maxDimension"?v:v*progress])));
+  materialState={style:material.style,scheme:material.scheme,profile:material.profile,minDimension:material.minDimension,maxDimension:material.maxDimension,progress};
+ }
+ return freezeData({groupId,sourceId,spacing,elements:owned,...geometry,material:materialState,filter});
+}
+// Reconcile two explicitly resolved model-layer snapshots. No temporal
+// matching by geometry, inferred pointer lifetime or hidden source resource.
+export function nativeResolvedContainerOwnership(previous,current){
+ const flatten=groups=>{
+  if(!Array.isArray(groups))throw RangeError("Invalid container ownership frame");
+  const g=new Map(),e=new Map();
+  groups.forEach((a,index)=>{
+   if(!a||!key(a.groupId)||!key(a.sourceId)||g.has(a.groupId)||!Array.isArray(a.elements))throw RangeError("Invalid or duplicate group identity");
+   g.set(a.groupId,{sourceId:a.sourceId,index});
+   a.elements.forEach((b,i)=>{
+    if(!b||!key(b.id)||e.has(b.id))throw RangeError("Invalid or duplicate element ownership");
+    e.set(b.id,{groupId:a.groupId,sourceId:a.sourceId,index:i});
+   });
+  });
+  return [g,e];
+ };
+ const [pg,pe]=flatten(previous),[cg,ce]=flatten(current);
+ const changes=(a,b)=>[...b.keys(),...Array.from(a.keys()).filter(k=>!b.has(k))].map(id=>({id,previous:a.get(id)??null,current:b.get(id)??null}));
+ return freezeData({groups:changes(pg,cg),elements:changes(pe,ce)});
+}
+const sameContainerDescriptorIdentity=(a,b)=>{
+ if(a.unionIdentity!==null||b.unionIdentity!==null)return a.unionIdentity!==null&&b.unionIdentity!==null&&a.unionIdentity.id===b.unionIdentity.id&&a.unionIdentity.namespace===b.unionIdentity.namespace;
+ const x=a.materialOwner,y=b.materialOwner;
+ return x.id!==null&&x.id===y.id&&x.namespace===y.namespace;
+};
+// Bounded retained-order replay: surviving named elements retain their
+// order; new ones append. Replacement with simultaneous addition/removal
+// and surviving peers needs explicit resolved order, not a guess.
+function retainContainerDescriptorOrder(elements,previous){
+ if(!previous?.length)return elements;
+ if([...elements,...previous].some(e=>e.unionIdentity===null&&e.materialOwner.id===null))throw RangeError("Stateful order requires named element identities");
+ if(previous.some((p,i)=>previous.slice(0,i).some(q=>sameContainerDescriptorIdentity(p,q))))throw RangeError("Duplicate prior container element identity");
+ const retained=previous.map(p=>elements.find(e=>sameContainerDescriptorIdentity(p,e))).filter(Boolean);
+ const added=elements.filter(e=>!retained.includes(e));
+ if(retained.length&&added.length&&retained.length!==previous.length)throw RangeError("Unresolved simultaneous container identity replacement");
+ return [...retained,...added];
+}
 function collapseContainerUnion(group){
  if(group.length===1)return group[0];
  const a=group[0];let x=Infinity,y=Infinity,w=0,h=0;
@@ -542,6 +623,29 @@ export class GlassEffectContainer {
   const groups=[];const active=this.surfaces.filter(s=>s.glass.style!=="identity");
   const distance=(a,b)=>{const A=a.rect,B=b.rect;return Math.hypot(Math.max(0,A[0]-B[0]-B[2],B[0]-A[0]-A[2]),Math.max(0,A[1]-B[1]-B[3],B[1]-A[1]-A[3]));};
   for(const s of active){const same=g=>g.some(t=>sameMaterial(t,s)&&((s.union!==null&&s.union===t.union&&(s.unionNamespace??s.namespace)===(t.unionNamespace??t.namespace))||(s.union===null&&t.union===null&&this.spacing>0&&distance(s,t)<=this.spacing)));const matches=groups.filter(same);if(!matches.length){groups.push([s]);continue;}matches[0].push(s);for(const g of matches.slice(1)){matches[0].push(...g);groups.splice(groups.indexOf(g),1);}}return groups;
+ }
+ // Static eligible group membership with logical identity and original owners.
+ // The style/scheme pair is local to this container, not a native object token.
+ backdropDescriptors(previous=[]){
+  if(!Array.isArray(previous)||previous.some((p,i)=>!p||!Array.isArray(p.elements)||previous.slice(0,i).some(q=>p.style===q.style&&p.scheme===q.scheme)))throw RangeError("Invalid or duplicate prior container descriptors");
+  const groups=[];
+  for(let index=0;index<this.surfaces.length;index++){
+   const s=this.surfaces[index];if(s.glass.style==="identity")continue;
+   if(!nativeContainerEligible(s))throw RangeError("Outside measured container descriptor geometry");
+   let g=groups.find(g=>g.style===s.glass.style&&g.scheme===s.glass.scheme);
+   if(!g){g={style:s.glass.style,scheme:s.glass.scheme,parts:[]};groups.push(g);}
+   const ns=s.unionNamespace??s.namespace;
+   let e=s.union===null?null:g.parts.find(e=>e.unionIdentity!==null&&e.unionIdentity.id===s.union&&e.unionIdentity.namespace===ns);
+   if(!e){e={unionIdentity:s.union===null?null:{id:s.union,namespace:ns},members:[],surfaces:[]};g.parts.push(e);}
+   e.members.push({index,id:s.id,namespace:s.namespace});e.surfaces.push(s);
+  }
+  return freezeData(groups.map(g=>{
+   const parts=g.parts.map(e=>({unionIdentity:e.unionIdentity,members:e.members,materialOwner:e.members[0],surface:collapseContainerUnion(e.surfaces)}));
+   const prior=previous.find(p=>p.style===g.style&&p.scheme===g.scheme);
+   const elements=retainContainerDescriptorOrder(parts,prior?.elements);
+   const geometry=resolvedContainerGeometry(elements.map(e=>e.surface.rect));
+   return {style:g.style,scheme:g.scheme,spacing:this.spacing,elements,...geometry};
+  }));
  }
  // Native backdrop topology, including distinct tint and interaction descriptors.
  backdropBatches(){

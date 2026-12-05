@@ -1961,6 +1961,291 @@ pub fn native_container_filter_scalars(
         blur_distance4: if regular { 0.2 * hi } else { 0. },
     })
 }
+/// Bounded non-key mounted material profile. The activation producer is not inferred.
+pub fn native_inactive_container_filter_scalars(
+    style: Style,
+    scheme: Scheme,
+    lo: f64,
+    hi: f64,
+) -> Result<ContainerFilterScalars> {
+    if lo < 1. || hi > 200. {
+        return Err(Error("outside measured inactive container dimensions"));
+    }
+    let mut f = native_container_filter_scalars(style, scheme, lo, hi)?;
+    f.blur_radius = if style == Style::Regular {
+        2. + 2. * ((hi - 48.) / 112.).clamp(0., 1.)
+    } else {
+        5. + 5. * ((hi - 48.) / 72.).clamp(0., 1.)
+    };
+    f.outer_amount = 0.;
+    f.outer_height = 0.;
+    f.bleed_blur_radius = 0.;
+    f.bleed_opacity = 0.;
+    f.shadow_radius = 0.;
+    f.shadow_blur_radius = 0.;
+    f.shadow_opacity = 0.;
+    f.shadow_vibrancy_contribution = 0.;
+    f.sdr_shadow_opacity = 0.;
+    f.blur_distance0 = 0.;
+    f.blur_distance4 = 0.;
+    Ok(f)
+}
+
+fn resolved_container_geometry(rects: &[[f64; 4]]) -> Result<([f64; 4], Option<[f64; 2]>)> {
+    if rects.is_empty() {
+        return Ok(([0.; 4], None));
+    }
+    let (mut x, mut y, mut lo, mut hi) = (f64::INFINITY, f64::INFINITY, f64::INFINITY, 0f64);
+    for r in rects {
+        if !finite(r) || r[2] <= 0. || r[3] <= 0. {
+            return Err(Error("invalid realized container rect"));
+        }
+        x = x.min(r[0]);
+        y = y.min(r[1]);
+        let d = r[2].min(r[3]);
+        lo = lo.min(d);
+        hi = hi.max(d);
+    }
+    let (mut w, mut h) = (0f64, 0f64);
+    for r in rects {
+        w = w.max(r[0] - x + r[2]);
+        h = h.max(r[1] - y + r[3]);
+    }
+    if !finite(&[w, h]) {
+        return Err(Error("container bounds overflow"));
+    }
+    Ok(([x, y, w, h], Some([lo, hi])))
+}
+
+/// Host-resolved model-layer identities are separate from native GPU resources.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedContainerElement {
+    pub id: String,
+    pub rect: [f64; 4],
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContainerMaterialProfile {
+    Active,
+    Inactive,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedContainerMaterial {
+    pub style: Style,
+    pub scheme: Scheme,
+    pub profile: ContainerMaterialProfile,
+    pub min_dimension: f64,
+    pub max_dimension: f64,
+    pub progress: f64,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedContainerGroup {
+    pub group_id: String,
+    pub source_id: String,
+    pub spacing: f64,
+    pub elements: Vec<ResolvedContainerElement>,
+    pub bounds: [f64; 4],
+    pub geometry_dimensions: Option<[f64; 2]>,
+    pub material: Option<ResolvedContainerMaterial>,
+    pub filter: Option<ContainerFilterScalars>,
+}
+/// Compute the envelope of realized elements. Material dimensions, if supplied,
+/// are independent resolved operands; animated ownership and source selection
+/// remain the caller's responsibility.
+pub fn native_resolved_container_group(
+    group_id: &str,
+    source_id: &str,
+    spacing: f64,
+    elements: &[ResolvedContainerElement],
+    material: Option<ResolvedContainerMaterial>,
+) -> Result<ResolvedContainerGroup> {
+    if group_id.is_empty() || source_id.is_empty() || !spacing.is_finite() || spacing < 0. {
+        return Err(Error("invalid resolved container group"));
+    }
+    let mut ids = std::collections::HashSet::new();
+    if elements
+        .iter()
+        .any(|e| e.id.is_empty() || !ids.insert(&e.id))
+    {
+        return Err(Error("invalid or duplicate resolved element identity"));
+    }
+    let rects: Vec<_> = elements.iter().map(|e| e.rect).collect();
+    let (bounds, geometry_dimensions) = resolved_container_geometry(&rects)?;
+    let filter = if let Some(m) = material {
+        if elements.is_empty()
+            || !m.progress.is_finite()
+            || !(0.0..=1.0).contains(&m.progress)
+            || (m.profile == ContainerMaterialProfile::Active && m.progress != 1.)
+        {
+            return Err(Error("invalid resolved container material"));
+        }
+        let mut f = match m.profile {
+            ContainerMaterialProfile::Active => native_container_filter_scalars(
+                m.style,
+                m.scheme,
+                m.min_dimension,
+                m.max_dimension,
+            )?,
+            ContainerMaterialProfile::Inactive => native_inactive_container_filter_scalars(
+                m.style,
+                m.scheme,
+                m.min_dimension,
+                m.max_dimension,
+            )?,
+        };
+        if m.progress != 1. {
+            for field in [
+                &mut f.blur_radius,
+                &mut f.inner_amount,
+                &mut f.inner_height,
+                &mut f.outer_amount,
+                &mut f.outer_height,
+                &mut f.bleed_amount,
+                &mut f.bleed_height,
+                &mut f.bleed_blur_radius,
+                &mut f.bleed_opacity,
+                &mut f.shadow_amount,
+                &mut f.shadow_height,
+                &mut f.shadow_radius,
+                &mut f.shadow_blur_radius,
+                &mut f.shadow_opacity,
+                &mut f.shadow_vibrancy_contribution,
+                &mut f.sdr_shadow_opacity,
+                &mut f.blur_distance0,
+                &mut f.blur_distance4,
+            ] {
+                *field *= m.progress;
+            }
+        }
+        Some(f)
+    } else {
+        None
+    };
+    Ok(ResolvedContainerGroup {
+        group_id: group_id.to_owned(),
+        source_id: source_id.to_owned(),
+        spacing,
+        elements: elements.to_vec(),
+        bounds,
+        geometry_dimensions,
+        material,
+        filter,
+    })
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContainerGroupOwner {
+    pub source_id: String,
+    pub index: usize,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContainerElementOwner {
+    pub group_id: String,
+    pub source_id: String,
+    pub index: usize,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContainerOwnershipChange<T> {
+    pub id: String,
+    pub previous: Option<T>,
+    pub current: Option<T>,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedContainerOwnership {
+    pub groups: Vec<ContainerOwnershipChange<ContainerGroupOwner>>,
+    pub elements: Vec<ContainerOwnershipChange<ContainerElementOwner>>,
+}
+/// Compare two host-resolved model-layer snapshots. Generation-stable
+/// identities are inputs; no native lifetime or resource identity inference.
+pub fn native_resolved_container_ownership(
+    previous: &[ResolvedContainerGroup],
+    current: &[ResolvedContainerGroup],
+) -> Result<ResolvedContainerOwnership> {
+    type Ordered<T> = Vec<(String, T)>;
+    fn flatten(
+        groups: &[ResolvedContainerGroup],
+    ) -> Result<(Ordered<ContainerGroupOwner>, Ordered<ContainerElementOwner>)> {
+        let (mut g, mut e) = (vec![], vec![]);
+        let (mut gids, mut eids) = (
+            std::collections::HashSet::new(),
+            std::collections::HashSet::new(),
+        );
+        for (index, a) in groups.iter().enumerate() {
+            if a.group_id.is_empty() || a.source_id.is_empty() || !gids.insert(&a.group_id) {
+                return Err(Error("invalid or duplicate group identity"));
+            }
+            g.push((
+                a.group_id.clone(),
+                ContainerGroupOwner {
+                    source_id: a.source_id.clone(),
+                    index,
+                },
+            ));
+            for (index, b) in a.elements.iter().enumerate() {
+                if b.id.is_empty() || !eids.insert(&b.id) {
+                    return Err(Error("invalid or duplicate element ownership"));
+                }
+                e.push((
+                    b.id.clone(),
+                    ContainerElementOwner {
+                        group_id: a.group_id.clone(),
+                        source_id: a.source_id.clone(),
+                        index,
+                    },
+                ));
+            }
+        }
+        Ok((g, e))
+    }
+    fn changes<T: Clone>(a: Ordered<T>, b: Ordered<T>) -> Vec<ContainerOwnershipChange<T>> {
+        let previous: std::collections::HashMap<_, _> = a.iter().map(|(k, v)| (k, v)).collect();
+        let current: std::collections::HashSet<_> = b.iter().map(|(k, _)| k).collect();
+        b.iter()
+            .map(|(id, value)| ContainerOwnershipChange {
+                id: id.clone(),
+                previous: previous.get(id).map(|v| (*v).clone()),
+                current: Some(value.clone()),
+            })
+            .chain(
+                a.iter()
+                    .filter(|(id, _)| !current.contains(id))
+                    .map(|(id, value)| ContainerOwnershipChange {
+                        id: id.clone(),
+                        previous: Some(value.clone()),
+                        current: None,
+                    }),
+            )
+            .collect()
+    }
+    let (pg, pe) = flatten(previous)?;
+    let (cg, ce) = flatten(current)?;
+    Ok(ResolvedContainerOwnership {
+        groups: changes(pg, cg),
+        elements: changes(pe, ce),
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContainerMemberIdentity<'a> {
+    pub index: usize,
+    pub id: Option<&'a str>,
+    pub namespace: &'a str,
+}
+#[derive(Clone, Debug)]
+pub struct ContainerElementDescriptor<'a> {
+    pub union_identity: Option<(&'a str, &'a str)>,
+    pub members: Vec<ContainerMemberIdentity<'a>>,
+    pub material_owner: ContainerMemberIdentity<'a>,
+    pub surface: Effect,
+}
+#[derive(Clone, Debug)]
+pub struct ContainerGroupDescriptor<'a> {
+    pub style: Style,
+    pub scheme: Scheme,
+    pub spacing: f64,
+    pub elements: Vec<ContainerElementDescriptor<'a>>,
+    pub bounds: [f64; 4],
+    pub geometry_dimensions: [f64; 2],
+}
 fn native_container_eligible(e: &Effect) -> bool {
     e.path.is_none()
         && e.context.is_none()
@@ -2105,6 +2390,149 @@ impl EffectContainer {
             }
         }
         groups
+    }
+    /// Static eligible backdrop membership. The style/scheme key is logical
+    /// and local to the container; it is not the lifetime of a native layer.
+    pub fn backdrop_descriptors(&self) -> Result<Vec<ContainerGroupDescriptor<'_>>> {
+        self.backdrop_descriptors_after(&[])
+    }
+
+    /// Retain named elements' prior order and append new registrations on the
+    /// admitted domain; ambiguous simultaneous replacement is unresolved.
+    pub fn backdrop_descriptors_after(
+        &self,
+        previous: &[ContainerGroupDescriptor<'_>],
+    ) -> Result<Vec<ContainerGroupDescriptor<'_>>> {
+        if previous.iter().enumerate().any(|(i, p)| {
+            previous[..i]
+                .iter()
+                .any(|q| p.style == q.style && p.scheme == q.scheme)
+        }) {
+            return Err(Error("duplicate prior container descriptors"));
+        }
+        let mut groups: Vec<Vec<(usize, &Effect)>> = Vec::new();
+        for (index, e) in self.effects.iter().enumerate() {
+            if e.glass.style == Style::Identity {
+                continue;
+            }
+            if !native_container_eligible(e) {
+                return Err(Error("outside measured container descriptor geometry"));
+            }
+            if let Some(g) = groups.iter_mut().find(|g| {
+                g[0].1.glass.style == e.glass.style && g[0].1.glass.scheme == e.glass.scheme
+            }) {
+                g.push((index, e));
+            } else {
+                groups.push(vec![(index, e)]);
+            }
+        }
+        let mut output = Vec::with_capacity(groups.len());
+        for group in groups {
+            let (style, scheme) = (group[0].1.glass.style, group[0].1.glass.scheme);
+            let mut parts: Vec<Vec<(usize, &Effect)>> = Vec::new();
+            for (index, e) in group {
+                if let Some(p) = parts.iter_mut().find(|p| {
+                    e.union.is_some()
+                        && e.union == p[0].1.union
+                        && e.union_namespace.as_ref().unwrap_or(&e.namespace)
+                            == p[0].1.union_namespace.as_ref().unwrap_or(&p[0].1.namespace)
+                }) {
+                    p.push((index, e));
+                } else {
+                    parts.push(vec![(index, e)]);
+                }
+            }
+            let mut elements = Vec::with_capacity(parts.len());
+            for part in parts {
+                let first = part[0].1;
+                let union_identity = first.union.as_deref().map(|id| {
+                    (
+                        id,
+                        first.union_namespace.as_deref().unwrap_or(&first.namespace),
+                    )
+                });
+                let members: Vec<_> = part
+                    .iter()
+                    .map(|(index, e)| ContainerMemberIdentity {
+                        index: *index,
+                        id: (!e.id.is_empty()).then_some(e.id.as_str()),
+                        namespace: &e.namespace,
+                    })
+                    .collect();
+                let mut surface = collapse_container_union(part.iter().map(|(_, e)| *e).collect());
+                surface.rect = container_rect(&surface);
+                elements.push(ContainerElementDescriptor {
+                    union_identity,
+                    material_owner: members[0],
+                    members,
+                    surface,
+                });
+            }
+            if let Some(prior) = previous
+                .iter()
+                .find(|p| p.style == style && p.scheme == scheme)
+            {
+                if !prior.elements.is_empty() {
+                    if elements
+                        .iter()
+                        .chain(&prior.elements)
+                        .any(|e| e.union_identity.is_none() && e.material_owner.id.is_none())
+                    {
+                        return Err(Error("stateful order requires named element identities"));
+                    }
+                    let same = |a: &ContainerElementDescriptor<'_>,
+                                b: &ContainerElementDescriptor<'_>| {
+                        match (a.union_identity, b.union_identity) {
+                            (Some(a), Some(b)) => a == b,
+                            (None, None) => {
+                                a.material_owner.id.is_some()
+                                    && a.material_owner.id == b.material_owner.id
+                                    && a.material_owner.namespace == b.material_owner.namespace
+                            }
+                            _ => false,
+                        }
+                    };
+                    if prior
+                        .elements
+                        .iter()
+                        .enumerate()
+                        .any(|(i, p)| prior.elements[..i].iter().any(|q| same(p, q)))
+                    {
+                        return Err(Error("duplicate prior container element identity"));
+                    }
+                    let mut ordered = Vec::with_capacity(elements.len());
+                    for p in &prior.elements {
+                        if let Some(i) = elements.iter().position(|e| same(p, e)) {
+                            ordered.push(elements.remove(i));
+                        }
+                    }
+                    if !ordered.is_empty()
+                        && !elements.is_empty()
+                        && ordered.len() != prior.elements.len()
+                    {
+                        return Err(Error(
+                            "unresolved simultaneous container identity replacement",
+                        ));
+                    }
+                    ordered.append(&mut elements);
+                    elements = ordered;
+                }
+            }
+            let rects: Vec<_> = elements
+                .iter()
+                .map(|e| container_rect(&e.surface))
+                .collect();
+            let (bounds, geometry_dimensions) = resolved_container_geometry(&rects)?;
+            output.push(ContainerGroupDescriptor {
+                style,
+                scheme,
+                spacing: self.spacing,
+                elements,
+                bounds,
+                geometry_dimensions: geometry_dimensions.ok_or(Error("empty descriptor"))?,
+            });
+        }
+        Ok(output)
     }
     /// Static native-style render batches. Legacy groups() remains a proximity query.
     pub fn backdrop_batches(&self) -> Vec<Vec<Effect>> {

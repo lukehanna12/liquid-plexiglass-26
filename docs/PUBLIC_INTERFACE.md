@@ -391,3 +391,23 @@ are equivalent. Use actual native position readback when exact placement
 is required: four words retain small residuals. These are explicit
 opt-in public producers, not private transform selection or GPU input
 inference. See [Pass 05](NATIVE_TRANSFORM_SOURCE.md).
+
+### Resolved container descriptors (opt-in)
+
+The JavaScript GlassEffectContainer.backdropDescriptors(previous?) and Rust
+EffectContainer::backdrop_descriptors()/backdrop_descriptors_after() expose
+eligible logical style/scheme grouping, ordered collapsed elements, member
+identities, first current material owner, bounds and short-dimension extrema.
+Prior named elements retain their order and new registrations append in the
+admitted domain. Ambiguous simultaneous replacement and anonymous stateful
+identities are rejected. These are logical groups, not native layer handles.
+
+nativeResolvedContainerGroup / native_resolved_container_group accepts
+caller-resolved group and source generation IDs, ordered realized rectangles,
+spacing, and optional independently resolved material profile, size extrema
+and phase. Native inactive scalars are also available separately through
+nativeInactiveContainerFilterScalars / native_inactive_container_filter_scalars.
+nativeResolvedContainerOwnership / native_resolved_container_ownership compares
+two explicit snapshots; it does not predict native allocation lifetime.
+The default rendering paths are unchanged. See NATIVE_CONTAINER_V1.md for the
+bounded evidence domain, 90 material-field residuals and open producer joins.

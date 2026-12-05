@@ -1,0 +1,798 @@
+{
+  "counts": {
+    "frames": 636,
+    "groups": 792,
+    "sourceNameJoins": 792,
+    "modelBoundsJoins": 792,
+    "presentationBoundsJoins": 792,
+    "elements": 1618,
+    "emptyGroups": 8,
+    "groupCreated": 360,
+    "elementCreated": 638,
+    "staticGeometryFrames": 286,
+    "staticElements": 618,
+    "visibleTintMasks": 54,
+    "allHiddenTintMasks": 32,
+    "candidateMaterialGroups": 756,
+    "materialMatchingFields": 13518,
+    "materialResidualFields": 90,
+    "qualifiedMaterialGroups": 730,
+    "groupRetained": 432,
+    "elementRetained": 980,
+    "groupRemoved": 350,
+    "elementRemoved": 620,
+    "materialUnresolvedGroups": 28,
+    "historyGeometryFrames": 68,
+    "historyElements": 190
+  },
+  "materialResiduals": [
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 0,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 1,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 2,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 3,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 4,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "remove",
+      "frame": 5,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "insert",
+      "frame": 0,
+      "lo": 6.36704581109808,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "insert",
+      "frame": 1,
+      "lo": 11.499962228816003,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "dark.jsonl.gz",
+      "stage": "insert",
+      "frame": 2,
+      "lo": 20.958256577717833,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 0,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 1,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 2,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 3,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 4,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "remove",
+      "frame": 5,
+      "lo": 24,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "insert",
+      "frame": 0,
+      "lo": 6.3690592001192385,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "insert",
+      "frame": 1,
+      "lo": 11.310908880986972,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "stage": "insert",
+      "frame": 2,
+      "lo": 20.704060813056998,
+      "hi": 32,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 8.399999999999999,
+          "predicted": 11.2
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 15,
+          "predicted": 20.0
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 9.600000000000001,
+          "predicted": 12.8
+        }
+      ]
+    },
+    {
+      "capture": "history-dark.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 4,
+      "lo": 60.46973419189453,
+      "hi": 60.46973419189453,
+      "progress": 0.8789600729942322,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -42.52038692674975,
+          "predicted": -42.52038558339955
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 33.219052286523244,
+          "predicted": 33.2190512370309
+        }
+      ]
+    },
+    {
+      "capture": "history-dark.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 5,
+      "lo": 60,
+      "hi": 60,
+      "progress": 0.9767005443572998,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -46.881627446544606,
+          "predicted": -46.88162612915039
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 36.626271442612975,
+          "predicted": 36.62627041339874
+        }
+      ]
+    },
+    {
+      "capture": "history-dark.jsonl.gz",
+      "stage": "reorder-cba",
+      "frame": 2,
+      "lo": 13.77630615234375,
+      "hi": 34.440765380859375,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 11.2,
+          "predicted": 12.054267883300781
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 11.2,
+          "predicted": 12.054267883300781
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 20,
+          "predicted": 21.52547836303711
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 12.8,
+          "predicted": 13.77630615234375
+        }
+      ]
+    },
+    {
+      "capture": "history-light.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 2,
+      "lo": 66.36315536499023,
+      "hi": 66.36315536499023,
+      "progress": 0.572064995765686,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -30.371229125132764,
+          "predicted": -30.371230554296563
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 23.72752275400997,
+          "predicted": 23.72752387054419
+        }
+      ]
+    },
+    {
+      "capture": "history-light.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 4,
+      "lo": 60.36298370361328,
+      "hi": 60.36298370361328,
+      "progress": 0.9063923954963684,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -43.77004078654179,
+          "predicted": -43.77003951874104
+        }
+      ]
+    },
+    {
+      "capture": "history-light.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 5,
+      "lo": 60,
+      "hi": 60,
+      "progress": 0.9750776290893555,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -46.80372753263746,
+          "predicted": -46.80372619628906
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 36.565412134873014,
+          "predicted": 36.56541109085083
+        }
+      ]
+    },
+    {
+      "capture": "history-light.jsonl.gz",
+      "stage": "insert-b-middle",
+      "frame": 6,
+      "lo": 60,
+      "hi": 60,
+      "progress": 0.9991886615753174,
+      "fields": [
+        {
+          "field": "InnerRefractionAmount",
+          "observed": -47.96105470800293,
+          "predicted": -47.961055755615234
+        }
+      ]
+    },
+    {
+      "capture": "history-light.jsonl.gz",
+      "stage": "reorder-cba",
+      "frame": 2,
+      "lo": 13.914459228515625,
+      "hi": 34.78614807128906,
+      "progress": 1,
+      "fields": [
+        {
+          "field": "BleedAmount",
+          "observed": 11.2,
+          "predicted": 12.175151824951172
+        },
+        {
+          "field": "BleedHeight",
+          "observed": 11.2,
+          "predicted": 12.175151824951172
+        },
+        {
+          "field": "ShadowAmount",
+          "observed": 20,
+          "predicted": 21.741342544555664
+        },
+        {
+          "field": "ShadowHeight",
+          "observed": 12.8,
+          "predicted": 13.914459228515625
+        }
+      ]
+    }
+  ],
+  "lifetimes": [
+    {
+      "capture": "dark.jsonl.gz",
+      "gapStableFrames": 20,
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "identityReplacementRecreated": true
+    },
+    {
+      "capture": "light.jsonl.gz",
+      "gapStableFrames": 20,
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "identityReplacementRecreated": true
+    },
+    {
+      "capture": "heldout-dark.jsonl.gz",
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "emptyFinalGroupCount": 0
+    },
+    {
+      "capture": "heldout-light.jsonl.gz",
+      "crossingStableFrames": 6,
+      "removalGroupCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "emptyFinalGroupCount": 0
+    }
+  ],
+  "actualNativeSourceResourceJoins": 0,
+  "actualNativeCaptureTimeJoins": 0
+}
