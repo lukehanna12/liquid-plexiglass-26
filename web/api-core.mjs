@@ -276,14 +276,14 @@ function observedClearGeometry(surface){
  const [,,w,h]=surface.rect;
  // Exact realized controls from the original half-face and geometry-frontier studies.
  if(surface.shape==="capsule")return w===220&&[32,64,95,128].includes(h)||w===48&&[20,160].includes(h)||w===80&&h===48||w===32&&h===32||
-  w===49&&h===20||w===320&&[64,95].includes(h)||w===h&&[24,64].includes(w)||[160,240].includes(w)&&h===48||(w===100&&h===36)||(w===180&&h===60)||(w===300&&h===80);
+  w===49&&h===20||w===320&&[64,95].includes(h)||w===h&&[24,64].includes(w)||[160,240].includes(w)&&h===48||(w===100&&h===36)||(w===180&&h===60)||(w===300&&h===80)||(w===128&&h===84);
  if(surface.shape==="rectangle")return w===120&&h===64||w===64&&h===32||w===180&&h===60;
  if(surface.shape==="circle")return w===h&&[48,64,80].includes(w);
  return surface.shape==="rounded-rectangle"&&(w===120&&h===64||w===240&&h===48||w===64&&h===32||w===180&&h===60)&&surface.radii.every(v=>v===12);
 }
 function observedStaticRegularGeometry(surface){
  const [,,w,h]=surface.rect;
- if(surface.shape==="capsule")return w===128&&h===128||[220,320].includes(w)&&h===95||w===180&&h===80||w===240&&h===120||w===80&&h===180;
+ if(surface.shape==="capsule")return w===128&&[84,128].includes(h)||[220,320].includes(w)&&h===95||w===180&&h===80||w===240&&h===120||w===80&&h===180;
  if(surface.shape==="circle")return w===h&&[80,96].includes(w);
  if(surface.shape==="rectangle")return w===120&&h===96||w===180&&h===80;
  return surface.shape==="rounded-rectangle"&&(w===240&&h===96||w===180&&h===80)&&surface.radii.every(v=>v===12);
@@ -298,10 +298,17 @@ function uniformFaceChannel(row,c,hc){
  a=uniformHalf(a+row[3]);
  return Number.isFinite(a)?a:row[0]*c[0]+row[1]*c[1]+row[2]*c[2]+row[3];
 }
+// Exact offscreen zero-alpha optical identity at 128x84. Retain the
+// explicitly present tint descriptor; only the selected optical layer is inert.
+function observedTransparentTint(surface){
+ return surface.glass.hasTint&&surface.glass.rgba[3]===0&&!surface.glass.isInteractive&&
+  surface.shape==="capsule"&&surface.rect[2]===128&&surface.rect[3]===84&&
+  !surface.path&&!surface.blurContext&&surface.union===null;
+}
 const sceneMaterials=new WeakMap();
 // Default single-effect route selects the strongest applicable retained face.
-// Explicit binding, projection, tint, interaction, merged groups, and unknown
-// sources retain the existing portable path. No general native luma producer.
+// Explicit binding, projection, positive tint, interaction, merged groups,
+// and unknown sources retain the existing route. No general native luma producer.
 export function resolveSceneMaterial(surface,scene){
  if(!(scene instanceof ContinuousScene)||!(surface?.glass instanceof Glass))throw TypeError("Glass surface and fixed source required");
  if(surface.nativeUniformSRGB!==undefined){
@@ -309,7 +316,7 @@ export function resolveSceneMaterial(surface,scene){
   if(!rgb||!rgb.every((v,i)=>Math.abs(255*encodeSRGB(v)-surface.nativeUniformSRGB[i])<=.50001))throw RangeError("Resolved native uniform source does not match scene");
   return surface;
  }
- if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule"&&!observedStaticRegularGeometry(surface))||surface.path||surface.blurContext||surface.union!==null)return surface;
+ if(surface.nativeFaceBinding!==undefined||surface.projection!=="presentation"||surface.glass.style==="identity"||surface.glass.hasTint&&!observedTransparentTint(surface)||surface.glass.isInteractive||(surface.glass.style==="regular"&&surface.shape!=="capsule"&&!observedStaticRegularGeometry(surface))||surface.path||surface.blurContext||surface.union!==null)return surface;
  let cache=sceneMaterials.get(scene);if(!cache){cache=new WeakMap();sceneMaterials.set(scene,cache);}
  if(cache.has(surface))return cache.get(surface);
  const [, ,w,h]=surface.rect;
@@ -320,13 +327,13 @@ export function resolveSceneMaterial(surface,scene){
   // and full byte-channel sweeps; no inferred adaptive brightness reducer.
   if(observedClearGeometry(surface)){
    const gray=observedGraySourceCode(scene.uniformGray);
-   const codes=nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
+   const codes=observedTransparentTint(surface)?nativeByteRGB(scene.uniformRGB):nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
    if(codes)result=glassEffect({...surface,projection:"air-background",nativeUniformSRGB:codes});
   }
  }else if(observedStaticRegularGeometry(surface)){
   // Fixed native scheme matrix verified across twelve new owned Regular grids.
   const gray=observedGraySourceCode(scene.uniformGray);
-  const codes=nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
+  const codes=observedTransparentTint(surface)?nativeByteRGB(scene.uniformRGB):nativeByteRGB(scene.uniformRGB)??(gray===null?null:[gray,gray,gray])??colored?.[2];
   if(codes)result=glassEffect({...surface,projection:"air-background",nativeFaceBinding:nativeStaticRegularFaceBinding(surface.glass.scheme),nativeUniformSRGB:codes});
  }else if(w===320&&h===64&&colored){
   result=glassEffect({...nativeRegularCapsuleEffect(surface,colored[1]/32),nativeUniformSRGB:colored[2]});
@@ -378,11 +385,12 @@ export function glassEffect({id=null,rect,glass=Glass.regular,shape="rounded-rec
  if((shape==="path"&&!path)||(path&&(!path.curves||!Object.isFrozen(path)||shape!=="path")))throw RangeError("Use a prepared vector path with shape=path");
  const geometry=resolveGlassSurface({width:rect[2],height:rect[3],shape:shape==="path"?"rectangle":shape,radii,material:glass.style==="regular"?"regular":"clear"});
  if(!["presentation","air-background"].includes(projection))throw RangeError("Unknown material projection");
- if(projection==="air-background"&&(glass.isInteractive||glass.hasTint))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
+ const transparent=nativeUniformSRGB!==null&&observedTransparentTint({glass,shape,rect,path,blurContext,union});
+ if(projection==="air-background"&&(glass.isInteractive||glass.hasTint&&!transparent))throw RangeError("AIR background route is static, untinted; foreground and dynamic producers remain unqualified");
  // Explicit host-supplied half rows, not a recovered automatic adaptive producer.
  if(nativeUniformSRGB!==null&&(!Array.isArray(nativeUniformSRGB)||nativeUniformSRGB.length!==3||!nativeUniformSRGB.every(v=>Number.isInteger(v)&&v>=0&&v<=255)||projection!=="air-background"||glass.style==="identity"))throw RangeError("Resolved native sRGB source codes require static AIR background");
  if(nativeFaceBinding!==null){
-  if(glass.style!=="regular"||glass.isInteractive||glass.hasTint)throw RangeError("Native face binding requires static untinted Regular");
+  if(glass.style!=="regular"||glass.isInteractive||glass.hasTint&&!transparent)throw RangeError("Native face binding requires static untinted Regular");
   decodeFaceHalfRows(nativeFaceBinding);
  }
  let context=null;

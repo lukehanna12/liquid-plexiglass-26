@@ -390,7 +390,7 @@ export function windowActivationState(active?:boolean):WindowActivation;
 export function requestWindowActivation(state:WindowActivation,active:boolean):WindowActivation;
 export function commitWindowActivation(state:WindowActivation,revision:number):WindowActivation;
 export function windowAppearanceWeight(fromActive:boolean,toActive:boolean,progress:number):number;
-export function windowGlassForeground(options:{style:OpticalStyle;scheme:Scheme;active:boolean;tintOpacity?:number|null;tintMatrix?:readonly number[]|null}):Readonly<{vibrancy:readonly number[];vibrancyOpacity:number;tintMatrix:readonly number[]|null;scope:string}>;
+export function windowGlassForeground(options:{style:OpticalStyle;scheme:Scheme;active:boolean;tintOpacity?:number|null;tintMatrix?:readonly number[]|null;surface?:never}|{surface:Surface;active:false;style?:never;scheme?:never;tintOpacity?:never;tintMatrix?:never}):Readonly<{vibrancy:readonly number[];vibrancyOpacity:number;tintMatrix:readonly number[]|null;scope:string}>;
 export interface WindowFrameOptions extends WindowInactiveOptions,BackendOptions {inactive?:AirUniforms|null;inactiveBleed?:AirBleed|null}
 export interface WindowTransitionOptions extends WindowFrameOptions {active:AirUniforms;activeBleed?:AirBleed|null;inactiveWeight?:number}
 export function renderInactiveWindowFrame(surface:Surface,source:AirMipSource,viewport:Viewport,options:WindowFrameOptions):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;

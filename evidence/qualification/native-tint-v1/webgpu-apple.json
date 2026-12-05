@@ -1,0 +1,14 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "centerBytes": 384,
+  "edgeBytes": 384,
+  "foregroundCases": 192,
+  "foregroundLanes": 768,
+  "maximumAbsoluteError": 6.675720221060999e-8,
+  "scope": "Automatic native center codes and zero-alpha optical identity on qualified source/geometry; independent portable explicit foreground consumer, not native positive tint compositor"
+}

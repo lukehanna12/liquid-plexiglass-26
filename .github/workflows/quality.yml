@@ -60,6 +60,7 @@ jobs:
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/container-v1/verify.py
       - run: python3 native/material-v1/verify.py
+      - run: python3 native/tint-v1/verify.py
       - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py
       - run: python3 native/source-v1/arithmetic.py
@@ -166,6 +167,7 @@ jobs:
       - run: node scripts/native-compositor-gpu-check.mjs
       - run: node scripts/container-gpu-check.mjs
       - run: node scripts/native-material-v1-gpu-check.mjs
+      - run: node scripts/native-tint-v1-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
       - run: npm run check:extensions:gpu
       - uses: actions/upload-artifact@v4

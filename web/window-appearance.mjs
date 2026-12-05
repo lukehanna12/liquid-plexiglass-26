@@ -1,6 +1,6 @@
 // Target 25F80/M2 owned-window observations; see docs/INACTIVE_WINDOW.md.
 // Native endpoints are distinct from portable source mapping and host scheduling.
-import {nativeFaceMatrix,renderAirFrame} from "./api-core.mjs";
+import {Glass,nativeFaceMatrix,renderAirFrame} from "./api-core.mjs";
 import {decodeFaceHalfRows} from "./dashboard-glass-material.js";
 import {nativePublicBlurRadius,observedBlurWord,publicFilterScalars} from "./public-scalars.mjs";
 import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
@@ -81,12 +81,22 @@ export function windowAppearanceWeight(fromActive,toActive,progress){
 }
 // Exact observed base vibrancy matrix and visibility; tint fallback uses the
 // existing measured static graph. Arbitrary tint hue/masks/order are host inputs.
-export function windowGlassForeground({style,scheme,active,tintOpacity=null,tintMatrix=null}={}){
+export function windowGlassForeground({style,scheme,active,tintOpacity=null,tintMatrix=null,surface=null}={}){
  if(typeof active!=="boolean")throw RangeError("Invalid window foreground activation");
+ if(surface!==null){
+  // A host-confirmed inactive public descriptor can supply its own tint alpha.
+  // Do not silently select the neutral inactive graph for an active hue.
+  if(active||style!==undefined||scheme!==undefined||tintOpacity!==null||tintMatrix!==null||
+    !(surface?.glass instanceof Glass)||surface.glass.isInteractive||surface.shape!=="capsule"||
+    surface.rect[2]!==128||surface.rect[3]!==84||surface.path||surface.blurContext||surface.union!==null)
+   throw RangeError("Unqualified inactive foreground descriptor");
+  ({style,scheme}=surface.glass);
+  tintOpacity=surface.glass.hasTint?surface.glass.rgba[3]:null;
+ }
  const graph=nativeStaticTintGraph({style,scheme,opacity:tintOpacity});
  if(tintMatrix!==null&&(!vec(tintMatrix,20)||tintOpacity===null))throw RangeError("Invalid resolved tint matrix");
  return freeze({vibrancy:graph.vibrancy,vibrancyOpacity:Number(active),tintMatrix:tintMatrix===null?graph.tintMatrix:freeze(tintMatrix.slice()),
-  scope:"Observed base vibrancy visibility and static graph; active/adaptive tint and actual masks/order are host-resolved"});
+  scope:surface===null?"Observed base vibrancy visibility and static graph; active/adaptive tint and actual masks/order are host-resolved":"Observed inactive 128x84 capsule descriptor-to-matrix selection; sampled backdrop, coverage and executed composition remain host-resolved"});
 }
 export async function renderInactiveWindowFrame(surface,source,viewport,options){
  const {sourceRect,backend="auto",inactive=null,inactiveBleed=null}=options??{};

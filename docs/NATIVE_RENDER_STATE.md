@@ -305,3 +305,18 @@ chains with 36 actual encoder joins. All five primary operations remain
 bounded-native and LG-P-SCALARS stays OPEN. The 90 Pass 14 temporal
 material discrepancies and 48 unresolved groups are explicitly isolated.
 No new active fractional-scale analysis or unrestricted producer claim.
+
+## Pass 16 — partial face/tint integration
+
+See [NATIVE_TINT_V1.md](NATIVE_TINT_V1.md). Added automatic native-derived
+uniform-source 128x84 Regular/Clear face selection, including the
+observed zero-alpha optical identity while preserving tint presence.
+Host-confirmed inactive foreground selection now derives the measured
+matrix from the public descriptor. 104 owned inactive models, 4,000
+exact matrix words, 56 offscreen grids, full zero-alpha identity and
+physical Apple WebGPU checks. Positive tint byte-composition candidate
+has 25/576 held-out one-code residuals; no general hue producer or
+dynamic composition is established. All five primary statuses remain
+unchanged; no baseline uncertainty is eliminated. Active-window
+restriction, original Oracle obligations, release gates, authored
+extensions and immutable baseline are unchanged.

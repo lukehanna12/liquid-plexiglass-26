@@ -15,3 +15,11 @@ The static Regular capsule path now has a direct bounded resolved-luminance entr
 The source test verifies the retained Oracle record and helper digests, checks mathematical controls for both vibrant variants, signed/hue clamp, measured button/tint matrices, highlight discard and normal invariance, and all 25 retained settled geometry observations. Rust/JS and WebGPU tests execute the same independent inputs, not pixel fitting. The Apple hardware variant is available with LP_NATIVE=1. No complete native framebuffer equivalence follows from backend parity.
 
 The recovered exact C-stage compositor operators additionally have an independent WGSL implementation, not merely a JS/Rust diagnostic. See COMPOSITOR.md.
+
+Pass 16 adds a host-confirmed inactive public capsule descriptor-to-matrix
+selection in the window foreground interface. The observed tint gradient
+and destIn mask own distinct layers; the inactive vibrancy model is
+hidden. The independent consumer still requires actual sample/destination
+and coverage operands. See [NATIVE_TINT_V1.md](NATIVE_TINT_V1.md) for
+the new exact model words, automatic zero-alpha route and unresolved
+positive-opacity output residuals.

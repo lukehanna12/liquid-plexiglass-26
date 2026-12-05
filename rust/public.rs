@@ -1233,8 +1233,18 @@ impl Effect {
         &self.id
     }
     pub fn resolve(&self, interaction: Interaction) -> Result<Surface> {
+        let transparent = self.native_uniform_srgb.is_some() && self.observed_transparent_tint();
+        let optical_glass = if transparent {
+            Glass {
+                has_tint: false,
+                rgba: [0.; 4],
+                ..self.glass
+            }
+        } else {
+            self.glass
+        };
         let mut s = if let Some(words) = self.native_face_binding {
-            self.glass.surface_with_native_face_binding(
+            optical_glass.surface_with_native_face_binding(
                 self.rect,
                 self.shape,
                 self.context,
@@ -1242,8 +1252,7 @@ impl Effect {
                 self.air_background,
             )?
         } else {
-            self.glass
-                .surface_with_context(self.rect, self.shape, interaction, self.context)?
+            optical_glass.surface_with_context(self.rect, self.shape, interaction, self.context)?
         };
         if let Some(c) = self.resolved_blur {
             if self.glass.style != Style::Identity {
@@ -1254,7 +1263,7 @@ impl Effect {
             }
         }
         if self.air_background {
-            if self.glass.interactive || self.glass.has_tint {
+            if self.glass.interactive || (self.glass.has_tint && !transparent) {
                 return Err(Error("AIR background requires static untinted material"));
             }
             if let Face::Regular { rows } = s.material.face {
@@ -1301,12 +1310,55 @@ impl Effect {
         }
         Ok(s)
     }
+    /// Derive the observed inactive mounted capsule foreground from this public
+    /// descriptor, without requiring the host to supply a separate tint matrix.
+    /// The host must establish inactivity and provide actual sample/coverage.
+    pub fn inactive_window_foreground(&self) -> Result<crate::window_appearance::WindowForeground> {
+        if self.glass.interactive
+            || self.shape != PublicShape::Capsule
+            || self.rect[2..] != [128., 84.]
+            || self.path.is_some()
+            || self.context.is_some()
+            || self.resolved_blur.is_some()
+            || self.union.is_some()
+        {
+            return Err(Error("unqualified inactive foreground descriptor"));
+        }
+        self.glass.material([128., 84.])?;
+        crate::window_appearance::window_glass_foreground(
+            self.glass.style,
+            self.glass.scheme,
+            false,
+            self.glass.has_tint.then_some(self.glass.rgba[3]),
+            None,
+        )
+    }
+    // Exact offscreen zero-alpha optical identity; the descriptor is retained.
+    fn observed_transparent_tint(&self) -> bool {
+        self.glass.has_tint
+            && self.glass.rgba.iter().all(|v| (0. ..=1.).contains(v))
+            && self.glass.rgba[3] == 0.
+            && !self.glass.interactive
+            && self.shape == PublicShape::Capsule
+            && self.rect[2..] == [128., 84.]
+            && self.path.is_none()
+            && self.context.is_none()
+            && self.resolved_blur.is_none()
+            && self.union.is_none()
+    }
     // Exact realized static Regular controls, not an inferred size threshold.
     fn observed_static_regular_geometry(&self) -> bool {
         let [_, _, w, h] = self.rect;
         match self.shape {
             PublicShape::Capsule => {
-                [(128., 128.), (180., 80.), (240., 120.), (80., 180.)].contains(&(w, h))
+                [
+                    (128., 84.),
+                    (128., 128.),
+                    (180., 80.),
+                    (240., 120.),
+                    (80., 180.),
+                ]
+                .contains(&(w, h))
                     || [220., 320.].contains(&w) && h == 95.
             }
             PublicShape::Circle => w == h && [80., 96.].contains(&w),
@@ -1335,7 +1387,7 @@ impl Effect {
         if self.native_face_binding.is_some()
             || self.air_background
             || self.glass.style == Style::Identity
-            || self.glass.has_tint
+            || (self.glass.has_tint && !self.observed_transparent_tint())
             || self.glass.interactive
             || (self.glass.style == Style::Regular
                 && self.shape != PublicShape::Capsule
@@ -1370,6 +1422,7 @@ impl Effect {
                                 (100., 36.),
                                 (180., 60.),
                                 (300., 80.),
+                                (128., 84.),
                             ]
                             .contains(&(w, h))
                     }
@@ -1398,6 +1451,9 @@ impl Effect {
                         crate::output_color::decode_srgb(f64::from(codes[i]) / 255.)?,
                     );
                 }
+                if !exact && self.observed_transparent_tint() {
+                    return Ok(None);
+                }
                 if !exact {
                     if let Some(v) = scene.uniform_gray() {
                         if let Some(code) = observed_gray_source_code(v)? {
@@ -1423,6 +1479,19 @@ impl Effect {
                     }
                 }
                 if exact {
+                    if self.observed_transparent_tint() {
+                        // Atomic internal selection: explicit unresolved bindings still
+                        // reject tinted materials. Do not erase public tint identity.
+                        let mut effect = self.clone();
+                        effect.air_background = true;
+                        effect.native_uniform_srgb = Some(codes);
+                        if static_regular {
+                            effect.native_face_binding =
+                                Some(native_static_regular_face_binding(self.glass.scheme)?);
+                        }
+                        effect.resolve(Interaction::default())?;
+                        return Ok(Some(effect));
+                    }
                     let effect = self.clone().with_air_background(true)?;
                     let effect = if static_regular {
                         effect.with_native_face_binding(Some(

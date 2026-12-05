@@ -1,0 +1,588 @@
+{
+  "target": "25F80 / Apple M2",
+  "modelCases": 104,
+  "explicitTintCases": 96,
+  "matrixWords": 4000,
+  "zeroAlphaIdenticalBytes": 1781760,
+  "inactiveRedBlueIdenticalBytes": 1781760,
+  "nativeUntintedCenterLanes": 144,
+  "offscreenGridCount": 56,
+  "positiveCandidateLanes": {
+    "discovery": 72,
+    "heldout": 576
+  },
+  "positiveCandidateResiduals": [
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-light-a03125",
+      "tile": 4,
+      "lane": 0,
+      "alpha": 0.03125,
+      "destination": [
+        177,
+        222,
+        137
+      ],
+      "source": [
+        71,
+        141,
+        11
+      ],
+      "predicted": 176,
+      "actual": 177,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-light-a1",
+      "tile": 0,
+      "lane": 2,
+      "alpha": 1,
+      "destination": [
+        172,
+        172,
+        172
+      ],
+      "source": [
+        0,
+        0,
+        0
+      ],
+      "predicted": 147,
+      "actual": 146,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-light-a1",
+      "tile": 1,
+      "lane": 1,
+      "alpha": 1,
+      "destination": [
+        247,
+        247,
+        247
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 221,
+      "actual": 222,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-light-a625",
+      "tile": 2,
+      "lane": 0,
+      "alpha": 0.625,
+      "destination": [
+        158,
+        187,
+        255
+      ],
+      "source": [
+        7,
+        53,
+        197
+      ],
+      "predicted": 147,
+      "actual": 148,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-light-a625",
+      "tile": 3,
+      "lane": 0,
+      "alpha": 0.625,
+      "destination": [
+        255,
+        192,
+        147
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 230,
+      "actual": 229,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-dark-a03125",
+      "tile": 3,
+      "lane": 0,
+      "alpha": 0.03125,
+      "destination": [
+        145,
+        49,
+        4
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 145,
+      "actual": 146,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-dark-a1",
+      "tile": 0,
+      "lane": 0,
+      "alpha": 1,
+      "destination": [
+        33,
+        33,
+        33
+      ],
+      "source": [
+        0,
+        0,
+        0
+      ],
+      "predicted": 59,
+      "actual": 58,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-dark-a875",
+      "tile": 2,
+      "lane": 2,
+      "alpha": 0.875,
+      "destination": [
+        17,
+        47,
+        140
+      ],
+      "source": [
+        7,
+        53,
+        197
+      ],
+      "predicted": 138,
+      "actual": 139,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-regular-dark-a875",
+      "tile": 3,
+      "lane": 2,
+      "alpha": 0.875,
+      "destination": [
+        145,
+        49,
+        4
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 43,
+      "actual": 42,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-light-a03125",
+      "tile": 5,
+      "lane": 0,
+      "alpha": 0.03125,
+      "destination": [
+        175,
+        172,
+        173
+      ],
+      "source": [
+        152,
+        149,
+        150
+      ],
+      "predicted": 175,
+      "actual": 174,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-light-a1",
+      "tile": 1,
+      "lane": 1,
+      "alpha": 1,
+      "destination": [
+        244,
+        244,
+        244
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 218,
+      "actual": 219,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-light-a1",
+      "tile": 3,
+      "lane": 0,
+      "alpha": 1,
+      "destination": [
+        255,
+        134,
+        71
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 200,
+      "actual": 199,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-light-a875",
+      "tile": 2,
+      "lane": 1,
+      "alpha": 0.875,
+      "destination": [
+        66,
+        107,
+        237
+      ],
+      "source": [
+        7,
+        53,
+        197
+      ],
+      "predicted": 84,
+      "actual": 85,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a03125",
+      "tile": 1,
+      "lane": 0,
+      "alpha": 0.03125,
+      "destination": [
+        207,
+        207,
+        207
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 208,
+      "actual": 207,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a03125",
+      "tile": 1,
+      "lane": 1,
+      "alpha": 0.03125,
+      "destination": [
+        207,
+        207,
+        207
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 208,
+      "actual": 207,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a03125",
+      "tile": 1,
+      "lane": 2,
+      "alpha": 0.03125,
+      "destination": [
+        207,
+        207,
+        207
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 208,
+      "actual": 207,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a1",
+      "tile": 0,
+      "lane": 0,
+      "alpha": 1,
+      "destination": [
+        25,
+        25,
+        25
+      ],
+      "source": [
+        0,
+        0,
+        0
+      ],
+      "predicted": 51,
+      "actual": 50,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a1",
+      "tile": 0,
+      "lane": 2,
+      "alpha": 1,
+      "destination": [
+        25,
+        25,
+        25
+      ],
+      "source": [
+        0,
+        0,
+        0
+      ],
+      "predicted": 50,
+      "actual": 51,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a1",
+      "tile": 1,
+      "lane": 0,
+      "alpha": 1,
+      "destination": [
+        207,
+        207,
+        207
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 233,
+      "actual": 232,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a1",
+      "tile": 1,
+      "lane": 2,
+      "alpha": 1,
+      "destination": [
+        207,
+        207,
+        207
+      ],
+      "source": [
+        255,
+        255,
+        255
+      ],
+      "predicted": 233,
+      "actual": 232,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a125",
+      "tile": 3,
+      "lane": 1,
+      "alpha": 0.125,
+      "destination": [
+        231,
+        91,
+        24
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 95,
+      "actual": 96,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a375",
+      "tile": 3,
+      "lane": 1,
+      "alpha": 0.375,
+      "destination": [
+        231,
+        91,
+        24
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 103,
+      "actual": 104,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a625",
+      "tile": 3,
+      "lane": 1,
+      "alpha": 0.625,
+      "destination": [
+        231,
+        91,
+        24
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 111,
+      "actual": 112,
+      "delta": -1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a625",
+      "tile": 4,
+      "lane": 1,
+      "alpha": 0.625,
+      "destination": [
+        65,
+        131,
+        8
+      ],
+      "source": [
+        71,
+        141,
+        11
+      ],
+      "predicted": 143,
+      "actual": 142,
+      "delta": 1
+    },
+    {
+      "phase": "heldout",
+      "frame": "tintheld-clear-dark-a875",
+      "tile": 3,
+      "lane": 1,
+      "alpha": 0.875,
+      "destination": [
+        231,
+        91,
+        24
+      ],
+      "source": [
+        249,
+        101,
+        31
+      ],
+      "predicted": 119,
+      "actual": 120,
+      "delta": -1
+    }
+  ],
+  "maximumAbsoluteCandidateCodeResidual": 1,
+  "evidenceSHA256": {
+    "OwnedTint.swift": "bcaeaafd777892178c1571294fce05d6b4528050c654b00378677a922521dc38",
+    "TintGrid.swift": "270bab3908ebca783f971d1c164acee4b24633265f6314be355b39021912f44a",
+    "alpha-witness.json": "9b75492aa03f5f0b3d8fcbda08fe7702c03a3877006e1f7f0d43c090324a2ba6",
+    "center-rows.txt": "15bd6de064d28d44950f0a741fdd64dbe247b26d6f36602f89a059872d86b185",
+    "discovery.json": "da4ad70386ddb1ace952aab446e0456ba89d9aa3c805cfa40cb3a98509b6ed54",
+    "discovery.jsonl.gz": "02e22d00ac55a153d4beedd4f862c9b317345422ea764253f20846395e1aa144",
+    "grid-clear-dark-discover.bgra.gz": "e69430fb1544f63d8b488d5e69208b0fa3dc68948677975e1829426c96101405",
+    "grid-clear-dark-heldout.bgra.gz": "9f6fab6565dc3cd05941f8cdb852e2b9ff104ac0853e1947affdd40be2644bc0",
+    "grid-clear-light-discover.bgra.gz": "40dd452ad0152bc6bb56b57a0d6e8b854cd97678ce185b8f97f064039691971b",
+    "grid-clear-light-heldout.bgra.gz": "652823a52cbcc910a1566f910cb5fdb6c6a441211521b4687e96dedc0d8e63a2",
+    "grid-regular-dark-discover.bgra.gz": "16cf303c50517c7227298c52b7ff3cd7ab309fc2970eccc0a6b7547856780163",
+    "grid-regular-dark-heldout.bgra.gz": "a05eca8b344361b00cb1440869053cd3ab583ecd2c05991584f47cdb8a73528f",
+    "grid-regular-light-discover.bgra.gz": "b5dba233be5cc0928594847efca9141d79513b1b0784491db3ebb6014207c931",
+    "grid-regular-light-heldout.bgra.gz": "ce00c0555202ccafc4d021f2689b0f90f5fed71160c9e3d4f585f33ded8c2778",
+    "heldout.json": "ba24f08c77a6d78d7bc41c46731c6ed5ff6bce9f5e91a4c115cbcb54fc1759e0",
+    "heldout.jsonl.gz": "f26bc9cce97aa4012e289d735f307b9d905a253b46417faa6bf3a396c290de38",
+    "model-rows.txt": "d2d224a04bee8a0b5d022933389c051eab20243363810d3dd962fb90c2def58c",
+    "tinted-witness.json": "3a00611baf9422661264db282c8239d876a2a94d2c3fa66716a4e5eadae5d08c",
+    "tintgrid-clear-dark-blue.bgra.gz": "9ac6e76f6e0c90b5fd051068838192876047fbfd73a353ef41d56561ebea23f7",
+    "tintgrid-clear-dark-red.bgra.gz": "9ac6e76f6e0c90b5fd051068838192876047fbfd73a353ef41d56561ebea23f7",
+    "tintgrid-clear-dark-zero.bgra.gz": "9f6fab6565dc3cd05941f8cdb852e2b9ff104ac0853e1947affdd40be2644bc0",
+    "tintgrid-clear-light-blue.bgra.gz": "3409a8bae025d41834600630ebe8b0d08876395a69c50938096b8946df200d17",
+    "tintgrid-clear-light-red.bgra.gz": "3409a8bae025d41834600630ebe8b0d08876395a69c50938096b8946df200d17",
+    "tintgrid-clear-light-zero.bgra.gz": "652823a52cbcc910a1566f910cb5fdb6c6a441211521b4687e96dedc0d8e63a2",
+    "tintgrid-regular-dark-blue.bgra.gz": "8c37016ec80a63e62ff87f9d9c3bfb17e4388756649e5cbb459d0955dc789a4a",
+    "tintgrid-regular-dark-red.bgra.gz": "8c37016ec80a63e62ff87f9d9c3bfb17e4388756649e5cbb459d0955dc789a4a",
+    "tintgrid-regular-dark-zero.bgra.gz": "a05eca8b344361b00cb1440869053cd3ab583ecd2c05991584f47cdb8a73528f",
+    "tintgrid-regular-light-blue.bgra.gz": "f4fca2ce3b1c64062a443aeb78a2217ccdf70e07fd7fd4a670066b0657fedaee",
+    "tintgrid-regular-light-red.bgra.gz": "f4fca2ce3b1c64062a443aeb78a2217ccdf70e07fd7fd4a670066b0657fedaee",
+    "tintgrid-regular-light-zero.bgra.gz": "ce00c0555202ccafc4d021f2689b0f90f5fed71160c9e3d4f585f33ded8c2778",
+    "tintheld-clear-dark-a03125.bgra.gz": "aa85395fdacacae897e017c1d7a51b80fee7888fda49592332ec31fcc2d2445a",
+    "tintheld-clear-dark-a1.bgra.gz": "3b48ccc94dac095015fdf51306dbf93560a1359e44bca6d844424a4708891acf",
+    "tintheld-clear-dark-a125.bgra.gz": "a7d8c2a210ec3c2bacbcb94182910abb0e7b22320cd4828d2dafb697f46e14df",
+    "tintheld-clear-dark-a25.bgra.gz": "116650a386b34edd003cadf3a4e8d2669c1d2d6c779c4a87a0f9215c7a85d3b8",
+    "tintheld-clear-dark-a375.bgra.gz": "24ea52941418048a2ba3a8738648986c018e02592d2bb1286679b857df2698e5",
+    "tintheld-clear-dark-a625.bgra.gz": "3c1d9baac16066396d6f7936c6974a252771843b07610487993c9347ccb770d2",
+    "tintheld-clear-dark-a75.bgra.gz": "3ea5819c869790e50d1e3312286d3984f7b8dafd244d858f579aa9d63970f680",
+    "tintheld-clear-dark-a875.bgra.gz": "876aae45c4cecfeebc6bd5fe2d685beef52468017f146f268307ba2ab1d88406",
+    "tintheld-clear-dark-none.bgra.gz": "0423ec2067dc970b3a554aacadfb196bbeb394b8c0054562d48583a5fa4f5b0e",
+    "tintheld-clear-light-a03125.bgra.gz": "f380e13297ed41473eb0b7fd350c0f4ebed8f42f3d3b5c9009892eefcf24982a",
+    "tintheld-clear-light-a1.bgra.gz": "65627092118f078420a8acc14fe6117451b82e363f2e1047262f9c2f817d611f",
+    "tintheld-clear-light-a125.bgra.gz": "4ec0699005d49c3c511bfa67bccb5f753d652b86254e046dab03afcc0253e7f9",
+    "tintheld-clear-light-a25.bgra.gz": "77b49d0d8c69c8ae461491dcac48e54fb942013f930b69d6be7d98d069bdbcdd",
+    "tintheld-clear-light-a375.bgra.gz": "a03b633e7b89ac157220f36ff91c8f53894645aa2789f27e63446d3386e4a497",
+    "tintheld-clear-light-a625.bgra.gz": "943fef870af8222b88aabd73f87d035ce83c25345cc0ece57c1c88ae7c517260",
+    "tintheld-clear-light-a75.bgra.gz": "f5d8bf35bb6b6f672ffbeda9f6534a23aeccddb96c7ec8d9bb0f1de6014918a5",
+    "tintheld-clear-light-a875.bgra.gz": "fc2596a841803d5bc38e128e986c51a00b7755ba826db542a51b692282cf3727",
+    "tintheld-clear-light-none.bgra.gz": "107a2d9b116ee6a6dda201680de8a56171794f779aa0738f680700b3f10d8138",
+    "tintheld-regular-dark-a03125.bgra.gz": "4c30aa5b7a0a5d43824fa528c009ff76575f6a6291e6282f41ecfb84d403fee7",
+    "tintheld-regular-dark-a1.bgra.gz": "60187d71bc74a94f6e10aab9fb519da70965c825b7b0ba49a70759cf2cfc844d",
+    "tintheld-regular-dark-a125.bgra.gz": "bfb087e0c0a96a3a272f6cce4546d9b7b5cd5b278aa7e711ca51ff146027d717",
+    "tintheld-regular-dark-a25.bgra.gz": "909d8b0f5a236a982abcd6ae1f47ad003afaaa9b6873614f9417f0e1d0931879",
+    "tintheld-regular-dark-a375.bgra.gz": "81da2b1b7a9d7f5403f8bb05d1436b0811b5bcf4d29fba4e89ce42fb75c17e30",
+    "tintheld-regular-dark-a625.bgra.gz": "607ab9820cb92b5ba98f66b620bcc77388608f89971800ae8b09989472b9037b",
+    "tintheld-regular-dark-a75.bgra.gz": "1743a25b2b41454f3f7e339e2fc69d97df1036e73f508cdc31dc75d5f79236a1",
+    "tintheld-regular-dark-a875.bgra.gz": "71e5965235652da2b1a0f47829c415a77a38d2aa5e3d75c30d54247b4b064ffd",
+    "tintheld-regular-dark-none.bgra.gz": "d44c86e5593e3f4a10d7a29f1ce5d5666154bb145e9e38b891f0aaf0a9e18e9e",
+    "tintheld-regular-light-a03125.bgra.gz": "83bb453e1978617d686131a0f0776d20b61664d4d774a14470c984d3efff82d0",
+    "tintheld-regular-light-a1.bgra.gz": "8a8383030d56e80805fc2d02bd144be655efccb1f772fd0cedc376fefa50fd06",
+    "tintheld-regular-light-a125.bgra.gz": "6a05ec9575bb33191e0dffa0ca401316a89ed93ad81feb8d74b3d59d8f075082",
+    "tintheld-regular-light-a25.bgra.gz": "1fac146be9a09bec930e4fa4a2ab25b0dd4c11a19e2930a949c1e933ee6806bb",
+    "tintheld-regular-light-a375.bgra.gz": "e35c01bf70cd425156b9c3ca9d4ded14a1bc88ffd9b27f552d7b9b6a0cfba7ce",
+    "tintheld-regular-light-a625.bgra.gz": "009f2e038be221df76978eaa60ce3e3ceab7412eed250c82119b56a10c7eaad4",
+    "tintheld-regular-light-a75.bgra.gz": "c462065df981913f525e04711015e6fafc19ecf4d53d56bf4aa6863a30ae814b",
+    "tintheld-regular-light-a875.bgra.gz": "2f517337b84f866112b506ab66d8a75b6573fa5ad970c7cb0ae4cbe19a79d9aa",
+    "tintheld-regular-light-none.bgra.gz": "eef58ece9bffa8c187ee40ff6070874130e8e90cd7f9d24e137ed41185ab2566",
+    "webgpu-apple.json": "657daa7c96a26956bc977f94b70deeab6a5370b07699c75a46b17356d3640bd3",
+    "witness.json": "00a9768df500cc39c999b0ec7b6e83b90580d5275a0d7ac30c1b14fd95452816"
+  },
+  "scope": "Owned non-key inactive mounted model, separate offscreen BGRA8/sRGB target. No active hue, private producer, headroom-to-optics or exact positive-alpha composition claim."
+}

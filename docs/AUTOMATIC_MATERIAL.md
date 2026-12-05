@@ -67,3 +67,16 @@ A fresh capture series, restarted after the interrupted first run, establishes 2
 New Clear geometries: capsules 100x36, 180x60 and 300x80; circle 80x80; rectangle 180x60; radius-12 rounded rectangle 180x60. New static Regular geometries: capsules 180x80, 240x120 and 80x180; circle 80x80; rectangle 180x80; radius-12 rounded rectangle 180x80. Both appearances were captured independently. Rust and JavaScript select only these exact additional realized controls; the existing half arithmetic and continuous logical geometry are unchanged. Unknown dimensions, arbitrary corner radii, nonuniform sources, explicit tint, interaction and merged groups are not promoted by these findings.
 
 Reproduction and hardware checks: native/verify-{clear,regular}-geometry-expansion.mjs and scripts/native-{clear,regular}-geometry-expansion-gpu-check.mjs. Raw BGRA witnesses, hashes, native filter scalars and hardware receipts are retained separately from prior studies. These are owned offscreen center controls, not proof of native edge, adaptive feedback, event timing or final display equivalence.
+
+## Pass 16: exact transparent-tint optical identity
+
+The 128x84 capsule is added to the observed static Regular/Clear
+geometry set for the existing uniform source contract. For the
+exact decoded opaque byte-source domain at that geometry, a present
+zero-opacity tint automatically uses the same continuous optical
+route as absent tint, while preserving the distinct public descriptor.
+Fresh native held-out offscreen frames match byte-for-byte between
+the two states. Nonzero tint, interaction, union, unsupported geometry
+and other unresolved sources remain on their existing route. See
+[NATIVE_TINT_V1.md](NATIVE_TINT_V1.md) for the exact scope and retained
+positive-opacity counterexamples.

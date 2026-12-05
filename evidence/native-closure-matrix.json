@@ -893,16 +893,20 @@
         "feedback-notification",
         "feedback-branch"
       ],
-      "remainingOrProofScope": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open.",
       "evidence": [
         "docs/AUTOMATIC_MATERIAL.md",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_TINT_V1.md",
+        "evidence/qualification/native-tint-v1/receipt.json",
+        "evidence/qualification/native-tint-v1/webgpu-apple.json",
+        "native/tint-v1/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open."
     },
     {
       "id": "material-face-matrix",
@@ -915,18 +919,22 @@
         "material-face-selector",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "native/numeric/verify.py",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_TINT_V1.md",
+        "evidence/qualification/native-tint-v1/receipt.json",
+        "evidence/qualification/native-tint-v1/webgpu-apple.json",
+        "native/tint-v1/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer."
     },
     {
       "id": "source-scale",
@@ -1374,14 +1382,18 @@
         "geometry-public",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Measured Clear rows and geometry frontiers; unrestricted selection not established.",
+      "remainingOrProofScope": "Measured Clear rows and geometry frontiers; unrestricted selection not established. Pass 16: 128x84 capsule exact static automatic face and zero-alpha identity; no unrestricted selection.",
       "evidence": [
-        "docs/NATIVE_APPEARANCE.md"
+        "docs/NATIVE_APPEARANCE.md",
+        "docs/NATIVE_TINT_V1.md",
+        "evidence/qualification/native-tint-v1/receipt.json",
+        "evidence/qualification/native-tint-v1/webgpu-apple.json",
+        "native/tint-v1/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Measured Clear rows and geometry frontiers; unrestricted selection not established."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Measured Clear rows and geometry frontiers; unrestricted selection not established. Pass 16: 128x84 capsule exact static automatic face and zero-alpha identity; no unrestricted selection."
     },
     {
       "id": "optics-envelope",
@@ -2557,14 +2569,18 @@
         "material-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order.",
+      "remainingOrProofScope": "Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order. Pass 16: 104 inactive model cases, 4,000 exact matrix words; distinct tint gradient, destIn sibling and inactive vibrancy ownership. Host-confirmed descriptor-to-matrix and zero-alpha automatic optical route, actual positive-opacity executed layer binding remains open.",
       "evidence": [
-        "docs/NATIVE_APPEARANCE.md"
+        "docs/NATIVE_APPEARANCE.md",
+        "docs/NATIVE_TINT_V1.md",
+        "evidence/qualification/native-tint-v1/receipt.json",
+        "evidence/qualification/native-tint-v1/webgpu-apple.json",
+        "native/tint-v1/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order. Pass 16: 104 inactive model cases, 4,000 exact matrix words; distinct tint gradient, destIn sibling and inactive vibrancy ownership. Host-confirmed descriptor-to-matrix and zero-alpha automatic optical route, actual positive-opacity executed layer binding remains open."
     },
     {
       "id": "material-tint-hue",
@@ -2576,18 +2592,22 @@
       "prerequisites": [
         "material-tint-graph"
       ],
-      "remainingOrProofScope": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open.",
+      "remainingOrProofScope": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open. Pass 16: inactive red/blue full frames identical in tested domain; retained active matrices differ. Positive tint candidate 25/576 held-out one-code residuals, all retained. Active hue, extended/headroom optical handoff, custom fill/glow, actual GPU source/destination and dynamic feedback remain open.",
       "evidence": [
         "docs/NATIVE_APPEARANCE.md",
         "evidence/qualification/native-hdr-producer/receipt.json",
         "native/verify-native-hdr-producer.py",
         "evidence/qualification/native-color-resolution/receipt.json",
-        "native/verify-native-color-resolution.py"
+        "native/verify-native-color-resolution.py",
+        "docs/NATIVE_TINT_V1.md",
+        "evidence/qualification/native-tint-v1/receipt.json",
+        "evidence/qualification/native-tint-v1/webgpu-apple.json",
+        "native/tint-v1/verify.py"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
-      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open."
+      "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open. Pass 16: inactive red/blue full frames identical in tested domain; retained active matrices differ. Positive tint candidate 25/576 held-out one-code residuals, all retained. Active hue, extended/headroom optical handoff, custom fill/glow, actual GPU source/destination and dynamic feedback remain open."
     },
     {
       "id": "optics-key-fill",
