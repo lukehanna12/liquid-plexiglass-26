@@ -15,7 +15,7 @@ environment values, requested descriptor inputs, observed model/filter
 state, and unsupported host/runtime producers. Its source is not a
 hard-coded system palette. Only the observed configuration is qualified.
 
-Two owned SwiftUI processes produced identical full model graphs and public
+The initial two owned SwiftUI processes produced identical full model graphs and public
 environment/color readback for 192 contexts: 128 single-variable controls
 across two styles, two explicit schemes and four requested appearances;
 64 orthogonal factorial held-out combinations. The requests for two
@@ -30,7 +30,7 @@ All actual windows were visible, inactive, non-key and non-main; focus and
 appearsActive were false. The observed accessibility read-only flags were
 false; no setting was changed or inferred from a failed request.
 
-In each of 16 paired base contexts, layout direction, enabled, legibility,
+In each of the 16 initial paired base contexts, layout direction, enabled, legibility,
 static interactive descriptor, explicit scene phase and accessibilityEnabled
 independently left the serialized glass model graph unchanged. Scale changed
 the refraction endpoint in all 16 pairs; the full graph changed in all 16.
@@ -43,7 +43,7 @@ Semantic primary/secondary/red/blue/accent and an explicit linear color
 are resolved from the very same EnvironmentValues supplied to the owned
 mounted child. No automatic native palette is baked into the runtime.
 
-Two owned AppKit processes produced identical 64 full graph/descriptor
+The initial two owned AppKit processes produced identical 64 full graph/descriptor
 contexts spanning Regular/Clear, Aqua/DarkAqua, layout direction, content
 button enabled, corner radius 8/21, absent/systemRed alpha-0.5 tint.
 Actual public getters, content identity, effective view and window
@@ -145,13 +145,45 @@ matrix instruction body, arbitrary input/overflow domain, physical EDR
 or actual display consumption is implied. All five primary ledger nodes
 remain bounded-native. No baseline uncertainty is eliminated.
 
+## Repeatability counterexamples and admitted live gate
+
+The first exact-commit live attempt failed on full mounted graph equality
+after the color batch replayed. The initial raw receipt is unchanged.
+Independent unmodified repeats retain two SwiftUI and two AppKit full
+graphs in `evidence/qualification/native-environment/recapture/`.
+Two SwiftUI labels differ only by the compiler's generated module name;
+this is explicit metadata and is corrected by fixing the compiler module
+name. Actual optical discrepancies are not metadata: startup and later
+samples can differ in face black, face white, face fill alpha, and shadow
+fill alpha. They are automatic material operands, not resolved public
+Color payloads or the nine environment-to-geometry filter fields. Neither
+elapsed-time causation nor a unique settled endpoint is established.
+
+The separate generated probes require three successive byte-identical
+model-graph samples approximately 100 ms apart, with a three-second
+deadline. This criterion does not consult any retained expected output.
+Public state is read before the graph sampling; inactive/key/main status
+is checked throughout. Finite observed stationarity does not imply
+long-term settling or an automatic selector proof. The original raw
+captures and all diagnostic and sampled-repeat raw captures are retained,
+with exact hashes, per-context differences and generated-source hashes.
+All admitted public readbacks, semantic words, geometry and the nine
+selected filter values are exact across these captures. The comparison
+rejects any discrepancy outside the four explicitly named numeric leaves
+of glassBackground and the two exact compiler-name substitutions in the
+historical diagnostic captures. It never substitutes values for those
+leaves or infers a native automatic material producer.
+
 Run `python3 native/environment/verify.py` for independent exact
-reference and portable Rust/JS replay; `--live` recompiles the owned
-probes on the pinned target and compares both repeated captures and
-native Rust raw words. The raw receipts, hashes, input generation,
-actual state and complete model graphs are committed. Fresh captures
-require the same observed host state; a different actual environment is
-a different evidence domain, not an excuse to overwrite these receipts.
+reference, diagnostic receipt verification and portable Rust/JS replay.
+`--live` recompiles the probes on the pinned target, repeats the admitted
+scope, prints full-graph difference statistics, and compares native Rust
+raw words. `--live --strict-full-graph` remains a stronger diagnostic;
+it fails if any raw graph value differs. Do not interpret the scoped
+gate as satisfying that stricter condition. A negative control changes a
+qualified geometry value and must be rejected. A different actual
+environment is a different evidence domain, not an excuse to overwrite
+the original receipts.
 
 ## Handoff
 

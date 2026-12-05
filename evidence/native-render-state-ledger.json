@@ -22,10 +22,13 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py"
       ],
-      "limitation": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved.",
-      "qualification": "Two independent process-identical captures for each mounted batch; 112 paired single-variable SwiftUI controls and 64 factorial held-out contexts, plus AppKit full descriptor factorial. See environment resolution table."
+      "limitation": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "qualification": "Two initial independent process-identical captures for each mounted batch; 112 paired single-variable SwiftUI controls and 64 factorial held-out contexts, plus AppKit full descriptor factorial. See environment resolution table. Later raw counterexamples are preserved and the exact admitted-field repeat gate rejects all other differences."
     },
     {
       "id": "env-platform",
@@ -47,10 +50,13 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py"
       ],
-      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated.",
-      "qualification": "Prior 260 mounted contexts plus 192 SwiftUI and 64 AppKit new process-identical contexts, 2304 exact new filter fields and explicit bounds. Actual public environment scale separate from backing scale and viewport zoom."
+      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
+      "qualification": "Prior 260 mounted contexts plus 192 SwiftUI and 64 AppKit new initially process-identical contexts, 2304 exact new filter fields and explicit bounds. Actual public environment scale separate from backing scale and viewport zoom. Later raw counterexamples are preserved and the exact admitted-field repeat gate rejects all other differences."
     },
     {
       "id": "source-capture",

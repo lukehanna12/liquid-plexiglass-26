@@ -10,7 +10,7 @@
       "publicAPI": "SwiftUI colorScheme writable, AppKit window/view appearance",
       "observedDomain": "light/dark mounted readback; both explicit schemes independent of requested appearance",
       "causalJoin": "55 filter inputs plus same-context color words; actual AppKit effective appearance",
-      "residual": "automatic system theme changes and general palette selection"
+      "residual": "automatic system theme changes and general palette selection; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "contrast",
@@ -23,22 +23,22 @@
       "input": "enabled",
       "publicAPI": "SwiftUI isEnabled writable; AppKit content NSButton.isEnabled",
       "observedDomain": "true/false confirmed in owned inactive contexts",
-      "causalJoin": "16 paired SwiftUI graphs unchanged; AppKit descriptor and graph retained",
-      "residual": "disabled active events and arbitrary controls"
+      "causalJoin": "Initial 16 paired SwiftUI graphs unchanged; AppKit descriptor and graph retained",
+      "residual": "disabled active events and arbitrary controls; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "interaction",
       "publicAPI": "Glass.interactive() explicit descriptor",
       "observedDomain": "static interactive true/false pairs",
-      "causalJoin": "16 matched inactive full graphs; retained Oracle finite static graph",
-      "residual": "actual hover, press, focus or hit-test producer; isHoverEffectEnabled unavailable on macOS"
+      "causalJoin": "Initial 16 matched inactive full graphs; retained Oracle finite static graph",
+      "residual": "actual hover, press, focus or hit-test producer; isHoverEffectEnabled unavailable on macOS; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "layout-direction",
       "publicAPI": "SwiftUI layoutDirection writable; AppKit view direction",
       "observedDomain": "LTR/RTL confirmed",
-      "causalJoin": "16 matched inactive graph pairs for fixed uneven shape; prior mounted affine domain",
-      "residual": "arbitrary layout/RTL transforms and event locations"
+      "causalJoin": "Initial 16 matched inactive graph pairs for fixed uneven shape; prior mounted affine domain",
+      "residual": "arbitrary layout/RTL transforms and event locations; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "native-scale",
@@ -51,8 +51,8 @@
       "input": "legibility",
       "publicAPI": "SwiftUI legibilityWeight writable",
       "observedDomain": "regular/bold confirmed",
-      "causalJoin": "16 paired inactive graphs unchanged",
-      "residual": "automatic dynamic type and typography selection"
+      "causalJoin": "Initial 16 paired inactive graphs unchanged",
+      "residual": "automatic dynamic type and typography selection; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "focus",
@@ -65,8 +65,8 @@
       "input": "accessibility-enabled",
       "publicAPI": "SwiftUI accessibilityEnabled writable",
       "observedDomain": "true/false confirmed",
-      "causalJoin": "16 paired inactive graphs unchanged",
-      "residual": "actual assistive interaction and automatic accessibility selection"
+      "causalJoin": "Initial 16 paired inactive graphs unchanged",
+      "residual": "actual assistive interaction and automatic accessibility selection; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "accessibility-flags",
@@ -79,8 +79,8 @@
       "input": "scene-phase",
       "publicAPI": "SwiftUI scenePhase writable",
       "observedDomain": "inactive/background confirmed",
-      "causalJoin": "16 paired inactive graphs unchanged",
-      "residual": "actual active scene, physical scheduling"
+      "causalJoin": "Initial 16 paired inactive graphs unchanged",
+      "residual": "actual active scene, physical scheduling; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "window-app-state",
@@ -101,7 +101,7 @@
       "publicAPI": "SwiftUI Regular/Clear and interactive; AppKit style/cornerRadius/contentView/tintColor",
       "observedDomain": "AppKit style/radius 8 or 21/content identity/tint absent or systemRed alpha 0.5",
       "causalJoin": "64 actual descriptors, nine selected filter fields, tint adds one filter; retained full graphs",
-      "residual": "arbitrary hue transform, identity/container grouping and automatic material producer separate later scope"
+      "residual": "arbitrary hue transform, identity/container grouping and automatic material producer separate later scope; repeated full graph equality not established for automatic face/shadow operands"
     },
     {
       "input": "color-numeric",
@@ -110,5 +110,6 @@
       "causalJoin": "corrected signed reciprocal/affine + target powf, sparse P3 signed zero, exact modified and HDR payload fields",
       "residual": "host transcendental rounding bounded by verified corpus, unrestricted native private selection open"
     }
-  ]
+  ],
+  "repeatabilityReceipt": "evidence/qualification/native-environment/recapture/receipt.json"
 }

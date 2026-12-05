@@ -122,7 +122,7 @@
         "env-color-p3-matrix-resolved",
         "env-color-modifiers-resolved"
       ],
-      "remainingOrProofScope": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved.",
+      "remainingOrProofScope": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-color-resolution/receipt.json",
@@ -130,13 +130,16 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
-      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: 192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved."
+      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: 192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
     },
     {
       "id": "env-platform",
@@ -151,7 +154,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated.",
+      "remainingOrProofScope": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state.",
       "evidence": [
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-color-resolution/receipt.json",
@@ -165,13 +168,16 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
-      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated."
+      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
     },
     {
       "id": "geometry-public",

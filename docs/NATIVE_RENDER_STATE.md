@@ -136,7 +136,9 @@ See [NATIVE_ENVIRONMENT.md](NATIVE_ENVIRONMENT.md) and
 `evidence/native-environment-contract.json`. 192 new confirmed inactive
 SwiftUI mounted and 64 AppKit descriptor contexts retain actual public
 state, resolved semantic colors, full model graphs and exact selected
-filter/geometry joins. The high-contrast requests did not establish
+filter/geometry joins. Separate immediate and stationary-sample repeats
+retain discrepancies in four automatic face/shadow material operands;
+full graph repeatability is not established. The high-contrast requests did not establish
 increased contrast; no blocked active analysis was retried. Corrected
 signed reciprocal/affine transfer and sparse P3 signed-zero transport
 qualify 11,928 new direct public color contexts and 59,640 exact target

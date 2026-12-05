@@ -5,6 +5,8 @@ from color_cases import cases as color_cases,fw,dw
 from mounted_cases import cases as mounted_cases
 from retained_cases import cases as retained_cases
 from power_interval import *
+import recapture
+from settled_sources import source as settled_source
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 DATA=ROOT/"evidence/qualification/native-environment"
@@ -36,6 +38,7 @@ def verify():
   assert sha(b)==r["rawSHA256"] and len(b.splitlines())==r["lines"],name
   assert r["replicates"]==2
   batches[name]=b
+ recapture.verify(batches)
  counts=collections.Counter();powers={};replay=[]
  def pow_check(w,e,n):
   c=rounded_power(w,e)
@@ -145,8 +148,9 @@ def verify():
  return batches,replay,counts
 
 def main():
- p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--reference-only",action="store_true")
+ p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--strict-full-graph",action="store_true");p.add_argument("--reference-only",action="store_true")
  args=p.parse_args()
+ assert not args.strict_full_graph or args.live
  batches,replay,counts=verify()
  with tempfile.TemporaryDirectory(prefix="lp26-env-") as temp:
   path=Path(temp);table=path/"replay.tsv";table.write_text("\n".join(replay)+"\n")
@@ -160,12 +164,19 @@ def main():
    retained_input="".join(f"{fw(x):08x} 4019999a\n" for x,_,_ in retained_cases()).encode()
    for name,source,inputs in (("colors","ColorBoundary.swift",color_input),("mounted","MountedEnvironment.swift",mounted_input),("appkit","AppKitEnvironment.swift",b""),("retained","OwnedPow.c",retained_input)):
     exe=path/name
-    if source.endswith(".swift"):cmd=["swiftc","-O","-module-cache-path",str(path/"swift-cache"),str(HERE/source),"-o",str(exe)]
+    if source.endswith(".swift"):
+     src=HERE/source
+     if name in ("mounted","appkit"):
+      src=path/(name+".swift");src.write_text(settled_source(source))
+     cmd=["swiftc","-O","-module-name",name,"-module-cache-path",str(path/"swift-cache"),str(src),"-o",str(exe)]
     else:cmd=["clang","-O2","-ffp-contract=off","-fno-fast-math",str(HERE/source),"-o",str(exe)]
     subprocess.run(cmd,check=True)
-    for _ in range(2):
+    for replicate in range(2):
      r=subprocess.run([str(exe)],input=inputs,capture_output=True,check=True)
-     assert r.stdout==batches[name],name
+     if name in ("mounted","appkit"):
+      stats=recapture.compare(name,batches[name],r.stdout,strict=args.strict_full_graph)
+      print(json.dumps({"liveRepeat":name,"replicate":replicate+1,"scope":"exact admitted fields; named automatic material residuals not qualified",**stats},sort_keys=True),flush=True)
+     else:assert r.stdout==batches[name],name
   if not args.reference_only:
    env=dict(os.environ,LP_ENVIRONMENT_CASES=str(table),LP_ENVIRONMENT_NATIVE="1" if args.live else "0")
    subprocess.run(["node","--test","tests/native-environment.test.mjs"],cwd=ROOT,env=env,check=True)
