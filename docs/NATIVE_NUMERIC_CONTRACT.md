@@ -106,8 +106,11 @@ not covered by IEEE instruction exactness. Existing residuals are retained:
 sRGB and P3 nonlinear transfer, signed cube-root LMS forward and composed
 HDR near cancellation (maximum normalized 0.000424032 in retained
 controls), six distinct underdamped terminal configurations with one-ULP
-differences, transformed triangle extent steps, XR code residuals and
-unsupported private producer/rounding domains. Existing proofs for finite
+differences, XR code residuals and unsupported private producer/rounding
+domains. Pass 04B resolves the seven earlier transformed triangle extent
+steps in the observed public vertex-compact path; Pass 06 separately
+qualifies the public rectangle projection and relation arithmetic without
+establishing private operand reachability. Existing proofs for finite
 resolved scalar/pair recurrence, cubic output quantization, sparse scale,
 HDR inverse/norm/metadata and key layout remain scoped and unchanged.
 The new corpus does not promote any of these to a general producer proof.
