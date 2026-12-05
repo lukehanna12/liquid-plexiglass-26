@@ -2,7 +2,6 @@
 // Coordinates are centered logical points. The native shading normal is NOT grad(distance).
 // Oracle 6a10a83 / glass_background_sdf_no_bleed_lph.ssa.json.gz, lines 1062–1154.
 // The precision diagnostic is an owned arithmetic model, not G14G proof.
-import {nativeFma32 as sdfFma32} from "./native-affine.mjs";
 const K=1.5286649465560913, C=0.9260540008544922, B=3.1560099124908447,
  D=-3.6412200927734375, E=1.268030047416687, F=0.2685309946537018,
  L=0.5286650061607361, M=0.6541655659675598, N=0.3458344340324402;
@@ -159,6 +158,34 @@ export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,n
 }
 // Resolved 25F80 CPU transform and extent arithmetic; no public producer inference.
 const sdfWord=new DataView(new ArrayBuffer(4));
+function sdfBits32(x){sdfWord.setFloat32(0,x,true);return sdfWord.getUint32(0,true)}
+function sdfFloat32(w){sdfWord.setUint32(0,w,true);return sdfWord.getFloat32(0,true)}
+// Exact fused binary32 operation for finite binary32 inputs. A binary32
+// product is exactly representable in binary64, so TwoSum recovers the
+// residual lost by its binary64 addition. Correct the double-rounding
+// midpoint, including the finite/infinite boundary. No FMA is inferred for
+// operations whose retained instruction sequence uses separate arithmetic.
+export function nativeFma32(a,b,c){
+ const p=a*b,s=p+c,q=Math.fround(s);
+ if(s===q)return q;
+ if(!Number.isFinite(s))return q;
+ const z=s-p,e=(p-(s-z))+(c-z);
+ if(e===0)return q;
+ if(!Number.isFinite(q)){
+  // The spacing to the hypothetical next finite number is 2^104.
+  // IEEE overflow is at 2^128 - 2^103, not at Infinity.
+  if(Math.abs(s)===2**128-2**103 && Math.sign(s)*e<0)
+   return Math.sign(s)*sdfFloat32(0x7f7fffff);
+  return q;
+ }
+ const d=Math.sign(e);
+ if((s-q)*d<=0)return q;
+ const n=q===0?d*2**-149:sdfFloat32(sdfBits32(q)+(q>0?d:-d));
+ // At the last finite word the adjacent mathematical value is 2^128.
+ const adjacent=Number.isFinite(n)?n:Math.sign(n)*2**128;
+ return s===(q+adjacent)/2?n:q;
+}
+const sdfFma32=nativeFma32;
 export function nativeSdfTransform(transform=null){
  const f=Math.fround;
  if(transform===null)return Object.freeze({normalMatrix:Object.freeze([1,0,0,1]),areaScale:1,reciprocalAxisScale:1});

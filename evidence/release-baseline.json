@@ -674,7 +674,7 @@
       "line": 2,
       "anchor": "Resolved inputs only; adaptive selection is not inferred.",
       "scope": "Portable sparse evaluation and binary32 FMA emulation; no claim of unrestricted native selection, timing or final compositor fidelity. Shared resolved finite binary32 FMA uses exact product and TwoSum residual, including the IEEE finite/infinite midpoint. Owned AArch64 FMADD controls and exact rational reference; no native private execution mode or producer inference.",
-      "gitBlob": "c1b1205baf3a0efadb964131f095f64176e18e11",
+      "gitBlob": "e7bcab0af27f07015ae3aa753858771aa39f7e5b",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -719,10 +719,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 88,
+      "line": 87,
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
       "scope": "Portable standards-based CPU half rounding, exhaustive boundary controls and original fallback. Not a claim about native GPU execution or full optical equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3341,10 +3341,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 111,
+      "line": 110,
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
       "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3365,18 +3365,18 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 136,
+      "line": 135,
       "anchor": "export function nativeSdfMaterialize(",
       "scope": "Exact finite 25F80/M2 QuartzCore CPU shape-lane materialization (offsets 1200-1416); binary64 corner expansion and blend words, Float32 transport ordering, signed asymmetric lanes, 24 repeated live register joins. Explicit resolved operands only; not a public producer or native GPU equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/native-field.mjs",
-      "line": 162,
+      "line": 189,
       "anchor": "export function nativeSdfTransform",
       "scope": "25F80 resolved SDF transform, signed determinant scale, reciprocal axis normalization, FMA half extents and canonical 48-byte prefix. Five retained instruction blocks and independent 30000-case IEEE arithmetic witness, retained identity binding replay. Nonidentity live branch, public producer and GPU equivalence open; default renderer unchanged. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3389,10 +3389,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 180,
+      "line": 207,
       "anchor": "export function nativeSdfSelectShape",
       "scope": "Resolved 25F80 radius word selector, exact automatic-radius sentinel 0x7fe00000, minimum Float32 radius, source-size halving and cached/indirect normalized-lane precedence. Instruction-derived resolved operands only; live selector reachability not independently observed. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3405,10 +3405,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 204,
+      "line": 231,
       "anchor": "export function nativeSdfBounds",
       "scope": "Resolved 25F80 SDF bounds expansion and rectangle union, plus integer coverage of explicitly clipped finite bounds. Exact retained instruction ranges, independent compiled arithmetic witnesses; external clip, public operand selection and native runtime reachability remain open. No default route change. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3421,10 +3421,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 297,
+      "line": 324,
       "anchor": "export function nativeSdfPrepare",
       "scope": "Resolved 25F80 descriptor selection, analytic/alternate branch, cached-lane and shape-word dispatch, material threshold, five bounded draw-route classes, and validated geometry-prefix handoff into an explicit optical template. Retained instructions, independent arithmetic and existing causal lane witnesses; no claim of recovered public operand production, clipping, exact mesh or native pixel execution. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3437,10 +3437,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 272,
+      "line": 299,
       "anchor": "function sdfResolvedGrid",
       "scope": "Instruction-derived resolved mesh-helper input grid coordinates, 2/4/6 boundary arguments, native Double positions and Float32 SDF values, shifted endpoint narrowing and fused transport. Independent compiled finite arithmetic including multiple resolved scale values; no native external mesh execution or full GPU equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -6556,7 +6556,7 @@
   "nativeCpuPrecisionChanges": [
     {
       "path": "web/native-affine.mjs",
-      "gitBlob": "c1b1205baf3a0efadb964131f095f64176e18e11",
+      "gitBlob": "e7bcab0af27f07015ae3aa753858771aa39f7e5b",
       "priorGitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
       "baselineSource": "benchmarks/baselines/native-cpu-precision/web-native-affine.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-cpu-precision/web-native-affine.mjs.reviewed",
@@ -6564,7 +6564,7 @@
     },
     {
       "path": "web/native-field.mjs",
-      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "gitBlob": "929913f2c2da0ddeb94d4c3682c394cef4d80d70",
       "priorGitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
       "baselineSource": "benchmarks/baselines/native-cpu-precision/web-native-field.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-cpu-precision/web-native-field.mjs.reviewed",
