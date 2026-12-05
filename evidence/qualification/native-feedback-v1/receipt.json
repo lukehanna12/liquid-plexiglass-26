@@ -1,0 +1,154 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "owned non-key public controls, delegate-to-observer event order, settled descriptor, and instruction-derived independent finite arithmetic; no native resource join",
+  "counts": {
+    "delegateWords": 16,
+    "observerWords": 6,
+    "distinctLatticeJoins": 2,
+    "exactSettledScalars": 18,
+    "descriptorObservations": 211,
+    "dynamicPostInitialPhasesWithoutObservedCallbacks": 4,
+    "centeredOwnedDestinationReadbacks": 156,
+    "postInitialUnchangedPrimaryFaceReadbacks": 136,
+    "centeredWhiteInitialObservations": 300,
+    "initialPotentiallyConfoundedObservations": 154,
+    "independentArithmeticWords": 12288,
+    "sentinelAggregateResults": 1772,
+    "partialGroupControls": 4096,
+    "incompleteNativeGroups": 3546,
+    "sentinelTileResults": 1329,
+    "physicalIntegerReducerWords": 4096,
+    "rejectedFloatCandidateResiduals": 1534,
+    "composedOpticalChannels": 4608
+  },
+  "targets": [
+    {
+      "case": "reduction-dark_64_0.95.json",
+      "scheme": "dark",
+      "delegate": "0000743f",
+      "observer": "0000783f",
+      "branch": "light",
+      "descriptor": "0000803fcdcc443fec51783f0000803f0000803f0000803f0000803f0000883e00",
+      "sameThread": true
+    },
+    {
+      "case": "reduction-light_32_1_0_0.json",
+      "scheme": "light",
+      "delegate": "0000b03e",
+      "observer": "0000b03e",
+      "branch": "light",
+      "descriptor": "0000803f3333133e66663e3f0000803f0000803f0000803f0000803f0000143f00",
+      "sameThread": true
+    },
+    {
+      "case": "reduction-light_64_0.3203125.json",
+      "scheme": "light",
+      "delegate": "0000a03e",
+      "observer": "0000a03e",
+      "branch": "light",
+      "descriptor": "0000803f6666e63d6666363f0000803f0000803f0000803f0000803f0000183f00",
+      "sameThread": true
+    },
+    {
+      "case": "reduction-light_64_0_0_1.json",
+      "scheme": "light",
+      "delegate": "0000803d",
+      "observer": "0000803d",
+      "branch": "dark",
+      "descriptor": "0000803fcdcccc3d0000103f0000803f000000000000000000000000b76d8b3e00",
+      "sameThread": true
+    },
+    {
+      "case": "reduction-light_64_0_1_0.json",
+      "scheme": "light",
+      "delegate": "0000543f",
+      "observer": "0000583f",
+      "branch": "light",
+      "descriptor": "0000803fcdcc243fec51783f0000803f0000803f0000803f0000803f0000a83e00",
+      "sameThread": true
+    },
+    {
+      "case": "dynamic-light.json",
+      "scheme": "light",
+      "delegate": "0000a03e",
+      "observer": "0000a03e",
+      "branch": "light",
+      "descriptor": "0000803f6666e63d6666363f0000803f0000803f0000803f0000803f0000183f00",
+      "sameThread": true
+    }
+  ],
+  "destination": {
+    "light": {
+      "uniqueDestinationHashes": 13,
+      "settledStageHashes": [
+        "92db0c2443eba4df7275d5f51866302aef6275a81184b676fc69824399d38c9d",
+        "92db0c2443eba4df7275d5f51866302aef6275a81184b676fc69824399d38c9d",
+        "e1520b4bdbd382cfea09af550b607bdcd3934f4ede0b44ad7f5d68b2bdd8112f",
+        "f97e9022eab62b11f54655d631d1c5a089215d16516c178fe94e6460aa4f2148",
+        "33b9e77a09078946f4649bce7b6035e58abbbe3b6b6b191a5b44f1d4931427f6",
+        "fc2276cfe4dfcc7c793da0dd8c956aa90a5fdb9121fcf988b1c582d011600fc5",
+        "e6fab83fb4cb680f5cc91f8fea2ab32b82aa208e92c894d1386bc6e6835dfef5",
+        "b9cf7d17ffc1b91f4e6351f2389c7d2e67c13bfbe95c2497570eef8e3ae6f4d8",
+        "eaa82daab85b667dea2f0759aad53a81963d1d8e83eef76564e757c1d7b69366",
+        "9a31b8a61bb7eca3a2c15d94aecf0b98c7f787c6f9deffda9ab60ff3325b58b0",
+        "d32ae161b761a979993df54ade6ccd039b685419d77b4ba747897645016f96b1"
+      ]
+    },
+    "dark": {
+      "uniqueDestinationHashes": 14,
+      "settledStageHashes": [
+        "e82d957423d90529c7413a740e544c77b8a7199735fbb4ddb9955d256a339d99",
+        "e82d957423d90529c7413a740e544c77b8a7199735fbb4ddb9955d256a339d99",
+        "6ff4286bfd88a27453e8679eb517a2eaf335600275740170be36c23764d8f62e",
+        "d4bdcb73421b92f7363951873c2579a73f6c6779cdd1b4b43833e6d6bb836d3c",
+        "508fdd88c8bc9b75e9bfe25b658ed50d4d983c91746b1a3585fd3a19024b0c6c",
+        "1a1b91b4998f4c5f22568f15e58d31adad58a384e2554f9b1880c048fb337d47",
+        "ba15f74d3da3397bcb5248872a107ae02fc3d40b95cdc7abd71b3d3e5d4ed3c4",
+        "9ec0cb314c228fe1cc974675a83d6f48535f240be7ed60767073d1d55d4e1e6e",
+        "85193d689056addf6ca1a68a803af4cf4158b0c9607ac71a04f9b4f0d51c10f5",
+        "d35e4b84d725b6227ce4f380a2f3d6323dc87c08b8174b08c38fc8b69bda0172",
+        "e740942bc238165787b459aff88b657e75293c28b922c1dfac5b72562fc1b3b7"
+      ]
+    }
+  },
+  "actualNativeReductionResourceJoins": 0,
+  "actualNativeAggregateOperandJoins": 0,
+  "rawSHA256": {
+    "apple-webgpu.json": "c74460ea25bc8924ed861f69333c7b6d4254c701250d7d088c1d321e594de862",
+    "callback-light.json": "d397407cec4060553dd924f6ef4635c7d47a134015d02895b88f039568d2fbe7",
+    "dark-centered.json": "58ffe117f384ed51c7bc05ac4f0a0af595d581f0c5b93c0ea24b62f1e9ca2aa8",
+    "destination-dark.json": "1ed89ac8923efdc98a7a6cbc9477ecad817514e17f276aa26715db033305d57f",
+    "destination-light.json": "720f970de8ba771917cc4daf1ce8eba85f7511babaf3041560c7045174f03655",
+    "destination-stimuli.json": "0df42ac850b90d85c61f74ae1b6d9cce8101c34d16c12907cc0f3a7f56e560ee",
+    "dynamic-light.json": "f12897b08fb3d948497bbcb57f12014720569cb4d0e2d9a0dde67b1263833619",
+    "gpu-float-candidate.log": "f15df54c08fdd4e391e0e58b2f6af95ffa99389ae5c3f8e9ac62689b71fb1107",
+    "light-centered.json": "73318c46de8e4f75d49f901d04c57695fadaa6a615cd9071923ae03a40bcda04",
+    "light.json": "4a27a1d06d827b847ee84329a978525ae30c405cce6b8c3da338f18d2ba6449e",
+    "optics-apple-webgpu.json": "157015a86f568d5466a895df6d558b38984949f50fbc55ff4411dfa7583d5317",
+    "reducer-0.tsv": "61801a4ddb794c0bb53214005243be5bea64b1336ff4defcb68706782badb7c2",
+    "reducer-1.tsv": "1a83207dd9808377afae7a04b87d99bea3570d36acb4868f2d60a3b6c12e2d08",
+    "reduction-dark_64_0.95.json": "3fa01716455af6ef600f60184dea5c8cd5b30a35f47a01969e3af1be04ac5274",
+    "reduction-light_32_1_0_0.json": "ca4606ea990680a966df7f16b12504a0a447e50b4895d88371b419b0c16ab10d",
+    "reduction-light_64_0.3203125.json": "1d87f0ce6e77b5e107dc18e73442899b19105af59797fe14d28ce67a1f7e9a48",
+    "reduction-light_64_0_0_1.json": "cee5c959fc1e57f3c8902cce50ed7d4667bd54e3e3ed21a90058e289bfa8680a",
+    "reduction-light_64_0_1_0.json": "6b605da8361e4d790ef17d8deaa9e69a441acaedc04523de929440162b4fe840",
+    "static-light.json": "efac23cb8e778c7a498dfffe6ff22a222afddc79b84a55fb71aea85d554efd3a",
+    "stimuli.json": "2d58c3d224af3b92eb0498d8ec12dc916fbce1b273bad61a64e5daa578eb9206",
+    "targets.tsv": "adf17144ca4225357aec70f39ab960bd819c546341e608f538562c11b9f1a9d6",
+    "trace-stimuli.json": "ba6d47c60a2b8858efc9501be8c3854dd23241ff0fcfa502a7f14378e0f21cb5"
+  },
+  "sourceSHA256": {
+    "native/feedback-v1/OwnedFeedback.swift": "f14cc2f9f4ed1942acd8c06c69101cee61243611bb2da2c4f0d3e78f8160acf3",
+    "native/feedback-v1/OwnedFeedbackCentered.swift": "b900f3be5cc7408d8f2e7aa694b85cfc82db1d29a3728a20b9a4a07f5d3bee0a",
+    "native/feedback-v1/OwnedFeedbackInitial.swift": "56bcba7720be011b7c58222c74b7366fd99425d94dfc2fafd4fdda6e61e91c09",
+    "native/feedback-v1/OwnedFeedbackTraced.swift": "ec1d747e64c78ade2bd8ab2a860bb8bcc648ec5dfa4db5214e7650c246854a82",
+    "native/feedback-v1/Reducer.wgsl": "2c4d83e3d0f732e07ac92834f04659ba9676ea9a8782563f9f0b0fe3bfceab2f",
+    "native/feedback-v1/ReducerFloatCandidate.wgsl": "7633bad4fffcb2c6bfc45bdcabb2cad8c4ad25abf9a3077fa8a2f1c67167c8f2",
+    "native/feedback-v1/ReducerWitness.c": "6ca441639c4d750c0bbaf063f5addaba3a2104e4a4bdbd1e69968ba5984faf93",
+    "native/feedback-v1/StaticControl.swift": "8841b92b1ab3b6e1d5fdeedcbbfd5f925f73e015fb9b500079f58943747271e8",
+    "native/feedback-v1/observe_callbacks_initial.py": "1c3126b2f0869df4c47a7556198a1a9e0ab1b76b24d134062d1a0edc839fb45a",
+    "native/feedback-v1/observe_reduction.py": "c40a13224bea08eebeb3c02d8dd738f28f4b1f73c43ebfdc08a4a35eddb63f40",
+    "native/feedback-v1/observe_reduction_static.py": "e10f472f09f9e1d141cd4edcc7c48f3ad92500bd9ea103ee297c861ff3c11414",
+    "native/feedback-v1/verify.py": "8d2c0a9d93c326130d48f0487b4023838c90040003b3dbc3b35347e92f265ad9"
+  }
+}

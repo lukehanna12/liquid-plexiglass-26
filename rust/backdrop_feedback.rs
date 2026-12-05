@@ -1460,7 +1460,7 @@ pub fn native_regular_backdrop_feedback(
     {
         return Err(Error("invalid bounded Regular backdrop feedback"));
     }
-    let target = (notification * 32.).round() / 32.;
+    let target = native_backdrop_observer_target(notification)?;
     let threshold = if scheme == Scheme::Light {
         7. / 32.
     } else {
@@ -1654,4 +1654,115 @@ mod spring_state_native_tests {
         );
         assert!(resolved_spring_coefficients(f64::NAN, 1., 0., 0., 0., 0.).is_err());
     }
+}
+
+/// Explicit retained reducer input. Signed words and an independently
+/// supplied tile count are not a reconstruction of the native producer.
+#[derive(Clone, Copy, Debug)]
+pub enum ResolvedBackdropReduction<'a> {
+    Bgra8([u8; 4]),
+    RgbaSums {
+        rgba: [f32; 4],
+        scale: f32,
+    },
+    LumaAlphaTiles {
+        tiles: &'a [[f32; 2]],
+        count: usize,
+        scale: f32,
+    },
+}
+pub fn native_resolved_backdrop_reduction(input: ResolvedBackdropReduction<'_>) -> Result<f32> {
+    let out = match input {
+        ResolvedBackdropReduction::Bgra8(v) => {
+            return native_backdrop_luma(BackdropLumaInput::Bgra8(v))
+        }
+        ResolvedBackdropReduction::RgbaSums { rgba, scale } => {
+            if !rgba.into_iter().all(f32::is_finite) || !scale.is_finite() {
+                return Err(Error("invalid signed aggregate"));
+            }
+            let [r, g, b, a] = rgba.map(f64::from);
+            if a <= 0. {
+                return Ok(-1.);
+            }
+            (((g.mul_add(0.7152, r * 0.2126) + b * 0.0722) * f64::from(scale)) / a) as f32
+        }
+        ResolvedBackdropReduction::LumaAlphaTiles {
+            tiles,
+            count,
+            scale,
+        } => {
+            if tiles.len() > 65536 || count > tiles.len() || !scale.is_finite() {
+                return Err(Error("invalid resolved tile count"));
+            }
+            let n = count - count % 8;
+            let mut sums = [[0_f32; 2]; 8];
+            for (i, p) in tiles[..n].iter().enumerate() {
+                if !p.iter().copied().all(f32::is_finite) {
+                    return Err(Error("invalid consumed tile pair"));
+                }
+                sums[i % 8][0] += p[0];
+                sums[i % 8][1] += p[1];
+            }
+            let reduce = |j: usize| {
+                ((sums[0][j] + sums[5][j]) + (sums[1][j] + sums[4][j]))
+                    + ((sums[3][j] + sums[7][j]) + (sums[2][j] + sums[6][j]))
+            };
+            let a = reduce(1);
+            if !a.is_finite() {
+                return Err(Error("resolved alpha overflow"));
+            }
+            if a <= 0. {
+                return Ok(-1.);
+            }
+            (scale * reduce(0)) / a
+        }
+    };
+    if out.is_finite() {
+        Ok(out)
+    } else {
+        Err(Error("resolved reduction overflow"))
+    }
+}
+/// Independently observed delegate-to-observer lattice transport.
+pub fn native_backdrop_observer_target(notification: f32) -> Result<f32> {
+    if !(0. ..=1.).contains(&notification) || (notification * 64.).fract() != 0. {
+        return Err(Error("invalid native notification"));
+    }
+    Ok((notification * 32.).round() / 32.)
+}
+/// Explicit HOST decision, not an inferred native async scheduling rule.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BackdropDelivery {
+    Accepted,
+    Stale,
+    Cancelled,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedBackdropDelivery {
+    pub delivery: BackdropDelivery,
+    pub raw: Option<f32>,
+    pub notification: Option<f32>,
+    pub target: Option<f32>,
+}
+pub fn resolved_backdrop_delivery(
+    input: ResolvedBackdropReduction<'_>,
+    delivery: BackdropDelivery,
+) -> Result<ResolvedBackdropDelivery> {
+    let mut out = ResolvedBackdropDelivery {
+        delivery,
+        raw: None,
+        notification: None,
+        target: None,
+    };
+    if delivery != BackdropDelivery::Accepted {
+        return Ok(out);
+    }
+    let raw = native_resolved_backdrop_reduction(input)?;
+    out.raw = Some(raw);
+    if (0. ..=1.).contains(&raw) {
+        let notification = crate::public::native_luma_notification(raw)?;
+        out.notification = Some(notification);
+        out.target = Some(native_backdrop_observer_target(notification)?);
+    }
+    Ok(out)
 }

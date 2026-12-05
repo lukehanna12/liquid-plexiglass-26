@@ -1707,6 +1707,11 @@ pub mod optics {
         pub use crate::backdrop_feedback::BackdropSpringState;
         pub use crate::backdrop_feedback::RegularBackdropFeedback;
         pub use crate::backdrop_feedback::{
+            native_backdrop_observer_target, native_resolved_backdrop_reduction,
+            resolved_backdrop_delivery, BackdropDelivery, ResolvedBackdropDelivery,
+            ResolvedBackdropReduction,
+        };
+        pub use crate::backdrop_feedback::{
             resolved_animation_clock, resolved_animation_clock_complete,
             resolved_animation_transaction, resolved_circular_animation, resolved_circular_curve,
             resolved_cubic_animation, resolved_cubic_curve, resolved_interpolating_spring,

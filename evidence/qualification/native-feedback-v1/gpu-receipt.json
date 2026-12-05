@@ -1,0 +1,16 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "physical integer tile replay and resolved optical consumer; not native reduction producer",
+  "sourceSHA256": {
+    "web/backdrop-feedback.mjs": "5a27d885b1bba4609ca76fa25b3b262d422440b3f9db0a6f9106ecd568a0f73d",
+    "rust/backdrop_feedback.rs": "cd72ea18bf4a9b0472a69591aad26e1be1b6c485953d772ddce2adc1712be9d4",
+    "native/feedback-v1/Reducer.wgsl": "2c4d83e3d0f732e07ac92834f04659ba9676ea9a8782563f9f0b0fe3bfceab2f",
+    "scripts/native-feedback-v1-gpu-check.mjs": "8109e882d5e0b7b01697087635bc87c1decf4e74e94ce504316b95fa88370170",
+    "scripts/native-feedback-v1-optics-check.mjs": "846e663e8139519501cb9b4d6df462dfce2dcb594c641b20389c1b2d1a9d2499"
+  },
+  "reports": {
+    "apple-webgpu.json": "c74460ea25bc8924ed861f69333c7b6d4254c701250d7d088c1d321e594de862",
+    "optics-apple-webgpu.json": "157015a86f568d5466a895df6d558b38984949f50fbc55ff4411dfa7583d5317",
+    "gpu-float-candidate.log": "f15df54c08fdd4e391e0e58b2f6af95ffa99389ae5c3f8e9ac62689b71fb1107"
+  }
+}

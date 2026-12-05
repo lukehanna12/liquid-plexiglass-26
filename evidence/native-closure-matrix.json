@@ -766,14 +766,17 @@
         "source-capture",
         "geometry-public"
       ],
-      "remainingOrProofScope": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback.",
+      "remainingOrProofScope": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Native GPU sampling footprint, crop, weighting, and scale producer for feedback."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown."
     },
     {
       "id": "feedback-reduction",
@@ -786,16 +789,19 @@
         "feedback-footprint",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin.",
+      "remainingOrProofScope": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin. Pass 13: Retained nonpositive alpha and floor(count/8) complete-group control flow; 12288 exact independent ARM witness outputs in JS/Rust/Python, 4096 exact physical integer WGSL tile words (1534 rejected ordinary floating candidate residuals). Zero actual aggregate operand/resource joins.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Three recovered native callback arithmetic paths; actual GPU aggregation operand origin. Pass 13: Retained nonpositive alpha and floor(count/8) complete-group control flow; 12288 exact independent ARM witness outputs in JS/Rust/Python, 4096 exact physical integer WGSL tile words (1534 rejected ordinary floating candidate residuals). Zero actual aggregate operand/resource joins."
     },
     {
       "id": "feedback-notification",
@@ -807,14 +813,17 @@
       "prerequisites": [
         "feedback-reduction"
       ],
-      "remainingOrProofScope": "Observed quantizer and observer word joins; full dispatch cadence and coalescing.",
+      "remainingOrProofScope": "Observed quantizer and observer word joins; full dispatch cadence and coalescing. Pass 13: Six same-thread ordered first delegate/observer pairs, 16 delegate words, two distinct 1/64-to-1/32 transports; no actual reduction/quantizer operand join. Four postinitial phases with no observed callbacks. Host-only explicit acceptance/stale/cancelled decision, no inferred scheduler.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed quantizer and observer word joins; full dispatch cadence and coalescing."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed quantizer and observer word joins; full dispatch cadence and coalescing. Pass 13: Six same-thread ordered first delegate/observer pairs, 16 delegate words, two distinct 1/64-to-1/32 transports; no actual reduction/quantizer operand join. Four postinitial phases with no observed callbacks. Host-only explicit acceptance/stale/cancelled decision, no inferred scheduler."
     },
     {
       "id": "feedback-branch",
@@ -827,14 +836,17 @@
         "feedback-notification",
         "env-platform"
       ],
-      "remainingOrProofScope": "Observed hysteresis ranges and branch controls; arbitrary material branch policy.",
+      "remainingOrProofScope": "Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed hysteresis ranges and branch controls; arbitrary material branch policy."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved."
     },
     {
       "id": "material-public",
@@ -2376,14 +2388,17 @@
         "feedback-branch",
         "feedback-notification"
       ],
-      "remainingOrProofScope": "Finite material target lattice and face mappings; general dynamic target generation.",
+      "remainingOrProofScope": "Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Finite material target lattice and face mappings; general dynamic target generation."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity."
     },
     {
       "id": "time-finish-resolved-scalar",
@@ -2475,16 +2490,19 @@
         "time-finish",
         "time-retarget"
       ],
-      "remainingOrProofScope": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
-      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open."
     },
     {
       "id": "event-optics",

@@ -522,3 +522,10 @@ export class NativeEncodedMipTexture {
  sampleFloat32(u:number,v:number,lod:number):RGBA;
  sampleHalf(u:number,v:number,lod:number):RGBA;
 }
+
+/** Instruction-derived explicit aggregate operands, not a native footprint producer. */
+export type ResolvedBackdropReduction = {kind:"bgra8";bgra:readonly [number,number,number,number]} | {kind:"rgba-sums";rgba:readonly [number,number,number,number];scale:number} | {kind:"luma-alpha-tiles";tiles:ReadonlyArray<readonly [number,number]>;count:number;scale:number};
+export function nativeResolvedBackdropReduction(input:ResolvedBackdropReduction):number;
+export function nativeBackdropObserverTarget(notification:number):number;
+/** Admission is explicitly host supplied; native scheduler is not inferred. */
+export function resolvedBackdropDelivery(input:ResolvedBackdropReduction,delivery:"accepted"|"stale"|"cancelled"):Readonly<{delivery:"accepted"|"stale"|"cancelled";raw:number|null;notification:number|null;target:number|null}>;

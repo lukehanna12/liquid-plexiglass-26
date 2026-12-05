@@ -545,7 +545,7 @@ export function nativeBackdropFace(luminance,materialScheme){
 export function nativeRegularBackdropFeedback(initial,notification,scheme,elapsed){
  if(!unit(initial)||!unit(notification)||!Number.isInteger(notification*64)||!schemes.includes(scheme)||!valid(elapsed)||elapsed<0||elapsed>1)throw RangeError("Expected bounded Regular feedback trajectory");
  initial=f(initial);
- const target=Math.round(notification*32)/32,threshold=scheme==="light"?7/32:29/32;
+ const target=nativeBackdropObserverTarget(notification),threshold=scheme==="light"?7/32:29/32;
  if((initial>=threshold)!==(target>=threshold))throw RangeError("Unqualified material branch transition");
  const branch=initial>=threshold?"light":"dark",delta=f(target-initial);
  const position=[0],velocity=[0],acceleration=[0];
@@ -557,4 +557,62 @@ export function nativeRegularBackdropFeedback(initial,notification,scheme,elapse
  const settled=resolvedScalarSpringFinished(delta,p,v,a);
  const luminance=settled?target:f(initial+p);
  return Object.freeze({luminance,target,settled,face:nativeBackdropFace(luminance,branch)});
+}
+
+// Instruction-derived signed aggregate domain. Unlike the original convenience
+// reducer this receives an explicit native tile count; incomplete groups are
+// ignored by the retained loop. The allocation/footprint producer is unknown.
+const finiteF32=x=>valid(x)&&Number.isFinite(f(x));
+function fmaSigned(a,b,c){
+ if(a===0||b===0||c===0)return a*b+c;
+ const [am,ae]=mantissa(Math.abs(a)),[bm,be]=mantissa(Math.abs(b)),[cm,ce]=mantissa(Math.abs(c));
+ const pe=ae+be,e=Math.min(pe,ce);
+ const p=(am*bm<<BigInt(pe-e))*((a<0)!==(b<0)?-1n:1n),q=(cm<<BigInt(ce-e))*(c<0?-1n:1n);
+ return Number(p+q)*2**e;
+}
+export function nativeResolvedBackdropReduction(input){
+ if(!input||typeof input!=="object")throw RangeError("Expected explicit native reduction operands");
+ if(input.kind==="bgra8")return nativeBackdropLuma(input);
+ if(input.kind==="rgba-sums"){
+  const {rgba,scale}=input;
+  if(!Array.isArray(rgba)||rgba.length!==4||!Array.from(rgba).every(finiteF32)||!finiteF32(scale))throw RangeError("Expected finite signed f32 sums and scale");
+  const [r,g,b,a]=rgba.map(f);
+  if(a<=0)return -1;
+  const out=f(((fmaSigned(g,.7152,r*.2126)+b*.0722)*f(scale))/a);
+  if(!Number.isFinite(out))throw RangeError("Resolved reduction overflow");
+  return out;
+ }
+ if(input.kind==="luma-alpha-tiles"){
+  const {tiles,count,scale}=input;
+  if(!Array.isArray(tiles)||tiles.length>65536||!Number.isSafeInteger(count)||count<0||count>tiles.length||!finiteF32(scale))throw RangeError("Expected bounded native tile count and scale");
+  const n=count-count%8,sums=Array.from({length:8},()=>[0,0]);
+  for(let i=0;i<n;i++){
+   const p=tiles[i];if(!Array.isArray(p)||p.length!==2||!Array.from(p).every(finiteF32))throw RangeError("Expected finite consumed tile pair");
+   const v=sums[i%8];v[0]=f(v[0]+f(p[0]));v[1]=f(v[1]+f(p[1]));
+  }
+  const reduce=j=>f(f(f(sums[0][j]+sums[5][j])+f(sums[1][j]+sums[4][j]))+f(f(sums[3][j]+sums[7][j])+f(sums[2][j]+sums[6][j])));
+  const a=reduce(1);if(!Number.isFinite(a))throw RangeError("Resolved alpha overflow");
+  if(a<=0)return -1;
+  const l=reduce(0),out=f(f(f(scale)*l)/a);
+  if(!Number.isFinite(out))throw RangeError("Resolved reduction overflow");
+  return out;
+ }
+ throw RangeError("Unknown resolved reduction path");
+}
+// Delegate 1/64 to observer 1/32 lattice, independently observed at the
+// retained observer site. No identity, dispatch, or material branch inference.
+export function nativeBackdropObserverTarget(notification){
+ if(!unit(notification)||!Number.isInteger(notification*64))throw RangeError("Expected native 1/64 notification");
+ return Math.round(notification*32)/32;
+}
+// Explicit delivery admission is supplied by the host. This is not a
+// reconstruction of native cancellation, coalescing or queue ordering.
+// Never synthesize a notification from negative or extended-range reduction.
+export function resolvedBackdropDelivery(input,delivery){
+ if(!["accepted","stale","cancelled"].includes(delivery))throw RangeError("Expected explicit host delivery decision");
+ if(delivery!=="accepted")return Object.freeze({delivery,raw:null,notification:null,target:null});
+ const raw=nativeResolvedBackdropReduction(input);
+ if(!unit(raw))return Object.freeze({delivery,raw,notification:null,target:null});
+ const notification=f(Math.round(f(raw*64))/64);
+ return Object.freeze({delivery,raw,notification,target:nativeBackdropObserverTarget(notification)});
 }

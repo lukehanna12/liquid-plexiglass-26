@@ -58,6 +58,7 @@ jobs:
       - run: python3 native/observation/verify_capture_surface.py
       - run: python3 native/observation/verify_capture_grid_scenes.py
       - run: python3 native/verify-render-state-ledger.py
+      - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py
       - run: python3 native/source-v1/arithmetic.py
       - run: python3 native/source-v1/fused_frontier.py
@@ -154,6 +155,8 @@ jobs:
       - run: node scripts/native-appearance-gpu-check.mjs
       - run: node scripts/adaptive-button-gpu-check.mjs
       - run: node scripts/backdrop-feedback-gpu-check.mjs
+      - run: node scripts/native-feedback-v1-gpu-check.mjs
+      - run: node scripts/native-feedback-v1-optics-check.mjs
       - run: node scripts/public-sdk-gpu-check.mjs
       - run: node scripts/native-clock-scale-gpu-check.mjs
       - run: node scripts/native-compositor-gpu-check.mjs

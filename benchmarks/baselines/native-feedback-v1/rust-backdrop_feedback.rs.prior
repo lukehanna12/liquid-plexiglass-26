@@ -1,0 +1,1657 @@
+//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.
+//! Upstream source footprint, vector transport and termination remain separate.
+use crate::{native_filter::Matrix, public::Scheme, Error, Result};
+
+#[derive(Clone, Copy, Debug)]
+pub enum BackdropLumaInput<'a> {
+    Bgra8([u8; 4]),
+    RgbaSums { rgba: [f32; 4], scale: f32 },
+    LumaAlphaTiles { tiles: &'a [[f32; 2]], scale: f32 },
+}
+fn word(v: f32) -> bool {
+    v.is_finite() && v >= 0.
+}
+pub fn native_backdrop_luma(input: BackdropLumaInput<'_>) -> Result<f32> {
+    let out = match input {
+        BackdropLumaInput::Bgra8([b, g, r, a]) => {
+            if a == 0 {
+                return Ok(-1.);
+            }
+            let r = f32::from(r) * 0.2126_f32;
+            let rg = f32::from(g).mul_add(0.7152_f32, r);
+            (f32::from(b).mul_add(0.0722_f32, rg) / f32::from(a)).min(1.)
+        }
+        BackdropLumaInput::RgbaSums { rgba, scale } => {
+            if !rgba.into_iter().all(word) || !word(scale) {
+                return Err(Error("invalid native backdrop sum"));
+            }
+            let [r, g, b, a] = rgba.map(f64::from);
+            if a == 0. {
+                return Ok(-1.);
+            }
+            (((g.mul_add(0.7152, r * 0.2126) + b * 0.0722) * f64::from(scale)) / a) as f32
+        }
+        BackdropLumaInput::LumaAlphaTiles { tiles, scale } => {
+            if tiles.len() % 8 != 0
+                || tiles.len() > 65536
+                || !word(scale)
+                || !tiles.iter().flatten().copied().all(word)
+            {
+                return Err(Error("invalid native backdrop tile groups"));
+            }
+            let mut sums = [[0_f32; 2]; 8];
+            for (i, v) in tiles.iter().enumerate() {
+                sums[i % 8][0] += v[0];
+                sums[i % 8][1] += v[1];
+            }
+            let reduce = |j: usize| {
+                ((sums[0][j] + sums[5][j]) + (sums[1][j] + sums[4][j]))
+                    + ((sums[3][j] + sums[7][j]) + (sums[2][j] + sums[6][j]))
+            };
+            let (l, a) = (reduce(0), reduce(1));
+            if !l.is_finite() || !a.is_finite() {
+                return Err(Error("native backdrop tile overflow"));
+            }
+            if a == 0. {
+                return Ok(-1.);
+            }
+            (scale * l) / a
+        }
+    };
+    if out.is_finite() {
+        Ok(out)
+    } else {
+        Err(Error("native backdrop overflow"))
+    }
+}
+
+pub fn native_backdrop_scheme(context: Scheme, current: Scheme, luminance: f32) -> Result<Scheme> {
+    if !(0. ..=1.).contains(&luminance) {
+        return Err(Error("invalid native backdrop luminance"));
+    }
+    let (lo, hi) = if context == Scheme::Light {
+        (0.2_f32, 0.5_f32)
+    } else {
+        (0.6_f32, 0.9_f32)
+    };
+    Ok(if luminance < lo {
+        Scheme::Dark
+    } else if luminance > hi {
+        Scheme::Light
+    } else {
+        current
+    })
+}
+
+// Resolved coefficient arithmetic, independent of animation selection and vector merging.
+fn resolved_spring_coefficients(
+    response: f64,
+    damping_fraction: f64,
+    blend_duration: f64,
+    blend_delta: f64,
+    blend_start: f64,
+    time: f64,
+) -> Result<(f64, f64, f64)> {
+    if ![
+        response,
+        damping_fraction,
+        blend_duration,
+        blend_delta,
+        blend_start,
+        time,
+    ]
+    .into_iter()
+    .all(f64::is_finite)
+        || response < 0.
+        || damping_fraction < 0.
+        || blend_duration < 0.
+    {
+        return Err(Error("invalid resolved spring coefficients"));
+    }
+    let effective = if blend_duration > 0. && blend_delta != 0. {
+        let t = ((time - blend_start) / blend_duration).clamp(0., 1.);
+        response + blend_delta * (1. - t * t * (3. - (t + t)))
+    } else {
+        response
+    };
+    let w = if effective > 0. {
+        2. * std::f64::consts::PI / effective
+    } else {
+        f64::INFINITY
+    };
+    let k = (w * w).min(f64::from_bits(0x40e5_f8ff_ffff_ffff));
+    let c = -damping_fraction * (2. * k.sqrt());
+    if !effective.is_finite() || !c.is_finite() {
+        return Err(Error("resolved spring coefficient overflow"));
+    }
+    Ok((effective, k, c))
+}
+
+// Native explicit completion gate for the concrete active Float32 scalar lane.
+// Other vector components and AnimationContext.shouldFinishEarly are not inferred.
+fn resolved_scalar_spring_finished(
+    delta: f32,
+    position: f32,
+    velocity: f32,
+    acceleration: f32,
+) -> bool {
+    let norm = |x: f32| f64::from(x * x);
+    if norm(velocity).max(norm(acceleration)) > 0.0036 {
+        return false;
+    }
+    let tolerance = norm(delta * 0.01_f32);
+    tolerance <= 0. || norm(delta - position) <= tolerance
+}
+
+/// Supported resolved native vector domains. These are not private
+/// DesignLibrary material payloads or an automatic animation producer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedSpringKind {
+    Scalar32,
+    Scalar64,
+    Pair64,
+}
+impl ResolvedSpringKind {
+    fn width(self) -> usize {
+        if self == Self::Pair64 {
+            4
+        } else {
+            1
+        }
+    }
+    fn round(self, x: f64) -> f64 {
+        if self == Self::Scalar32 {
+            f64::from(x as f32)
+        } else {
+            x
+        }
+    }
+    fn norm<const N: usize>(self, x: [f64; N]) -> f64 {
+        if self == Self::Pair64 {
+            (x[0] * x[0] + x[1] * x[1]) + (x[2] * x[2] + x[3] * x[3])
+        } else {
+            self.round(x[0] * x[0])
+        }
+    }
+}
+/// Caller-resolved opaque sparse equality labels. The output is sorted
+/// by interchange label, not the native hash table's slot order.
+fn material_sparse(entries: &[(u64, f64)]) -> Result<std::collections::BTreeMap<u64, f64>> {
+    if entries.len() > 4096 {
+        return Err(Error("invalid resolved material sparse vector"));
+    }
+    let mut m = std::collections::BTreeMap::new();
+    for &(key, value) in entries {
+        if key > 9_007_199_254_740_991
+            || !value.is_finite()
+            || value == 0.
+            || m.insert(key, value).is_some()
+        {
+            return Err(Error("invalid resolved sparse entry"));
+        }
+    }
+    Ok(m)
+}
+pub fn resolved_material_sparse_combine(
+    lhs: &[(u64, f64)],
+    rhs: &[(u64, f64)],
+    subtract: bool,
+) -> Result<Vec<(u64, f64)>> {
+    let mut a = material_sparse(lhs)?;
+    let b = material_sparse(rhs)?;
+    for (key, value) in b {
+        let old = a.get(&key).copied().unwrap_or(0.);
+        let v = if subtract { old - value } else { old + value };
+        if !v.is_finite() {
+            return Err(Error("material sparse overflow"));
+        }
+        if v == 0. {
+            a.remove(&key);
+        } else {
+            a.insert(key, v);
+        }
+    }
+    if a.len() > 4096 {
+        return Err(Error("resolved sparse extent overflow"));
+    }
+    Ok(a.into_iter().collect())
+}
+pub fn resolved_material_sparse_scale(
+    entries: &[(u64, f64)],
+    factor: f64,
+) -> Result<Vec<(u64, f64)>> {
+    let mut a = material_sparse(entries)?;
+    if !factor.is_finite() || factor == 0. {
+        return Err(Error("unqualified material sparse scale"));
+    }
+    for v in a.values_mut() {
+        *v *= factor;
+        if !v.is_finite() || *v == 0. {
+            return Err(Error("unqualified material sparse scale result"));
+        }
+    }
+    Ok(a.into_iter().collect())
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedMaterialNorm {
+    pub partial: f64,
+    pub total: f64,
+}
+/// Native mixed norm join, explicit extra norm and native sparse slot order.
+/// Nonzero private pair and extra-payload arithmetic remain unqualified.
+pub fn resolved_material_norm(
+    scalar: f32,
+    pair: [f64; 2],
+    ordered_sparse: &[f64],
+    extra_norm: f64,
+) -> Result<ResolvedMaterialNorm> {
+    if !scalar.is_finite()
+        || !pair.into_iter().all(f64::is_finite)
+        || ordered_sparse.len() > 4096
+        || !ordered_sparse.iter().all(|x| x.is_finite() && *x != 0.)
+        || !extra_norm.is_finite()
+        || extra_norm < 0.
+    {
+        return Err(Error("invalid resolved material norm"));
+    }
+    let mut partial = f64::from(scalar * scalar);
+    for &v in ordered_sparse {
+        partial += v * v;
+    }
+    partial += pair[0] * pair[0] + pair[1] * pair[1];
+    let total = partial + extra_norm;
+    if !total.is_finite() {
+        return Err(Error("material norm overflow"));
+    }
+    Ok(ResolvedMaterialNorm { partial, total })
+}
+
+/// Concrete resolved native HDR color vector. Four Float32 arithmetic
+/// lanes and one metadata lane; metadata max is instruction-derived.
+pub fn resolved_material_hdr_combine(
+    lhs: [f32; 5],
+    rhs: [f32; 5],
+    subtract: bool,
+) -> Result<[f32; 5]> {
+    if !lhs.into_iter().chain(rhs).all(f32::is_finite) {
+        return Err(Error("invalid resolved HDR payload"));
+    }
+    let result = std::array::from_fn(|i| {
+        if i == 4 {
+            if lhs[i] > rhs[i] {
+                lhs[i]
+            } else {
+                rhs[i]
+            }
+        } else if subtract {
+            lhs[i] - rhs[i]
+        } else {
+            lhs[i] + rhs[i]
+        }
+    });
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR arithmetic overflow"));
+    }
+    Ok(result)
+}
+pub fn resolved_material_hdr_scale(color: [f32; 5], factor: f64) -> Result<[f32; 5]> {
+    let k = factor as f32;
+    if !color.into_iter().all(f32::is_finite) || !factor.is_finite() || !k.is_finite() {
+        return Err(Error("invalid HDR scale"));
+    }
+    let result = std::array::from_fn(|i| if i == 4 { color[i] } else { color[i] * k });
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR scale overflow"));
+    }
+    Ok(result)
+}
+/// Ordered extra HDR color norm reduction; native slot order supplied
+/// by caller. Fourth and third squares group before the other two.
+pub fn resolved_material_hdr_norm(ordered_colors: &[[f32; 5]]) -> Result<f64> {
+    if ordered_colors.len() > 4096 {
+        return Err(Error("invalid resolved HDR norm"));
+    }
+    let mut total = 0.;
+    for color in ordered_colors {
+        if !color.iter().all(|x| x.is_finite()) {
+            return Err(Error("invalid resolved HDR payload"));
+        }
+        let a: [f64; 4] = std::array::from_fn(|i| f64::from(color[i] * color[i]));
+        total += ((a[2] + a[3]) + a[1]) + a[0];
+    }
+    if !total.is_finite() {
+        return Err(Error("HDR norm overflow"));
+    }
+    Ok(total)
+}
+
+// Default observed signed cube-root LMS color-animation branch.
+// Exact native Float32 constants; the platform powf result is bounded.
+const HDR_LMS: [f32; 14] = [
+    f32::from_bits(0x3ed30eb1),
+    f32::from_bits(0x3e58fd3b),
+    f32::from_bits(0x3f094d17),
+    f32::from_bits(0x3f2e4253),
+    f32::from_bits(0x3d52b909),
+    f32::from_bits(0x3ddbf2f0),
+    f32::from_bits(0x3fa25c2d),
+    f32::from_bits(0x4053b18c),
+    f32::from_bits(0x408274ab),
+    f32::from_bits(0x40270644),
+    f32::from_bits(0x3e6c8362),
+    f32::from_bits(0x3eaec16a),
+    f32::from_bits(0xbb897f53),
+    f32::from_bits(0x3f34133e),
+];
+pub fn resolved_material_hdr_encode(
+    linear_rgba: [f32; 4],
+    headroom: Option<f32>,
+) -> Result<[f32; 5]> {
+    if !linear_rgba.into_iter().all(f32::is_finite) || headroom.is_some_and(|h| !h.is_finite()) {
+        return Err(Error("invalid resolved HDR color"));
+    }
+    let [r, g, b, a] = linear_rgba;
+    let c = HDR_LMS;
+    let x = (r * c[0] + g * c[2]) + b * c[4];
+    let y = (r * c[1] + g * c[3]) + b * c[5];
+    let z = (r * f32::from_bits(0x3db4d7ec) + g * f32::from_bits(0x3e903d74))
+        + b * f32::from_bits(0x3f214649);
+    let root = |t: f32| (t.abs().powf(f32::from_bits(0x3eaaaaab)).copysign(t) * a) * 128.;
+    let result = [root(x), root(y), root(z), a * 128., headroom.unwrap_or(0.)];
+    if !result.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR encoding overflow"));
+    }
+    Ok(result)
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedMaterialHDRColor {
+    pub linear_rgba: [f32; 4],
+    pub headroom: Option<f32>,
+}
+pub fn resolved_material_hdr_decode(payload: [f32; 5]) -> Result<ResolvedMaterialHDRColor> {
+    if !payload.into_iter().all(f32::is_finite) {
+        return Err(Error("invalid resolved HDR payload"));
+    }
+    let a = payload[3] / 128.;
+    let mut v = [payload[0] / 128., payload[1] / 128., payload[2] / 128.];
+    if a != 0. {
+        let reciprocal = 1. / a;
+        if !reciprocal.is_finite() {
+            return Err(Error("HDR reciprocal overflow"));
+        }
+        v = v.map(|x| x * reciprocal);
+    }
+    let [x, y, z] = v.map(|t| t * (t * t));
+    let c = HDR_LMS;
+    let r = (x * c[8] - y * c[7]) + z * c[10];
+    let g = (y * c[9] - x * c[6]) - z * c[11];
+    let b = z * f32::from_bits(0x3fda931e) + (x * c[12] - y * c[13]);
+    let linear_rgba = [r, g, b, a];
+    if !linear_rgba.into_iter().all(f32::is_finite) {
+        return Err(Error("HDR decoding overflow"));
+    }
+    Ok(ResolvedMaterialHDRColor {
+        linear_rgba,
+        headroom: (payload[4] > 0.).then_some(payload[4]),
+    })
+}
+
+/// Canonical style-key field words, not a native hash or table slot.
+pub type ResolvedMaterialStyleKey = [u8; 31];
+fn material_style_key_valid(key: &ResolvedMaterialStyleKey) -> bool {
+    matches!(key[0], 1 | 3)
+        && key[1] == 0
+        && key[2] <= 2
+        && key[19] <= 4
+        && key[20] <= 2
+        && key[21] <= 2
+        && key[30] <= 1
+}
+/// Project the 49-byte resolved style descriptor, ignoring native padding.
+pub fn resolved_material_style_key(descriptor: &[u8; 49]) -> Result<ResolvedMaterialStyleKey> {
+    if descriptor[1..12].iter().any(|&x| x != 0) || descriptor[12] != 192 {
+        return Err(Error("unsupported native Base payload"));
+    }
+    let mut key = [0; 31];
+    key[0] = descriptor[0];
+    key[1..3].copy_from_slice(&descriptor[13..15]);
+    key[3..22].copy_from_slice(&descriptor[16..35]);
+    key[22..31].copy_from_slice(&descriptor[40..49]);
+    if !material_style_key_valid(&key) {
+        return Err(Error("unsupported resolved style key fields"));
+    }
+    Ok(key)
+}
+pub fn resolved_material_style_combine(
+    lhs: &[(ResolvedMaterialStyleKey, f64)],
+    rhs: &[(ResolvedMaterialStyleKey, f64)],
+    subtract: bool,
+) -> Result<Vec<(ResolvedMaterialStyleKey, f64)>> {
+    fn map(
+        entries: &[(ResolvedMaterialStyleKey, f64)],
+    ) -> Result<std::collections::BTreeMap<ResolvedMaterialStyleKey, f64>> {
+        if entries.len() > 4096 {
+            return Err(Error("invalid style mix"));
+        }
+        let mut m = std::collections::BTreeMap::new();
+        for &(key, value) in entries {
+            if !material_style_key_valid(&key)
+                || !value.is_finite()
+                || value == 0.
+                || m.insert(key, value).is_some()
+            {
+                return Err(Error("invalid resolved style entry"));
+            }
+        }
+        Ok(m)
+    }
+    let mut a = map(lhs)?;
+    let b = map(rhs)?;
+    for (key, value) in b {
+        let old = a.get(&key).copied().unwrap_or(0.);
+        let v = if subtract { old - value } else { old + value };
+        if !v.is_finite() {
+            return Err(Error("style coefficient overflow"));
+        }
+        if v == 0. {
+            a.remove(&key);
+        } else {
+            a.insert(key, v);
+        }
+    }
+    if a.len() > 4096 {
+        return Err(Error("style mix extent overflow"));
+    }
+    Ok(a.into_iter().collect())
+}
+
+/// Exact observed linear P3 matrix, with separate Float32 operations.
+pub fn resolved_material_linear_p3(rgb: [f32; 3]) -> Result<[f32; 3]> {
+    if !rgb.into_iter().all(f32::is_finite) {
+        return Err(Error("invalid linear P3 input"));
+    }
+    let m = [
+        0x3f9cc986, 0xbe6617c2, 0, 0xbd2c0831, 0x3f855cfb, 0, 0xbca161e5, 0xbda0f909, 0x3f8c87fd,
+    ]
+    .map(f32::from_bits);
+    let out = std::array::from_fn(|i| {
+        let j = i * 3;
+        let rg = (m[j] * rgb[0]) + (m[j + 1] * rgb[1]);
+        if i == 2 {
+            rg + (m[j + 2] * rgb[2])
+        } else {
+            rg
+        }
+    });
+    if !out.into_iter().all(f32::is_finite) {
+        return Err(Error("P3 conversion overflow"));
+    }
+    Ok(out)
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedMaterialColorSpace {
+    Srgb,
+    Linear,
+    P3,
+}
+/// Explicit public color resolution, not automatic environment selection.
+pub fn resolved_material_color(
+    space: ResolvedMaterialColorSpace,
+    rgba: [f32; 4],
+    opacity_factors: &[f32],
+    headroom: Option<f32>,
+) -> Result<ResolvedMaterialHDRColor> {
+    if !rgba.into_iter().all(f32::is_finite)
+        || opacity_factors.len() > 4096
+        || !opacity_factors.iter().all(|x| x.is_finite())
+        || headroom.is_some_and(|x| !x.is_finite())
+    {
+        return Err(Error("invalid resolved material color"));
+    }
+    let transfer = |x: f32| {
+        let a = x.abs();
+        // The observed target uses a rounded reciprocal and separate
+        // Float32 affine steps. powf is target-library-dependent; see the
+        // environment qualification for the independent arithmetic envelope.
+        let v = if a <= f32::from_bits(0x3d25aee6) {
+            a * f32::from_bits(0x3d9e8391)
+        } else {
+            (a * f32::from_bits(0x3f72a76f) + f32::from_bits(0x3d55891a))
+                .powf(f32::from_bits(0x4019999a))
+        };
+        v.copysign(x)
+    };
+    let mut rgb = [rgba[0], rgba[1], rgba[2]];
+    if space != ResolvedMaterialColorSpace::Linear {
+        rgb = rgb.map(transfer);
+    }
+    if space == ResolvedMaterialColorSpace::P3 {
+        rgb = resolved_material_linear_p3(rgb)?;
+    }
+    let mut a = rgba[3];
+    for &v in opacity_factors {
+        a *= v;
+        if !a.is_finite() {
+            return Err(Error("opacity overflow"));
+        }
+    }
+    let linear_rgba = [rgb[0], rgb[1], rgb[2], a];
+    if !linear_rgba.into_iter().all(f32::is_finite) {
+        return Err(Error("color resolution overflow"));
+    }
+    Ok(ResolvedMaterialHDRColor {
+        linear_rgba,
+        headroom,
+    })
+}
+
+/// Explicit UnitPoint animation coordinates, scaled by 128.
+pub fn resolved_material_focus_encode(point: [f64; 2]) -> Result<[f64; 2]> {
+    if !point.into_iter().all(f64::is_finite) {
+        return Err(Error("invalid resolved focus point"));
+    }
+    let out = point.map(|x| x * 128.);
+    if !out.into_iter().all(f64::is_finite) {
+        return Err(Error("focus coordinate overflow"));
+    }
+    Ok(out)
+}
+pub fn resolved_material_focus_decode(payload: [f64; 2]) -> Result<[f64; 2]> {
+    if !payload.into_iter().all(f64::is_finite) {
+        return Err(Error("invalid resolved focus payload"));
+    }
+    Ok(payload.map(|x| x / 128.))
+}
+
+/// Native resolved wrapper clock, in construction order (inner to outer).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ResolvedAnimationWrapper {
+    Delay(f64),
+    Speed(f64),
+    Logical(f64),
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedAnimationClock {
+    pub time: f64,
+    pub logical_complete: bool,
+    pub logical_override: Option<bool>,
+    pub delegates_velocity: bool,
+    pub delegates_merge: bool,
+}
+pub fn resolved_animation_clock(
+    wrappers: &[ResolvedAnimationWrapper],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedAnimationClock> {
+    if wrappers.is_empty() || wrappers.len() > 64 || !elapsed.is_finite() {
+        return Err(Error("invalid animation wrapper clock"));
+    }
+    let mut time = elapsed;
+    let mut logical_override = None;
+    for w in wrappers.iter().rev() {
+        match *w {
+            ResolvedAnimationWrapper::Delay(v) if v.is_finite() => time = (time - v).max(0.),
+            ResolvedAnimationWrapper::Speed(v) if v.is_finite() => time *= v,
+            ResolvedAnimationWrapper::Logical(v) if v.is_finite() => {
+                if logical_override.is_none() {
+                    logical_override = Some(logical_complete || time >= v);
+                }
+            }
+            _ => return Err(Error("invalid animation wrapper")),
+        }
+        if !time.is_finite() {
+            return Err(Error("animation clock overflow"));
+        }
+    }
+    Ok(ResolvedAnimationClock {
+        time,
+        logical_complete,
+        logical_override,
+        delegates_velocity: false,
+        delegates_merge: false,
+    })
+}
+pub fn resolved_animation_clock_complete(
+    clock: ResolvedAnimationClock,
+    child_logical_complete: bool,
+) -> bool {
+    clock.logical_override.unwrap_or(child_logical_complete)
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedRepeatState {
+    pub start: f64,
+    pub last_time: f64,
+    pub cycle: u64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_repeat_zero() -> ResolvedRepeatState {
+    ResolvedRepeatState {
+        start: 0.,
+        last_time: 0.,
+        cycle: 0,
+        logical_complete: false,
+        finished: false,
+    }
+}
+fn validate_repeat(state: ResolvedRepeatState, elapsed: f64) -> Result<()> {
+    if ![state.start, state.last_time, elapsed]
+        .into_iter()
+        .all(f64::is_finite)
+        || state.start < 0.
+        || state.last_time < state.start
+        || elapsed < state.last_time
+        || elapsed > 1e6
+        || state.cycle > 9_007_199_254_740_991
+        || state.finished
+    {
+        return Err(Error("invalid or completed repeat state"));
+    }
+    Ok(())
+}
+pub fn resolved_repeat_clock(
+    state: ResolvedRepeatState,
+    elapsed: f64,
+) -> Result<ResolvedAnimationClock> {
+    validate_repeat(state, elapsed)?;
+    Ok(ResolvedAnimationClock {
+        time: elapsed - state.start,
+        logical_complete: state.logical_complete,
+        logical_override: None,
+        delegates_velocity: false,
+        delegates_merge: false,
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedRepeatStep<const N: usize> {
+    pub state: ResolvedRepeatState,
+    pub position: Option<[f64; N]>,
+    pub reset_child: bool,
+    pub velocity: Option<[f64; N]>,
+}
+#[allow(clippy::too_many_arguments)]
+pub fn resolved_repeat_advance<const N: usize>(
+    kind: ResolvedSpringKind,
+    mut state: ResolvedRepeatState,
+    count: Option<u64>,
+    autoreverses: bool,
+    target: [f64; N],
+    elapsed: f64,
+    child_position: Option<[f64; N]>,
+    child_logical_complete: bool,
+) -> Result<ResolvedRepeatStep<N>> {
+    validate_repeat(state, elapsed)?;
+    if N != kind.width()
+        || count.is_some_and(|n| n > 9_007_199_254_740_991)
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+        || child_position
+            .is_some_and(|p| !p.into_iter().all(|x| x.is_finite() && kind.round(x) == x))
+    {
+        return Err(Error("invalid repeat sample"));
+    }
+    let reversed = autoreverses && state.cycle % 2 == 1;
+    let mut reset_child = false;
+    let position = if let Some(child) = child_position {
+        Some(if reversed {
+            std::array::from_fn(|i| kind.round(target[i] - child[i]))
+        } else {
+            child
+        })
+    } else {
+        if state.cycle == 9_007_199_254_740_991 {
+            return Err(Error("repeat cycle overflow"));
+        }
+        state.cycle += 1;
+        state.start = elapsed;
+        state.finished = count.is_some_and(|n| state.cycle >= n.max(1));
+        reset_child = !state.finished;
+        if state.finished {
+            None
+        } else {
+            Some(if reversed { [0.; N] } else { target })
+        }
+    };
+    if position.is_some_and(|p| !p.into_iter().all(f64::is_finite)) {
+        return Err(Error("repeat position overflow"));
+    }
+    state.last_time = elapsed;
+    state.logical_complete = child_logical_complete;
+    Ok(ResolvedRepeatStep {
+        state,
+        position,
+        reset_child,
+        velocity: None,
+    })
+}
+/// Resolved transaction identity and disablesAnimations flag. The host
+/// supplies animation identities and the observed modifier traversal.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedAnimationTransaction {
+    pub animation: Option<String>,
+    pub disables_animations: bool,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ResolvedTransactionOperation {
+    Implicit {
+        animation: Option<String>,
+        changed: bool,
+    },
+    Explicit(Option<String>),
+    Disable(bool),
+}
+pub fn resolved_animation_transaction(
+    mut state: ResolvedAnimationTransaction,
+    operation: ResolvedTransactionOperation,
+) -> ResolvedAnimationTransaction {
+    match operation {
+        ResolvedTransactionOperation::Implicit { animation, changed } => {
+            if changed && !state.disables_animations {
+                state.animation = animation;
+            }
+        }
+        ResolvedTransactionOperation::Explicit(animation) => state.animation = animation,
+        ResolvedTransactionOperation::Disable(value) => state.disables_animations = value,
+    }
+    state
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedSpringParameters {
+    pub response: f64,
+    pub damping_fraction: f64,
+    pub blend_duration: f64,
+}
+const CURVE_QUANTUM: f64 = 1. / 1048576.;
+fn curve_coefficients(p: f64, q: f64) -> [f64; 3] {
+    let c = 3. * p;
+    let b = 3. * (q - p) - c;
+    [1. - c - b, b, c]
+}
+fn curve_sample([a, b, c]: [f64; 3], t: f64) -> f64 {
+    ((a * t + b) * t + c) * t
+}
+fn curve_derivative([a, b, c]: [f64; 3], t: f64) -> f64 {
+    (3. * a * t + 2. * b) * t + c
+}
+fn curve_root(c: [f64; 3], x: f64) -> Result<f64> {
+    let mut t = x;
+    for _ in 0..8 {
+        let e = curve_sample(c, t) - x;
+        if e.abs() < CURVE_QUANTUM {
+            return Ok(t);
+        }
+        let d = curve_derivative(c, t);
+        if d.abs() < 1e-6 {
+            break;
+        }
+        t -= e / d;
+    }
+    let (mut lo, mut hi) = (0., 1.);
+    t = x;
+    for _ in 0..128 {
+        let v = curve_sample(c, t);
+        if (v - x).abs() < CURVE_QUANTUM {
+            return Ok(t);
+        }
+        if x > v {
+            lo = t;
+        } else {
+            hi = t;
+        }
+        let z = (hi - lo) * 0.5 + lo;
+        if z == t {
+            return Ok(t);
+        }
+        t = z;
+    }
+    Err(Error("unresolved cubic curve root"))
+}
+fn curve_quantize(v: f64) -> f64 {
+    (v / CURVE_QUANTUM).round() * CURVE_QUANTUM
+}
+/// Resolved native cubic UnitCurve; the derivative is absent for a
+/// nonfinite native slope. Explicit controls, independent of pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCubicCurve {
+    pub value: f64,
+    pub velocity: Option<f64>,
+}
+pub fn resolved_cubic_curve(controls: [f64; 4], progress: f64) -> Result<ResolvedCubicCurve> {
+    let [x1, y1, x2, y2] = controls;
+    if !controls.into_iter().all(f64::is_finite)
+        || !progress.is_finite()
+        || !(0. ..=1.).contains(&x1)
+        || !(0. ..=1.).contains(&x2)
+        || y1.abs() > 4.
+        || y2.abs() > 4.
+    {
+        return Err(Error("invalid resolved cubic curve"));
+    }
+    let a = curve_coefficients(x1, x2);
+    let b = curve_coefficients(y1, y2);
+    let t = curve_root(a, progress.clamp(0., 1.))?;
+    let (dx, dy) = (curve_derivative(a, t), curve_derivative(b, t));
+    let value = curve_quantize(curve_sample(b, t));
+    let slope = if dx == 0. {
+        if dy == 0. {
+            1.
+        } else {
+            f64::INFINITY
+        }
+    } else {
+        curve_quantize(dy / dx)
+    };
+    if !value.is_finite() {
+        return Err(Error("nonfinite resolved cubic value"));
+    }
+    Ok(ResolvedCubicCurve {
+        value,
+        velocity: slope.is_finite().then_some(slope),
+    })
+}
+/// Native timing animation: no animation velocity, endpoint inclusive,
+/// no logical-completion latch of its own.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCubicAnimation<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_cubic_animation<const N: usize>(
+    kind: ResolvedSpringKind,
+    controls: [f64; 4],
+    duration: f64,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedCubicAnimation<N>> {
+    if kind.width() != N
+        || !duration.is_finite()
+        || duration < 0.
+        || !elapsed.is_finite()
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid resolved cubic animation"));
+    }
+    let curve = resolved_cubic_curve(
+        controls,
+        if duration == 0. || elapsed <= 0. {
+            0.
+        } else if elapsed >= duration {
+            1.
+        } else {
+            elapsed / duration
+        },
+    )?;
+    if duration == 0. || elapsed > duration {
+        return Ok(ResolvedCubicAnimation {
+            position: None,
+            velocity: None,
+            logical_complete: false,
+            finished: true,
+        });
+    }
+    let position = target.map(|x| kind.round(x * kind.round(curve.value)));
+    if !position.into_iter().all(f64::is_finite) {
+        return Err(Error("nonfinite resolved cubic animation"));
+    }
+    Ok(ResolvedCubicAnimation {
+        position: Some(position),
+        velocity: None,
+        logical_complete: false,
+        finished: false,
+    })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedCircularKind {
+    In,
+    Out,
+    InOut,
+}
+fn circular_value(kind: ResolvedCircularKind, x: f64) -> (f64, f64) {
+    match kind {
+        ResolvedCircularKind::In => {
+            let r = (1. - x * x).sqrt();
+            (1. - r, (x / r).abs())
+        }
+        ResolvedCircularKind::Out => {
+            let d = x - 1.;
+            ((1. - d * d).sqrt(), (d / (-(x - 2.) * x).sqrt()).abs())
+        }
+        ResolvedCircularKind::InOut => {
+            if x < 0.5 {
+                (
+                    (1. - (1. - x * (4. * x)).sqrt()) * 0.5,
+                    ((x + x) / (1. + x * (-4. * x)).sqrt()).abs(),
+                )
+            } else {
+                (
+                    ((x * (8. - 4. * x) - 3.).sqrt() + 1.) * 0.5,
+                    ((x + x - 2.) / (x * (-4. * x + 8.) - 3.).sqrt()).abs(),
+                )
+            }
+        }
+    }
+}
+pub fn resolved_circular_curve(
+    kind: ResolvedCircularKind,
+    progress: f64,
+) -> Result<ResolvedCubicCurve> {
+    if !progress.is_finite() || !(0. ..=1.).contains(&progress) {
+        return Err(Error("invalid circular progress"));
+    }
+    let (value, v) = circular_value(kind, progress);
+    Ok(ResolvedCubicCurve {
+        value,
+        velocity: v.is_finite().then_some(v),
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedCircularAnimation<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+    pub velocity_singular: bool,
+}
+pub fn resolved_circular_animation<const N: usize>(
+    kind: ResolvedSpringKind,
+    curve: ResolvedCircularKind,
+    duration: f64,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedCircularAnimation<N>> {
+    if N != kind.width()
+        || !duration.is_finite()
+        || duration < 0.
+        || !elapsed.is_finite()
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid circular animation"));
+    }
+    if duration == 0. || elapsed > duration {
+        return Ok(ResolvedCircularAnimation {
+            position: None,
+            velocity: None,
+            logical_complete: false,
+            finished: true,
+            velocity_singular: false,
+        });
+    }
+    let (factor, slope) = circular_value(
+        curve,
+        if elapsed <= 0. {
+            0.
+        } else if elapsed >= duration {
+            1.
+        } else {
+            elapsed / duration
+        },
+    );
+    let position = target.map(|x| kind.round(x * kind.round(factor)));
+    let velocity = if slope.is_finite() {
+        Some(target.map(|x| {
+            kind.round(
+                (if kind == ResolvedSpringKind::Scalar64 {
+                    x / duration
+                } else {
+                    kind.round(x * kind.round(1. / duration))
+                }) * kind.round(slope),
+            )
+        }))
+    } else {
+        None
+    };
+    if !position.into_iter().all(f64::is_finite)
+        || velocity.is_some_and(|v| !v.into_iter().all(f64::is_finite))
+    {
+        return Err(Error("circular animation overflow"));
+    }
+    Ok(ResolvedCircularAnimation {
+        position: Some(position),
+        velocity,
+        logical_complete: false,
+        finished: false,
+        velocity_singular: velocity.is_none(),
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedInterpolatingSpringParameters {
+    pub mass: f64,
+    pub stiffness: f64,
+    pub damping: f64,
+    pub initial_velocity: f64,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedInterpolatingSpring<const N: usize> {
+    pub position: Option<[f64; N]>,
+    pub velocity: Option<[f64; N]>,
+    pub logical_complete: bool,
+    pub finished: bool,
+    pub settling_time: Option<f64>,
+}
+/// Bounded finite resolved native analytic spring; not the FluidSpring
+/// recurrence. Transcendental boundary residuals are explicitly guarded.
+pub fn resolved_interpolating_spring<const N: usize>(
+    kind: ResolvedSpringKind,
+    params: ResolvedInterpolatingSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedInterpolatingSpring<N>> {
+    let ResolvedInterpolatingSpringParameters {
+        mass,
+        stiffness,
+        damping,
+        initial_velocity: iv,
+    } = params;
+    if N != kind.width()
+        || ![mass, stiffness, damping, iv, elapsed]
+            .into_iter()
+            .all(f64::is_finite)
+        || !(0.125..=4.).contains(&mass)
+        || !(1. ..=500.).contains(&stiffness)
+        || damping < 0.
+        || iv.abs() > 6.
+        || !(0. ..=1e6).contains(&elapsed)
+        || !target
+            .into_iter()
+            .all(|x| x.is_finite() && kind.round(x) == x)
+    {
+        return Err(Error("invalid interpolating spring sample"));
+    }
+    let w = (stiffness / mass).sqrt();
+    let z = (damping / (2. * (mass * stiffness).sqrt())).min(1.);
+    let a = z * w;
+    let (b, end) = if z < 1. {
+        let b = w * (1. - z * z).sqrt();
+        (
+            b,
+            if z == 0. {
+                f64::INFINITY
+            } else {
+                ((1. + ((a - iv) / b).abs()) / 0.001).ln() / a
+            },
+        )
+    } else {
+        let residual = |t: f64| ((-w * t).exp() * (1. + (w - iv) * t)).abs();
+        let mut start = if iv > w { 1. / w + 1. / (iv - w) } else { 0. };
+        if residual(start) <= 0.001 {
+            start = 0.;
+        }
+        let mut end = 0.;
+        let mut i = 0;
+        while end < start || residual(end) > 0.001 {
+            if i >= 10000 {
+                return Err(Error("unresolved critical settling search"));
+            }
+            end += 0.1;
+            i += 1;
+        }
+        (0., end)
+    };
+    if z != 0. && !end.is_finite() {
+        return Err(Error("nonfinite interpolating settling time"));
+    }
+    if z > 0. && z < 1. && (elapsed - end).abs() <= 16. * f64::EPSILON * end.abs().max(1.) {
+        return Err(Error("unqualified interpolating settling boundary"));
+    }
+    let finished = elapsed >= end;
+    let factor = if z < 1. {
+        1. - (-a * elapsed).exp() * ((b * elapsed).cos() + (a - iv) / b * (b * elapsed).sin())
+    } else {
+        1. - (-w * elapsed).exp() * (1. + (w - iv) * elapsed)
+    };
+    let position = if finished {
+        None
+    } else {
+        Some(target.map(|x| kind.round(x * kind.round(factor))))
+    };
+    if position.is_some_and(|p| !p.into_iter().all(f64::is_finite)) {
+        return Err(Error("interpolating spring overflow"));
+    }
+    Ok(ResolvedInterpolatingSpring {
+        position,
+        velocity: None,
+        logical_complete: logical_complete
+            || (!finished && elapsed >= 2. * std::f64::consts::PI / stiffness.sqrt()),
+        finished,
+        settling_time: end.is_finite().then_some(end),
+    })
+}
+
+/// Native public duration/bounce constructor (interactive uses extra bounce).
+/// Rejects the native infinite-damping sentinel outside the finite solver.
+pub fn resolved_spring_parameters(
+    duration: f64,
+    bounce: f64,
+    blend_duration: f64,
+    interactive: bool,
+) -> Result<ResolvedSpringParameters> {
+    if ![duration, bounce, blend_duration]
+        .into_iter()
+        .all(f64::is_finite)
+        || duration < 0.
+        || blend_duration < 0.
+    {
+        return Err(Error("invalid native spring parameters"));
+    }
+    let b = if interactive { 0.15 + bounce } else { bounce };
+    let damping_fraction = if b <= -1. {
+        f64::INFINITY
+    } else if b < 0. {
+        1. / (b + 1.)
+    } else if b == 0. {
+        1.
+    } else {
+        1. - b.min(1.)
+    };
+    if !damping_fraction.is_finite() {
+        return Err(Error("nonfinite native damping fraction"));
+    }
+    Ok(ResolvedSpringParameters {
+        response: duration,
+        damping_fraction,
+        blend_duration,
+    })
+}
+
+/// Native integrated state. time can overshoot a sampled clock by one tick.
+/// finished is the normal nil-result gate; logical_complete is a sticky
+/// separate transaction flag. Early-finish context delegation is excluded.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedSpringState<const N: usize> {
+    pub kind: ResolvedSpringKind,
+    pub position: [f64; N],
+    pub velocity: [f64; N],
+    pub acceleration: [f64; N],
+    pub time: f64,
+    pub start: f64,
+    pub blend_delta: f64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_spring_zero<const N: usize>(
+    kind: ResolvedSpringKind,
+) -> Result<ResolvedSpringState<N>> {
+    if N != kind.width() {
+        return Err(Error("unsupported resolved spring vector"));
+    }
+    Ok(ResolvedSpringState {
+        kind,
+        position: [0.; N],
+        velocity: [0.; N],
+        acceleration: [0.; N],
+        time: 0.,
+        start: 0.,
+        blend_delta: 0.,
+        logical_complete: false,
+        finished: false,
+    })
+}
+/// Enter a resolved fluid spring from a non-fluid animation's sampled
+/// position (or old target if it returned nil), with zero momentum.
+/// The previous evaluator and logical completion are host-resolved inputs.
+pub fn resolved_spring_from_sample<const N: usize>(
+    kind: ResolvedSpringKind,
+    position: [f64; N],
+    elapsed: f64,
+    logical_complete: bool,
+) -> Result<ResolvedSpringState<N>> {
+    let mut state = resolved_spring_zero(kind)?;
+    state.position = position;
+    state.time = elapsed;
+    state.start = elapsed;
+    state.logical_complete = logical_complete;
+    spring_inputs(
+        &state,
+        ResolvedSpringParameters {
+            response: 0.,
+            damping_fraction: 0.,
+            blend_duration: 0.,
+        },
+        position,
+        elapsed,
+    )?;
+    Ok(state)
+}
+fn spring_inputs<const N: usize>(
+    s: &ResolvedSpringState<N>,
+    params: ResolvedSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<()> {
+    if N != s.kind.width()
+        || ![
+            params.response,
+            params.damping_fraction,
+            params.blend_duration,
+            s.time,
+            s.start,
+            s.blend_delta,
+            elapsed,
+        ]
+        .into_iter()
+        .all(f64::is_finite)
+        || params.response < 0.
+        || params.damping_fraction < 0.
+        || params.blend_duration < 0.
+        || !(0. ..=1e6).contains(&elapsed)
+        || !(0. ..=elapsed).contains(&s.start)
+        || !(0. ..=1e6 + 1. / 300.).contains(&s.time)
+        || elapsed < s.time - 1. / 300. - 1e-9
+        || ![s.position, s.velocity, s.acceleration, target]
+            .into_iter()
+            .flatten()
+            .all(|x| x.is_finite() && x.abs() <= 1e100 && s.kind.round(x) == x)
+    {
+        return Err(Error("invalid resolved spring state"));
+    }
+    Ok(())
+}
+fn integrate_spring<const N: usize>(
+    kind: ResolvedSpringKind,
+    position: &mut [f64; N],
+    velocity: &mut [f64; N],
+    acceleration: &mut [f64; N],
+    mut time: f64,
+    target: [f64; N],
+    elapsed: f64,
+    k: f64,
+    c: f64,
+) -> Result<f64> {
+    const DT: f64 = 1. / 300.;
+    let q = |x| kind.round(x);
+    let (h, hh, k, c) = (q(DT), q(1. / 600.), q(k), q(c));
+    if elapsed - time > 1. {
+        time = elapsed - 1. / 60.;
+    }
+    while time < elapsed {
+        for i in 0..N {
+            let mid = q(velocity[i] + q(acceleration[i] * hh));
+            position[i] = q(position[i] + q(mid * h));
+            acceleration[i] = q(q(mid * c) + q(q(target[i] - position[i]) * k));
+            velocity[i] = q(mid + q(acceleration[i] * hh));
+        }
+        time += DT;
+    }
+    if !position
+        .iter()
+        .chain(velocity.iter())
+        .chain(acceleration.iter())
+        .all(|x| x.is_finite())
+    {
+        return Err(Error("resolved native spring overflow"));
+    }
+    Ok(time)
+}
+pub fn resolved_spring_advance<const N: usize>(
+    mut state: ResolvedSpringState<N>,
+    params: ResolvedSpringParameters,
+    target: [f64; N],
+    elapsed: f64,
+) -> Result<ResolvedSpringState<N>> {
+    spring_inputs(&state, params, target, elapsed)?;
+    let (response, k, c) = resolved_spring_coefficients(
+        params.response,
+        params.damping_fraction,
+        params.blend_duration,
+        state.blend_delta,
+        state.start,
+        elapsed,
+    )?;
+    let kind = state.kind;
+    state.time = integrate_spring(
+        kind,
+        &mut state.position,
+        &mut state.velocity,
+        &mut state.acceleration,
+        state.time,
+        target,
+        elapsed,
+        k,
+        c,
+    )?;
+    let residual = std::array::from_fn::<_, N, _>(|i| kind.round(target[i] - state.position[i]));
+    let tolerance = target.map(|x| kind.round(x * kind.round(0.01)));
+    let (vn, an, rn, tn) = (
+        kind.norm(state.velocity),
+        kind.norm(state.acceleration),
+        kind.norm(residual),
+        kind.norm(tolerance),
+    );
+    if ![vn, an, rn, tn].into_iter().all(f64::is_finite) {
+        return Err(Error("resolved native spring norm overflow"));
+    }
+    state.finished = vn.max(an) <= 0.0036 && (tn <= 0. || rn <= tn);
+    state.logical_complete |= elapsed - state.start >= response;
+    Ok(state)
+}
+pub fn resolved_spring_retarget<const N: usize>(
+    mut state: ResolvedSpringState<N>,
+    previous_params: ResolvedSpringParameters,
+    previous_target: [f64; N],
+    next_params: ResolvedSpringParameters,
+    elapsed: f64,
+) -> Result<ResolvedSpringState<N>> {
+    let sampled = resolved_spring_advance(state, previous_params, previous_target, elapsed)?;
+    state.position = if sampled.finished {
+        previous_target
+    } else {
+        sampled.position
+    };
+    // Native merges preserve the pre-merge velocity and acceleration.
+    state.time = elapsed;
+    state.start = elapsed;
+    state.blend_delta = previous_params.response - next_params.response;
+    state.logical_complete = sampled.logical_complete;
+    state.finished = false;
+    spring_inputs(&state, next_params, previous_target, elapsed)?;
+    Ok(state)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BackdropSpringState {
+    pub position: f64,
+    pub velocity: f64,
+    pub acceleration: f64,
+    pub time: f64,
+}
+/// Default response .5, damping fraction 1, blend duration 0. Returns
+/// pre-settling state; callers provide animation time and initial conditions.
+pub fn native_backdrop_spring(
+    mut state: BackdropSpringState,
+    target: f64,
+    elapsed: f64,
+) -> Result<BackdropSpringState> {
+    const DT: f64 = 1. / 300.;
+    let (_, k, damping) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
+    if ![
+        state.position,
+        state.velocity,
+        state.acceleration,
+        state.time,
+        target,
+        elapsed,
+    ]
+    .into_iter()
+    .all(f64::is_finite)
+        || state.time < 0.
+        || elapsed < 0.
+        || state.position.abs() > 1e6
+        || target.abs() > 1e6
+        || state.velocity.abs() > 1e8
+        || state.acceleration.abs() > 1e10
+        || elapsed > 1e6
+        || state.time > 1e6 + DT
+        || elapsed < state.time - DT - 1e-9
+    {
+        return Err(Error("invalid default backdrop spring operands"));
+    }
+    let (mut p, mut v, mut a) = ([state.position], [state.velocity], [state.acceleration]);
+    state.time = integrate_spring(
+        ResolvedSpringKind::Scalar64,
+        &mut p,
+        &mut v,
+        &mut a,
+        state.time,
+        [target],
+        elapsed,
+        k,
+        damping,
+    )?;
+    state.position = p[0];
+    state.velocity = v[0];
+    state.acceleration = a[0];
+    Ok(state)
+}
+/// Continuous branch equation, bounded by the observed light trajectory and
+/// settled branch evidence. Does not select a branch or a completion time.
+pub fn native_backdrop_face(luminance: f32, material_scheme: Scheme) -> Result<Matrix> {
+    if !(0. ..=1.).contains(&luminance) {
+        return Err(Error("invalid native backdrop luminance"));
+    }
+    let light = material_scheme == Scheme::Light;
+    let q = f64::from(luminance);
+    let black = ((q - f64::from(if light { 0.2_f32 } else { 0.1_f32 })) as f32).clamp(0.1, 0.8);
+    let white = ((q + f64::from(if light { 0.4_f32 } else { 0.5_f32 })) as f32)
+        .clamp(0.5, if light { 0.97 } else { 0.9 });
+    let alpha = if light {
+        (0.75 - 0.5 * q).clamp(0.25, 0.6)
+    } else {
+        (0.25 + q * 5. / 14.).clamp(0.25, 0.5)
+    } as f32;
+    let rgb = if light { alpha } else { 0. };
+    Ok(Matrix {
+        white,
+        black,
+        saturation: 1.,
+        premultiplied_fill: [rgb, rgb, rgb, alpha],
+    })
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct RegularBackdropFeedback {
+    pub luminance: f32,
+    pub target: f32,
+    pub settled: bool,
+    pub face: Matrix,
+}
+/// Noninterrupted fixed-branch Regular feedback from a resolved native
+/// 1/64 notification. Scalar Float32 transport and termination are bounded
+/// by four joined trajectories, not the general vector animation policy.
+pub fn native_regular_backdrop_feedback(
+    initial: f32,
+    notification: f32,
+    scheme: Scheme,
+    elapsed: f64,
+) -> Result<RegularBackdropFeedback> {
+    if !(0. ..=1.).contains(&initial)
+        || !(0. ..=1.).contains(&notification)
+        || (notification * 64.).fract() != 0.
+        || !(0. ..=1.).contains(&elapsed)
+    {
+        return Err(Error("invalid bounded Regular backdrop feedback"));
+    }
+    let target = (notification * 32.).round() / 32.;
+    let threshold = if scheme == Scheme::Light {
+        7. / 32.
+    } else {
+        29. / 32.
+    };
+    if (initial >= threshold) != (target >= threshold) {
+        return Err(Error("unqualified material branch transition"));
+    }
+    let branch = if initial >= threshold {
+        Scheme::Light
+    } else {
+        Scheme::Dark
+    };
+    let delta = target - initial;
+    let (_, k, c) = resolved_spring_coefficients(0.5, 1., 0., 0., 0., 0.)?;
+    let (mut position, mut velocity, mut acceleration) = ([0.], [0.], [0.]);
+    integrate_spring(
+        ResolvedSpringKind::Scalar32,
+        &mut position,
+        &mut velocity,
+        &mut acceleration,
+        0.,
+        [f64::from(delta)],
+        elapsed,
+        k,
+        c,
+    )?;
+    let (p, v, a) = (
+        position[0] as f32,
+        velocity[0] as f32,
+        acceleration[0] as f32,
+    );
+    let settled = resolved_scalar_spring_finished(delta, p, v, a);
+    let luminance = if settled { target } else { initial + p };
+    Ok(RegularBackdropFeedback {
+        luminance,
+        target,
+        settled,
+        face: native_backdrop_face(luminance, branch)?,
+    })
+}
+
+#[cfg(test)]
+mod spring_state_native_tests {
+    use super::*;
+    #[test]
+    fn resolved_scalar_gate_boundaries() {
+        // Regenerate the independent ARM C witness input stream without
+        // embedding the evidence directory in the consumer crate.
+        let mut hash = 0xcbf29ce484222325_u64;
+        let mut count = 0;
+        let mut emit = |d: f32, p: f32, v: f32, a: f32| {
+            let out = resolved_scalar_spring_finished(d, p, v, a);
+            for byte in [d, p, v, a]
+                .into_iter()
+                .flat_map(|x| x.to_bits().to_le_bytes())
+                .chain([u8::from(out)])
+            {
+                hash = (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3);
+            }
+            count += 1;
+        };
+        emit(0.78125, 0.7734375, 0., 0.);
+        emit(0.78125, 0.7734375_f32.next_down(), 0., 0.);
+        emit(0.78125, 0.7734375_f32.next_up(), 0., 0.);
+        emit(0., 0., 0., 0.);
+        emit(0., 0., 0.07, 0.);
+        emit(0., 0., 0., 0.07);
+        let mut seed = 0x82f61a9d_u32;
+        let mut next = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed
+        };
+        for i in 0..4096 {
+            let d = ((next() >> 8) as i32 - 8388608) as f32 / 8388608.;
+            let mut v =
+                f32::from_bits((0.06_f32.to_bits() as i32 + (next() % 17) as i32 - 8) as u32);
+            let mut a = if i & 1 != 0 {
+                f32::from_bits((0.06_f32.to_bits() as i32 + (next() % 17) as i32 - 8) as u32)
+            } else {
+                0.
+            };
+            if i & 2 != 0 {
+                v = -v;
+            }
+            if i & 4 != 0 {
+                a = -a;
+            }
+            let mut p = d - d * 0.01_f32;
+            for _ in 0..next() % 5 {
+                p = if i & 8 != 0 {
+                    p.next_up()
+                } else {
+                    p.next_down()
+                };
+            }
+            if i & 16 != 0 {
+                v = 0.;
+            }
+            emit(d, p, v, a);
+        }
+        assert_eq!(count, 4102);
+        assert_eq!(hash, 0x9ef84426a44a8d19);
+    }
+    #[test]
+    fn resolved_coefficient_words() {
+        // Distinct exact native inputs and response/stiffness output words.
+        let rows = [
+            [
+                0x3fe0000000000000,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fe0000000000000,
+                0x4063bd3cc9be45de,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fd3333333333333,
+                0x407b6a62a66bd2d2,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x3fc999999999999a,
+                0x3fc999999999999a,
+                0x3fa467de7d400000,
+                0x3fb3cf31de200000,
+                0x3fded138734ad2a5,
+                0x4065488e49579f8a,
+            ],
+            [
+                0x3fded138734ad2a5,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fded138734ad2a5,
+                0x4065488e49579f8a,
+            ],
+            [
+                0x3fd3333333333333,
+                0x3ff0000000000000,
+                0x3fc999999999999a,
+                0x3fc999999999999a,
+                0x3fa467de7d400000,
+                0x3feb1b1ee2440000,
+                0x3fd3333333333333,
+                0x407b6a62a66bd2d2,
+            ],
+            [
+                0x3fe6666666666666,
+                0x3ff0000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x0000000000000000,
+                0x3fe6666666666666,
+                0x4054245d60256bdd,
+            ],
+        ];
+        for row in rows {
+            let val = |i: usize| f64::from_bits(row[i]);
+            let (r, k, _) =
+                resolved_spring_coefficients(val(0), val(1), val(2), val(3), val(4), val(5))
+                    .unwrap();
+            assert_eq!(r.to_bits(), row[6]);
+            assert_eq!(k.to_bits(), row[7]);
+        }
+        assert_eq!(
+            resolved_spring_coefficients(0.005, 0.65, 0., 0., 0., 0.)
+                .unwrap()
+                .1
+                .to_bits(),
+            0x40e5_f8ff_ffff_ffff
+        );
+        assert_eq!(
+            resolved_spring_coefficients(0., 1., 0., 0., 0., 0.)
+                .unwrap()
+                .1
+                .to_bits(),
+            0x40e5_f8ff_ffff_ffff
+        );
+        assert!(resolved_spring_coefficients(f64::NAN, 1., 0., 0., 0., 0.).is_err());
+    }
+}

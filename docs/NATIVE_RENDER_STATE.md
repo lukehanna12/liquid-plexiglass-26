@@ -282,3 +282,7 @@ internal Glass resource join or private producer proof. Explicit normalized
 source state remains separate from continuous logical geometry; six primary
 nodes stay bounded-native and source-continuous stays portable. No baseline
 closure or authored extension change.
+
+### Pass 13 | Explicit backdrop reduction and observed target transport (partial)
+
+See [NATIVE_FEEDBACK_V1.md](NATIVE_FEEDBACK_V1.md). Signed/partial-group reduction matches 12,288 independently compiled ARM outputs in Rust, JS and Python; independent integer WGSL matches 4,096 tile words. Six first observer/settled face joins (two distinct lattice values), 156 nonvacuous owned destination readbacks and 4,608 resolved optical channel comparisons. Actual internal reduction resource/operand joins remain zero. The 52 prior dynamic-face word residuals and native async/cross-branch retarget producers remain open. No baseline status change.

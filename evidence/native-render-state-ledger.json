@@ -628,9 +628,12 @@
         "geometry-public"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback."
+      "limitation": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown."
     },
     {
       "id": "feedback-reduction",
@@ -643,9 +646,12 @@
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
+      "limitation": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin. Pass 13: Retained nonpositive alpha and floor(count/8) complete-group control flow; 12288 exact independent ARM witness outputs in JS/Rust/Python, 4096 exact physical integer WGSL tile words (1534 rejected ordinary floating candidate residuals). Zero actual aggregate operand/resource joins."
     },
     {
       "id": "feedback-notification",
@@ -655,9 +661,12 @@
         "feedback-reduction"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Observed quantizer and observer word joins; full dispatch cadence and coalescing."
+      "limitation": "Observed quantizer and observer word joins; full dispatch cadence and coalescing. Pass 13: Six same-thread ordered first delegate/observer pairs, 16 delegate words, two distinct 1/64-to-1/32 transports; no actual reduction/quantizer operand join. Four postinitial phases with no observed callbacks. Host-only explicit acceptance/stale/cancelled decision, no inferred scheduler."
     },
     {
       "id": "feedback-branch",
@@ -668,9 +677,12 @@
         "env-platform"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Observed hysteresis ranges and branch controls; arbitrary material branch policy."
+      "limitation": "Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved."
     },
     {
       "id": "feedback-target",
@@ -681,9 +693,12 @@
         "feedback-notification"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Finite material target lattice and face mappings; general dynamic target generation."
+      "limitation": "Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity."
     },
     {
       "id": "feedback-dynamic-face",
@@ -698,9 +713,12 @@
       ],
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/receipt.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
       ],
-      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open."
     },
     {
       "id": "time-clock",
@@ -2912,7 +2930,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "f6684430802bfac379438a22cbdde02f019ad621",
+      "gitBlob": "fe52e4c0fe11e7d05bc9027b3a6790776e8b63b0",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -3042,7 +3060,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "9f29f83da28c045048c7f2ab0526214c6efb754c",
+      "gitBlob": "5171e94ace78861685a787f05006ba6fb18f6e89",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -3458,7 +3476,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "185a8708f648212740403e7463f9e0c8fda005fc",
+      "gitBlob": "ab4c460c1c5e06080fd6e2a2d7348d3e06eda6e6",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3584,7 +3602,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "18a0fb2c7b04c478ab79bdea4c95a6f376b4ee5b",
+      "gitBlob": "32c19f9e3aa7519a806a4f26ab17c56601798afa",
       "classification": "host",
       "operations": [
         "env-public",
@@ -3982,7 +4000,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "1a5e8594eb74899c01741b9dfef02c01c71f37fa",
+      "gitBlob": "fdce53ac92d12d624bbc6461de06dde6756ba5f3",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4087,7 +4105,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "dffbd4fcf6af29b18a629196f620264f9aa819c9",
+      "gitBlob": "c67bdd126df58d502492f09347273466711ebd99",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -4473,7 +4491,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "59100eb4e5706e0ea69d727b76d28a7615c8e826",
+      "gitBlob": "92285b5b27027c8286f370682f0415918edd79b8",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -5416,7 +5434,7 @@
       ]
     },
     {
-      "annotationSHA256": "b9011b4c997c7b9b5f2214ac36378e774826322c49cb7250fbecd7d65ffa8180",
+      "annotationSHA256": "ce47ae1f073ae3898c838df43b4c1609a4107a41e0c8d6339cbf7c94097237a3",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -6167,7 +6185,7 @@
       ]
     },
     {
-      "annotationSHA256": "365dd4f68facb1d496cc8767739b19e9b119ab185e619f02b64b239ac522844b",
+      "annotationSHA256": "ca40b8dc01cf793e144493b8524b91dee9fad57e42b55c395183f096f46bf4f3",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6824,7 +6842,7 @@
       ]
     },
     {
-      "annotationSHA256": "77be12d99e04a0df85aacffd8dcf80b0926ebff12fa478637ce56c9d8eb03472",
+      "annotationSHA256": "29e54b9aa9dafc6cbe377e0adffd582716e3806d060606db89c7a06dbf834952",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6886,7 +6904,7 @@
       ]
     },
     {
-      "annotationSHA256": "52b921c8320496289af149a3c56c4b52509c94954a97b554397397bd437ba7b5",
+      "annotationSHA256": "0941f6c576372258f53b4e4ca1eb551e66d11f1d9df3827144d1f55f91f679f2",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7050,7 +7068,7 @@
       ]
     },
     {
-      "annotationSHA256": "61b52237857ce380c0922e6be989b3143bfcddafcc4010f678306af9016349da",
+      "annotationSHA256": "b4b059b4ef3283c6d25234e5f391af4332d5f5cb5c666542e37df0768e956207",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7120,7 +7138,7 @@
       ]
     },
     {
-      "annotationSHA256": "7884a6f3ba38f85574563b90f6fb63fe3ec518c9d2429a1d2da3a42ab3051909",
+      "annotationSHA256": "58f1adf159b26844496af0838d59ecd389a5282a86cade5de64dd3301982d803",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7278,7 +7296,7 @@
       ]
     },
     {
-      "annotationSHA256": "ba803726e28059354391b701d90c17379d5748a67242fc5ea887d41bd37f8253",
+      "annotationSHA256": "205c7391d516f72601e1b59d109ba13bb79ca953cb2a511db4cf03f58d02ea0b",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7379,7 +7397,7 @@
       ]
     },
     {
-      "annotationSHA256": "b86f513b6695f853b874ec53fbf6f3c36a3ed3c2fcc2ca3a78edbad3f9cb7fd9",
+      "annotationSHA256": "55923239a5319e6c4837cf7d9352b3a9ccff83657f1ac809701cc1f0c97445a9",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7462,7 +7480,7 @@
       ]
     },
     {
-      "annotationSHA256": "405c16dde1127892175dc1b078b784aef656a6f729fe906d4ed7fe08cd09a7f0",
+      "annotationSHA256": "4d0a80dc3f797b454e4f790251dd07bb681fac0be50f39a4f80558ddcabf9b42",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7537,7 +7555,7 @@
       ]
     },
     {
-      "annotationSHA256": "7a38b7191aa6f4fb98bb5c3d212041502e5245c5749378a5b930b1e0da9cf11d",
+      "annotationSHA256": "7828b707a40d8a5fee5de31b1ac611cdcf1ebfaa1ba167b04565c7c765b5880b",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7546,7 +7564,7 @@
       ]
     },
     {
-      "annotationSHA256": "87df04bfa55498c785d2c5c105c0c3b24533a4f5df53442296f19b65854a624a",
+      "annotationSHA256": "d77ad3f83b1a49113470b417a288fbcf61048857a967b77a46178f4879c3b543",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7575,7 +7593,7 @@
       ]
     },
     {
-      "annotationSHA256": "4bfb01aca034596eccffe1073181aeb0d5b39c8e957c79677b8caf3111569d8e",
+      "annotationSHA256": "cb7a41eb7efc40c2d1d36a26cc051c2a6142b81e15972cbb5e06c1321fe7a927",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10232,7 +10250,7 @@
       ]
     },
     {
-      "annotationSHA256": "2759d4d7bab85ac61921750ef06bd19911f2a7d90ec02fde8fe79ce0370ce377",
+      "annotationSHA256": "27424831cf41b7d1b5c579863e649760a492f1107d297dceb4ada1e888851b84",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10574,7 +10592,7 @@
       ]
     },
     {
-      "annotationSHA256": "3dfbdd8c02b26d785008ee5b165a4658de5d2171b43034f05802341278e6e843",
+      "annotationSHA256": "af1e2a5940923db810f3b2a95758f490321607f4bed346045710546c8d010e45",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10853,7 +10871,7 @@
       ]
     },
     {
-      "annotationSHA256": "78ebe4dc6c27895c0d7832f749fdef3c08ec0184f55946fddbdff81d3f310c60",
+      "annotationSHA256": "c91f7e10eb0b0f5c458be7e2cf997b106b0cf986141e15e51906bd90ce9a417b",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -10907,7 +10925,7 @@
       ]
     },
     {
-      "annotationSHA256": "4eee243158b78e257d79daa2ae3a4f2c2387fb88e05f1e5a35596028edf48dfe",
+      "annotationSHA256": "bfbeb8b81d93171a7f816b228841ca53999a861b174ebc8375673278adeaa5cb",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -11152,7 +11170,7 @@
       ]
     },
     {
-      "annotationSHA256": "8f5854ddd5451fa99df9328835797eb7cc90175883f9695cf52853ac20f5ec2c",
+      "annotationSHA256": "2e88fec48b6e4cc8dff560bbbbafb10475c57b3dcf4d8dbb2c4e21752422fc02",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -11181,7 +11199,7 @@
       ]
     },
     {
-      "annotationSHA256": "d6d769a40eb49f45f70734cd4d3dc2b7a378b8b59018dfe133d8451188e6ee5c",
+      "annotationSHA256": "9e774358a1110df64683b7c7dbac95430ef83e434922f915be7f1f6d6da599be",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11252,7 +11270,7 @@
       ]
     },
     {
-      "annotationSHA256": "86720555a36a848e0fb03774a607063825af0fabc8d5ade6c4cfd93bace8c9ee",
+      "annotationSHA256": "dc69ee1c0304cfd549b84ef14d70df0a9ed239e8677d87ca15dc61b7f140e366",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11302,7 +11320,7 @@
       ]
     },
     {
-      "annotationSHA256": "621d98f51e0301863b15a6a279b1591b9067f2adc02adb4eb1ee873812af0383",
+      "annotationSHA256": "a7bfeb5a8dcee49d40d19108b0051b47446f5ddab3a79a6359e6199c2fe46cf7",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11352,7 +11370,7 @@
       ]
     },
     {
-      "annotationSHA256": "a563fe38d248c5df90c55d31f3a338f33facd16e345ef5ceb864a8777052849e",
+      "annotationSHA256": "a64ac4b703fdb605b93e3eca4bc4b537df80ef234260404c276c2c571b476637",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11402,7 +11420,7 @@
       ]
     },
     {
-      "annotationSHA256": "b4eabbbdce0b3536c06e14ae0f7e2b31c5efa98d1bb53b6e2514b22243b525dc",
+      "annotationSHA256": "30d3466e7d80d1652ad93d7a498f9e04e78f7367084de1dce3013fa2fd6a749f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11452,7 +11470,7 @@
       ]
     },
     {
-      "annotationSHA256": "235a7e6cec9f8f227da18489ac1587525117343bb057353019f49ef8ce08ad51",
+      "annotationSHA256": "3a2eccffd6d683cd653ea71ac154eaab5477788f13f793b595002253d0ab7175",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11481,7 +11499,7 @@
       ]
     },
     {
-      "annotationSHA256": "a1a3d22d6077e90a94060cb0357aba8200990dd2ee4270348a58af2ba2387f46",
+      "annotationSHA256": "30fb184ec0eafe2dd68386f7ed692c03bc0b8e5a536ada2c5f74196e9a119c20",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -11492,7 +11510,7 @@
       ]
     },
     {
-      "annotationSHA256": "bb3d201399819ab0525805a8507877d086091ceae2f43cff413837d8a993dc5f",
+      "annotationSHA256": "a45caa9e17385350ba6438c97313739287e39f95000a04bf13fb7d1675cde4c8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -11525,7 +11543,7 @@
       ]
     },
     {
-      "annotationSHA256": "4218d48c03b8bfaecc45b3603661ddc1a3d33e8734e9d25b9a8f44137c406e9c",
+      "annotationSHA256": "e58c8a1d702b7bdad347a71c34fd181ff84ae2ed1793f373c15ac045895c2515",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -11538,7 +11556,7 @@
       ]
     },
     {
-      "annotationSHA256": "542d01e3c61bf6a7f3e48dc50c5d3df27a4c9d2da8a7d6f67e059c02697c6ded",
+      "annotationSHA256": "9d320802144fcd313fb0f4f40fab69cd72c026490eb7623fc77ce565b02138e2",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -11577,7 +11595,7 @@
       ]
     },
     {
-      "annotationSHA256": "3cdfac2d29de7868ccaf5bb0416ea7a7c8b60ee022a3fd4a23168a62e1baac90",
+      "annotationSHA256": "9dec39c51f1a17e47011baf66986ec075890f5b7c04eb332554a5d291835d49e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -11588,7 +11606,7 @@
       ]
     },
     {
-      "annotationSHA256": "f877265ee816ed966448d352a4b141285a511a95fb43f0e0481f5cda91c4780b",
+      "annotationSHA256": "5477d92bcb2eec1b04d1ae5734c018cd644ba311c7fca7d54834c468536bf9c7",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -11621,7 +11639,7 @@
       ]
     },
     {
-      "annotationSHA256": "3014cca9f3614a0830bdcb125a55306c6deecb8a0d814d176fdcbbfb5f9c1bc6",
+      "annotationSHA256": "6875bd19e6ad2966904c92f8b841aa110a33d08b3754e92c8299927ca30fab1d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -11671,7 +11689,7 @@
       ]
     },
     {
-      "annotationSHA256": "10de48be2bdd0b9779f8beac3c2eb2b02645f60fc413de8cef6ad0f7cf67cefb",
+      "annotationSHA256": "f0ed6af00af3509276e238cf4d22d47cb3075fe20741facde26df4011be816f0",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -11741,7 +11759,7 @@
       ]
     },
     {
-      "annotationSHA256": "91ece021a8fa2201d037ea046f06a67e9b418a1043d2593b8a52f59e2d143615",
+      "annotationSHA256": "b0e7dc77dbef8124992bfac099a91c3436ae96a251e54d5e2e42f0489964edcf",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -11751,7 +11769,7 @@
       ]
     },
     {
-      "annotationSHA256": "5940b4dca9152665c95c86b2beab6af95c6a939abd49a3c808b2ea0e3cc85e51",
+      "annotationSHA256": "91f34b670791244c7ecdb1b73bb60accb0fb529c26a46f630c1c828b4881bc92",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -11825,12 +11843,73 @@
       ]
     },
     {
-      "annotationSHA256": "596c5399948b4132f5e1de1b106451de5041a1f7a620f957dbb815d9e46ff2e5",
+      "annotationSHA256": "47745539c66d16050fdda2818f83e0476d8f3510cb0e93176d5b31de4b30cb97",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
         "source-bgra-lod",
         "source-linear"
+      ]
+    },
+    {
+      "annotationSHA256": "40eeca157cae548156f9ed5ba3e042766b52cb53905c992dec64c5369fb2b68b",
+      "path": "web/backdrop-feedback.mjs",
+      "anchor": "export function nativeResolvedBackdropReduction",
+      "operations": [
+        "feedback-reduction"
+      ]
+    },
+    {
+      "annotationSHA256": "f35fb26b4e65bd6e6cf5087c524f76db84b21881da615a424c268a689342d4bb",
+      "path": "web/backdrop-feedback.mjs",
+      "anchor": "export function nativeBackdropObserverTarget",
+      "operations": [
+        "feedback-notification",
+        "feedback-target"
+      ]
+    },
+    {
+      "annotationSHA256": "2e399639715ab1258cd3aad703b38538d07611b6f896f884cdb25ef46f155dd3",
+      "path": "web/backdrop-feedback.mjs",
+      "anchor": "export function resolvedBackdropDelivery",
+      "operations": [
+        "feedback-notification",
+        "feedback-target"
+      ]
+    },
+    {
+      "annotationSHA256": "9e4535abe61aaed73fbca275e6565e5b11129b396a55fbe6dc5b06e853b4de2f",
+      "path": "rust/backdrop_feedback.rs",
+      "anchor": "pub fn native_resolved_backdrop_reduction",
+      "operations": [
+        "feedback-reduction"
+      ]
+    },
+    {
+      "annotationSHA256": "0f3d7cfaae965a663c0149144485be0fa620c4c8625aca0ecaea45808687095f",
+      "path": "rust/backdrop_feedback.rs",
+      "anchor": "pub fn native_backdrop_observer_target",
+      "operations": [
+        "feedback-notification",
+        "feedback-target"
+      ]
+    },
+    {
+      "annotationSHA256": "d4aab3ea405300e9472927c5a2e522263492462d9516ab6e9d6594fbeb5a1139",
+      "path": "rust/backdrop_feedback.rs",
+      "anchor": "pub fn resolved_backdrop_delivery",
+      "operations": [
+        "feedback-notification",
+        "feedback-target"
+      ]
+    },
+    {
+      "annotationSHA256": "31af1d33e54cb24c9981047a2b363e22f105402a69c9a469386cd73bf1555297",
+      "path": "types/index.d.mts",
+      "anchor": "export type ResolvedBackdropReduction",
+      "operations": [
+        "feedback-notification",
+        "feedback-reduction"
       ]
     }
   ],

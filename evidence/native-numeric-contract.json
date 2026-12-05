@@ -568,13 +568,16 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Observed hysteresis ranges and branch controls; arbitrary material branch policy."
+      "residual": "Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved."
     },
     {
       "id": "feedback-dynamic-face",
@@ -583,14 +586,17 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
         "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open."
     },
     {
       "id": "feedback-footprint",
@@ -598,10 +604,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Actual GPU crop, footprint, weights and scale unestablished.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json"
       ],
       "registeredSourcePaths": [],
-      "residual": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback."
+      "residual": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback. Pass 13: 156 centered nonvacuous owned destination readbacks and 136 postinitial unchanged primary face observations; 300 centered white-initial observations including 8 missing dark frames. Actual reduction footprint/crop/weight/scale and resource lineage remain unknown."
     },
     {
       "id": "feedback-notification",
@@ -610,13 +619,16 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Observed quantizer and observer word joins; full dispatch cadence and coalescing."
+      "residual": "Observed quantizer and observer word joins; full dispatch cadence and coalescing. Pass 13: Six same-thread ordered first delegate/observer pairs, 16 delegate words, two distinct 1/64-to-1/32 transports; no actual reduction/quantizer operand join. Four postinitial phases with no observed callbacks. Host-only explicit acceptance/stale/cancelled decision, no inferred scheduler."
     },
     {
       "id": "feedback-reduction",
@@ -625,6 +637,9 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "native/numeric/verify.py"
       ],
@@ -632,7 +647,7 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
+      "residual": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin. Pass 13: Retained nonpositive alpha and floor(count/8) complete-group control flow; 12288 exact independent ARM witness outputs in JS/Rust/Python, 4096 exact physical integer WGSL tile words (1534 rejected ordinary floating candidate residuals). Zero actual aggregate operand/resource joins."
     },
     {
       "id": "feedback-target",
@@ -641,13 +656,16 @@
       "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/NATIVE_FEEDBACK_V1.md",
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "evidence/qualification/native-feedback-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Finite material target lattice and face mappings; general dynamic target generation."
+      "residual": "Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity."
     },
     {
       "id": "geometry-container-bounds",
