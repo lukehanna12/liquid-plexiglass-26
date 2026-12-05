@@ -193,6 +193,11 @@ def main():
     assert gpu["reportSHA256"]==sha((E/"apple-webgpu.json").read_bytes())
     assert report["adapter"]["vendor"]=="apple" and not report["adapter"]["isFallbackAdapter"]
     assert sum(report["counts"].values())==gpu["comparisons"]==874552
-    for name,h in gpu["sourceSHA256"].items():assert sha((ROOT/name).read_bytes())==h
+    # Preserve the immutable Pass 12 GPU receipt. These two sources acquired
+    # new qualified binding consumers in Pass 17 V2, so their historical
+    # hashes must resolve against the exact pre-V2 layer, not the new files.
+    prior={name:"benchmarks/baselines/native-binding-v2/"+name.replace("/","-")+".prior"
+           for name in ("rust/air_optics.rs","web/air-optics.wgsl")}
+    for name,h in gpu["sourceSHA256"].items():assert sha((ROOT/prior.get(name,name)).read_bytes())==h
     print(json.dumps({k:v for k,v in r.items() if k not in ("fullVersusSingleResiduals","sourceSHA256","rawSHA256")}))
 if __name__=="__main__":main()
