@@ -8,6 +8,15 @@ import {appearanceCases} from "./native-appearance-cases.mjs";
 const native=process.env.LP_NATIVE==="1";
 const manifest=JSON.parse(await readFile(new URL("../evidence/release-baseline.json",import.meta.url)));
 const prior=new Map(await Promise.all(manifest.losslessDispatchChanges.filter(r=>r.path.startsWith("web/")).map(async r=>[r.path,await readFile(new URL("../"+r.baselineSource,import.meta.url),"utf8")])));
+// The historical dispatch module predates the added binding evaluator export.
+// Pair the old module with the exact pre-binding facade so ESM linking does
+// not demand a new export from an old source. Both facade and historical
+// dispatch sources remain unmodified; the current branch still uses the
+// complete current interface. The A/B workloads and exact assertions below
+// are unchanged.
+const oldFacade=manifest.nativeBindingV1Changes.find(r=>r.path==="web/api-core.mjs");
+assert.ok(oldFacade,"Pinned historical facade missing");
+prior.set(oldFacade.path,await readFile(new URL("../"+oldFacade.baselineSource,import.meta.url),"utf8"));
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
