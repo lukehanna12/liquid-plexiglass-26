@@ -362,7 +362,11 @@ export function nativeRegularCapsuleResolvedBinding(size:Vec2,notification:numbe
 export function nativeRegularCapsuleEffect(options:SurfaceOptions&{glass:Glass},notification:number):Surface;
 
 /** Exact retained half-word C-stage compatibility, explicit unit alpha and resolved mask. */
-export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean};
+/** Host-confirmed inactive opaque RGBA16Float capsule center; already composed face supplied. */
+export interface NativeInactiveTintOptions {style:OpticalStyle;scheme:Scheme;active:false;size:readonly [128,84]|readonly [128,48]|readonly [320,64];color:ResolvedMaterialHDRColor|null}
+export function nativeInactiveTintPlan(options:NativeInactiveTintOptions):Readonly<ReturnType<typeof nativeStaticTintGraph>&{matrixHalf:readonly number[]|null;color:ResolvedMaterialHDRColor|null}>;
+export function nativeInactiveTintHalf(options:NativeInactiveTintOptions&{background:ArrayLike<number>}):number[];
+export type NativeCompositorQuery = {kind:"first";source:ArrayLike<number>;destination:ArrayLike<number>}|{kind:"second";source:ArrayLike<number>;destination:ArrayLike<number>;destination1:ArrayLike<number>;maskWord:number;covered?:boolean}|(NativeInactiveTintOptions&{kind:"inactiveTint";background:ArrayLike<number>});
 export function createNativeCompositorEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly NativeCompositorQuery[]):Promise<{color0:RGBA;color1:RGBA}[]>;dispose():void}>;
 
 export interface ResolvedFilterMatrix {white:number;black:number;saturation:number;premultipliedFill:Vec4}

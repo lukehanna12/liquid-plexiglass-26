@@ -2,6 +2,7 @@
 // and active-display composition are not inferred.
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
+import {nativeInactiveTintPlan,validateInactiveTintBackground} from "./native-tint.mjs";
 const finiteWord=b=>Number.isInteger(b)&&b>=0&&b<=65535&&(b&0x7c00)!==0x7c00;
 const finiteColor=a=>a?.length===4&&Array.from(a).every(finiteWord)&&(a[3]<=0x3c00||a[3]===0x8000);
 export async function createNativeCompositorEvaluator(){
@@ -24,6 +25,13 @@ export async function createNativeCompositorEvaluator(){
     check();if(!Array.isArray(rows)||!rows.length||rows.length>65536||rows.length*64>limit)throw RangeError("Invalid native compositor batch");
     const input=new Uint32Array(rows.length*16);
     rows.forEach((q,i)=>{
+     if(q?.kind==="inactiveTint"){
+      const plan=nativeInactiveTintPlan(q);
+      validateInactiveTintBackground(q.background);
+      const a=plan.matrixHalf===null?0:plan.matrixHalf[18];
+      input.set([2,q.scheme==="dark"?1:0,a,0,...q.background,0,0,0,0,0,0,0,0],i*16);
+      return;
+     }
      if(!q||!finiteColor(q.source)||!finiteColor(q.destination))throw RangeError("Finite half colors with unit alpha required");
      if(q.kind==="first")input.set([0,...q.source,...q.destination,0,0,0,0,0,0,0],i*16);
      else if(q.kind==="second"){

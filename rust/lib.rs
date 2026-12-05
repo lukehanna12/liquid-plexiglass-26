@@ -1875,6 +1875,7 @@ pub mod appearance {
         pub use crate::native_tint::static_tint_graph;
         pub use crate::native_tint::StaticTintGraph;
         pub use crate::native_tint::CONTAINER_TINT_CURVE;
+        pub use crate::native_tint::{inactive_tint_half, inactive_tint_plan, InactiveTintPlan};
         pub use crate::public::container_appearance_plan;
         pub use crate::public::ContainerTintLayer;
     }

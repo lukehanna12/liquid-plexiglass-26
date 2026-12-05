@@ -75,8 +75,36 @@ fn fused(inv:u32,d:u32,s:u32)->u32{
  if(less(a,b)){return pack48(sub(b,a),sb);}
  return pack48(sub(a,b),sa);
 }
+// Inactive opaque tint center: derive the neutral matrix from scheme,
+// not a host-supplied arbitrary matrix. Exact dyadic half FMA.
+fn tintFused(a:u32,b:u32,c:u32)->u32{
+ // Exact-zero RNE FMA preserves negative zero only when both summands are negative zero.
+ if(((a&0x7fffu)==0u||(b&0x7fffu)==0u)&&(c&0x7fffu)==0u){
+  return ((a^b)&c)&0x8000u;
+ }
+ return fused(a,b,c);
+}
+fn inactiveTint(q:Query)->Output{
+ let d=q.b;let a=q.a.z;let dark=q.a.y!=0u;
+ if((a&0x7fffu)==0u){return Output(d,vec4<u32>(0u));}
+ let mr=array<u32,9>(0x3f438716u,0x3e5ba804u,0x3cb1dd2eu,0x3d82a470u,0x3f6a2071u,0x3cb16024u,0x3d828c18u,0x3e5bbf20u,0x3f38beb6u);
+ let inv=bits(1.0-value(a));
+ var out=d;
+ for(var i=0u;i<3u;i++){
+  let bias=select(0xbdccccd0u,select(0x3dccccc8u,0x3dccccd0u,i==0u),dark);
+  var v=bits(bitcast<f32>(bias));
+  v=tintFused(bits(bitcast<f32>(mr[i*3u+1u])),d.y,v);
+  v=tintFused(bits(bitcast<f32>(mr[i*3u])),d.x,v);
+  v=tintFused(bits(bitcast<f32>(mr[i*3u+2u])),d.z,v);
+  let srcBits=bits(value(v)*value(a));
+  let src=select(srcBits,(v^a)&0x8000u,(srcBits&0x7fffu)==0u);
+  out[i]=tintFused(inv,d[i],src);
+ }
+ return Output(out,vec4<u32>(0u));
+}
 fn evaluate(q:Query)->Output{
  let mode=q.a.x;
+ if(mode==2u){return inactiveTint(q);}
  let s=vec4<u32>(q.a.yzw,q.b.x);let d=vec4<u32>(q.b.yzw,q.c.x);
  let other=vec4<u32>(q.c.yzw,q.d.x);
  var out=d;

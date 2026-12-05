@@ -23,7 +23,7 @@ export {nativePublicBlitHalfDownsample,nativeHalfBlendBits,nativeHalfTrilinearBi
 export {nativeHalfDownsample} from "./native-diamond.mjs";
 export {nativeCaptureScale,nativeCaptureDescriptor,nativeCaptureGridRect,nativeCaptureSurfaceDescriptor,nativeBlurCaller,nativeMipCaptureBounds,nativeMipSurfaceFlags,nativeReadbackTransformScale,nativeResolvedBlur} from "./public-scalars.mjs";
 import {nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight,projectContainerTint} from "./native-tint.mjs";
-export {nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
+export {nativeInactiveTintPlan,nativeInactiveTintHalf,nativeStaticTintGraph,nativeContainerTintMatrix,nativeContainerTintCurve,nativeContainerTintWeight} from "./native-tint.mjs";
 export {fixedMipScenes,fixedMipField} from "./native-mip-scenes.mjs";
 export {parsePath,parseIconSVG} from "./svg-ingestion.mjs";
 export {prepareStrokeUnion,strokeImplicit,strokeDistance} from "./stroke-union.mjs";

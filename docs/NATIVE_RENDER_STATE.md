@@ -320,3 +320,7 @@ dynamic composition is established. All five primary statuses remain
 unchanged; no baseline uncertainty is eliminated. Active-window
 restriction, original Oracle obligations, release gates, authored
 extensions and immutable baseline are unchanged.
+
+### Pass 16 continuation
+
+See [NATIVE_TINT_V2.md](NATIVE_TINT_V2.md): exact positive inactive half-float center composition in 1,104 cases; 24 same-frame mutation phases and 37,440 filter words. Public HDR color handoff and independently implemented Rust/JS/WGSL. No active hue or general dynamic resource identity claim.

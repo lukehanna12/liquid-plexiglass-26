@@ -23,3 +23,7 @@ hidden. The independent consumer still requires actual sample/destination
 and coverage operands. See [NATIVE_TINT_V1.md](NATIVE_TINT_V1.md) for
 the new exact model words, automatic zero-alpha route and unresolved
 positive-opacity output residuals.
+
+## Inactive positive tint half execution
+
+See [NATIVE_TINT_V2.md](NATIVE_TINT_V2.md) for the independently verified bias-first G/R/B fused-half sequence, resolved public HDR alpha handoff and same-frame paired mutations. Active hue and arbitrary mask/source lineage remain unqualified.

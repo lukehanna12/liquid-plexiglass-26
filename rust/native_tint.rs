@@ -147,3 +147,90 @@ pub(crate) fn project_container_tint(base: Color, d: f64, m: &[f32; 20]) -> Resu
     }
     Ok(out)
 }
+
+/// Explicit host-confirmed inactive qualified capsule tint on a composed
+/// opaque RGBA16Float face. The original resolved HDR color is retained.
+#[derive(Clone, Debug, PartialEq)]
+pub struct InactiveTintPlan {
+    pub graph: StaticTintGraph,
+    pub matrix_half: Option<[u16; 20]>,
+    pub color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+}
+pub fn inactive_tint_plan(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+) -> Result<InactiveTintPlan> {
+    if active || ![[128., 84.], [128., 48.], [320., 64.]].contains(&size) {
+        return Err(Error("inactive tint context outside qualification"));
+    }
+    if let Some(c) = color {
+        if !c.linear_rgba.iter().all(|x| x.is_finite())
+            || c.linear_rgba[..3].iter().any(|x| x.abs() > 4.)
+            || !(0. ..=1.).contains(&c.linear_rgba[3])
+            || c.headroom.is_some_and(|h| !(0. ..=4.).contains(&h))
+        {
+            return Err(Error("resolved HDR color outside qualification"));
+        }
+    }
+    let graph = static_tint_graph(style, scheme, color.map(|c| f64::from(c.linear_rgba[3])))?;
+    let matrix_half = graph
+        .tint_matrix
+        .map(|m| m.map(|x| crate::output_color::half_bits(f64::from(x))));
+    Ok(InactiveTintPlan {
+        graph,
+        matrix_half,
+        color,
+    })
+}
+fn inactive_half_decode(w: u16) -> f64 {
+    let sign = if w & 0x8000 == 0 { 1. } else { -1. };
+    let e = (w >> 10) & 31;
+    let m = w & 1023;
+    if e == 0 {
+        sign * f64::from(m) * 2f64.powi(-24)
+    } else {
+        sign * f64::from(m + 1024) * 2f64.powi(i32::from(e) - 25)
+    }
+}
+/// Exact bounded dyadic half arithmetic; not a native edge or active hue law.
+pub fn inactive_tint_half(
+    style: Style,
+    scheme: Scheme,
+    active: bool,
+    size: [f64; 2],
+    color: Option<crate::backdrop_feedback::ResolvedMaterialHDRColor>,
+    background: [u16; 4],
+) -> Result<[u16; 4]> {
+    let plan = inactive_tint_plan(style, scheme, active, size, color)?;
+    if background[3] != 0x3c00
+        || background[..3]
+            .iter()
+            .any(|&w| w & 0x7c00 == 0x7c00 || !(-0.75..=1.).contains(&inactive_half_decode(w)))
+    {
+        return Err(Error("opaque finite half face required"));
+    }
+    let Some(m) = plan.matrix_half else {
+        return Ok(background);
+    };
+    if m[18] & 0x7fff == 0 {
+        return Ok(background);
+    }
+    let h = |x| inactive_half_decode(crate::output_color::half_bits(x));
+    let d = background.map(inactive_half_decode);
+    let a = inactive_half_decode(m[18]);
+    let inv = h(1. - a);
+    let mut out = background;
+    for i in 0..3 {
+        let row = &m[i * 5..i * 5 + 5];
+        let mut v = inactive_half_decode(row[4]);
+        for j in [1, 0, 2] {
+            v = h(inactive_half_decode(row[j]).mul_add(d[j], v));
+        }
+        let src = h(v * a);
+        out[i] = crate::output_color::half_bits(inv.mul_add(d[i], src));
+    }
+    Ok(out)
+}

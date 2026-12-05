@@ -1,3 +1,4 @@
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 // Finite mounted SwiftUI tint/environment filter graph, not native hue rendering.
 // The 19 invariant lanes and lane 18 alpha are directly observed native bytes.
 const TINT=Object.freeze({
@@ -54,4 +55,44 @@ export function projectContainerTint(base,distance,m){
  if(weight===0||a===0)return base;
  const rgb=base.slice(0,3).map(v=>v/a);
  return [...rgb.map((v,i)=>a*(v+(m[5*i]*rgb[0]+m[5*i+1]*rgb[1]+m[5*i+2]*rgb[2]+m[5*i+3]+m[5*i+4]-v)*weight)),a];
+}
+
+// Explicit, host-confirmed inactive opaque RGBA16Float center composition.
+// The matrix coefficients and half arithmetic are independently witnessed;
+// the supplied background is the already composed face, not a source guess.
+export function nativeInactiveTintPlan({style,scheme,active,size,color}){
+ if(active!==false||size?.length!==2||!((size[0]===128&&(size[1]===84||size[1]===48))||(size[0]===320&&size[1]===64)))
+  throw RangeError("Inactive tint requires confirmed inactive qualified capsule");
+ if(color!==null&&(!color||color.linearRGBA?.length!==4||
+    !Array.from(color.linearRGBA).every(x=>Number.isFinite(x)&&Math.fround(x)===x)||
+    color.linearRGBA.slice(0,3).some(x=>Math.abs(x)>4)||
+    !(color.linearRGBA[3]>=0&&color.linearRGBA[3]<=1)||
+    (color.headroom!==null&&(!Number.isFinite(color.headroom)||Math.fround(color.headroom)!==color.headroom||color.headroom<0||color.headroom>4))))
+  throw RangeError("Resolved HDR color outside qualified inactive domain");
+ const graph=nativeStaticTintGraph({style,scheme,opacity:color===null?null:color.linearRGBA[3]});
+ return Object.freeze({...graph,matrixHalf:graph.tintMatrix===null?null:Object.freeze(graph.tintMatrix.map(binary16Bits)),
+  color:color===null?null:Object.freeze({linearRGBA:Object.freeze(Array.from(color.linearRGBA)),headroom:color.headroom}),
+  scope:"host-confirmed inactive qualified capsule, opaque half-float center; pre-tint face supplied"});
+}
+export function validateInactiveTintBackground(background){
+ if(background?.length!==4||!Array.from(background).every(w=>Number.isInteger(w)&&w>=0&&w<=65535&&(w&0x7c00)!==0x7c00)||
+    background[3]!==0x3c00||Array.from(background).slice(0,3).some(w=>{const x=decodeBinary16(w);return x<-.75||x>1;}))
+  throw RangeError("Opaque finite half face in [-.75,1] required");
+}
+export function nativeInactiveTintHalf(options){
+ const plan=nativeInactiveTintPlan(options),d=Array.from(options.background);
+ validateInactiveTintBackground(d);
+ const m=plan.matrixHalf;
+ if(m===null||!(m[18]&0x7fff))return d;
+ const H=x=>decodeBinary16(binary16Bits(x)),a=decodeBinary16(m[18]),inv=H(1-a),rgb=d.slice(0,3).map(decodeBinary16);
+ const out=rgb.map((x,i)=>{
+  const row=m.slice(i*5,i*5+5).map(decodeBinary16);
+  // In this bounded domain, the exact dyadic product plus addend fits
+  // binary64; round once to half, including cancellation near zero.
+  let v=row[4];
+  for(const j of [1,0,2])v=H(v+row[j]*rgb[j]);
+  const src=H(v*a);
+  return binary16Bits(src+inv*x);
+ });
+ return [...out,0x3c00];
 }

@@ -80,3 +80,7 @@ the two states. Nonzero tint, interaction, union, unsupported geometry
 and other unresolved sources remain on their existing route. See
 [NATIVE_TINT_V1.md](NATIVE_TINT_V1.md) for the exact scope and retained
 positive-opacity counterexamples.
+
+### Explicit positive inactive half-float composition
+
+[NATIVE_TINT_V2.md](NATIVE_TINT_V2.md) qualifies color-to-optical composition over an explicitly supplied opaque pre-tint half4 face; default byte-source selection remains unchanged because independent half-face and byte-compositor residuals persist.

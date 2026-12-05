@@ -4,3 +4,5 @@ export {nativeContainerTintCurve} from "./index.mjs";
 export {nativeContainerTintMatrix} from "./index.mjs";
 export {nativeContainerTintWeight} from "./index.mjs";
 export {tintVibrantLayer} from "./index.mjs";
+export {nativeInactiveTintPlan,nativeInactiveTintHalf} from "./index.mjs";
+export type {NativeInactiveTintOptions} from "./index.mjs";
