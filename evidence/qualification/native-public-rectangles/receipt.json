@@ -1,0 +1,105 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned public CGRect value observations; no private caller, clip space, GPU or texture selection proof",
+  "batches": {
+    "discovery": {
+      "contexts": 512,
+      "input_sha256": "4ae3f98b3b89ccbb347a5970a0aad88dd58ea15159edfdcdc6f541bca688a48c",
+      "native_sha256": "39a1d6b6eb9a133b9861ab837465df8ae1c42e4007c9875c4acc156599e3c70d",
+      "exact_words": 18432,
+      "total_words": 18432,
+      "exact_flags": 2048,
+      "total_flags": 2048,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {},
+      "finite_empty_intersection": 108,
+      "finite_nonintersecting": 64,
+      "empty_but_intersects": 44
+    },
+    "confirmation": {
+      "contexts": 2048,
+      "input_sha256": "3b9c7f10a2a250bb7cc85e5bbc68eb306710409f178d6aeeb82855d9aab670d4",
+      "native_sha256": "3ab2b48b9896798861e4e0629e79623220e74978cf720d1bfe733e62dd6944c8",
+      "exact_words": 73728,
+      "total_words": 73728,
+      "exact_flags": 8192,
+      "total_flags": 8192,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {},
+      "finite_empty_intersection": 434,
+      "finite_nonintersecting": 256,
+      "empty_but_intersects": 178
+    },
+    "boundary": {
+      "contexts": 6561,
+      "input_sha256": "6a91884caa55c3cfdd527820853495d83730b9d99963dcf460ff3ac7c80c6518",
+      "native_sha256": "489f63a93c76f176bc8112c1aef3788acf8145e6886927f26427391d28a1c57e",
+      "exact_words": 236196,
+      "total_words": 236196,
+      "exact_flags": 26244,
+      "total_flags": 26244,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {},
+      "finite_empty_intersection": 3705,
+      "finite_nonintersecting": 2280,
+      "empty_but_intersects": 1425
+    },
+    "edge-confirm": {
+      "contexts": 4096,
+      "input_sha256": "2648dfe4008be99f88c3fdf5e3718f9888414cae865f0ba29f1b9b54ed227b49",
+      "native_sha256": "d8d6226b01541a35769136f3e749b9a87cb21c3d4fed9e3830010e32d403c555",
+      "exact_words": 147456,
+      "total_words": 147456,
+      "exact_flags": 16384,
+      "total_flags": 16384,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {},
+      "finite_empty_intersection": 1671,
+      "finite_nonintersecting": 1099,
+      "empty_but_intersects": 572
+    },
+    "fractional": {
+      "contexts": 1024,
+      "input_sha256": "751d9795dd76f5d3b9dcf908aa198539d0a64be5a7100fe15997c68168648428",
+      "native_sha256": "c448f2e21beb5de1e684f1a3ca2957a17dc2a39480c8d852e83225f846e9eaa0",
+      "exact_words": 36864,
+      "total_words": 36864,
+      "exact_flags": 4096,
+      "total_flags": 4096,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {
+        "transformed": 621,
+        "transformedUnion": 591,
+        "transformedIntersection": 506
+      },
+      "finite_empty_intersection": 256,
+      "finite_nonintersecting": 256,
+      "empty_but_intersects": 0
+    },
+    "fractional-confirm": {
+      "contexts": 3072,
+      "input_sha256": "a7887c0b02f12b8b064ccd7e022bcb0b175f19aa4adbd7c556627256a37c60b8",
+      "native_sha256": "397aabb75345b27ca58c36842d0374ae92fb3735626a3664168111c187b97ec5",
+      "exact_words": 110592,
+      "total_words": 110592,
+      "exact_flags": 12288,
+      "total_flags": 12288,
+      "residual_rows_by_field": {},
+      "naive_transform_residual_rows_by_field": {
+        "transformed": 1905,
+        "transformedIntersection": 1646,
+        "transformedUnion": 1878
+      },
+      "finite_empty_intersection": 768,
+      "finite_nonintersecting": 768,
+      "empty_but_intersects": 0
+    }
+  },
+  "replay_rows": 17313,
+  "replay_sha256": "56f534dc018ab80533814afca750545a11f50fb1944c3d06f09c68f18ca9ca0c",
+  "sources": {
+    "native/bounds/PublicRectangles.swift": "3c5ca6bd71af95038f2a2089da05025ed4ea8d703bdcf2548b80b78637eca4a2",
+    "native/bounds/cases.py": "4449c80908e0e56a7775b01351726cef11836c4dca9fd65dc02e27fbd8a04275",
+    "native/bounds/verify.py": "b0c6ce93c48e167175676ecbc69e9dd740e6ccd13d7a9536afb6dca71e094648"
+  }
+}

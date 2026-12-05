@@ -457,6 +457,9 @@ export function nativeMountedAffine(affine:readonly [number,number,number,number
 export type PublicAffine=readonly [number,number,number,number,number,number];
 export function nativePublicAffineConcat(first:PublicAffine,second:PublicAffine):PublicAffine;
 export function nativePublicAffinePoint(transform:PublicAffine,point:Vec2):Vec2;
+export interface NativePublicRectRelations {readonly standardizedA:Vec4;readonly standardizedB:Vec4;readonly intersection:Vec4|null;readonly union:Vec4;readonly intersects:boolean;readonly intersectionEmpty:boolean}
+export function nativePublicRectRelations(a:Vec4,b:Vec4):NativePublicRectRelations;
+export function nativePublicRectTransform(r:Vec4,t:PublicAffine):Vec4;
 export interface MountedAffineChain extends MountedAffine {readonly discarded:number}
 export function nativeMountedAffineChain(stages:readonly PublicAffine[],baseOrigin:Vec2,layoutWidth:number,rtl?:boolean):MountedAffineChain;
 export interface ObservedSdfContentImage {readonly width:number;readonly height:number;readonly bytesPerRow:number;readonly bitsPerComponent:10;readonly bitsPerPixel:32;readonly alphaInfo:6;readonly colorSpace:"kCGColorSpaceSRGB"}

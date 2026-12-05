@@ -208,3 +208,17 @@ preserved; exact readback remains necessary. Private caller selection
 and nonidentity execution are not certified. The experimental private
 adapter and failed verifier are quarantined; no baseline status,
 denominator or Oracle obligation changes.
+
+## Sequential program pass 06 | public rectangles and private bounds frontier
+
+See [NATIVE_PUBLIC_RECTANGLES.md](NATIVE_PUBLIC_RECTANGLES.md). Six
+owned public CGRect batches repeat exactly in 17,313 native contexts.
+Independent rational replay reproduces 623,268 binary64 words and
+69,252 flags, including signed extents, negative/subpixel origins,
+degenerate and touching intersections, and fused public affine AABB
+projection. Rust and JS reproduce the new direct public relation and
+projection corpus. Public null, empty and intersects are distinct; the
+public union rule is not the private empty-face omission. All six
+private primary statuses stay unchanged, as no new private caller or
+target clip boundary is established. Pass 04B resolved the historical
+seven triangle narrowing residuals; no new credit is taken for them.

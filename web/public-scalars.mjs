@@ -256,3 +256,34 @@ export function nativeBlurAlpha([a0,a1,a2,a3]){
 export function nativeComplexRefraction(inner,outer,[a0,a1,a2,a3]){
  const f=Math.fround;return Number(f(inner)!==0||f(outer)!==0||f(a0)!==f(a1)||f(a1)!==f(a2)||f(a2)!==f(a3));
 }
+
+// Explicit public CoreGraphics value relation, not the private SDF clip selector.
+function nativePublicStandardRect(r){
+  if(!Array.isArray(r)||r.length!==4||!Array.from(r).every(Number.isFinite)||Math.max(Math.abs(r[2]),Math.abs(r[3]))===Number.MAX_VALUE)throw RangeError("Invalid public rectangle");
+  const [x,y,w,h]=r,s=[w<0?x+w:x,h<0?y+h:y,Math.abs(w),Math.abs(h)];
+  for(let k=0;k<2;k++){const end=s[k]+s[k+2];if(!Number.isFinite(s[k])||!Number.isFinite(end)||s[k+2]>0&&end===s[k])throw RangeError("Public rectangle transport exhausted");}
+  return Object.freeze(s);
+}
+export function nativePublicRectRelations(a,b){
+ a=nativePublicStandardRect(a);b=nativePublicStandardRect(b);
+ const ae=[a[0]+a[2],a[1]+a[3]],be=[b[0]+b[2],b[1]+b[3]];
+ const l=[Math.max(a[0],b[0]),Math.max(a[1],b[1])],h=[Math.min(ae[0],be[0]),Math.min(ae[1],be[1])];
+ const intersection=h[0]<l[0]||h[1]<l[1]?null:Object.freeze([l[0],l[1],h[0]-l[0],h[1]-l[1]]);
+ const u=[Math.min(a[0],b[0]),Math.min(a[1],b[1])],union=Object.freeze([u[0],u[1],Math.max(ae[0],be[0])-u[0],Math.max(ae[1],be[1])-u[1]]);
+ if(!union.every(Number.isFinite))throw RangeError("Public rectangle union exhausted");
+ const intersects=[0,1].every(k=>a[k]===b[k]||a[k]<be[k]&&b[k]<ae[k]);
+ return Object.freeze({standardizedA:a,standardizedB:b,intersection,union,intersects,intersectionEmpty:intersection===null||intersection[2]===0||intersection[3]===0});
+}
+
+// Public destination AABB: four corners, Pass 05 ordered fused affine point.
+// This is not the private clip-space selector or a polygon intersection.
+export function nativePublicRectTransform(r,t){
+ const [x,y,w,h]=nativePublicStandardRect(r),lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+ for(const u of [x,x+w])for(const v of [y,y+h]){
+  const p=nativePublicAffinePoint(t,[u,v]);
+  for(let k=0;k<2;k++){lo[k]=Math.min(lo[k],p[k]);hi[k]=Math.max(hi[k],p[k]);}
+ }
+ const out=[lo[0],lo[1],hi[0]-lo[0],hi[1]-lo[1]];
+ if(!out.every(Number.isFinite))throw RangeError("Public rectangle projection exhausted");
+ return Object.freeze(out);
+}

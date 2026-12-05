@@ -530,6 +530,96 @@ pub fn native_public_affine_point(t: [f64; 6], p: Vec2) -> Result<Vec2> {
     }
     Ok(out)
 }
+fn native_public_standard_rect(r: [f64; 4]) -> Result<[f64; 4]> {
+    if !r.iter().all(|v| v.is_finite()) || r[2].abs().max(r[3].abs()) == f64::MAX {
+        return Err(Error("invalid public rectangle"));
+    }
+    let [x, y, w, h] = r;
+    let r = [
+        if w < 0. { x + w } else { x },
+        if h < 0. { y + h } else { y },
+        w.abs(),
+        h.abs(),
+    ];
+    for k in 0..2 {
+        let end = r[k] + r[k + 2];
+        if !r[k].is_finite() || !end.is_finite() || (r[k + 2] > 0. && end == r[k]) {
+            return Err(Error("public rectangle transport exhausted"));
+        }
+    }
+    Ok(r)
+}
+
+/// Public CoreGraphics rectangle relations, for explicit same-coordinate-space inputs.
+/// The finite dyadic witness does not qualify the external private SDF clip operation.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativePublicRectRelations {
+    pub standardized_a: [f64; 4],
+    pub standardized_b: [f64; 4],
+    pub intersection: Option<[f64; 4]>,
+    pub union: [f64; 4],
+    pub intersects: bool,
+    pub intersection_empty: bool,
+}
+
+pub fn native_public_rect_relations(a: [f64; 4], b: [f64; 4]) -> Result<NativePublicRectRelations> {
+    let a = native_public_standard_rect(a)?;
+    let b = native_public_standard_rect(b)?;
+    let ae = [a[0] + a[2], a[1] + a[3]];
+    let be = [b[0] + b[2], b[1] + b[3]];
+    let lo = [a[0].max(b[0]), a[1].max(b[1])];
+    let hi = [ae[0].min(be[0]), ae[1].min(be[1])];
+    let intersection = if hi[0] < lo[0] || hi[1] < lo[1] {
+        None
+    } else {
+        Some([lo[0], lo[1], hi[0] - lo[0], hi[1] - lo[1]])
+    };
+    let ul = [a[0].min(b[0]), a[1].min(b[1])];
+    let union = [
+        ul[0],
+        ul[1],
+        ae[0].max(be[0]) - ul[0],
+        ae[1].max(be[1]) - ul[1],
+    ];
+    if !union.iter().all(|v| v.is_finite()) {
+        return Err(Error("public rectangle union exhausted"));
+    }
+    // CGRect.intersects is not equivalent to a non-null or nonempty intersection:
+    // a degenerate interval intersects at a shared lower endpoint, not upper.
+    let intersects = (0..2).all(|k| a[k] == b[k] || (a[k] < be[k] && b[k] < ae[k]));
+    Ok(NativePublicRectRelations {
+        standardized_a: a,
+        standardized_b: b,
+        intersection,
+        union,
+        intersects,
+        intersection_empty: intersection.is_none_or(|r| r[2] == 0. || r[3] == 0.),
+    })
+}
+
+/// Project a standardized public rectangle through the qualified public affine
+/// point arithmetic. Returns its AABB in the transform's destination space,
+/// not a polygon intersection or a private SDF descriptor.
+pub fn native_public_rect_transform(r: [f64; 4], t: [f64; 6]) -> Result<[f64; 4]> {
+    let [x, y, w, h] = native_public_standard_rect(r)?;
+    let mut lo = [f64::INFINITY; 2];
+    let mut hi = [f64::NEG_INFINITY; 2];
+    for u in [x, x + w] {
+        for v in [y, y + h] {
+            let p = native_public_affine_point(t, [u, v])?;
+            for k in 0..2 {
+                lo[k] = lo[k].min(p[k]);
+                hi[k] = hi[k].max(p[k]);
+            }
+        }
+    }
+    let out = [lo[0], lo[1], hi[0] - lo[0], hi[1] - lo[1]];
+    if !out.iter().all(|v| v.is_finite()) {
+        return Err(Error("public rectangle projection exhausted"));
+    }
+    Ok(out)
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct MountedAffineChain {
     pub lanes: [f64; 4],
@@ -1409,8 +1499,9 @@ pub mod geometry {
         pub use crate::Vec2;
         pub use crate::{
             native_mounted_affine, native_mounted_affine_chain, native_observed_sdf_content_image,
-            native_public_affine_concat, native_public_affine_point, MountedAffine,
-            MountedAffineChain, ObservedSdfContentImage,
+            native_public_affine_concat, native_public_affine_point, native_public_rect_relations,
+            native_public_rect_transform, MountedAffine, MountedAffineChain,
+            NativePublicRectRelations, ObservedSdfContentImage,
         };
         pub use crate::{
             native_mounted_shape_bounds, native_mounted_shape_element,
