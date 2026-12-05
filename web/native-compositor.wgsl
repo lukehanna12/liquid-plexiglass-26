@@ -199,3 +199,77 @@ fn evaluate(q:Query)->Output{
 fn main(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&rows)){outputs[gid.x]=evaluate(rows[gid.x]);}
 }
+
+// Independent raw LPH ABI packing. One invocation per declared field or
+// padding tail. Field offsets/widths and route record flags are derived here,
+// never provided by the host. All 32-bit and 16-bit words remain uninterpreted.
+fn bindingField(q:Query)->Output{
+ let layoutId=q.a.x;let field=q.a.y;let bleed=q.a.z;
+ let sdf=layoutId==1u||layoutId==2u||layoutId==4u;
+ let fg=layoutId>=3u;
+ let base=select(0u,48u,sdf);
+ let prefix=select(0u,3u,sdf);
+ let sizes=array<u32,5>(224u,264u,272u,80u,128u);
+ let size=sizes[layoutId];
+ let total=prefix+select(51u,15u,fg);
+ var off=0u;var width=0u;var lanes=0u;
+ if(field==total){
+  off=base+select(210u,72u,fg);width=1u;lanes=size-off;
+ }else if(field<prefix){off=16u*field;width=4u;lanes=4u;}
+ else{
+  let k=field-prefix;
+  if(fg){
+   off=base+select(12u+k*4u,0u,k==0u);width=4u;lanes=select(1u,4u,k==0u);
+  }else if(k<16u){
+   // Float32 prefix, with float4 and float2 exceptions.
+   off=base+select(12u+4u*k,0u,k==0u);
+   if(k>=14u){off+=4u;}
+   width=4u;lanes=select(select(1u,2u,k==13u),4u,k==0u);
+  }else if(k<25u){
+   off=base+80u+(k-16u)*8u;width=2u;lanes=4u;
+  }else if(k<27u){off=base+152u+(k-25u)*4u;width=4u;lanes=1u;}
+  else{
+   off=base+160u+(k-27u)*2u;
+   if(k>39u){off+=2u;}
+   width=2u;lanes=select(1u,2u,k==39u);
+  }
+ }
+ var payload=vec4<u32>(0u);
+ if(width==4u){for(var i=0u;i<lanes;i++){payload[i]=q.b[i];}}
+ else if(width==2u){
+  for(var i=0u;i<lanes;i++){payload[i/2u]|=(q.b[i]&65535u)<<((i%2u)*16u);}
+ }else{
+  // Tail bytes arrive as individual unsigned values, not prepacked words.
+  let bytes=array<u32,16>(q.b.x,q.b.y,q.b.z,q.b.w,q.c.x,q.c.y,q.c.z,q.c.w,q.d.x,q.d.y,q.d.z,q.d.w,0u,0u,0u,0u);
+  // 14-byte padding: last two bytes travel in header lanes w and a.z
+  // only in the padding record. Route predicate is separately in d.w.
+  for(var i=0u;i<lanes;i++){
+   var v=0u;
+   if(i<12u){v=bytes[i];}
+   else if(i==12u){v=q.a.w;}
+   else if(i==13u){v=q.a.z;}
+   payload[i/4u]|=(v&255u)<<((i%4u)*8u);
+  }
+ }
+ // For the padding record, q.a.z is a byte. Its route metadata is
+ // deliberately absent; ordinary field records carry the real predicate.
+ let id=0x44u+select(2u*select(1u,0u,bleed==1u),4u,fg)+u32(sdf);
+ return Output(payload,vec4<u32>(off,width*lanes,select(id,0u,field==total),select(6u,7u,sdf)));
+}
+@compute @workgroup_size(64)
+fn bindingMain(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x<arrayLength(&rows)){outputs[gid.x]=bindingField(rows[gid.x]);}
+}
+fn envelopeReference(q:Query)->Output{
+ let d=value(q.a.x);let a=value(q.a.y);let inv=value(q.a.z);
+ let tv=clamp(value(bits(-d*inv)),0.0,1.0);let t=bits(select(tv,0.0,tv==0.0));
+ let rad=bits(value(bits(2.0-value(t)))*value(t));
+ let root=bits(clamp(value(bits(sqrt(value(rad)))),0.0,1.0));
+ let shift=bits(a-value(bits(value(root)*a)));
+ let dist=bits(value(shift)+d);
+ return Output(vec4<u32>(t,rad,root,shift),vec4<u32>(dist,0u,0u,0u));
+}
+@compute @workgroup_size(64)
+fn envelopeMain(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x<arrayLength(&rows)){outputs[gid.x]=envelopeReference(rows[gid.x]);}
+}

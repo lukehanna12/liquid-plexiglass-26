@@ -624,3 +624,456 @@ impl Binding {
         Ok(out)
     }
 }
+
+/// Explicit target-locked raw ABI, separate from semantic validation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BindingLayoutV1 {
+    Base224,
+    Sdf264,
+    Sdf272,
+    Base80,
+    Sdf128,
+}
+impl BindingLayoutV1 {
+    pub fn size(self) -> usize {
+        match self {
+            Self::Base224 => 224,
+            Self::Sdf264 => 264,
+            Self::Sdf272 => 272,
+            Self::Base80 => 80,
+            Self::Sdf128 => 128,
+        }
+    }
+    pub fn analytic(self) -> bool {
+        matches!(self, Self::Sdf264 | Self::Sdf272 | Self::Sdf128)
+    }
+    pub fn foreground(self) -> bool {
+        matches!(self, Self::Base80 | Self::Sdf128)
+    }
+    fn background(self) -> Result<Layout> {
+        match self {
+            Self::Base224 => Ok(Layout::Base224),
+            Self::Sdf264 => Ok(Layout::Sdf264),
+            Self::Sdf272 => Ok(Layout::Sdf272),
+            _ => Err(Error("background binding required")),
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BindingFieldV1 {
+    pub name: &'static str,
+    pub offset: usize,
+    pub width: usize,
+    pub lanes: usize,
+}
+const BGF32: [(&str, usize); 16] = [
+    ("displacement_mat", 4),
+    ("inner_refraction_amount", 1),
+    ("inner_refraction_inv_height", 1),
+    ("outer_refraction_amount", 1),
+    ("outer_refraction_inv_height", 1),
+    ("refraction_threshold0", 1),
+    ("refraction_threshold1", 1),
+    ("blur_radius", 1),
+    ("edge_bleed_blur_radius", 1),
+    ("edge_bleed_amount", 1),
+    ("edge_bleed_inv_height", 1),
+    ("shadow_amount", 1),
+    ("shadow_inv_height", 1),
+    ("shadow_offset", 2),
+    ("shadow_blur_radius", 1),
+    ("shadow_inv_radius", 1),
+];
+const FGF32: [(&str, usize); 15] = [
+    ("displacement_mat", 4),
+    ("refraction_amount", 1),
+    ("inv_refraction_height", 1),
+    ("refraction_offset", 1),
+    ("aberration_amount", 1),
+    ("inv_aberration_height", 1),
+    ("aberration_offset", 1),
+    ("aberration_angle_x", 1),
+    ("aberration_angle_y", 1),
+    ("edge_start", 1),
+    ("edge_end", 1),
+    ("edge_opacity_start", 1),
+    ("edge_opacity_end", 1),
+    ("refraction_angle_x", 1),
+    ("refraction_angle_y", 1),
+];
+const MATRIX_NAMES: [&str; 9] = [
+    "face_cm0",
+    "face_cm1",
+    "face_cm2",
+    "bleed_cm0",
+    "bleed_cm1",
+    "bleed_cm2",
+    "shadow_cm0",
+    "shadow_cm1",
+    "shadow_cm2",
+];
+const BGH16: [&str; 24] = [
+    "blur_alpha0",
+    "blur_alpha1",
+    "blur_alpha2",
+    "blur_alpha3",
+    "blur_dist0",
+    "blur_dist1",
+    "blur_dist2",
+    "blur_dist3",
+    "edge_bleed_dist0",
+    "edge_bleed_dist1",
+    "edge_bleed_opacity",
+    "face_opacity",
+    "bleed_darken",
+    "shadow_dist_offset",
+    "shadow_opacity",
+    "refraction_opacity",
+    "holding_tone_opacity",
+    "sdr_shadow_dist0",
+    "sdr_shadow_dist1",
+    "clamp_limit",
+    "preserve_hue",
+    "sdr_white_value",
+    "x86_workaround",
+    "complex_refraction",
+];
+/// Exact field widths and offsets of retained LPH declarations; padding
+/// follows the final consumed member, not a guessed extra Float32 lane.
+pub fn binding_fields_v1(layout: BindingLayoutV1) -> Vec<BindingFieldV1> {
+    let mut result = Vec::with_capacity(if layout.foreground() { 18 } else { 54 });
+    let mut offset = 0;
+    let mut add = |name, width, lanes| {
+        result.push(BindingFieldV1 {
+            name,
+            offset,
+            width,
+            lanes,
+        });
+        offset += width * lanes;
+    };
+    if layout.analytic() {
+        for n in ["sdf_arg", "sdf_tr", "sdf_arg2"] {
+            add(n, 4, 4);
+        }
+    }
+    if layout.foreground() {
+        for (n, lanes) in FGF32 {
+            add(n, 4, lanes);
+        }
+    } else {
+        for (n, lanes) in BGF32 {
+            add(n, 4, lanes);
+        }
+        for n in MATRIX_NAMES {
+            add(n, 2, 4);
+        }
+        add("shadow_contribution", 4, 1);
+        add("shadow_face_opacity", 4, 1);
+        for n in BGH16 {
+            add(n, 2, if n == "bleed_darken" { 2 } else { 1 });
+        }
+    }
+    result
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BindingWordsV1 {
+    pub layout: BindingLayoutV1,
+    /// Each entry contains the exact raw words of a field, in ABI order.
+    pub fields: Vec<Vec<u32>>,
+    pub padding: Vec<u8>,
+}
+impl BindingWordsV1 {
+    pub fn unpack(bytes: &[u8], layout: BindingLayoutV1) -> Result<Self> {
+        if bytes.len() != layout.size() {
+            return Err(Error("invalid native binding size"));
+        }
+        let schema = binding_fields_v1(layout);
+        let mut fields = Vec::with_capacity(schema.len());
+        let mut end = 0;
+        for f in schema {
+            let mut words = Vec::with_capacity(f.lanes);
+            for i in 0..f.lanes {
+                let p = f.offset + i * f.width;
+                words.push(if f.width == 4 {
+                    u32::from_le_bytes(bytes[p..p + 4].try_into().unwrap())
+                } else {
+                    u32::from(u16::from_le_bytes(bytes[p..p + 2].try_into().unwrap()))
+                });
+            }
+            end = f.offset + f.width * f.lanes;
+            fields.push(words);
+        }
+        Ok(Self {
+            layout,
+            fields,
+            padding: bytes[end..].to_vec(),
+        })
+    }
+    pub fn pack(&self) -> Result<Vec<u8>> {
+        let schema = binding_fields_v1(self.layout);
+        if self.fields.len() != schema.len() {
+            return Err(Error("missing or unrecognized binding fields"));
+        }
+        let mut b = Vec::with_capacity(self.layout.size());
+        for (f, words) in schema.iter().zip(&self.fields) {
+            if words.len() != f.lanes {
+                return Err(Error("invalid binding field arity"));
+            }
+            for w in words {
+                if f.width == 4 {
+                    b.extend(w.to_le_bytes());
+                } else {
+                    b.extend(
+                        u16::try_from(*w)
+                            .map_err(|_| Error("invalid half word"))?
+                            .to_le_bytes(),
+                    );
+                }
+            }
+        }
+        if self.padding.len() != self.layout.size() - b.len() {
+            return Err(Error("missing or unrecognized binding padding"));
+        }
+        b.extend(&self.padding);
+        Ok(b)
+    }
+    pub fn decode_background(&self, bleed_positive: bool, edr_word: u16) -> Result<Binding> {
+        let program = binding_program_v1(self.layout, Some(bleed_positive), edr_word)?;
+        let b = decode(
+            &self.pack()?,
+            self.layout.background()?,
+            half(program.edr_word),
+        )?;
+        if !bleed_positive && b.bleed.opacity != 0. {
+            return Err(Error("producer branch contradicts bleed opacity"));
+        }
+        Ok(b)
+    }
+    pub fn decode_foreground(&self, edr_word: u16) -> Result<crate::air_foreground::Uniforms> {
+        let p = binding_program_v1(self.layout, None, edr_word)?;
+        let bytes = self.pack()?;
+        let b = &bytes[if self.layout.analytic() { 48 } else { 0 }..];
+        let f = |i| f64::from(f32::from_le_bytes(b[i..i + 4].try_into().unwrap()));
+        let u = crate::air_foreground::Uniforms {
+            displacement_matrix: [f(0), f(4), f(8), f(12)],
+            refraction_amount: f(16),
+            refraction_inv_height: f(20),
+            refraction_offset: f(24),
+            aberration_amount: f(28),
+            aberration_inv_height: f(32),
+            aberration_offset: f(36),
+            aberration_angle: [f(40), f(44)],
+            edge_start: f(48),
+            edge_end: f(52),
+            edge_opacity_start: f(56),
+            edge_opacity_end: f(60),
+            refraction_angle: [f(64), f(68)],
+            edr: half(p.edr_word),
+        };
+        crate::air_foreground::validate(&u)?;
+        Ok(u)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BindingProgramV1 {
+    pub version: u32,
+    pub program_id: u32,
+    pub shader: &'static str,
+    pub type_info_index: u32,
+    pub record_flags: u32,
+    pub argument_index: u32,
+    pub argument_bytes: usize,
+    pub argument_alignment: u32,
+    pub edr_index: u32,
+    pub edr_word: u16,
+    pub source_unit: u32,
+    pub sampled_sdf_unit: Option<u32>,
+    pub source_texture_index: u32,
+    pub sampled_sdf_texture_index: Option<u32>,
+}
+pub fn binding_program_v1(
+    layout: BindingLayoutV1,
+    bleed_positive: Option<bool>,
+    edr_word: u16,
+) -> Result<BindingProgramV1> {
+    let edr = half(edr_word);
+    if !edr.is_finite() || edr < 0. {
+        return Err(Error("invalid explicit EDR word"));
+    }
+    let index = if layout.foreground() {
+        if bleed_positive.is_some() {
+            return Err(Error("foreground has no bleed branch"));
+        }
+        4 + u32::from(layout.analytic())
+    } else {
+        2 * u32::from(!bleed_positive.ok_or(Error("explicit bleed branch required"))?)
+            + u32::from(layout.analytic())
+    };
+    let shader = match index {
+        0 => "glass_background_lph",
+        1 => "glass_background_sdf_lph",
+        2 => "glass_background_no_bleed_lph",
+        3 => "glass_background_sdf_no_bleed_lph",
+        4 => "glass_foreground_lph",
+        _ => "glass_foreground_sdf_lph",
+    };
+    Ok(BindingProgramV1 {
+        version: 1,
+        program_id: 0x44 + index,
+        shader,
+        type_info_index: 25 + index,
+        record_flags: if layout.analytic() { 7 } else { 6 },
+        argument_index: 1,
+        argument_bytes: layout.size(),
+        argument_alignment: 16,
+        edr_index: 6,
+        edr_word,
+        source_unit: 0,
+        sampled_sdf_unit: if layout.analytic() { None } else { Some(1) },
+        source_texture_index: 3,
+        sampled_sdf_texture_index: if layout.analytic() { None } else { Some(4) },
+    })
+}
+/// Resolved scalar input family. Every remaining field (notably distinct
+/// shadow face opacity and SDF prefix) must be present in BindingWordsV1.
+#[derive(Clone, Copy, Debug)]
+pub struct BackgroundScalarsV1 {
+    pub inner_amount: f64,
+    pub inner_height: f64,
+    pub outer_amount: f64,
+    pub outer_height: f64,
+    pub thresholds: [f64; 2],
+    pub bleed_amount: f64,
+    pub bleed_height: f64,
+    pub shadow_amount: f64,
+    pub shadow_height: f64,
+    pub shadow_radius: f64,
+    pub shadow_contribution: f64,
+    pub blur_alphas: [f64; 4],
+    pub blur_distances: [f64; 4],
+    pub bleed_distances: [f64; 2],
+    pub face_opacity: f64,
+    pub shadow_distance_offset: f64,
+    pub refraction_opacity: f64,
+    pub holding_distances: [f64; 2],
+    pub holding_white: f64,
+    pub preserve_hue: bool,
+}
+pub fn resolve_background_binding_v1(
+    words: &BindingWordsV1,
+    edr: f64,
+    q: Inputs,
+    s: BackgroundScalarsV1,
+) -> Result<Binding> {
+    let layout = words.layout.background()?;
+    let mut bytes = words.pack()?;
+    let b = &mut bytes[layout.offset()..];
+    for (o, v) in [
+        (16, s.inner_amount),
+        (24, s.outer_amount),
+        (32, s.thresholds[0]),
+        (36, s.thresholds[1]),
+        (48, s.bleed_amount),
+        (56, s.shadow_amount),
+        (152, s.shadow_contribution),
+    ] {
+        put(b, o, v)?;
+    }
+    for (o, h) in [
+        (20, s.inner_height),
+        (28, s.outer_height),
+        (52, s.bleed_height),
+        (60, s.shadow_height),
+        (76, s.shadow_radius),
+    ] {
+        if !h.is_finite() || h < 0. {
+            return Err(Error("invalid native height"));
+        }
+        let v = (1. / h) as f32;
+        if !v.is_finite() && h != 0. {
+            return Err(Error("inverse height exhausted"));
+        }
+        b[o..o + 4].copy_from_slice(&v.to_le_bytes());
+    }
+    if !s
+        .blur_alphas
+        .into_iter()
+        .chain([s.face_opacity, s.refraction_opacity])
+        .all(|x| (0. ..=1.).contains(&x))
+    {
+        return Err(Error("invalid native opacity"));
+    }
+    let a = s.blur_alphas.map(|v| v as f32);
+    for i in 0..4 {
+        put_half(
+            b,
+            160 + i * 2,
+            f64::from(if i == 0 { a[0] } else { a[i - 1] - a[i] }),
+        )?;
+        put_half(b, 168 + i * 2, s.blur_distances[i])?;
+    }
+    for (o, v) in [
+        (176, s.bleed_distances[0]),
+        (178, s.bleed_distances[1]),
+        (182, s.face_opacity),
+        (188, s.shadow_distance_offset),
+        (192, s.refraction_opacity),
+        (196, s.holding_distances[0]),
+        (198, s.holding_distances[1]),
+        (204, s.holding_white),
+        (202, if s.preserve_hue { 1. } else { 0. }),
+        (206, 0.),
+        (
+            208,
+            if s.inner_amount as f32 != 0.
+                || s.outer_amount as f32 != 0.
+                || a.windows(2).any(|v| v[0] != v[1])
+            {
+                1.
+            } else {
+                0.
+            },
+        ),
+    ] {
+        put_half(b, o, v)?;
+    }
+    resolve(&bytes, layout, edr, q)
+}
+/// Exact instruction-level noncontracted IEEE half reference; not a native
+/// fast-math/denormal guarantee or a replacement for the continuous model.
+pub fn envelope_half_v1(d: u16, a: u16, inv: u16) -> Result<[u16; 5]> {
+    if [d, a, inv].into_iter().any(|w| w & 0x7c00 == 0x7c00) || half(inv) < 0. {
+        return Err(Error("invalid envelope words"));
+    }
+    let h = |x| half(half_bits(x));
+    let d = half(d);
+    let a = half(a);
+    let inv = half(inv);
+    let t = h(-d * inv).max(0.).min(1.);
+    let t = if t == 0. { 0. } else { t };
+    let rad = h(h(2. - t) * t);
+    let root = h(rad.sqrt()).clamp(0., 1.);
+    let shift = h(a - h(root * a));
+    Ok([t, rad, root, shift, h(shift + d)].map(half_bits))
+}
+
+/// Explicit resolved affine and actual source dimensions. Does not infer
+/// the Context transform, capture scale, or texture resource.
+pub fn binding_displacement_v1(affine: [f64; 4], dimensions: [u32; 2]) -> Result<[u8; 16]> {
+    if dimensions.contains(&0) || !affine.iter().all(|x| x.is_finite()) {
+        return Err(Error("explicit affine and source dimensions required"));
+    }
+    let [a, b, c, d] = affine;
+    let [w, h] = dimensions.map(f64::from);
+    let v = [a / (4. * w), c / (4. * w), -b / (4. * h), -d / (4. * h)];
+    let mut out = [0u8; 16];
+    for (i, x) in v.into_iter().enumerate() {
+        let y = if x == 0. { 0. } else { x as f32 };
+        if !y.is_finite() {
+            return Err(Error("displacement transport exhausted"));
+        }
+        out[i * 4..i * 4 + 4].copy_from_slice(&y.to_le_bytes());
+    }
+    Ok(out)
+}

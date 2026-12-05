@@ -1,0 +1,188 @@
+{
+  "schema": "liquid-plexiglass-selector-universal-lph-closure-v1",
+  "target": {
+    "build": "25F80",
+    "device": "Apple M2",
+    "gpu": "G14G",
+    "quartzcore_uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257"
+  },
+  "acquisition": {
+    "source_package_sha256": "18e190c69268e80857f76f0f84ecc269fbcbb24080a7c959ae4ec5c75233bfc7",
+    "source_package_retained": false,
+    "no_visual_evidence": true,
+    "target_process_scope": "self-owned QuartzCore-loading probe"
+  },
+  "exact_sources": {
+    "word0_backing": {
+      "path": "model/primary_evidence/selector/word0_backing_span_with_terminators.bin.xz",
+      "decompressed_bytes": 1132,
+      "sha256": "f02c978afda0eb5885bb2565d1da5e45e1813319951c64beef57f19cce9763c1",
+      "live_start": "0x18e12f0a2",
+      "string_count": 62,
+      "all_terminators_zero": true
+    },
+    "append_suffix": {
+      "path": "model/primary_evidence/selector/append_suffix_with_terminator.bin.xz",
+      "decompressed_bytes": 5,
+      "sha256": "d03193f98d824ad374633b8da6510f81e728a64c9c0edcc05ea904c73d922f55",
+      "live_start": "0x18e12a48d",
+      "utf8": "_lph",
+      "hex": "5f6c706800",
+      "declared_length": 4
+    },
+    "primary_string_structure": "model/primary_evidence/selector/selector_primary_string_path.json",
+    "texture_function_info": "model/primary_evidence/selector/texture_function_info_first1024.bin.xz",
+    "fragment_shader_type_info": "model/primary_evidence/selector/fragment_shader_type_info_first1024.bin.xz",
+    "word0_objects": "model/primary_evidence/selector/type_info_word0_target_interval.bin.xz",
+    "create_fragment_shader": "model/primary_evidence/selector/create_fragment.bin",
+    "load_shader_function": "model/primary_evidence/selector/load_shader_function.bin.xz",
+    "fallback_slice": "model/primary_evidence/selector/reachable_bit4_slice.json",
+    "pipeline_calls": "model/primary_evidence/selector/pipeline_create_fragment_calls.json",
+    "metallib_glass_universe": "model/foundation/canonical_evidence/records/kernel_index.jsonl",
+    "resolver_universe": "model/primary_evidence/resolver/current_universe.json.xz",
+    "resolver_disposition": "model/primary_evidence/resolver/local_switch_irrelevance.json"
+  },
+  "decoded_primary_domain": {
+    "type_info_record_count": 64,
+    "zero_word0_type_indices": [
+      0
+    ],
+    "nonzero_type_info_record_count": 63,
+    "distinct_nonzero_base_string_count": 62,
+    "alias_type_index_groups": [
+      [
+        42,
+        43
+      ]
+    ],
+    "append_suffix": "_lph",
+    "all_nonzero_constructed_names_end_lph": true,
+    "constructed_name_count": 63,
+    "distinct_constructed_name_count": 62,
+    "constructed_name_lpf_count": 0,
+    "glass_type_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "glass_constructed_names": [
+      "glass_background_lph",
+      "glass_background_sdf_lph",
+      "glass_background_no_bleed_lph",
+      "glass_background_sdf_no_bleed_lph",
+      "glass_foreground_lph",
+      "glass_foreground_sdf_lph"
+    ],
+    "retained_metallib_glass_lph_names": [
+      "glass_background_lph",
+      "glass_background_no_bleed_lph",
+      "glass_background_sdf_lph",
+      "glass_background_sdf_no_bleed_lph",
+      "glass_foreground_lph",
+      "glass_foreground_sdf_lph"
+    ],
+    "retained_metallib_glass_lpf_names": [
+      "glass_background_lpf",
+      "glass_background_no_bleed_lpf",
+      "glass_background_sdf_lpf",
+      "glass_background_sdf_no_bleed_lpf",
+      "glass_foreground_lpf",
+      "glass_foreground_sdf_lpf"
+    ],
+    "primary_glass_names_equal_complete_retained_lph_glass_universe": true,
+    "primary_glass_names_disjoint_from_retained_lpf_glass_universe": true
+  },
+  "exact_loader_control_flow": {
+    "create_fragment_shader_live_address": "0x18dfa9834",
+    "load_shader_function_live_address": "0x18df9eb48",
+    "direct_bl_to_loader_count": 1,
+    "direct_bl_to_loader_offsets": [
+      "0xcb8"
+    ],
+    "primary": {
+      "word0_load_offset": "0x74",
+      "append_suffix_materialization_offsets": [
+        "0x78",
+        "0x7c"
+      ],
+      "append_dispatch_offset": "0x80",
+      "null_result_fallback_offset": "0x88",
+      "nonnull_name_save_offset": "0x8c",
+      "jump_to_common_loader_setup_offset": "0x94"
+    },
+    "fallback": {
+      "selector_byte_load_offset": "0x98",
+      "bit4_extract_offset": "0x9c",
+      "selected_name_load_offset": "0xa8",
+      "null_name_error_branch_offset": "0xac",
+      "selected_name_preserve_offset": "0x434",
+      "selected_name_restore_to_x26_offset": "0xbf4",
+      "exit_function_constant_loop_offset": "0xc04",
+      "common_loader_setup_entry_offset": "0xc6c"
+    },
+    "common_loader": {
+      "name_argument_move_offset": "0xca8",
+      "name_argument_register": "x2",
+      "name_source_register": "x26",
+      "call_offset": "0xcb8"
+    },
+    "create_bool_argument": {
+      "saved_offset": "0x24",
+      "loader_bool_load_offset": "0xcb4",
+      "name_selection_independent_of_bool": true,
+      "pipeline_direct_bool_values": [
+        0,
+        1
+      ]
+    },
+    "loader_body": {
+      "incoming_name_saved_to_register_at_offset": "0x34",
+      "incoming_name_saved_register": "x21",
+      "descriptor_setup_name_move_offset": "0x220",
+      "descriptor_setup_name_source": "x21",
+      "library_function_creation_setup_offsets": [
+        "0x28c",
+        "0x290",
+        "0x294",
+        "0x298"
+      ]
+    }
+  },
+  "fallback_domain": {
+    "selector_bit": 4,
+    "reachable_indices": [
+      0,
+      1
+    ],
+    "reachable_names": [
+      "fixed_frag_lph_cph",
+      "fixed_frag_lph_cpf"
+    ],
+    "all_reachable_names_lph": true,
+    "null_name_path_loads_no_shader": true
+  },
+  "final_precision_predicate": {
+    "scope": "CA::OGL::MetalContext::create_fragment_shader on 25F80 / Apple M2 / G14G",
+    "predicate": "Every successful shader-name path reaching the sole retained load_shader_function call is LPH-named: nonzero primary type-info records append the exact suffix _lph; primary index 0 falls through to the fallback; fallback bit 4 selects only fixed_frag_lph_cph or fixed_frag_lph_cpf. Therefore the LPF precision family is unreachable through this complete selector/loader path on the target.",
+    "reachable_precision_families": [
+      "LPH"
+    ],
+    "unreachable_precision_families": [
+      "LPF"
+    ],
+    "universal_over_retained_target_selector_domain": true
+  },
+  "closure_criteria": {
+    "resolver_universe_complete_and_disposed": true,
+    "no_resolver_site_left_finite_only": true,
+    "selector_sources_exhaustively_resolved": true,
+    "complete_loader_selection_path_resolved": true,
+    "lpf_lph_predicate_complete": true,
+    "deterministic_verifier": "model/test_selector_universal_precision_closure.py",
+    "criteria_met": true
+  },
+  "scope_boundary": "This closes LG-P-UNIVERSAL only for the locked 25F80 / Apple M2 / G14G selector/resolver obligation. It does not close LG-P-SCALARS or any numerical S/R/C/Q obligation."
+}

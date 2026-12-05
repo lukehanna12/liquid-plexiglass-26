@@ -8,6 +8,7 @@ import {resolveNativeFilter} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter};
+export {nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1} from "./native-filter.mjs";
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
 import {AirMipSource} from "./air-mip-source.mjs";
 import {evaluateAirBackground,validateAirBleed} from "./air-optics.mjs";
@@ -1046,3 +1047,5 @@ export {createNativeCompositorEvaluator} from "./native-compositor-gpu.mjs";
 export {nativePublicBlitBGRA8Downsample,nativePublicBlitBGRA8SRGBDownsample,nativePublicBlitXRDownsample,NativeEncodedMipTexture} from "./bgra8-sampler.mjs";
 
 export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurChain,nativeBindMaterialBlurWord} from "./public-scalars.mjs";
+
+export {createNativeBindingEvaluatorV1} from "./native-compositor-gpu.mjs";

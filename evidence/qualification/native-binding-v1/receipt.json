@@ -1,0 +1,1627 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "layouts": {
+    "base224": {
+      "size": 224,
+      "analytic": false,
+      "foreground": false,
+      "fields": [
+        {
+          "name": "displacement_mat",
+          "offset": 0,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "inner_refraction_amount",
+          "offset": 16,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inner_refraction_inv_height",
+          "offset": 20,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_amount",
+          "offset": 24,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_inv_height",
+          "offset": 28,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold0",
+          "offset": 32,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold1",
+          "offset": 36,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_radius",
+          "offset": 40,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_blur_radius",
+          "offset": 44,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_amount",
+          "offset": 48,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_inv_height",
+          "offset": 52,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_amount",
+          "offset": 56,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_height",
+          "offset": 60,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_offset",
+          "offset": 64,
+          "width": 4,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_blur_radius",
+          "offset": 72,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_radius",
+          "offset": 76,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "face_cm0",
+          "offset": 80,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm1",
+          "offset": 88,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm2",
+          "offset": 96,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm0",
+          "offset": 104,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm1",
+          "offset": 112,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm2",
+          "offset": 120,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm0",
+          "offset": 128,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm1",
+          "offset": 136,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm2",
+          "offset": 144,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_contribution",
+          "offset": 152,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_face_opacity",
+          "offset": 156,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha0",
+          "offset": 160,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha1",
+          "offset": 162,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha2",
+          "offset": 164,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha3",
+          "offset": 166,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist0",
+          "offset": 168,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist1",
+          "offset": 170,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist2",
+          "offset": 172,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist3",
+          "offset": 174,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist0",
+          "offset": 176,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist1",
+          "offset": 178,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_opacity",
+          "offset": 180,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "face_opacity",
+          "offset": 182,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "bleed_darken",
+          "offset": 184,
+          "width": 2,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_dist_offset",
+          "offset": 188,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_opacity",
+          "offset": 190,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_opacity",
+          "offset": 192,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "holding_tone_opacity",
+          "offset": 194,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist0",
+          "offset": 196,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist1",
+          "offset": 198,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "clamp_limit",
+          "offset": 200,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "preserve_hue",
+          "offset": 202,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_white_value",
+          "offset": 204,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "x86_workaround",
+          "offset": 206,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "complex_refraction",
+          "offset": 208,
+          "width": 2,
+          "lanes": 1
+        }
+      ],
+      "paddingOffset": 210,
+      "paddingLength": 14
+    },
+    "sdf264": {
+      "size": 264,
+      "analytic": true,
+      "foreground": false,
+      "fields": [
+        {
+          "name": "sdf_arg",
+          "offset": 0,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_tr",
+          "offset": 16,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_arg2",
+          "offset": 32,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "displacement_mat",
+          "offset": 48,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "inner_refraction_amount",
+          "offset": 64,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inner_refraction_inv_height",
+          "offset": 68,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_amount",
+          "offset": 72,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_inv_height",
+          "offset": 76,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold0",
+          "offset": 80,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold1",
+          "offset": 84,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_radius",
+          "offset": 88,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_blur_radius",
+          "offset": 92,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_amount",
+          "offset": 96,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_inv_height",
+          "offset": 100,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_amount",
+          "offset": 104,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_height",
+          "offset": 108,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_offset",
+          "offset": 112,
+          "width": 4,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_blur_radius",
+          "offset": 120,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_radius",
+          "offset": 124,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "face_cm0",
+          "offset": 128,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm1",
+          "offset": 136,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm2",
+          "offset": 144,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm0",
+          "offset": 152,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm1",
+          "offset": 160,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm2",
+          "offset": 168,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm0",
+          "offset": 176,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm1",
+          "offset": 184,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm2",
+          "offset": 192,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_contribution",
+          "offset": 200,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_face_opacity",
+          "offset": 204,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha0",
+          "offset": 208,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha1",
+          "offset": 210,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha2",
+          "offset": 212,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha3",
+          "offset": 214,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist0",
+          "offset": 216,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist1",
+          "offset": 218,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist2",
+          "offset": 220,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist3",
+          "offset": 222,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist0",
+          "offset": 224,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist1",
+          "offset": 226,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_opacity",
+          "offset": 228,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "face_opacity",
+          "offset": 230,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "bleed_darken",
+          "offset": 232,
+          "width": 2,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_dist_offset",
+          "offset": 236,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_opacity",
+          "offset": 238,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_opacity",
+          "offset": 240,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "holding_tone_opacity",
+          "offset": 242,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist0",
+          "offset": 244,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist1",
+          "offset": 246,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "clamp_limit",
+          "offset": 248,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "preserve_hue",
+          "offset": 250,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_white_value",
+          "offset": 252,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "x86_workaround",
+          "offset": 254,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "complex_refraction",
+          "offset": 256,
+          "width": 2,
+          "lanes": 1
+        }
+      ],
+      "paddingOffset": 258,
+      "paddingLength": 6
+    },
+    "sdf272": {
+      "size": 272,
+      "analytic": true,
+      "foreground": false,
+      "fields": [
+        {
+          "name": "sdf_arg",
+          "offset": 0,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_tr",
+          "offset": 16,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_arg2",
+          "offset": 32,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "displacement_mat",
+          "offset": 48,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "inner_refraction_amount",
+          "offset": 64,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inner_refraction_inv_height",
+          "offset": 68,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_amount",
+          "offset": 72,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "outer_refraction_inv_height",
+          "offset": 76,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold0",
+          "offset": 80,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_threshold1",
+          "offset": 84,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_radius",
+          "offset": 88,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_blur_radius",
+          "offset": 92,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_amount",
+          "offset": 96,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_inv_height",
+          "offset": 100,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_amount",
+          "offset": 104,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_height",
+          "offset": 108,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_offset",
+          "offset": 112,
+          "width": 4,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_blur_radius",
+          "offset": 120,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_inv_radius",
+          "offset": 124,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "face_cm0",
+          "offset": 128,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm1",
+          "offset": 136,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "face_cm2",
+          "offset": 144,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm0",
+          "offset": 152,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm1",
+          "offset": 160,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "bleed_cm2",
+          "offset": 168,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm0",
+          "offset": 176,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm1",
+          "offset": 184,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_cm2",
+          "offset": 192,
+          "width": 2,
+          "lanes": 4
+        },
+        {
+          "name": "shadow_contribution",
+          "offset": 200,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_face_opacity",
+          "offset": 204,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha0",
+          "offset": 208,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha1",
+          "offset": 210,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha2",
+          "offset": 212,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_alpha3",
+          "offset": 214,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist0",
+          "offset": 216,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist1",
+          "offset": 218,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist2",
+          "offset": 220,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "blur_dist3",
+          "offset": 222,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist0",
+          "offset": 224,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_dist1",
+          "offset": 226,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "edge_bleed_opacity",
+          "offset": 228,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "face_opacity",
+          "offset": 230,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "bleed_darken",
+          "offset": 232,
+          "width": 2,
+          "lanes": 2
+        },
+        {
+          "name": "shadow_dist_offset",
+          "offset": 236,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "shadow_opacity",
+          "offset": 238,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_opacity",
+          "offset": 240,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "holding_tone_opacity",
+          "offset": 242,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist0",
+          "offset": 244,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_shadow_dist1",
+          "offset": 246,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "clamp_limit",
+          "offset": 248,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "preserve_hue",
+          "offset": 250,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "sdr_white_value",
+          "offset": 252,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "x86_workaround",
+          "offset": 254,
+          "width": 2,
+          "lanes": 1
+        },
+        {
+          "name": "complex_refraction",
+          "offset": 256,
+          "width": 2,
+          "lanes": 1
+        }
+      ],
+      "paddingOffset": 258,
+      "paddingLength": 14
+    },
+    "base80": {
+      "size": 80,
+      "analytic": false,
+      "foreground": true,
+      "fields": [
+        {
+          "name": "displacement_mat",
+          "offset": 0,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "refraction_amount",
+          "offset": 16,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inv_refraction_height",
+          "offset": 20,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_offset",
+          "offset": 24,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_amount",
+          "offset": 28,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inv_aberration_height",
+          "offset": 32,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_offset",
+          "offset": 36,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_angle_x",
+          "offset": 40,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_angle_y",
+          "offset": 44,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_start",
+          "offset": 48,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_end",
+          "offset": 52,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_opacity_start",
+          "offset": 56,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_opacity_end",
+          "offset": 60,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_angle_x",
+          "offset": 64,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_angle_y",
+          "offset": 68,
+          "width": 4,
+          "lanes": 1
+        }
+      ],
+      "paddingOffset": 72,
+      "paddingLength": 8
+    },
+    "sdf128": {
+      "size": 128,
+      "analytic": true,
+      "foreground": true,
+      "fields": [
+        {
+          "name": "sdf_arg",
+          "offset": 0,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_tr",
+          "offset": 16,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "sdf_arg2",
+          "offset": 32,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "displacement_mat",
+          "offset": 48,
+          "width": 4,
+          "lanes": 4
+        },
+        {
+          "name": "refraction_amount",
+          "offset": 64,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inv_refraction_height",
+          "offset": 68,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_offset",
+          "offset": 72,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_amount",
+          "offset": 76,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "inv_aberration_height",
+          "offset": 80,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_offset",
+          "offset": 84,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_angle_x",
+          "offset": 88,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "aberration_angle_y",
+          "offset": 92,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_start",
+          "offset": 96,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_end",
+          "offset": 100,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_opacity_start",
+          "offset": 104,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "edge_opacity_end",
+          "offset": 108,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_angle_x",
+          "offset": 112,
+          "width": 4,
+          "lanes": 1
+        },
+        {
+          "name": "refraction_angle_y",
+          "offset": 116,
+          "width": 4,
+          "lanes": 1
+        }
+      ],
+      "paddingOffset": 120,
+      "paddingLength": 8
+    }
+  },
+  "programs": [
+    {
+      "programId": 68,
+      "shader": "glass_background_lph",
+      "typeInfoIndex": 25,
+      "recordFlags": 6,
+      "textureInfoHex": "192c2cac94004000"
+    },
+    {
+      "programId": 69,
+      "shader": "glass_background_sdf_lph",
+      "typeInfoIndex": 26,
+      "recordFlags": 7,
+      "textureInfoHex": "1a1c2c2cac944000"
+    },
+    {
+      "programId": 70,
+      "shader": "glass_background_no_bleed_lph",
+      "typeInfoIndex": 27,
+      "recordFlags": 6,
+      "textureInfoHex": "1b2c2cac94004000"
+    },
+    {
+      "programId": 71,
+      "shader": "glass_background_sdf_no_bleed_lph",
+      "typeInfoIndex": 28,
+      "recordFlags": 7,
+      "textureInfoHex": "1c1c2c2cac944000"
+    },
+    {
+      "programId": 72,
+      "shader": "glass_foreground_lph",
+      "typeInfoIndex": 29,
+      "recordFlags": 6,
+      "textureInfoHex": "1d2c000000004000"
+    },
+    {
+      "programId": 73,
+      "shader": "glass_foreground_sdf_lph",
+      "typeInfoIndex": 30,
+      "recordFlags": 7,
+      "textureInfoHex": "1e1c2c0000004000"
+    }
+  ],
+  "airConsumption": {
+    "glass_background_lph": {
+      "sha256": "582d463a16fc9973091d447c52955e985115cf3c6b1cd713ca0ed5b1a30fe333",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "unreferencedFields": [],
+      "textureSampleCallSites": 7
+    },
+    "glass_background_no_bleed_lph": {
+      "sha256": "6cafca124752f30925dacb38b0511b3e4b0334ee8bd693853ced5730eca5b64f",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "unreferencedFields": [
+        8,
+        9,
+        10,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        39
+      ],
+      "textureSampleCallSites": 6
+    },
+    "glass_background_sdf_lph": {
+      "sha256": "6df3693ee0773726ff622b602acaeb2be5d04a7e0ce19403a14f3fd54eda3af2",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "unreferencedFields": [],
+      "textureSampleCallSites": 5
+    },
+    "glass_background_sdf_no_bleed_lph": {
+      "sha256": "1c038958ce291c58caef6e7d43d7518d92bccf840cd61639e8ebff1e989aba4d",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "unreferencedFields": [
+        8,
+        9,
+        10,
+        19,
+        20,
+        21,
+        35,
+        36,
+        37,
+        39
+      ],
+      "textureSampleCallSites": 4
+    },
+    "glass_foreground_lph": {
+      "sha256": "3d185e1a32f808e74d3d9cc78a566cf9947015d49899e83dea91fb4d8f7d6226",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "unreferencedFields": [],
+      "textureSampleCallSites": 3
+    },
+    "glass_foreground_sdf_lph": {
+      "sha256": "90494cf1d9feccb9035c7c298a92167e494a85069bdacf7d9a6be31e2f417135",
+      "fieldIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "unreferencedFields": [],
+      "textureSampleCallSites": 2
+    }
+  },
+  "counts": {
+    "retained-prefix": 144,
+    "bytes": 65424,
+    "retained-scalar-copy-bind": 36,
+    "retained-filter": 4,
+    "retained-oracle-direct": 5,
+    "retained-oracle-foreground": 9,
+    "generated-transport": 60,
+    "owned-draw": 12
+  },
+  "paddingPatterns": {
+    "sdf264": {
+      "000000000000": 180,
+      "c90cb55c2534": 1,
+      "046d01e8f20a": 1,
+      "e2d473cfc140": 1,
+      "cb4e30a63c40": 1,
+      "10b1535e6926": 1,
+      "179c85034a55": 1,
+      "f081ef1f18c6": 1,
+      "0e795dfd600c": 1,
+      "760ce6fd831e": 1,
+      "b07281e73106": 1,
+      "c0b00cb5ed95": 1,
+      "a6bf1f2e4ba2": 1
+    },
+    "sdf272": {
+      "0000000000000000000000000000": 9,
+      "1ca9a450e28cb534b5ab17ad0494": 1,
+      "f985b62e5923b8df67d1c44a8f2a": 1,
+      "16347d295d6207009076277c702c": 1,
+      "2ac1a97944443c44818cdebeb9cd": 1,
+      "7a8a895f2b110dcdfec942dce2d4": 1,
+      "152ccf71a56cdedf9fb9a592cfeb": 1,
+      "7afeff066b3309e4ea18596a0101": 1,
+      "33881811a1750522e0cba5d65748": 1,
+      "d0d26e01fcf2f89c92475b234342": 1,
+      "49d98dfd8a1d67e5538f96f1a052": 1,
+      "8e409c85670d87c06044ae72f6ca": 1,
+      "40cfc1a13a8e49983a51b4d8d735": 1
+    },
+    "sdf128": {
+      "10829e3ea050afbc": 3,
+      "6af16cbfccdaae3e": 3,
+      "708f24be5055343f": 3,
+      "bd973fc70d37f9be": 1,
+      "c36114924cb38d6e": 1,
+      "8a051b6bf7b98d5b": 1,
+      "66980a7d396205c1": 1,
+      "48dadf8d413ebc9e": 1,
+      "09e4d1492bf375f6": 1,
+      "4dd0e31de8d0456e": 1,
+      "a0483c4b73466a8f": 1,
+      "3ce2b6e62e0aabcf": 1,
+      "a3b9d4be3cd50427": 1,
+      "3869b618dd79bb58": 1,
+      "7d98679adc2d28ce": 1
+    },
+    "base224": {
+      "0969cdc5c21a382d6faf4696da00": 1,
+      "4909a0bb4a22c1f24e28e9b626a9": 1,
+      "40cdf879095887338cad61e95b63": 1,
+      "0f3fc1593bdfee735a3e9a7c6218": 1,
+      "0b332f73a015fd9c62e528c7bef1": 1,
+      "90d9d750aa6574c2bbc644fa1c66": 1,
+      "eed9f619764a47b7dcb03d80cb1f": 1,
+      "38aea22bd7a6c8d2e4df760641d1": 1,
+      "74cc7e3d0c2dbe79fd4128247c1a": 1,
+      "117410aae32e48c7ef4f1af9f99c": 1,
+      "fb31321c08b746a55e33532a7ffb": 1,
+      "982681bb888c91186557baa56ac1": 1,
+      "0000000000000000000000000000": 6,
+      "000000000000003c003c003c003c": 6
+    },
+    "base80": {
+      "19a0f3139a78b7a9": 1,
+      "78947ebbc2e541c6": 1,
+      "a9fe300f6ee0b119": 1,
+      "128d268491571aa5": 1,
+      "90ea395132d562b3": 1,
+      "c51f78cb36a88c87": 1,
+      "8132d2ac991fa8c5": 1,
+      "e54d7736ad231960": 1,
+      "e034dc2e83f43c0e": 1,
+      "d562f309a20a8537": 1,
+      "932e6eba7ba5f646": 1,
+      "c9959a12bc5e6c65": 1
+    }
+  },
+  "retainedDriverJoins": 24,
+  "newPipelineDraws": {
+    "sampledGlassDraws": 6
+  },
+  "ownedDrawJoins": {
+    "draws": 12,
+    "derivedWords": 934,
+    "derivedBytes": 2320,
+    "edrWords": 12
+  },
+  "envelopeReferenceCases": 24000,
+  "scope": "Complete explicit declared field transport and target LPH semantic-family table. New owned sampled route draw observations do not establish producer bytes or actual resource identity. Half envelope is noncontracted IEEE reference, not native G14G lowering."
+}

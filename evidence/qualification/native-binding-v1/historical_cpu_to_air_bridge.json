@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "source_identity": {
+    "canonical_dyld_zip": {
+      "path": "/mnt/data/dyld Runtime Resources.zip",
+      "sha256": "569b903719f3754d31f3153e004070a8a05b3bfb137f1d6301de4b69636339fa"
+    },
+    "quartzcore_disassembly": {
+      "bytes": 45510646,
+      "sha256": "bf88a03001f72a9f53c0dd634256e24a5ad401a23aa4b08c09b0a7ee8730640d"
+    },
+    "quartzcore_exports": {
+      "bytes": 96827,
+      "sha256": "a250dfef0ba900b2d56c8c74f922e4e34ab884d5ba44d24182b6e016772449b6"
+    },
+    "metallib": {
+      "bytes": 160153488,
+      "sha256": "88f8a82780d57dcabc005b62668451e3ded245d959c1afda0405ddbe602db94a"
+    }
+  },
+  "strict_scope": {
+    "architecture": "arm64",
+    "program_id_precision_warning": "0x44–0x49 select semantic families; LPF/LPH selection remains unresolved",
+    "state_packing_warning": "Context working-state addresses are not assumed to be final AIR byte offsets"
+  },
+  "program_selection": [
+    {
+      "program_id": "0x44",
+      "semantic_variant": "background + sampled SDF texture + bleed",
+      "air_family": "glass_background_lpf / glass_background_lph",
+      "predicate": "analytic = false ∧ key[0x157] > 0",
+      "assembly_range": "0x18A778E68–0x18A778E74"
+    },
+    {
+      "program_id": "0x45",
+      "semantic_variant": "background + analytic SDF + bleed",
+      "air_family": "glass_background_sdf_lpf / glass_background_sdf_lph",
+      "predicate": "analytic = true ∧ key[0x157] > 0",
+      "assembly_range": "0x18A778CB8–0x18A778CC8"
+    },
+    {
+      "program_id": "0x46",
+      "semantic_variant": "background + sampled SDF texture + no bleed",
+      "air_family": "glass_background_no_bleed_lpf / glass_background_no_bleed_lph",
+      "predicate": "analytic = false ∧ key[0x157] ≤ 0",
+      "assembly_range": "0x18A778E68–0x18A778E74"
+    },
+    {
+      "program_id": "0x47",
+      "semantic_variant": "background + analytic SDF + no bleed",
+      "air_family": "glass_background_sdf_no_bleed_lpf / glass_background_sdf_no_bleed_lph",
+      "predicate": "analytic = true ∧ key[0x157] ≤ 0",
+      "assembly_range": "0x18A778CB8–0x18A778CC8"
+    },
+    {
+      "program_id": "0x48",
+      "semantic_variant": "foreground + sampled SDF texture",
+      "air_family": "glass_foreground_lpf / glass_foreground_lph",
+      "predicate": "analytic = false",
+      "assembly_range": "0x18A779FF8–0x18A77A000"
+    },
+    {
+      "program_id": "0x49",
+      "semantic_variant": "foreground + analytic SDF",
+      "air_family": "glass_foreground_sdf_lpf / glass_foreground_sdf_lph",
+      "predicate": "analytic = true",
+      "assembly_range": "0x18A779F90–0x18A779FA4"
+    }
+  ],
+  "resource_binding": {
+    "source_surface_unit": 0,
+    "sampled_sdf_surface_unit": 1,
+    "analytic_sdf_binds_sdf_texture": false,
+    "bind_surface_operations": [
+      "read integer2 dimensions at surface+0x28",
+      "store float dimensions and reciprocals in per-unit Context state",
+      "copy (surface+0x91)&0x3F format/class byte",
+      "branch on bit4 at surface+0x93",
+      "copy bit1 at surface+0x94 into state",
+      "if scale at surface+0x58 is neither 0 nor 1, store reciprocal scale and set unit mask",
+      "invoke virtual backend bind operation"
+    ]
+  },
+  "context_working_state": {
+    "sampled_background_base": "Context+0xB0",
+    "analytic_background_base": "Context+0x100",
+    "sampled_foreground_range": "Context+0xB0…0xFF (80 bytes)",
+    "analytic_foreground_range": "Context+0x100…0x14F (80 bytes)",
+    "analytic_sdf_state": "emitted separately by emit_sdf_bounds_internal"
+  },
+  "foreground_uniform_map": [
+    {
+      "air_offset": 0,
+      "air_size": 16,
+      "air_type": "float4",
+      "air_field": "displacement_mat",
+      "key_id": null,
+      "exported_key": null,
+      "cpu_definition": "derived from source-surface dimensions and active Context transform",
+      "default": null,
+      "status": "exact dataflow; symbolic matrix body retained"
+    },
+    {
+      "air_offset": 16,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_amount",
+      "key_id": "0x193",
+      "exported_key": "_kCAFilterInputRefractionAmount",
+      "cpu_definition": "float(key[0x193])",
+      "default": "global double at 0x18A970950",
+      "status": "exact"
+    },
+    {
+      "air_offset": 20,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "inv_refraction_height",
+      "key_id": "0x197",
+      "exported_key": "_kCAFilterInputRefractionHeight",
+      "cpu_definition": "float(1 / key[0x197])",
+      "default": 100.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 24,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_offset",
+      "key_id": "0x198",
+      "exported_key": "_kCAFilterInputRefractionOffset",
+      "cpu_definition": "float(key[0x198])",
+      "default": -10.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 28,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "aberration_amount",
+      "key_id": "0x13C",
+      "exported_key": "_kCAFilterInputAberrationAmount",
+      "cpu_definition": "float(key[0x13C])",
+      "default": -15.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 32,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "inv_aberration_height",
+      "key_id": "0x13E",
+      "exported_key": "_kCAFilterInputAberrationHeight",
+      "cpu_definition": "float(1 / key[0x13E])",
+      "default": 20.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 36,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "aberration_offset",
+      "key_id": "0x13F",
+      "exported_key": "_kCAFilterInputAberrationOffset",
+      "cpu_definition": "float(key[0x13F])",
+      "default": 0.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 40,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "aberration_angle_x",
+      "key_id": "0x13D",
+      "exported_key": "_kCAFilterInputAberrationAngle",
+      "cpu_definition": "sincosf(float(key[0x13D])).component0",
+      "default": 0.0,
+      "status": "exact operation; sine/cosine component naming not assumed"
+    },
+    {
+      "air_offset": 44,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "aberration_angle_y",
+      "key_id": "0x13D",
+      "exported_key": "_kCAFilterInputAberrationAngle",
+      "cpu_definition": "sincosf(float(key[0x13D])).component1",
+      "default": 0.0,
+      "status": "exact operation; sine/cosine component naming not assumed"
+    },
+    {
+      "air_offset": 48,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_start",
+      "key_id": "0x172",
+      "exported_key": "_kCAFilterInputEdgeStart",
+      "cpu_definition": "float(key[0x172])",
+      "default": -4.5,
+      "status": "exact"
+    },
+    {
+      "air_offset": 52,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_end",
+      "key_id": "0x16F",
+      "exported_key": "_kCAFilterInputEdgeEnd",
+      "cpu_definition": "float(key[0x16F])",
+      "default": -3.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 56,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_opacity_start",
+      "key_id": "0x171",
+      "exported_key": "_kCAFilterInputEdgeOpacityStart",
+      "cpu_definition": "float(key[0x171])",
+      "default": 0.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 60,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_opacity_end",
+      "key_id": "0x170",
+      "exported_key": "_kCAFilterInputEdgeOpacityEnd",
+      "cpu_definition": "float(key[0x170])",
+      "default": 1.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 64,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_angle_x",
+      "key_id": "0x194",
+      "exported_key": null,
+      "cpu_definition": "sincosf(float(key[0x194])).component0",
+      "default": 0.0,
+      "status": "exact key/dataflow; exported semantic name unresolved"
+    },
+    {
+      "air_offset": 68,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_angle_y",
+      "key_id": "0x194",
+      "exported_key": null,
+      "cpu_definition": "sincosf(float(key[0x194])).component1",
+      "default": 0.0,
+      "status": "exact key/dataflow; exported semantic name unresolved"
+    }
+  ],
+  "background_uniform_map": [
+    {
+      "air_offset": 0,
+      "air_size": 16,
+      "air_type": "float4",
+      "air_field": "displacement_mat",
+      "key_id": null,
+      "exported_key": null,
+      "cpu_definition": "derived from source dimensions and Context transform",
+      "default": null,
+      "status": "exact dataflow; symbolic matrix body retained"
+    },
+    {
+      "air_offset": 16,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "inner_refraction_amount",
+      "key_id": "0x182",
+      "exported_key": "_kCAFilterInputInnerRefractionAmount",
+      "cpu_definition": "float(key[0x182])",
+      "default": 0.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 20,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "inner_refraction_inv_height",
+      "key_id": "0x183",
+      "exported_key": "_kCAFilterInputInnerRefractionHeight",
+      "cpu_definition": "float(1 / key[0x183])",
+      "default": 60.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 24,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "outer_refraction_amount",
+      "key_id": "0x18B",
+      "exported_key": "_kCAFilterInputOuterRefractionAmount",
+      "cpu_definition": "float(key[0x18B])",
+      "default": 100.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 28,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "outer_refraction_inv_height",
+      "key_id": "0x18C",
+      "exported_key": "_kCAFilterInputOuterRefractionHeight",
+      "cpu_definition": "float(1 / key[0x18C])",
+      "default": 50.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 32,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_threshold0",
+      "key_id": "0x195",
+      "exported_key": "_kCAFilterInputRefractionDistance0",
+      "cpu_definition": "float(key[0x195])",
+      "default": -11.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 36,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_threshold1",
+      "key_id": "0x196",
+      "exported_key": "_kCAFilterInputRefractionDistance1",
+      "cpu_definition": "float(key[0x196])",
+      "default": -3.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 40,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_radius",
+      "key_id": "0x164",
+      "exported_key": "_kCAFilterInputBlurRadius",
+      "cpu_definition": "float(key[0x164])",
+      "default": 30.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 44,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_blur_radius",
+      "key_id": "0x157 + 0x14E",
+      "exported_key": "BleedOpacity + BleedBlurRadius",
+      "cpu_definition": "0 if key[0x157] ≤ 0; otherwise 0.5 × key[0x14E], then render-scale conversion",
+      "default": "1.0 / 100.0",
+      "status": "helper exact; final scale producer unresolved"
+    },
+    {
+      "air_offset": 48,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_amount",
+      "key_id": "0x14D",
+      "exported_key": "_kCAFilterInputBleedAmount",
+      "cpu_definition": "float(key[0x14D])",
+      "default": 400.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 52,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_inv_height",
+      "key_id": "0x156",
+      "exported_key": "_kCAFilterInputBleedHeight",
+      "cpu_definition": "float(1 / key[0x156])",
+      "default": null,
+      "status": "exact transform; default indirect"
+    },
+    {
+      "air_offset": 56,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_amount",
+      "key_id": "0x1A1",
+      "exported_key": "_kCAFilterInputShadowAmount",
+      "cpu_definition": "float(key[0x1A1])",
+      "default": 200.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 60,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_inv_height",
+      "key_id": "0x1AA",
+      "exported_key": "_kCAFilterInputShadowHeight",
+      "cpu_definition": "float(1 / key[0x1AA])",
+      "default": null,
+      "status": "exact transform; default indirect"
+    },
+    {
+      "air_offset": 64,
+      "air_size": 8,
+      "air_type": "float2",
+      "air_field": "shadow_offset",
+      "key_id": "0x1AB",
+      "exported_key": "_kCAFilterInputShadowOffset",
+      "cpu_definition": "geometryTransform(vec2(key[0x1AB]))",
+      "default": "(0,0)",
+      "status": "exact key/transform path"
+    },
+    {
+      "air_offset": 72,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_blur_radius",
+      "key_id": "0x1AC + 0x1A2",
+      "exported_key": "ShadowOpacity + ShadowBlurRadius",
+      "cpu_definition": "0 if key[0x1AC] ≤ 0; otherwise 0.5 × key[0x1A2], then render/surface scale",
+      "default": "1.0 / 25.0",
+      "status": "helper exact; final scale producer unresolved"
+    },
+    {
+      "air_offset": 76,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_inv_radius",
+      "key_id": "0x1AD",
+      "exported_key": "_kCAFilterInputShadowRadius",
+      "cpu_definition": "float(1 / key[0x1AD])",
+      "default": 25.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 80,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "face_cm0",
+      "key_id": "0x176–0x179",
+      "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 88,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "face_cm1",
+      "key_id": "0x176–0x179",
+      "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 96,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "face_cm2",
+      "key_id": "0x176–0x179",
+      "exported_key": "FaceColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 104,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "bleed_cm0",
+      "key_id": "0x14F–0x152",
+      "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 112,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "bleed_cm1",
+      "key_id": "0x14F–0x152",
+      "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 120,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "bleed_cm2",
+      "key_id": "0x14F–0x152",
+      "exported_key": "BleedColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 128,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "shadow_cm0",
+      "key_id": "0x1A5–0x1A8",
+      "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row0 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 136,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "shadow_cm1",
+      "key_id": "0x1A5–0x1A8",
+      "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row1 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 144,
+      "air_size": 8,
+      "air_type": "half4",
+      "air_field": "shadow_cm2",
+      "key_id": "0x1A5–0x1A8",
+      "exported_key": "ShadowColorMatrix Black/Fill/Saturation/White",
+      "cpu_definition": "half4 row2 of set_ycc_composite(white,black,saturation,fill)",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 152,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_contribution",
+      "key_id": "0x1AE",
+      "exported_key": "_kCAFilterInputShadowVibrancyContribution",
+      "cpu_definition": "float(key[0x1AE])",
+      "default": 1.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 156,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_face_opacity",
+      "key_id": "0x19F",
+      "exported_key": "_kCAFilterInputSDRShadowOpacity",
+      "cpu_definition": "CPU-derived from key[0x19F] and face/shadow state",
+      "default": null,
+      "status": "high-confidence name; exact expression retained"
+    },
+    {
+      "air_offset": 160,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_alpha0",
+      "key_id": "0x15F–0x162",
+      "exported_key": "BlurOpacity0–3",
+      "cpu_definition": "CPU-normalized/differenced opacity coefficient 0",
+      "default": null,
+      "status": "source family/destination exact; scalar simplification open"
+    },
+    {
+      "air_offset": 164,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_alpha1",
+      "key_id": "0x15F–0x162",
+      "exported_key": "BlurOpacity0–3",
+      "cpu_definition": "CPU-normalized/differenced opacity coefficient 1",
+      "default": null,
+      "status": "source family/destination exact; scalar simplification open"
+    },
+    {
+      "air_offset": 168,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_alpha2",
+      "key_id": "0x15F–0x162",
+      "exported_key": "BlurOpacity0–3",
+      "cpu_definition": "CPU-normalized/differenced opacity coefficient 2",
+      "default": null,
+      "status": "source family/destination exact; scalar simplification open"
+    },
+    {
+      "air_offset": 172,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_alpha3",
+      "key_id": "0x15F–0x162",
+      "exported_key": "BlurOpacity0–3",
+      "cpu_definition": "CPU-normalized/differenced opacity coefficient 3",
+      "default": null,
+      "status": "source family/destination exact; scalar simplification open"
+    },
+    {
+      "air_offset": 176,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_dist0",
+      "key_id": "0x15A",
+      "exported_key": "_kCAFilterInputBlurDistance0",
+      "cpu_definition": "float(key[0x15A])",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 180,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_dist1",
+      "key_id": "0x15B",
+      "exported_key": "_kCAFilterInputBlurDistance1",
+      "cpu_definition": "float(key[0x15B])",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 184,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_dist2",
+      "key_id": "0x15C",
+      "exported_key": "_kCAFilterInputBlurDistance2",
+      "cpu_definition": "float(key[0x15C])",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 188,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "blur_dist3",
+      "key_id": "0x15D",
+      "exported_key": "_kCAFilterInputBlurDistance3",
+      "cpu_definition": "float(key[0x15D])",
+      "default": null,
+      "status": "exact"
+    },
+    {
+      "air_offset": 192,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_dist0",
+      "key_id": "0x154",
+      "exported_key": "_kCAFilterInputBleedDistance0",
+      "cpu_definition": "float(key[0x154])",
+      "default": -100.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 196,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_dist1",
+      "key_id": "0x155",
+      "exported_key": "_kCAFilterInputBleedDistance1",
+      "cpu_definition": "float(key[0x155])",
+      "default": -27.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 200,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "edge_bleed_opacity",
+      "key_id": "0x157",
+      "exported_key": "_kCAFilterInputBleedOpacity",
+      "cpu_definition": "float(key[0x157]); also selects bleed program",
+      "default": "global @ 0x18A970978",
+      "status": "exact dataflow"
+    },
+    {
+      "air_offset": 204,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "face_opacity",
+      "key_id": "0x17A",
+      "exported_key": "_kCAFilterInputFaceOpacity",
+      "cpu_definition": "float(key[0x17A])",
+      "default": 1.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 208,
+      "air_size": 8,
+      "air_type": "float2",
+      "air_field": "bleed_darken",
+      "key_id": "0x153",
+      "exported_key": "_kCAFilterInputBleedDarkenBlend",
+      "cpu_definition": "float2 from integer branch-selected constants",
+      "default": 0,
+      "status": "exact branch/destination"
+    },
+    {
+      "air_offset": 216,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_dist_offset",
+      "key_id": "0x1A9",
+      "exported_key": "_kCAFilterInputShadowDistanceOffset",
+      "cpu_definition": "float(key[0x1A9])",
+      "default": -25.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 220,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "shadow_opacity",
+      "key_id": "0x1AC",
+      "exported_key": "_kCAFilterInputShadowOpacity",
+      "cpu_definition": "clamp(float(key[0x1AC]),0,1)",
+      "default": 1.0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 224,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "refraction_opacity",
+      "key_id": "0x199",
+      "exported_key": "_kCAFilterInputRefractionOpacity",
+      "cpu_definition": "float(key[0x199])",
+      "default": 0.75,
+      "status": "exact"
+    },
+    {
+      "air_offset": 228,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "holding_tone_opacity",
+      "key_id": "0x19D + derived face state",
+      "exported_key": "_kCAFilterInputSDRHoldingToneEnabled",
+      "cpu_definition": "branch-selected value from key[0x19D] and derived face term",
+      "default": 0,
+      "status": "exact branch; scalar producer retained"
+    },
+    {
+      "air_offset": 232,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "sdr_shadow_dist0",
+      "key_id": "0x19B",
+      "exported_key": "_kCAFilterInputSDRGradientDistance0",
+      "cpu_definition": "float(key[0x19B])",
+      "default": -2.5,
+      "status": "exact"
+    },
+    {
+      "air_offset": 236,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "sdr_shadow_dist1",
+      "key_id": "0x19C",
+      "exported_key": "_kCAFilterInputSDRGradientDistance1",
+      "cpu_definition": "float(key[0x19C])",
+      "default": -1.5,
+      "status": "exact"
+    },
+    {
+      "air_offset": 240,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "clamp_limit",
+      "key_id": "0x166",
+      "exported_key": "_kCAFilterInputClamp",
+      "cpu_definition": "powf(key or initialized override, reciprocal Context transfer exponent)",
+      "default": 0.0,
+      "status": "operation/key exact; exponent producer open"
+    },
+    {
+      "air_offset": 244,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "preserve_hue",
+      "key_id": "0x167",
+      "exported_key": "_kCAFilterInputClampPreserveHue",
+      "cpu_definition": "float(int(key[0x167])) unless platform branch overrides",
+      "default": 0,
+      "status": "exact"
+    },
+    {
+      "air_offset": 248,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "sdr_white_value",
+      "key_id": "0x19E",
+      "exported_key": "_kCAFilterInputSDRHoldingToneWhite",
+      "cpu_definition": "float(key[0x19E])",
+      "default": "global @ 0x18A970980",
+      "status": "exact dataflow"
+    },
+    {
+      "air_offset": 252,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "x86_workaround",
+      "key_id": null,
+      "exported_key": null,
+      "cpu_definition": "0.0 on analyzed arm64 image",
+      "default": 0.0,
+      "status": "exact for arm64"
+    },
+    {
+      "air_offset": 256,
+      "air_size": 4,
+      "air_type": "float",
+      "air_field": "complex_refraction",
+      "key_id": null,
+      "exported_key": null,
+      "cpu_definition": "float(CPU-selected Boolean mode)",
+      "default": null,
+      "status": "stored value exact; predicate open"
+    }
+  ],
+  "sdf_uniform_layout": [
+    {
+      "offset": 0,
+      "size": 16,
+      "flags": 0,
+      "type": "float4",
+      "name": "arg"
+    },
+    {
+      "offset": 16,
+      "size": 16,
+      "flags": 0,
+      "type": "float4",
+      "name": "tr"
+    },
+    {
+      "offset": 32,
+      "size": 16,
+      "flags": 0,
+      "type": "float4",
+      "name": "arg2"
+    }
+  ],
+  "exact_equations": {
+    "bleed_blur": "0 if key[0x157]≤0; else 0.5×key[0x14E]",
+    "shadow_blur": "0 if key[0x1AC]≤0; else 0.5×key[0x1A2]",
+    "background_max_range": "maxNum(|key[0x14D]|,|key[0x182]|,|key[0x18B]|,|key[0x1A1]|)",
+    "foreground_roi_radius": "max(|key[0x193]|,|key[0x13C]|)"
+  },
+  "analytic_sdf_geometry": {
+    "functions": [
+      "emit_sdf_bounds",
+      "emit_sdf_bounds_internal",
+      "generate_sdf_vertex_grid"
+    ],
+    "proven": [
+      "one-, four-, six-, or nine-part grid selection",
+      "n² vertices for n×n grid; vertex stride 0x30",
+      "transform_vertices call",
+      "surface dimensions read at +0x28",
+      "uv=(1-surfaceExtent+transformedPosition)/surfaceDimensions",
+      "uv stored at vertex+0x18",
+      "static index tables and emit_quad_indices"
+    ]
+  },
+  "color_matrix": {
+    "constructor": "ColorMatrix::set_ycc_composite(white,black,saturation,fillColor)",
+    "destinations": [
+      "face_cm0..2",
+      "bleed_cm0..2",
+      "shadow_cm0..2"
+    ],
+    "conversion": "CPU rows converted to half4"
+  },
+  "unresolved": [
+    "Context state to final AIR constant-buffer packing/upload",
+    "LPF versus LPH selection",
+    "texture and render-target formats",
+    "sampler descriptor semantic decoding",
+    "complete displacement-matrix simplification",
+    "complete blur-alpha coefficient simplification",
+    "complex_refraction predicate",
+    "Context transfer exponent feeding clamp_limit",
+    "native Apple-GPU lowering",
+    "post-fragment compositor"
+  ]
+}

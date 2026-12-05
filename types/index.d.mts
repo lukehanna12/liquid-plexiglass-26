@@ -563,3 +563,20 @@ export interface NativeMaterialBlurChainOptions {radius:number;otherRadius:numbe
 export interface NativeMaterialBlurChainResult extends BlurCallerResult {readonly physicalRadius:number;readonly groupRadius:number;readonly groupOtherRadius:number;readonly preMipmapScale:number;readonly renderTransformScale:number;readonly uniformFactor:number;readonly blurWordBits:number}
 export function nativeMaterialBlurChain(options:NativeMaterialBlurChainOptions):NativeMaterialBlurChainResult;
 export function nativeBindMaterialBlurWord(template:Uint8Array,blurWordBits:number):Uint8Array;
+
+export type NativeBindingLayoutV1="base224"|"sdf264"|"sdf272"|"base80"|"sdf128";
+export interface NativeBindingFieldV1{readonly name:string;readonly offset:number;readonly lanes:number;readonly width:2|4}
+export interface NativeBindingWordsV1{readonly layout:NativeBindingLayoutV1;readonly fields:Readonly<Record<string,ArrayLike<number>>>;readonly padding:ArrayLike<number>}
+export interface NativeBindingRouteV1{bleedPositive:boolean|null;edrWord:number}
+export interface NativeBindingProgramV1{readonly version:1;readonly programId:number;readonly shader:string;readonly precision:"lph";readonly typeInfoIndex:number;readonly recordFlags:number;readonly argumentIndex:1;readonly argumentBytes:number;readonly argumentAlignment:16;readonly edrIndex:6;readonly edrWord:number;readonly sourceUnit:0;readonly sampledSdfUnit:1|null;readonly sourceTextureIndex:3;readonly sampledSdfTextureIndex:4|null}
+export function nativeBindingLayoutV1(layout:NativeBindingLayoutV1):Readonly<{version:1;layout:NativeBindingLayoutV1;size:number;analytic:boolean;foreground:boolean;fields:readonly NativeBindingFieldV1[];paddingOffset:number;paddingLength:number;edrSize:2;alignment:16}>;
+export function unpackNativeBindingV1(bytes:Uint8Array,layout:NativeBindingLayoutV1):NativeBindingWordsV1;
+export function packNativeBindingV1(binding:NativeBindingWordsV1):Uint8Array;
+export function nativeBindingProgramV1(route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):NativeBindingProgramV1;
+export function decodeNativeBindingV1(binding:NativeBindingWordsV1,route:NativeBindingRouteV1):Readonly<{bytes:Uint8Array;program:NativeBindingProgramV1;uniforms?:AirUniforms;bleed?:AirBleed;foreground?:AirForegroundUniforms}>;
+export interface BackgroundScalarsV1{innerAmount:number;innerHeight:number;outerAmount:number;outerHeight:number;thresholds:Vec2;bleedAmount:number;bleedHeight:number;shadowAmount:number;shadowHeight:number;shadowRadius:number;shadowContribution:number;blurAlphas:Vec4;blurDistances:Vec4;bleedDistances:Vec2;faceOpacity:number;shadowDistanceOffset:number;refractionOpacity:number;holdingDistances:Vec2;holdingWhite:number;preserveHue:boolean}
+export function resolveNativeBackgroundBindingV1(binding:NativeBindingWordsV1,inputs:ResolvedFilterInputs,scalars:BackgroundScalarsV1):ReturnType<typeof resolveNativeFilter>;
+export function nativeEnvelopeHalfV1(distanceWord:number,amountWord:number,invHeightWord:number):Readonly<{t:number;radicand:number;root:number;shift:number;distance:number}>;
+export function createNativeBindingEvaluatorV1():Promise<{adapter:AdapterInfo;pack(bindings:readonly {binding:NativeBindingWordsV1;route:NativeBindingRouteV1}[]):Promise<{bytes:Uint8Array;program:NativeBindingProgramV1}[]>;envelope(queries:readonly (readonly [number,number,number])[]):Promise<number[][]>;dispose():void}>;
+
+export function nativeBindingDisplacementV1(affine:Vec4,dimensions:Vec2):Uint8Array;

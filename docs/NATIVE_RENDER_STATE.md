@@ -340,3 +340,7 @@ RGB comparisons from each effect's own resolved source and face operands;
 a combined transition. Not a recovered continuous clock or active hue
 producer. All five material operation statuses remain bounded-native;
 no baseline denominator change or new unrestricted closure.
+
+### Pass 17 | Binding transport and resolved draw joins
+
+See [NATIVE_BINDING_V1.md](NATIVE_BINDING_V1.md). Five explicit versioned layouts, six retained target LPH programs, 270 transport cases (65,424 bytes), twelve new sampled draw snapshots with 934 independently derived uniform words (2,320 bytes) and separate EDR half words; ten complete diagonal payload reconstructions with explicit unresolved operands. Twenty-four retained analytic copy-bind-driver joins remain distinct. Noncontracted half envelope reference: 24,000 queries, 120,000 words; native execution lowering remains open. No complete native producer/resource or temporal join is claimed. All four operation statuses remain unchanged.

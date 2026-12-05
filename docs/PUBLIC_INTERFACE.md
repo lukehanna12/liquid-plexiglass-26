@@ -445,3 +445,7 @@ source words, not a 1/32 lattice. Separate `nativeInactiveUniformTintBytes`
 and `nativeInactiveTintBytes` preserve encoded byte transport.
 An optional resolved face on the 128x84 half capsule accepts actual
 per-effect animated operands, not an animation endpoint or a clock.
+
+## Versioned LPH binding transport
+
+See [NATIVE_BINDING_V1.md](NATIVE_BINDING_V1.md). The explicit binding API provides lossless typed raw words and opaque padding, a target-locked program table, separately supplied EDR and resolved scalar/affine constructors. It does not automatically infer private render state or replace ordinary rendering. Rust and JavaScript pack/unpack and independent WGSL transport share the same qualified declarations; the half envelope function is a noncontracted instruction reference.
