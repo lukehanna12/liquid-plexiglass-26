@@ -1,0 +1,82 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "sourceCommit": "f4029c6d972ac510f9ff78193eb73159522db320",
+  "oracleCommit": "db696c3a43f0d1284103e4059c1cfe01ef7ca484",
+  "oracleWitnesses": {
+    "cache-mipmap.json": {
+      "path": "model/derived_evidence/public_native_cache_mipmap_20_case.json",
+      "gitBlob": "392faa95541dada1192e3c6fa03c602cf89fc8cb",
+      "sha256": "9a2ce469bd78a57e34b86a0a5d289d6d6e72236879f47fa4ce67991aa76e0b0b"
+    },
+    "style-scale-chain.json": {
+      "path": "model/primary_evidence/scalars/live_public_style_scale_chain.json",
+      "gitBlob": "402a3288a90e1d2bcba2ecd26342788de3c3f749",
+      "sha256": "3f60b131f3e1a5737b8d522e9e69ea7cca01d645cfe758f9d36fad3c0076c598"
+    }
+  },
+  "portableScaleJoins": 20,
+  "oracleReplayTests": 34,
+  "publicMetalCaptureSupport": {
+    "gpuTraceDocument": false,
+    "developerTools": false
+  },
+  "observations": {
+    "observations": 96,
+    "independentProcesses": 2,
+    "perRun": 48,
+    "nonzeroOwnedDestination": 96,
+    "confirmedKeyWindows": 0,
+    "nonidentityAffineReadbacks": 0,
+    "equalDestinationDigestsAcrossRuns": 48,
+    "equalSourceDigestsAcrossRuns": 48,
+    "differentSeedDestinationDigests": 48,
+    "actualNativeSourceResourceJoins": 0,
+    "modelLayersByMode": {
+      "affine": [
+        1
+      ],
+      "clip": [
+        1
+      ],
+      "nested": [
+        2
+      ],
+      "no-glass": [
+        0
+      ],
+      "overlap": [
+        2
+      ],
+      "single": [
+        1
+      ]
+    }
+  },
+  "initialFixtureFailure": "One valid owned-destination row followed by SIGSEGV during teardown. Setting releasedWhenClosed=NO resolved the lifecycle issue; initial row preserved separately, excluded from repeated corpus.",
+  "diagnosticScope": "Public owned source CGImage and destination MTLTexture, model-layer geometry, requested frame time only. No actual native source-resource or capture-time join; no native input-to-output arithmetic inferred. Affine mutation did not persist, so arbitrary transform coverage is not admitted. No active-window analysis or private helper inspection.",
+  "sha256": {
+    "evidence/qualification/native-capture-descriptor/cache-mipmap.json": "9a2ce469bd78a57e34b86a0a5d289d6d6e72236879f47fa4ce67991aa76e0b0b",
+    "evidence/qualification/native-capture-descriptor/style-scale-chain.json": "3f60b131f3e1a5737b8d522e9e69ea7cca01d645cfe758f9d36fad3c0076c598",
+    "evidence/qualification/native-capture-descriptor/scale-words.tsv": "04772b615d16c361a67669f2d53c20ef3fdfaca2a65e56a3deac74fbd06711d4",
+    "evidence/qualification/native-capture-descriptor/scenes-1.jsonl": "9ab893b0e0d2de81efb031322ad8683a167a386970f69b191afebb1bc35141e1",
+    "evidence/qualification/native-capture-descriptor/scenes-2.jsonl": "766a3de85bb6604aceaa2859b9ea68f6129c043c287d74fd7f9dca48f3eb2868",
+    "evidence/qualification/native-capture-descriptor/initial-scene-before-teardown.jsonl": "4e6ce9efe6c38a40154bcf0deb18472c9fc52fe090b6db4ea655412affd6581f",
+    "native/observation/CaptureCapability.m": "2c2e06b646aa1b120cdc017d0ce32155e5ea32411da99fd1b0f1c9bc56322d9c",
+    "native/observation/CaptureScenes.m": "90fe6349272393bdf762d9f7c462da38c926ad24469302af31b02a0304359fe0",
+    "evidence/qualification/native-capture-descriptor/apple-webgpu.json": "e55e5de66352acb9dd3bbb4abef88cdc45aa102f7d458e24853d30a9bbd233d7",
+    "scripts/native-capture-descriptor-gpu-check.mjs": "a9dfc8542741042058bc5f09a7f506819d7076f45941112bb5b3d68e40d4a8c9"
+  },
+  "physicalWebGPU": {
+    "queries": 24,
+    "maxAbsoluteError": 8.660706680152508e-07,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "native": true,
+    "scope": "resolved CPU capture scale to existing logical optical consumer; no native source texture claim"
+  }
+}

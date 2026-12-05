@@ -313,3 +313,21 @@ export function nativePublicAnalyticRadiusCandidate(shape,backdropBounds,radius)
  const v=new DataView(new ArrayBuffer(4));v.setFloat32(0,r===0?0:r);
  return Object.freeze({radiusBits:v.getUint32(0),maskedShapeWord:q.cornerCurve==="continuous"?1:0});
 }
+
+// Resolved QuartzCore capture scale: actual layer word and renderer reciprocal
+// control are supplied. The nonzero override branch is instruction-derived;
+// retained public cases exercise only control zero. No source texture claim.
+export function nativeCaptureScale(rawLayerScale,rendererReciprocal=0){
+ const f=Math.fround;
+ if(typeof rawLayerScale!=="number"||!Number.isFinite(f(rawLayerScale))||!Number.isInteger(rendererReciprocal)||rendererReciprocal<0||rendererReciprocal>0xffffffff)throw RangeError("Invalid capture scale operands");
+ return rendererReciprocal===0?f(Math.max(.01,Math.min(1,f(rawLayerScale)))):f(1/f(rendererReciprocal));
+}
+// Compose only the explicitly resolved CPU helper path. Bounds are the
+// caller's integer helper bounds, not CABackdropLayer model or output bounds.
+export function nativeCaptureDescriptor({rawLayerScale,rendererReciprocal=0,helperWidth,helperHeight,bounds,radius,otherRadius,readbackAffine,globalMipGate=0,surfaceFlags}){
+ const captureScale=nativeCaptureScale(rawLayerScale,rendererReciprocal),transformScale=nativeReadbackTransformScale(readbackAffine);
+ const caller=nativeBlurCaller({helperWidth,helperHeight,radius,otherRadius,captureScale,transformScale,globalMipGate});
+ if(!Number.isInteger(surfaceFlags)||surfaceFlags!==caller.surfaceFlags)throw RangeError("Unqualified capture Surface flags");
+ const helper=nativeMipCaptureBounds(helperWidth,helperHeight,caller.radiusOperand,caller.otherOperand,bounds);
+ return Object.freeze({...caller,paddedBounds:helper.paddedBounds});
+}

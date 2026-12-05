@@ -2808,3 +2808,68 @@ impl Effect {
         self.glass
     }
 }
+
+/// Explicit capture scale operands; the nonzero reciprocal branch is
+/// instruction-derived, not independently exercised in retained public cases.
+pub fn native_capture_scale(raw_layer_scale: f32, renderer_reciprocal: u32) -> Result<f32> {
+    if !raw_layer_scale.is_finite() {
+        return Err(Error("invalid capture scale operands"));
+    }
+    Ok(if renderer_reciprocal == 0 {
+        f64::from(raw_layer_scale).clamp(0.01, 1.0) as f32
+    } else {
+        1.0f32 / renderer_reciprocal as f32
+    })
+}
+
+/// Explicit resolved helper inputs; no texture identity or allocation inferred.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CaptureDescriptorInput {
+    pub raw_layer_scale: f32,
+    pub renderer_reciprocal: u32,
+    pub helper_width: u32,
+    pub helper_height: u32,
+    pub bounds: [i32; 4],
+    pub radius: f64,
+    pub other_radius: f64,
+    pub readback_affine: [f64; 4],
+    pub global_mip_gate: u8,
+    pub surface_flags: u16,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CaptureDescriptor {
+    pub caller: BlurCallerResult,
+    pub padded_bounds: [i32; 4],
+}
+
+/// Compose only the resolved native CPU helper and scale path.
+pub fn native_capture_descriptor(c: CaptureDescriptorInput) -> Result<CaptureDescriptor> {
+    let capture_scale = native_capture_scale(c.raw_layer_scale, c.renderer_reciprocal)?;
+    let transform_scale = native_readback_transform_scale(c.readback_affine)?;
+    let caller = native_blur_caller_with_gate(
+        BlurCaller {
+            helper_width: c.helper_width,
+            helper_height: c.helper_height,
+            radius: c.radius,
+            other_radius: c.other_radius,
+            capture_scale: f64::from(capture_scale),
+            transform_scale,
+        },
+        c.global_mip_gate,
+    )?;
+    if caller.mip.surface_flags != u32::from(c.surface_flags) {
+        return Err(Error("unqualified capture Surface flags"));
+    }
+    let helper = native_mip_capture_bounds(
+        c.helper_width,
+        c.helper_height,
+        caller.radius_operand,
+        caller.other_operand,
+        c.bounds,
+    )?;
+    Ok(CaptureDescriptor {
+        caller,
+        padded_bounds: helper.padded_bounds,
+    })
+}

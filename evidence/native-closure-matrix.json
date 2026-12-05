@@ -376,20 +376,23 @@
         "env-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open.",
       "evidence": [
         "docs/BLUR_HELPER.md",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "native/verify-native-mounted-scale.py",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
+        "evidence/qualification/native-capture-descriptor/receipt.json",
+        "native/observation/verify_capture_descriptor.py"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open."
     },
     {
       "id": "sdf.bounds-source",
@@ -904,14 +907,17 @@
       "prerequisites": [
         "source-capture"
       ],
-      "remainingOrProofScope": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy.",
+      "remainingOrProofScope": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred.",
       "evidence": [
-        "docs/BLUR_HELPER.md"
+        "docs/BLUR_HELPER.md",
+        "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
+        "evidence/qualification/native-capture-descriptor/receipt.json",
+        "native/observation/verify_capture_descriptor.py"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy. Pass 11: explicit resolved Float32 layer-scale clamp and instruction-derived reciprocal branch with 20 retained zero-control capture/cache/Surface joins; independent Rust and JS resolved helper descriptor and actual flag validation. Nonzero reciprocal and arbitrary scene policy remain unobserved; no actual native source density or texture allocation inferred."
     },
     {
       "id": "material-filter-scalar",

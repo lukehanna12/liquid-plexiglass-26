@@ -495,3 +495,8 @@ export function nativePublicOutline(shape:PublicPathShape,rect:Vec4,radii?:Vec4,
 
 /** Explicit finite native Path command storage; nonempty closed subpaths. */
 export function nativePublicPathElements(elements:readonly PublicPathElement[],transform?:readonly [number,number,number,number,number,number]):PublicPathElement[];
+
+/** Resolved CPU scalar path; renderer reciprocal override is instruction-derived. */
+export function nativeCaptureScale(rawLayerScale:number,rendererReciprocal?:number):number;
+/** Explicit helper coordinates and flags; no resource allocation or viewport density inferred. */
+export function nativeCaptureDescriptor(options:{rawLayerScale:number;rendererReciprocal?:number;helperWidth:number;helperHeight:number;bounds:Rect;radius:number;otherRadius:number;readbackAffine:readonly [number,number,number,number];globalMipGate?:number;surfaceFlags:number}):BlurCallerResult&{readonly paddedBounds:Rect};

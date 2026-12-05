@@ -1,0 +1,282 @@
+{
+  "schema": "liquid-plexiglass-public-style-cache-scale-live-v1",
+  "target": {
+    "macos": "26.5.1",
+    "build": "25F80",
+    "cpu": "Apple M2",
+    "gpu": "G14G"
+  },
+  "capture_method": "Isolated NSGlassEffectView+CARenderer execution and native LLDB breakpoints; two public style cases; no image screenshots",
+  "validity_scope": "Exactly these finite target-bound traces; no global public-state producer, branch coverage, or universal scalar closure",
+  "native_instruction_windows": [
+    {
+      "id": "backdrop_group_init",
+      "unslid_address": "0x18a7e9700",
+      "hex": "084b00bd",
+      "sha256": "f44f52b5956e9839dbacac2dea36b277f5113a4756bfebbbcb2e75857aec4c3c"
+    },
+    {
+      "id": "updater_scale_copy",
+      "unslid_address": "0x18a793958",
+      "hex": "802240bd204b00bd",
+      "sha256": "ef8556ea99261534c1609940e3a28b3802601f2efd00ada3a90057891b4ec90a"
+    },
+    {
+      "id": "capture_scale_selection",
+      "unslid_address": "0x18a681e14",
+      "hex": "804a40bd00c0221e01106e1e0078611e681700f0016541fd0068611e0040621e601b00bdc80a44b9a80000340001231e01102e1e2018201e601b00bd",
+      "sha256": "adf90d258d86f7cff919a10ff89484115b20f81b9708b180c4f71e5e4ff5e766"
+    },
+    {
+      "id": "backdrop_cache_copy",
+      "unslid_address": "0x18a8eeb64",
+      "hex": "801840bd801c00bd",
+      "sha256": "38234f506d2418d04cb90c4335ab3e612f8ffb1754a3adc4d5a624fa4596a39c"
+    },
+    {
+      "id": "mipmap_conditional_half",
+      "unslid_address": "0x18a8efb48",
+      "hex": "08284179a8003836601e40bd01102c1e0008211e601e00bd",
+      "sha256": "f19dbfdb8cc43cd98afab8355b065c3839a69722e0d3c5d1b15a79b84babe136"
+    },
+    {
+      "id": "layer_cache_consume",
+      "unslid_address": "0x18a67d9d8",
+      "hex": "681f40bd771b40f9",
+      "sha256": "fea908aa8ee23cd5eeda94b33f7169119ffd5c42d566ad39d2b3aa4c410347f6"
+    },
+    {
+      "id": "binary64_scale_floor",
+      "unslid_address": "0x18a9702c8",
+      "hex": "7b14ae47e17a843f",
+      "sha256": "c738dd99fada954a0be83cb94069e65973256ed5a199cd293841c789ad3b0910"
+    },
+    {
+      "id": "objc_backdroplayer_commit_scale_transfer",
+      "unslid_address": "0x18a612468",
+      "hex": "e00314aaf56c0f940040621ea02200bd",
+      "sha256": "8be2c3c7780b8a9ef4637166d22ca240ed15ae2063ba00abc2b12928cf568b49"
+    },
+    {
+      "id": "render_backdroplayer_source_load",
+      "unslid_address": "0x18a65eab0",
+      "hex": "682240bd",
+      "sha256": "045907cdabd438542b99b7635da1b73dff5ad7cdd2036e10464f94715279a27f"
+    },
+    {
+      "id": "render_backdroplayer_to_group_argument",
+      "unslid_address": "0x18a65ebdc",
+      "hex": "284300bd3f4700b920230191e10317aae20318aae30316aa001da84e2c2a0694",
+      "sha256": "a4b93d7b75f1865893ca000dd018676b11308f96456f157f6951e4067291011b"
+    },
+    {
+      "id": "backdrop_group_arg_register_copy",
+      "unslid_address": "0x18a7e94c4",
+      "hex": "081ca04e",
+      "sha256": "b48eea2f02118701d3092f84c0cf9f7604b04a7cc1c991063c5c505803234420"
+    }
+  ],
+  "cases": [
+    {
+      "id": "regular_offscreen_2026_11_06",
+      "public_style": "regular",
+      "renderer_ptr": "0xc53360000",
+      "updater_source_ptr": "0xc52f9cac0",
+      "cache_ptr": "0xc52464000",
+      "surface_ptr": "0xc52ea1e00",
+      "updater_source_hex": "0000803e",
+      "backdrop_group_write_hex": "0000803e",
+      "render_scale_hex": "0000803e",
+      "reciprocal_control_u32": 0,
+      "clamp_result_hex": "0000803e",
+      "cache_source_after_copy_hex": "0000803e",
+      "cache_before_copy_hex": "00000000",
+      "surface_flag_at_0x94_u16": 2,
+      "mipmap_scale_before_hex": "0000803e",
+      "mipmap_override_executed": false,
+      "cache_at_consumer_hex": "0000803e",
+      "nonzero_texture_bytes": 49152
+    },
+    {
+      "id": "clear_offscreen_2026_11_06",
+      "public_style": "clear",
+      "renderer_ptr": "0x95335c000",
+      "updater_source_ptr": "0x952fa4ac0",
+      "cache_ptr": "0x952474000",
+      "surface_ptr": "0x952eb1e00",
+      "updater_source_hex": "0000003f",
+      "backdrop_group_write_hex": "0000003f",
+      "render_scale_hex": "0000003f",
+      "reciprocal_control_u32": 0,
+      "clamp_result_hex": "0000003f",
+      "cache_source_after_copy_hex": "0000003f",
+      "cache_before_copy_hex": "00000000",
+      "surface_flag_at_0x94_u16": 130,
+      "mipmap_scale_before_hex": "0000003f",
+      "mipmap_override_executed": true,
+      "cache_at_consumer_hex": "0000803e",
+      "nonzero_texture_bytes": 49152
+    }
+  ],
+  "address_relationships": {
+    "renderer": "BackdropGroup::retain_group_common stores [object+0x48]; Updater::prepare_layer overwrites the same address from [source+0x20]; capture_backdrop reads [object+0x48]",
+    "cache": "capture_backdrop stores [cache+0x18]; filter_backdrop copies [cache+0x18] to [cache+0x1c]; prepare_blur_mipmap optionally halves [cache+0x1c]; LayerNode::retain_surface reads [cache+0x1c]",
+    "note": "Within each case, the renderer and cache pointers are unchanged across these observed stages; heap addresses are session-local and not cross-run identifiers"
+  },
+  "unobserved_requirements": [
+    "Nonzero renderer reciprocal override at +0x408",
+    "Nontrivial alternative output-surface/bitmap paths",
+    "All public state, downsample and radius-5 contexts",
+    "Cross-target semantics and universal producer-to-binding equivalence"
+  ],
+  "proof_status": {
+    "LG_P_SCALARS": "OPEN",
+    "public_producer_proven": false,
+    "universal_renderer_proven": false
+  },
+  "objc_backdrop_layer_scale_source": {
+    "scope": "Two finite public-style traces only, prior to BackdropGroup initialization. Original Objective-C property getter selector and its public-state selection remain unidentified.",
+    "objc_commit_method": "-[CABackdropLayer _copyRenderLayer:layerFlags:commitFlags:]",
+    "objc_render_state_store_unslid": "0x18a612474",
+    "render_state_commit_load_unslid": "0x18a65eab0",
+    "render_group_field_store_unslid": "0x18a65ebdc",
+    "retain_group_common_arg_copy_unslid": "0x18a7e94c4",
+    "observed_cases": [
+      {
+        "style": "regular",
+        "render_layer_object_ptr": "0xc50f30aa0",
+        "group_entry_object_ptr": "0x9a38200c0",
+        "render_layer_scale_hex": "0000803e",
+        "group_argument_scale_hex": "0000803e"
+      },
+      {
+        "style": "clear",
+        "render_layer_object_ptr": "0xa6af2caa0",
+        "group_entry_object_ptr": "0x87b3280c0",
+        "render_layer_scale_hex": "0000003f",
+        "group_argument_scale_hex": "0000003f"
+      }
+    ],
+    "limitations": [
+      "No direct proof of Objective-C getter's selector or backing property",
+      "No exhaustive proof of how public state chooses scale across all reachable configurations",
+      "No universal final blur-radius-scale proof"
+    ]
+  },
+  "in_process_public_style_intervention": {
+    "target": "macOS 26.5.1 build 25F80 Apple M2 G14G",
+    "source": "model/probes/target_glass_style_switch.swift",
+    "method": "One NSGlassEffectView instance; public style set with disabled animations, CA flush and run loop, fresh Metal CARenderer texture each step; Objective-C CABackdropLayer.scale getter read without mutation",
+    "same_view_instance": true,
+    "texture_format": "BGRA8Unorm",
+    "texture_size": [
+      128,
+      96
+    ],
+    "transitions": [
+      {
+        "step": 0,
+        "style": "regular",
+        "backdrop_count": 1,
+        "backdrop_scale": 0.25,
+        "nonzero_output_bytes": 49152,
+        "sha256": "b2b3639c4421cb7b94f57dc71bab89ffd9a70c8ffcbaa6271cd9c75950f3546f"
+      },
+      {
+        "step": 1,
+        "style": "clear",
+        "backdrop_count": 1,
+        "backdrop_scale": 0.5,
+        "nonzero_output_bytes": 49152,
+        "sha256": "61ddae99fa708fd6559e2f421f428cb64af76e179fff4146aa3ff9ba47d26af7"
+      },
+      {
+        "step": 2,
+        "style": "regular",
+        "backdrop_count": 1,
+        "backdrop_scale": 0.25,
+        "nonzero_output_bytes": 49152,
+        "sha256": "b2b3639c4421cb7b94f57dc71bab89ffd9a70c8ffcbaa6271cd9c75950f3546f"
+      },
+      {
+        "step": 3,
+        "style": "clear",
+        "backdrop_count": 1,
+        "backdrop_scale": 0.5,
+        "nonzero_output_bytes": 49152,
+        "sha256": "61ddae99fa708fd6559e2f421f428cb64af76e179fff4146aa3ff9ba47d26af7"
+      }
+    ],
+    "claims": "Finite, direct, same-process public-style intervention establishes reversible layer-scale getter values and reversible nonzero offscreen texture bytes for this exact target and setup",
+    "does_not_establish": [
+      "Universal public style-to-scale selection including variants and environment",
+      "All scale override branches",
+      "Exact numerical output model, GPU AIR equivalence, or formal LG-P-SCALARS closure"
+    ],
+    "temporary_directory_removed": true
+  },
+  "reciprocal_override_public_probe": {
+    "capture_native_function": "CA::OGL::capture_backdrop(CA::OGL::Renderer&, CA::OGL::Layer const*)",
+    "capture_control_site_unslid": "0x18a681e38",
+    "renderer_control_offset_hex": "0x408",
+    "control_type": "uint32",
+    "zero_case_rule": "f32(fmaxnm(fminnm(f64(f32(renderer.scale_at_0x48)), 1.0), 0.01))",
+    "nonzero_case_rule": "f32(1.0f / f32(float_from_uint32(control_u32)))",
+    "rule_precision": "AArch64 fcvt/fminnm/fmaxnm/ucvtf/fdiv with target FP behavior; nonzero rule is structurally decoded but not yet exercised by public state",
+    "static_direct_stores": [
+      {
+        "unslid_address": "0x18a624db8",
+        "hex": "7a0a04b9",
+        "symbol": "CA::Display::Display::update()",
+        "register_base": "x19",
+        "register_value": "w26"
+      },
+      {
+        "unslid_address": "0x18a795954",
+        "hex": "780a04b9",
+        "symbol": "CA::Render::Updater::prepare_layer",
+        "register_base": "x19",
+        "register_value": "w24"
+      }
+    ],
+    "direct_store_site_hits_in_public_probe": 0,
+    "ordered_native_reads": [
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000803e"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000003f"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000803e"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000003f"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000803e"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000003f"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000803e"
+      },
+      {
+        "control_u32": 0,
+        "renderer_scale_f32_hex": "0000003f"
+      }
+    ],
+    "native_read_count": 8,
+    "source": "model/probes/verify_capture_backdrop_override.py",
+    "identity_caveat": "The two static STR sites are in Display.update and Render.Updater.prepare_layer respectively; neither hit in the eight-case OGL.Renderer capture experiment. Identical +0x408 offsets in distinct classes do not prove they write the captured OGL.Renderer field; indirect/constructor writers remain possible.",
+    "closure_caveat": "No public test triggered a nonzero control. Do not infer nonzero override unreachable or a universal 0.25 scale from eight zero controls."
+  }
+}
