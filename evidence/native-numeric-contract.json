@@ -395,9 +395,12 @@
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-mounted-scale.py",
@@ -413,7 +416,7 @@
         "web/public-scalars.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated."
+      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
     },
     {
       "id": "env-public",
@@ -425,7 +428,10 @@
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-environment/recapture/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
+        "native/environment/recapture.py",
+        "native/environment/settled_sources.py",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py"
       ],
@@ -440,7 +446,7 @@
         "web/api-core.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved."
+      "residual": "192 confirmed mounted SwiftUI and 64 AppKit inactive contexts with same-context public environment, descriptors, semantic colors and full model graph. Explicit writable fields confirmed; increased contrast request did not produce increased contrast. Static interaction, read-only accessibility and focus observed only in named domains. Automatic system palette/accessibility selection, positive focus and active/key state remain unresolved. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state."
     },
     {
       "id": "event-activation",
