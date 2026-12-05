@@ -1,0 +1,76 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned inactive mounted public shape model-layer observations; no private source selection, capture pixels or arbitrary Path classification",
+  "batches": {
+    "discovery": {
+      "contexts": 84,
+      "input_sha256": "c8232d1fb289a4a4733302a3bab3b35fbc1078fceec8c89e3b5db343b35f4505",
+      "native_sha256": "9c574226a08c3fe90b934d2823ace039491b3427a92ea4e4267c9d7782f1ab68",
+      "counts": {
+        "bounds": 60,
+        "empty_bounds": 14,
+        "contents": 24,
+        "equal_uneven": 6,
+        "delegated": 24,
+        "empty_contents": 4,
+        "one_floor": 4,
+        "one_cap": 3,
+        "min_image": 1
+      }
+    },
+    "matched": {
+      "contexts": 280,
+      "input_sha256": "dfc4115d356885cec049478d3bd453c1aeea98fc808da8ad3f30397df33d2cec",
+      "native_sha256": "50bd82fceac1aabde5eb9127b716eff02959f9fcb5c953745befad2d4ac8ff3c",
+      "counts": {
+        "bounds": 200,
+        "empty_bounds": 120,
+        "zero_layout": 84,
+        "contents": 80,
+        "empty_contents": 48,
+        "one_floor": 48,
+        "min_image": 16,
+        "equal_uneven": 20,
+        "delegated": 80,
+        "matched_clip_pairs": 140
+      }
+    },
+    "confirmation": {
+      "contexts": 280,
+      "input_sha256": "9284ecda449d1755a459f6343db4a20672f66f5206470af8887650c2ccc7a552",
+      "native_sha256": "5cbd193492cae6faed6dbec582902b2caf72311e33614b66e7994cdc3962b1fb",
+      "counts": {
+        "bounds": 200,
+        "empty_bounds": 48,
+        "contents": 80,
+        "one_cap": 4,
+        "equal_uneven": 20,
+        "delegated": 80,
+        "empty_contents": 20,
+        "one_floor": 20,
+        "min_image": 12
+      }
+    }
+  },
+  "counts": {
+    "bounds": 460,
+    "empty_bounds": 182,
+    "contents": 184,
+    "equal_uneven": 46,
+    "delegated": 184,
+    "empty_contents": 72,
+    "one_floor": 72,
+    "one_cap": 7,
+    "min_image": 29,
+    "zero_layout": 84,
+    "matched_clip_pairs": 140
+  },
+  "contexts": 644,
+  "exact_double_fields": 5796,
+  "replay_sha256": "38f364d17e64b7d9eb8bc0467280ea4a4374084d625df96434b6f2ed8c536b79",
+  "sources": {
+    "native/radius/ShapeRoutes.swift": "1f3dfa6a44bfed4948cd083ed2db44d0b470b2e6d04903742fac26404b9bfe93",
+    "native/radius/cases.py": "ad69816c8a0d947386a91bcbb3c43988bef56bf5ac7d8fe9beaf3e42cfcb2d59",
+    "native/radius/verify.py": "d6a3341f76214e3a265dc36ced4347d8f6f418cb6a6af6993bca90823d3dcf0d"
+  }
+}

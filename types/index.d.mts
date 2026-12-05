@@ -452,6 +452,11 @@ export type MountedShape="rectangle"|"capsule"|"circle"|"continuous"|"circular"|
 export interface MountedShapeElement {readonly mode:"bounds"|"contents";readonly cornerCurve:"continuous"|"circular";readonly elementBounds:Vec4;readonly elementPosition:Vec2;readonly cornerRadius:number;readonly contentsOneValueDistance:number;readonly contentsZeroValueDistance:number;readonly scalars:MountedFilterScalars}
 export function nativeMountedShapeBounds(shape:MountedShape,layoutSize:Vec2):Vec4;
 export function nativeMountedShapeElement(shape:MountedShape,style:OpticalStyle,backdropBounds:Vec4,radius:number,displayScale:number):MountedShapeElement;
+export type PublicMountedShapeRoute=MountedShape|"circularCapsule"|"equalUneven"|"circularUneven";
+export interface PublicMountedShapeState {readonly mode:"bounds"|"contents";readonly cornerCurve:"continuous"|"circular";readonly elementBounds:Vec4;readonly elementPosition:Vec2;readonly cornerRadius:number;readonly contentsOneValueDistance:number;readonly contentsZeroValueDistance:number;readonly contentsScale:1|2;readonly contentImage:ObservedSdfContentImage|null}
+export function nativePublicMountedShapeRoute(shape:PublicMountedShapeRoute,style:OpticalStyle,backdropBounds:Vec4,radius:number):PublicMountedShapeState;
+export interface PublicAnalyticRadiusCandidate {readonly radiusBits:number;readonly maskedShapeWord:0|1}
+export function nativePublicAnalyticRadiusCandidate(shape:PublicMountedShapeRoute,backdropBounds:Vec4,radius:number):PublicAnalyticRadiusCandidate|null;
 export interface MountedAffine {readonly lanes:Vec4;readonly position:Vec2}
 export function nativeMountedAffine(affine:readonly [number,number,number,number,number,number],baseOrigin:Vec2,layoutWidth:number,rtl?:boolean):MountedAffine;
 export type PublicAffine=readonly [number,number,number,number,number,number];

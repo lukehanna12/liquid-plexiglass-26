@@ -733,6 +733,140 @@ pub fn native_observed_sdf_content_image(element_size: Vec2) -> Result<ObservedS
         color_space: "kCGColorSpaceSRGB",
     })
 }
+/// Admitted public model-layer shape families, including explicitly delegated
+/// paths. The enum is a resolved family, not a classifier for arbitrary Path.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PublicMountedShapeRoute {
+    Rectangle,
+    Capsule,
+    Circle,
+    Continuous,
+    Circular,
+    Uneven,
+    Triangle,
+    CircularCapsule,
+    EqualUneven,
+    CircularUneven,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PublicMountedShapeState {
+    pub mode: MountedElementMode,
+    pub corner_curve: MountedCornerCurve,
+    pub element_bounds: [f64; 4],
+    pub element_position: Vec2,
+    pub corner_radius: f64,
+    pub contents_one_value_distance: f64,
+    pub contents_zero_value_distance: f64,
+    pub contents_scale: u8,
+    pub content_image: Option<ObservedSdfContentImage>,
+}
+
+/// Explicit resolved mounted backdrop bounds, including finite collapsed
+/// geometry. Content image is metadata only, not a capture or raster cache.
+pub fn native_public_mounted_shape_route(
+    shape: PublicMountedShapeRoute,
+    regular: bool,
+    backdrop_bounds: [f64; 4],
+    radius: f64,
+) -> Result<PublicMountedShapeState> {
+    use PublicMountedShapeRoute::*;
+    let [x, y, w, h] = backdrop_bounds;
+    if !finite(&backdrop_bounds) || w < 0. || h < 0. || !radius.is_finite() || radius < 0. {
+        return Err(Error("invalid resolved public shape route"));
+    }
+    let contents = matches!(shape, Uneven | Triangle | EqualUneven | CircularUneven);
+    if contents && backdrop_bounds.iter().any(|&v| f64::from(v as f32) != v) {
+        return Err(Error("expected resolved content-backed bounds"));
+    }
+    let d = w.min(h);
+    let corner_radius = match shape {
+        Rectangle | Uneven | Triangle | EqualUneven | CircularUneven => 0.,
+        Capsule | Circle | CircularCapsule => d / 2.,
+        Continuous | Circular => radius.min(d / 2.),
+    };
+    let continuous = (shape == Continuous && radius > 0.) || (shape == Capsule && d > 0.);
+    let pos = if contents {
+        [(x - 8.).floor(), (y - 8.).floor()]
+    } else {
+        [x, y]
+    };
+    let extent = if contents {
+        [(x + w + 8.).ceil() - pos[0], (y + h + 8.).ceil() - pos[1]]
+    } else {
+        [w, h]
+    };
+    if !finite(&extent)
+        || contents
+            && (pos.iter().any(|v| v.abs() > 9007199254740991.) || extent.iter().any(|&v| v < 16.))
+    {
+        return Err(Error("public shape route transport exhausted"));
+    }
+    let content_image = if contents {
+        Some(native_observed_sdf_content_image(extent)?)
+    } else {
+        None
+    };
+    Ok(PublicMountedShapeState {
+        mode: if contents {
+            MountedElementMode::Contents
+        } else {
+            MountedElementMode::Bounds
+        },
+        corner_curve: if continuous {
+            MountedCornerCurve::Continuous
+        } else {
+            MountedCornerCurve::Circular
+        },
+        element_bounds: [0., 0., extent[0], extent[1]],
+        element_position: pos,
+        corner_radius,
+        contents_one_value_distance: if contents {
+            -((if regular { 0.25 } else { 0.36 }) * d).clamp(2., 20.)
+        } else {
+            1.
+        },
+        contents_zero_value_distance: if contents { 8. } else { 0. },
+        contents_scale: if contents { 2 } else { 1 },
+        content_image,
+    })
+}
+
+/// Candidate for the observed positive-size, bounds-backed, explicit-scalar
+/// descriptor route. Does not produce presence flags or infer a sentinel.
+/// A missing candidate is not evidence of a native draw being absent.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PublicAnalyticRadiusCandidate {
+    pub radius_bits: u32,
+    pub masked_shape_word: u8,
+}
+
+pub fn native_public_analytic_radius_candidate(
+    shape: PublicMountedShapeRoute,
+    backdrop_bounds: [f64; 4],
+    radius: f64,
+) -> Result<Option<PublicAnalyticRadiusCandidate>> {
+    let state = native_public_mounted_shape_route(shape, false, backdrop_bounds, radius)?;
+    if state.mode != MountedElementMode::Bounds
+        || backdrop_bounds[2] == 0.
+        || backdrop_bounds[3] == 0.
+    {
+        return Ok(None);
+    }
+    let r = state.corner_radius as f32;
+    if !r.is_finite() {
+        return Err(Error("public analytic radius transport exhausted"));
+    }
+    Ok(Some(PublicAnalyticRadiusCandidate {
+        radius_bits: if r == 0. { 0 } else { r.to_bits() },
+        masked_shape_word: if state.corner_curve == MountedCornerCurve::Continuous {
+            1
+        } else {
+            0
+        },
+    }))
+}
+
 pub fn observed_blur_word(radius: f32, transform: f32, surface: f32) -> Result<f32> {
     if [radius, transform, surface]
         .iter()
@@ -1505,8 +1639,10 @@ pub mod geometry {
         };
         pub use crate::{
             native_mounted_shape_bounds, native_mounted_shape_element,
-            native_mounted_transformed_shape_bounds, MountedCornerCurve, MountedElementMode,
-            MountedShape, MountedShapeElement,
+            native_mounted_transformed_shape_bounds, native_public_analytic_radius_candidate,
+            native_public_mounted_shape_route, MountedCornerCurve, MountedElementMode,
+            MountedShape, MountedShapeElement, PublicAnalyticRadiusCandidate,
+            PublicMountedShapeRoute, PublicMountedShapeState,
         };
         pub use crate::{
             native_sdf_bind_prefix, native_sdf_prepare, NativeSdfDescriptorInput,

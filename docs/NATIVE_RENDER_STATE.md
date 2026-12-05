@@ -222,3 +222,19 @@ public union rule is not the private empty-face omission. All six
 private primary statuses stay unchanged, as no new private caller or
 target clip boundary is established. Pass 04B resolved the historical
 seven triangle narrowing residuals; no new credit is taken for them.
+
+## Sequential program pass 07 | public shape routes and live radius selection
+
+See [NATIVE_PUBLIC_SHAPE_ROUTES.md](NATIVE_PUBLIC_SHAPE_ROUTES.md).
+644 repeated native model-layer contexts qualify explicit shape families,
+collapsed geometry, fixed content-image metadata and distinct curve rules.
+72 independent owned public renderer processes yield 56 exact
+descriptor-present/cache-clear/indirect-absent mode-4 register joins
+and 16 no-completed-materializer observations. Actual raw radius
+and masked shape words and native materializer output are retained;
+the explicit scalar and shape-word/cache-dispatch nodes advance to
+bounded-native. Radius-source remains open; corner mode and materialization
+remain bounded-native. Automatic sentinel, cache-set and indirect public
+producers, arbitrary descriptor writer, private bounds/transform/clip
+and GPU lineage are not inferred. No baseline closure or authored
+extension/default renderer changes.

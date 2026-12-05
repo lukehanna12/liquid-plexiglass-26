@@ -287,3 +287,29 @@ export function nativePublicRectTransform(r,t){
  if(!out.every(Number.isFinite))throw RangeError("Public rectangle projection exhausted");
  return Object.freeze(out);
 }
+
+// Explicit mounted model-layer shape family, with collapsed geometry and
+// content metadata. Never translate these values to private raw descriptor words.
+const publicMountedRoutes=["rectangle","capsule","circle","continuous","circular","uneven","triangle","circularCapsule","equalUneven","circularUneven"];
+export function nativePublicMountedShapeRoute(shape,style,backdropBounds,radius){
+ if(!publicMountedRoutes.includes(shape)||!["regular","clear"].includes(style)||!mountedVector(backdropBounds,4)||backdropBounds[2]<0||backdropBounds[3]<0||!Number.isFinite(radius)||radius<0)throw RangeError("Invalid resolved public shape route");
+ const contents=["uneven","triangle","equalUneven","circularUneven"].includes(shape),[x,y,w,h]=backdropBounds,d=Math.min(w,h);
+ if(contents&&!backdropBounds.every(v=>Math.fround(v)===v))throw RangeError("Expected resolved content-backed bounds");
+ const cornerRadius=contents||shape==="rectangle"?0:["capsule","circle","circularCapsule"].includes(shape)?d/2:Math.min(radius,d/2);
+ const continuous=shape==="continuous"&&radius>0||shape==="capsule"&&d>0;
+ const pos=contents?[Math.floor(x-8),Math.floor(y-8)]:[x,y];
+ const extent=contents?[Math.ceil(x+w+8)-pos[0],Math.ceil(y+h+8)-pos[1]]:[w,h];
+ if(!extent.every(Number.isFinite)||contents&&(!pos.every(Number.isSafeInteger)||extent.some(v=>v<16)))throw RangeError("Public shape route transport exhausted");
+ return Object.freeze({mode:contents?"contents":"bounds",cornerCurve:continuous?"continuous":"circular",elementBounds:Object.freeze([0,0,...extent]),elementPosition:Object.freeze(pos),cornerRadius,contentsOneValueDistance:contents?-Math.min(20,Math.max(2,(style==="regular"?.25:.36)*d)):1,contentsZeroValueDistance:contents?8:0,contentsScale:contents?2:1,contentImage:contents?nativeObservedSdfContentImage(extent):null});
+}
+
+// Candidate only for the observed positive-size explicit scalar analytic
+// route. The caller must establish descriptor/cache/indirect branch presence.
+export function nativePublicAnalyticRadiusCandidate(shape,backdropBounds,radius){
+ const q=nativePublicMountedShapeRoute(shape,"clear",backdropBounds,radius);
+ if(q.mode!=="bounds"||backdropBounds[2]===0||backdropBounds[3]===0)return null;
+ const r=Math.fround(q.cornerRadius);
+ if(!Number.isFinite(r))throw RangeError("Public analytic radius transport exhausted");
+ const v=new DataView(new ArrayBuffer(4));v.setFloat32(0,r===0?0:r);
+ return Object.freeze({radiusBits:v.getUint32(0),maskedShapeWord:q.cornerCurve==="continuous"?1:0});
+}

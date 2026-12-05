@@ -17,7 +17,7 @@ export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransf
 export type {NativeSdfPrefix} from "./index.mjs";
 export type {NativeSdfDescriptorInput,NativeSdfPrepared,NativeSdfGrid} from "./index.mjs";
 
-export {nativeMountedShapeBounds,nativeMountedShapeElement,nativeMountedAffine,nativeMountedAffineChain,nativePublicAffineConcat,nativePublicAffinePoint,nativePublicRectRelations,nativePublicRectTransform,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./index.mjs";
-export type {MountedShape,MountedShapeElement,MountedAffine,NativePublicRectRelations,ObservedSdfContentImage} from "./index.mjs";
+export {nativeMountedShapeBounds,nativeMountedShapeElement,nativePublicMountedShapeRoute,nativePublicAnalyticRadiusCandidate,nativeMountedAffine,nativeMountedAffineChain,nativePublicAffineConcat,nativePublicAffinePoint,nativePublicRectRelations,nativePublicRectTransform,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./index.mjs";
+export type {MountedShape,MountedShapeElement,PublicMountedShapeRoute,PublicMountedShapeState,PublicAnalyticRadiusCandidate,MountedAffine,NativePublicRectRelations,ObservedSdfContentImage} from "./index.mjs";
 export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./index.mjs";
 export type {PublicPathShape,PublicPathElement} from "./index.mjs";

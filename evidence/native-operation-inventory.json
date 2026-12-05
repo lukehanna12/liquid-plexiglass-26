@@ -128,11 +128,11 @@
       "id": "radius-source",
       "status": "open",
       "dependencies": [],
-      "limitation": "Public descriptor selection, private cached and indirect representation presence."
+      "limitation": "Public descriptor selection, private cached and indirect representation presence. Pass 07 retains actual same-thread private descriptor presence and raw radius words for 56 repeated public-only mode-4 occurrences, alongside independently computed mounted shape radius and curve. The finite no-cache explicit-scalar branch is supported. The actual unrestricted writer chain, automatic sentinel, absent descriptor, cache-set and indirect public selection are not established. Sixteen negative occurrences have no completed materializer join, not proof of absent native rendering."
     },
     {
       "id": "scalar-radius-selection",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -144,9 +144,10 @@
         "radius-source"
       ],
       "checks": [
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "native/radius/verify_materializer.py"
       ],
-      "limitation": "Raw sentinel and finite domain; no live all-branch reachability."
+      "limitation": "Raw sentinel and finite domain; no live all-branch reachability. 56 same-thread public native register joins match exact raw radius word and selected scalar: 12 zero raw, two .001 raw, 14 floor-selected and 42 above-floor. Native descriptor-present cache-clear indirect-absent route only; sentinel, null descriptor, exceptional and arbitrary private reachability remain open."
     },
     {
       "id": "corner-mode-selection",
@@ -163,13 +164,14 @@
       ],
       "checks": [
         "scripts/check-native-sdf-joins.py",
-        "native/verify-sdf-floor.py"
+        "native/verify-sdf-floor.py",
+        "native/radius/verify_materializer.py"
       ],
-      "limitation": "Eight causal joins and static floors, not universal public state."
+      "limitation": "Eight causal joins and static floors, not universal public state. Pass 07 adds 56 public-only mode-4 joins with masked word 0/1 and no cache or indirect lanes. Existing mode-5 joins from retained diagnostic intervention and exact floors remain bounded; automatic public mode-5 selection is not demonstrated."
     },
     {
       "id": "shape-word-and-cache-dispatch",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "body": "emit-sdf",
       "ranges": [
         [
@@ -189,9 +191,10 @@
         "radius-source"
       ],
       "checks": [
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "native/radius/verify_materializer.py"
       ],
-      "limitation": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags."
+      "limitation": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags. 56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch remain unresolved."
     },
     {
       "id": "shape-materialization",
@@ -210,9 +213,10 @@
         "shape-word-and-cache-dispatch"
       ],
       "checks": [
-        "native/verify-sdf-materializer.py"
+        "native/verify-sdf-materializer.py",
+        "native/radius/verify_materializer.py"
       ],
-      "limitation": "24 repeated register joins, resolved inputs only."
+      "limitation": "24 repeated register joins, resolved inputs only. Pass 07 adds 56 exact public-only mode-4 materialization joins, 224 Float32 lanes and 56 Float64 extents, using independently retained scale and half-extent registers. Existing 24 repeated private/resolved mode-4/5 materialization joins stay scoped. No actual private upstream bounds/transform/clip proof or public mode-5 producer."
     },
     {
       "id": "prefix-assembly",

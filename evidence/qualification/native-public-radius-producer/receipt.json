@@ -1,0 +1,75 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "One public shape per owned inactive renderer process; same-thread executed register joins in observed no-cache explicit-scalar mode-4 route; no universal source or descriptor-writer proof",
+  "function_sha256": "69c68da8a7aff1899da0a914709a07b9802ff0fa5a4946f55d592f0c858b0b42",
+  "uuid": "C57B87A6-283C-3588-87EF-145BBEE8E257",
+  "checked_instructions": {
+    "0x2fc": "0xf9400ecc",
+    "0x300": "0xb9402d88",
+    "0x304": "0x12000508",
+    "0x344": "0xf940458b",
+    "0x350": "0xb400012b",
+    "0x354": "0xbd410164",
+    "0x358": "0x1e242080",
+    "0x374": "0x394096cb",
+    "0x378": "0x3708074b",
+    "0x3e8": "0x394096cc",
+    "0x3ec": "0x370803ac",
+    "0x3f4": "0xf940256a",
+    "0x3f8": "0xb40005ca",
+    "0x38c": "0x52affc0e",
+    "0x390": "0x6b0e01bf",
+    "0x4b0": "0x1e610852",
+    "0x4b8": "0x1e221006",
+    "0x558": "0x1e229006"
+  },
+  "groups": {
+    "mounted": {
+      "cases": 29,
+      "sha256": "de3a03f1254c65971f7870deb2c36654ad42edd85a368b77a53e302fb7182bd7",
+      "counts": {
+        "processes": 58,
+        "mode4_joins": 42,
+        "circular": 24,
+        "zero_raw": 10,
+        "floor_applied": 12,
+        "continuous": 18,
+        "above_floor": 30,
+        "no_completed_materializer_join": 16
+      }
+    },
+    "default": {
+      "cases": 7,
+      "sha256": "1afbe8626d275b82410e1248b62622c05610fe6278f82c08c9e46323e518954c",
+      "counts": {
+        "processes": 14,
+        "mode4_joins": 14,
+        "continuous": 12,
+        "above_floor": 12,
+        "circular": 2,
+        "zero_raw": 2,
+        "floor_applied": 2
+      }
+    }
+  },
+  "counts": {
+    "processes": 72,
+    "mode4_joins": 56,
+    "circular": 26,
+    "zero_raw": 12,
+    "floor_applied": 14,
+    "continuous": 30,
+    "above_floor": 42,
+    "no_completed_materializer_join": 16
+  },
+  "replay_rows": 56,
+  "replay_sha256": "31de4cb45eee271c5135edd8e3db8cf9670add6a2a99dd4b804980ebae67599c",
+  "sources": {
+    "native/radius/PublicMaterializer.swift": "648195831efe07faceb410d6e0ee3c6056b1bdf1a92d384ddbd6b7a01a19ffbd",
+    "native/radius/PublicDefaultMaterializer.swift": "fa22ed267e38b38527a232b3b11823ca478f092dfcda7319b00875a9ed55073e",
+    "native/radius/PublicMaterializerTrace.py": "7b25cb19a26fcad37b136721ec661991d3fcc1710a9a89b417dc8808f8dead21",
+    "native/radius/materializer_cases.py": "62ddb780d7c34031f8ac1cb4ebeb0479c24f1c8e1f8f8ef328b9bf24e8cf80fb",
+    "native/radius/default_cases.py": "ba9c37170830c595860d114d61102d2e9cc173c4b307b246379b33f6589d7514",
+    "native/radius/verify_materializer.py": "57b425bb6515c43d415496f024f432a685839b92bdb72890792dfb5a1d6f2c01"
+  }
+}

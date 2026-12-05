@@ -44,3 +44,14 @@ nativeSdfBindPrefix / native_sdf_bind_prefix insert exactly 48 validated analyti
 ### Native logical mesh-boundary inputs
 
 The ready descriptor now also returns the native grid-helper input arrays, separate from the external index/vertex generation. Direct routes return no grid. For each axis, the split branch compares the Double threshold to the Float32 un-inset half extent, narrows the lesser value, divides by the Float32 area scale, then inserts the resulting widened offsets into Double face endpoints. Whole-face uses the two endpoints directly. Shifted routes prepend/append the Float32-narrowed union endpoints (widened for coordinate transport) and use the fused Double multiply-add of their difference from the original face endpoint, the widened Float32 area scale and the corresponding signed half extent, followed by Float32 rounding. The four or six logical coordinates and corresponding SDF coordinates preserve the native order rather than sorting or resampling. The Rust grid uses fixed capacity six and an explicit count. JavaScript uses an exact dyadic fused operation, with signed-zero equivalence for coordinate transport. The C witness exercises all five route classes and multiple positive scales and compares every emitted grid coordinate. Grid positions are logical, not display pixels. This does not reconstruct the external mesh helper's indices, raster interpolation, target clip selection or GPU derivative execution.
+
+## Pass 07 public explicit scalar frontier
+
+The source-bound public shape/descriptor observations in
+[NATIVE_PUBLIC_SHAPE_ROUTES.md](NATIVE_PUBLIC_SHAPE_ROUTES.md)
+qualify the additive explicit scalar candidate for the observed positive-size
+bounds-backed public families, on actual no-cache mode-4 occurrences.
+The candidate never returns private presence flags or automatic radius
+sentinel. Resolved cache and indirect inputs still use the existing
+private selector; content-backed and collapsed candidates are absent,
+not inferred analytic shapes. No change to default continuous rendering.

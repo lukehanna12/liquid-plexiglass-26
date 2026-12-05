@@ -251,9 +251,16 @@
         "evidence/qualification/native-public-rectangles/receipt.json",
         "native/bounds/verify.py",
         "tests/native-public-rectangles.test.mjs",
-        "tests/native_public_rectangles.rs"
+        "tests/native_public_rectangles.rs",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection. Pass 04B supersedes the retained finite collapse and seven triangle residuals: 4914/4914 original element topologies, 160495/189680 common exact words; 1885 predicted finite collapses exact, including original confirmation 1155. Remaining coordinate discrepancies, axis-swapped optimized paths and unqualified private selection remain open. Pass 05: 98,304 exact public affine words; 420 mounted contexts with 1,680 exact matrix words and 836/840 positions; 84 clip boundaries. Direct/nested singular descriptions can differ. Exact private descriptor selection remains open. Pass 06 qualifies 17,313 repeated public CoreGraphics rectangle contexts, including 6,561 boundary pairs, 4,096 variable-scale edge cases and 4,096 fractional cases. Independent rational replay matches all 623,268 words and 69,252 flags. Public same-space AABB, intersection/union and separate null/empty/intersects semantics only; private caller selection remains unproved."
+      "limitation": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open. 4,914 owned public path contexts, two exact capture repeats per batch; 4,913 matched model element topologies with finite control-displacement bounds. Confirmation 1155 collapse and prior seven mounted triangle discrepancies retained. Public controls do not establish private shape descriptor selection. Pass 04B supersedes the retained finite collapse and seven triangle residuals: 4914/4914 original element topologies, 160495/189680 common exact words; 1885 predicted finite collapses exact, including original confirmation 1155. Remaining coordinate discrepancies, axis-swapped optimized paths and unqualified private selection remain open. Pass 05: 98,304 exact public affine words; 420 mounted contexts with 1,680 exact matrix words and 836/840 positions; 84 clip boundaries. Direct/nested singular descriptions can differ. Exact private descriptor selection remains open. Pass 06 qualifies 17,313 repeated public CoreGraphics rectangle contexts, including 6,561 boundary pairs, 4,096 variable-scale edge cases and 4,096 fractional cases. Independent rational replay matches all 623,268 words and 69,252 flags. Public same-space AABB, intersection/union and separate null/empty/intersects semantics only; private caller selection remains unproved. Pass 07 extends explicit public mounted shape route state to 644 independently repeated cases including 184 content images, 460 bounds routes, 254 collapsed extents, 140 matched clipping pairs, 14 constructions and 5,796 exact binary64 fields. No arbitrary Path classifier, private clip or native texture lineage."
     },
     {
       "id": "geometry-vector",
@@ -1712,25 +1719,40 @@
         "tests/native_mounted_shape.rs",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
-        "native/geometry/refinement/verify.py"
+        "native/geometry/refinement/verify.py",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure.",
+      "limitation": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 07 retains actual same-thread private descriptor presence and raw radius words for 56 repeated public-only mode-4 occurrences, alongside independently computed mounted shape radius and curve. The finite no-cache explicit-scalar branch is supported. The actual unrestricted writer chain, automatic sentinel, absent descriptor, cache-set and indirect public selection are not established. Sixteen negative occurrences have no completed materializer join, not proof of absent native rendering.",
       "legacyOperation": "radius-source",
       "qualification": "663 actual mounted native cases: 461 bounds and 202 content routes, exact mode and radius/element fields, 558 actual corner-curve reads, independent Python/Rust/JS readback replay."
     },
     {
       "id": "sdf.scalar-radius-selection",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.radius-source"
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "Raw sentinel and finite domain; no live all-branch reachability.",
-      "legacyOperation": "scalar-radius-selection"
+      "limitation": "Raw sentinel and finite domain; no live all-branch reachability. 56 same-thread public native register joins match exact raw radius word and selected scalar: 12 zero raw, two .001 raw, 14 floor-selected and 42 above-floor. Native descriptor-present cache-clear indirect-absent route only; sentinel, null descriptor, exceptional and arbitrary private reachability remain open.",
+      "legacyOperation": "scalar-radius-selection",
+      "qualification": "56 repeated owned public native same-thread register joins; exact source instruction identity and independent arithmetic replay."
     },
     {
       "id": "sdf.corner-mode-selection",
@@ -1742,24 +1764,39 @@
       "evidence": [
         "evidence/native-operation-inventory.json",
         "scripts/check-native-sdf-joins.py",
-        "native/verify-sdf-floor.py"
+        "native/verify-sdf-floor.py",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "Eight causal joins and static floors, not universal public state.",
+      "limitation": "Eight causal joins and static floors, not universal public state. Pass 07 adds 56 public-only mode-4 joins with masked word 0/1 and no cache or indirect lanes. Existing mode-5 joins from retained diagnostic intervention and exact floors remain bounded; automatic public mode-5 selection is not demonstrated.",
       "legacyOperation": "corner-mode-selection"
     },
     {
       "id": "sdf.shape-word-and-cache-dispatch",
       "family": "geometry",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [
         "sdf.radius-source"
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags.",
-      "legacyOperation": "shape-word-and-cache-dispatch"
+      "limitation": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags. 56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch remain unresolved.",
+      "legacyOperation": "shape-word-and-cache-dispatch",
+      "qualification": "56 repeated owned public native same-thread register joins; exact source instruction identity and independent arithmetic replay."
     },
     {
       "id": "sdf.shape-materialization",
@@ -1773,9 +1810,16 @@
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-materializer.py"
+        "native/verify-sdf-materializer.py",
+        "docs/NATIVE_PUBLIC_SHAPE_ROUTES.md",
+        "evidence/qualification/native-public-shape-routes/receipt.json",
+        "evidence/qualification/native-public-radius-producer/receipt.json",
+        "native/radius/verify.py",
+        "native/radius/verify_materializer.py",
+        "tests/native-public-shape-routes.test.mjs",
+        "tests/native_public_shape_routes.rs"
       ],
-      "limitation": "24 repeated register joins, resolved inputs only.",
+      "limitation": "24 repeated register joins, resolved inputs only. Pass 07 adds 56 exact public-only mode-4 materialization joins, 224 Float32 lanes and 56 Float64 extents, using independently retained scale and half-extent registers. Existing 24 repeated private/resolved mode-4/5 materialization joins stay scoped. No actual private upstream bounds/transform/clip proof or public mode-5 producer.",
       "legacyOperation": "shape-materialization"
     },
     {
@@ -2890,7 +2934,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "ca48f0a79c0f1f8c34ca2c641b87b20f6f3215bb",
+      "gitBlob": "a280dd0bee4a4afa9c0b019c744189f9d0600b26",
       "classification": "mixed",
       "operations": [
         "comp-topology",
@@ -2905,6 +2949,7 @@
         "optics-outer-refraction",
         "sdf.bounds-source",
         "sdf.clip",
+        "sdf.corner-mode-selection",
         "sdf.draw-topology",
         "sdf.grid-helper-inputs",
         "sdf.half-extents",
@@ -2913,6 +2958,7 @@
         "sdf.rectangle-expansion-union",
         "sdf.scalar-radius-selection",
         "sdf.shape-materialization",
+        "sdf.shape-word-and-cache-dispatch",
         "sdf.transform",
         "sdf.transform-source",
         "source-capture",
@@ -3230,7 +3276,7 @@
     },
     {
       "path": "types/api-geometry-field.d.mts",
-      "gitBlob": "72872836b20fac37bc34cbf64f65cd7b89345244",
+      "gitBlob": "6b753132ea8dd9426bca43f01676f0320991433b",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -3426,13 +3472,18 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "37ee352625f6e2a6f5cedf01844e3eb3e324bcfb",
+      "gitBlob": "90c2bbec4d78e8dc9f7cabb8e0acd591fda4d39b",
       "classification": "host",
       "operations": [
         "env-public",
         "geometry-public",
         "material-bind-layout",
-        "numeric-transport"
+        "numeric-transport",
+        "sdf.corner-mode-selection",
+        "sdf.radius-source",
+        "sdf.scalar-radius-selection",
+        "sdf.shape-materialization",
+        "sdf.shape-word-and-cache-dispatch"
       ],
       "exclusion": null
     },
@@ -3739,7 +3790,7 @@
     },
     {
       "path": "web/api-geometry-field.mjs",
-      "gitBlob": "afd65101802c139639113f9f4b8e825da9c6682c",
+      "gitBlob": "fd80e4b71572835e40ac52a3c3444720cdefd0e8",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4296,7 +4347,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "5854c2632a1df1d08fb5f7a6218ef5b84feb5634",
+      "gitBlob": "6a03332319494ebadf506d647d4863fe759c933a",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4506,7 +4557,7 @@
     },
     {
       "path": "web/public-scalars.mjs",
-      "gitBlob": "0516601f5677382096b430cef498db4d229bfdf6",
+      "gitBlob": "5c57b9df84ec0eeb64d8eedb3b44f35c9a7c45d3",
       "classification": "bounded-native",
       "operations": [
         "comp-topology",
@@ -4518,8 +4569,12 @@
         "optics-outer-refraction",
         "sdf.bounds-source",
         "sdf.clip",
+        "sdf.corner-mode-selection",
         "sdf.radius-source",
         "sdf.rectangle-expansion-union",
+        "sdf.scalar-radius-selection",
+        "sdf.shape-materialization",
+        "sdf.shape-word-and-cache-dispatch",
         "sdf.transform-source",
         "source-capture",
         "source-mip-dimensions",
@@ -4816,7 +4871,7 @@
       ]
     },
     {
-      "annotationSHA256": "be1ccd6de28d4e63cc20721b66872a52f007095c428395b8c6d5931f75dc505f",
+      "annotationSHA256": "ee1939bcbd9c97a9cb5cc562de18a17a97a87fdac7805ba57c8b0bdd43b9eabc",
       "path": "web/public-scalars.mjs",
       "anchor": "Explicit native caller ABI",
       "operations": [
@@ -5233,7 +5288,7 @@
       ]
     },
     {
-      "annotationSHA256": "f365c4838864bea8ff7f4a0e7f695f185b0c474819e4093595402f57ea8b105c",
+      "annotationSHA256": "ee8ad9c0b44f56a0fa8be52e0e7f1e3f5f857f0b38f341be86e526394d4cafd7",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -5984,7 +6039,7 @@
       ]
     },
     {
-      "annotationSHA256": "5ed5aa565212b3cceba0fa133e788a791d93f58ee3ec5f807c317c56e52d7926",
+      "annotationSHA256": "56ced9e4d0ec48325022d6be5b033fda18e1389dc269dff9f9d05742baf64cc9",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -6641,7 +6696,7 @@
       ]
     },
     {
-      "annotationSHA256": "378421bc8378ade917113427eb96a867819afdc059d0fa565571726a5496e39f",
+      "annotationSHA256": "1701290d69d18c5c985dbfb3a96b32124ac939bedeb22475c95fe188d1ca7552",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6703,7 +6758,7 @@
       ]
     },
     {
-      "annotationSHA256": "16c39714838f69be820073826e8377519346fede0ac02b96a2313445da693ab1",
+      "annotationSHA256": "80f65dcb5f5b62e0cdf65a5f21f408afa655ea11b13e2053d51a9a20d7fdc787",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -6867,7 +6922,7 @@
       ]
     },
     {
-      "annotationSHA256": "ca15e42fb8a1e0ee4edd801e40cbe879270bec7ce602fb6b49a88e6cd19608cb",
+      "annotationSHA256": "83e1114e579c265af8f17f224da9cbaea3278c8308ad28afbb8be3a1635e6842",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -6937,7 +6992,7 @@
       ]
     },
     {
-      "annotationSHA256": "6458a1a1a30d847c72b69a80c56ae4cafc955f9bf5ec05093f38775d7adf7cfd",
+      "annotationSHA256": "f01e6629b569527a566961c21d8d436b864a451d5972dfdcfb279274798e0689",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7095,7 +7150,7 @@
       ]
     },
     {
-      "annotationSHA256": "0619bf53bbebc52c48ae0d9a9ebebc775e6e62ebd5db5ae7b4ef69b614114511",
+      "annotationSHA256": "c26b5f7ff565a7c81ba2b0bdee3bfd65a7d49a3d2359f6cb8777f2488a2d429e",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7196,7 +7251,7 @@
       ]
     },
     {
-      "annotationSHA256": "bef8f86be6b045df1ab5e5384432c71eaaca26fa6caa6e689027d2e83530e063",
+      "annotationSHA256": "974244698c7ca76afb2c5107fb52993ee74e129abc69e7216d0a8a508ae15047",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7279,7 +7334,7 @@
       ]
     },
     {
-      "annotationSHA256": "caa1cce75db7bbd27712294968c56e728fbde489309304be76141099c9e9feaa",
+      "annotationSHA256": "de6247e5351d9d5649f102095b48b93bed2add1e825ec5450eb664cab1106068",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7354,7 +7409,7 @@
       ]
     },
     {
-      "annotationSHA256": "8d5ff3298f11df8b3c9c7a99e61c74b1e102d41e6129b8fc58e72f8ee37ab623",
+      "annotationSHA256": "eb3c2d13935a905b01cd01a81ae033ffbb5c8f70eb4db0f89c95b91619ef3bf1",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -7363,7 +7418,7 @@
       ]
     },
     {
-      "annotationSHA256": "40d02d850c8f8d285d9300fb73c9020228f576c855385613b27ec7efb6975aaf",
+      "annotationSHA256": "d896b2bc78b05d6d1e9f027278abe3429031b130ad72ead94039f0e63a00bcb8",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -7392,7 +7447,7 @@
       ]
     },
     {
-      "annotationSHA256": "c80027e2a82a7cccb11ebc010dc84d7a6465c0c257b28137d64da5520438b84d",
+      "annotationSHA256": "f983b097e446378b99c2d1712b4774ad139938de438411ba2bdfa73472ae09f4",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9038,7 +9093,7 @@
       ]
     },
     {
-      "annotationSHA256": "0a32924960e230e61a85b7ad24b71b811019fe6d3368f75305cc9890a70272bb",
+      "annotationSHA256": "76146d45973e2655f3b14923d3b7cce8e3b6000167c9c1a4f330ce482ff3765f",
       "path": "web/public-scalars.mjs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
@@ -10049,7 +10104,7 @@
       ]
     },
     {
-      "annotationSHA256": "30c378abba10247e22e4af08680fd687106af100fdbb7094dbee43af39d46420",
+      "annotationSHA256": "905728d4032ecf18a3565382fe633453f9e8a5c0f8fa550d6d440cdd00a77b93",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -10078,7 +10133,7 @@
       ]
     },
     {
-      "annotationSHA256": "7db1900b87af27445b730861f3c8518102ab34993fcd39f796a685edfe0b0c5c",
+      "annotationSHA256": "899fe434016ba1330da952b96bd781a22489c69587859690db6a9f5a701bd092",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeReadbackTransformScale",
       "operations": [
@@ -10098,7 +10153,7 @@
       ]
     },
     {
-      "annotationSHA256": "3889b9b62d3927a53fca7db02e68360aba7a4c4ab03ca9669190271b7adccf5c",
+      "annotationSHA256": "e49544479d2f9ad4d5469769918a8b96f78eb660e16ef13e382d60504018e193",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativeResolvedBlur",
       "operations": [
@@ -10214,7 +10269,7 @@
       ]
     },
     {
-      "annotationSHA256": "daab0a4c5b4eb1820177a98cc94bb655d9a44736d99e4d5354cd4ca569b36c61",
+      "annotationSHA256": "7a603599f7978c19e8836117b967f9c4c4461ebd34670e257f522bd9d6f0bb3e",
       "path": "web/public-scalars.mjs",
       "anchor": "const dimension=Math.floor(f(Math.log2(f(Math.max(width,height)))))+1;",
       "operations": [
@@ -10258,7 +10313,7 @@
       ]
     },
     {
-      "annotationSHA256": "0ee0967d4ebae95e6c28239b5877b59893e7b4233d8b2475e6c48fb39d62cc14",
+      "annotationSHA256": "b84bed61d731ca4a5cf457896cc1b5f5304c975ee7003542a3bbf15f9f0d97ba",
       "path": "web/public-scalars.mjs",
       "anchor": "const [a,b,c,d]=affine,squared=",
       "operations": [
@@ -10391,7 +10446,7 @@
       ]
     },
     {
-      "annotationSHA256": "fa7d04df915076be59a5a828dd77c392ae059a1902db57fe77f1027c16aa2107",
+      "annotationSHA256": "dc91038b557eb2eebf3c4803152434561788c61ebae406ce68bd5f1899f8bc79",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -10969,7 +11024,7 @@
       ]
     },
     {
-      "annotationSHA256": "2917430e362117543bcd3e3c71acd0656b92c14875fc66d2f93d6d2d64a4d884",
+      "annotationSHA256": "18dccded3a8a7e4f5988a5988c2ce944af4d67d6a5ac9ff91d51928277e18973",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -10998,7 +11053,7 @@
       ]
     },
     {
-      "annotationSHA256": "e73e082a710f4d669fdaf9ffc3fa58debd15117463106ac9c3d7d40c03485038",
+      "annotationSHA256": "bc048e9aad5a9281ca48eec1bb81c6b7b8d4c67144ff18df28377b74f4dcf454",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11069,7 +11124,7 @@
       ]
     },
     {
-      "annotationSHA256": "f2835ac11bfbbc68aa10631d2d8dadcbfe8a310c7fa056e3aebab9342635bdef",
+      "annotationSHA256": "c55e501546fa574e6aab62875f921872eeaf06d820ad48d34f175ca4bb67e94b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11119,7 +11174,7 @@
       ]
     },
     {
-      "annotationSHA256": "21ea4ba043ac06a503b43fdc0565845e53b1f3876a6343102e218f328cf4defa",
+      "annotationSHA256": "168f777924dadb211e0972c4ce5069f425f5d995ae60e10fb9df30fffb84aa22",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11169,7 +11224,7 @@
       ]
     },
     {
-      "annotationSHA256": "bb5e117cbb80dfc91da28c3003e6f543d58edf90ce3a9a2c50e928036c7be871",
+      "annotationSHA256": "af74ba9cbc1bf57ff49d8896e225e0b8d6d8c3059d4d9f78e84a2e584776f274",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11219,7 +11274,7 @@
       ]
     },
     {
-      "annotationSHA256": "81f7424c626542913f5e25bdfcf5c740b4507070c870ac6b23aba9736340713b",
+      "annotationSHA256": "c91d67935e7839c6b08e0eb187e66c05f73c53ff468eae87dccae74a72722a47",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -11269,7 +11324,7 @@
       ]
     },
     {
-      "annotationSHA256": "204f8400c5a4ecc069838200eca3fb491df8f534e22737b8229af92f11870493",
+      "annotationSHA256": "a7c31e2f3edc51dd57f7a0ee0586fd2e059a914eee09c66f4b1d986c8578617d",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -11298,7 +11353,7 @@
       ]
     },
     {
-      "annotationSHA256": "63f44a4e720467d2e16395be11ca78347bd317134ebaa3e938a72ae8de6ab63f",
+      "annotationSHA256": "ac3fa73ac3b6da18f4b8e4aba11090bd169bc660ea681313f89312065a011d1a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -11309,7 +11364,7 @@
       ]
     },
     {
-      "annotationSHA256": "2029af47fe465d82eea3aab91dd9b103828953027c35d8c14d3e0769a2878d59",
+      "annotationSHA256": "f5b4b91c2bde84b3f49ebc098c10bf81c4f1662c25de17d2a6fb68a287000002",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -11320,7 +11375,7 @@
       ]
     },
     {
-      "annotationSHA256": "eca32b0472eeac0fc18a93eec9bcd8759579e427cf9e32b994e3b633fc0bb57f",
+      "annotationSHA256": "d00e11a04bf0ab108ac064014627f12b541277f18463a73bb8778b1ddb1d50b3",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativePublicRectRelations",
       "operations": [
@@ -11331,7 +11386,7 @@
       ]
     },
     {
-      "annotationSHA256": "9092f4e39b3ab6b9a335872911dd85de59324c9aa4c215c293d6c177d1326d6c",
+      "annotationSHA256": "1a91e5e5c2067fb915eb97a2fd123297dd0b9a2158c776a9ff96f18b6141a5cc",
       "path": "web/public-scalars.mjs",
       "anchor": "export function nativePublicRectTransform",
       "operations": [
@@ -11339,6 +11394,58 @@
         "sdf.bounds-source",
         "sdf.clip",
         "sdf.rectangle-expansion-union"
+      ]
+    },
+    {
+      "annotationSHA256": "a705d618e94a87453c64eda4d9a96c2a25aec110f4b0e4b729482311ab7e73de",
+      "path": "rust/lib.rs",
+      "anchor": "pub fn native_public_mounted_shape_route",
+      "operations": [
+        "geometry-public",
+        "sdf.radius-source",
+        "sdf.scalar-radius-selection",
+        "sdf.corner-mode-selection",
+        "sdf.shape-word-and-cache-dispatch",
+        "sdf.shape-materialization"
+      ]
+    },
+    {
+      "annotationSHA256": "af74d028b6a38ce7fcecfbf556fa1776eb934152974ccb3d7c0b55c3b1658573",
+      "path": "rust/lib.rs",
+      "anchor": "pub fn native_public_analytic_radius_candidate",
+      "operations": [
+        "geometry-public",
+        "sdf.radius-source",
+        "sdf.scalar-radius-selection",
+        "sdf.corner-mode-selection",
+        "sdf.shape-word-and-cache-dispatch",
+        "sdf.shape-materialization"
+      ]
+    },
+    {
+      "annotationSHA256": "81cafcb05573fd83bc3edb2f80f493886b503af70c327542cd86593af3302efc",
+      "path": "web/public-scalars.mjs",
+      "anchor": "export function nativePublicMountedShapeRoute",
+      "operations": [
+        "geometry-public",
+        "sdf.radius-source",
+        "sdf.scalar-radius-selection",
+        "sdf.corner-mode-selection",
+        "sdf.shape-word-and-cache-dispatch",
+        "sdf.shape-materialization"
+      ]
+    },
+    {
+      "annotationSHA256": "97d666c020dfc8917447248cbd33d19c8a02884986145989739fe28af9bea043",
+      "path": "web/public-scalars.mjs",
+      "anchor": "export function nativePublicAnalyticRadiusCandidate",
+      "operations": [
+        "geometry-public",
+        "sdf.radius-source",
+        "sdf.scalar-radius-selection",
+        "sdf.corner-mode-selection",
+        "sdf.shape-word-and-cache-dispatch",
+        "sdf.shape-materialization"
       ]
     }
   ],
@@ -12644,6 +12751,34 @@
         "Two independent owned AArch64 processes report FPCR=0 and reproduce 15,972 raw results",
         "Exact rational nearest-even binary32/64 fused, conversion, arithmetic and square-root controls",
         "Direct f64/f32-to-binary16 instruction controls, signed zero, subnormal, overflow, ties and integer conversion"
+      ]
+    },
+    {
+      "id": "sdf-scalar-radius-selection-public-register-joins-25f80",
+      "operation": "sdf.scalar-radius-selection",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-public-radius-producer/receipt.json",
+      "sha256": "9b3874ea00934d4d155daf6d2079f66816d9b1f46cf5562f038003596f03f6dd",
+      "check": "native/radius/verify_materializer.py",
+      "remaining": "56 same-thread public native register joins match exact raw radius word and selected scalar: 12 zero raw, two .001 raw, 14 floor-selected and 42 above-floor. Native descriptor-present cache-clear indirect-absent route only; sentinel, null descriptor, exceptional and arbitrary private reachability remain open.",
+      "qualifiedSubclaims": [
+        "56 same-thread public native register joins match exact raw radius word and selected scalar: 12 zero raw, two .001 raw, 14 floor-selected and 42 above-floor. Native descriptor-present cache-clear indirect-absent route only; sentinel, null descriptor, exceptional and arbitrary private reachability remain open."
+      ]
+    },
+    {
+      "id": "sdf-shape-word-and-cache-dispatch-public-register-joins-25f80",
+      "operation": "sdf.shape-word-and-cache-dispatch",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-public-radius-producer/receipt.json",
+      "sha256": "9b3874ea00934d4d155daf6d2079f66816d9b1f46cf5562f038003596f03f6dd",
+      "check": "native/radius/verify_materializer.py",
+      "remaining": "56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch remain unresolved.",
+      "qualifiedSubclaims": [
+        "56 live public-only joins observe actual descriptor masked shape word (26 zero, 30 one), cache flag byte zero and indirect absent at executed instructions, then exact mode-4 materialization. Cache-set, indirect presence, other masked words, raw full shape word and universal public dispatch"
       ]
     }
   ],
