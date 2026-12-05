@@ -13,7 +13,8 @@ const {half:fallback}=await load(current.replace('typeof Math.f16round==="functi
 test("platform binary16 rounding and fallback preserve all midpoint and adjacent controls",()=>{
  const reviewed=readFileSync(new URL("benchmarks/baselines/native-sdf-prefix/web-native-field.mjs.prior",root),"utf8");
  assert.equal(specializeHalfRound(source),reviewed);
- assert.ok(current.startsWith(reviewed));
+ const prior=readFileSync(new URL("benchmarks/baselines/native-cpu-precision/web-native-field.mjs.prior",root),"utf8");
+ assert.ok(prior.startsWith(reviewed)); // Current source is bound by the subsequent reviewed precision layer.
  const b=new DataView(new ArrayBuffer(8));
  const neighbor=(x,d)=>{b.setFloat64(0,x);b.setBigUint64(0,b.getBigUint64(0)+BigInt(d));return b.getFloat64(0)};
  let count=0;

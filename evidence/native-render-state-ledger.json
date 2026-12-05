@@ -150,12 +150,16 @@
     {
       "id": "numeric-cpu",
       "family": "numeric",
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "dependencies": [],
       "evidence": [
-        "docs/NATIVE-SDF-PREFIX.md"
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
-      "limitation": "Retained CPU Float32/Float64 boundaries and fused lanes; global FPCR and conversion domain not proved."
+      "limitation": "Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved."
     },
     {
       "id": "numeric-gpu",
@@ -175,9 +179,13 @@
         "numeric-cpu"
       ],
       "evidence": [
-        "docs/EVIDENCE_POLICY.md"
+        "docs/EVIDENCE_POLICY.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
-      "limitation": "Portable rebasing and precision dispatch; native target-coordinate rounding and precision semantics not globally qualified."
+      "limitation": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified."
     },
     {
       "id": "numeric-derivatives",
@@ -403,7 +411,9 @@
         "numeric-cpu"
       ],
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
     },
@@ -486,7 +496,9 @@
         "numeric-cpu"
       ],
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
     },
@@ -1418,7 +1430,9 @@
         "display-dither"
       ],
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Fixed target encodings and XR residuals; native active-display complete chain."
     },
@@ -1464,7 +1478,9 @@
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Nonidentity live branch not certified; identity fallback separately observed in prior trace.",
       "legacyOperation": "transform"
@@ -1556,7 +1572,9 @@
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Native Float32 transport; upstream inputs not fully identified.",
       "legacyOperation": "half-extents"
@@ -1695,7 +1713,9 @@
       ],
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "limitation": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open.",
       "legacyOperation": "grid-helper-inputs"
@@ -2260,10 +2280,11 @@
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "native/verify-native-focus-coordinate.py",
         "tests/native-focus-coordinate.test.mjs",
-        "tests/native_focus_coordinate.rs"
+        "tests/native_focus_coordinate.rs",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
-      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, extreme and nonfinite inputs remain unqualified.",
-      "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt."
+      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport.",
+      "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt. Supplement: 1,024 public finite-input boundary contexts, 5,120 exact fields including subnormal/signed-zero/overflow results; explicit library rejection of overflow."
     },
     {
       "id": "time-material-focus-spring",
@@ -2833,14 +2854,16 @@
     },
     {
       "path": "rust/output_color.rs",
-      "gitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
+      "gitBlob": "78dfa276754857fbe0e113b19980e6e79c2143f6",
       "classification": "bounded-native",
       "operations": [
         "display-dither",
         "display-edr",
         "display-encode",
         "display-transfer",
-        "display-working-space"
+        "display-working-space",
+        "numeric-cpu",
+        "numeric-transport"
       ],
       "exclusion": null
     },
@@ -3746,7 +3769,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "fbf7ad64612489578f6040805b6c5e5cfa0e9de3",
+      "gitBlob": "ee4a87281e9ed666dbec9d8f673b0e5be325859b",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -3757,6 +3780,8 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "numeric-cpu",
+        "numeric-transport",
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
@@ -4133,7 +4158,7 @@
     },
     {
       "path": "web/native-affine.mjs",
-      "gitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
+      "gitBlob": "c1b1205baf3a0efadb964131f095f64176e18e11",
       "classification": "bounded-native",
       "operations": [
         "material-face-matrix",
@@ -4236,7 +4261,7 @@
     },
     {
       "path": "web/native-field.mjs",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "mixed",
       "operations": [
         "geometry-coverage",
@@ -5455,12 +5480,13 @@
       ]
     },
     {
-      "annotationSHA256": "3125a40504389e1a949ada9cbc394459311594aaad0175652375d44e4de246bf",
+      "annotationSHA256": "572139a4d32edb580f508923a9fcd59094ba0042a2f0073081f37c6d27b53ac1",
       "path": "web/native-affine.mjs",
       "anchor": "Resolved inputs only; adaptive selection is not inferred.",
       "operations": [
         "material-face-matrix",
-        "numeric-cpu"
+        "numeric-cpu",
+        "numeric-transport"
       ]
     },
     {
@@ -5560,7 +5586,7 @@
       ]
     },
     {
-      "annotationSHA256": "f6ed07efd2b67bda9d519a15750cea0661f489138b7c49e0df142d5ffd92cddb",
+      "annotationSHA256": "e0e17617a36a6c48eeefde6486369f6fba3411af168a4ea3d6aaad59005e7112",
       "path": "web/native-field.mjs",
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
       "operations": [
@@ -5917,7 +5943,7 @@
       ]
     },
     {
-      "annotationSHA256": "a3154985391ce53c29ac6ec77a9707ae320fd26e95b5582a6f8df2aca1a62710",
+      "annotationSHA256": "a6109f9ebf01b3b5e96c3a59e454abbe8620195f3f097d31e7ffe0e66855d4d8",
       "path": "rust/output_color.rs",
       "anchor": "pub fn encode_fixed_output",
       "operations": [
@@ -5925,7 +5951,9 @@
         "display-edr",
         "display-encode",
         "display-transfer",
-        "display-working-space"
+        "display-working-space",
+        "numeric-cpu",
+        "numeric-transport"
       ]
     },
     {
@@ -10138,7 +10166,7 @@
       ]
     },
     {
-      "annotationSHA256": "cf36eb23e71f9db33e9d70724ab32e012cb9a959dfdfa1345d3a3b17c38745bc",
+      "annotationSHA256": "2d56cb8ec457c8353305850ad7d42568a85e48f86982395f823c3916dd2e8d6e",
       "path": "rust/output_color.rs",
       "anchor": "const XR_SRGB_THRESHOLDS",
       "operations": [
@@ -10146,7 +10174,9 @@
         "display-edr",
         "display-encode",
         "display-transfer",
-        "display-working-space"
+        "display-working-space",
+        "numeric-cpu",
+        "numeric-transport"
       ]
     },
     {
@@ -10162,7 +10192,7 @@
       ]
     },
     {
-      "annotationSHA256": "c0a27d7b037140dc69777d2901c93ea0b9a03a0b31d87e646eff0fcc73d58976",
+      "annotationSHA256": "cc31b249d06377d23b0142f9d8ce7be5ebbef6537340bd1dc6e5fdcd35c5a9f2",
       "path": "rust/output_color.rs",
       "anchor": "const BGRA8_SRGB_THRESHOLDS",
       "operations": [
@@ -10170,7 +10200,9 @@
         "display-edr",
         "display-encode",
         "display-transfer",
-        "display-working-space"
+        "display-working-space",
+        "numeric-cpu",
+        "numeric-transport"
       ]
     },
     {
@@ -10544,7 +10576,7 @@
       ]
     },
     {
-      "annotationSHA256": "d86ed18dfac29265b69c2ef5a6d4b76c2cec8bad2ed4058f27d6661cabd74802",
+      "annotationSHA256": "3a50c0dc07234f7ba1bfc5ea4e58788eb467af2c975f8d3db4913e011b8e9a18",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -10556,6 +10588,8 @@
         "feedback-notification",
         "feedback-reduction",
         "feedback-target",
+        "numeric-cpu",
+        "numeric-transport",
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
@@ -10766,7 +10800,7 @@
       ]
     },
     {
-      "annotationSHA256": "4ade44d462703e5b3240ed4e0afcff1430f90b94fdfcbb63ee8280163ec30e0e",
+      "annotationSHA256": "0b1eacc0adb877c977adcc1d3570482f8f81c7d46074c4282dbfc97ea6e6d70c",
       "path": "web/native-field.mjs",
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
       "operations": [
@@ -10845,7 +10879,7 @@
       ]
     },
     {
-      "annotationSHA256": "816371ef413fc7fabd3f31c80f9713d0bfa6a3a4b97e980e0c6ff7928d6ae7bf",
+      "annotationSHA256": "1b6623f7be2b6d1e7d2f843a50863b760aac3338a79c55c3ee5b3d36bf0962a0",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfMaterialize(",
       "operations": [
@@ -10866,7 +10900,7 @@
       ]
     },
     {
-      "annotationSHA256": "a5e7ec0dca7604de352ab4600a6b3ea4ad933d6b3b8475f77a56f19521749692",
+      "annotationSHA256": "3754afe91535b6ce586b9eda089d9c1cad3a2ba3727888a41e28f5030cda32e7",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfTransform",
       "operations": [
@@ -10916,7 +10950,7 @@
       ]
     },
     {
-      "annotationSHA256": "2e41357c9e4f0ed358d84df18c33c4a0b0c6f31fb14e3f81474409616f709a7a",
+      "annotationSHA256": "7c94dc1351c0b1867a7f697a83317381605ac7b7240d0cbbaa93b4c38cee4cf4",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfSelectShape",
       "operations": [
@@ -10966,7 +11000,7 @@
       ]
     },
     {
-      "annotationSHA256": "26e28a67c4337326e8177c17b68002cfafab0c808024c0cffe9427f81e1acd7a",
+      "annotationSHA256": "a0f6055d9cdc926f8dfa93666e97b6df50e5b8e81ab22f366e8ab3c8578d562a",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfBounds",
       "operations": [
@@ -11016,7 +11050,7 @@
       ]
     },
     {
-      "annotationSHA256": "8f669d83527555ba7dd6749e1fd4fb79938e6034f1069ce93cdf2c5f05d83342",
+      "annotationSHA256": "3abc6f76f0d5c895596bba3fb39caae98ad03a6345ed37f6497f05ce87a95239",
       "path": "web/native-field.mjs",
       "anchor": "export function nativeSdfPrepare",
       "operations": [
@@ -11066,7 +11100,7 @@
       ]
     },
     {
-      "annotationSHA256": "5c23d78a15e4d56152735feb0ec99d0f7c38c9fb57983ba1fdd8ddb579aab40d",
+      "annotationSHA256": "fe218c78014ca41ec6016dcc27a28d2c6e321c2a4b0235e852be9bede08d8d5f",
       "path": "web/native-field.mjs",
       "anchor": "function sdfResolvedGrid",
       "operations": [
@@ -12403,6 +12437,22 @@
       "sha256": "f930a663bc4cfd67c514098865ded94b0cc728f1a5768a08a3817150877ba574",
       "check": "native/verify-native-mounted-shape.py",
       "remaining": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open."
+    },
+    {
+      "id": "numeric-cpu-owned-instructions-25f80",
+      "operation": "numeric-cpu",
+      "from": "instruction-derived",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-numeric-contract/receipt.json",
+      "sha256": "2d0e21914a99c5ea05f9970faba89f4b134b9150a6f55422dca79c3d81435f71",
+      "check": "native/numeric/verify.py",
+      "remaining": "Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved.",
+      "qualifiedSubclaims": [
+        "Two independent owned AArch64 processes report FPCR=0 and reproduce 15,972 raw results",
+        "Exact rational nearest-even binary32/64 fused, conversion, arithmetic and square-root controls",
+        "Direct f64/f32-to-binary16 instruction controls, signed zero, subnormal, overflow, ties and integer conversion"
+      ]
     }
   ],
   "inventoryAdmissions": [
@@ -12628,5 +12678,6 @@
       "reason": "New proper explicit public color-resolution or composed animation sub-operation; immutable baseline denominator unchanged.",
       "evidence": "evidence/qualification/native-color-resolution/receipt.json"
     }
-  ]
+  ],
+  "precisionContract": "evidence/native-numeric-contract.json"
 }

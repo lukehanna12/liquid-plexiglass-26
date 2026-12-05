@@ -118,3 +118,14 @@ command-buffer state, event/resource labels and GPU timing. All 49,152
 half words match the independent numerical replay. This infrastructure
 result does not close any baseline uncertainty or establish actual native
 Glass GPU program or active-display lineage.
+
+## Sequential program pass 02 | CPU and transport contracts
+
+See [NATIVE_NUMERIC_CONTRACT.md](NATIVE_NUMERIC_CONTRACT.md) and
+`evidence/native-numeric-contract.json`. The 153-operation precision
+crosswalk and exact owned CPU boundary corpus strengthen numeric-cpu from
+instruction-derived to bounded-native on the pinned ordinary CPU domain.
+No original operation or Oracle obligation is fully closed; the parent
+numeric-transport remains portable. Corrected FMA and signed-zero handling,
+exact integer binary16 value conversion and fixed-width operand validation
+do not change the continuous geometry, GPU shader or authored extensions.

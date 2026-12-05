@@ -673,8 +673,8 @@
       "path": "web/native-affine.mjs",
       "line": 2,
       "anchor": "Resolved inputs only; adaptive selection is not inferred.",
-      "scope": "Portable sparse evaluation and binary32 FMA emulation; no claim of unrestricted native selection, timing or final compositor fidelity.",
-      "gitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
+      "scope": "Portable sparse evaluation and binary32 FMA emulation; no claim of unrestricted native selection, timing or final compositor fidelity. Shared resolved finite binary32 FMA uses exact product and TwoSum residual, including the IEEE finite/infinite midpoint. Owned AArch64 FMADD controls and exact rational reference; no native private execution mode or producer inference.",
+      "gitBlob": "c1b1205baf3a0efadb964131f095f64176e18e11",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -719,10 +719,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 87,
+      "line": 88,
       "anchor": "Standard binary16 rounding when available; original arithmetic fallback.",
-      "scope": "Portable standards-based CPU half rounding, exhaustive boundary controls and original fallback. Not a claim about native GPU execution or full optical equivalence.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Portable standards-based CPU half rounding, exhaustive boundary controls and original fallback. Not a claim about native GPU execution or full optical equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -879,10 +879,10 @@
     },
     {
       "path": "rust/output_color.rs",
-      "line": 195,
+      "line": 211,
       "anchor": "pub fn encode_fixed_output",
-      "scope": "Finite output conversion models, not a recovered active-display chain; retained XR residuals remain explicit. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
-      "gitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
+      "scope": "Finite output conversion models, not a recovered active-display chain; retained XR residuals remain explicit. Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified. Portable IEEE nearest-even f64-to-binary16 value conversion uses exact bit significand and exponent arithmetic rather than host log2; signed zero/infinity and canonical NaN policy explicit. Native fixed target truncation, XR and BGRA8 thresholds unchanged; no active-display claim.",
+      "gitBlob": "78dfa276754857fbe0e113b19980e6e79c2143f6",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3071,10 +3071,10 @@
     },
     {
       "path": "rust/output_color.rs",
-      "line": 92,
+      "line": 108,
       "anchor": "const XR_SRGB_THRESHOLDS",
-      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified.",
-      "gitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
+      "scope": "Direct repeated 25F80/M2 standalone Metal XR code quantizer: exact positive binary16 transition boundaries and signed saturation; all finite half inputs, Float32 midpoint neighbors and independent mixed-channel controls. Alpha and linear XR retain the existing measured formulas. Native arithmetic behind the quantizer and active-display Glass lineage remain unidentified. Portable IEEE nearest-even f64-to-binary16 value conversion uses exact bit significand and exponent arithmetic rather than host log2; signed zero/infinity and canonical NaN policy explicit. Native fixed target truncation, XR and BGRA8 thresholds unchanged; no active-display claim.",
+      "gitBlob": "78dfa276754857fbe0e113b19980e6e79c2143f6",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3087,10 +3087,10 @@
     },
     {
       "path": "rust/output_color.rs",
-      "line": 153,
+      "line": 169,
       "anchor": "const BGRA8_SRGB_THRESHOLDS",
-      "scope": "Direct repeated 25F80/M2 standalone Metal BGRA8 sRGB output quantizer: 255 native positive Float32 code transitions; verified exact threshold neighbors, signed finite half and Float32 controls, and independent mixed inputs. Alpha remains linear. This is a bounded render-target operation, not recovered active-display Glass lineage or unrestricted internal hardware arithmetic.",
-      "gitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
+      "scope": "Direct repeated 25F80/M2 standalone Metal BGRA8 sRGB output quantizer: 255 native positive Float32 code transitions; verified exact threshold neighbors, signed finite half and Float32 controls, and independent mixed inputs. Alpha remains linear. This is a bounded render-target operation, not recovered active-display Glass lineage or unrestricted internal hardware arithmetic. Portable IEEE nearest-even f64-to-binary16 value conversion uses exact bit significand and exponent arithmetic rather than host log2; signed zero/infinity and canonical NaN policy explicit. Native fixed target truncation, XR and BGRA8 thresholds unchanged; no active-display claim.",
+      "gitBlob": "78dfa276754857fbe0e113b19980e6e79c2143f6",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3273,8 +3273,8 @@
       "path": "web/backdrop-feedback.mjs",
       "line": 1,
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
-      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open. Resolved native spring integration, fresh zero state, finite Float32/Float64 scalar and four-lane Float64 pair recurrence, internal tick/gap semantics, normal and sticky logical completion, and Float64 scalar spring-to-spring merge state. Caller clock/target/parameters explicit; private material vector production, early finish and other animation families not closed. Resolved spring-to-spring retarget across all three admitted vector domains, including off-frame and repeated retarget. Resolved non-fluid-to-fluid handoff takes a separately evaluated prior position or old target, zero momentum and explicit logical-completion flag. Native automatic transaction selection, private material-vector producer and previous non-fluid evaluator not inferred. Public duration/bounce and interactive extraBounce conversion matches exact finite native response, damping fraction and blend words. Infinite native damping is rejected; automatic transaction selection and private material parameters remain unqualified. Caller-resolved cubic UnitCurve value and derivative, finite-domain Newton/bisection numerical reconstruction with native binary quantization; timing animation duration boundary and Float32/Float64 vector scaling, no native animation velocity or fresh logical completion; 675 exact timing-to-spring handoff contexts without captured initial position. Root helper remains empirically bounded and native automatic producer and non-cubic animation remain unresolved. Caller-resolved circular UnitCurve and timing animation values, derivatives, lane-specific velocity scaling and duration boundaries; finite resolved analytic interpolating spring factor, overdamping clamp, logical clock, bounded terminal search and cross-family handoff. Circular finite values/derivatives exact; analytic Float32 exact and Float64 bounded across host transcendentals; underdamped terminal boundary guard; no automatic transaction or private material producer. Caller-resolved native delay/speed/logical wrapper clocks and completion precedence, child-nil-driven repetition with autoreverse and context-reset requests, and explicit/value-driven transaction identity propagation in observed modifier traversal. No private material animation producer, event coalescing, physical frame schedule, arbitrary context, or automatic transaction traversal inferred. Caller-resolved private DesignLibrary sparse coefficient add/subtract and nonzero scaling; actual tint/geometry animations with opaque within-run equality labels. Native slot-order mixed norm join uses separately supplied extra norm. No semantic key producer, private table allocation/order, nonzero pair lane or extra-payload arithmetic proof. Concrete native HDR color payload: four Float32 arithmetic lanes and one non-arithmetic metadata lane. Ordered extra norm reduction recovered from actual native dispatch, 360 HDR arithmetic and 72 complete norm joins; metadata max instruction-derived, differing metadata not observed. No semantic key selection, arbitrary private payload or native color producer claim. Explicit resolved default signed cube-root LMS HDR color animation encode/decode; exact native Float32 matrix/order, alpha scaling, headroom sentinel and bounded host powf. Inverse exact on admitted controls. No automatic color-space or private material key selection. Explicit resolved native Regular/Clear style key field projection, omitting native padding and retaining resolved configuration and color-scheme words, plus semantic sparse add/subtract. Native table hashing/allocation, automatic material-key assembly, payload-bearing base and unobserved field combinations remain outside qualification. Caller-resolved UnitPoint animation coordinates scale by 128 and invert by division by 128; signed zero retained. Public native pair arithmetic and composed fluid spring trajectories matched using zero-padded pair64. No private event/focus producer or full mixed material completion equivalence. Explicit public finite native SwiftUI linear RGB, sRGB and Display P3 resolution; exact observed Float32 P3 matrix and opacity/headroom transport; bounded nonlinear transfer and composed default HDR animation payload. No system palette, automatic environment selection, private material optical producer or active display conversion claim.",
-      "gitBlob": "fbf7ad64612489578f6040805b6c5e5cfa0e9de3",
+      "scope": "Native concrete scalar completion gate, including Float32 square, tolerance scaling and inclusive residual comparison; resolved response and stiffness arithmetic. Native generic vector payload, early-finish context, retarget initialization and unrestricted timing remain open. Resolved native spring integration, fresh zero state, finite Float32/Float64 scalar and four-lane Float64 pair recurrence, internal tick/gap semantics, normal and sticky logical completion, and Float64 scalar spring-to-spring merge state. Caller clock/target/parameters explicit; private material vector production, early finish and other animation families not closed. Resolved spring-to-spring retarget across all three admitted vector domains, including off-frame and repeated retarget. Resolved non-fluid-to-fluid handoff takes a separately evaluated prior position or old target, zero momentum and explicit logical-completion flag. Native automatic transaction selection, private material-vector producer and previous non-fluid evaluator not inferred. Public duration/bounce and interactive extraBounce conversion matches exact finite native response, damping fraction and blend words. Infinite native damping is rejected; automatic transaction selection and private material parameters remain unqualified. Caller-resolved cubic UnitCurve value and derivative, finite-domain Newton/bisection numerical reconstruction with native binary quantization; timing animation duration boundary and Float32/Float64 vector scaling, no native animation velocity or fresh logical completion; 675 exact timing-to-spring handoff contexts without captured initial position. Root helper remains empirically bounded and native automatic producer and non-cubic animation remain unresolved. Caller-resolved circular UnitCurve and timing animation values, derivatives, lane-specific velocity scaling and duration boundaries; finite resolved analytic interpolating spring factor, overdamping clamp, logical clock, bounded terminal search and cross-family handoff. Circular finite values/derivatives exact; analytic Float32 exact and Float64 bounded across host transcendentals; underdamped terminal boundary guard; no automatic transaction or private material producer. Caller-resolved native delay/speed/logical wrapper clocks and completion precedence, child-nil-driven repetition with autoreverse and context-reset requests, and explicit/value-driven transaction identity propagation in observed modifier traversal. No private material animation producer, event coalescing, physical frame schedule, arbitrary context, or automatic transaction traversal inferred. Caller-resolved private DesignLibrary sparse coefficient add/subtract and nonzero scaling; actual tint/geometry animations with opaque within-run equality labels. Native slot-order mixed norm join uses separately supplied extra norm. No semantic key producer, private table allocation/order, nonzero pair lane or extra-payload arithmetic proof. Concrete native HDR color payload: four Float32 arithmetic lanes and one non-arithmetic metadata lane. Ordered extra norm reduction recovered from actual native dispatch, 360 HDR arithmetic and 72 complete norm joins; metadata max instruction-derived, differing metadata not observed. No semantic key selection, arbitrary private payload or native color producer claim. Explicit resolved default signed cube-root LMS HDR color animation encode/decode; exact native Float32 matrix/order, alpha scaling, headroom sentinel and bounded host powf. Inverse exact on admitted controls. No automatic color-space or private material key selection. Explicit resolved native Regular/Clear style key field projection, omitting native padding and retaining resolved configuration and color-scheme words, plus semantic sparse add/subtract. Native table hashing/allocation, automatic material-key assembly, payload-bearing base and unobserved field combinations remain outside qualification. Caller-resolved UnitPoint animation coordinates scale by 128 and invert by division by 128; signed zero retained. Public native pair arithmetic and composed fluid spring trajectories matched using zero-padded pair64. No private event/focus producer or full mixed material completion equivalence. Explicit public finite native SwiftUI linear RGB, sRGB and Display P3 resolution; exact observed Float32 P3 matrix and opacity/headroom transport; bounded nonlinear transfer and composed default HDR animation payload. No system palette, automatic environment selection, private material optical producer or active display conversion claim. Explicit nonnegative f32 callback lanes preserve fused zero sign through Double arithmetic and reject sparse arrays; existing native callback arithmetic and order unchanged for admitted ordinary inputs. Actual source footprint and event lineage unresolved.",
+      "gitBlob": "ee4a87281e9ed666dbec9d8f673b0e5be325859b",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3341,10 +3341,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 110,
+      "line": 111,
       "anchor": "// Retained 48-byte SdfFragmentUniforms",
-      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Captured analytic SDF 48-byte binding, signed ±4/±5 face/shadow gate and private Float32 equality predicate; continuous field and explicit derivative width, not native finite shader execution or public producer. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3365,18 +3365,18 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 135,
+      "line": 136,
       "anchor": "export function nativeSdfMaterialize(",
-      "scope": "Exact finite 25F80/M2 QuartzCore CPU shape-lane materialization (offsets 1200-1416); binary64 corner expansion and blend words, Float32 transport ordering, signed asymmetric lanes, 24 repeated live register joins. Explicit resolved operands only; not a public producer or native GPU equivalence.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Exact finite 25F80/M2 QuartzCore CPU shape-lane materialization (offsets 1200-1416); binary64 corner expansion and blend words, Float32 transport ordering, signed asymmetric lanes, 24 repeated live register joins. Explicit resolved operands only; not a public producer or native GPU equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/native-field.mjs",
-      "line": 171,
+      "line": 162,
       "anchor": "export function nativeSdfTransform",
-      "scope": "25F80 resolved SDF transform, signed determinant scale, reciprocal axis normalization, FMA half extents and canonical 48-byte prefix. Five retained instruction blocks and independent 30000-case IEEE arithmetic witness, retained identity binding replay. Nonidentity live branch, public producer and GPU equivalence open; default renderer unchanged.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "25F80 resolved SDF transform, signed determinant scale, reciprocal axis normalization, FMA half extents and canonical 48-byte prefix. Five retained instruction blocks and independent 30000-case IEEE arithmetic witness, retained identity binding replay. Nonidentity live branch, public producer and GPU equivalence open; default renderer unchanged. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3389,10 +3389,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 189,
+      "line": 180,
       "anchor": "export function nativeSdfSelectShape",
-      "scope": "Resolved 25F80 radius word selector, exact automatic-radius sentinel 0x7fe00000, minimum Float32 radius, source-size halving and cached/indirect normalized-lane precedence. Instruction-derived resolved operands only; live selector reachability not independently observed.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Resolved 25F80 radius word selector, exact automatic-radius sentinel 0x7fe00000, minimum Float32 radius, source-size halving and cached/indirect normalized-lane precedence. Instruction-derived resolved operands only; live selector reachability not independently observed. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3405,10 +3405,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 213,
+      "line": 204,
       "anchor": "export function nativeSdfBounds",
-      "scope": "Resolved 25F80 SDF bounds expansion and rectangle union, plus integer coverage of explicitly clipped finite bounds. Exact retained instruction ranges, independent compiled arithmetic witnesses; external clip, public operand selection and native runtime reachability remain open. No default route change.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Resolved 25F80 SDF bounds expansion and rectangle union, plus integer coverage of explicitly clipped finite bounds. Exact retained instruction ranges, independent compiled arithmetic witnesses; external clip, public operand selection and native runtime reachability remain open. No default route change. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3421,10 +3421,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 306,
+      "line": 297,
       "anchor": "export function nativeSdfPrepare",
-      "scope": "Resolved 25F80 descriptor selection, analytic/alternate branch, cached-lane and shape-word dispatch, material threshold, five bounded draw-route classes, and validated geometry-prefix handoff into an explicit optical template. Retained instructions, independent arithmetic and existing causal lane witnesses; no claim of recovered public operand production, clipping, exact mesh or native pixel execution.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Resolved 25F80 descriptor selection, analytic/alternate branch, cached-lane and shape-word dispatch, material threshold, five bounded draw-route classes, and validated geometry-prefix handoff into an explicit optical template. Retained instructions, independent arithmetic and existing causal lane witnesses; no claim of recovered public operand production, clipping, exact mesh or native pixel execution. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3437,10 +3437,10 @@
     },
     {
       "path": "web/native-field.mjs",
-      "line": 281,
+      "line": 272,
       "anchor": "function sdfResolvedGrid",
-      "scope": "Instruction-derived resolved mesh-helper input grid coordinates, 2/4/6 boundary arguments, native Double positions and Float32 SDF values, shifted endpoint narrowing and fused transport. Independent compiled finite arithmetic including multiple resolved scale values; no native external mesh execution or full GPU equivalence.",
-      "gitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "scope": "Instruction-derived resolved mesh-helper input grid coordinates, 2/4/6 boundary arguments, native Double positions and Float32 SDF values, shifted endpoint narrowing and fused transport. Independent compiled finite arithmetic including multiple resolved scale values; no native external mesh execution or full GPU equivalence. Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof.",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -6551,6 +6551,40 @@
       "baselineSource": "benchmarks/baselines/native-mounted-shape/web-api-geometry-field.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-mounted-shape/web-api-geometry-field.mjs.reviewed",
       "scope": "Public mounted native geometry and metadata API routing only."
+    }
+  ],
+  "nativeCpuPrecisionChanges": [
+    {
+      "path": "web/native-affine.mjs",
+      "gitBlob": "c1b1205baf3a0efadb964131f095f64176e18e11",
+      "priorGitBlob": "cdbd570a91b28aa0e4e7db4553c427805e0d2507",
+      "baselineSource": "benchmarks/baselines/native-cpu-precision/web-native-affine.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-cpu-precision/web-native-affine.mjs.reviewed",
+      "scope": "Shared resolved finite binary32 FMA uses exact product and TwoSum residual, including the IEEE finite/infinite midpoint. Owned AArch64 FMADD controls and exact rational reference; no native private execution mode or producer inference."
+    },
+    {
+      "path": "web/native-field.mjs",
+      "gitBlob": "dd742c47d61ea6c09c6f5e68f92a4c58e7df352d",
+      "priorGitBlob": "50ec4c61ff8ac494286412df2fcba9a0a266f6c1",
+      "baselineSource": "benchmarks/baselines/native-cpu-precision/web-native-field.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-cpu-precision/web-native-field.mjs.reviewed",
+      "scope": "Resolved SDF Float32 FMA uses corrected shared fused arithmetic; Float64 grid FMA preserves same-signed zero; fixed-width host input arrays reject missing lanes. Native ABI prefix, raw sentinel and continuous geometry unchanged. No new private execution proof."
+    },
+    {
+      "path": "web/backdrop-feedback.mjs",
+      "gitBlob": "ee4a87281e9ed666dbec9d8f673b0e5be325859b",
+      "priorGitBlob": "fbf7ad64612489578f6040805b6c5e5cfa0e9de3",
+      "baselineSource": "benchmarks/baselines/native-cpu-precision/web-backdrop-feedback.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-cpu-precision/web-backdrop-feedback.mjs.reviewed",
+      "scope": "Explicit nonnegative f32 callback lanes preserve fused zero sign through Double arithmetic and reject sparse arrays; existing native callback arithmetic and order unchanged for admitted ordinary inputs. Actual source footprint and event lineage unresolved."
+    },
+    {
+      "path": "rust/output_color.rs",
+      "gitBlob": "78dfa276754857fbe0e113b19980e6e79c2143f6",
+      "priorGitBlob": "415513fa530be9cebb2b2d57966894e8f3705c4e",
+      "baselineSource": "benchmarks/baselines/native-cpu-precision/rust-output_color.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-cpu-precision/rust-output_color.rs.reviewed",
+      "scope": "Portable IEEE nearest-even f64-to-binary16 value conversion uses exact bit significand and exponent arithmetic rather than host log2; signed zero/infinity and canonical NaN policy explicit. Native fixed target truncation, XR and BGRA8 thresholds unchanged; no active-display claim."
     }
   ]
 }

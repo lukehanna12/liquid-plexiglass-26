@@ -1,0 +1,2894 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / G14G",
+  "baselineSHA256": "ed128827b40bbb0c833b05dbb9147bb3635e555be143d6d49464de5f7decddc9",
+  "scope": "Precision contract crosswalk, not a proof of all numerical kernels or private execution.",
+  "operations": [
+    {
+      "id": "comp-c-stage",
+      "ledgerStatus": "bounded-native",
+      "contract": "compositing",
+      "rule": "Retained finite resolved successor arithmetic, explicit format/alpha and operation order; native execution of alternative paths not inferred. Continuous counterpart and integer compatibility operator distinct.",
+      "evidence": [
+        "docs/COMPOSITOR.md",
+        "docs/EVIDENCE_POLICY.md",
+        "scripts/compositor-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/compositor.rs",
+        "web/compositor.mjs",
+        "web/native-compositor-gpu.mjs",
+        "web/native-compositor.wgsl"
+      ],
+      "residual": "Exact retained second successor C-stage configuration; other programs and runtime dispatch."
+    },
+    {
+      "id": "comp-frame",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/COMPOSITOR.md",
+        "docs/EVIDENCE_POLICY.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/precision.mjs",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved."
+    },
+    {
+      "id": "comp-source-over",
+      "ledgerStatus": "bounded-native",
+      "contract": "compositing",
+      "rule": "Retained finite resolved successor arithmetic, explicit format/alpha and operation order; native execution of alternative paths not inferred. Continuous counterpart and integer compatibility operator distinct.",
+      "evidence": [
+        "docs/COMPOSITOR.md",
+        "docs/EVIDENCE_POLICY.md",
+        "scripts/compositor-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/compositor.rs",
+        "web/compositor.mjs",
+        "web/native-compositor-gpu.mjs",
+        "web/native-compositor.wgsl"
+      ],
+      "residual": "Retained exact first successor and finite source-over arithmetic; general raster input and lineage."
+    },
+    {
+      "id": "comp-topology",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Static model-layer graph, not actual GPU draw/resource order.",
+      "evidence": [
+        "docs/COMPOSITOR.md",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-shape.py",
+        "tests/native-mounted-shape.test.mjs",
+        "tests/native_mounted_shape.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/compositor.rs",
+        "rust/lib.rs",
+        "web/compositor.mjs",
+        "web/native-compositor-gpu.mjs",
+        "web/native-compositor.wgsl",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open."
+    },
+    {
+      "id": "control-button",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite button controls and material bindings; actual event/animation producer unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Normal/prominent button state, foreground matrix and captured bindings; arbitrary animation."
+    },
+    {
+      "id": "control-layout",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite native layout controls, explicit geometry; arbitrary selection and precision unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "rust/public_sdk.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs",
+        "web/public-sdk.mjs"
+      ],
+      "residual": "Measured control dimensions and poses; complete size/style/layout environment."
+    },
+    {
+      "id": "control-menu",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite public menu cases; complete native selection and output unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Finite popup selection/filter and dropdown poses; complete menu state and animation."
+    },
+    {
+      "id": "control-optical-bind",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite retained optical word bindings, no unrestricted producer or native GPU execution.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Captured normal-size control optical words and portable projection; full producer and dynamic routing."
+    },
+    {
+      "id": "control-segment",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite segment layout, selection and transition controls; arbitrary producer unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Finite selected segment, layout/animation and control state; general continuous interpolation."
+    },
+    {
+      "id": "control-slider",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite slider steps, pointer/keyboard and tracking; full native event/numeric range unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Finite tick, key, increment, focused and release semantics; arbitrary state and continuous drag."
+    },
+    {
+      "id": "control-switch",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite native switch motion and dispatch; unrestricted timing and material state unestablished.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Finite dispatch, motion and interruption receipts; generic solver and endpoint scope."
+    },
+    {
+      "id": "display-dither",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Native dither, seed/order and quantization unestablished.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/output_color.rs",
+        "web/output-color.mjs"
+      ],
+      "residual": "Native dither, quantization order, temporal sequence and target selection."
+    },
+    {
+      "id": "display-edr",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual display headroom consumption and tone-map ordering unestablished.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/output_color.rs",
+        "web/output-color.mjs"
+      ],
+      "residual": "Active display headroom, runtime tone mapping and EDR application."
+    },
+    {
+      "id": "display-encode",
+      "ledgerStatus": "bounded-native",
+      "contract": "output",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/output_color.rs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/output-color.mjs",
+        "web/precision.mjs",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Fixed target encodings and XR residuals; native active-display complete chain."
+    },
+    {
+      "id": "display-present",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual final internal target, native frame identity and timing unestablished.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md"
+      ],
+      "registeredSourcePaths": [
+        "demo/index.html",
+        "demo/studio.mjs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/precision.mjs",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Final runtime presentation, frame timing and active-display resource lineage."
+    },
+    {
+      "id": "display-transfer",
+      "ledgerStatus": "bounded-native",
+      "contract": "output",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/output_color.rs",
+        "web/output-color.mjs"
+      ],
+      "residual": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage."
+    },
+    {
+      "id": "display-working-space",
+      "ledgerStatus": "bounded-native",
+      "contract": "output",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "evidence": [
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/output_color.rs",
+        "web/output-color.mjs"
+      ],
+      "residual": "Finite working-space and color matrix controls; actual runtime color space selection."
+    },
+    {
+      "id": "env-color-modifiers-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "rgb-exact",
+      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit finite opacity factors applied sequentially as Float32 products, RGB preserved; last explicit headroom replaces previous metadata, including negative and zero. Automatic tint headroom selection and arbitrary modifiers excluded."
+    },
+    {
+      "id": "env-color-p3-matrix-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "rgb-exact",
+      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit linear P3 to extended linear sRGB Float32 matrix, with separate rounded multiplies and ordered additions. Exact in admitted native linear-channel pairs; no unrestricted matrix instruction proof or ColorSync/output-space selection."
+    },
+    {
+      "id": "env-color-rgb-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "rgb",
+      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit native finite linear/sRGB/P3 input spaces; linear path and opacity exact on admitted controls. Signed nonlinear transfer remains host power-function bounded (sRGB 5e-7, P3 full resolution 2e-6 normalized). No automatic environment palette or arbitrary color source."
+    },
+    {
+      "id": "env-platform",
+      "ledgerStatus": "bounded-native",
+      "contract": "geometry-public",
+      "rule": "Public layout/affine and model coordinates remain f64; explicit native layout scale separately rounds edges, ties toward +infinity in observed paths, then divides and narrows content/snapped dimensions to f32 where observed. AABB projection uses separate operations; seven triangle extents differ by one f32 step. No arbitrary layout or private operand reachability.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-mounted-scale.py",
+        "native/verify-native-mounted-shape.py",
+        "tests/native-mounted-scale.test.mjs",
+        "tests/native_mounted_scale.rs"
+      ],
+      "registeredSourcePaths": [
+        "demo/index.html",
+        "demo/studio.mjs",
+        "rust/lib.rs",
+        "rust/public_sdk.rs",
+        "web/public-scalars.mjs",
+        "web/public-sdk.mjs"
+      ],
+      "residual": "Explicit mounted inactive native Regular/Clear environment-to-geometry/optical scalar branch: positive layout edges independently round at supplied display scale, difference divided by scale and narrowed to Float32; refraction endpoints -1 and reciprocal scale minus 1. Actual graph observed under public direction, enabled, legibility and scale overrides. Only 31/32 direction and 30/32 each enabled/legibility pairs have identical full graph; no general invariance inferred. Active-window attempt remained inactive. Event source, focus, accessibility, dynamic palette/environment selection, arbitrary native coordinate/geometry and active optical execution remain unresolved. The explicit RTL affine matrix and paired translation producer now matches 172 mounted contexts; raw layout selection outside sampled controls remains unresolved."
+    },
+    {
+      "id": "env-public",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Environment descriptor/semantic selection and host-supplied actual state; exact native numeric producer unestablished.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "rust/public_sdk.rs",
+        "types/index.d.mts",
+        "types/native-affine.d.mts",
+        "types/reference.d.mts",
+        "types/shell.d.mts",
+        "types/webgpu.d.mts",
+        "web/api-core.mjs",
+        "web/public-sdk.mjs"
+      ],
+      "residual": "Public descriptor values and observed equality/layout; unrestricted environment and accessibility state producers remain open. Explicit finite RGB-space resolution, opacity modifiers and headroom transport now separately qualified; automatic semantic colors and accessibility/environment selection remain unresolved."
+    },
+    {
+      "id": "event-activation",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual native activation state and clock unestablished; blocked analysis not retried.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_interaction.rs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Observed click/activation counts and finite release semantics; complete platform dispatch."
+    },
+    {
+      "id": "event-dispatch",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual pointer, gesture, keyboard, focus and cancellation state unestablished.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md"
+      ],
+      "registeredSourcePaths": [
+        "demo/index.html",
+        "demo/studio.mjs",
+        "rust/native_interaction.rs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Native pointer, gesture, keyboard, focus, cancellation and event ordering."
+    },
+    {
+      "id": "event-hit-test",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE_CONTROLS.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "rust/native_interaction.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Portable hit geometry and routing; native ownership and gesture arbitration."
+    },
+    {
+      "id": "event-hover",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual hover trajectory and numeric effect coupling unestablished.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_interaction.rs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Actual native hover state, trajectory and effect coupling."
+    },
+    {
+      "id": "event-optics",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Native event-to-material/optical numeric join unestablished.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_interaction.rs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Dynamic optical operand generation for generic interactive glass."
+    },
+    {
+      "id": "event-press",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Bounded observed press state and motion; native input and timing producer unestablished.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_interaction.rs",
+        "web/native-interaction.mjs"
+      ],
+      "residual": "Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses."
+    },
+    {
+      "id": "feedback-branch",
+      "ledgerStatus": "bounded-native",
+      "contract": "feedback",
+      "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Observed hysteresis ranges and branch controls; arbitrary material branch policy."
+    },
+    {
+      "id": "feedback-dynamic-face",
+      "ledgerStatus": "bounded-native",
+      "contract": "feedback",
+      "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved."
+    },
+    {
+      "id": "feedback-footprint",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual GPU crop, footprint, weights and scale unestablished.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Native GPU sampling footprint, crop, weighting, and scale producer for feedback."
+    },
+    {
+      "id": "feedback-notification",
+      "ledgerStatus": "bounded-native",
+      "contract": "feedback",
+      "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Observed quantizer and observer word joins; full dispatch cadence and coalescing."
+    },
+    {
+      "id": "feedback-reduction",
+      "ledgerStatus": "bounded-native",
+      "contract": "feedback",
+      "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
+    },
+    {
+      "id": "feedback-target",
+      "ledgerStatus": "bounded-native",
+      "contract": "feedback",
+      "rule": "Resolved BGRA8 f32 weighted FMA and division; RGBA sums widen to f64 before weighted fused lane; tile reduction has eight f32 accumulators and fixed grouped sum order. Zero alpha sentinel -1, overflow rejected. f32 hysteresis comparisons, explicit 1/64 and 1/32 notifications/targets. Actual GPU footprint and scheduling not inferred.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Finite material target lattice and face mappings; general dynamic target generation."
+    },
+    {
+      "id": "geometry-container-bounds",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Observed extrema, arbitrary native bound producer and coordinate order unestablished.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs"
+      ],
+      "residual": "First-member bounding shape and size extrema on measured domain; general union producer."
+    },
+    {
+      "id": "geometry-container-group",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Native identity, spacing comparisons and dynamic group selection remain bounded.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "rust/public_sdk.rs",
+        "web/api-core.mjs",
+        "web/public-sdk.mjs"
+      ],
+      "residual": "Observed static eligible shared batches, spacing and namespace keys; arbitrary scene/order and interaction."
+    },
+    {
+      "id": "geometry-container-material",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite min/max scalar projection; actual offscreen binding producer unestablished.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs"
+      ],
+      "residual": "Observed min/max scalar projection; native raw offscreen material handoff not unrestricted."
+    },
+    {
+      "id": "geometry-container-union",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite observed union topology; unrestricted order and native finite raster/derivative arithmetic unestablished.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "rust/vector.rs",
+        "web/api-core.mjs",
+        "web/reference.mjs",
+        "web/stroke-union.mjs",
+        "web/svg-ingestion.mjs",
+        "web/vector-field.mjs",
+        "web/vector-path.wgsl"
+      ],
+      "residual": "Recovered angular SDF union and finite native topology; dynamic merging and general topology."
+    },
+    {
+      "id": "geometry-coverage",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/vector.rs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/native-field.mjs",
+        "web/precision.mjs",
+        "web/reference.mjs",
+        "web/stroke-union.mjs",
+        "web/svg-ingestion.mjs",
+        "web/vector-field.mjs",
+        "web/vector-path.wgsl",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Continuous final pixel quadrature preserves RI, not native raster execution."
+    },
+    {
+      "id": "geometry-public",
+      "ledgerStatus": "bounded-native",
+      "contract": "geometry-public",
+      "rule": "Public layout/affine and model coordinates remain f64; explicit native layout scale separately rounds edges, ties toward +infinity in observed paths, then divides and narrows content/snapped dimensions to f32 where observed. AABB projection uses separate operations; seven triangle extents differ by one f32 step. No arbitrary layout or private operand reachability.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-scale.py",
+        "native/verify-native-mounted-shape.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open."
+    },
+    {
+      "id": "geometry-sdf-field",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes."
+    },
+    {
+      "id": "geometry-sdf-shadow",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/native-sdf-frame-closure.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open."
+    },
+    {
+      "id": "geometry-vector",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/clock_font.rs",
+        "rust/vector.rs",
+        "web/clock-font.mjs",
+        "web/reference.mjs",
+        "web/stroke-union.mjs",
+        "web/svg-ingestion.mjs",
+        "web/vector-field.mjs",
+        "web/vector-path.wgsl"
+      ],
+      "residual": "Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown."
+    },
+    {
+      "id": "material-bind-layout",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Explicit 224/264/272-byte little-endian binding; active consumed fields require exact widths and finite validation; unknown/padding bytes preserved, native automatic packing and resource identity unestablished.",
+      "evidence": [
+        "docs/RESOLVED_FILTER.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "rust/native_filter.rs",
+        "types/index.d.mts",
+        "types/native-affine.d.mts",
+        "types/reference.d.mts",
+        "types/shell.d.mts",
+        "types/webgpu.d.mts",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs",
+        "web/native-filter.mjs"
+      ],
+      "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy."
+    },
+    {
+      "id": "material-blur-helper",
+      "ledgerStatus": "bounded-native",
+      "contract": "blur",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "native/verify-blur-helper.mjs",
+        "scripts/blur-helper-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/air-mip-source.mjs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/native-diamond.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/public-scalars.mjs",
+        "web/sampling.mjs"
+      ],
+      "residual": "Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline."
+    },
+    {
+      "id": "material-blur-radius",
+      "ledgerStatus": "bounded-native",
+      "contract": "blur",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "native/verify-blur-helper.mjs",
+        "scripts/blur-helper-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved."
+    },
+    {
+      "id": "material-blur-word",
+      "ledgerStatus": "bounded-native",
+      "contract": "blur",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "native/verify-blur-helper.mjs",
+        "scripts/blur-helper-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Retained radius/transform/Surface words; general upstream selection remains."
+    },
+    {
+      "id": "material-clear-face",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Measured Clear geometry/face rows; unrestricted selection and active native input words unestablished.",
+      "evidence": [
+        "docs/NATIVE_APPEARANCE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs"
+      ],
+      "residual": "Measured Clear rows and geometry frontiers; unrestricted selection not established."
+    },
+    {
+      "id": "material-face-matrix",
+      "ledgerStatus": "bounded-native",
+      "contract": "face",
+      "rule": "Resolved f32 YCC affine constructor uses retained sparse FMA order; direct f64-to-half nearest-even for value codec, or explicit f32 narrowing before half where native ABI requires. Do not apply new FMA to separate operations; automatic scalar selection stays bounded.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/native-affine.mjs"
+      ],
+      "residual": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
+    },
+    {
+      "id": "material-face-selector",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite lattice and off-grid selection; general native threshold and color/geometry domain unestablished.",
+      "evidence": [
+        "docs/AUTOMATIC_MATERIAL.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs"
+      ],
+      "residual": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior."
+    },
+    {
+      "id": "material-filter-scalar",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite resolved scalar rows; actual private input selection and order unestablished.",
+      "evidence": [
+        "docs/RESOLVED_FILTER.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_filter.rs",
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/native-filter.mjs"
+      ],
+      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing."
+    },
+    {
+      "id": "material-public",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Public descriptor selection, native resolved numeric inputs and arbitrary environment unestablished.",
+      "evidence": [
+        "docs/AUTOMATIC_MATERIAL.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs"
+      ],
+      "residual": "Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs."
+    },
+    {
+      "id": "material-tint-graph",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite static tint and matrix endpoints; automatic color space, hue and layer order unestablished.",
+      "evidence": [
+        "docs/NATIVE_APPEARANCE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_appearance.rs",
+        "rust/native_tint.rs",
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/native-appearance-gpu.mjs",
+        "web/native-appearance.mjs",
+        "web/native-appearance.wgsl",
+        "web/native-tint.mjs"
+      ],
+      "residual": "Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order."
+    },
+    {
+      "id": "material-tint-hue",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Native hue/optical matrix producer unestablished; do not conflate with explicit HDR coordinates.",
+      "evidence": [
+        "docs/NATIVE_APPEARANCE.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_tint.rs",
+        "web/native-tint.mjs"
+      ],
+      "residual": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open."
+    },
+    {
+      "id": "numeric-cpu",
+      "ledgerStatus": "bounded-native",
+      "contract": "cpu",
+      "rule": "Binary32/64 nearest-even ordinary finite arithmetic; retained fused instructions have one rounding, not multiply then add. Preserve signed zero, gradual underflow and overflow classification in the owned FPCR=0 domain. Do not import this FPCR into private execution.",
+      "evidence": [
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/half_sampler.rs",
+        "rust/lib.rs",
+        "rust/output_color.rs",
+        "web/backdrop-feedback.mjs",
+        "web/binary16.mjs",
+        "web/half-sampler-gpu.mjs",
+        "web/half-sampler.mjs",
+        "web/half-sampler.wgsl",
+        "web/native-affine.mjs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved."
+    },
+    {
+      "id": "numeric-derivatives",
+      "ledgerStatus": "open",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/native-sdf-frame-closure.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Native raster derivative reconstruction, coverage footprint and interpolation."
+    },
+    {
+      "id": "numeric-gpu",
+      "ledgerStatus": "open",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_GATE.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "rust/compositor.rs",
+        "rust/half_sampler.rs",
+        "rust/native_appearance.rs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs",
+        "web/bgra8-sampler.mjs",
+        "web/bgra8-sampler.wgsl",
+        "web/bgra8-trilinear.wgsl",
+        "web/binary16.mjs",
+        "web/compositor.mjs",
+        "web/half-sampler-gpu.mjs",
+        "web/half-sampler.mjs",
+        "web/half-sampler.wgsl",
+        "web/native-appearance-gpu.mjs",
+        "web/native-appearance.mjs",
+        "web/native-appearance.wgsl",
+        "web/native-compositor-gpu.mjs",
+        "web/native-compositor.wgsl"
+      ],
+      "residual": "G14G instruction semantics, FP modes, fast math, DAZ/FTZ and half rounding across all executed paths."
+    },
+    {
+      "id": "numeric-transport",
+      "ledgerStatus": "portable",
+      "contract": "transport",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
+        "native/numeric/verify.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/output_color.rs",
+        "rust/vector.rs",
+        "types/index.d.mts",
+        "types/native-affine.d.mts",
+        "types/reference.d.mts",
+        "types/shell.d.mts",
+        "types/webgpu.d.mts",
+        "web/backdrop-feedback.mjs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/native-field.mjs",
+        "web/precision.mjs",
+        "web/reference.mjs",
+        "web/stroke-union.mjs",
+        "web/svg-ingestion.mjs",
+        "web/vector-field.mjs",
+        "web/vector-path.wgsl",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified."
+    },
+    {
+      "id": "optics-bleed",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_material.rs",
+        "rust/air_optics.rs",
+        "web/air-material.mjs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic."
+    },
+    {
+      "id": "optics-envelope",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved."
+    },
+    {
+      "id": "optics-face-mix",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_material.rs",
+        "rust/air_optics.rs",
+        "web/air-material.mjs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Recovered premultiplied face/outer mix and rows; native finite arithmetic remains."
+    },
+    {
+      "id": "optics-foreground",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_foreground.rs",
+        "rust/air_optics.rs",
+        "web/air-foreground.mjs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing."
+    },
+    {
+      "id": "optics-holding-clamp",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_material.rs",
+        "rust/air_optics.rs",
+        "web/air-material.mjs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic."
+    },
+    {
+      "id": "optics-inner-refraction",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Recovered inner refraction and sample mapping; native execution and operand producer open."
+    },
+    {
+      "id": "optics-key-fill",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_APPEARANCE.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_appearance.rs",
+        "web/native-appearance-gpu.mjs",
+        "web/native-appearance.mjs",
+        "web/native-appearance.wgsl"
+      ],
+      "residual": "Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer."
+    },
+    {
+      "id": "optics-outer-refraction",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "native/verify-native-mounted-scale.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "rust/lib.rs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified."
+    },
+    {
+      "id": "optics-presentation",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/continuous.wgsl",
+        "web/dashboard-glass-material.js",
+        "web/dashboard-glass-model.js",
+        "web/gpu-evaluator.mjs"
+      ],
+      "residual": "Default authored rim, illumination, tint and interaction projection not native equivalent."
+    },
+    {
+      "id": "optics-program-select",
+      "ledgerStatus": "native-proof",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Target-scoped selector proof remains exactly its existing scope; not shader numerical execution.",
+      "evidence": [
+        "docs/NATIVE_GATE.md",
+        "evidence/oracle/model/STATUS.json"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Oracle target-locked LPF/LPH suffix selector structurally exhausted; this is selector proof only, not whole renderer closure."
+    },
+    {
+      "id": "optics-shadow",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/air_optics.rs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.mjs",
+        "web/air-optics.wgsl",
+        "web/air-uniforms.mjs"
+      ],
+      "residual": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved."
+    },
+    {
+      "id": "optics-vibrancy",
+      "ledgerStatus": "bounded-native",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "docs/NATIVE_APPEARANCE.md",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_appearance.rs",
+        "rust/native_tint.rs",
+        "rust/shell_native_material.rs",
+        "web/native-appearance-gpu.mjs",
+        "web/native-appearance.mjs",
+        "web/native-appearance.wgsl",
+        "web/native-tint.mjs",
+        "web/shell-native-material.mjs"
+      ],
+      "residual": "Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition."
+    },
+    {
+      "id": "sdf.bounds-source",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Private source face/shadow rectangles and actual bounds precision unestablished.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-shape.py",
+        "tests/native-mounted-shape.test.mjs",
+        "tests/native_mounted_shape.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open."
+    },
+    {
+      "id": "sdf.clip",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "External clip call and target-space selection unestablished.",
+      "evidence": [
+        "evidence/native-operation-inventory.json"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "External call at 0x26c and target-space selection are not recovered."
+    },
+    {
+      "id": "sdf.corner-mode-selection",
+      "ledgerStatus": "bounded-native",
+      "contract": "geometry-radius",
+      "rule": "Preserve raw uint32 0x7fe00000 automatic-radius sentinel; cached f32/indirect f64 floor comparison before final f32 equality. Mode-4 radius expansion/blend uses retained f64 constants then narrowing; mode-5 products are separate f32 lanes. Reject absent, exhausted or invalid active lanes; no universal private shape selection.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-floor.py",
+        "native/verify-sdf-materializer.py",
+        "scripts/check-native-sdf-joins.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Eight causal joins and static floors, not universal public state."
+    },
+    {
+      "id": "sdf.descriptor-bound-selection",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-bounds",
+      "rule": "f32 signed inset division widened to f64 before rectangle translation/expansion and union; empty branch explicit. Scissor lower floor/upper ceil with retained asymmetric clamps; integer transport rejected on disjoint range. Exact flag precedence, no guessed external clip.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-bounds.py",
+        "native/verify-sdf-descriptor.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Resolved upper flag word and both possible bounds sources; full caller selection remains open."
+    },
+    {
+      "id": "sdf.draw-topology",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-grid",
+      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/verify-sdf-descriptor.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
+    },
+    {
+      "id": "sdf.gpu-finite-execution",
+      "ledgerStatus": "open",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/native-operation-inventory.json",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Native G14G execution, derivatives and full pixel equivalence remain open."
+    },
+    {
+      "id": "sdf.grid-helper-inputs",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-grid",
+      "rule": "Compare f64 material threshold to widened f32 extents; f32 cut and step, f64 positions; shifted endpoints narrow to f32 then widen; f64 fused offset followed by f32 output. Exact signed zero for fused helper; integer grid counts are 0/2/4/6, not GPU mesh execution.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-descriptor.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
+    },
+    {
+      "id": "sdf.half-extents",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-transform",
+      "rule": "Narrow transform a,b,c,d to f32 before axis norms and signed determinant; separate b*b/c*b then fma, sqrt and reciprocal f32. Half extents: f64 size*area, narrow, then f32 fma(0.5,word,-inset). Reject nonfinite or exhausted outputs; no native nonidentity runtime join.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Native Float32 transport; upstream inputs not fully identified."
+    },
+    {
+      "id": "sdf.mesh-helper-execution",
+      "ledgerStatus": "open",
+      "contract": "gpu",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Retain existing admitted domains; pass 09/10 and later optical passes own remaining proof.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/native-operation-inventory.json",
+        "evidence/oracle/model/OPEN_PROOFS.json"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "External native mesh helper, index tables and vertex interpolation have not been reproduced."
+    },
+    {
+      "id": "sdf.prefix-assembly",
+      "ledgerStatus": "instruction-derived",
+      "contract": "transport",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-transform.py",
+        "scripts/check-native-sdf-joins.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
+    },
+    {
+      "id": "sdf.radius-source",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Private radius word producer and raw sentinel reachability unestablished.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-shape.py",
+        "tests/native-mounted-shape.test.mjs",
+        "tests/native_mounted_shape.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode."
+    },
+    {
+      "id": "sdf.rectangle-expansion-union",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-bounds",
+      "rule": "f32 signed inset division widened to f64 before rectangle translation/expansion and union; empty branch explicit. Scissor lower floor/upper ceil with retained asymmetric clamps; integer transport rejected on disjoint range. Exact flag precedence, no guessed external clip.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-bounds.py",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Bounded finite operands only; external clip excluded."
+    },
+    {
+      "id": "sdf.resolved-prefix-handoff",
+      "ledgerStatus": "instruction-derived",
+      "contract": "transport",
+      "rule": "Explicit f32/f64/f16 and integer widths; native template bytes are little-endian, 48-byte prefix with 264/272-byte enclosing layout. Copy opaque lanes without decoding/re-encoding; value-level binary16 nearest-even canonicalizes NaN; raw sentinels require raw integer words. Reject nonfinite active or exhausted transport; signed zero retained unless a documented numerical-only comparison; common-anchor f64 rebase is portable, not a native producer.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-descriptor.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/native_filter.rs",
+        "web/native-filter.mjs"
+      ],
+      "residual": "Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
+    },
+    {
+      "id": "sdf.scalar-radius-selection",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-radius",
+      "rule": "Preserve raw uint32 0x7fe00000 automatic-radius sentinel; cached f32/indirect f64 floor comparison before final f32 equality. Mode-4 radius expansion/blend uses retained f64 constants then narrowing; mode-5 products are separate f32 lanes. Reject absent, exhausted or invalid active lanes; no universal private shape selection.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-floor.py",
+        "native/verify-sdf-materializer.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Raw sentinel and finite domain; no live all-branch reachability."
+    },
+    {
+      "id": "sdf.scissor",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-bounds",
+      "rule": "f32 signed inset division widened to f64 before rectangle translation/expansion and union; empty branch explicit. Scissor lower floor/upper ceil with retained asymmetric clamps; integer transport rejected on disjoint range. Exact flag precedence, no guessed external clip.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-bounds.py",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Explicit finite clipped rect; reject disjoint clamp transport."
+    },
+    {
+      "id": "sdf.shape-materialization",
+      "ledgerStatus": "bounded-native",
+      "contract": "geometry-radius",
+      "rule": "Preserve raw uint32 0x7fe00000 automatic-radius sentinel; cached f32/indirect f64 floor comparison before final f32 equality. Mode-4 radius expansion/blend uses retained f64 constants then narrowing; mode-5 products are separate f32 lanes. Reject absent, exhausted or invalid active lanes; no universal private shape selection.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-floor.py",
+        "native/verify-sdf-materializer.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "24 repeated register joins, resolved inputs only."
+    },
+    {
+      "id": "sdf.shape-word-and-cache-dispatch",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-radius",
+      "rule": "Preserve raw uint32 0x7fe00000 automatic-radius sentinel; cached f32/indirect f64 floor comparison before final f32 equality. Mode-4 radius expansion/blend uses retained f64 constants then narrowing; mode-5 products are separate f32 lanes. Reject absent, exhausted or invalid active lanes; no universal private shape selection.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "native/verify-sdf-descriptor.py",
+        "native/verify-sdf-floor.py",
+        "native/verify-sdf-materializer.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags."
+    },
+    {
+      "id": "sdf.transform",
+      "ledgerStatus": "instruction-derived",
+      "contract": "geometry-transform",
+      "rule": "Narrow transform a,b,c,d to f32 before axis norms and signed determinant; separate b*b/c*b then fma, sqrt and reciprocal f32. Half extents: f64 size*area, narrow, then f32 fma(0.5,word,-inset). Reject nonfinite or exhausted outputs; no native nonidentity runtime join.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "native/verify-sdf-transform.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/native-field.mjs"
+      ],
+      "residual": "Nonidentity live branch not certified; identity fallback separately observed in prior trace."
+    },
+    {
+      "id": "sdf.transform-source",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Private transform object and actual caller Double operands unestablished.",
+      "evidence": [
+        "evidence/native-operation-inventory.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-shape.py",
+        "tests/native-mounted-shape.test.mjs",
+        "tests/native_mounted_shape.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified."
+    },
+    {
+      "id": "shell-apps-layout",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Portable/finite layout; unrestricted native geometry unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "web/shell-layout.mjs"
+      ],
+      "residual": "AX measured layout and control roles; actual catalog reflow, symbols and state."
+    },
+    {
+      "id": "shell-apps-material",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite native material inputs, unrestricted producer unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "rust/shell_native_material.rs",
+        "web/shell-layout.mjs",
+        "web/shell-native-material.mjs"
+      ],
+      "residual": "Finite Spotlight material, vibrancy and backgrounds; arbitrary adaptive behavior."
+    },
+    {
+      "id": "shell-clock-font",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Portable continuous glyph geometry and retained metrics; no universal native typography producer.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/clock_font.rs",
+        "web/clock-font.mjs"
+      ],
+      "residual": "Host CoreText optical size, glyph outlines and finite controls; complete shaping and fallback."
+    },
+    {
+      "id": "shell-clock-optics",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite retained clock scalar/optical fields, no complete native runtime producer.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/clock_font.rs",
+        "web/clock-font.mjs"
+      ],
+      "residual": "Finite clock content lanes, native gradient/vibrancy and field; general private clock effects."
+    },
+    {
+      "id": "shell-dock-layout",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite Dock geometry; arbitrary native layout/timing unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "web/shell-layout.mjs"
+      ],
+      "residual": "Measured Dock poses; native magnification, reflow, resize and interruption trajectories."
+    },
+    {
+      "id": "shell-dock-material",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite retained Dock bindings; actual source/output lineage unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "rust/shell_native_material.rs",
+        "web/shell-layout.mjs",
+        "web/shell-native-material.mjs"
+      ],
+      "residual": "Captured Dock material layers; complete dynamic source/ordering."
+    },
+    {
+      "id": "shell-notification-material",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Retained notification bindings; automatic native producer unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "rust/shell_native_material.rs",
+        "web/shell-layout.mjs",
+        "web/shell-native-material.mjs",
+        "web/shell-notifications.mjs"
+      ],
+      "residual": "Captured normal/subdued native background and vibrant operands; arbitrary selection."
+    },
+    {
+      "id": "shell-notification-state",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite observed notification layout/state; automatic native timing unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "web/shell-layout.mjs",
+        "web/shell-notifications.mjs"
+      ],
+      "residual": "Observed notification endpoints and finite poses; actual grouping, gestures and dynamics."
+    },
+    {
+      "id": "shell-widget",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite widget controls, unrestricted state/optical producer unestablished.",
+      "evidence": [
+        "docs/SHELL_SUPPLEMENTS.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell.rs",
+        "rust/shell_native_material.rs",
+        "web/shell-layout.mjs",
+        "web/shell-native-material.mjs"
+      ],
+      "residual": "Finite small widget geometry and four variant bindings; arbitrary content/style producer."
+    },
+    {
+      "id": "source-bgra-lod",
+      "ledgerStatus": "bounded-native",
+      "contract": "half-sampling",
+      "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
+      "evidence": [
+        "docs/BGRA8_SOURCE.md",
+        "docs/HALF_SAMPLER.md",
+        "scripts/bgra8-native-parity.mjs",
+        "scripts/half-sampler-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "web/air-mip-source.mjs",
+        "web/bgra8-sampler.mjs",
+        "web/bgra8-sampler.wgsl",
+        "web/bgra8-trilinear.wgsl",
+        "web/native-diamond.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/sampling.mjs"
+      ],
+      "residual": "Finite BGRA8 trilinear controls; full native LOD and format selection."
+    },
+    {
+      "id": "source-capture",
+      "ledgerStatus": "open",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Actual crop, origin, format, density, resource identity and coordinate producer unestablished.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-mounted-shape/receipt.json",
+        "native/verify-native-mounted-scale.py",
+        "native/verify-native-mounted-shape.py"
+      ],
+      "registeredSourcePaths": [
+        "demo/index.html",
+        "demo/studio.mjs",
+        "rust/lib.rs",
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage."
+    },
+    {
+      "id": "source-continuous",
+      "ledgerStatus": "portable",
+      "contract": "continuous",
+      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster or native execution claim.",
+      "evidence": [
+        "docs/EVIDENCE_POLICY.md",
+        "web/precision.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "web/air-mip-source.mjs",
+        "web/canvas.mjs",
+        "web/canvas.wgsl",
+        "web/gpu-batch.mjs",
+        "web/native-diamond.mjs",
+        "web/native-field.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/precision.mjs",
+        "web/sampling.mjs",
+        "web/presentation.mjs",
+        "rust/presentation.rs"
+      ],
+      "residual": "Logical reconstruction and final footprint are portable mathematical counterparts, not native texture pipeline."
+    },
+    {
+      "id": "source-half",
+      "ledgerStatus": "bounded-native",
+      "contract": "half-sampling",
+      "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
+      "evidence": [
+        "docs/HALF_SAMPLER.md",
+        "scripts/bgra8-native-parity.mjs",
+        "scripts/half-sampler-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/half_sampler.rs",
+        "web/air-mip-source.mjs",
+        "web/binary16.mjs",
+        "web/half-sampler-gpu.mjs",
+        "web/half-sampler.mjs",
+        "web/half-sampler.wgsl",
+        "web/native-diamond.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/sampling.mjs"
+      ],
+      "residual": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics."
+    },
+    {
+      "id": "source-linear",
+      "ledgerStatus": "bounded-native",
+      "contract": "half-sampling",
+      "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
+      "evidence": [
+        "docs/BGRA8_SOURCE.md",
+        "docs/HALF_SAMPLER.md",
+        "evidence/qualification/owned-observation/sampler.json.gz",
+        "native/observation/observe.py",
+        "scripts/bgra8-native-parity.mjs",
+        "scripts/half-sampler-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "web/bgra8-sampler.mjs",
+        "web/bgra8-sampler.wgsl",
+        "web/bgra8-trilinear.wgsl"
+      ],
+      "residual": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls."
+    },
+    {
+      "id": "source-mip-dimensions",
+      "ledgerStatus": "bounded-native",
+      "contract": "blur",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "native/verify-blur-helper.mjs",
+        "scripts/blur-helper-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "web/air-mip-source.mjs",
+        "web/native-diamond.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/public-scalars.mjs",
+        "web/sampling.mjs"
+      ],
+      "residual": "Finite mip dimension and helper alignment rules; unrestricted native allocation/producer."
+    },
+    {
+      "id": "source-mip-generation",
+      "ledgerStatus": "bounded-native",
+      "contract": "half-sampling",
+      "rule": "Distinct finite texture-format arithmetic: f32 coordinate multiplication/subtraction, quantized Q8 positions, Q16 weights and Q6 LOD; native half shared exponent truncation then ties away; BGRA8 integer code rounding; public blit is a separate path. Do not replace with CPU IEEE nearest-even conversion or claim GPU FP mode.",
+      "evidence": [
+        "docs/HALF_SAMPLER.md",
+        "scripts/bgra8-native-parity.mjs",
+        "scripts/half-sampler-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "rust/half_sampler.rs",
+        "web/air-mip-source.mjs",
+        "web/binary16.mjs",
+        "web/half-sampler-gpu.mjs",
+        "web/half-sampler.mjs",
+        "web/half-sampler.wgsl",
+        "web/native-diamond.mjs",
+        "web/native-mip-scenes.mjs",
+        "web/sampling.mjs"
+      ],
+      "residual": "Retained half and odd mip witnesses; general mip production and format dispatch."
+    },
+    {
+      "id": "source-scale",
+      "ledgerStatus": "bounded-native",
+      "contract": "blur",
+      "rule": "Float32 cache scale widened to Double transform product then narrowed; explicit f32 radius products, Surface bit7 halving, uint32 dimension converted to f32 before log2f/floor/ceil. Capture expansion f64 FMA with bounded integer inputs. Host log2f approximation and thresholds outside retained domains remain open; do not infer capture scale.",
+      "evidence": [
+        "docs/BLUR_HELPER.md",
+        "docs/PUBLIC_INTERFACE.md",
+        "native/verify-blur-helper.mjs",
+        "scripts/blur-helper-parity.mjs"
+      ],
+      "registeredSourcePaths": [
+        "web/public-scalars.mjs"
+      ],
+      "residual": "Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy."
+    },
+    {
+      "id": "time-animation-merge-dispatch",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim."
+    },
+    {
+      "id": "time-animation-selection",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open."
+    },
+    {
+      "id": "time-circular-animation-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "circular",
+      "rule": "Retained binary64 circular sqrt expression order; Float32 vector velocity has separately rounded factors, Float64 scalar and pair order differs. Nonfinite derivative/velocity represented as absent, not fabricated zero.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved."
+    },
+    {
+      "id": "time-circular-value-resolved",
+      "ledgerStatus": "native-proof",
+      "contract": "circular",
+      "rule": "Retained binary64 circular sqrt expression order; Float32 vector velocity has separately rounded factors, Float64 scalar and pair order differs. Nonfinite derivative/velocity represented as absent, not fabricated zero.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded."
+    },
+    {
+      "id": "time-clock",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "docs/NATIVE_INTERACTION.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-wrapper-transaction.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open."
+    },
+    {
+      "id": "time-color-hdr-chain",
+      "ledgerStatus": "bounded-native",
+      "contract": "rgb",
+      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "evidence": [
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-color-resolution.test.mjs",
+        "tests/native_color_resolution.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence."
+    },
+    {
+      "id": "time-cubic-animation-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "cubic",
+      "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open."
+    },
+    {
+      "id": "time-cubic-quantization",
+      "ledgerStatus": "native-proof",
+      "contract": "cubic",
+      "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof."
+    },
+    {
+      "id": "time-cubic-root-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "cubic",
+      "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
+      "evidence": [
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-cubic-timing.py",
+        "tests/native-cubic-timing.test.mjs",
+        "tests/native_cubic_timing.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven."
+    },
+    {
+      "id": "time-finish",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-material-vector/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "native/verify-native-wrapper-transaction.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open."
+    },
+    {
+      "id": "time-finish-resolved-scalar",
+      "ledgerStatus": "native-proof",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof."
+    },
+    {
+      "id": "time-initialization",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [],
+      "residual": "Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open."
+    },
+    {
+      "id": "time-interpolating-factor-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "analytic",
+      "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance."
+    },
+    {
+      "id": "time-interpolating-logical-clock",
+      "ledgerStatus": "bounded-native",
+      "contract": "analytic",
+      "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded."
+    },
+    {
+      "id": "time-interpolating-settling-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "analytic",
+      "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "tests/native-circular-analytic.test.mjs",
+        "tests/native_circular_analytic.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven."
+    },
+    {
+      "id": "time-material-extra-norm-reduction",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
+    },
+    {
+      "id": "time-material-focus-coordinate",
+      "ledgerStatus": "bounded-native",
+      "contract": "focus",
+      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred.",
+      "evidence": [
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
+        "native/verify-native-focus-coordinate.py",
+        "tests/native-focus-coordinate.test.mjs",
+        "tests/native_focus_coordinate.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport."
+    },
+    {
+      "id": "time-material-focus-spring",
+      "ledgerStatus": "bounded-native",
+      "contract": "focus",
+      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred.",
+      "evidence": [
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
+        "native/verify-native-focus-coordinate.py",
+        "tests/native-focus-coordinate.test.mjs",
+        "tests/native_focus_coordinate.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
+    },
+    {
+      "id": "time-material-hdr-arithmetic-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open."
+    },
+    {
+      "id": "time-material-hdr-decode-resolved",
+      "ledgerStatus": "native-proof",
+      "contract": "rgb-exact",
+      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted."
+    },
+    {
+      "id": "time-material-hdr-encode-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "rgb",
+      "rule": "Explicit f32 channels and matrix order; sRGB/P3 nonlinear transfer and signed LMS power are host-library computations, not IEEE instruction equivalence. Retained normalized tolerances 5e-7 sRGB, 2e-6 P3, 2e-7 HDR forward, 1e-3 composed; cancellation can amplify error. Preserve signed zero, reject nonfinite results.",
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded."
+    },
+    {
+      "id": "time-material-hdr-metadata-resolved",
+      "ledgerStatus": "native-proof",
+      "contract": "rgb-exact",
+      "rule": "Separate rounded f32 multiplies/adds in native order; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
+      "evidence": [
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-hdr-producer.py",
+        "tests/native-hdr-producer.test.mjs",
+        "tests/native_hdr_producer.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded."
+    },
+    {
+      "id": "time-material-hdr-norm-resolved",
+      "ledgerStatus": "native-proof",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope."
+    },
+    {
+      "id": "time-material-mixed-norm-join",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join."
+    },
+    {
+      "id": "time-material-sparse-add-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified."
+    },
+    {
+      "id": "time-material-sparse-scale-resolved",
+      "ledgerStatus": "native-proof",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-material-vector/receipt.json",
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector.test.mjs",
+        "tests/native_material_vector.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation."
+    },
+    {
+      "id": "time-material-style-key-layout",
+      "ledgerStatus": "native-proof",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-style-keys.test.mjs",
+        "tests/native_style_keys.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred."
+    },
+    {
+      "id": "time-material-style-key-mix",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "evidence/qualification/native-style-keys/receipt.json",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-style-keys.py",
+        "tests/native-style-keys.test.mjs",
+        "tests/native_style_keys.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
+    },
+    {
+      "id": "time-nonspring",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Resolved cubic/circular/analytic child contracts are separate; no unrestricted family/parameter selection or exceptional policy.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md",
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "native/verify-native-cubic-timing.py",
+        "native/verify-native-wrapper-transaction.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open."
+    },
+    {
+      "id": "time-response-blend-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open."
+    },
+    {
+      "id": "time-retarget",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-vector-merge/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "rust/native_interaction.rs",
+        "rust/window_appearance.rs",
+        "web/backdrop-feedback.mjs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs",
+        "web/native-interaction.mjs",
+        "web/shell-notifications.mjs",
+        "web/window-appearance.mjs"
+      ],
+      "residual": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open."
+    },
+    {
+      "id": "time-spring-cross-family-handoff",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-circular-analytic/receipt.json",
+        "evidence/qualification/native-cross-merge/receipt.json",
+        "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-circular-analytic.py",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-cubic-timing.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence."
+    },
+    {
+      "id": "time-spring-parameters",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-spring-parameters/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open."
+    },
+    {
+      "id": "time-spring-public-parameters",
+      "ledgerStatus": "native-proof",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-parameters/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim."
+    },
+    {
+      "id": "time-spring-recurrence",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open."
+    },
+    {
+      "id": "time-spring-resolved-clock",
+      "ledgerStatus": "native-proof",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim."
+    },
+    {
+      "id": "time-spring-resolved-merge",
+      "ledgerStatus": "bounded-native",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-vector-merge/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open."
+    },
+    {
+      "id": "time-spring-resolved-recurrence",
+      "ledgerStatus": "native-proof",
+      "contract": "spring",
+      "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
+      "evidence": [
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-spring-parameters.py",
+        "native/verify-native-spring-state.py",
+        "native/verify-native-vector-merge.py",
+        "tests/native-spring-batch.test.mjs",
+        "tests/native_spring_batch.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish."
+    },
+    {
+      "id": "time-transaction",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "docs/NATIVE_CONTROLS.md",
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/window_appearance.rs",
+        "web/window-appearance.mjs"
+      ],
+      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
+    },
+    {
+      "id": "time-transaction-resolved-traversal",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open."
+    },
+    {
+      "id": "time-transition",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite transition identity/materialize controls; arbitrary state, clock and optics unestablished.",
+      "evidence": [
+        "docs/PUBLIC_INTERFACE.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/control_evidence.rs",
+        "rust/native_controls.rs",
+        "rust/public.rs",
+        "web/api-core.mjs",
+        "web/control-captures.mjs",
+        "web/control-evidence.mjs",
+        "web/control-gpu.mjs",
+        "web/control-solids.wgsl",
+        "web/native-controls.mjs"
+      ],
+      "residual": "Finite matched/materialize/identity observations; continuous topology and optical transitions."
+    },
+    {
+      "id": "time-vector-transport",
+      "ledgerStatus": "bounded-native",
+      "contract": "sparse",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "evidence": [
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-focus-coordinate/receipt.json",
+        "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector/receipt.json",
+        "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-style-keys/receipt.json",
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "native/verify-native-color-resolution.py",
+        "native/verify-native-focus-coordinate.py",
+        "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector.py",
+        "native/verify-native-spring-batch.py",
+        "native/verify-native-style-keys.py"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual."
+    },
+    {
+      "id": "time-wrapper-clock-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim."
+    },
+    {
+      "id": "time-wrapper-logical-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open."
+    },
+    {
+      "id": "time-wrapper-repeat-resolved",
+      "ledgerStatus": "bounded-native",
+      "contract": "wrapper",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "evidence": [
+        "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-cross-merge.py",
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_wrapper_transaction.rs"
+      ],
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed."
+    },
+    {
+      "id": "window-material",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite measured profiles and inactive scale; actual activation-dependent optical producer unestablished.",
+      "evidence": [
+        "docs/INACTIVE_WINDOW.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/shell_native_material.rs",
+        "rust/window_appearance.rs",
+        "web/shell-native-material.mjs",
+        "web/window-appearance.mjs"
+      ],
+      "residual": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection."
+    },
+    {
+      "id": "window-state",
+      "ledgerStatus": "bounded-native",
+      "contract": "unestablished-or-existing-scope",
+      "rule": "Finite state/activation observations; current blocked active analysis not retried.",
+      "evidence": [
+        "docs/INACTIVE_WINDOW.md"
+      ],
+      "registeredSourcePaths": [
+        "rust/public_sdk.rs",
+        "rust/window_appearance.rs",
+        "web/public-sdk.mjs",
+        "web/window-appearance.mjs"
+      ],
+      "residual": "Captured active/inactive endpoints and host commit model; real activation timing."
+    }
+  ],
+  "ownedCPUReceipt": "evidence/qualification/native-numeric-contract/receipt.json",
+  "invariants": [
+    "Native finite execution and continuous logical geometry remain separate.",
+    "No default FPCR, NaN payload or signed-zero equivalence is inferred for private paths.",
+    "Do not infer exact transcendental results from finite tolerance.",
+    "Opaque bytes are not numerical values; raw sentinels retain word identity."
+  ]
+}

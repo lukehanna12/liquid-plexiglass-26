@@ -80,6 +80,7 @@ def build():
             "status": op["status"], "ownerPass": passes[0], "relatedPasses": passes[1:],
             "prerequisites": op["dependencies"], "remainingOrProofScope": op["limitation"],
             "evidence": op["evidence"], "measurementDomain": domain,
+            "precisionContract": ledger["precisionContract"],
             "testDomainRef": f"evidence/native-pass-ownership.json#/testDomains/{passes[0]-1}",
             "falsifier": falsifiers[family] + " Evaluate specifically against: " + op["limitation"],
         })

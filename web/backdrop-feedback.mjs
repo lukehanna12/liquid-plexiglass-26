@@ -468,7 +468,7 @@ function mantissa(x){
  return [(w&0xfffffffffffffn)|(e?0x10000000000000n:0n),e?e-1075:-1074];
 }
 function fmaPositive(a,b,c){
- if(a===0||b===0)return c;
+ if(a===0||b===0)return a*b+c;
  if(c===0)return a*b;
  const [am,ae]=mantissa(a),[bm,be]=mantissa(b),[cm,ce]=mantissa(c),pe=ae+be,e=Math.min(pe,ce);
  return Number((am*bm<<BigInt(pe-e))+(cm<<BigInt(ce-e)))*2**e;
@@ -476,13 +476,13 @@ function fmaPositive(a,b,c){
 export function nativeBackdropLuma(input){
  if(!input||typeof input!=="object")throw RangeError("Expected native backdrop callback operands");
  if(input.kind==="bgra8"){
-  const v=input.bgra;if(!Array.isArray(v)||v.length!==4||!v.every(x=>Number.isInteger(x)&&x>=0&&x<=255))throw RangeError("Expected four BGRA bytes");
+  const v=input.bgra;if(!Array.isArray(v)||v.length!==4||!Array.from(v).every(x=>Number.isInteger(x)&&x>=0&&x<=255))throw RangeError("Expected four BGRA bytes");
   const [b,g,r,a]=v;if(a===0)return -1;
   return Math.min(1,f(f(b*weights[2]+f(g*weights[1]+f(r*weights[0])))/a));
  }
  if(input.kind==="rgba-sums"){
   const v=input.rgba,scale=input.scale;
-  if(!Array.isArray(v)||v.length!==4||!v.every(word)||!word(scale))throw RangeError("Expected finite nonnegative native f32 sums and scale");
+  if(!Array.isArray(v)||v.length!==4||!Array.from(v).every(word)||!word(scale))throw RangeError("Expected finite nonnegative native f32 sums and scale");
   const [r,g,b,a]=v.map(f);if(a===0)return -1;
   const out=f(((fmaPositive(g,.7152,r*.2126)+b*.0722)*f(scale))/a);
   if(!Number.isFinite(out))throw RangeError("Native backdrop sum overflow");return out;
@@ -492,7 +492,7 @@ export function nativeBackdropLuma(input){
   if(!Array.isArray(tiles)||tiles.length%8!==0||tiles.length>65536||!word(scale))throw RangeError("Expected complete groups of eight native tile pairs");
   const sums=Array.from({length:8},()=>[0,0]);
   for(let i=0;i<tiles.length;i++){
-   const p=tiles[i];if(!Array.isArray(p)||p.length!==2||!p.every(word))throw RangeError("Expected finite nonnegative native f32 tile pair");
+   const p=tiles[i];if(!Array.isArray(p)||p.length!==2||!Array.from(p).every(word))throw RangeError("Expected finite nonnegative native f32 tile pair");
    const v=sums[i%8];v[0]=f(v[0]+f(p[0]));v[1]=f(v[1]+f(p[1]));
   }
   const reduce=j=>f(f(f(sums[0][j]+sums[5][j])+f(sums[1][j]+sums[4][j]))+f(f(sums[3][j]+sums[7][j])+f(sums[2][j]+sums[6][j])));

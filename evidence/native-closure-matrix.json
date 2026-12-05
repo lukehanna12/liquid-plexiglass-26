@@ -10,17 +10,22 @@
       "id": "numeric-cpu",
       "family": "numeric",
       "baseline": true,
-      "status": "instruction-derived",
+      "status": "bounded-native",
       "ownerPass": 2,
       "relatedPasses": [],
       "prerequisites": [],
-      "remainingOrProofScope": "Retained CPU Float32/Float64 boundaries and fused lanes; global FPCR and conversion domain not proved.",
+      "remainingOrProofScope": "Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved.",
       "evidence": [
-        "docs/NATIVE-SDF-PREFIX.md"
+        "docs/NATIVE-SDF-PREFIX.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/1",
-      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Retained CPU Float32/Float64 boundaries and fused lanes; global FPCR and conversion domain not proved."
+      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Retained CPU Float32/Float64 boundaries and fused lanes; 15,972 exact owned target instruction results in FPCR=0, independent rational, Rust and JS replay. This bounds ordinary CPU instruction semantics and fixed-width codecs only; actual private FPCR, alternate rounding modes, exceptional payloads, reachable private operands and host-library transcendentals remain unproved."
     },
     {
       "id": "env-color-modifiers-resolved",
@@ -40,6 +45,7 @@
         "tests/native_color_resolution.rs"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
       "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit finite opacity factors applied sequentially as Float32 products, RGB preserved; last explicit headroom replaces previous metadata, including negative and zero. Automatic tint headroom selection and arbitrary modifiers excluded."
     },
@@ -61,6 +67,7 @@
         "tests/native_color_resolution.rs"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
       "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit linear P3 to extended linear sRGB Float32 matrix, with separate rounded multiplies and ordered additions. Exact in admitted native linear-channel pairs; no unrestricted matrix instruction proof or ColorSync/output-space selection."
     },
@@ -84,6 +91,7 @@
         "tests/native_color_resolution.rs"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
       "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit native finite linear/sRGB/P3 input spaces; linear path and opacity exact on admitted controls. Signed nonlinear transfer remains host power-function bounded (sRGB 5e-7, P3 full resolution 2e-6 normalized). No automatic environment palette or arbitrary color source."
     },
@@ -106,6 +114,7 @@
         "native/verify-native-color-resolution.py"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
       "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Public descriptor values and observed equality/layout; unrestricted environment and accessibility state producers remain open. Explicit finite RGB-space resolution, opacity modifiers and headroom transport now separately qualified; automatic semantic colors and accessibility/environment selection remain unresolved."
     },
@@ -135,6 +144,7 @@
         "native/verify-native-mounted-shape.py"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
       "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit mounted inactive native Regular/Clear environment-to-geometry/optical scalar branch: positive layout edges independently round at supplied display scale, difference divided by scale and narrowed to Float32; refraction endpoints -1 and reciprocal scale minus 1. Actual graph observed under public direction, enabled, legibility and scale overrides. Only 31/32 direction and 30/32 each enabled/legibility pairs have identical full graph; no general invariance inferred. Active-window attempt remained inactive. Event source, focus, accessibility, dynamic palette/environment selection, arbitrary native coordinate/geometry and active optical execution remain unresolved. The explicit RTL affine matrix and paired translation producer now matches 172 mounted contexts; raw layout selection outside sampled controls remains unresolved."
     },
@@ -160,6 +170,7 @@
         "native/verify-native-mounted-shape.py"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Default shape and finite public scalar/path controls; arbitrary public-to-private geometry producer. Explicit mounted positive layout edge rounding at native display scale independently matches 224 CABackdropLayer bounds fields and resulting optical dimensions; arbitrary geometry, negative or transformed layout and active selection remain open. Seven observed mounted shape routes, exact resolved radius/element/optical joins, bounded raw static and twice-projected transformed bounds, and paired affine producer now recovered; arbitrary public geometry and private descriptor selection remain open."
     },
@@ -181,6 +192,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
       "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: Observed static eligible shared batches, spacing and namespace keys; arbitrary scene/order and interaction."
     },
@@ -200,6 +212,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
       "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: First-member bounding shape and size extrema on measured domain; general union producer."
     },
@@ -216,6 +229,7 @@
         "docs/NATIVE_GATE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/8",
       "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: G14G instruction semantics, FP modes, fast math, DAZ/FTZ and half rounding across all executed paths."
     },
@@ -238,6 +252,7 @@
         "tests/native_mounted_shape.rs"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Observed native mounted public rectangle/capsule/circle/continuous/circular/uneven/triangle routes choose bounds or contents representation. Resolved radius is zero, half minimum extent, or min(requested radius,half minimum) on bounds-backed cases, and zero on sampled content-backed cases. Curve selection confirmed by native model readback in 558 cases. Does not infer private descriptor flags, automatic sentinel raw word, cached/indirect presence, arbitrary shape type erasure or native shader mode."
     },
@@ -258,6 +273,7 @@
         "native/verify-sdf-floor.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Eight causal joins and static floors, not universal public state."
     },
@@ -281,6 +297,7 @@
         "native/verify-native-mounted-shape.py"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage."
     },
@@ -304,6 +321,7 @@
         "tests/native_mounted_shape.rs"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Mounted inactive model-layer geometry producer: 407 static layout-size projections, 256 transformed projections via forward/inverse AABB, local edge rounding, second forward/inverse AABB, then circle fitting or Float32 content narrowing. Analytic raw bounds remain bounded (max static 2.842e-14, transformed 1.350e-13); all 40 transformed uneven rectangle cases match exactly, seven transformed triangle extents differ by one Float32 step (max 7.629e-6). Resolved read-back bounds produce exact element position/size and inner/bleed/shadow/blur parameters. Content expands integer bounds eight points on each edge; distance range -innerHeight to 8. Full private face/shadow outset/offset source, arbitrary path geometry, actual backdrop capture and private SDF descriptor selection remain open."
     },
@@ -323,6 +341,7 @@
         "native/verify-sdf-descriptor.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Resolved upper flag word and both possible bounds sources; full caller selection remains open."
     },
@@ -346,6 +365,7 @@
         "tests/native_mounted_shape.rs"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/4",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mounted public model-layer subdomain now qualified; legacy private instruction-source obligation remains open. Public explicit transformEffect to native mounted wrapper affine, paired native identity origin and snapped width, including layout-direction conjugation and translation. 172 exact positions/matrix lane contexts; 84 additional matrix controls. Private transform-object selection, actual private caller operands and arbitrary public geometry remain unqualified."
     },
@@ -362,9 +382,12 @@
       "remainingOrProofScope": "Nonidentity live branch not certified; identity fallback separately observed in prior trace.",
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/4",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Nonidentity live branch not certified; identity fallback separately observed in prior trace."
     },
@@ -386,6 +409,7 @@
         "native/verify-sdf-transform.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Bounded finite operands only; external clip excluded."
     },
@@ -403,9 +427,12 @@
       "remainingOrProofScope": "Native Float32 transport; upstream inputs not fully identified.",
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-transform.py"
+        "native/verify-sdf-transform.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native Float32 transport; upstream inputs not fully identified."
     },
@@ -425,6 +452,7 @@
         "native/verify-sdf-transform.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Raw sentinel and finite domain; no live all-branch reachability."
     },
@@ -444,6 +472,7 @@
         "native/verify-sdf-descriptor.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Resolved descriptor and cache flags; no proof that arbitrary public shapes create those flags."
     },
@@ -466,6 +495,7 @@
         "native/verify-sdf-materializer.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/6",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: 24 repeated register joins, resolved inputs only."
     },
@@ -487,6 +517,7 @@
         "scripts/check-native-sdf-joins.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Canonical prefix uses explicit face enablement and normal blend; unused mode-4 lane canonicalized."
     },
@@ -506,6 +537,7 @@
         "native/verify-sdf-descriptor.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Portable validated prefix insertion preserves optical bytes; native runtime upload has separately bounded causal evidence."
     },
@@ -525,6 +557,7 @@
         "docs/NATIVE-SDF-PREFIX.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes."
     },
@@ -544,6 +577,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
       "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: Recovered angular SDF union and finite native topology; dynamic merging and general topology."
     },
@@ -563,6 +597,7 @@
         "docs/BACKDROP_FEEDBACK.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Native GPU sampling footprint, crop, weighting, and scale producer for feedback."
     },
@@ -579,9 +614,12 @@
       ],
       "remainingOrProofScope": "Three recovered native callback arithmetic paths; actual GPU aggregation operand origin.",
       "evidence": [
-        "docs/BACKDROP_FEEDBACK.md"
+        "docs/BACKDROP_FEEDBACK.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Three recovered native callback arithmetic paths; actual GPU aggregation operand origin."
     },
@@ -600,6 +638,7 @@
         "docs/BACKDROP_FEEDBACK.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed quantizer and observer word joins; full dispatch cadence and coalescing."
     },
@@ -619,6 +658,7 @@
         "docs/BACKDROP_FEEDBACK.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Observed hysteresis ranges and branch controls; arbitrary material branch policy."
     },
@@ -638,6 +678,7 @@
         "docs/AUTOMATIC_MATERIAL.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite Regular/Clear selection and style geometry; arbitrary public and environment inputs."
     },
@@ -658,6 +699,7 @@
         "docs/AUTOMATIC_MATERIAL.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior."
     },
@@ -674,9 +716,12 @@
       ],
       "remainingOrProofScope": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls.",
       "evidence": [
-        "docs/PUBLIC_INTERFACE.md"
+        "docs/PUBLIC_INTERFACE.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native affine YCC matrix and filled half packing; exact domain beyond retained controls."
     },
@@ -697,6 +742,7 @@
         "docs/BLUR_HELPER.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained scale/cache writers and bit 7 branches; unobserved reciprocal and arbitrary scene policy."
     },
@@ -719,6 +765,7 @@
         "docs/RESOLVED_FILTER.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Resolved v5 scalar relations and retained rows; automatic private input selection missing."
     },
@@ -741,6 +788,7 @@
         "docs/RESOLVED_FILTER.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/16",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy."
     },
@@ -760,6 +808,7 @@
         "evidence/oracle/model/STATUS.json"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/16",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Oracle target-locked LPF/LPH suffix selector structurally exhausted; this is selector proof only, not whole renderer closure."
     },
@@ -785,6 +834,7 @@
         "tests/native_mounted_shape.rs"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
       "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open."
     },
@@ -800,13 +850,18 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Portable rebasing and precision dispatch; native target-coordinate rounding and precision semantics not globally qualified.",
+      "remainingOrProofScope": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified.",
       "evidence": [
-        "docs/EVIDENCE_POLICY.md"
+        "docs/EVIDENCE_POLICY.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py",
+        "docs/NATIVE_NUMERIC_CONTRACT.md",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/1",
-      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Portable rebasing and precision dispatch; native target-coordinate rounding and precision semantics not globally qualified."
+      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified."
     },
     {
       "id": "geometry-vector",
@@ -824,6 +879,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Original Bezier curves, winding, closest point and stroke union; native topology/raster selection unknown."
     },
@@ -842,6 +898,7 @@
         "docs/native-sdf-frame-closure.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
       "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Native raster derivative reconstruction, coverage footprint and interpolation."
     },
@@ -864,6 +921,7 @@
         "docs/EVIDENCE_POLICY.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Continuous final pixel quadrature preserves RI, not native raster execution."
     },
@@ -884,6 +942,7 @@
         "docs/COMPOSITOR.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
       "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Retained exact first successor and finite source-over arithmetic; general raster input and lineage."
     },
@@ -903,6 +962,7 @@
         "docs/COMPOSITOR.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
       "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Exact retained second successor C-stage configuration; other programs and runtime dispatch."
     },
@@ -925,6 +985,7 @@
         "docs/BGRA8_SOURCE.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls."
     },
@@ -943,6 +1004,7 @@
         "docs/BLUR_HELPER.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Finite mip dimension and helper alignment rules; unrestricted native allocation/producer."
     },
@@ -961,6 +1023,7 @@
         "docs/HALF_SAMPLER.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained half and odd mip witnesses; general mip production and format dispatch."
     },
@@ -980,6 +1043,7 @@
         "docs/BGRA8_SOURCE.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Finite BGRA8 trilinear controls; full native LOD and format selection."
     },
@@ -998,6 +1062,7 @@
         "docs/HALF_SAMPLER.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics."
     },
@@ -1019,6 +1084,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing."
     },
@@ -1039,6 +1105,7 @@
         "docs/NATIVE_APPEARANCE.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Measured Clear rows and geometry frontiers; unrestricted selection not established."
     },
@@ -1061,6 +1128,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/16",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved."
     },
@@ -1081,6 +1149,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic."
     },
@@ -1102,6 +1171,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/17",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered inner refraction and sample mapping; native execution and operand producer open."
     },
@@ -1127,6 +1197,7 @@
         "native/verify-native-mounted-scale.py"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/17",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified."
     },
@@ -1149,6 +1220,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered premultiplied face/outer mix and rows; native finite arithmetic remains."
     },
@@ -1168,6 +1240,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic."
     },
@@ -1189,6 +1262,7 @@
         "tests/native_spring_batch.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim."
     },
@@ -1210,6 +1284,7 @@
         "tests/native_wrapper_transaction.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim."
     },
@@ -1236,6 +1311,7 @@
         "native/verify-native-wrapper-transaction.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open."
     },
@@ -1257,6 +1333,7 @@
         "tests/native_wrapper_transaction.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open."
     },
@@ -1281,6 +1358,7 @@
         "native/verify-native-wrapper-transaction.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
     },
@@ -1302,6 +1380,7 @@
         "docs/NATIVE_INTERACTION.md"
       ],
       "measurementDomain": "native-event-source",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/25",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Native pointer, gesture, keyboard, focus, cancellation and event ordering."
     },
@@ -1323,6 +1402,7 @@
         "tests/native_wrapper_transaction.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed."
     },
@@ -1346,6 +1426,7 @@
         "native/verify-native-wrapper-transaction.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open."
     },
@@ -1367,6 +1448,7 @@
         "tests/native_spring_batch.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim."
     },
@@ -1389,6 +1471,7 @@
         "native/verify-native-spring-batch.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open."
     },
@@ -1410,6 +1493,7 @@
         "tests/native_spring_batch.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim."
     },
@@ -1435,6 +1519,7 @@
         "native/verify-native-spring-parameters.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open."
     },
@@ -1458,6 +1543,7 @@
         "native/verify-native-cross-merge.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open."
     },
@@ -1480,6 +1566,7 @@
         "tests/native_spring_batch.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish."
     },
@@ -1506,6 +1593,7 @@
         "native/verify-native-circular-analytic.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence."
     },
@@ -1530,6 +1618,7 @@
         "native/verify-native-spring-batch.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open."
     },
@@ -1555,6 +1644,7 @@
         "native/verify-native-vector-merge.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open."
     },
@@ -1576,6 +1666,7 @@
         "tests/native_hdr_producer.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit default signed cube-root LMS conversion of resolved finite linear RGB with Float32 opacity premultiplication and factor 128. Host power function rounding remains bounded; observed maximum normalized error 1.342e-7, qualification tolerance 2e-7. Native branch selection and dynamic color resolution excluded."
     },
@@ -1600,6 +1691,7 @@
         "tests/native_color_resolution.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Composed explicit public color resolution into default signed cube-root LMS HDR animation payload. Near cancellation amplifies small transfer residuals: observed maximum normalized 0.000424032, admitted 0.001 test tolerance. Not native optical tint/filter producer or full material animation equivalence."
     },
@@ -1621,6 +1713,7 @@
         "tests/native_material_vector.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope."
     },
@@ -1642,6 +1735,7 @@
         "tests/native_material_vector.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
     },
@@ -1663,6 +1757,7 @@
         "tests/native_style_keys.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred."
     },
@@ -1679,16 +1774,18 @@
         "numeric-cpu",
         "time-material-style-key-layout"
       ],
-      "remainingOrProofScope": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, extreme and nonfinite inputs remain unqualified.",
+      "remainingOrProofScope": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport.",
       "evidence": [
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "native/verify-native-focus-coordinate.py",
         "tests/native-focus-coordinate.test.mjs",
-        "tests/native_focus_coordinate.rs"
+        "tests/native_focus_coordinate.rs",
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, extreme and nonfinite inputs remain unqualified."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport."
     },
     {
       "id": "time-material-focus-spring",
@@ -1709,6 +1806,7 @@
         "tests/native_focus_coordinate.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
     },
@@ -1730,6 +1828,7 @@
         "tests/native_hdr_producer.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded."
     },
@@ -1754,6 +1853,7 @@
         "native/verify-native-hdr-producer.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open."
     },
@@ -1775,6 +1875,7 @@
         "tests/native_hdr_producer.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted."
     },
@@ -1797,6 +1898,7 @@
         "evidence/qualification/native-spring-state/receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join."
     },
@@ -1821,6 +1923,7 @@
         "native/verify-native-style-keys.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified."
     },
@@ -1843,6 +1946,7 @@
         "evidence/qualification/native-vector-dispatch/receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation."
     },
@@ -1865,6 +1969,7 @@
         "tests/native_style_keys.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
     },
@@ -1910,6 +2015,7 @@
         "native/verify-native-color-resolution.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual."
     },
@@ -1940,6 +2046,7 @@
         "native/verify-native-vector-merge.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open."
     },
@@ -1960,6 +2067,7 @@
         "docs/NATIVE_INTERACTION.md"
       ],
       "measurementDomain": "native-event-source",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/26",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Actual native hover state, trajectory and effect coupling."
     },
@@ -1979,6 +2087,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "native-event-source",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/25",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Portable hit geometry and routing; native ownership and gesture arbitration."
     },
@@ -1999,6 +2108,7 @@
         "docs/NATIVE_INTERACTION.md"
       ],
       "measurementDomain": "native-event-source",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/26",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses."
     },
@@ -2018,6 +2128,7 @@
         "docs/BACKDROP_FEEDBACK.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Finite material target lattice and face mappings; general dynamic target generation."
     },
@@ -2038,6 +2149,7 @@
         "native/verify-native-spring-state.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof."
     },
@@ -2059,6 +2171,7 @@
         "tests/native_wrapper_transaction.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open."
     },
@@ -2089,6 +2202,7 @@
         "native/verify-native-material-vector.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open."
     },
@@ -2113,6 +2227,7 @@
         "docs/BACKDROP_FEEDBACK.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/12",
       "falsifier": "An actual reduction, notification ordering or resulting target differs on a causal source intervention. Evaluate specifically against: Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved."
     },
@@ -2135,6 +2250,7 @@
         "docs/NATIVE_INTERACTION.md"
       ],
       "measurementDomain": "native-event-source",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/26",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Dynamic optical operand generation for generic interactive glass."
     },
@@ -2154,6 +2270,7 @@
         "docs/NATIVE_APPEARANCE.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite static tint and vibrancy graph and matrix endpoints; general hue and layer order."
     },
@@ -2176,6 +2293,7 @@
         "native/verify-native-color-resolution.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/15",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open."
     },
@@ -2196,6 +2314,7 @@
         "docs/NATIVE_APPEARANCE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer."
     },
@@ -2217,6 +2336,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Default authored rim, illumination, tint and interaction projection not native equivalent."
     },
@@ -2237,6 +2357,7 @@
         "native/verify-sdf-descriptor.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native finite dispatch class and grid argument only; exact mesh, external calls and final signed pass schedule remain unproved."
     },
@@ -2256,6 +2377,7 @@
         "docs/native-sdf-frame-closure.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/3",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Signed face suppression and shifted shadow; complete native pass ordering and coverage remain open."
     },
@@ -2276,6 +2398,7 @@
         "docs/ARCHITECTURE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Shifted shadow, polynomial and matrix; native raster and pass order unresolved."
     },
@@ -2296,6 +2419,7 @@
         "docs/NATIVE_APPEARANCE.md"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
       "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition."
     },
@@ -2322,6 +2446,7 @@
         "docs/COMPOSITOR.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
       "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Portable layer composition and final integration; complete native dynamic frame not proved."
     },
@@ -2341,6 +2466,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Measured control dimensions and poses; complete size/style/layout environment."
     },
@@ -2360,6 +2486,7 @@
         "docs/NATIVE_INTERACTION.md"
       ],
       "measurementDomain": "active-window-analysis",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
       "falsifier": "An actual owned event yields different routing, coordinates, state or optical operands. Evaluate specifically against: Observed click/activation counts and finite release semantics; complete platform dispatch."
     },
@@ -2381,6 +2508,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Normal/prominent button state, foreground matrix and captured bindings; arbitrary animation."
     },
@@ -2403,6 +2531,7 @@
         "evidence/qualification/native-cubic-timing/receipt.json"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded."
     },
@@ -2425,6 +2554,7 @@
         "tests/native_circular_analytic.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved."
     },
@@ -2446,6 +2576,7 @@
         "tests/native_cubic_timing.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof."
     },
@@ -2467,6 +2598,7 @@
         "tests/native_cubic_timing.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven."
     },
@@ -2490,6 +2622,7 @@
         "tests/native_cubic_timing.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open."
     },
@@ -2511,6 +2644,7 @@
         "tests/native_circular_analytic.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance."
     },
@@ -2532,6 +2666,7 @@
         "tests/native_circular_analytic.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven."
     },
@@ -2554,6 +2689,7 @@
         "tests/native_circular_analytic.rs"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded."
     },
@@ -2583,6 +2719,7 @@
         "native/verify-native-wrapper-transaction.py"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open."
     },
@@ -2603,6 +2740,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "cpu-resolved",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/24",
       "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite matched/materialize/identity observations; continuous topology and optical transitions."
     },
@@ -2623,6 +2761,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Finite popup selection/filter and dropdown poses; complete menu state and animation."
     },
@@ -2644,6 +2783,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Finite selected segment, layout/animation and control state; general continuous interpolation."
     },
@@ -2664,6 +2804,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Finite tick, key, increment, focused and release semantics; arbitrary state and continuous drag."
     },
@@ -2685,6 +2826,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Finite dispatch, motion and interruption receipts; generic solver and endpoint scope."
     },
@@ -2709,6 +2851,7 @@
         "docs/NATIVE_CONTROLS.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
       "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: Captured normal-size control optical words and portable projection; full producer and dynamic routing."
     },
@@ -2730,6 +2873,7 @@
         "docs/OUTPUT_COLOR.md"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Finite working-space and color matrix controls; actual runtime color space selection."
     },
@@ -2750,6 +2894,7 @@
         "docs/OUTPUT_COLOR.md"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Extended sRGB and standalone ColorSync finite controls; runtime destination lineage."
     },
@@ -2769,6 +2914,7 @@
         "docs/OUTPUT_COLOR.md"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/31",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Active display headroom, runtime tone mapping and EDR application."
     },
@@ -2788,6 +2934,7 @@
         "docs/OUTPUT_COLOR.md"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/32",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Native dither, quantization order, temporal sequence and target selection."
     },
@@ -2807,9 +2954,12 @@
       ],
       "remainingOrProofScope": "Fixed target encodings and XR residuals; native active-display complete chain.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Fixed target encodings and XR residuals; native active-display complete chain."
     },
@@ -2830,6 +2980,7 @@
         "docs/OUTPUT_COLOR.md"
       ],
       "measurementDomain": "active-display-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/32",
       "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Final runtime presentation, frame timing and active-display resource lineage."
     },
@@ -2851,6 +3002,7 @@
         "docs/PUBLIC_INTERFACE.md"
       ],
       "measurementDomain": "mounted-model",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/13",
       "falsifier": "A native element identity, membership, union or material assignment differs. Evaluate specifically against: Observed min/max scalar projection; native raw offscreen material handoff not unrestricted."
     },
@@ -2870,6 +3022,7 @@
         "docs/BLUR_HELPER.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite public interpolation and clamps; full producer and radius-5 regime lineage unresolved."
     },
@@ -2890,6 +3043,7 @@
         "docs/BLUR_HELPER.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Retained radius/transform/Surface words; general upstream selection remains."
     },
@@ -2909,6 +3063,7 @@
         "docs/BLUR_HELPER.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/14",
       "falsifier": "A confirmed native selector, bound word, or produced scalar/matrix differs. Evaluate specifically against: Finite zero and secondary radius, alignment, mip count; arbitrary inputs and GPU pipeline."
     },
@@ -2927,6 +3082,7 @@
         "evidence/native-operation-inventory.json"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: External call at 0x26c and target-space selection are not recovered."
     },
@@ -2945,9 +3101,12 @@
       "remainingOrProofScope": "Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open.",
       "evidence": [
         "evidence/native-operation-inventory.json",
-        "native/verify-sdf-descriptor.py"
+        "native/verify-sdf-descriptor.py",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "native/numeric/verify.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/7",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Resolved 2/4/6 logical boundary coordinates and SDF transport; external mesh helper and index/vertex execution remain open."
     },
@@ -2966,6 +3125,7 @@
         "evidence/native-operation-inventory.json"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: External native mesh helper, index tables and vertex interpolation have not been reproduced."
     },
@@ -2987,6 +3147,7 @@
         "evidence/native-operation-inventory.json"
       ],
       "measurementDomain": "native-gpu-semantics",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/9",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Native G14G execution, derivatives and full pixel equivalence remain open."
     },
@@ -3007,6 +3168,7 @@
         "native/verify-sdf-transform.py"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/5",
       "falsifier": "A native path, descriptor operand, topology, bound or covered sample differs. Evaluate specifically against: Explicit finite clipped rect; reject disjoint clamp transport."
     },
@@ -3027,6 +3189,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: AX measured layout and control roles; actual catalog reflow, symbols and state."
     },
@@ -3046,6 +3209,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Finite Spotlight material, vibrancy and backgrounds; arbitrary adaptive behavior."
     },
@@ -3065,6 +3229,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Host CoreText optical size, glyph outlines and finite controls; complete shaping and fallback."
     },
@@ -3085,6 +3250,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Finite clock content lanes, native gradient/vibrancy and field; general private clock effects."
     },
@@ -3105,6 +3271,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Measured Dock poses; native magnification, reflow, resize and interruption trajectories."
     },
@@ -3124,6 +3291,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Captured Dock material layers; complete dynamic source/ordering."
     },
@@ -3144,6 +3312,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Observed notification endpoints and finite poses; actual grouping, gestures and dynamics."
     },
@@ -3163,6 +3332,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Captured normal/subdued native background and vibrant operands; arbitrary selection."
     },
@@ -3183,6 +3353,7 @@
         "docs/SHELL_SUPPLEMENTS.md"
       ],
       "measurementDomain": "retained-private",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/29",
       "falsifier": "An authorized native surface exposes a different metric, state, layout or material operand. Evaluate specifically against: Finite small widget geometry and four variant bindings; arbitrary content/style producer."
     },
@@ -3201,6 +3372,7 @@
         "docs/EVIDENCE_POLICY.md"
       ],
       "measurementDomain": "native-source-lineage",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
       "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Logical reconstruction and final footprint are portable mathematical counterparts, not native texture pipeline."
     },
@@ -3221,6 +3393,7 @@
         "docs/INACTIVE_WINDOW.md"
       ],
       "measurementDomain": "active-window-analysis",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
       "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Captured active/inactive endpoints and host commit model; real activation timing."
     },
@@ -3240,6 +3413,7 @@
         "docs/INACTIVE_WINDOW.md"
       ],
       "measurementDomain": "active-window-analysis",
+      "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/27",
       "falsifier": "A confirmed permitted native activation state selects a different parameter or transition. Evaluate specifically against: Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection."
     }

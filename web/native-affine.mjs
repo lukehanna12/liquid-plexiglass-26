@@ -3,14 +3,32 @@
 const f=Math.fround,buf=new DataView(new ArrayBuffer(4));
 function word(x){buf.setFloat32(0,x,true);return buf.getUint32(0,true)}
 function float(w){buf.setUint32(0,w,true);return buf.getFloat32(0,true)}
-function mad(a,b,c){
+// Exact fused binary32 operation for finite binary32 inputs. A binary32
+// product is exactly representable in binary64, so TwoSum recovers the
+// residual lost by its binary64 addition. Correct the double-rounding
+// midpoint, including the finite/infinite boundary. No FMA is inferred for
+// operations whose retained instruction sequence uses separate arithmetic.
+export function nativeFma32(a,b,c){
  const p=a*b,s=p+c,q=f(s);
  if(s===q)return q;
- const z=s-p,e=(p-(s-z))+(c-z),d=Math.sign(s-q);
- if(e*d<=0)return q;
+ if(!Number.isFinite(s))return q;
+ const z=s-p,e=(p-(s-z))+(c-z);
+ if(e===0)return q;
+ if(!Number.isFinite(q)){
+  // The spacing to the hypothetical next finite number is 2^104.
+  // IEEE overflow is at 2^128 - 2^103, not at Infinity.
+  if(Math.abs(s)===2**128-2**103 && Math.sign(s)*e<0)
+   return Math.sign(s)*float(0x7f7fffff);
+  return q;
+ }
+ const d=Math.sign(e);
+ if((s-q)*d<=0)return q;
  const n=q===0?d*2**-149:float(word(q)+(q>0?d:-d));
- return s===(q+n)/2?n:q;
+ // At the last finite word the adjacent mathematical value is 2^128.
+ const adjacent=Number.isFinite(n)?n:Math.sign(n)*2**128;
+ return s===(q+adjacent)/2?n:q;
 }
+const mad=nativeFma32;
 const [lr,lg,lb,cbr,cbg,crg,crb,rr,gb,gr,bb]=[0x3e59b3d0,0x3f371759,0x3d93dd98,0xbdeab368,0xbec55326,0xbee88ce7,0xbd3b98c8,0x3fc9930c,0xbe3fd1dd,0xbeefadf3,0x3fed844d].map(float);
 const [rbias,gbias,bbias]=[0xbf49930c,0x3ea7cb71,0xbf6d844d].map(float);
 export function nativeAffineMatrix(white,black,saturation){

@@ -42,33 +42,49 @@ fn even(x: f64) -> f64 {
     }
 }
 pub(crate) fn half_bits(x: f64) -> u16 {
-    let sign = if x.is_sign_negative() { 0x8000 } else { 0 };
-    let a = x.abs();
-    if a >= 65520. {
+    // Direct binary64 -> binary16, nearest-even, without a Float32 or
+    // host log2 intermediate. NaN is canonical only in this value codec.
+    let bits = x.to_bits();
+    let sign = ((bits >> 48) & 0x8000) as u16;
+    let exp = ((bits >> 52) & 0x7ff) as i32;
+    let frac = bits & 0x000f_ffff_ffff_ffff;
+    if exp == 0x7ff {
+        return if frac == 0 { sign | 0x7c00 } else { 0x7e00 };
+    }
+    // All binary64 subnormals are strictly below the first half midpoint.
+    if exp == 0 {
+        return sign;
+    }
+    let e = exp - 1023;
+    if e < -25 {
+        return sign;
+    }
+    if e > 15 {
         return sign | 0x7c00;
     }
-    if a < 2f64.powi(-14) {
-        return sign | even(a * 2f64.powi(24)) as u16;
+    let mantissa = (1u64 << 52) | frac;
+    let shift = if e < -14 { 28 - e } else { 42 };
+    let q = mantissa >> shift;
+    let rem = mantissa & ((1u64 << shift) - 1);
+    let midpoint = 1u64 << (shift - 1);
+    let rounded = q + u64::from(rem > midpoint || rem == midpoint && q & 1 != 0);
+    if e < -14 {
+        return sign | rounded as u16;
     }
-    let mut e = a.log2().floor() as i32;
-    if a < 2f64.powi(e) {
-        e -= 1
-    } else if a >= 2f64.powi(e + 1) {
-        e += 1
-    }
-    let mut m = even(a / 2f64.powi(e - 10)) as u16;
-    if m == 2048 {
-        e += 1;
-        m = 1024
-    }
-    sign | (((e + 15) as u16) << 10) | (m - 1024)
+    // Carry out of the significand increments the exponent, including
+    // the exact finite/infinity boundary at 65520.
+    sign | ((((e + 14) as u64) << 10) + rounded) as u16
 }
 fn decode_half(bits: u16) -> f64 {
     let sign = if bits & 0x8000 != 0 { -1. } else { 1. };
     let e = (bits >> 10) & 31;
     let m = bits & 1023;
     if e == 31 {
-        return sign * f64::INFINITY;
+        return if m == 0 {
+            sign * f64::INFINITY
+        } else {
+            f64::NAN
+        };
     }
     if e == 0 {
         sign * (m as f64) * 2f64.powi(-24)
@@ -301,6 +317,47 @@ pub fn standalone_display_conversion(rgba: Color) -> Result<Color> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ieee_half_transport_boundaries() {
+        for word in 0..=u16::MAX {
+            let v = decode_half(word);
+            assert_eq!(half_bits(v), if v.is_nan() { 0x7e00 } else { word });
+        }
+        for word in 0..0x7bff {
+            let a = decode_half(word);
+            let b = decode_half(word + 1);
+            let mid = (a + b) * 0.5;
+            let delta = (b - a) * 2f64.powi(-24);
+            assert_eq!(half_bits(mid), word + (word & 1));
+            assert_eq!(half_bits(mid - delta), word);
+            assert_eq!(half_bits(mid + delta), word + 1);
+            assert_eq!(half_bits(-mid), 0x8000 | (word + (word & 1)));
+        }
+        assert_eq!(half_bits(65520.), 0x7c00);
+        assert_eq!(half_bits(-65520.), 0xfc00);
+        assert_eq!(half_bits(1. + 2f64.powi(-11) + 2f64.powi(-30)), 0x3c01);
+        assert_eq!(
+            half_toward_zero_bits(1. + 2f64.powi(-11) + 2f64.powi(-30)).unwrap(),
+            0x3c00
+        );
+        if let Ok(path) = std::env::var("LP_NUMERIC_CASES") {
+            for line in std::fs::read_to_string(path).unwrap().lines() {
+                let mut p = line.split_whitespace();
+                let op: u8 = p.next().unwrap().parse().unwrap();
+                if op != 8 && op != 9 {
+                    continue;
+                }
+                let [a, _, _, expected] =
+                    std::array::from_fn(|_| u64::from_str_radix(p.next().unwrap(), 16).unwrap());
+                let v = if op == 8 {
+                    f64::from_bits(a)
+                } else {
+                    f64::from(f32::from_bits(a as u32))
+                };
+                assert_eq!(u64::from(half_bits(v)), expected, "{line}");
+            }
+        }
+    }
     #[test]
     fn explicit_encodings() {
         assert_eq!(half_toward_zero_bits(0.18).unwrap(), 0x31c2);

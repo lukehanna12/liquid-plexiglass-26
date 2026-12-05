@@ -1,7 +1,8 @@
 // Continuous counterpart of retained AIR supercircle algebra, not native execution.
 // Coordinates are centered logical points. The native shading normal is NOT grad(distance).
 // Oracle 6a10a83 / glass_background_sdf_no_bleed_lph.ssa.json.gz, lines 1062–1154.
-// No production imports. The precision diagnostic is an owned arithmetic model, not G14G proof.
+// The precision diagnostic is an owned arithmetic model, not G14G proof.
+import {nativeFma32 as sdfFma32} from "./native-affine.mjs";
 const K=1.5286649465560913, C=0.9260540008544922, B=3.1560099124908447,
  D=-3.6412200927734375, E=1.268030047416687, F=0.2685309946537018,
  L=0.5286650061607361, M=0.6541655659675598, N=0.3458344340324402;
@@ -124,7 +125,7 @@ export function decodeNativeSdfPrefix(bytes){
 }
 // Exact private CPU predicate; both static floors verified on 25F80.
 export function nativeSdfMode(raw,{representation,secondPairFloor=Math.fround(.01)}={}){
- if(!Array.isArray(raw)||raw.length!==4||!raw.every(x=>typeof x==="number")||
+ if(!Array.isArray(raw)||raw.length!==4||!Array.from(raw).every(x=>typeof x==="number")||
     !["cached-f32","indirect-f64"].includes(representation)||!Number.isFinite(secondPairFloor)||!Number.isFinite(Math.fround(secondPairFloor)))
   throw RangeError("Invalid private radius lanes, representation or floor");
  const f=Math.fround,first=f(.01),cached=representation==="cached-f32",floor=cached?f(secondPairFloor):secondPairFloor;
@@ -136,7 +137,7 @@ export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,n
  const f=Math.fround;
  if(![4,5].includes(mode)||!Number.isInteger(shapeFlags)||shapeFlags<0||shapeFlags>3||
     !Number.isFinite(scale)||f(scale)<=0||!Number.isFinite(f(scale))||
-    !Array.isArray(halfExtents)||halfExtents.length!==2||!halfExtents.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0))
+    !Array.isArray(halfExtents)||halfExtents.length!==2||!Array.from(halfExtents).every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0))
   throw RangeError("Invalid native materializer operands");
  const s=f(scale),h=halfExtents.map(f),continuous=shapeFlags!==0,K=1.528665,C=2.8915570351735034;
  let lanes,extent;
@@ -146,7 +147,7 @@ export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,n
   extent=continuous?scaled*K:scaled;
   lanes=[...h.map(x=>continuous?f(Math.min(1,Math.max(0,f(x+x)*(-1.4457785175867517)/extent+C))):1),f(scaled),0];
  }else{
-  if(!Array.isArray(normalized)||normalized.length!==4||!normalized.every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0)||normalized.every(x=>f(x)===f(normalized[0])))
+  if(!Array.isArray(normalized)||normalized.length!==4||!Array.from(normalized).every(x=>Number.isFinite(x)&&Number.isFinite(f(x))&&f(x)>0)||normalized.every(x=>f(x)===f(normalized[0])))
    throw RangeError("Invalid normalized mode-5 lanes");
   const scaled=normalized.map(x=>f(f(x)*s));
   extent=Math.max(...scaled)*(continuous?K:1);
@@ -158,20 +159,10 @@ export function nativeSdfMaterialize({mode,shapeFlags,scale,halfExtents,radius,n
 }
 // Resolved 25F80 CPU transform and extent arithmetic; no public producer inference.
 const sdfWord=new DataView(new ArrayBuffer(4));
-function sdfNextF32(x,dir){
- if(x===0)return dir>0?2**-149:-(2**-149);
- sdfWord.setFloat32(0,x);sdfWord.setUint32(0,sdfWord.getUint32(0)+((x>0)===(dir>0)?1:-1));return sdfWord.getFloat32(0);
-}
-// A binary32 product is exact in binary64; TwoSum resolves double-rounding ties.
-function sdfFma32(a,b,c){
- const p=a*b,s=p+c,z=s-p,e=(p-(s-z))+(c-z),r=Math.fround(s);
- if(e===0||!Number.isFinite(r)||s===r||(s-r)*e<0)return r;
- const n=sdfNextF32(r,e);return s===(r+n)/2?n:r;
-}
 export function nativeSdfTransform(transform=null){
  const f=Math.fround;
  if(transform===null)return Object.freeze({normalMatrix:Object.freeze([1,0,0,1]),areaScale:1,reciprocalAxisScale:1});
- if(!Array.isArray(transform)||transform.length!==4||!transform.every(x=>typeof x==="number"&&Number.isFinite(x)&&Number.isFinite(f(x))))throw RangeError("Invalid resolved SDF transform");
+ if(!Array.isArray(transform)||transform.length!==4||!Array.from(transform).every(x=>typeof x==="number"&&Number.isFinite(x)&&Number.isFinite(f(x))))throw RangeError("Invalid resolved SDF transform");
  const [a,b,c,d]=transform.map(f),m=f(Math.max(f(Math.sqrt(sdfFma32(d,d,f(b*b)))),f(Math.sqrt(sdfFma32(c,c,f(a*a))))));
  const q=f(1/m),areaScale=f(q*sdfFma32(d,a,-f(c*b))),normalMatrix=[f(q*d),-f(b*q),-f(c*q),f(q*a)];
  if(!Number.isFinite(q)||q<=0||!Number.isFinite(areaScale)||areaScale===0||!normalMatrix.every(Number.isFinite))throw RangeError("SDF transform transport exhausted");
@@ -179,7 +170,7 @@ export function nativeSdfTransform(transform=null){
 }
 export function nativeSdfHalfExtents(size,areaScale,inset){
  const f=Math.fround;
- if(!Array.isArray(size)||size.length!==2||!size.every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0)||!Number.isFinite(areaScale)||!Number.isFinite(f(areaScale))||f(areaScale)<=0||!Number.isFinite(inset)||!Number.isFinite(f(inset)))throw RangeError("Invalid resolved SDF extent");
+ if(!Array.isArray(size)||size.length!==2||!Array.from(size).every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0)||!Number.isFinite(areaScale)||!Number.isFinite(f(areaScale))||f(areaScale)<=0||!Number.isFinite(inset)||!Number.isFinite(f(inset)))throw RangeError("Invalid resolved SDF extent");
  const out=size.map(x=>sdfFma32(.5,f(x*f(areaScale)),-f(inset)));
  if(!out.every(x=>Number.isFinite(x)&&x>0))throw RangeError("SDF extent transport exhausted");
  return Object.freeze(out);
@@ -200,7 +191,7 @@ export function nativeSdfSelectShape({radiusBits=null,sourceSize=null,cachedRadi
  if(radiusBits!==null){
   sdfWord.setUint32(0,radiusBits);const raw=sdfWord.getFloat32(0);
   if(radiusBits===0x7fe00000){
-   if(!Array.isArray(sourceSize)||sourceSize.length!==2||!sourceSize.every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0))throw RangeError("Automatic radius requires resolved source dimensions");
+   if(!Array.isArray(sourceSize)||sourceSize.length!==2||!Array.from(sourceSize).every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0))throw RangeError("Automatic radius requires resolved source dimensions");
    radius=Math.max(floor,Math.fround(Math.min(...sourceSize)*.5));
   }else if(!Number.isNaN(raw))radius=Math.max(floor,raw);
  }
@@ -211,7 +202,7 @@ export function nativeSdfSelectShape({radiusBits=null,sourceSize=null,cachedRadi
 // Resolved rectangle producer, 25F80 offsets 0x124..0x260.
 // The external clipping call at 0x26c is deliberately not modeled here.
 export function nativeSdfBounds({bounds,offset,areaScale,faceOutset,shiftedOutset}={}){
- const f=Math.fround,vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(v=>typeof v==="number"&&Number.isFinite(v));
+ const f=Math.fround,vec=(x,n)=>Array.isArray(x)&&x.length===n&&Array.from(x).every(v=>typeof v==="number"&&Number.isFinite(v));
  if(!vec(bounds,4)||bounds[2]<0||bounds[3]<0||!vec(offset,2)||![...offset,areaScale,faceOutset,shiftedOutset].every(v=>typeof v==="number"&&Number.isFinite(f(v)))||f(areaScale)<=0)
   throw RangeError("Invalid resolved SDF bounds");
  const [x,y,w,h]=bounds;
@@ -235,7 +226,7 @@ export function nativeSdfBounds({bounds,offset,areaScale,faceOutset,shiftedOutse
 // Integer coverage conversion after the unresolved external clip call.
 // Native endpoint clamps are asymmetric and unrelated to display density.
 export function nativeSdfScissor(clippedBounds){
- if(!Array.isArray(clippedBounds)||clippedBounds.length!==4||!clippedBounds.every(x=>typeof x==="number"&&Number.isFinite(x))||clippedBounds[2]<0||clippedBounds[3]<0)
+ if(!Array.isArray(clippedBounds)||clippedBounds.length!==4||!Array.from(clippedBounds).every(x=>typeof x==="number"&&Number.isFinite(x))||clippedBounds[2]<0||clippedBounds[3]<0)
   throw RangeError("Expected finite resolved clipped bounds");
  const [x,y,w,h]=clippedBounds;
  if(w===0||h===0)return Object.freeze([0,0,0,0]);
@@ -263,12 +254,12 @@ function sdfDyad(x){
  const n=(w&0xfffffffffffffn)|(e?0x10000000000000n:0n);
  return [(w>>63n)?-n:n,e?e-1075:-1074];
 }
-function sdfFma64(a,b,c){
+export function sdfFma64(a,b,c){
  if(![a,b,c].every(Number.isFinite))throw RangeError("SDF grid fused transport exhausted");
  const [an,ae]=sdfDyad(a),[bn,be]=sdfDyad(b),[cn,ce]=sdfDyad(c);
  const pe=ae+be,e=Math.min(pe,ce);
  let n=(an*bn<<BigInt(pe-e))+(cn<<BigInt(ce-e));
- if(n===0n)return 0;
+ if(n===0n)return (a===0||b===0)&&c===0?a*b+c:0;
  const sign=n<0n?-1:1;n=n<0n?-n:n;
  const shift=Math.max(0,n.toString(2).length-53,-1074-e);
  if(shift===0)return sign*Number(n)*2**e;
@@ -305,7 +296,7 @@ function sdfResolvedGrid(bounds,scale,half,threshold,route){
 // layerFlagsHigh carries bits 32..63 of the native 64-bit layer word.
 export function nativeSdfPrepare(q){
  const uint=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
- const rect=x=>Array.isArray(x)&&x.length===4&&x.every(v=>typeof v==="number"&&Number.isFinite(v))&&x[2]>=0&&x[3]>=0;
+ const rect=x=>Array.isArray(x)&&x.length===4&&Array.from(x).every(v=>typeof v==="number"&&Number.isFinite(v))&&x[2]>=0&&x[3]>=0;
  if(!q||!uint(q.layerFlagsHigh,0xffffffff)||!uint(q.layerFlagsByte,255)||!uint(q.shapeFlagsWord,0xffffffff)||!rect(q.descriptorBounds))
   throw RangeError("Explicit resolved SDF layer descriptor required");
  const override=(q.layerFlagsHigh&512)!==0;

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "target": {
+    "productVersion": "26.5.1",
+    "build": "25F80",
+    "device": "Apple M2",
+    "machine": "arm64",
+    "gpuTarget": "G14G (retained Oracle identity)"
+  },
+  "scope": "public SwiftUI UnitPoint value getter/setter and magnitudeSquared, not private event-derived focus",
+  "cases": 1024,
+  "outputFields": 5120,
+  "phaseCounts": {
+    "discovery": 512,
+    "heldout": 512
+  },
+  "inputSHA256": "3e2b5de849afb0c1ec8d9bf1a763cef979dd2e486316c32489bd1afe78ab5880",
+  "outputSHA256": "f09c2f89e3b3a8b4a9a14ddd10a58ccf38ce410ae8fe8e122b65361751cc21ed",
+  "replicates": 2,
+  "encodeOverflowCases": 91,
+  "normOverflowCases": 473,
+  "sources": {
+    "native/numeric/PublicUnitPoint.swift": "902a2eefaee87544ded24fd289c1bcb24fd173deedf4fc7646e695def63026a2",
+    "native/numeric/unit_point.py": "c95416fa50bcbd7135d24d09bf9cb8eece4ce7e25999ced9653d4ed97c218677",
+    "native/numeric/exact.py": "5ef52467aa2935c8d9c85303ba5d159ddd53912725d8ea1255d95c3b23126d2d",
+    "native/numeric/corpus.py": "f0fdc8dd6e02a6375c6882243b00c989110487a024acefd10b5fc0c11e0d59b6"
+  }
+}
