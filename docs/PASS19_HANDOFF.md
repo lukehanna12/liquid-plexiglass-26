@@ -44,6 +44,18 @@ nonconstant cases) reproduce every 1,234,944 word on each route with
 the specialized shader. The earlier physical receipts remain bound to
 their actual shader source layers. No new native ISA claim.
 
+The specialized hosted run 47706882744 further isolated a single
+SwiftShader foreground discrepancy: spatial/held2-6 point 251, green
+12664 instead of native 12665 on both routes. Independent CPU intervention
+identifies the Float32 weighted accumulation: coefficient 0x3f2aaaac,
+half source 14389, half accumulator 12602 gives half 14365 after fused
+Float32 rounding, versus 14364 after separate rounding. The explicit
+96-bit dyadic integer helper rounds to Float32 then half for the known
+fractional tap coefficient sequence. It does not relax tolerance.
+An independent 8,193-input GPU arithmetic witness and the full 100,408
+foreground physical words pass, as do both 1,234,944-word background
+routes and 564,032-word refraction regression with the corrected shader.
+
 ## Explicit non-closure
 
 LG-SR-NATIVE stays OPEN, 0/11 full body relations. The new half-target

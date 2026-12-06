@@ -33,9 +33,12 @@ test("finite background receipts are bound to their exact measured shader layers
   const r=JSON.parse(read("evidence/qualification/native-background-v1/webgpu-apple-route-"+name+".json"));
   assert.equal(r.native,true);assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);
   assert.equal(r.cases,cases);assert.equal(r.words,words);assert.equal(r.exact,words);assert.deepEqual(r.residuals,[]);
-  assert.equal(r.shaderSHA256,createHash("sha256").update(read("web/air-optics.wgsl")).digest("hex"));
+  assert.equal(r.shaderSHA256,createHash("sha256").update(read("benchmarks/baselines/native-foreground-fused/web-air-optics.wgsl.prior")).digest("hex"));
+  const fused=JSON.parse(read("evidence/qualification/native-background-v1/webgpu-apple-fused-"+name+".json"));
+  assert.equal(fused.native,true);assert.equal(fused.adapter.vendor,"apple");assert.equal(fused.adapter.isFallbackAdapter,false);assert.equal(fused.cases,cases);assert.equal(fused.words,words);assert.equal(fused.exact,words);assert.deepEqual(fused.residuals,[]);
+  assert.equal(fused.shaderSHA256,createHash("sha256").update(read("web/air-optics.wgsl")).digest("hex"));
  }
- assert.ok(read("web/air-optics.wgsl").toString().startsWith(read("benchmarks/baselines/native-optical-route-pipelines/web-air-optics.wgsl.prior").toString()));
+ assert.ok(read("benchmarks/baselines/native-foreground-fused/web-air-optics.wgsl.prior").toString().startsWith(read("benchmarks/baselines/native-optical-route-pipelines/web-air-optics.wgsl.prior").toString()));
 
  const independent=JSON.parse(read("evidence/qualification/native-background-v1/runtime-receipt.json"));
  assert.equal(independent.fixtureSHA256,createHash("sha256").update(read("evidence/qualification/native-background-v1/runtime.tsv")).digest("hex"));

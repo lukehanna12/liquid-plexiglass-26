@@ -294,7 +294,7 @@
       "ownerPass": 9,
       "relatedPasses": [],
       "prerequisites": [],
-      "remainingOrProofScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion.",
+      "remainingOrProofScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference.",
       "evidence": [
         "docs/NATIVE_GATE.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
@@ -313,12 +313,16 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-foreground-v1/webgpu-apple-fused.json",
+        "evidence/qualification/native-foreground-v1/portable-fma-counterexample.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/8",
-      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "falsifier": "A discriminating operand produces a different native word, branch or rounding result. Evaluate specifically against: Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference."
     },
     {
       "id": "sdf.radius-source",
@@ -1422,18 +1426,20 @@
         "source-half",
         "source-bgra-lod"
       ],
-      "remainingOrProofScope": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes.",
+      "remainingOrProofScope": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/NATIVE_FOREGROUND_V1.md",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/webgpu-apple-initial.json",
-        "native/foreground-v1/runtime.py"
+        "native/foreground-v1/runtime.py",
+        "evidence/qualification/native-foreground-v1/webgpu-apple-fused.json",
+        "evidence/qualification/native-foreground-v1/portable-fma-counterexample.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/18",
-      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes."
+      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference."
     },
     {
       "id": "material-clear-face",
@@ -1548,7 +1554,9 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1670,7 +1678,9 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1699,7 +1709,9 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -2928,7 +2940,9 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -4037,9 +4051,13 @@
         "native/background-v1/runtime.py",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-route-constant.json",
-        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json"
+        "evidence/qualification/native-background-v1/webgpu-apple-route-spatial.json",
+        "evidence/qualification/native-foreground-v1/webgpu-apple-fused.json",
+        "evidence/qualification/native-foreground-v1/portable-fma-counterexample.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
+        "evidence/qualification/native-background-v1/webgpu-apple-fused-spatial.json"
       ],
-      "localScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "localScope": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference."
     },
     {
       "id": "LG-Q-NUMERICAL",

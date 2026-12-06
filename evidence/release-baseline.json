@@ -890,7 +890,7 @@
       "line": 162,
       "anchor": "fn evaluate(q:Query)",
       "scope": "Continuous f32 independent optical arithmetic with explicit uniforms and caller-provided mip texels, not recovered native ISA, implicit derivatives or private operand selection.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1146,7 +1146,7 @@
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "scope": "Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1482,7 +1482,7 @@
       "line": 144,
       "anchor": "fn nativeBGRA8Mip",
       "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1530,7 +1530,7 @@
       "line": 88,
       "anchor": "fn halfAxis(",
       "scope": "Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2283,7 +2283,7 @@
       "anchor": "if(hi==lo){w-=a*select(0.0,1.0,d>lo);}",
       "scope": "Analytic limiting step at observed terminal ramp, left-side equality convention is assumed.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80"
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be"
     },
     {
       "path": "web/native-controls.mjs",
@@ -3712,7 +3712,7 @@
       "line": 268,
       "anchor": "fn halfSourceWitness",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4048,7 +4048,7 @@
       "line": 415,
       "anchor": "fn decodeBound(q0:Query)",
       "scope": "Original ABI words decode independently to continuous optical kernel; explicit point and source lattice, no G14G finite instruction or resource-lineage proof.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4120,7 +4120,7 @@
       "line": 296,
       "anchor": "// Explicit Pass 18 finite identity-face, no-bleed route",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4176,7 +4176,7 @@
       "line": 393,
       "anchor": "fn nrRead(uv:vec2<f32>,z:f32,kind:f32)",
       "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4229,10 +4229,10 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 476,
+      "line": 514,
       "anchor": "fn finiteForeground(q:Query)",
       "scope": "Pass 19 bounded opt-in finite seven-tap foreground on independently resolved field and owned native-half source; unblended half target. Not the original blended BGRA10_XR pairing or universal G14G arithmetic; continuous route preserved.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4285,10 +4285,10 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 528,
+      "line": 566,
       "anchor": "fn finiteBackground(q:Query)",
       "scope": "Pass 19 bounded opt-in finite background: resolved straight-field state, explicit native-half owned source and raw inverse heights; independently tested shadow, four-mip bleed/refraction, matrix/face mixing, holding, clamp and EDR. No automatic geometry, capture, active material, resource, runtime color or executed ISA proof; default continuous and Pass 18 routes preserved.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4317,10 +4317,18 @@
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 597,
+      "line": 635,
       "anchor": "// Portable route-specialized entrypoints",
       "scope": "Portable host-selected, lazy per-route WGSL pipeline compilation, preserving raw decode, unchanged optical arithmetic and bounded single idle batch; no native producer, dispatch or ISA inference.",
-      "gitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "line": 498,
+      "anchor": "fn fgAccumulate(",
+      "scope": "Portable integer Float32-weighted fused-then-half foreground accumulation for the explicit seven-tap coefficient sequence. SwiftShader separate multiply/add counterexample; no native ISA or unrestricted FMA claim.",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -8685,6 +8693,16 @@
       "baselineSource": "benchmarks/baselines/native-optical-route-pipelines/web-air-optics.wgsl.prior",
       "reviewedSource": "benchmarks/baselines/native-optical-route-pipelines/web-air-optics.wgsl.reviewed",
       "scope": "Portable host-selected, lazy per-route WGSL pipeline compilation, preserving raw decode, unchanged optical arithmetic and bounded single idle batch; no native producer, dispatch or ISA inference."
+    }
+  ],
+  "nativeForegroundFusedChanges": [
+    {
+      "path": "web/air-optics.wgsl",
+      "priorGitBlob": "bd42c9b97291d2e70520d770800366c0e6e92c80",
+      "gitBlob": "59db633f8e8f9f6b8c52ff2f4fa07812d75f32be",
+      "baselineSource": "benchmarks/baselines/native-foreground-fused/web-air-optics.wgsl.prior",
+      "reviewedSource": "benchmarks/baselines/native-foreground-fused/web-air-optics.wgsl.reviewed",
+      "scope": "Portable integer Float32-weighted fused-then-half foreground accumulation for the explicit seven-tap coefficient sequence. SwiftShader separate multiply/add counterexample; no native ISA or unrestricted FMA claim."
     }
   ]
 }

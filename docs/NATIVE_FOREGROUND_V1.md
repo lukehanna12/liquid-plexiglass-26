@@ -26,3 +26,20 @@ The Rust method BindingWordsV1::evaluate_native_foreground and JS nativeFiniteFo
 ## Closure boundary
 
 Bounded evidence only. General curves, all SDF modes, BGRA8 and other source formats, exceptional arithmetic, runtime producer/resource identity, native blending/display, the original Pass 09 blended key and authoritative G14G instruction/descriptor semantics remain unresolved. The independently replayed numeric order is not a universal instruction proof. LG-SR-NATIVE remains open (zero of eleven full body relations proved). No baseline operation status is promoted by this evidence.
+
+
+### Portable fused accumulation correction
+
+Hosted SwiftShader run 47706882744 / job 146263340000 differed by one
+green half word on both bound and normalized paths for spatial/held2-6
+point 251. Independent CPU interventions reproduce that discrepancy from
+separate multiply/add at the third tap (Float32 weight 0x3f2aaaac, half
+source 14389, accumulator 12602; fused-then-half 14365, separate-then-half
+14364). The native expected final word is 12665, not 12664.
+The known fractional tap coefficients permit an explicit exact 96-bit
+dyadic accumulator at 2^-49, rounded to Float32 and then half. The
+portable WGSL path uses that helper instead of implementation-dependent
+fma contraction. A direct 8,193-input mathematical GPU witness and
+100,408-word physical Apple foreground replay pass exactly. Retained
+counterexample and earlier source-layer receipts are unchanged. This
+does not establish authoritative executed native instruction semantics.

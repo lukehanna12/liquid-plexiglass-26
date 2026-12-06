@@ -1,0 +1,24 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "cases": 112,
+  "words": 100408,
+  "exact": 100408,
+  "residuals": [],
+  "accumulationWitness": {
+    "cases": 8193,
+    "exact": 8193,
+    "residuals": [],
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    }
+  },
+  "shaderSHA256": "56b88bfe81c4eb10f791f3ed2680cae638b9a3ce161fc1f7836e16db022f675a",
+  "scope": "Explicit resolved finite foreground, raw binding and normalized GPU path; not automatic geometry or compositor lineage"
+}

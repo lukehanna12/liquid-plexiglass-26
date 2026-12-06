@@ -473,6 +473,44 @@ fn fgTransform(n:vec2<f32>,a:vec2<f32>,m:vec4<f32>)->vec2<f32>{
  let r=vec2<f32>(fma(n.x,a.x,-(n.y*a.y)),fma(n.x,a.y,n.y*a.x));
  return vec2<f32>(fma(r.x,m.x,r.y*m.y),fma(r.x,m.z,r.y*m.w));
 }
+// The seven-tap weights are Float32, not half. Preserve the required
+// Float32 fused accumulation followed by nearest-even half even on
+// implementations where WGSL fma is permitted to be nonfused.
+// Nonzero fractional weights have binary exponent -2 or -1. On the
+// 2^-49 grid, the 24x11-bit product and half accumulator fit in 96 bits.
+fn fgLeading(a:vec3<u32>)->u32{
+ if(a.z!=0u){return 64u+firstLeadingBit(a.z);}
+ if(a.y!=0u){return 32u+firstLeadingBit(a.y);}
+ return firstLeadingBit(a.x);
+}
+fn fgPack49(v:vec3<u32>,sign:u32)->u32{
+ if(all(v==vec3<u32>(0u))){return 0u;}
+ var a=v;let l=fgLeading(a);
+ if(l>23u){let s=l-23u;a=nrShifted(nrNearest(a,s),s);}
+ var e=i32(fgLeading(a))-49;
+ if(e< -14){return sign|nrNearest(a,25u);}
+ if(e>15){return sign|0x7c00u;}
+ var m=nrNearest(a,u32(e+39));
+ if(m==2048u){e+=1;m=1024u;}
+ if(e>15){return sign|0x7c00u;}
+ return sign|(u32(e+15)<<10u)|(m-1024u);
+}
+fn fgAccumulate(w:f32,v:f32,c:f32)->f32{
+ let vw=nrBits(v);let cw=nrBits(c);
+ if(w==0.0||w==1.0||((vw>>10u)&31u)==31u||((cw>>10u)&31u)==31u){return nrh(fma(w,v,c));}
+ let b=bitcast<u32>(w);let ex=(b>>23u)&255u;
+ // Only the seven-tap coefficient sequence reaches this helper.
+ if(ex<125u||ex>126u||(b>>31u)!=0u){return nrh(fma(w,v,c));}
+ let sig=(b&0x7fffffu)|0x800000u;let hs=nrSig(vw);
+ let s=ex-125u+nrExpShift(vw);
+ let a=nrAdd(nrShifted((sig&65535u)*hs,s),nrShifted((sig>>16u)*hs,s+16u));
+ let z=nrShifted(nrSig(cw),nrExpShift(cw)+25u);
+ let sa=vw&0x8000u;let sz=cw&0x8000u;
+ if(all(a==vec3<u32>(0u))&&all(z==vec3<u32>(0u))){return nrValue(sa&sz);}
+ if(sa==sz){return nrValue(fgPack49(nrAdd(a,z),sa));}
+ if(nrLess(a,z)){return nrValue(fgPack49(nrSub(z,a),sz));}
+ return nrValue(fgPack49(nrSub(a,z),sa));
+}
 fn finiteForeground(q:Query)->Result{
  let diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);let valid=vec4<f32>(0.0,1.0,0.0,0.0);
  if(q.flags.y!=1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
@@ -488,13 +526,13 @@ fn finiteForeground(q:Query)->Result{
  for(var i=0u;i<3u;i++){
   let c=sampleAir(fma(vec2<f32>(k),delta,center),0.0,1.0);
   let v=vec2<f32>(nrh(c.r/max(c.a,EPS)),nrh(c.g/max(c.a,EPS)));
-  acc.r=nrh(fma(k,v.x,acc.r));acc.g=nrh(fma(1.0-k,v.y,acc.g));acc.a=nrh(acc.a+c.a);k-=third;
+  acc.r=fgAccumulate(k,v.x,acc.r);acc.g=fgAccumulate(1.0-k,v.y,acc.g);acc.a=nrh(acc.a+c.a);k-=third;
  }
  k=0.0;
  for(var i=0u;i<4u;i++){
   let c=sampleAir(fma(vec2<f32>(-k),delta,center),0.0,1.0);
   let v=vec2<f32>(nrh(c.g/max(c.a,EPS)),nrh(c.b/max(c.a,EPS)));
-  acc.g=nrh(fma(1.0-k,v.x,acc.g));acc.b=nrh(fma(k,v.y,acc.b));acc.a=nrh(acc.a+c.a);k+=third;
+  acc.g=fgAccumulate(1.0-k,v.x,acc.g);acc.b=fgAccumulate(k,v.y,acc.b);acc.a=nrh(acc.a+c.a);k+=third;
  }
  let a0=nrh(q.shape.z*bitcast<f32>(0x3e124925u)*coverage*acc.a);
  let z=q.shadow0.y-q.shadow0.x;

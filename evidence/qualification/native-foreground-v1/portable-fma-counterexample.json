@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "priorCommit": "537bc563f651bff6786dcfe842941f483d75bf98",
+  "priorShaderSHA256": "d5b55cf324cc501b02c9f462c9f7c80618b87a788282c4607c546356e44c764f",
+  "hostedRun": 47706882744,
+  "hostedJob": 146263340000,
+  "adapter": "google / swiftshader",
+  "case": "spatial/held2-6",
+  "point": 251,
+  "channel": 1,
+  "observedRaw": 12664,
+  "observedNormalized": 12664,
+  "expectedNative": 12665,
+  "discriminatingTap": {
+    "weightFloat32Bits": "0x3f2aaaac",
+    "sampleHalfWord": 14389,
+    "accumulatorHalfWord": 12602,
+    "fusedThenHalf": 14365,
+    "separateThenHalf": 14364
+  },
+  "scope": "Independent CPU arithmetic intervention reproduces observed one-word discrepancy from separate Float32 multiply/add. The integer correction preserves fused Float32 then half for the finite coefficient sequence. Not authoritative G14G instruction proof."
+}
