@@ -1072,6 +1072,71 @@ fn resolve_background(
     }
     resolve_core(&bytes, layout, edr, q, analytic)
 }
+/// Explicit resolved material extrema; no inferred activation or Context.
+#[derive(Clone, Copy, Debug)]
+pub struct MaterialBindingContextV1 {
+    pub style: crate::public::Style,
+    pub scheme: crate::public::Scheme,
+    pub profile: crate::public::ContainerMaterialProfile,
+    pub min_dimension: f64,
+    pub max_dimension: f64,
+    pub display_scale: f64,
+}
+fn material_background_scalars(m: crate::public::NativeMaterialScalars) -> BackgroundScalarsV1 {
+    let p = m.filter;
+    BackgroundScalarsV1 {
+        inner_amount: p.inner_amount,
+        inner_height: p.inner_height,
+        outer_amount: p.outer_amount,
+        outer_height: p.outer_height,
+        thresholds: [m.refraction_distance0, m.refraction_distance1],
+        bleed_amount: p.bleed_amount,
+        bleed_height: p.bleed_height,
+        shadow_amount: p.shadow_amount,
+        shadow_height: p.shadow_height,
+        shadow_radius: p.shadow_radius,
+        shadow_contribution: p.shadow_vibrancy_contribution,
+        blur_alphas: m.blur_opacities[..4].try_into().unwrap(),
+        blur_distances: m.blur_distances[..4].try_into().unwrap(),
+        bleed_distances: m.bleed_distances,
+        face_opacity: m.face_opacity,
+        shadow_distance_offset: m.shadow_distance_offset,
+        refraction_opacity: m.refraction_opacity,
+        holding_distances: m.sdr_gradient_distances,
+        holding_white: m.sdr_holding_tone_white,
+        preserve_hue: m.clamp_preserve_hue,
+    }
+}
+/// Compose Pass 15 material operands with Pass 17 raw binding transport.
+/// The caller still owns source dimensions, matrices, capture/Context and
+/// analytic prefix or sampled field. The continuous renderer is unchanged.
+pub fn resolve_material_background_binding_v1(
+    words: &BindingWordsV1,
+    edr: f64,
+    q: Inputs,
+    ctx: MaterialBindingContextV1,
+) -> Result<Binding> {
+    let m = crate::public::native_material_scalars(
+        ctx.style,
+        ctx.scheme,
+        ctx.profile,
+        ctx.min_dimension,
+        ctx.max_dimension,
+        ctx.display_scale,
+    )?;
+    let p = m.filter;
+    let inputs = Inputs {
+        blur_radius: p.blur_radius,
+        bleed_opacity: p.bleed_opacity,
+        bleed_blur_radius: p.bleed_blur_radius,
+        shadow_opacity: p.shadow_opacity,
+        shadow_blur_radius: p.shadow_blur_radius,
+        holding_tone_enabled: m.sdr_holding_tone_enabled,
+        ..q
+    };
+    resolve_background(words, edr, inputs, material_background_scalars(m), None)
+}
+
 /// Exact instruction-level noncontracted IEEE half reference; not a native
 /// fast-math/denormal guarantee or a replacement for the continuous model.
 pub fn envelope_half_v1(d: u16, a: u16, inv: u16) -> Result<[u16; 5]> {
@@ -1256,28 +1321,7 @@ pub fn resolve_appkit_binding_v2(
         debug_clamp_override: 0.,
         resolved_auxiliary_blur_words: Some([0., 0.]),
     };
-    let scalars = BackgroundScalarsV1 {
-        inner_amount: p.inner_amount,
-        inner_height: p.inner_height,
-        outer_amount: p.outer_amount,
-        outer_height: p.outer_height,
-        thresholds: [m.refraction_distance0, m.refraction_distance1],
-        bleed_amount: p.bleed_amount,
-        bleed_height: p.bleed_height,
-        shadow_amount: p.shadow_amount,
-        shadow_height: p.shadow_height,
-        shadow_radius: p.shadow_radius,
-        shadow_contribution: p.shadow_vibrancy_contribution,
-        blur_alphas: m.blur_opacities[..4].try_into().unwrap(),
-        blur_distances: m.blur_distances[..4].try_into().unwrap(),
-        bleed_distances: m.bleed_distances,
-        face_opacity: m.face_opacity,
-        shadow_distance_offset: m.shadow_distance_offset,
-        refraction_opacity: m.refraction_opacity,
-        holding_distances: m.sdr_gradient_distances,
-        holding_white: m.sdr_holding_tone_white,
-        preserve_hue: m.clamp_preserve_hue,
-    };
+    let scalars = material_background_scalars(m);
     // Explicit branch and EDR validation through V1 program contract.
     binding_program_v1(BindingLayoutV1::Sdf264, Some(false), ctx.edr_word)?;
     resolve_background(&words, 1., inputs, scalars, Some(ctx.readback_affine))

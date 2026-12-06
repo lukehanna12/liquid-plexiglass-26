@@ -5,7 +5,7 @@ import {decodeAirForegroundUniforms} from "./air-foreground.mjs";
 import {nativeAffineMatrix} from "./native-affine.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {nativeSdfResolvedPrefix} from "./native-field.mjs";
-import {nativeAppKitInactiveMaterial,nativeReadbackTransformScale,observedBlurWord} from "./public-scalars.mjs";
+import {nativeAppKitInactiveMaterial,nativeMaterialScalars,nativeReadbackTransformScale,observedBlurWord} from "./public-scalars.mjs";
 const f=Math.fround;
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
@@ -174,6 +174,16 @@ function resolveBackground(binding,inputs,scalar,analytic){
  // shadow_face_opacity is a distinct resolved term, not inputSDRShadowOpacity.
  return resolveNativeFilterCore(packNativeBindingV1({...binding,fields}),inputs,analytic);
 }
+// Pass 18: compose the existing bounded material producer with the binding
+// writer. This does not select activation, source, Context or private geometry.
+function materialBackgroundScalars(m){
+ const p=m.filter;
+ return {innerAmount:p.innerAmount,innerHeight:p.innerHeight,outerAmount:p.outerAmount,outerHeight:p.outerHeight,thresholds:[m.refractionDistance0,m.refractionDistance1],bleedAmount:p.bleedAmount,bleedHeight:p.bleedHeight,shadowAmount:p.shadowAmount,shadowHeight:p.shadowHeight,shadowRadius:p.shadowRadius,shadowContribution:p.shadowVibrancyContribution,blurAlphas:m.blurOpacities.slice(0,4),blurDistances:m.blurDistances.slice(0,4),bleedDistances:m.bleedDistances,faceOpacity:m.faceOpacity,shadowDistanceOffset:m.shadowDistanceOffset,refractionOpacity:m.refractionOpacity,holdingDistances:m.sdrGradientDistances,holdingWhite:m.sdrHoldingToneWhite,preserveHue:m.clampPreserveHue};
+}
+export function resolveNativeMaterialBackgroundBindingV1(binding,inputs,{style,scheme,profile,minDimension,maxDimension,displayScale}={}){
+ const m=nativeMaterialScalars(style,scheme,profile,minDimension,maxDimension,displayScale),p=m.filter;
+ return resolveBackground(binding,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:m.sdrHoldingToneEnabled},materialBackgroundScalars(m),null);
+}
 // AIR instruction-level noncontracted IEEE half reference. This is a
 // diagnostic, not a change to the continuous public envelope or a proof of
 // fast G14G contraction/denormal semantics.
@@ -223,7 +233,7 @@ export function resolveNativeAppKitBindingV2({style,scheme,rect,cornerRadius,rea
  const input={layout:"sdf264",edr:1,sourceDimensions,transformScale:nativeReadbackTransformScale(readbackAffine),selectedSurfaceScale,
  blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,
  shadowOffset:[0,8],face,bleed,shadow,bleedDarken:!regular||!dark,holdingToneEnabled:m.sdrHoldingToneEnabled,clamp:1,gamma:1,resolvedAuxiliaryBlurWords:[0,0]};
- const scalar={innerAmount:p.innerAmount,innerHeight:p.innerHeight,outerAmount:p.outerAmount,outerHeight:p.outerHeight,thresholds:[m.refractionDistance0,m.refractionDistance1],bleedAmount:p.bleedAmount,bleedHeight:p.bleedHeight,shadowAmount:p.shadowAmount,shadowHeight:p.shadowHeight,shadowRadius:p.shadowRadius,shadowContribution:p.shadowVibrancyContribution,blurAlphas:m.blurOpacities.slice(0,4),blurDistances:m.blurDistances.slice(0,4),bleedDistances:m.bleedDistances,faceOpacity:m.faceOpacity,shadowDistanceOffset:m.shadowDistanceOffset,refractionOpacity:m.refractionOpacity,holdingDistances:m.sdrGradientDistances,holdingWhite:m.sdrHoldingToneWhite,preserveHue:m.clampPreserveHue};
+ const scalar=materialBackgroundScalars(m);
  const a=resolveBackground(unpackNativeBindingV1(bytes,"sdf264"),input,scalar,readbackAffine);
  return Object.freeze({...a,program:nativeBindingProgramV1({layout:"sdf264",bleedPositive:false,edrWord}),sourceDimensions:Object.freeze([...sourceDimensions]),scope:"Bounded settled inactive AppKit analytic background; resolved capture and appearance; not a native texture producer or tint compositor"});
 }

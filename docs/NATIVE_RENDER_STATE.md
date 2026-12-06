@@ -360,3 +360,18 @@ upstream selection/texels are not. Retained independent direct
 bleed/foreground executions remain diagnostic, not automatic live
 producer joins. All six program variants pass bound-vs-normalized GPU
 controls and prior V4 regression. No status promotion or baseline change.
+
+### Pass 18 | Refraction envelopes and active material handoff
+
+See [NATIVE_REFRACTION_V1.md](NATIVE_REFRACTION_V1.md). 178 owned
+native cases independently repeated, 182,272 half words per run.
+Active outer execution isolated by same-resource amount and
+opacity interventions. 20 retained mounted observation-to-positive-mode
+binding joins (560 exact refraction bytes, 10 enabled outer rows),
+11 distinct payloads rebound to owned sources; automatic bounded
+material-to-binding handoff in Rust/JS, existing raw WGSL consumption.
+Independent noncontracted half coordinate reference agrees across
+16,128 Python/JS/Rust/physical WebGPU words; native candidate residuals
+and continuous reference residuals retained. Not a native G14G
+lowering proof or original source resource join. No baseline closure
+or operation status promotion.

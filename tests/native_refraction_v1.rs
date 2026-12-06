@@ -72,3 +72,111 @@ fn independent_noncontracted_coordinate_words() {
     }
     assert_eq!(count, 16128);
 }
+
+#[test]
+fn material_to_refraction_binding_words() {
+    use liquid_plexiglass_26::native_filter::{
+        resolve_material_background_binding_v1, BindingLayoutV1, BindingWordsV1, Inputs,
+        MaterialBindingContextV1, Matrix,
+    };
+    use liquid_plexiglass_26::public::{ContainerMaterialProfile, Scheme, Style};
+    fn bytes(s: &str) -> Vec<u8> {
+        s.as_bytes()
+            .chunks_exact(2)
+            .map(|a| u8::from_str_radix(std::str::from_utf8(a).unwrap(), 16).unwrap())
+            .collect()
+    }
+    let m = Matrix {
+        white: 1.,
+        black: 0.,
+        saturation: 1.,
+        premultiplied_fill: [0.; 4],
+    };
+    let q = Inputs {
+        source_dimensions: [64, 64],
+        transform_scale: 1.,
+        selected_surface_scale: 0.25,
+        blur_radius: 0.,
+        bleed_opacity: 0.,
+        bleed_blur_radius: 0.,
+        shadow_opacity: 0.,
+        shadow_blur_radius: 0.,
+        shadow_offset: [0., 8.],
+        face: m,
+        bleed: m,
+        shadow: m,
+        bleed_darken: false,
+        holding_tone_enabled: false,
+        clamp: 1.,
+        gamma: 1.,
+        debug_clamp_override: 0.,
+        resolved_auxiliary_blur_words: None,
+    };
+    let mut n = 0;
+    for line in
+        include_str!("../evidence/qualification/native-refraction-v1/active-handoff/bindings.tsv")
+            .lines()
+    {
+        let r: Vec<_> = line.split_whitespace().collect();
+        let d: f64 = r[3].parse().unwrap();
+        let ctx = MaterialBindingContextV1 {
+            style: if r[0] == "regular" {
+                Style::Regular
+            } else {
+                Style::Clear
+            },
+            scheme: if r[1] == "dark" {
+                Scheme::Dark
+            } else {
+                Scheme::Light
+            },
+            profile: if r[2] == "active" {
+                ContainerMaterialProfile::Active
+            } else {
+                ContainerMaterialProfile::Inactive
+            },
+            min_dimension: d,
+            max_dimension: d,
+            display_scale: r[4].parse().unwrap(),
+        };
+        let b = BindingWordsV1::unpack(&bytes(r[5]), BindingLayoutV1::Sdf264).unwrap();
+        let got = resolve_material_background_binding_v1(&b, 1., q, ctx).unwrap();
+        assert_eq!(
+            [
+                &got.bytes[64..88],
+                &got.bytes[240..242],
+                &got.bytes[256..258]
+            ]
+            .concat(),
+            bytes(r[6]),
+            "{line}"
+        );
+        let mut samples = Vec::new();
+        let point = liquid_plexiglass_26::air_optics::Point {
+            uv: [0.5, 0.5],
+            normal: [0.75, -0.5],
+            distance: -0.75,
+            shadow_distance: 0.,
+            coverage: 1.,
+            shadow_shape_opacity: 0.,
+        };
+        let output = liquid_plexiglass_26::air_optics::evaluate_background(
+            point,
+            &got.uniforms,
+            |uv, lod| {
+                samples.push((uv, lod));
+                Ok([uv[0].clamp(0., 1.), uv[1].clamp(0., 1.), 0.5, 1.])
+            },
+            Some(&got.bleed),
+        )
+        .unwrap();
+        let active = got.uniforms.outer_opacity > 0.;
+        assert_eq!(samples.len(), if active { 2 } else { 1 });
+        if active {
+            assert_ne!(samples[0].0, samples[1].0);
+        }
+        assert!(output.rgba.iter().all(|v| v.is_finite()));
+        n += 28;
+    }
+    assert_eq!(n, 560);
+}

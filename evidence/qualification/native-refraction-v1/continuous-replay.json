@@ -1,0 +1,125 @@
+{
+  "original": {
+    "groups": {
+      "simple": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 4096,
+        "maxAbs": 0
+      },
+      "inner": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3992,
+        "maxAbs": 0.00244140625
+      },
+      "outer": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3758,
+        "maxAbs": 0.002197265625
+      },
+      "mixed": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3644,
+        "maxAbs": 0.00244140625
+      },
+      "reverse": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3117,
+        "maxAbs": 0.003173828125
+      },
+      "held": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3397,
+        "maxAbs": 0.00244140625
+      },
+      "threshold": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3647,
+        "maxAbs": 0.0029296875
+      },
+      "normal": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 3475,
+        "maxAbs": 0.002197265625
+      },
+      "negative": {
+        "cases": 4,
+        "words": 4096,
+        "exact": 4096,
+        "maxAbs": 0
+      },
+      "rebound": {
+        "cases": 16,
+        "words": 16384,
+        "exact": 12142,
+        "maxAbs": 0.003173828125
+      }
+    },
+    "residualSHA256": "3b6d67099e5ce5eb344a2b9ff128d86ab87f11320f01ccb35d08134be787f4c3"
+  },
+  "interventions/": {
+    "groups": {
+      "inner": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 10090,
+        "maxAbs": 0.00244140625
+      },
+      "outer": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 9956,
+        "maxAbs": 0.002197265625
+      },
+      "threshold": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 9619,
+        "maxAbs": 0.0029296875
+      },
+      "normal": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 9324,
+        "maxAbs": 0.00244140625
+      },
+      "reverse": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 8977,
+        "maxAbs": 0.002685546875
+      },
+      "held": {
+        "cases": 10,
+        "words": 10240,
+        "exact": 9262,
+        "maxAbs": 0.00341796875
+      }
+    },
+    "residualSHA256": "75d716c12a5ea74d4d9e93f4b21f405f8f386e28d029969f1c489387ec65ddd2"
+  },
+  "active-handoff/": {
+    "groups": {
+      "disabled": {
+        "cases": 36,
+        "words": 36864,
+        "exact": 25425,
+        "maxAbs": 0.009033203125
+      },
+      "active": {
+        "cases": 30,
+        "words": 30720,
+        "exact": 21871,
+        "maxAbs": 0.002197265625
+      }
+    },
+    "residualSHA256": "b001a3e8753d846c2435fbf0339a810a9d83493a320b358c526da37cf800a675"
+  }
+}

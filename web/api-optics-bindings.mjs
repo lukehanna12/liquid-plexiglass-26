@@ -1,5 +1,5 @@
 export {nativeContainerFilterScalars} from "./api-core.mjs";
-export {resolveNativeAppKitBindingV2,resolveNativeFilter,nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1} from "./native-filter.mjs";
+export {resolveNativeAppKitBindingV2,resolveNativeFilter,nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,resolveNativeMaterialBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1} from "./native-filter.mjs";
 export {resolveContainerBatchFilter} from "./api-core.mjs";
 export {resolveMaterializationFilter} from "./api-core.mjs";
 export {nativeRegularCapsuleLatticeBinding} from "./api-core.mjs";
