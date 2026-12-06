@@ -56,6 +56,12 @@ An independent 8,193-input GPU arithmetic witness and the full 100,408
 foreground physical words pass, as do both 1,234,944-word background
 routes and 564,032-word refraction regression with the corrected shader.
 
+The hosted background corpus is split into five independent immutable
+source groups-of-groups for bounded pipeline compilation time. Final
+qualification checks every exact case identifier, word count and shader
+digest, no duplicates, missing cases or nonzero residuals. Full physical
+qualification remains unsharded.
+
 ## Explicit non-closure
 
 LG-SR-NATIVE stays OPEN, 0/11 full body relations. The new half-target

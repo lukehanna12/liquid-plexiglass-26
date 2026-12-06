@@ -14,3 +14,12 @@ export function fixtures(){
  return cases;
 }
 export function gpuFixtures(){return fixtures().filter(c=>!c.name.startsWith("constant/"));}
+
+// Group by exact immutable source bytes to avoid repeated pipeline creation.
+export function backgroundGroups(constant){
+ const groups=new Map();
+ for(const r of constant?fixtures().filter(c=>c.name.startsWith("constant/")):gpuFixtures()){
+  const key=JSON.stringify(r.levels);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
+ }
+ return [...groups.values()];
+}

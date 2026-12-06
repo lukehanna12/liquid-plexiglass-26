@@ -142,7 +142,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground, background, background-constant]
+        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -238,10 +238,6 @@ jobs:
         if: matrix.group == 'refraction'
       - run: node scripts/native-foreground-v1-gpu-check.mjs
         if: matrix.group == 'foreground'
-      - run: node scripts/native-background-v1-gpu-check.mjs
-        if: matrix.group == 'background'
-      - run: node scripts/native-background-v1-gpu-check.mjs --constant
-        if: matrix.group == 'background-constant'
       - run: node scripts/lossless-dispatch-check.mjs
         if: matrix.group == 'refraction'
       - run: npm run check:extensions:gpu
@@ -251,6 +247,35 @@ jobs:
         with:
           name: webgpu-parity-${{ matrix.group }}
           path: benchmark-output/
+
+  background-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: constant, shard: 0, count: 2, args: "--constant"}
+          - {kind: constant, shard: 1, count: 2, args: "--constant"}
+          - {kind: spatial, shard: 0, count: 3, args: ""}
+          - {kind: spatial, shard: 1, count: 3, args: ""}
+          - {kind: spatial, shard: 2, count: 3, args: ""}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/native-background-v1-gpu-check.mjs ${{ matrix.args }}
+        env:
+          LP_BACKGROUND_SHARD: ${{ matrix.shard }}
+          LP_BACKGROUND_SHARDS: ${{ matrix.count }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: background-webgpu-${{ matrix.kind }}-${{ matrix.shard }}
+          path: benchmark-output/native-background-v1-gpu.json
+          if-no-files-found: error
 
   native-control-webgpu:
     runs-on: ubuntu-24.04
@@ -300,7 +325,7 @@ jobs:
           done
 
   qualify-private-release:
-    needs: [portable, webgpu, native-control-webgpu, foreground-evidence, background-evidence]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -313,6 +338,14 @@ jobs:
         with:
           pattern: native-control-webgpu-*
           path: control-qualification
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: background-webgpu-*
+          path: background-qualification
+      - run: node scripts/verify-background-shards.mjs background-qualification
       - run: python3 scripts/verify-control-shards.py control-qualification 10
       - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json
       - uses: actions/upload-artifact@v4
