@@ -1706,6 +1706,7 @@ pub mod compositing {
         pub use crate::compositor::first_successor;
         pub use crate::compositor::second_successor;
         pub use crate::compositor::HalfColor;
+        pub use crate::compositor::{finite_blend, FiniteBlendMode};
     }
 }
 pub mod optics {

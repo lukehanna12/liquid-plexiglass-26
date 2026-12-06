@@ -391,8 +391,38 @@ jobs:
             python3 "native/background-v1/$name.py" || exit $?
           done
 
+  compositor-lineage-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in verify_descriptors texture_words blend optical_join sample mip_stages runtime_sources; do
+            python3 "native/compositor-lineage-v1/$name.py" || exit $?
+          done
+
+  compositor-lineage-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p compositor-qualification
+      - run: LP_BLEND_EVIDENCE=compositor-qualification/blend.json node scripts/native-compositor-lineage-blend-gpu-check.mjs
+      - run: LP_SOURCE_EVIDENCE=compositor-qualification/source.json node scripts/native-compositor-lineage-source-gpu-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compositor-lineage-webgpu
+          path: compositor-qualification/
+          retention-days: 7
+
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -420,6 +450,11 @@ jobs:
         with:
           name: appearance-finite-webgpu
           path: optical-strengthening-qualification/appearance-finite-webgpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: compositor-lineage-webgpu
+          path: compositor-qualification
+      - run: node scripts/verify-compositor-lineage.mjs compositor-qualification
       - run: node scripts/verify-optical-strengthening.mjs optical-strengthening-qualification
       - run: node scripts/verify-background-shards.mjs background-qualification
       - run: python3 scripts/verify-control-shards.py control-qualification 10

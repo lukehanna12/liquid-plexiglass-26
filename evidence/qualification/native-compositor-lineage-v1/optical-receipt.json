@@ -1,0 +1,12 @@
+{
+  "cases": 16,
+  "draws": 128,
+  "words": 65536,
+  "fixtureSHA256": "ad618d838608c959e6b504e0221489383daf745b5a3f59de92952117f7a7bbd6",
+  "sourceSHA256": {
+    "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv": "71330a61b805720914506ec4b070ed727af987d28ecd940476c008faf5b521e7",
+    "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv": "7416101438f644c08756a18fd12d1ea2097b6943b3819c2b7b06add9fdc0836f",
+    "evidence/qualification/native-appearance-finite-v1/runtime.tsv": "ccb4fdaccd8fe7c7f017bff492606687f23a28b4c528358e96466d3cdbf1b9ec"
+  },
+  "scope": "Explicit cross-pass sampled optical words and isolated hardware blend, not automatic mounted layer lineage."
+}

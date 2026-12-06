@@ -428,3 +428,5 @@ with explicitly modeled discard, signed zero and quad-constant normal
 state. The 497 varying-normal residual words are preserved. Native
 automatic resource and geometry selection, arbitrary derivative modes,
 and authoritative G14G instruction semantics remain unresolved.
+
+Pass 20 advances bounded executed compositor lineage and explicit finite source/blend contracts; see [PASS20_HANDOFF.md](PASS20_HANDOFF.md). Full native spatial frame/presentation equivalence remains open, with no immutable baseline status promotion.

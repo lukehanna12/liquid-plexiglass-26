@@ -1056,7 +1056,7 @@ export function rebaseContainer(container,scene,viewport,state={},options={}){
  return Object.freeze({container:local,scene:frame.scene,viewport:frame.viewport,state:activeState??frame.state});
 }
 
-export {nativeFirstSuccessor,nativeSecondSuccessor} from "./compositor.mjs";
+export {nativeFirstSuccessor,nativeSecondSuccessor,nativeFiniteBlend} from "./compositor.mjs";
 
 export {nativeButtonAppearance,nativeButtonState} from "./native-interaction.mjs";
 export {vibrantColorMatrix,buttonVibrantLayer,tintVibrantLayer,keyFillHighlight} from "./native-appearance.mjs";

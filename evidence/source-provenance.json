@@ -116,7 +116,7 @@
     },
     {
       "path": "rust/compositor.rs",
-      "gitBlob": "6f71afdb096019c574bb967728daf03e3f90cd47",
+      "gitBlob": "3622ee35eec128a5ad50344c7aecddd3e44ad42e",
       "line": 1,
       "anchor": "//! Explicit retained C-stage successor arithmetic. Not active-display equivalence.",
       "classification": "bounded-native",
@@ -164,7 +164,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "aac70fc7b59f1643e1ce5f3eeb2dbb2242a79c30",
+      "gitBlob": "47b2b00143f0a4932928e8adc22955daef96a13a",
       "line": 1,
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "classification": "mixed",
@@ -404,7 +404,7 @@
     },
     {
       "path": "types/api-compositing-operators.d.mts",
-      "gitBlob": "0debfdf192c1c355b68989a221e673bb960d1355",
+      "gitBlob": "1edc1b89d94721b6c77555bc3ab5b976ef9facea",
       "line": 1,
       "anchor": "export {nativeFirstSuccessor} from \"./index.mjs\";",
       "classification": "maintenance",
@@ -644,7 +644,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "14c43d660878fc6cc0e9f159a9de9110aca6e918",
+      "gitBlob": "99fc40d6d925f2c6d464db1f4809d6666dc782ca",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
@@ -868,7 +868,7 @@
     },
     {
       "path": "web/api-compositing-operators.mjs",
-      "gitBlob": "5d51515fb7adf58dc2c1a59371059d769e6bd449",
+      "gitBlob": "4385ea25b4d6b053cce455605a437872655c243f",
       "line": 1,
       "anchor": "export {nativeFirstSuccessor} from \"./compositor.mjs\";",
       "classification": "maintenance",
@@ -884,7 +884,7 @@
     },
     {
       "path": "web/api-core.mjs",
-      "gitBlob": "4d5350b8bb140bd1b86612cdbe1e1a76e694f92c",
+      "gitBlob": "b76d538765081125ece7a422ccf0042afa45a8e0",
       "line": 3,
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluato",
       "classification": "mixed",
@@ -1164,7 +1164,7 @@
     },
     {
       "path": "web/compositor.mjs",
-      "gitBlob": "4ad09921c96fd830316dfd5ef3717e42a3df38eb",
+      "gitBlob": "c0269745a466e28ac489c88f20cf59f3ed795880",
       "line": 1,
       "anchor": "// Explicit retained C-stage successors. Not active-display output or a replacement",
       "classification": "bounded-native",
@@ -1340,7 +1340,7 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "gitBlob": "7ccb78318d3f0dfea4d6cf78fc18769e75070c33",
+      "gitBlob": "f8db9c4a662a9adb689724ad06e14628f302aac0",
       "line": 2,
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "classification": "host",
@@ -1348,7 +1348,7 @@
     },
     {
       "path": "web/native-compositor.wgsl",
-      "gitBlob": "475a8f94cc9e6e6cacc736c0f3b797eb5d3f975d",
+      "gitBlob": "d64b8ecdd7e9a0bd7432694aa41d0d82777b6e64",
       "line": 1,
       "anchor": "// Explicit retained C-stage successor arithmetic. No native raster or display claim.",
       "classification": "bounded-native",

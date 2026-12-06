@@ -403,7 +403,7 @@
         "env-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved.",
+      "remainingOrProofScope": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open.",
       "evidence": [
         "docs/BLUR_HELPER.md",
         "evidence/qualification/native-mounted-scale/receipt.json",
@@ -421,13 +421,17 @@
         "evidence/qualification/native-capture-grid/gpu-receipt.json",
         "native/observation/verify_capture_grid.py",
         "native/observation/verify_capture_surface.py",
-        "native/observation/verify_capture_grid_scenes.py"
+        "native/observation/verify_capture_grid_scenes.py",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/mip-stage-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/10",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open."
     },
     {
       "id": "sdf.bounds-source",
@@ -1123,20 +1127,23 @@
         "material-bind-layout",
         "optics-program-select"
       ],
-      "remainingOrProofScope": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived.",
+      "remainingOrProofScope": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim.",
       "evidence": [
         "docs/COMPOSITOR.md",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
         "tests/native_mounted_shape.rs",
-        "evidence/native-input-provider-scope.json"
+        "evidence/native-input-provider-scope.json",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "inputProviderScope": "evidence/native-input-provider-scope.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim."
     },
     {
       "id": "numeric-transport",
@@ -1266,14 +1273,18 @@
         "geometry-coverage",
         "numeric-gpu"
       ],
-      "remainingOrProofScope": "Retained exact first successor and finite source-over arithmetic; general raster input and lineage.",
+      "remainingOrProofScope": "Retained exact first successor and finite source-over arithmetic; general raster input and lineage. Pass 20: actual RGBA16Float source-over descriptor one/one-minus-source-alpha, destination-in zero/source-alpha; independent 72 ordered explicit-source cases, 287744 exact primary and secondary words, including signed-zero destination-in and explicit scissor, 16 cases joined to retained Pass 19 optical words. Not original mounted fragment output.",
       "evidence": [
-        "docs/COMPOSITOR.md"
+        "docs/COMPOSITOR.md",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/blend-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Retained exact first successor and finite source-over arithmetic; general raster input and lineage."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Retained exact first successor and finite source-over arithmetic; general raster input and lineage. Pass 20: actual RGBA16Float source-over descriptor one/one-minus-source-alpha, destination-in zero/source-alpha; independent 72 ordered explicit-source cases, 287744 exact primary and secondary words, including signed-zero destination-in and explicit scissor, 16 cases joined to retained Pass 19 optical words. Not original mounted fragment output."
     },
     {
       "id": "comp-c-stage",
@@ -1286,14 +1297,19 @@
         "comp-source-over",
         "numeric-gpu"
       ],
-      "remainingOrProofScope": "Exact retained second successor C-stage configuration; other programs and runtime dispatch.",
+      "remainingOrProofScope": "Exact retained second successor C-stage configuration; other programs and runtime dispatch. Pass 20: 505 source-over and 196 destination-in observed descriptors; 732 memoryless attachment observations excluded from readback. Explicit owned second attachment write-mask-zero preserved. No general native tile-memory or actual per-draw fragment state replay.",
       "evidence": [
-        "docs/COMPOSITOR.md"
+        "docs/COMPOSITOR.md",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/blend-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Exact retained second successor C-stage configuration; other programs and runtime dispatch."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Exact retained second successor C-stage configuration; other programs and runtime dispatch. Pass 20: 505 source-over and 196 destination-in observed descriptors; 732 memoryless attachment observations excluded from readback. Explicit owned second attachment write-mask-zero preserved. No general native tile-memory or actual per-draw fragment state replay."
     },
     {
       "id": "source-linear",
@@ -1357,19 +1373,22 @@
       "prerequisites": [
         "source-mip-dimensions"
       ],
-      "remainingOrProofScope": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified.",
+      "remainingOrProofScope": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved.",
       "evidence": [
         "docs/HALF_SAMPLER.md",
         "docs/NATIVE_SOURCE_V1.md",
         "evidence/qualification/native-source-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
-        "evidence/qualification/native-source-v1/fused-frontier.json"
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/mip-stage-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved."
     },
     {
       "id": "source-bgra-lod",
@@ -1410,19 +1429,22 @@
       "prerequisites": [
         "source-mip-generation"
       ],
-      "remainingOrProofScope": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof.",
+      "remainingOrProofScope": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof. Pass 20: 108 actual captured finite mip chains reuploaded to owned Metal textures, 41472 exact sampled half-return words at independent normalized UV/LOD; Python/Rust/JS/WGSL. Observed sampler descriptors do not establish actual original sample coordinates.",
       "evidence": [
         "docs/HALF_SAMPLER.md",
         "docs/NATIVE_SOURCE_V1.md",
         "evidence/qualification/native-source-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
-        "evidence/qualification/native-source-v1/fused-frontier.json"
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/sample-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof. Pass 20: 108 actual captured finite mip chains reuploaded to owned Metal textures, 41472 exact sampled half-return words at independent normalized UV/LOD; Python/Rust/JS/WGSL. Observed sampler descriptors do not establish actual original sample coordinates."
     },
     {
       "id": "optics-foreground",
@@ -2893,14 +2915,17 @@
         "event-optics",
         "material-tint-hue"
       ],
-      "remainingOrProofScope": "Default authored rim, illumination, tint and interaction projection not native equivalent.",
+      "remainingOrProofScope": "Default authored rim, illumination, tint and interaction projection not native equivalent. Pass 20: same-frame owned offscreen presentation target/readback joins only; not active display or an independent native-equivalent final frame. Default authored presentation remains portable.",
       "evidence": [
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Default authored rim, illumination, tint and interaction projection not native equivalent."
+      "falsifier": "A nonvacuous native executed sample, intermediate word, branch or resource binding differs. Evaluate specifically against: Default authored rim, illumination, tint and interaction projection not native equivalent. Pass 20: same-frame owned offscreen presentation target/readback joins only; not active display or an independent native-equivalent final frame. Default authored presentation remains portable."
     },
     {
       "id": "sdf.draw-topology",
@@ -3034,14 +3059,18 @@
         "optics-shadow",
         "optics-presentation"
       ],
-      "remainingOrProofScope": "Portable layer composition and final integration; complete native dynamic frame not proved.",
+      "remainingOrProofScope": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved.",
       "evidence": [
-        "docs/COMPOSITOR.md"
+        "docs/COMPOSITOR.md",
+        "docs/PASS20_HANDOFF.md",
+        "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
+        "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Portable layer composition and final integration; complete native dynamic frame not proved."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved."
     },
     {
       "id": "control-layout",

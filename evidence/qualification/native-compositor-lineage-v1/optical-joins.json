@@ -1,0 +1,658 @@
+[
+  {
+    "name": "optical-0",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-combined-3-0-1",
+      "start": 49,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-3-0-2-1.3125-ramp-quarter",
+      "start": 31,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-held2-3",
+        "start": 117,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-34",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-3-1-3-1.5-unmodified",
+        "start": 57,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge3-4",
+        "start": 77,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-1",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-1-2-0.6875-unmodified",
+      "start": 30,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-3-1-2-0.6875-candidate",
+      "start": 13,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-1-0-3-0.6875-base",
+        "start": 62,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-edge-6",
+        "start": 87,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-5",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-zero-7",
+        "start": 11,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-2",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-1-0-2-shadow-only-rgb",
+      "start": 119,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-2-0-2-no-appearance",
+      "start": 66,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-edge-1",
+        "start": 4,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-16",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "spatial-spatial-shadow-3-0-2",
+        "start": 91,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge5-2",
+        "start": 111,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-3",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-2-0-2-no-holding",
+      "start": 13,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-2-0-3-no-appearance",
+      "start": 53,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-1-1-2-1.5-candidate",
+        "start": 5,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge1-0",
+        "start": 11,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-26",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge2-6",
+        "start": 100,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-4",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-3-1-3-1.3125-ramp-threequarters",
+      "start": 100,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-3-0-2-0.6875-ramp-threequarters",
+      "start": 3,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge5-7",
+        "start": 61,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-24",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "spatial-spatial-bleed-3-1-2",
+        "start": 94,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge2-2",
+        "start": 96,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-5",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-0-2-0.6875-unmodified",
+      "start": 47,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-shadow-0-0-3",
+      "start": 75,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "spatial-spatial-combined-1-0-1",
+        "start": 23,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-6",
+        "start": 52,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-26",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-edge-2",
+        "start": 64,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-6",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-1-0-2-no-clamp",
+      "start": 49,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-shadow-0-1-0",
+      "start": 26,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge1-6",
+        "start": 80,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-highlight-15",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "isolated-spatial-combined-3-1-3-no-shadow",
+        "start": 19,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge5-5",
+        "start": 42,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-7",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-combined-0-0-1",
+      "start": 116,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-3-0-2-no-shadow",
+      "start": 80,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "isolated-spatial-combined-2-0-2-original",
+        "start": 27,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge4-0",
+        "start": 56,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-13",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-edge-6",
+        "start": 111,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-8",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-3-1-2-0.6875-candidate",
+      "start": 70,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-2-1-3-original",
+      "start": 72,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-chroma-5",
+        "start": 88,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-27",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-1-0-3-1.5-ramp-quarter",
+        "start": 108,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge5-7",
+        "start": 104,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-9",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-3-1-2-black-face",
+      "start": 69,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-2-1-3-black-face",
+      "start": 44,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "spatial-spatial-combined-3-0-1",
+        "start": 69,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge3-3",
+        "start": 112,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-highlight-3",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge2-2",
+        "start": 53,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-10",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-0-3-1.5-ramp-quarter",
+      "start": 52,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-1-3-1.3125-ramp-threequarters",
+      "start": 42,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-zero-6",
+        "start": 7,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-0",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-3-1-3-1.5-unmodified",
+        "start": 32,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-held2-6",
+        "start": 32,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-11",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-1-1-2-no-appearance",
+      "start": 120,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-3-1-2-original",
+      "start": 45,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-3-0-2-1.3125-unmodified",
+        "start": 57,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-6",
+        "start": 33,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-13",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-held-5",
+        "start": 61,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-12",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-combined-3-0-1",
+      "start": 71,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-combined-3-1-0",
+      "start": 88,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-6",
+        "start": 92,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-39",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "holding-spatial-combined-1-0-2-1.3125-ramp-quarter",
+        "start": 111,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-4",
+        "start": 4,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-13",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-3-0-3-no-clamp",
+      "start": 40,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-0-3-0.6875-base",
+      "start": 82,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "isolated-spatial-combined-3-1-3-no-appearance",
+        "start": 96,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-4",
+        "start": 75,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-17",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge4-2",
+        "start": 12,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-14",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "spatial-spatial-combined-3-1-0",
+      "start": 112,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-0-3-1.3125-candidate",
+      "start": 1,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-edge-2",
+        "start": 85,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-vibrant-27",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "isolated-spatial-combined-3-1-2-original",
+        "start": 93,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-held-6",
+        "start": 122,
+        "count": 128
+      }
+    ]
+  },
+  {
+    "name": "optical-15",
+    "initial": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "holding-spatial-combined-1-0-2-1.5-ramp-native",
+      "start": 116,
+      "count": 128
+    },
+    "secondary": {
+      "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+      "case": "isolated-spatial-combined-3-0-2-no-bleed",
+      "start": 43,
+      "count": 128
+    },
+    "stages": [
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/background/runtime.tsv",
+        "case": "spatial-spatial-combined-1-1-3",
+        "start": 62,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "edge-edge3-6",
+        "start": 110,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-appearance-finite-v1/runtime.tsv",
+        "case": "heldout-backdrop-22",
+        "start": 0,
+        "count": 128
+      },
+      {
+        "file": "evidence/qualification/native-optical-bgra-v1/foreground/runtime.tsv",
+        "case": "spatial-combined-7",
+        "start": 2,
+        "count": 128
+      }
+    ]
+  }
+]

@@ -34,3 +34,12 @@ export function nativeSecondSuccessor(source,dest0,dest1,maskWord,{covered=true}
  out[3]=bits(clamp(value(out[3])));
  return {color0:out,color1:other};
 }
+
+// Resolved RGBA16Float attachment blend, not automatic native rasterization.
+export function nativeFiniteBlend(mode,source,destination,secondary,covered=true){
+ const s=color(source),d=color(destination),other=color(secondary);
+ if(![s,d,other].every(c=>value(c[3])>=0&&value(c[3])<=1)||typeof covered!=="boolean"||!["over","in"].includes(mode))throw RangeError("Invalid finite blend operands");
+ const out=!covered?d:mode==="over"?nativeFirstSuccessor(s,d):d.map(w=>bits(value(w)*value(s[3])));
+ if(!out.every(word))throw RangeError("Finite blend overflow");
+ return {color0:out,color1:other};
+}

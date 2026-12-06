@@ -50,7 +50,10 @@ export async function createNativeCompositorEvaluator(){
       return;
      }
      if(!q||!finiteColor(q.source)||!finiteColor(q.destination))throw RangeError("Finite half colors with unit alpha required");
-     if(q.kind==="first")input.set([0,...q.source,...q.destination,0,0,0,0,0,0,0],i*16);
+     if(q.kind==="blendOver"||q.kind==="blendIn"){
+      if(!finiteColor(q.destination1)||typeof(q.covered??true)!=="boolean")throw RangeError("Invalid finite blend operands");
+      input.set([q.kind==="blendOver"?7:8,...q.source,...q.destination,...q.destination1,0,Number(q.covered??true),0],i*16);
+     }else if(q.kind==="first")input.set([0,...q.source,...q.destination,0,0,0,0,0,0,0],i*16);
      else if(q.kind==="second"){
       const m=q.maskWord;
       if(!finiteColor(q.destination1)||!finiteWord(m)||m>0x3c00&&m!==0x8000||typeof (q.covered??true)!=="boolean")throw RangeError("Invalid explicit second successor operands");
@@ -60,7 +63,11 @@ export async function createNativeCompositorEvaluator(){
     return batch.run(input,rows.length*32,Math.ceil(rows.length/64),mapped=>{
      const data=new Uint32Array(mapped);
      if(data.some(b=>b>65535||(b&0x7fff)>0x7c00))throw Error("Invalid compositor GPU output");
-     return rows.map((q,i)=>({color0:Array.from(data.subarray(i*8,i*8+4)),color1:Array.from(data.subarray(i*8+4,i*8+8))}));
+     return rows.map((q,i)=>{
+      const color0=Array.from(data.subarray(i*8,i*8+4)),color1=Array.from(data.subarray(i*8+4,i*8+8));
+      if((q.kind==="blendOver"||q.kind==="blendIn")&&!color0.every(finiteWord))throw RangeError("Finite blend overflow");
+      return {color0,color1};
+     });
     });
    },dispose});
  }catch(e){dispose();throw e;}

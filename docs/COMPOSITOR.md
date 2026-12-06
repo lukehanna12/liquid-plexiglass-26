@@ -12,3 +12,7 @@ The independently recovered fixed_frag_lph_cph vibrant and backdrop-aware source
 ## Independent WebGPU exact half-word transport
 
 `createNativeCompositorEvaluator` now executes the retained first and second successor arithmetic on WebGPU. The first uses exact f32 half-products and one f32 addition before explicitly rounded half encoding. The second uses signed 96-bit dyadic accumulation in three u32 limbs, ties-to-even half conversion, alpha saturation and bit-preserving secondary attachment. Inputs remain finite half words with unit alpha and explicit mask/coverage; no native rasterization or active-display selection is inferred. Cross-backend tests include the original 8,192 Metal controls plus additional full-range finite RGB and subnormal cases. The native hardware test uses LP_NATIVE=1.
+
+## Pass 20 bounded executed resource lineage
+
+See [Pass 20 handoff](PASS20_HANDOFF.md) for the 21-scene descriptor and stored-texture corpus, 108 capture-to-mip joins, same/prior-frame sampling dependencies and independently qualified ordered blend and capture-mip arithmetic. The explicit `nativeFiniteBlend` / Rust `finite_blend` operators require resolved fragment words and coverage. They do not infer native raster coverage, tile-local attachments or automatic presentation.

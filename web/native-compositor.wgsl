@@ -178,6 +178,23 @@ fn evaluate(q:Query)->Output{
  let s=vec4<u32>(q.a.yzw,q.b.x);let d=vec4<u32>(q.b.yzw,q.c.x);
  let other=vec4<u32>(q.c.yzw,q.d.x);
  var out=d;
+ if(mode==7u||mode==8u){
+  if(q.d.z==0u){return Output(d,other);}
+  if(mode==8u){
+   for(var i=0u;i<4u;i++){
+    let w=bits(value(d[i])*value(s.a));
+    out[i]=select(w,(d[i]^s.a)&0x8000u,(w&0x7fffu)==0u);
+   }
+  }else{
+   let inv=value(bits(1.0-value(s.a)));
+   for(var i=0u;i<4u;i++){
+    var v=fma(value(d[i]),inv,value(s[i]));
+    if(i==3u){v=clamp(v,0.0,1.0);}
+    out[i]=bits(v);
+   }
+  }
+  return Output(out,other);
+ }
  if(mode==0u){
   let inv=value(bits(1.0-value(s.a)));
   for(var i=0u;i<4u;i++){
@@ -272,4 +289,81 @@ fn envelopeReference(q:Query)->Output{
 @compute @workgroup_size(64)
 fn envelopeMain(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&rows)){outputs[gid.x]=envelopeReference(rows[gid.x]);}
+}
+
+// Explicit bounded RGBA16Float capture-copy and diamond stages.
+struct HalfAligned { sum:i32, exponent:i32 }
+fn halfRoundShift(x:u32,n:i32)->u32{
+ if(n<=0){return x<<u32(-n);}
+ if(n>=32){return 0u;}
+ return (x+(1u<<u32(n-1)))>>u32(n);
+}
+fn halfPack(sum:i32,scale:i32)->u32{
+ if(sum==0){return 0u;}
+ let s=select(0u,32768u,sum<0);
+ let m=u32(abs(sum));var e=i32(firstLeadingBit(m))+scale;
+ if(e< -14){return s|halfRoundShift(m,-(scale+24));}
+ var sig=halfRoundShift(m,e-scale-10);
+ if(sig==2048u){e+=1;sig=1024u;}
+ if(e>15){return 0xffffffffu;}
+ return s|(u32(e+15)<<10u)|(sig-1024u);
+}
+fn halfAlign(taps:vec4<u32>,w:vec4<u32>)->HalfAligned{
+ var products=vec4<u32>(0u);var scales=vec4<i32>(0);var sharedExponent=-128;
+ for(var i=0u;i<4u;i++){
+  let b=taps[i];let e=i32((b>>10u)&31u);
+  if(b>65535u||e==31){return HalfAligned(0,128);}
+  let m=(b&1023u)+select(0u,1024u,e!=0);
+  if(m==0u||w[i]==0u){continue;}
+  let scale=select(-24,e-25,e!=0);
+  products[i]=m*w[i];scales[i]=scale;
+  sharedExponent=max(sharedExponent,scale+i32(firstLeadingBit(m))+i32(firstLeadingBit(w[i]))-16);
+ }
+ if(sharedExponent==-128){return HalfAligned(0,-128);}
+ var sum=0;
+ for(var i=0u;i<4u;i++){
+  if(products[i]==0u){continue;}
+  let shift=scales[i]+1-sharedExponent;var v=0u;
+  if(shift>=0){v=products[i]<<u32(shift);}
+  else if(shift> -32){v=products[i]>>u32(-shift);}
+  sum+=select(i32(v),-i32(v),(taps[i]&32768u)!=0u);
+ }
+ return HalfAligned(sum,sharedExponent);
+}
+@group(0) @binding(2) var<storage,read> mipSource:array<vec4<u32>>;
+fn mipGet(x:i32,y:i32,w:i32,h:i32,c:u32)->u32{
+ return mipSource[u32(clamp(y,0,h-1)*w+clamp(x,0,w-1))][c];
+}
+fn mipTap(q:Query,dx:i32,dy:i32,c:u32)->u32{
+ let x=2*(i32(q.b.x)+dx);let y=2*(i32(q.b.y)+dy);
+ let w=i32(q.a.y);let h=i32(q.a.z);
+ if(q.a.x==1u){
+  let xx=x+bitcast<i32>(q.b.z);let yy=y+bitcast<i32>(q.b.w);
+  let a=value(mipGet(xx+1,yy,w,h,c));let b=value(mipGet(xx,yy,w,h,c));
+  let d=value(mipGet(xx,yy+1,w,h,c));let e=value(mipGet(xx+1,yy+1,w,h,c));
+  return bits(value(bits(value(bits(value(bits(a+b))+d))+e))*0.25);
+ }
+ // Even extent power-of-two stage: exact Q8 midpoint taps, clamp-to-edge.
+ let t=vec4<u32>(mipGet(x,y,w,h,c),mipGet(x+1,y,w,h,c),mipGet(x,y+1,w,h,c),mipGet(x+1,y+1,w,h,c));
+ let a=halfAlign(t,vec4<u32>(16384u));
+ let z=halfPack(a.sum,a.exponent-17);
+ return select(z,0u,(z&32767u)==0u);
+}
+fn mipSum(a:u32,b:u32,c:u32,d:u32)->u32{
+ return bits(value(bits(value(bits(value(a)+value(b)))+value(c)))+value(d));
+}
+@compute @workgroup_size(64)
+fn mipStageMain(@builtin(global_invocation_id) gid:vec3<u32>){
+ if(gid.x>=arrayLength(&rows)){return;}
+ let q=rows[gid.x];var out=vec4<u32>(0u);
+ for(var c=0u;c<4u;c++){
+  if(q.a.x==0u){out[c]=mipGet(i32(q.b.x)+bitcast<i32>(q.b.z),i32(q.b.y)+bitcast<i32>(q.b.w),i32(q.a.y),i32(q.a.z),c);continue;}
+  let a=mipSum(mipTap(q,0,-2,c),mipTap(q,-2,0,c),mipTap(q,2,0,c),mipTap(q,0,2,c));
+  let b=mipSum(mipTap(q,-1,-1,c),mipTap(q,1,-1,c),mipTap(q,-1,1,c),mipTap(q,1,1,c));
+  let d=mipSum(mipTap(q,0,-1,c),mipTap(q,-1,0,c),mipTap(q,1,0,c),mipTap(q,0,1,c));
+  var v=bits(value(mipTap(q,0,0,c))*value(0x2ec0u));
+  v=tintFused(b,0x2cefu,v);v=tintFused(d,0x2dc6u,v);v=tintFused(a,0x2b36u,v);
+  out[c]=select(v,0u,q.a.x==1u&&c<3u&&abs(value(v))<value(0x068eu));
+ }
+ outputs[gid.x]=Output(out,vec4<u32>(0u));
 }

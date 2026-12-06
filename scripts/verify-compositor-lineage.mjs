@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {join} from "node:path";
+const hash=n=>createHash("sha256").update(readFileSync(new URL("../web/"+n,import.meta.url))).digest("hex");
+const read=n=>JSON.parse(readFileSync(join(process.argv[2],n),"utf8"));
+const b=read("blend.json"),s=read("source.json");
+assert.equal(b.native,false);assert.equal(s.native,false);
+assert.equal(b.cases,72);assert.equal(b.words,287744);assert.deepEqual(b.residuals,[]);
+assert.equal(s.sampleWords,41472);assert.equal(s.mipWords,142848);assert.deepEqual(s.residuals,[]);
+assert.equal(b.shaderSHA256,hash("native-compositor.wgsl"));assert.equal(s.compositorSHA256,b.shaderSHA256);assert.equal(s.airSHA256,hash("air-optics.wgsl"));
+console.log(JSON.stringify({blend:b.words,sampling:s.sampleWords,mip:s.mipWords,sourceBound:true}));
