@@ -142,7 +142,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [geometry, air-window, shell-controls, feedback-container, material-tint, binding-refraction]
+        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -185,27 +185,27 @@ jobs:
       - run: node scripts/vector-gpu-check.mjs
         if: matrix.group == 'geometry'
       - run: node scripts/air-optics-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'air-optics'
       - run: node scripts/window-activation-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/gpu-numeric-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/native-sdf-mesh-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/half-sampler-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/bgra8-native-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/native-source-v1-gpu-check.mjs
-        if: matrix.group == 'air-window'
+        if: matrix.group == 'window-numeric'
       - run: node scripts/shell-gpu-check.mjs
-        if: matrix.group == 'shell-controls'
+        if: matrix.group == 'shell'
       - run: node scripts/native-appearance-gpu-check.mjs
-        if: matrix.group == 'shell-controls'
+        if: matrix.group == 'shell'
       - run: node scripts/adaptive-button-gpu-check.mjs
-        if: matrix.group == 'shell-controls'
+        if: matrix.group == 'adaptive-feedback'
       - run: node scripts/backdrop-feedback-gpu-check.mjs
-        if: matrix.group == 'shell-controls'
+        if: matrix.group == 'adaptive-feedback'
       - run: node scripts/native-feedback-v1-gpu-check.mjs
         if: matrix.group == 'feedback-container'
       - run: node scripts/native-feedback-v1-optics-check.mjs
@@ -229,17 +229,17 @@ jobs:
       - run: node scripts/native-tint-v4-gpu-check.mjs
         if: matrix.group == 'material-tint'
       - run: node scripts/native-binding-v1-gpu-check.mjs
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'binding'
       - run: node scripts/native-binding-v2-gpu-check.mjs
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'binding'
       - run: node scripts/native-refraction-v1-gpu-check.mjs
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'binding'
       - run: node scripts/native-refraction-v2-gpu-check.mjs
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'refraction'
       - run: node scripts/lossless-dispatch-check.mjs
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'refraction'
       - run: npm run check:extensions:gpu
-        if: matrix.group == 'binding-refraction'
+        if: matrix.group == 'refraction'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -252,7 +252,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -263,6 +263,7 @@ jobs:
       - run: node scripts/native-controls-gpu-check.mjs
         env:
           LP_CONTROL_SHARD: ${{ matrix.shard }}
+          LP_CONTROL_SHARDS: 10
       - uses: actions/upload-artifact@v4
         with:
           name: native-control-webgpu-${{ matrix.shard }}
@@ -283,7 +284,7 @@ jobs:
         with:
           pattern: native-control-webgpu-*
           path: control-qualification
-      - run: python3 scripts/verify-control-shards.py control-qualification
+      - run: python3 scripts/verify-control-shards.py control-qualification 10
       - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json
       - uses: actions/upload-artifact@v4
         with:

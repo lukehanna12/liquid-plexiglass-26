@@ -4,19 +4,20 @@ import {startServer} from "./serve.mjs";
 import {mkdir,writeFile} from "node:fs/promises";
 const native=process.env.LP_NATIVE==="1";
 const shard=process.env.LP_CONTROL_SHARD===undefined?null:Number(process.env.LP_CONTROL_SHARD);
-if(shard!==null&&(!Number.isInteger(shard)||shard<0||shard>=4||native))throw Error("Invalid hosted control shard");
+const shardCount=Number(process.env.LP_CONTROL_SHARDS??4);
+if(!Number.isInteger(shardCount)||shardCount<1||shardCount>98||shard!==null&&(!Number.isInteger(shard)||shard<0||shard>=shardCount||native))throw Error("Invalid hosted control shard");
 if(native&&(process.platform!=="darwin"||process.arch!=="arm64"))throw Error("Apple silicon required");
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const result=await page.evaluate(async(shard)=>{
+ const result=await page.evaluate(async({shard,shardCount})=>{
   const {nativeControlState:state,advanceNativeControl:advance,nativeControlLayout:layout,nativeControlHitTest:hit,renderNativeControlFrame}=await import("/web/index.mjs");
   const {createControlSolidEvaluator}=await import("/web/control-gpu.mjs");
   const {makeSource}=await import("/demo/air-fixtures.mjs");
   const source={source:makeSource(),sourceRect:[-16,-16,320,160]},g=await createControlSolidEvaluator(),adapter=g.adapter;g.dispose();
   let max=0,frames=0,channels=0,ordinal=0;const frameIds=[];
-  const selected=()=>{const id=ordinal++;if(shard!==null&&id%4!==shard)return false;frameIds.push(id);return true;};
+  const selected=()=>{const id=ordinal++;if(shard!==null&&id%shardCount!==shard)return false;frameIds.push(id);return true;};
   for(const scheme of ["dark","light"])for(const kind of ["button","segmented","slider","dropdown","glass-segmented","toolbar-segmented","toggle","glass-toggle"])for(let i=0;i<3;i++){
    if(!selected())continue;
    let s=state(kind,{scheme,style:kind==="button"?["regular","clear","prominent"][i]:"regular"}),time=0;
@@ -89,10 +90,10 @@ try{
    const a=await renderNativeControlFrame(l,null,v,{backend:"cpu",source}),b=await renderNativeControlFrame(l,null,v,{backend:"gpu",source});
    for(let j=0;j<a.length;j++){const e=Math.abs(a[j]-b[j]);if(!Number.isFinite(e)||e>2e-4)throw Error(JSON.stringify({kind,scheme,style,h,j,e}));max=Math.max(max,e);channels++;}frames++;
   }
-  return {adapter,frames,channels,frameIds,totalFrames:ordinal,shard,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
- },shard);
+  return {adapter,frames,channels,frameIds,totalFrames:ordinal,shard,shardCount,maxAbsoluteError:max,scope:"Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"};
+ },{shard,shardCount});
  assert.equal(result.totalFrames,98);assert.equal(result.frames,result.frameIds.length);
- if(shard===null){assert.equal(result.frames,98);assert.equal(result.channels,72448);}else assert.deepEqual(result.frameIds,Array.from({length:98},(_,i)=>i).filter(i=>i%4===shard));
+ if(shard===null){assert.equal(result.frames,98);assert.equal(result.channels,72448);}else assert.deepEqual(result.frameIds,Array.from({length:98},(_,i)=>i).filter(i=>i%shardCount===shard));
  if(native){assert.equal(result.adapter.vendor,"apple");assert.equal(result.adapter.isFallbackAdapter,false);}
  const report={native,...result};await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/native-controls-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}
