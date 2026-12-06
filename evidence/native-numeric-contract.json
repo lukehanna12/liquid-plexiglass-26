@@ -957,6 +957,7 @@
         "web/air-optics.mjs",
         "web/air-optics.wgsl",
         "web/air-uniforms.mjs",
+        "web/api-core.mjs",
         "web/native-filter.mjs"
       ],
       "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2: template-free bounded static inactive AppKit analytic producer composes existing geometry/material/face/blur producers in Rust and JS. 72 exact live copy/bind/draw joins (48 distinct payloads, 12,672 bytes); independent same-draw cache scale, transformed CPU blur and analytic shadow offsets/alpha. Explicit resolved appearance, actual capture dimensions and selected scale, Clear/light shadow alpha and unit EDR/clamp required. Source texture slot identity joined at encoder but private source texels/lineage, automatic ordinary bleed/foreground producers and arbitrary Context remain unresolved."
@@ -1469,6 +1470,7 @@
         "docs/NATIVE_BINDING_V1.md",
         "docs/NATIVE_BINDING_V2.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_REFRACTION_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
@@ -1477,20 +1479,33 @@
         "evidence/qualification/native-binding-v2/webgpu-apple.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
+        "evidence/qualification/native-refraction-v1/continuous-replay.json",
+        "evidence/qualification/native-refraction-v1/interventions/receipt.json",
+        "evidence/qualification/native-refraction-v1/receipt.json",
+        "evidence/qualification/native-refraction-v1/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/binding-v1/verify.py",
-        "native/binding-v2/verify.py"
+        "native/binding-v2/verify.py",
+        "native/refraction-v1/active_handoff.py",
+        "native/refraction-v1/continuous-replay.mjs",
+        "native/refraction-v1/interventions.py",
+        "native/refraction-v1/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "rust/native_filter.rs",
+        "types/index.d.mts",
+        "web/api-core.mjs",
         "web/continuous.wgsl",
         "web/dashboard-glass-material.js",
         "web/dashboard-glass-model.js",
         "web/gpu-evaluator.mjs",
-        "web/native-field.mjs"
+        "web/native-field.mjs",
+        "web/native-filter.mjs"
       ],
-      "residual": "Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 routes raw validated bound words to the existing continuous optical kernel; all six branch controls agree with normalized WGSL. Exact native G14G contraction, envelope finite execution and full native raster/derivative proof remain open."
+      "residual": "Recovered inner/outer displacement envelope algebra; exact finite arithmetic unresolved. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 routes raw validated bound words to the existing continuous optical kernel; all six branch controls agree with normalized WGSL. Exact native G14G contraction, envelope finite execution and full native raster/derivative proof remain open. Pass 18: Actual nonvacuous target execution and 36 independent arithmetic candidates; best global 35,185/36,864 exact, 1,679 residuals; 16,128 exact Python/JS/Rust/physical WGSL noncontracted coordinate reference words, not actual native intermediate words. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change."
     },
     {
       "id": "optics-face-mix",
@@ -1583,20 +1598,34 @@
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_REFRACTION_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
+        "evidence/qualification/native-refraction-v1/continuous-replay.json",
+        "evidence/qualification/native-refraction-v1/interventions/receipt.json",
+        "evidence/qualification/native-refraction-v1/receipt.json",
+        "evidence/qualification/native-refraction-v1/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
-        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
+        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/refraction-v1/active_handoff.py",
+        "native/refraction-v1/continuous-replay.mjs",
+        "native/refraction-v1/interventions.py",
+        "native/refraction-v1/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
+        "rust/native_filter.rs",
+        "types/index.d.mts",
         "web/air-optics-gpu.mjs",
         "web/air-optics.mjs",
         "web/air-optics.wgsl",
-        "web/air-uniforms.mjs"
+        "web/air-uniforms.mjs",
+        "web/api-core.mjs",
+        "web/native-filter.mjs"
       ],
-      "residual": "Recovered inner refraction and sample mapping; native execution and operand producer open."
+      "residual": "Recovered inner refraction and sample mapping; native execution and operand producer open. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change."
     },
     {
       "id": "optics-key-fill",
@@ -1632,24 +1661,38 @@
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
+        "docs/NATIVE_REFRACTION_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
+        "evidence/qualification/native-refraction-v1/continuous-replay.json",
+        "evidence/qualification/native-refraction-v1/interventions/receipt.json",
+        "evidence/qualification/native-refraction-v1/receipt.json",
+        "evidence/qualification/native-refraction-v1/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
+        "native/refraction-v1/active_handoff.py",
+        "native/refraction-v1/continuous-replay.mjs",
+        "native/refraction-v1/interventions.py",
+        "native/refraction-v1/verify.py",
         "native/verify-native-mounted-scale.py"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
         "rust/lib.rs",
+        "rust/native_filter.rs",
+        "types/index.d.mts",
         "web/air-optics-gpu.mjs",
         "web/air-optics.mjs",
         "web/air-optics.wgsl",
         "web/air-uniforms.mjs",
+        "web/api-core.mjs",
+        "web/native-filter.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified."
+      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change."
     },
     {
       "id": "optics-presentation",
