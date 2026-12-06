@@ -6,12 +6,15 @@ import json,gzip,struct,sys
 import paired as p
 import causal as c
 import lod
-def fixtures():
+import bgra
+def fixtures(bgra_only=False):
     out=[]
     old={r['name']:r['first'] for r in json.loads(gzip.decompress((p.OLD/'readbacks.json.gz').read_bytes()))}
     sets=[(p.OLD,[r for r in p.cases() if r['format']=='half'],old,True),
           (lod.D,lod.cases(),{r[0]:r[1] for r in json.loads(gzip.decompress((lod.D/'readbacks.json.gz').read_bytes()))},False),
           (p.D,[r for r in p.generate() if r['name'].endswith(('-original',))],{r['name']:r['first'] for r in json.loads(gzip.decompress((p.D/'readbacks.json.gz').read_bytes()))},False)]
+    if bgra_only:
+        sets=[(bgra.D,bgra.cases(),{r[0]:r[1] for r in json.loads(gzip.decompress((bgra.D/'readbacks.json.gz').read_bytes()))},False)]
     for root,cases,raw,all_ in sets:
         for case in cases:
             name=case['name'];word=struct.unpack('<1024H',bytes.fromhex(raw[name]))
@@ -29,7 +32,8 @@ def fixtures():
                     out.append('P\t'+'\t'.join(map(str,[*uv,*n,d,cov,*word[j:j+4]])))
     return ('\n'.join(out)+'\n').encode()
 if __name__=='__main__':
-    path=p.D/'runtime.tsv';data=fixtures()
-    if '--write' in sys.argv:path.write_bytes(data)
-    else:assert data==path.read_bytes()
-    print('runtime cases',data.count(b'C\t'),'points',data.count(b'P\t'),'words',4*data.count(b'P\t'))
+    for is_bgra in (False,True):
+        path=p.D/('runtime-bgra.tsv' if is_bgra else 'runtime.tsv');data=fixtures(is_bgra)
+        if '--write' in sys.argv:path.write_bytes(data)
+        else:assert data==path.read_bytes()
+        print(path.name,'runtime cases',data.count(b'C\t'),'points',data.count(b'P\t'),'words',4*data.count(b'P\t'))

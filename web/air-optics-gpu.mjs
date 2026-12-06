@@ -76,7 +76,7 @@ export async function createAirOpticsEvaluator(source){
     const count=points.length;
     if(count*92*4>limit)throw RangeError("AIR GPU buffer budget");
     const packed=new Uint32Array(count*92),floats=new Float32Array(packed.buffer),meta=[base,p.programId,p.edrWord,kind];
-    if(a.finiteRefraction&&kind!==1)throw RangeError("Finite refraction requires native-half source");
+    if(a.finiteRefraction&&kind!==1)if(kind!==2)throw RangeError("Finite refraction requires native-half or BGRA8 source");
     points.forEach((pt,i)=>{
      if(a.finiteRefraction)validateFiniteRefraction(pt,a.uniforms,a.bleed,a.finiteRefraction);
      const normal=fg?foregroundQueryLanes(pt,a.foreground):packAirQuery(pt,a.uniforms),off=i*92;

@@ -22,7 +22,12 @@ fn exact_bound_refraction_native_readbacks() {
     let mut source = None;
     let mut name = "";
     let mut words = 0;
-    for line in include_str!("../evidence/qualification/native-refraction-v2/runtime.tsv").lines() {
+    for line in include_str!("../evidence/qualification/native-refraction-v2/runtime.tsv")
+        .lines()
+        .chain(
+            include_str!("../evidence/qualification/native-refraction-v2/runtime-bgra.tsv").lines(),
+        )
+    {
         let r: Vec<_> = line.split('\t').collect();
         if r[0] == "C" {
             name = r[1];
@@ -31,7 +36,24 @@ fn exact_bound_refraction_native_readbacks() {
                 .map(|i| u8::from_str_radix(&r[2][i..i + 2], 16).unwrap())
                 .collect();
             binding = Some(decode_native_refraction(&bytes, Layout::Sdf272, 1.).unwrap());
-            source = Some(
+            source = Some(if r[3].contains("/native-refraction-v2/bgra/") {
+                MipSource::from_bgra8_bytes(
+                    r[3].split(',')
+                        .enumerate()
+                        .map(|(i, file)| {
+                            (
+                                32 >> i,
+                                32 >> i,
+                                std::fs::read(
+                                    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(file),
+                                )
+                                .unwrap(),
+                            )
+                        })
+                        .collect(),
+                )
+                .unwrap()
+            } else {
                 MipSource::from_half_words(
                     r[3].split(',')
                         .enumerate()
@@ -50,8 +72,8 @@ fn exact_bound_refraction_native_readbacks() {
                         })
                         .collect(),
                 )
-                .unwrap(),
-            );
+                .unwrap()
+            });
         } else {
             let f = |i: usize| r[i].parse::<f64>().unwrap();
             let p = Point {
@@ -72,5 +94,5 @@ fn exact_bound_refraction_native_readbacks() {
             words += 4;
         }
     }
-    assert_eq!(words, 335168);
+    assert_eq!(words, 564032);
 }

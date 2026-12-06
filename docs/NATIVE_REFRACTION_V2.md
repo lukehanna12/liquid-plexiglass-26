@@ -83,3 +83,21 @@ continuation does not promote any operation to native-proof or admit a
 new denominator. It does not begin later foreground, temporal or
 display assignments. The explicit point path is not an automatic
 compositor frame or native resource join.
+
+## Encoded BGRA8 follow-up
+
+The previously open bounded BGRA8 composition comparison is now exact.
+An additional 224 independently repeated owned native cases use four
+encoded BGRA8 mips with opaque plateaus and spatially varying premultiplied
+alpha. The independent replay reuses the Pass 12 integer sampler,
+including channel order, Q8 UV, Q6 LOD and Q4 intensity. All 228,864 fully
+covered output words match, without changing refraction coefficients or
+rounding. The production bound Rust, JS and physical Apple WGSL consumers
+match all 564,032 half/BGRA8 words (552 cases, 141,008 points), with the
+prior half-only fixture and both earlier GPU receipts preserved.
+
+Total continuation corpus: 3,944 cases, each executed twice, 7,888 native
+draws and 4,038,656 output words per replicate. Only explicitly supplied
+owned native-half and encoded BGRA8 sources are admitted to the finite
+identity-face path. No automatic native resource/format selection,
+general curved geometry, derivative producer or active appearance claim.

@@ -390,7 +390,7 @@ fn nrDistribution(d:f32,q:Query)->f32{
  for(var i=0u;i<3u;i++){if(q.weights[i+1u]!=0.0){r[i]=nrh(q.weights[i+1u]*nrRamp(d,q.distances[i],q.distances[i+1u]));}}
  return nrh(q.weights.x-nrh(r.x+nrh(r.y+r.z)));
 }
-fn nrRead(uv:vec2<f32>,z:f32)->vec4<f32>{let v=nativeHalfMip(uv,z);return vec4<f32>(snap(v.rgb),v.a);}
+fn nrRead(uv:vec2<f32>,z:f32,kind:f32)->vec4<f32>{let v=sampleAir(uv,z,kind);return vec4<f32>(snap(v.rgb),v.a);}
 fn evaluateFiniteRefraction(q:Query)->Result{
  let d=q.shape.x;let c=q.shape.z;var diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);
  if(c==0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(1.0,1.0,0.0,0.0));}
@@ -399,15 +399,15 @@ fn evaluateFiniteRefraction(q:Query)->Result{
  if(q.holding.y==1.0){
   let s=nrShift(d,q.lens.x,q.lens.y);diag.x=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s),q));
   if(diag.x<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
-  a=nrRead(q.point.xy+n*s,diag.x);
+  a=nrRead(q.point.xy+n*s,diag.x,q.flags.y);
   if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
   if(q.outer.z>0.0){
    let t=nrShift(d,q.lens.z,q.lens.w);diag.y=nrLod(q.blurShadow.x*nrDistribution(nrh(d+t),q));
    if(diag.y<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
-   let b=nrRead(q.point.xy+n*t,diag.y);if(b.a<0.0||b.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}let w=nrh(q.outer.z*nrRamp(d,q.outer.w,q.holding.x));
+   let b=nrRead(q.point.xy+n*t,diag.y,q.flags.y);if(b.a<0.0||b.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}let w=nrh(q.outer.z*nrRamp(d,q.outer.w,q.holding.x));
    for(var i=0u;i<4u;i++){a[i]=nrMix(a[i],b[i],w,q.flags.w==3.0);}
   }
- }else{diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}a=nrRead(q.point.xy,diag.x);if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}}
+ }else{diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}a=nrRead(q.point.xy,diag.x,q.flags.y);if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}}
  var rgb=vec3<f32>(0.0);
  for(var i=0u;i<3u;i++){let v=nrh(a[i]/max(a.a,EPS));let p=nrh(v*c);rgb[i]=nrh(clamp(nrh(p/max(c,EPS)),-.75,1.0)*c);}
  return Result(vec4<f32>(rgb,c),diag,vec4<f32>(0.0,1.0,0.0,0.0));

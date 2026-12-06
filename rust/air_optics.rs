@@ -363,7 +363,7 @@ pub(crate) fn finite_refraction(
 ) -> Result<Evaluation> {
     let h = nrh;
     let f = |x: f64| f64::from(x as f32);
-    if source.native_half.is_none()
+    if (source.native_half.is_none() && !source.is_native_bgra8())
         || u.face_opacity != 0.
         || u.shadow_opacity != 0.
         || u.composite.holding_opacity != 0.

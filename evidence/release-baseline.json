@@ -786,7 +786,7 @@
       "line": 24,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -890,7 +890,7 @@
       "line": 162,
       "anchor": "fn evaluate(q:Query)",
       "scope": "Continuous f32 independent optical arithmetic with explicit uniforms and caller-provided mip texels, not recovered native ISA, implicit derivatives or private operand selection.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1146,7 +1146,7 @@
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "scope": "Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1474,7 +1474,7 @@
       "line": 57,
       "anchor": "q[69]=source.sampling",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1482,7 +1482,7 @@
       "line": 144,
       "anchor": "fn nativeBGRA8Mip",
       "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1490,7 +1490,7 @@
       "line": 604,
       "anchor": "pub fn from_bgra8_bytes",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1530,7 +1530,7 @@
       "line": 88,
       "anchor": "fn halfAxis(",
       "scope": "Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2267,7 +2267,7 @@
       "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
       "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238"
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d"
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -2275,7 +2275,7 @@
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "scope": "Strict f32 transport collapse check except exact observed native active-window terminal step.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d"
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e"
     },
     {
       "path": "web/air-optics.wgsl",
@@ -2283,7 +2283,7 @@
       "anchor": "if(hi==lo){w-=a*select(0.0,1.0,d>lo);}",
       "scope": "Analytic limiting step at observed terminal ramp, left-side equality convention is assumed.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384"
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8"
     },
     {
       "path": "web/native-controls.mjs",
@@ -2530,7 +2530,7 @@
       "line": 502,
       "anchor": "Native Float32 shader transport precedes half LOD conversion.",
       "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2866,7 +2866,7 @@
       "line": 77,
       "anchor": "fn window_blur_step",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2914,7 +2914,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2930,7 +2930,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3672,7 +3672,7 @@
       "line": 795,
       "anchor": "pub struct EncodedMipTexture",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3688,7 +3688,7 @@
       "line": 973,
       "anchor": "pub fn public_blit_xr_downsample",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3712,7 +3712,7 @@
       "line": 268,
       "anchor": "fn halfSourceWitness",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4048,7 +4048,7 @@
       "line": 415,
       "anchor": "fn decodeBound(q0:Query)",
       "scope": "Original ABI words decode independently to continuous optical kernel; explicit point and source lattice, no G14G finite instruction or resource-lineage proof.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4096,7 +4096,7 @@
       "line": 348,
       "anchor": "// Pass 18: explicitly bound half refraction",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4120,7 +4120,7 @@
       "line": 296,
       "anchor": "// Explicit Pass 18 finite identity-face, no-bleed route",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4128,7 +4128,7 @@
       "line": 79,
       "anchor": "if(a.finiteRefraction&&kind!==1)",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4153,6 +4153,30 @@
       "anchor": "export interface FiniteRefractionState",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
       "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "line": 366,
+      "anchor": "if (source.native_half.is_none() && !source.is_native_bgra8())",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "line": 79,
+      "anchor": "if(kind!==2)throw RangeError(\"Finite refraction requires native-half or BGRA8 source\")",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "line": 393,
+      "anchor": "fn nrRead(uv:vec2<f32>,z:f32,kind:f32)",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -8341,6 +8365,32 @@
       "baselineSource": "benchmarks/baselines/native-refraction-v2/web-native-filter.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-native-filter.mjs.reviewed",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    }
+  ],
+  "nativeRefractionBGRAChanges": [
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "gitBlob": "2d0c076ad4967a89088d2ab9ed89ca1129c0843d",
+      "baselineSource": "benchmarks/baselines/native-refraction-bgra/rust-air_optics.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-bgra/rust-air_optics.rs.reviewed",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "gitBlob": "d551dce959f9f031363b9d9d9b7d9c7ef615332e",
+      "baselineSource": "benchmarks/baselines/native-refraction-bgra/web-air-optics-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-bgra/web-air-optics-gpu.mjs.reviewed",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim."
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "priorGitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "gitBlob": "47abea8b01d67f92473de0c4c711ab914ac021f8",
+      "baselineSource": "benchmarks/baselines/native-refraction-bgra/web-air-optics.wgsl.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-bgra/web-air-optics.wgsl.reviewed",
+      "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim."
     }
   ]
 }

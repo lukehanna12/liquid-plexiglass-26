@@ -73,6 +73,7 @@ jobs:
       - run: node native/refraction-v1/continuous-replay.mjs
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/causal.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/lod_order.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/bgra.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/runtime.py
       - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py

@@ -389,3 +389,10 @@ point consumers agree on 335,168 native output words; prior GPU residuals
 retained. Continuous geometry and default rendering unchanged. Explicit
 finite point and native-half source required; no automatic frame geometry
 or nonidentity appearance claim. No baseline/status change.
+
+Pass 18 encoded BGRA8 follow-up: 224 additional independently repeated
+owned cases, 228,864 fully covered four-mip output words exact. Existing
+Pass 12 encoded sampler composed with the recovered finite refraction
+kernel. Combined explicit half/BGRA8 Rust/JS/physical WGSL comparison:
+564,032/564,032 words exact (552 cases, 141,008 points). No automatic
+capture/format selection or geometry/appearance qualification.
