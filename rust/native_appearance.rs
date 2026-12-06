@@ -182,3 +182,145 @@ pub fn key_fill_highlight(q: Highlight) -> Result<HighlightResult> {
         discarded: false,
     })
 }
+
+// Explicit resolved native half appearance contract. The ordinary continuous
+// entry points remain unchanged; no implicit quantization of logical inputs.
+fn exact_half(a: &[f64]) -> bool {
+    finite(a) && a.iter().all(|&v| crate::air_optics::nrh(v) == v)
+}
+impl Vibrant {
+    /// Owned fixed-fragment selector 42/43, explicitly supplied half operands.
+    pub fn evaluate_finite(self) -> Result<Color> {
+        let q = self;
+        let h = crate::air_optics::nrh;
+        if !exact_half(&[q.source_alpha, q.clamp_limit])
+            || !unit(q.source_alpha)
+            || !unit(q.sampled[3])
+            || !unit(q.destination[3])
+            || !exact_half(&q.sampled)
+            || !exact_half(&q.destination)
+            || q.matrix
+                .iter()
+                .any(|r| !exact_half(r) || r.iter().any(|v| v.abs() > 4.))
+            || q.clamp_limit.abs() > 4.
+            || [q.sampled, q.destination]
+                .iter()
+                .any(|c| c[..3].iter().any(|v| v.abs() > 4. * c[3].max(EPSILON)))
+        {
+            return Err(Error("invalid finite vibrant operands"));
+        }
+        let a = q.sampled[3];
+        let v = [
+            h(q.sampled[0] / a.max(EPSILON)),
+            h(q.sampled[1] / a.max(EPSILON)),
+            h(q.sampled[2] / a.max(EPSILON)),
+            a,
+        ];
+        let m = q.matrix.map(|r| {
+            let mut s = r[4];
+            for i in [1, 0, 2, 3] {
+                s = h(v[i] * r[i] + s);
+            }
+            s
+        });
+        let alpha = h(sat(m[3]) * q.source_alpha);
+        let mut rgb = [h(m[0] * alpha), h(m[1] * alpha), h(m[2] * alpha)];
+        if q.clamp_limit > 0. {
+            let mut straight = rgb.map(|x| h(x / alpha.max(EPSILON)));
+            if q.preserve_hue {
+                let peak = straight.into_iter().fold(f64::NEG_INFINITY, f64::max);
+                if peak > q.clamp_limit {
+                    let scale = h(q.clamp_limit / peak);
+                    straight = straight.map(|x| h(x * scale));
+                }
+            } else {
+                straight = straight.map(|x| x.clamp(-0.75, q.clamp_limit));
+            }
+            rgb = straight.map(|x| h(x * alpha));
+        }
+        let color = [rgb[0], rgb[1], rgb[2], alpha];
+        let mut out = std::array::from_fn(|i| h(color[i] + h(1. - alpha) * q.destination[i]));
+        out[3] = sat(out[3]);
+        if !finite(&out) {
+            return Err(Error("nonfinite finite vibrant result"));
+        }
+        Ok(out)
+    }
+}
+impl Highlight {
+    /// Explicit selector 66 with resolved Float32 derivative and normal constant
+    /// across the derivative quad. Caller must establish that quad state.
+    pub fn evaluate_finite(self, quad_normal_constant: bool) -> Result<HighlightResult> {
+        let q = self;
+        let h = crate::air_optics::nrh;
+        let f = |x: f64| x as f32 as f64;
+        if !quad_normal_constant
+            || ![q.field, q.key, q.fill, q.shaping, q.key_color, q.fill_color]
+                .iter()
+                .all(|v| exact_half(v))
+            || !q.fwidth.is_finite()
+            || q.fwidth < 0.
+            || f(q.fwidth) != q.fwidth
+            || q.key[0] <= 0.
+            || q.fill[1] <= 0.
+            || !unit(q.shaping[2])
+            || q.field.iter().any(|v| v.abs() > 1024.)
+            || q.field[1..3].iter().any(|v| v.abs() > 4.)
+            || [q.key, q.fill, q.shaping]
+                .iter()
+                .flatten()
+                .any(|v| v.abs() > 64.)
+            || !(0. ..=16.).contains(&q.key[2])
+            || !(0. ..=16.).contains(&q.fill[3])
+            || [q.key_color, q.fill_color]
+                .iter()
+                .flatten()
+                .any(|v| v.abs() > 4.)
+            || q.fwidth > 65504.
+        {
+            return Err(Error("invalid finite key/fill operands"));
+        }
+        let [_, nx, ny, _] = q.field;
+        let dot = h(h(nx * nx) + h(ny * ny));
+        if dot <= 0. || !dot.is_finite() {
+            return Err(Error("unresolved finite highlight normal"));
+        }
+        let inv = h(1. / dot.sqrt());
+        let d = f(-h(q.field[0] + q.shaping[3]) * inv);
+        let n = [h(nx * inv), h(ny * inv)];
+        let w = q.fwidth.max(f(0.0001));
+        let weight = |width: f64, threshold: f64, x: f64, y: f64| {
+            let t = sat(f(d / width));
+            let gate =
+                f((if t < 1. { 1. } else { 0. }) * (1. - q.shaping[2]) + f(1. - t) * q.shaping[2]);
+            let lo = sat(f(f(d / w) + 0.5));
+            let hi = sat(f(f(f(width - d) / w) + 0.5));
+            let dir = sat(f(
+                f(h(h(x * n[0]) + h(y * n[1])) - threshold) / h(1. - threshold).max(EPSILON)
+            ));
+            if d < -5. {
+                0.
+            } else {
+                h(f(f(f(lo * gate) * hi) * dir))
+            }
+        };
+        let a = weight(q.key[0], q.key[1], q.key[3], q.fill[0]);
+        let b = weight(q.fill[1], q.fill[2], q.shaping[0], q.shaping[1]);
+        if h(a + b) < EPSILON {
+            return Ok(HighlightResult {
+                rgba: [0.; 4],
+                discarded: true,
+            });
+        }
+        let u = h(a / h(f(1. + f(f(1. - a) * q.key[2]))).max(EPSILON));
+        let v = h(b / h(f(1. + f(f(1. - b) * q.fill[3]))).max(EPSILON));
+        let rgba = std::array::from_fn(|i| h(h(q.key_color[i] * u) + q.fill_color[i] * v));
+        if !finite(&rgba) {
+            return Err(Error("nonfinite finite highlight result"));
+        }
+        Ok(HighlightResult {
+            rgba,
+            discarded: false,
+        })
+    }
+}

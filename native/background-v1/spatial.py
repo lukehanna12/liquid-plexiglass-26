@@ -96,7 +96,7 @@ def point(c,x,y):
     ff,hh=decoded(c)
     sd=distance(f(raw(x)+ff(64)))
     return [.375+(x+.5)/256,.4375+(y+.5)/32],n,d,cov,sd
-def evaluate(c,ls,p,aux='float',dot_kind='fused',shadow_mat='separate',holding='literal'):
+def evaluate(c,ls,p,aux='float',dot_kind='fused',shadow_mat='separate',holding='literal',sampler=sample):
     ff,hh=decoded(c);uv,n,d,cov,sd=p;wide=hh(206)==1
     normal=[h(f(f(ff(i)*n[0])+f(ff(i+4)*n[1]))) for i in [0,8]]
     def shift(d,a,i):
@@ -123,7 +123,7 @@ def evaluate(c,ls,p,aux='float',dot_kind='fused',shadow_mat='separate',holding='
         w=[hh(160+2*i) for i in range(4)];ds=[hh(168+2*i) for i in range(4)]
         r=[h(w[i+1]*ramp(z,ds[i],ds[i+1])) for i in range(3)]
         c=h(w[0]-h(r[0]+h(r[1]+r[2])))
-        src=sample(ls,displaced(s,'float'),lod(f(ff(40)*c)))
+        src=sampler(ls,displaced(s,'float'),lod(f(ff(40)*c)))
         return [*map(snap,src[:3]),src[3]]
     face=[0.]*4;shadow=[0.]*4
     if cov<1:
@@ -133,7 +133,7 @@ def evaluate(c,ls,p,aux='float',dot_kind='fused',shadow_mat='separate',holding='
         if w<EPS and cov==0:return [0.]*4
         if ff(152)>EPS:
             s=shift(h(d+hh(188)),ff(56),ff(60))
-            src=sample(ls,displaced(s,aux),lod(ff(72)))
+            src=sampler(ls,displaced(s,aux),lod(ff(72)))
             rgb=mat(128,straight(src),h(ff(152)));a=mix(h(ff(156)),1,h(ff(152)))
         else:rgb=[hh(i) for i in (134,142,150)];a=h(ff(156))
         shadow=[h(v*w) for v in rgb+[a]]
@@ -143,11 +143,11 @@ def evaluate(c,ls,p,aux='float',dot_kind='fused',shadow_mat='separate',holding='
             if hh(192)>0:
                 b=lens(ff(24),ff(28));w=h(hh(192)*ramp(d,ff(32),ff(36)));src=[mix(v,z,w) for v,z in zip(src,b)]
         else:
-            src=sample(ls,uv,lod(ff(40)))
+            src=sampler(ls,uv,lod(ff(40)))
         rgb=straight(src,True);mapped=mat(80,rgb)
         face=[mix(v,z,hh(182)) for v,z in zip(rgb,mapped)]+[1.]
         if c['bleed'] and hh(180)>0:
-            s=shift(d,ff(48),ff(52));src=sample(ls,displaced(s,aux),lod(ff(44)))
+            s=shift(d,ff(48),ff(52));src=sampler(ls,displaced(s,aux),lod(ff(44)))
             mapped=mat(104,straight(src));t=ramp(d,hh(176),hh(178))
             dark=h(h(hh(184)*sat(dot(face[:3],LUMA)))+hh(186));w=h(h(dark*dark)*t);w=h(h(w*w)*hh(180))
             face=[mix(v,z,w) for v,z in zip(face[:3],mapped)]+[1.]

@@ -416,3 +416,15 @@ No new target-native vibrancy/key fill evidence, automatic native source or
 geometry lineage, unrestricted color/output pipeline, or authoritative
 G14G instruction proof. LG-SR-NATIVE remains OPEN (0/11 full body
 relations). No immutable baseline uncertainty closure or status promotion.
+
+### Pass 19 optical strengthening
+
+Direct owned target appearance and encoded BGRA8 optical source
+qualification extends the existing bounded-native family without
+changing the immutable baseline. See [Pass 19 handoff](PASS19_HANDOFF.md)
+and [native appearance](NATIVE_APPEARANCE.md). The new corpus contributes
+522,240 exact BGRA8 optical words and 200,704 qualified appearance words
+with explicitly modeled discard, signed zero and quad-constant normal
+state. The 497 varying-normal residual words are preserved. Native
+automatic resource and geometry selection, arbitrary derivative modes,
+and authoritative G14G instruction semantics remain unresolved.

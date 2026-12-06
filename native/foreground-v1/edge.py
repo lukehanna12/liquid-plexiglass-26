@@ -44,7 +44,7 @@ def point(c,x,y):
     normal=[h(c['prefix'][4]),h(c['prefix'][6])]
     return [*([.375+(x+.5)/256,.4375+(y+.5)/32]),*normal,d(x),f(abs(d(x//2*2+1)-d(x//2*2))),1.0]  # foreground SDF uses abs(mode)
 
-def evaluate(c,src,p):
+def evaluate(c,src,p,sampler=sample):
     u0,u1,nx,ny,d,width,opacity=p
     if opacity<f(.001):return [0.]*4
     coverage=sat(f(.5-f(d/max(width,f(.0001)))))
@@ -65,11 +65,11 @@ def evaluate(c,src,p):
         acc[i]=h(f(acc[i]+k*v))
     k=1.
     for _ in range(3):
-        z=sample(src,[f(u+k*v) for u,v in zip(center,delta)])
+        z=sampler(src,[f(u+k*v) for u,v in zip(center,delta)])
         add(0,k,z);add(1,f(1-k),z);add(3,1,z);k=f(k-THIRD)
     k=0.
     for _ in range(4):
-        z=sample(src,[f(u-k*v) for u,v in zip(center,delta)])
+        z=sampler(src,[f(u-k*v) for u,v in zip(center,delta)])
         add(1,f(1-k),z);add(2,k,z);add(3,1,z);k=f(k+THIRD)
     alpha=h(f(f(f(opacity*SEVENTH)*coverage)*acc[3]))
     t=sat(f(d*f(1/f(end-start))+f(-start/f(end-start))))

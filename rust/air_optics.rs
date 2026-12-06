@@ -1021,7 +1021,7 @@ pub(crate) fn finite_background(
     let hv = |v: f64| v.is_finite() && h(v) == v;
     let fv = |v: f64| v.is_finite() && f(v) == v;
     let o = u.composite;
-    if !source.is_native_half()
+    if (!source.is_native_half() && !source.is_native_bgra8())
         || !inverse
             .into_iter()
             .all(|v| fv(v) && v > 0. && h(v).is_finite() && h(v) > 0.)

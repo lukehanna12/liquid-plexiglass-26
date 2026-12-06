@@ -27,3 +27,58 @@ positive-opacity output residuals.
 ## Inactive positive tint half execution
 
 See [NATIVE_TINT_V2.md](NATIVE_TINT_V2.md) for the independently verified bias-first G/R/B fused-half sequence, resolved public HDR alpha handoff and same-frame paired mutations. Active hue and arbitrary mask/source lineage remain unqualified.
+
+### Pass 19 strengthening: direct target finite appearance
+
+On 25F80 / Apple M2, the owned offscreen Metal probe uses the actual
+QuartzCore `fixed_frag_lph_cph` function and independent vertex/texture
+inputs. The observed metallib slice is SHA-256
+`6edb78758148520332f96b403b5e63b09d6a8a577806c2d99e87eafe87c2f502`.
+Texture selector 0 and blend selectors 42/43 distinguish backdrop-aware
+and ordinary vibrancy; texture selector 66 / blend 62 isolates key/fill;
+texture selector 1 / blend 62 supplies an identity control. The target
+is unblended RGBA16Float, with a distinct discard clear sentinel.
+Matrix columns begin at byte 96, clamp/hue at 136, key at 208, fill
+at 216, shaping at 224 and key/fill colors at 232/240. These are explicit
+owned input bindings, not automatically recovered material producers.
+
+The finite matrix arithmetic unpremultiplies using direct half division
+with the existing epsilon, then performs bias-first G,R,B,A fused half
+accumulation. Saturate alpha, multiply coverage in half, premultiply
+RGB by that combined alpha, apply the optional signed or hue-preserving
+clamp, repremultiply, and perform fused source-over against the
+separately supplied destination. The exact signed-zero counterexample
+(357 differing words, 345 points) and its matching historical shader
+are retained; the corrected integer dyadic implementation preserves
+signed zero. CPU and physical Apple WGSL reproduce all 122,880
+vibrancy words (120 ordinary and 120 backdrop-aware cases).
+
+For key/fill the recovered finite route rounds each normal-square and
+their sum to half, then rounds reciprocal square root to half. Round
+the normalized normal to half, round the distance-plus-offset to half,
+and use an explicitly resolved Float32 derivative. The directional
+window and threshold calculations yield half weights, the half sum
+controls discard, and the half gain/division terms feed the half key
+product followed by fused fill accumulation. The distance cutoff is
+-5. Curved distances, nontrivial normals, independent isolated gain
+controls and held-out fields are included. 152 quad-constant-normal
+cases reproduce 77,824 words, including discard decisions. 48
+varying-normal candidate cases retain **497 residual words** of 24,576;
+the candidate is not a qualified varying-normal implementation.
+10 independent identity controls reproduce 5,120 words.
+
+The complete native experiment contains 450 distinct cases, captured
+twice (900 draws). Independent replay and physical Apple WebGPU match
+200,704 qualified appearance words across 50,176 samples, with 14,211
+discards represented as an explicit flag and zero color. See
+`native/appearance-finite-v1/` and
+`evidence/qualification/native-appearance-finite-v1/`. Rust's existing
+Vibrant and Highlight operands expose explicit finite methods; JS and
+WGSL use the existing appearance evaluator with explicit
+`nativeFiniteAppearance` and, for highlight, `quadNormalConstant`.
+Finite operand bounds prevent unchecked intermediates. Ordinary
+continuous appearance is unchanged. A host-resolved matrix may join
+this route only if its operands satisfy the exact half contract;
+do not round continuous geometry or infer automatic producer selection.
+The evidence does not establish native framebuffer blend, arbitrary
+derivative quads, private resource order or authoritative G14G ISA.

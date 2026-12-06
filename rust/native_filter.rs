@@ -566,6 +566,39 @@ pub struct CapturedSdfMapping {
 }
 
 impl Binding {
+    /// Compose a resolved background producer's original binding with explicitly
+    /// supplied finite point state. The caller retains the pre-rounding bleed
+    /// selector and source identity; do not synthesize finite geometry.
+    pub fn evaluate_native_background(
+        &self,
+        bleed_positive: bool,
+        point: Point,
+        source: &crate::air_optics::MipSource,
+    ) -> Result<crate::air_optics::Evaluation> {
+        if self
+            .source_dimensions
+            .is_some_and(|d| source.dimensions() != d.map(|v| v as usize))
+        {
+            return Err(Error("resolved filter source dimensions mismatch"));
+        }
+        let layout = match self.bytes.len() {
+            224 => BindingLayoutV1::Base224,
+            264 => BindingLayoutV1::Sdf264,
+            272 => BindingLayoutV1::Sdf272,
+            _ => return Err(Error("invalid native binding")),
+        };
+        let edr = self.uniforms.composite.edr;
+        let edr_word = crate::output_color::half_bits(edr);
+        if half(edr_word) != edr {
+            return Err(Error("finite background requires exact half EDR"));
+        }
+        BindingWordsV1::unpack(&self.bytes, layout)?.evaluate_native_background(
+            bleed_positive,
+            edr_word,
+            point,
+            source,
+        )
+    }
     /// Evaluate exact bound refraction operands using explicitly supplied finite geometry.
     pub fn evaluate_native_refraction(
         &self,
@@ -959,15 +992,17 @@ impl BindingWordsV1 {
             wide,
         )
     }
-    /// Explicit finite half-source foreground, using the original bound words.
+    /// Explicit finite half/BGRA8-source foreground, using the original bound words.
     pub fn evaluate_native_foreground(
         &self,
         edr_word: u16,
         p: crate::air_foreground::Point,
         source: &crate::air_optics::MipSource,
     ) -> Result<Color> {
-        if !source.is_native_half() {
-            return Err(Error("finite foreground requires native-half source"));
+        if !source.is_native_half() && !source.is_native_bgra8() {
+            return Err(Error(
+                "finite foreground requires native-half or BGRA8 source",
+            ));
         }
         let u = self.decode_foreground(edr_word)?;
         crate::air_foreground::evaluate_finite(p, &u, |uv, lod| source.sample(uv, lod))

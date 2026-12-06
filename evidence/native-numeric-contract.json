@@ -844,7 +844,7 @@
       "id": "geometry-sdf-field",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -852,10 +852,13 @@
         "docs/NATIVE_PUBLIC_GEOMETRY.md",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
@@ -877,7 +880,7 @@
       "id": "geometry-sdf-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -886,10 +889,13 @@
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "docs/native-sdf-frame-closure.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
         "evidence/qualification/native-public-geometry/receipt.json",
         "evidence/qualification/native-public-geometry/vector-receipt.json",
@@ -1319,7 +1325,7 @@
       "id": "numeric-derivatives",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -1327,10 +1333,13 @@
         "docs/NATIVE_SDF_MESH_V1.md",
         "docs/native-sdf-frame-closure.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
@@ -1349,7 +1358,7 @@
       "id": "numeric-gpu",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -1357,6 +1366,9 @@
         "docs/NATIVE_GATE.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
+        "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
         "evidence/qualification/native-background-v1/webgpu-apple-fused-constant.json",
@@ -1372,6 +1384,10 @@
         "evidence/qualification/native-gpu-numeric-v1/foreground/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/program-inventory.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/background-v1/runtime.py",
@@ -1407,7 +1423,7 @@
         "web/native-compositor.wgsl",
         "web/native-filter.mjs"
       ],
-      "residual": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference."
+      "residual": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
     },
     {
       "id": "numeric-transport",
@@ -1461,7 +1477,7 @@
       "id": "optics-bleed",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1469,6 +1485,7 @@
         "docs/NATIVE_BACKGROUND_V1.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
@@ -1480,6 +1497,10 @@
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/background-v1/replay.py",
@@ -1497,13 +1518,13 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "residual": "Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-envelope",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1514,6 +1535,7 @@
         "docs/NATIVE_REFRACTION_V1.md",
         "docs/NATIVE_REFRACTION_V2.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
@@ -1523,6 +1545,8 @@
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
         "evidence/qualification/native-refraction-v1/continuous-replay.json",
         "evidence/qualification/native-refraction-v1/interventions/receipt.json",
@@ -1570,7 +1594,7 @@
       "id": "optics-face-mix",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1578,6 +1602,7 @@
         "docs/NATIVE_BACKGROUND_V1.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
@@ -1589,6 +1614,10 @@
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/background-v1/replay.py",
@@ -1606,13 +1635,13 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Recovered premultiplied face/outer mix and rows; native finite arithmetic remains. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "residual": "Recovered premultiplied face/outer mix and rows; native finite arithmetic remains. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-foreground",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1620,6 +1649,7 @@
         "docs/NATIVE_FOREGROUND_V1.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/portable-fma-counterexample.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
@@ -1627,6 +1657,10 @@
         "evidence/qualification/native-foreground-v1/webgpu-apple-initial.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/foreground-v1/runtime.py"
@@ -1643,13 +1677,13 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference."
+      "residual": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-holding-clamp",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1657,6 +1691,7 @@
         "docs/NATIVE_BACKGROUND_V1.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
@@ -1668,6 +1703,10 @@
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/background-v1/replay.py",
@@ -1685,13 +1724,13 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "residual": "Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-inner-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1700,10 +1739,15 @@
         "docs/NATIVE_REFRACTION_V1.md",
         "docs/NATIVE_REFRACTION_V2.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
         "evidence/qualification/native-refraction-v1/continuous-replay.json",
         "evidence/qualification/native-refraction-v1/interventions/receipt.json",
@@ -1737,39 +1781,45 @@
         "web/api-core.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Recovered inner refraction and sample mapping; native execution and operand producer open. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion."
+      "residual": "Recovered inner refraction and sample mapping; native execution and operand producer open. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-key-fill",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_APPEARANCE.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
+        "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/native_appearance.rs",
+        "types/index.d.mts",
         "web/native-appearance-gpu.mjs",
         "web/native-appearance.mjs",
         "web/native-appearance.wgsl"
       ],
-      "residual": "Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer. Pass 19 has no new target qualification for this operation; previous bounded evidence only."
+      "residual": "Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
     },
     {
       "id": "optics-outer-refraction",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1778,11 +1828,16 @@
         "docs/NATIVE_REFRACTION_V1.md",
         "docs/NATIVE_REFRACTION_V2.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-refraction-v1/active-handoff/receipt.json",
         "evidence/qualification/native-refraction-v1/continuous-replay.json",
         "evidence/qualification/native-refraction-v1/interventions/receipt.json",
@@ -1819,7 +1874,7 @@
         "web/native-filter.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion."
+      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-presentation",
@@ -1867,7 +1922,7 @@
       "id": "optics-shadow",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/ARCHITECTURE.md",
         "docs/EVIDENCE_POLICY.md",
@@ -1876,6 +1931,7 @@
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/native-input-provider-scope.json",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/webgpu-apple-constant.json",
@@ -1887,6 +1943,10 @@
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/background-v1/replay.py",
@@ -1902,23 +1962,28 @@
         "web/air-uniforms.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion."
+      "residual": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "optics-vibrancy",
       "ledgerStatus": "bounded-native",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
         "docs/NATIVE_APPEARANCE.md",
         "docs/NATIVE_GPU_NUMERIC_V1.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
+        "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json"
       ],
@@ -1926,13 +1991,14 @@
         "rust/native_appearance.rs",
         "rust/native_tint.rs",
         "rust/shell_native_material.rs",
+        "types/index.d.mts",
         "web/native-appearance-gpu.mjs",
         "web/native-appearance.mjs",
         "web/native-appearance.wgsl",
         "web/native-tint.mjs",
         "web/shell-native-material.mjs"
       ],
-      "residual": "Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition. Pass 19 has no new target qualification for this operation; previous bounded evidence only."
+      "residual": "Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
     },
     {
       "id": "sdf.bounds-source",
@@ -2049,7 +2115,7 @@
       "id": "sdf.gpu-finite-execution",
       "ledgerStatus": "open",
       "contract": "gpu",
-      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof.",
+      "rule": "Resolved continuous real-arithmetic counterpart and finite captured ABI are not authoritative executed G14G instructions. CPU rounding does not establish GPU FMA, FTZ/DAZ, interpolation, derivative, half/fast-math or sample semantics. Pass 09 owned Metal precise/fast finite corpus separates RNE, signed zero, DAZ/FTZ counterexamples and measured transcendental errors; separate WGSL profile evidence admits distinct contraction outcomes. Exhaustive owned half unary and finite vector candidate corpus distinguishes mathematical reference rounding from lowering; no universal GPU mode, native instruction semantics or global error bound follows. Pass 10 explicit native mesh raster diagnostic retains exact sample counts and independent interpolant/derivative/fragment candidate residuals; no universal native quad or arithmetic semantics. Pass 19 independently repeated owned half-source/half-target controls qualify explicit seven-tap foreground and resolved straight-field background: separate half rounding, ordered fused half dot/accumulation, actual narrow/wide selector, alpha-first holding and final clamp/EDR. Explicit raw inverse heights and source format, no general geometry, native blended target, automatic operand lineage or executed ISA proof. Pass 19 strengthening: paired owned BGRA8 optical source observations and direct native appearance selectors 42/43/66; explicit half matrix bias-first G/R/B/A fused accumulation, premultiply/clamp/source-over, half normal and independently resolved fwidth with quad-constant normals. Signed-zero exact half FMA and explicit 497-word varying-normal residual frontier; no universal derivative or ISA proof.",
       "evidence": [
         "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE-SDF-PREFIX.md",
@@ -2057,10 +2123,13 @@
         "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/native-operation-inventory.json",
         "evidence/oracle/model/OPEN_PROOFS.json",
+        "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
         "evidence/qualification/native-foreground-v1/runtime-receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/extra/receipt.json",
         "evidence/qualification/native-gpu-numeric-v1/receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/fragment-receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
@@ -2527,6 +2596,10 @@
         "docs/BGRA8_SOURCE.md",
         "docs/HALF_SAMPLER.md",
         "docs/NATIVE_SOURCE_V1.md",
+        "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
@@ -2536,7 +2609,10 @@
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
+        "rust/native_filter.rs",
         "web/air-mip-source.mjs",
+        "web/air-optics-gpu.mjs",
+        "web/air-optics.wgsl",
         "web/bgra8-sampler.mjs",
         "web/bgra8-sampler.wgsl",
         "web/bgra8-trilinear.wgsl",
@@ -2544,7 +2620,7 @@
         "web/native-mip-scenes.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Finite BGRA8 trilinear controls; full native LOD and format selection. Pass 12: Explicit f32 normalized clamp-edge coordinates, Q8/Q6, actual owned mip operands and separate Float32/half returns across four encoded formats. 205096 repeated lanes per precision including half controls. No implicit private LOD or format selector."
+      "residual": "Finite BGRA8 trilinear controls; full native LOD and format selection. Pass 12: Explicit f32 normalized clamp-edge coordinates, Q8/Q6, actual owned mip operands and separate Float32/half returns across four encoded formats. 205096 repeated lanes per precision including half controls. No implicit private LOD or format selector. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
     },
     {
       "id": "source-capture",

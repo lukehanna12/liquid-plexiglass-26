@@ -80,3 +80,18 @@ groups were repeated with the specialized source: 327,680 constant and
 residuals. The earlier receipts are preserved and bound to their actual
 reviewed shader layer. Three historical residual replays now construct
 JSON arrays directly rather than tuples; no retained receipt was edited.
+
+### Pass 19 strengthening: encoded BGRA8 sources
+
+412 owned repeated cases (824 native draws) with independently generated
+BGRA8Unorm texels, explicit straight-field point state, affine normals,
+fractional coverage, signed displacements, four mip levels, actual
+wide/narrow selectors and an unblended RGBA16Float output. The independent
+replay uses the already qualified Pass 12 integer encoded sampler, not
+half texture sampling; 421,888 words match exactly in Python, Rust,
+JavaScript and both physical Apple WGSL raw/normalized routes.
+The existing resolved Rust Binding object can now consume its exact
+background bytes directly with an explicitly supplied finite point,
+source and pre-rounding bleed selector. Continuous frame geometry
+remains continuous; no automatic finite field or resource selection
+is inferred. Evidence: `evidence/qualification/native-optical-bgra-v1/background/`.

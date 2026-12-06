@@ -253,7 +253,7 @@ fn foreground(q:Query)->Result{
  return Result(vec4<f32>(acc.rgb*vec3<f32>(.5,.333251953125,.5)*q.shadow1.x*a,a)*attenuation,diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }
 @compute @workgroup_size(64)
-fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==4.0){results[gid.x]=finiteForeground(q);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}}}
+fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==4.0){results[gid.x]=finiteForeground(q,q.flags.y);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q,q.flags.y);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}}}
 
 // Replays retained native sampler controls through the same optical kernel.
 @compute @workgroup_size(64)
@@ -458,7 +458,7 @@ fn decodeBound(q0:Query)->Query{
 fn bindingMain(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&queries)){
   let q=decodeBound(queries[gid.x]);
-  if(q.flags.w==4.0){results[gid.x]=finiteForeground(q);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}
+  if(q.flags.w==4.0){results[gid.x]=finiteForeground(q,q.flags.y);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q,q.flags.y);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}
  }
 }
 
@@ -511,9 +511,9 @@ fn fgAccumulate(w:f32,v:f32,c:f32)->f32{
  if(nrLess(a,z)){return nrValue(fgPack49(nrSub(z,a),sz));}
  return nrValue(fgPack49(nrSub(a,z),sa));
 }
-fn finiteForeground(q:Query)->Result{
+fn finiteForeground(q:Query,kind:f32)->Result{
  let diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);let valid=vec4<f32>(0.0,1.0,0.0,0.0);
- if(q.flags.y!=1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+ if(q.flags.y!=kind||(kind!=1.0&&kind!=2.0)){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
  if(q.shape.z<.001){return Result(vec4<f32>(0.0),diag,valid);}
  let d=q.shape.x;let coverage=sat(.5-d/max(q.shape.y,.0001));
  if(coverage==0.0){return Result(vec4<f32>(0.0),diag,valid);}
@@ -524,13 +524,13 @@ fn finiteForeground(q:Query)->Result{
  var acc=vec4<f32>(0.0);var k=1.0;
  let third=bitcast<f32>(0x3eaaaaabu);
  for(var i=0u;i<3u;i++){
-  let c=sampleAir(fma(vec2<f32>(k),delta,center),0.0,1.0);
+  let c=sampleAir(fma(vec2<f32>(k),delta,center),0.0,kind);
   let v=vec2<f32>(nrh(c.r/max(c.a,EPS)),nrh(c.g/max(c.a,EPS)));
   acc.r=fgAccumulate(k,v.x,acc.r);acc.g=fgAccumulate(1.0-k,v.y,acc.g);acc.a=nrh(acc.a+c.a);k-=third;
  }
  k=0.0;
  for(var i=0u;i<4u;i++){
-  let c=sampleAir(fma(vec2<f32>(-k),delta,center),0.0,1.0);
+  let c=sampleAir(fma(vec2<f32>(-k),delta,center),0.0,kind);
   let v=vec2<f32>(nrh(c.g/max(c.a,EPS)),nrh(c.b/max(c.a,EPS)));
   acc.g=fgAccumulate(1.0-k,v.x,acc.g);acc.b=fgAccumulate(k,v.y,acc.b);acc.a=nrh(acc.a+c.a);k+=third;
  }
@@ -563,11 +563,11 @@ fn bgMix4(a:vec4<f32>,b:vec4<f32>,w:f32,wide:bool)->vec4<f32>{
  return vec4<f32>(nrMix(a.r,b.r,w,wide),nrMix(a.g,b.g,w,wide),nrMix(a.b,b.b,w,wide),nrMix(a.a,b.a,w,wide));
 }
 fn bgHalf4(a:vec4<f32>)->vec4<f32>{return vec4<f32>(nrh(a.r),nrh(a.g),nrh(a.b),nrh(a.a));}
-fn finiteBackground(q:Query)->Result{
+fn finiteBackground(q:Query,kind:f32)->Result{
  let d=q.shape.x;let cov=q.shape.z;let wide=q.flags.w==6.0;
  var diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);
  let invalid=Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));
- if(q.flags.y!=1.0){return invalid;}
+ if(q.flags.y!=kind||(kind!=1.0&&kind!=2.0)){return invalid;}
  let n=vec2<f32>(nrh(q.normalMatrix.x*q.point.z+q.normalMatrix.y*q.point.w),nrh(q.normalMatrix.z*q.point.z+q.normalMatrix.w*q.point.w));
  var shadow=vec4<f32>(0.0);var face=vec4<f32>(0.0);
  if(cov<1.0){
@@ -580,7 +580,7 @@ fn finiteBackground(q:Query)->Result{
   if(q.outer.x>EPS){
    let z0=nrLod(q.opacity.y);if(z0<0.0){return invalid;}diag.z=z0;
    let s=nrShift(nrh(d+q.blurShadow.w),q.blurShadow.y,q.blurShadow.z);
-   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,1.0);if(!bgSampleValid(tex)){return invalid;}
+   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,kind);if(!bgSampleValid(tex)){return invalid;}
    rgb=bgMat(q.shadow0,q.shadow1,q.shadow2,bgStraight(tex,false),q.outer.x);a=nrMix(a,1.0,q.outer.x,wide);
   }
   shadow=bgHalf4(vec4<f32>(rgb,a)*w);
@@ -590,24 +590,24 @@ fn finiteBackground(q:Query)->Result{
   if(q.holding.y==1.0){
    let s=nrShift(d,q.lens.x,q.lens.y);diag.x=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s),q));
    if(diag.x<0.0){return invalid;}
-   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),diag.x,1.0);if(!bgSampleValid(tex)){return invalid;}
+   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),diag.x,kind);if(!bgSampleValid(tex)){return invalid;}
    a=vec4<f32>(snap(tex.rgb),tex.a);
    if(q.outer.z>0.0){
     let s1=nrShift(d,q.lens.z,q.lens.w);diag.y=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s1),q));
     if(diag.y<0.0){return invalid;}
-    let tex1=sampleAir(fma(vec2<f32>(s1),n,q.point.xy),diag.y,1.0);if(!bgSampleValid(tex1)){return invalid;}
+    let tex1=sampleAir(fma(vec2<f32>(s1),n,q.point.xy),diag.y,kind);if(!bgSampleValid(tex1)){return invalid;}
     let w=nrh(q.outer.z*nrRamp(d,q.outer.w,q.holding.x));
     a=bgMix4(a,vec4<f32>(snap(tex1.rgb),tex1.a),w,wide);
    }
   }else{
-   diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return invalid;}a=sampleAir(q.point.xy,diag.x,1.0);
+   diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return invalid;}a=sampleAir(q.point.xy,diag.x,kind);
    if(!bgSampleValid(a)){return invalid;}
   }
   let v=bgStraight(a,true);let m=bgMat(q.face0,q.face1,q.face2,v,1.0);
   face=bgMix4(vec4<f32>(v,1.0),vec4<f32>(m,1.0),q.opacity.z,wide);face.a=1.0;
   if(q.flags.z==1.0&&q.bleedParameters.w>0.0){
    let s=nrShift(d,q.bleedParameters.x,q.bleedParameters.y);let z0=nrLod(q.bleedParameters.z);if(z0<0.0){return invalid;}
-   let a0=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,1.0);if(!bgSampleValid(a0)){return invalid;}
+   let a0=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,kind);if(!bgSampleValid(a0)){return invalid;}
    let m0=bgMat(q.bleed0,q.bleed1,q.bleed2,bgStraight(a0,false),1.0);
    let luma=vec3<f32>(nrValue(0x32cdu),nrValue(0x39b9u),nrValue(0x2c9du));
    let dark=nrh(nrh(q.bleedEdge.z*sat(bgDot(face.rgb,luma)))+q.bleedEdge.w);
@@ -646,10 +646,18 @@ fn normalizedFiniteRefraction(@builtin(global_invocation_id) gid:vec3<u32>){if(g
 @compute @workgroup_size(64)
 fn boundFiniteRefraction(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluateFiniteRefraction(decodeBound(queries[gid.x]));}}
 @compute @workgroup_size(64)
-fn normalizedFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(queries[gid.x]);}}
+fn normalizedFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(queries[gid.x],1.0);}}
 @compute @workgroup_size(64)
-fn boundFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(decodeBound(queries[gid.x]));}}
+fn boundFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(decodeBound(queries[gid.x]),1.0);}}
 @compute @workgroup_size(64)
-fn normalizedFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(queries[gid.x]);}}
+fn normalizedFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(queries[gid.x],1.0);}}
 @compute @workgroup_size(64)
-fn boundFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(decodeBound(queries[gid.x]));}}
+fn boundFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(decodeBound(queries[gid.x]),1.0);}}
+@compute @workgroup_size(64)
+fn normalizedFiniteForegroundBGRA8(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(queries[gid.x],2.0);}}
+@compute @workgroup_size(64)
+fn boundFiniteForegroundBGRA8(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(decodeBound(queries[gid.x]),2.0);}}
+@compute @workgroup_size(64)
+fn normalizedFiniteBackgroundBGRA8(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(queries[gid.x],2.0);}}
+@compute @workgroup_size(64)
+fn boundFiniteBackgroundBGRA8(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(decodeBound(queries[gid.x]),2.0);}}

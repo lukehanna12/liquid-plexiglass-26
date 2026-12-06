@@ -277,6 +277,73 @@ jobs:
           path: benchmark-output/native-background-v1-gpu.json
           if-no-files-found: error
 
+  optical-bgra-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {family: foreground, shard: 0, count: 4}
+          - {family: foreground, shard: 1, count: 4}
+          - {family: foreground, shard: 2, count: 4}
+          - {family: foreground, shard: 3, count: 4}
+          - {family: background, shard: 0, count: 4}
+          - {family: background, shard: 1, count: 4}
+          - {family: background, shard: 2, count: 4}
+          - {family: background, shard: 3, count: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p benchmark-output
+          node scripts/native-optical-bgra-v1-gpu-check.mjs ${{ matrix.family }}
+        env:
+          LP_BGRA_SHARD: ${{ matrix.shard }}
+          LP_BGRA_SHARDS: ${{ matrix.count }}
+          LP_BGRA_EVIDENCE: benchmark-output/optical-bgra.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optical-bgra-webgpu-${{ matrix.family }}-${{ matrix.shard }}
+          path: benchmark-output/optical-bgra.json
+          if-no-files-found: error
+
+  appearance-finite-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p benchmark-output
+          node scripts/native-appearance-finite-v1-gpu-check.mjs
+        env:
+          LP_APPEARANCE_FINITE_EVIDENCE: benchmark-output/appearance-finite.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appearance-finite-webgpu
+          path: benchmark-output/appearance-finite.json
+          if-no-files-found: error
+
+  optical-strengthening-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 native/appearance-finite-v1/qualify.py
+          python3 native/optical-bgra-v1/experiment.py foreground
+          python3 native/optical-bgra-v1/experiment.py background
+
   native-control-webgpu:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -325,7 +392,7 @@ jobs:
           done
 
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -345,6 +412,15 @@ jobs:
         with:
           pattern: background-webgpu-*
           path: background-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: optical-bgra-webgpu-*
+          path: optical-strengthening-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: appearance-finite-webgpu
+          path: optical-strengthening-qualification/appearance-finite-webgpu
+      - run: node scripts/verify-optical-strengthening.mjs optical-strengthening-qualification
       - run: node scripts/verify-background-shards.mjs background-qualification
       - run: python3 scripts/verify-control-shards.py control-qualification 10
       - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json

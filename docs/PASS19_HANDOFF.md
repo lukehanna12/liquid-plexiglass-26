@@ -66,8 +66,7 @@ qualification remains unsharded.
 
 LG-SR-NATIVE stays OPEN, 0/11 full body relations. The new half-target
 unblended foreground proof does not discharge the original blended
-BGRA10_XR pairing. No new target finite execution or causal runtime
-lineage for vibrancy/key fill, arbitrary native geometry/derivatives,
+BGRA10_XR pairing. The initial pass did not qualify appearance finite execution; the strengthening below does. Causal runtime lineage, arbitrary native geometry/derivatives,
 other source/target formats, general active/inactive material selection,
 or automatic capture/resource selection. All three Oracle obligations
 remain open. No immutable baseline operation is promoted and no baseline
@@ -90,3 +89,24 @@ See NATIVE_FOREGROUND_V1.md, NATIVE_BACKGROUND_V1.md, the shared ledger
 and closure matrix for exact scope. Do not delete any unique local
 evidence before remote preservation and qualification; no universal
 native-equivalence claim follows from a private release.
+
+## Strengthening before Pass 20
+
+The original physical half-source background/foreground and Pass 18
+refraction receipts were repeated on the strengthened shader, retaining
+all exact words and all 8,193 integer fused-accumulation witnesses.
+New owned BGRA8Unorm inputs qualify 421,888 background and 100,352
+foreground words (510 distinct cases, 1,020 draws), using the previously
+qualified encoded sampler rather than the half-source sampler.
+New direct QuartzCore appearance probes qualify 122,880 vibrancy
+and 77,824 key/fill words (450 distinct cases total, 900 draws, including
+field identity and varying-normal candidate controls). All qualified
+appearance words and explicit discard flags match independent replay and
+physical Apple WGSL; 497 varying-normal residual words remain retained.
+The signed-zero candidate and exact corrected shader are source pinned.
+The existing appearance evaluator and resolved Rust binding object can
+consume explicit finite contracts. Automatic producer and resource
+selection are not inferred from continuous logical fields. No status
+promotion, no baseline uncertainty closure, no Pass 20 spatial-order
+claim; all three Oracle obligations remain open. See NATIVE_APPEARANCE,
+NATIVE_BACKGROUND_V1 and NATIVE_FOREGROUND_V1.

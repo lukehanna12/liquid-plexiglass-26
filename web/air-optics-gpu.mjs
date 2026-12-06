@@ -56,6 +56,8 @@ export async function createAirOpticsEvaluator(source){
      return Array.from({length:count},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.subarray(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
     });
   };
+  const finiteSource=source.sampling==="native-half"||source.sampling==="native-bgra8";
+  const finiteEntry=name=>source.sampling==="native-bgra8"?name+"BGRA8":name;
   const dispatch=async(points,makeQuery,entryPoint)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
     const packed=new Float32Array(points.length*92);
@@ -65,8 +67,8 @@ export async function createAirOpticsEvaluator(source){
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
-    if(finiteBackground!==null&&source.sampling!=="native-half")throw RangeError("Finite background requires native-half source");
-    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;},finiteBackground!==null?"normalizedFiniteBackground":"normalizedBackground");
+    if(finiteBackground!==null&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");
+    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;},finiteBackground!==null?finiteEntry("normalizedFiniteBackground"):"normalizedBackground");
    },
    async evaluateBinding(points,bytes,route){
     check();
@@ -82,8 +84,8 @@ export async function createAirOpticsEvaluator(source){
     const count=points.length;
     if(count*92*4>limit)throw RangeError("AIR GPU buffer budget");
     const packed=new Uint32Array(count*92),floats=new Float32Array(packed.buffer),meta=[base,p.programId,p.edrWord,kind];
-    if(a.foreground?.nativeFiniteForeground&&kind!==1)throw RangeError("Finite foreground requires native-half source");
-    if(a.finiteRefraction?.background&&kind!==1)throw RangeError("Finite background requires native-half source");
+    if(a.foreground?.nativeFiniteForeground&&!finiteSource)throw RangeError("Finite foreground requires native-half or BGRA8 source");
+    if(a.finiteRefraction?.background&&!finiteSource)throw RangeError("Finite background requires native-half or BGRA8 source");
     if(a.finiteRefraction&&kind!==1)if(kind!==2)throw RangeError("Finite refraction requires native-half or BGRA8 source");
     points.forEach((pt,i)=>{
      if(a.finiteRefraction?.background)validateFiniteBackground(pt,a.uniforms,a.bleed,a.finiteRefraction);
@@ -91,9 +93,9 @@ export async function createAirOpticsEvaluator(source){
      const normal=fg?foregroundQueryLanes(pt,a.foreground):packAirQuery(pt,a.uniforms),off=i*92;
      floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);packed[off+80]=a.foreground?.nativeFiniteForeground?2:a.finiteRefraction?.background?3:Number(!!a.finiteRefraction);
     });
-    const entry=fg?(a.foreground?.nativeFiniteForeground?"boundFiniteForeground":"boundForeground"):(a.finiteRefraction?.background?"boundFiniteBackground":a.finiteRefraction?"boundFiniteRefraction":"boundBackground");
+    const entry=fg?(a.foreground?.nativeFiniteForeground?finiteEntry("boundFiniteForeground"):"boundForeground"):(a.finiteRefraction?.background?finiteEntry("boundFiniteBackground"):a.finiteRefraction?"boundFiniteRefraction":"boundBackground");
     return dispatchPacked(packed,count,await executor(entry));
    },
-   async evaluateForeground(points,u){if(u.nativeFiniteForeground&&source.sampling!=="native-half")throw RangeError("Finite foreground requires native-half source");return (await dispatch(points,p=>foregroundQueryLanes(p,u),u.nativeFiniteForeground?"normalizedFiniteForeground":"normalizedForeground")).map(r=>r.rgba);},dispose});
+   async evaluateForeground(points,u){if(u.nativeFiniteForeground&&!finiteSource)throw RangeError("Finite foreground requires native-half or BGRA8 source");return (await dispatch(points,p=>foregroundQueryLanes(p,u),u.nativeFiniteForeground?finiteEntry("normalizedFiniteForeground"):"normalizedForeground")).map(r=>r.rgba);},dispose});
  }catch(e){dispose();throw e;}
 }

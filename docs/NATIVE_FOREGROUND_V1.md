@@ -43,3 +43,16 @@ fma contraction. A direct 8,193-input mathematical GPU witness and
 100,408-word physical Apple foreground replay pass exactly. Retained
 counterexample and earlier source-layer receipts are unchanged. This
 does not establish authoritative executed native instruction semantics.
+
+### Pass 19 strengthening: encoded BGRA8 sources
+
+98 independently repeated owned BGRA8Unorm cases (196 native draws)
+qualify 100,352 exact foreground output words (63,488 discovery and
+36,864 held out). Reuse the Pass 12 integer encoded sampler and the
+existing ordered dyadic accumulation; the output is unblended
+RGBA16Float, not the original blended BGRA10_XR pipeline. Independently
+resolved fractional coverage, nontrivial affine normals and signed
+refraction are included. Python, Rust, JS and both physical Apple
+WGSL bound/normalized paths match exactly. The half-source and Pass 18
+refraction regressions were repeated on the strengthened shader.
+Evidence: `evidence/qualification/native-optical-bgra-v1/foreground/`.

@@ -40,7 +40,7 @@ test("foreground exact fused accumulation discriminant and physical receipt",()=
  const row=fixtures().find(r=>r.name===e.case);
  assert.equal(row.want[e.point][e.channel],e.expectedNative);
  const r=JSON.parse(read("evidence/qualification/native-foreground-v1/webgpu-apple-fused.json"));
- assert.equal(r.shaderSHA256,createHash("sha256").update(read("web/air-optics.wgsl")).digest("hex"));
+ assert.equal(r.shaderSHA256,createHash("sha256").update(read("benchmarks/baselines/native-optical-strengthening/web-air-optics.wgsl.prior")).digest("hex"));
  assert.equal(r.native,true);assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);
  assert.equal(r.words,100408);assert.equal(r.exact,r.words);assert.deepEqual(r.residuals,[]);
  assert.equal(r.accumulationWitness.cases,8193);assert.equal(r.accumulationWitness.exact,8193);assert.deepEqual(r.accumulationWitness.residuals,[]);

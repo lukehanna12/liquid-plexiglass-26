@@ -353,9 +353,9 @@ export function strokeImplicit(model:StrokeUnion,p:Vec2,options?:{tolerance?:num
 export function strokeDistance(model:StrokeUnion,p:Vec2,options?:{tolerance?:number;maxCells?:number}):{signedInterval:Vec2|null;converged:boolean;cells:number;inside:boolean|null};
 
 /** Recovered AIR algebra with explicitly resolved sampled/destination colors and row-major matrix. */
-export interface VibrantOperands { sourceAlpha:number; sampled:Vec4; destination?:Vec4; clampLimit?:number; preserveHue?:boolean }
+export interface VibrantOperands { sourceAlpha:number; sampled:Vec4; destination?:Vec4; clampLimit?:number; preserveHue?:boolean; nativeFiniteAppearance?:boolean }
 export interface VibrantQuery extends VibrantOperands { kind:"vibrant"; matrix:readonly number[] }
-export interface HighlightOperands { field:Vec4; key:Vec4; fill:Vec4; shaping:Vec4; keyColor:Vec4; fillColor:Vec4; fwidth:number }
+export interface HighlightOperands { field:Vec4; key:Vec4; fill:Vec4; shaping:Vec4; keyColor:Vec4; fillColor:Vec4; fwidth:number; nativeFiniteAppearance?:boolean; quadNormalConstant?:boolean }
 export interface HighlightQuery extends HighlightOperands { kind:"highlight" }
 export interface AppearanceResult { rgba:RGBA; discarded:boolean }
 export function vibrantColorMatrix(q:VibrantOperands&{matrix:readonly number[]}):RGBA;
