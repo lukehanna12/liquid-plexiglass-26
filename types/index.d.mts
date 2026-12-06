@@ -205,8 +205,9 @@ export interface AirBleed { rows:readonly number[];darken:Vec2;amount:number;hei
 export interface AirForegroundUniforms {displacementMatrix:Vec4;refractionAngle:Vec2;aberrationAngle:Vec2;refractionAmount:number;refractionInvHeight:number;refractionOffset:number;aberrationAmount:number;aberrationInvHeight:number;aberrationOffset:number;edgeStart:number;edgeEnd:number;edgeOpacityStart:number;edgeOpacityEnd:number;edr:number}
 export interface AirForegroundPoint {uv:Vec2;normal:Vec2;distance:number;fwidth:number;fieldOpacity:number}
 export function validateAirBleed<T extends AirBleed>(bleed:T):T;
-export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null):AirResult;
-export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number}):Readonly<{uniforms:AirUniforms;bleed:AirBleed}>;
+export interface FiniteRefractionState {readonly inverse:Vec2;readonly wide:boolean}
+export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null,finiteRefraction?:FiniteRefractionState|null):AirResult;
+export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number;nativeFiniteRefraction?:boolean}):Readonly<{uniforms:AirUniforms;bleed:AirBleed;finiteRefraction?:FiniteRefractionState}>;
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
@@ -573,13 +574,13 @@ export function nativeBindMaterialBlurWord(template:Uint8Array,blurWordBits:numb
 export type NativeBindingLayoutV1="base224"|"sdf264"|"sdf272"|"base80"|"sdf128";
 export interface NativeBindingFieldV1{readonly name:string;readonly offset:number;readonly lanes:number;readonly width:2|4}
 export interface NativeBindingWordsV1{readonly layout:NativeBindingLayoutV1;readonly fields:Readonly<Record<string,ArrayLike<number>>>;readonly padding:ArrayLike<number>}
-export interface NativeBindingRouteV1{bleedPositive:boolean|null;edrWord:number}
+export interface NativeBindingRouteV1{bleedPositive:boolean|null;edrWord:number;nativeFiniteRefraction?:boolean}
 export interface NativeBindingProgramV1{readonly version:1;readonly programId:number;readonly shader:string;readonly precision:"lph";readonly typeInfoIndex:number;readonly recordFlags:number;readonly argumentIndex:1;readonly argumentBytes:number;readonly argumentAlignment:16;readonly edrIndex:6;readonly edrWord:number;readonly sourceUnit:0;readonly sampledSdfUnit:1|null;readonly sourceTextureIndex:3;readonly sampledSdfTextureIndex:4|null}
 export function nativeBindingLayoutV1(layout:NativeBindingLayoutV1):Readonly<{version:1;layout:NativeBindingLayoutV1;size:number;analytic:boolean;foreground:boolean;fields:readonly NativeBindingFieldV1[];paddingOffset:number;paddingLength:number;edrSize:2;alignment:16}>;
 export function unpackNativeBindingV1(bytes:Uint8Array,layout:NativeBindingLayoutV1):NativeBindingWordsV1;
 export function packNativeBindingV1(binding:NativeBindingWordsV1):Uint8Array;
 export function nativeBindingProgramV1(route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):NativeBindingProgramV1;
-export function decodeNativeBindingV1(binding:NativeBindingWordsV1,route:NativeBindingRouteV1):Readonly<{bytes:Uint8Array;program:NativeBindingProgramV1;uniforms?:AirUniforms;bleed?:AirBleed;foreground?:AirForegroundUniforms}>;
+export function decodeNativeBindingV1(binding:NativeBindingWordsV1,route:NativeBindingRouteV1):Readonly<{bytes:Uint8Array;program:NativeBindingProgramV1;uniforms?:AirUniforms;bleed?:AirBleed;foreground?:AirForegroundUniforms;finiteRefraction?:FiniteRefractionState}>;
 export interface BackgroundScalarsV1{innerAmount:number;innerHeight:number;outerAmount:number;outerHeight:number;thresholds:Vec2;bleedAmount:number;bleedHeight:number;shadowAmount:number;shadowHeight:number;shadowRadius:number;shadowContribution:number;blurAlphas:Vec4;blurDistances:Vec4;bleedDistances:Vec2;faceOpacity:number;shadowDistanceOffset:number;refractionOpacity:number;holdingDistances:Vec2;holdingWhite:number;preserveHue:boolean}
 export function resolveNativeBackgroundBindingV1(binding:NativeBindingWordsV1,inputs:ResolvedFilterInputs,scalars:BackgroundScalarsV1):ReturnType<typeof resolveNativeFilter>;
 export interface MaterialBindingContextV1 {style:OpticalStyle;scheme:Scheme;profile:"active"|"inactive";minDimension:number;maxDimension:number;displayScale:number}

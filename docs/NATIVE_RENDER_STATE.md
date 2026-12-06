@@ -375,3 +375,17 @@ Independent noncontracted half coordinate reference agrees across
 and continuous reference residuals retained. Not a native G14G
 lowering proof or original source resource join. No baseline closure
 or operation status promotion.
+
+### Pass 18 continuation | Causal finite refraction
+
+See [NATIVE_REFRACTION_V2.md](NATIVE_REFRACTION_V2.md). 3,720 repeated
+owned cases isolate intermediate SDF cast order, fused envelope subtraction,
+Float32 UV transport, narrow/wide premultiplied mix, direct half division,
+and right-associated half blur distribution. All 1,679 original residuals
+eliminated on the declared corpus (36,864 exact output words); 228,864
+fully covered four-mip words exact, including 48 discriminating
+right-association controls. Rust, JS and physical Apple WGSL bound finite
+point consumers agree on 335,168 native output words; prior GPU residuals
+retained. Continuous geometry and default rendering unchanged. Explicit
+finite point and native-half source required; no automatic frame geometry
+or nonidentity appearance claim. No baseline/status change.

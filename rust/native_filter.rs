@@ -77,6 +77,13 @@ fn half(w: u16) -> f64 {
 }
 /// Decode exact native byte offsets, without inferring the SDF prefix or EDR.
 pub fn decode(bytes: &[u8], layout: Layout, edr: f64) -> Result<Binding> {
+    decode_impl(bytes, layout, edr, false)
+}
+/// Explicit finite refraction selector; does not enable unrelated workaround paths.
+pub fn decode_native_refraction(bytes: &[u8], layout: Layout, edr: f64) -> Result<Binding> {
+    decode_impl(bytes, layout, edr, true)
+}
+fn decode_impl(bytes: &[u8], layout: Layout, edr: f64, native: bool) -> Result<Binding> {
     if bytes.len() != layout.size() || !edr.is_finite() || edr < 0. {
         return Err(Error("invalid explicit LPH layout"));
     }
@@ -98,7 +105,7 @@ pub fn decode(bytes: &[u8], layout: Layout, edr: f64) -> Result<Binding> {
         1. => Ok(true),
         _ => Err(Error("invalid native Boolean")),
     };
-    if h(206) != 0. {
+    if h(206) != 0. && !(native && h(206) == 1.) {
         return Err(Error("unsupported native workaround"));
     }
     let opacity = h(180);
@@ -558,6 +565,37 @@ pub struct CapturedSdfMapping {
     pub fwidth: f64,
 }
 
+impl Binding {
+    /// Evaluate exact bound refraction operands using explicitly supplied finite geometry.
+    pub fn evaluate_native_refraction(
+        &self,
+        point: Point,
+        source: &crate::air_optics::MipSource,
+    ) -> Result<crate::air_optics::Evaluation> {
+        let layout = match self.bytes.len() {
+            224 => Layout::Base224,
+            264 => Layout::Sdf264,
+            272 => Layout::Sdf272,
+            _ => return Err(Error("invalid native binding")),
+        };
+        let b = &self.bytes[layout.offset()..];
+        let f = |i| f64::from(f32::from_le_bytes(b[i..i + 4].try_into().unwrap()));
+        let wide = match u16::from_le_bytes(b[206..208].try_into().unwrap()) {
+            0 => false,
+            0x3c00 => true,
+            _ => return Err(Error("invalid refraction selector")),
+        };
+        let decoded = decode_native_refraction(&self.bytes, layout, self.uniforms.composite.edr)?;
+        crate::air_optics::finite_refraction(
+            point,
+            &decoded.uniforms,
+            source,
+            &decoded.bleed,
+            [f(20), f(28)],
+            wide,
+        )
+    }
+}
 impl Binding {
     /// Render the captured analytic geometry rather than reconstruct a public shape.
     pub fn render_captured_sdf(

@@ -1,7 +1,7 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
-import {validateAirUniforms,validateAirBleed,windowBlurStep} from "./air-optics.mjs";
+import {validateAirUniforms,validateAirBleed,windowBlurStep,validateFiniteRefraction} from "./air-optics.mjs";
 import {decodeNativeBindingV1,unpackNativeBindingV1} from "./native-filter.mjs";
 import {foregroundQueryLanes} from "./air-foreground.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
@@ -76,9 +76,11 @@ export async function createAirOpticsEvaluator(source){
     const count=points.length;
     if(count*92*4>limit)throw RangeError("AIR GPU buffer budget");
     const packed=new Uint32Array(count*92),floats=new Float32Array(packed.buffer),meta=[base,p.programId,p.edrWord,kind];
+    if(a.finiteRefraction&&kind!==1)throw RangeError("Finite refraction requires native-half source");
     points.forEach((pt,i)=>{
+     if(a.finiteRefraction)validateFiniteRefraction(pt,a.uniforms,a.bleed,a.finiteRefraction);
      const normal=fg?foregroundQueryLanes(pt,a.foreground):packAirQuery(pt,a.uniforms),off=i*92;
-     floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);
+     floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);packed[off+80]=Number(!!a.finiteRefraction);
     });
     boundPipeline??=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"bindingMain"}});
     const pipeline=await boundPipeline;check();

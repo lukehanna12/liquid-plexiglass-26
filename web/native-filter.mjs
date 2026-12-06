@@ -131,10 +131,12 @@ export function nativeBindingProgramV1({layout,bleedPositive,edrWord}={}){
 export function decodeNativeBindingV1(binding,route){
  const bytes=packNativeBindingV1(binding),program=nativeBindingProgramV1({...route,layout:binding.layout}),edr=decodeBinary16(program.edrWord);
  if(binding.layout==="base80"||binding.layout==="sdf128"){
+  if(route.nativeFiniteRefraction)throw RangeError("Finite refraction is background only");
   // Retain the ordinary explicit foreground decoder as the semantic consumer.
   return Object.freeze({bytes,program,foreground:decodeAirForegroundUniforms(bytes,{layout:binding.layout,edr})});
  }
- const resolved=decodeAirBackgroundUniforms(bytes,{layout:binding.layout,edr});
+ if(route.nativeFiniteRefraction&&route.bleedPositive)throw RangeError("Finite refraction is no-bleed only");
+ const resolved=decodeAirBackgroundUniforms(bytes,{layout:binding.layout,edr,nativeFiniteRefraction:route.nativeFiniteRefraction===true});
  if(!route.bleedPositive&&resolved.bleed.opacity!==0)throw RangeError("Producer branch contradicts bound bleed opacity");
  return Object.freeze({bytes,program,...resolved});
 }

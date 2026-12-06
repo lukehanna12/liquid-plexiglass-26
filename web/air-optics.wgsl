@@ -253,7 +253,7 @@ fn foreground(q:Query)->Result{
  return Result(vec4<f32>(acc.rgb*vec3<f32>(.5,.333251953125,.5)*q.shadow1.x*a,a)*attenuation,diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }
 @compute @workgroup_size(64)
-fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==1.0){results[gid.x]=foreground(q);}else{results[gid.x]=evaluate(q);}}}
+fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}}}
 
 // Replays retained native sampler controls through the same optical kernel.
 @compute @workgroup_size(64)
@@ -293,6 +293,125 @@ fn boundHeight(amount:f32,inv:f32)->f32{
  if(amount==0.0 && (!(inv>0.0) || bitcast<u32>(inv)==0x7f800000u)){return 1.0;}
  return 1.0/inv;
 }
+// Explicit Pass 18 finite identity-face, no-bleed route; raw inverse heights.
+fn nrBits(x:f32)->u32{
+ let raw=bitcast<u32>(x);let sign=(raw>>16u)&0x8000u;
+ let ex=(raw>>23u)&255u;let e=i32(ex)-127;
+ if(ex==255u){return sign|select(0x7c00u,0x7e00u,(raw&0x7fffffu)!=0u);}
+ if(e>15){return sign|0x7c00u;}
+ if(e< -25){return sign;}
+ let subnormal=e< -14;let shift=select(13u,u32(-e-1),subnormal);
+ let n=select(raw&0x7fffffu,(raw&0x7fffffu)|0x800000u,subnormal);
+ let q=n>>shift;let rem=n&((1u<<shift)-1u);let halfway=1u<<(shift-1u);
+ let rounded=q+select(0u,1u,rem>halfway||(rem==halfway&&(q&1u)==1u));
+ return sign|(select(u32(e+15)<<10u,0u,subnormal)+rounded);
+}
+fn nrSig(w:u32)->u32{return (w&1023u)+select(0u,1024u,((w>>10u)&31u)!=0u);}
+fn nrExpShift(w:u32)->u32{return max(1u,(w>>10u)&31u)-1u;}
+fn nrShifted(m:u32,s:u32)->vec3<u32>{
+ var r=vec3<u32>(0u);let k=s/32u;let b=s%32u;
+ r[k]=m<<b;
+ if(b>0u&&k<2u){r[k+1u]=m>>(32u-b);}
+ return r;
+}
+fn nrAdd(a:vec3<u32>,b:vec3<u32>)->vec3<u32>{
+ let lo=a.x+b.x;let carry=select(0u,1u,lo<a.x);
+ let mid0=a.y+b.y;let mid=mid0+carry;
+ let c=select(0u,1u,mid0<a.y||mid<mid0);
+ return vec3<u32>(lo,mid,a.z+b.z+c);
+}
+fn nrLess(a:vec3<u32>,b:vec3<u32>)->bool{
+ return a.z<b.z||(a.z==b.z&&(a.y<b.y||(a.y==b.y&&a.x<b.x)));
+}
+fn nrSub(a:vec3<u32>,b:vec3<u32>)->vec3<u32>{
+ let lo=a.x-b.x;let carry=select(0u,1u,a.x<b.x);
+ let mid=a.y-b.y-carry;let c=select(0u,1u,a.y<b.y||(a.y==b.y&&carry==1u));
+ return vec3<u32>(lo,mid,a.z-b.z-c);
+}
+fn nrRight(a:vec3<u32>,s:u32)->u32{
+ let k=s/32u;let b=s%32u;var r=a[k]>>b;
+ if(b>0u&&k<2u){r|=a[k+1u]<<(32u-b);}
+ return r;
+}
+fn nrSticky(a:vec3<u32>,s:u32)->bool{
+ let k=s/32u;let b=s%32u;
+ for(var i=0u;i<k;i++){if(a[i]!=0u){return true;}}
+ return b>0u&&(a[k]&((1u<<b)-1u))!=0u;
+}
+fn nrNearest(a:vec3<u32>,s:u32)->u32{
+ let q=nrRight(a,s);let guard=(nrRight(a,s-1u)&1u)!=0u;
+ return q+select(0u,1u,guard&&(nrSticky(a,s-1u)||(q&1u)!=0u));
+}
+fn nrPack48(a:vec3<u32>,sign:u32)->u32{
+ if(all(a==vec3<u32>(0u))){return 0u;}
+ var leading=firstLeadingBit(a.x);
+ if(a.z!=0u){leading=64u+firstLeadingBit(a.z);}
+ else if(a.y!=0u){leading=32u+firstLeadingBit(a.y);}
+ var e=i32(leading)-48;
+ if(e< -14){return sign|nrNearest(a,24u);}
+ if(e>15){return sign|0x7c00u;}
+ var m=nrNearest(a,u32(e+38));
+ if(m==2048u){e+=1;m=1024u;}
+ if(e>15){return sign|0x7c00u;}
+ return sign|(u32(e+15)<<10u)|(m-1024u);
+}
+fn nrFused(inv:u32,d:u32,s:u32)->u32{
+ let a=nrShifted(nrSig(inv)*nrSig(d),nrExpShift(inv)+nrExpShift(d));
+ let b=nrShifted(nrSig(s),nrExpShift(s)+24u);
+ let sa=(inv^d)&0x8000u;let sb=s&0x8000u;
+ if(sa==sb){return nrPack48(nrAdd(a,b),sa);}
+ if(nrLess(a,b)){return nrPack48(nrSub(b,a),sb);}
+ return nrPack48(nrSub(a,b),sa);
+}
+fn nrh(x:f32)->f32{return unpack2x16float(nrBits(x)).x;}
+fn nrValue(w:u32)->f32{return unpack2x16float(w).x;}
+fn nrHalfFma(a:f32,b:f32,c:f32)->f32{return nrValue(nrFused(nrBits(a),nrBits(b),nrBits(c)));}
+fn nrMix(a:f32,b:f32,w:f32,wide:bool)->f32{
+ let aw=nrBits(a);let bw=nrBits(b);let ww=nrBits(w);
+ let x=nrShifted(nrSig(aw),nrExpShift(aw)+24u);
+ let y=nrShifted(nrSig(aw)*nrSig(ww),nrExpShift(aw)+nrExpShift(ww));
+ // a*(1-w) is exact on the half product grid, even when 1-w is not half.
+ let left=nrSub(x,y);let sa=aw&0x8000u;let sb=bw&0x8000u;
+ if(!wide){return nrHalfFma(b,w,nrValue(nrPack48(left,sa)));}
+ let right=nrShifted(nrSig(bw)*nrSig(ww),nrExpShift(bw)+nrExpShift(ww));
+ if(sa==sb){return nrValue(nrPack48(nrAdd(left,right),sa));}
+ if(nrLess(left,right)){return nrValue(nrPack48(nrSub(right,left),sb));}
+ return nrValue(nrPack48(nrSub(left,right),sa));
+}
+fn nrRamp(d:f32,a:f32,b:f32)->f32{return nrh(sat(fma(d,1.0/(b-a),-a/(b-a))));}
+fn nrShift(d:f32,a:f32,inv:f32)->f32{
+ if(a==0.0){return 0.0;}
+ let t=sat(nrh(-d*nrh(inv)));let r=nrh(sqrt(nrh(nrh(2.0-t)*t)));
+ return nrHalfFma(-nrh(a),r,nrh(a));
+}
+fn nrLod(x:f32)->f32{let v=nrh(x);let a=select(v,nrh(.5*v+1.0),v<2.0);if(a<=0.0){return -2.0;}return max(0.0,nrh(log2(a)));}
+fn nrDistribution(d:f32,q:Query)->f32{
+ var r=vec3<f32>(0.0);
+ for(var i=0u;i<3u;i++){if(q.weights[i+1u]!=0.0){r[i]=nrh(q.weights[i+1u]*nrRamp(d,q.distances[i],q.distances[i+1u]));}}
+ return nrh(q.weights.x-nrh(r.x+nrh(r.y+r.z)));
+}
+fn nrRead(uv:vec2<f32>,z:f32)->vec4<f32>{let v=nativeHalfMip(uv,z);return vec4<f32>(snap(v.rgb),v.a);}
+fn evaluateFiniteRefraction(q:Query)->Result{
+ let d=q.shape.x;let c=q.shape.z;var diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);
+ if(c==0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(1.0,1.0,0.0,0.0));}
+ let n=vec2<f32>(nrh(q.normalMatrix.x*q.point.z+q.normalMatrix.y*q.point.w),nrh(q.normalMatrix.z*q.point.z+q.normalMatrix.w*q.point.w));
+ var a=vec4<f32>(0.0);
+ if(q.holding.y==1.0){
+  let s=nrShift(d,q.lens.x,q.lens.y);diag.x=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s),q));
+  if(diag.x<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+  a=nrRead(q.point.xy+n*s,diag.x);
+  if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+  if(q.outer.z>0.0){
+   let t=nrShift(d,q.lens.z,q.lens.w);diag.y=nrLod(q.blurShadow.x*nrDistribution(nrh(d+t),q));
+   if(diag.y<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+   let b=nrRead(q.point.xy+n*t,diag.y);if(b.a<0.0||b.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}let w=nrh(q.outer.z*nrRamp(d,q.outer.w,q.holding.x));
+   for(var i=0u;i<4u;i++){a[i]=nrMix(a[i],b[i],w,q.flags.w==3.0);}
+  }
+ }else{diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}a=nrRead(q.point.xy,diag.x);if(a.a<0.0||a.a>1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}}
+ var rgb=vec3<f32>(0.0);
+ for(var i=0u;i<3u;i++){let v=nrh(a[i]/max(a.a,EPS));let p=nrh(v*c);rgb[i]=nrh(clamp(nrh(p/max(c,EPS)),-.75,1.0)*c);}
+ return Result(vec4<f32>(rgb,c),diag,vec4<f32>(0.0,1.0,0.0,0.0));
+}
 fn decodeBound(q0:Query)->Query{
  let raw=array<vec4<u32>,17>(
  bitcast<vec4<u32>>(q0.normalMatrix),bitcast<vec4<u32>>(q0.face0),bitcast<vec4<u32>>(q0.face1),bitcast<vec4<u32>>(q0.face2),
@@ -331,12 +450,13 @@ fn decodeBound(q0:Query)->Query{
  if(opacity==0.0&&(!(binv>0.0)||(amount==0.0&&bitcast<u32>(binv)==0x7f800000u))){height=1.0;}
  q.bleedParameters=vec4<f32>(amount,height,bf(raw,base,44u),opacity);
  q.bleedEdge=vec4<f32>(bh(raw,base,176u),bh(raw,base,178u),bh(raw,base,184u),bh(raw,base,186u));
+ if(bitcast<u32>(q0.bleed2.x)==1u){q.lens.y=bf(raw,base,20u);q.lens.w=bf(raw,base,28u);q.flags.w=2.0+bh(raw,base,206u);}
  return q;
 }
 @compute @workgroup_size(64)
 fn bindingMain(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&queries)){
   let q=decodeBound(queries[gid.x]);
-  if(q.flags.w==1.0){results[gid.x]=foreground(q);}else{results[gid.x]=evaluate(q);}
+  if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}
  }
 }

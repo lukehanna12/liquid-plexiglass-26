@@ -1,5 +1,6 @@
 // Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.
 // Private operands are supplied. Native half/fast-math execution is separate.
+import {half,nativeFma32} from "./native-field.mjs";
 import {decodeBinary16} from "./binary16.mjs";
 import {refractionEnvelope} from "./reference.mjs";
 import {airLPHComposite,AIR_LPH_EPSILON} from "./air-material.mjs";
@@ -44,7 +45,8 @@ export function validateAirBleed(b){
 }
 const BLEED_LUMA=[0x32cd,0x39b9,0x2c9d].map(decodeBinary16);
 export function evaluateAirNoBleed(p,u,sample){return evaluateAirBackground(p,u,sample,null);}
-export function evaluateAirBackground(p,u,sample,bleed=null){
+export function evaluateAirBackground(p,u,sample,bleed=null,finiteRefraction=null){
+ if(finiteRefraction!==null)return evaluateFiniteRefraction(p,u,sample,bleed,finiteRefraction);
  if(bleed!==null)validateAirBleed(bleed);
  validateAirUniforms(u);
  if(!p||!valid(p.uv,2)||!valid(p.normal,2)||!Number.isFinite(p.distance)||!Number.isFinite(p.shadowDistance)||!unit(p.coverage)||!unit(p.shadowShapeOpacity)||typeof sample!=="function")throw RangeError("Invalid explicit AIR point");
@@ -102,4 +104,43 @@ export function evaluateAirBackground(p,u,sample,bleed=null){
  }
  const rgba=airLPHComposite(shadow,face,p.coverage,{distance:p.distance,holdingOpacity:u.holdingOpacity,holdingStart:u.holdingStart,holdingEnd:u.holdingEnd,holdingWhite:u.holdingWhite,clampLimit:u.clampLimit,preserveHue:u.preserveHue,edr:u.edr});
  return {rgba,discarded:false,innerLOD,outerLOD,shadowLOD,shadowWeight};
+}
+
+// Pass 18: explicit finite no-bleed identity-face execution. This does not
+// change continuous geometry, infer a capture, or qualify other face stages.
+export function validateFiniteRefraction(p,u,bleed,state){
+ validateAirUniforms(u);
+ const f=Math.fround,h=half;
+ if(!state||typeof state.wide!=="boolean"||!valid(state.inverse,2)||state.inverse.some((v,i)=>[u.innerAmount,u.outerAmount][i]!==0&&(!(h(v)>0)||!Number.isFinite(h(v))))||
+ u.faceOpacity!==0||u.shadowOpacity!==0||u.holdingOpacity!==0||u.preserveHue||u.clampLimit!==1||u.edr!==1||bleed?.opacity>0||
+ !p||!valid(p.uv,2)||!p.uv.every(v=>Number.isFinite(f(v)))||!valid(p.normal,2)||![...p.normal,p.distance,p.coverage].every(v=>Number.isFinite(v)&&h(v)===v)||!unit(p.coverage)||
+ u.blurDistances.some((v,i)=>i>0&&v===u.blurDistances[i-1]&&u.blurWeights[i]!==0)||
+ ![u.innerAmount,u.outerAmount,u.blurWord,...u.displacementMatrix].every(v=>Number.isFinite(h(v))))throw RangeError("Outside qualified finite refraction state");
+}
+function evaluateFiniteRefraction(p,u,sample,bleed,state){
+ validateFiniteRefraction(p,u,bleed,state);
+ const f=Math.fround,h=half,eps=AIR_LPH_EPSILON;
+ let innerLOD=null,outerLOD=null;const cov=p.coverage,d=p.distance;
+ if(!cov)return {rgba:zero(),discarded:true,innerLOD,outerLOD,shadowLOD:null,shadowWeight:0};
+ const n=[0,2].map(i=>h(f(f(u.displacementMatrix[i]*p.normal[0])+f(u.displacementMatrix[i+1]*p.normal[1]))));
+ const ramp=(d,a,b)=>h(sat(nativeFma32(d,f(1/f(b-a)),f(-a/f(b-a)))));
+ const lod=v=>{v=h(v);const a=v<2?h(.5*v+1):v;if(!(a>0)||!Number.isFinite(a))throw RangeError("Finite refraction LOD domain");return Math.max(0,h(Math.log2(a)));};
+ const read=(uv,z)=>{const a=sample(uv,z);if(!valid(a,4)||!unit(a[3])||!a.every(v=>h(v)===v))throw RangeError("Finite half source required");return [...a.slice(0,3).map(snap),a[3]];};
+ const lens=(amount,inv)=>{
+  const t=amount===0?0:sat(h(-d*h(inv))),root=h(Math.sqrt(h(h(2-t)*t))),s=h(h(amount)-h(amount)*root),q=h(d+s);
+  const w=u.blurWeights,ds=u.blurDistances,r=[0,1,2].map(i=>w[i+1]===0?0:h(w[i+1]*ramp(q,ds[i],ds[i+1])));
+  const z=lod(f(u.blurWord*h(w[0]-h(r[0]+h(r[1]+r[2])))));
+  return [read(p.uv.map((v,i)=>f(f(v)+n[i]*s)),z)];
+ };
+ let a;
+ if(u.complex){
+  [a,innerLOD]=lens(u.innerAmount,state.inverse[0]);
+  if(u.outerOpacity>0){
+   let b;[b,outerLOD]=lens(u.outerAmount,state.inverse[1]);const w=h(u.outerOpacity*ramp(d,u.outerStart,u.outerEnd));
+   a=a.map((v,i)=>state.wide?h(v+(b[i]-v)*w):h(h(v*(1-w))+b[i]*w));
+  }
+ }else{innerLOD=lod(u.blurWord);a=read(p.uv.map(f),innerLOD);}
+ const rgba=[...a.slice(0,3).map(v=>{const straight=h(v/Math.max(a[3],eps)),premul=h(straight*cov);return h(Math.min(1,Math.max(-.75,h(premul/Math.max(cov,eps))))*cov);}),cov];
+ if(!rgba.every(Number.isFinite))throw RangeError("Nonfinite refraction result");
+ return {rgba,discarded:false,innerLOD,outerLOD,shadowLOD:null,shadowWeight:0};
 }

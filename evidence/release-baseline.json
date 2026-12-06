@@ -786,7 +786,7 @@
       "line": 24,
       "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -890,7 +890,7 @@
       "line": 162,
       "anchor": "fn evaluate(q:Query)",
       "scope": "Continuous f32 independent optical arithmetic with explicit uniforms and caller-provided mip texels, not recovered native ISA, implicit derivatives or private operand selection.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -922,7 +922,7 @@
       "line": 15,
       "anchor": "export function decodeAirNoBleedUniforms",
       "scope": "Explicit finite little-endian ABI decode; caller selects layout, EDR and no-bleed route, not an automatic native producer.",
-      "gitBlob": "0f094307175d7817b0858e0757117c0026dc1c42",
+      "gitBlob": "86413aa887bff0c75a7bca1d720a78c1db564061",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1138,7 +1138,7 @@
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "scope": "Retained LPH background bleed algebra with supplied operands; continuous real arithmetic, not exact half dot or native fast math. Inactive bleed bypass is a continuous-model dead operation.",
-      "gitBlob": "c2888271628bc2909c4d2cfffced7911d30251cd",
+      "gitBlob": "ceec98ab1ae8889dbbc0e01cf10ad93870db88f9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1146,7 +1146,7 @@
       "line": 1,
       "anchor": "// Independent continuous LPH background, edge bleed and foreground base stages.",
       "scope": "Retained half sampler integer transport and continuous foreground/background operators; f32 shader arithmetic and explicit input coordinates are portable extensions, not native ISA proof.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1154,7 +1154,7 @@
       "line": 1,
       "anchor": "// Explicit little-endian LPH ABI decode from pinned uniform_field_layouts.jsonl.",
       "scope": "Exact retained little-endian LPH uniform field offsets. Caller chooses explicit layout and EDR; inverse-height conversion and inactive branch normalization are continuous model policies.",
-      "gitBlob": "0f094307175d7817b0858e0757117c0026dc1c42",
+      "gitBlob": "86413aa887bff0c75a7bca1d720a78c1db564061",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1210,7 +1210,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Typed explicit source and shader operands, not native UI or private parameter producer.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1234,7 +1234,7 @@
       "line": 1,
       "anchor": "// Resolved CAFilter -> LPH ABI handoff. Source texture and Context operands",
       "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1242,7 +1242,7 @@
       "line": 20,
       "anchor": "export function resolveNativeFilter",
       "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1250,7 +1250,7 @@
       "line": 29,
       "anchor": "if(transformScale!==1)",
       "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1258,7 +1258,7 @@
       "line": 41,
       "anchor": "const aux=",
       "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1266,7 +1266,7 @@
       "line": 50,
       "anchor": "half(200,",
       "scope": "Selected-input CPU scalar packing from Oracle v5 finite relations. Explicit native source dimensions, diagonal transform, selected scale, gamma, auxiliary blur and resolved matrix inputs; powf candidate verified on held-out words, not universal native math. Other lanes remain captured template.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1274,7 +1274,7 @@
       "line": 1,
       "anchor": "//! Resolved CAFilter to LPH ABI handoff. Explicit Context and source operands.",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1282,23 +1282,23 @@
       "line": 79,
       "anchor": "pub fn decode(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 215,
+      "line": 222,
       "anchor": "pub fn resolve(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 529,
+      "line": 536,
       "anchor": "pub fn render(",
       "scope": "Independent selected-input CPU packing and LPH ABI decoder. Explicit template and source/Context operands. Exact held-out words and full binding parity; powf, uniform selection and input producer not claimed universally. Host supplies current per-frame state.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1354,7 +1354,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Types resolved-filter input and explicit source dimension contract; no native UI or parameter inference.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1458,7 +1458,7 @@
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "scope": "Public finite automatic scene-material resolver and immutable uniform source property, not native producer.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1474,7 +1474,7 @@
       "line": 57,
       "anchor": "q[69]=source.sampling",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1482,15 +1482,15 @@
       "line": 144,
       "anchor": "fn nativeBGRA8Mip",
       "scope": "Independent integer transcription of retained finite BGRA8Unorm Q8/Q6/Q16/Q4 arithmetic; f32 coordinate transport and explicit test dispatch, not native ISA or private format selection.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/air_optics.rs",
-      "line": 465,
+      "line": 604,
       "anchor": "pub fn from_bgra8_bytes",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1506,7 +1506,7 @@
       "line": 196,
       "anchor": "static fromBGRA8Bytes",
       "scope": "Typed explicit encoded BGRA8 source mode; not a native SDK ABI or inferred format selection.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1530,7 +1530,7 @@
       "line": 88,
       "anchor": "fn halfAxis(",
       "scope": "Native Q8 axis coordinate extraction explicitly preserves the rounded Float32 product before the half-texel shift. Integer extraction avoids backend FMA contraction. This is a bounded portable transport implementation of retained sampler rounding, not a recovered native ISA or a display-density approximation.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1551,10 +1551,10 @@
     },
     {
       "path": "types/index.d.mts",
-      "line": 398,
+      "line": 399,
       "anchor": "export * from \"./shell.mjs\"",
       "scope": "Portable typed shell and host-font contracts; no native SDK ABI assertion.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2255,11 +2255,11 @@
     },
     {
       "path": "web/air-optics.mjs",
-      "line": 23,
+      "line": 24,
       "anchor": "// Two observed 25F80 terminal zero-width ramps: active window and clock text.",
       "scope": "Bounded terminal active-window blur ramp, observed equal-distance final interval; analytic limiting step with left-side equality convention. Other degenerate patterns remain rejected. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "c2888271628bc2909c4d2cfffced7911d30251cd"
+      "gitBlob": "ceec98ab1ae8889dbbc0e01cf10ad93870db88f9"
     },
     {
       "path": "rust/air_optics.rs",
@@ -2267,7 +2267,7 @@
       "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
       "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391"
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238"
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -2275,7 +2275,7 @@
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "scope": "Strict f32 transport collapse check except exact observed native active-window terminal step.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750"
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d"
     },
     {
       "path": "web/air-optics.wgsl",
@@ -2283,7 +2283,7 @@
       "anchor": "if(hi==lo){w-=a*select(0.0,1.0,d>lo);}",
       "scope": "Analytic limiting step at observed terminal ramp, left-side equality convention is assumed.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de"
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384"
     },
     {
       "path": "web/native-controls.mjs",
@@ -2527,10 +2527,10 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "line": 363,
+      "line": 502,
       "anchor": "Native Float32 shader transport precedes half LOD conversion.",
       "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2743,10 +2743,10 @@
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 317,
+      "line": 324,
       "anchor": "pub fn resolve_container_batch",
       "scope": "Mounted native shared backdrop topology across mixed tint/interaction, first-member explicit union appearance, and host-resolved AIR union geometry/filter projection. Continuous merger, adaptive capture state and tint/interaction compositor remain unqualified.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2799,10 +2799,10 @@
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 478,
+      "line": 485,
       "anchor": "pub fn render_container_batch_with_tint",
       "scope": "Mounted native container tint mask membership, ten-point gradient and cubic timing, explicit red/blue matrix words and static highlight operands; optional continuous projected tint composition, not native color compositor or exact SDF merger.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2831,10 +2831,10 @@
     },
     {
       "path": "web/air-optics.mjs",
-      "line": 25,
+      "line": 26,
       "anchor": "const materializationBlurStep",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
-      "gitBlob": "c2888271628bc2909c4d2cfffced7911d30251cd",
+      "gitBlob": "ceec98ab1ae8889dbbc0e01cf10ad93870db88f9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2847,10 +2847,10 @@
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 401,
+      "line": 408,
       "anchor": "pub fn resolve_materialization_phases",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2866,7 +2866,7 @@
       "line": 77,
       "anchor": "fn window_blur_step",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2914,7 +2914,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle.",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2930,7 +2930,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle.",
-      "gitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3589,10 +3589,10 @@
     },
     {
       "path": "types/index.d.mts",
-      "line": 538,
+      "line": 539,
       "anchor": "export function nativeCaptureDescriptor",
       "scope": "Pass 11 explicit resolved capture scale clamp and instruction-derived reciprocal override, composed existing CPU helper padding and actual Surface flag validation; no native resource allocation, crop producer, source density, timing or identity inference. Default renderer and authored extensions unchanged.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3645,18 +3645,18 @@
     },
     {
       "path": "types/index.d.mts",
-      "line": 541,
+      "line": 542,
       "anchor": "export function nativeCaptureGridRect",
       "scope": "Pass 11 continuation: retained local binary64 capture rectangle snapping and explicit Surface caller ABI, including independent raw capture and pre-mip cache scale, separately loaded height, and resolved bypass gates. No native source allocation, identity, crop producer, format, timing, or density inference; default renderer unchanged.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "types/index.d.mts",
-      "line": 546,
+      "line": 547,
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "scope": "Pass 11 continuation: retained local binary64 capture rectangle snapping and explicit Surface caller ABI, including independent raw capture and pre-mip cache scale, separately loaded height, and resolved bypass gates. No native source allocation, identity, crop producer, format, timing, or density inference; default renderer unchanged.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3669,10 +3669,10 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "line": 656,
+      "line": 795,
       "anchor": "pub struct EncodedMipTexture",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3685,10 +3685,10 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "line": 834,
+      "line": 973,
       "anchor": "pub fn public_blit_xr_downsample",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3712,15 +3712,15 @@
       "line": 268,
       "anchor": "fn halfSourceWitness",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "types/index.d.mts",
-      "line": 550,
+      "line": 551,
       "anchor": "export class NativeEncodedMipTexture",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3773,10 +3773,10 @@
     },
     {
       "path": "types/index.d.mts",
-      "line": 558,
+      "line": 559,
       "anchor": "export type ResolvedBackdropReduction",
       "scope": "Pass 13: retained finite signed aggregate and explicit count tile reduction, separate observer lattice, host-supplied delivery admission; no actual native resource/footprint/async producer or arbitrary retarget inference. Settled branches and resolved optical consumers only; authored extensions and logical geometry unchanged.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3896,15 +3896,15 @@
       "line": 10,
       "anchor": "height:opacity===0&&",
       "scope": "Pass 15: explicit bounded resolved material extrema, exact finite scalar precision, fresh inactive AppKit geometry, ordinary blur cache/helper/Surface chain and separate supplied alternate operands; raw blur-word transport, disabled zero-amount/opacity Clear inverse bleed +Inf consumer. No unrestricted activation, interaction, historical size, adaptive material, alternate writer or actual source-resource/capture-time inference. Default rendering and authored extensions unchanged.",
-      "gitBlob": "0f094307175d7817b0858e0757117c0026dc1c42",
+      "gitBlob": "86413aa887bff0c75a7bca1d720a78c1db564061",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 109,
+      "line": 116,
       "anchor": "height: if opacity == 0.",
       "scope": "Pass 15: explicit bounded resolved material extrema, exact finite scalar precision, fresh inactive AppKit geometry, ordinary blur cache/helper/Surface chain and separate supplied alternate operands; raw blur-word transport, disabled zero-amount/opacity Clear inverse bleed +Inf consumer. No unrestricted activation, interaction, historical size, adaptive material, alternate writer or actual source-resource/capture-time inference. Default rendering and authored extensions unchanged.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3941,10 +3941,10 @@
     },
     {
       "path": "types/index.d.mts",
-      "line": 410,
+      "line": 411,
       "anchor": "export function windowGlassForeground(",
       "scope": "Typed host-confirmed inactive public descriptor-to-matrix selection; caller establishes actual activation and supplies optical operands.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "host"
     },
     {
@@ -4029,26 +4029,26 @@
     },
     {
       "path": "web/native-filter.mjs",
-      "line": 213,
+      "line": 215,
       "anchor": "export function resolveNativeAppKitBindingV2",
       "scope": "Explicit observed static AppKit inactive profile, supplied BGRA8 capture dimensions, selected scale, readback affine and unit clamp/EDR; not general appearance, capture or shadow selection. Clear/light alpha remains explicit.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 1193,
+      "line": 1231,
       "anchor": "pub fn resolve_appkit_binding_v2",
       "scope": "Template-free finite AppKit analytic producer; explicit selected appearance and capture context; no independent source or Context selector inference.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/air-optics.wgsl",
-      "line": 296,
+      "line": 415,
       "anchor": "fn decodeBound(q0:Query)",
       "scope": "Original ABI words decode independently to continuous optical kernel; explicit point and source lattice, no G14G finite instruction or resource-lineage proof.",
-      "gitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4069,26 +4069,90 @@
     },
     {
       "path": "web/native-filter.mjs",
-      "line": 183,
+      "line": 185,
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "scope": "Pass 18: bounded resolved material extrema/profile-to-existing optical ABI handoff, exact observed refraction bytes and noncontracted coordinate diagnostic; no active selection, original source identity or native finite execution equivalence claim.",
-      "gitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/native_filter.rs",
-      "line": 1113,
+      "line": 1151,
       "anchor": "pub fn resolve_material_background_binding_v1(",
       "scope": "Pass 18: bounded resolved material extrema/profile-to-existing optical ABI handoff, exact observed refraction bytes and noncontracted coordinate diagnostic; no active selection, original source identity or native finite execution equivalence claim.",
-      "gitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "types/index.d.mts",
-      "line": 586,
+      "line": 587,
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "scope": "Pass 18: bounded resolved material extrema/profile-to-existing optical ABI handoff, exact observed refraction bytes and noncontracted coordinate diagnostic; no active selection, original source identity or native finite execution equivalence claim.",
-      "gitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/air_optics.rs",
+      "line": 348,
+      "anchor": "// Pass 18: explicitly bound half refraction",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "rust/native_filter.rs",
+      "line": 570,
+      "anchor": "pub fn evaluate_native_refraction",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "line": 109,
+      "anchor": "// Pass 18: explicit finite no-bleed identity-face execution",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "ceec98ab1ae8889dbbc0e01cf10ad93870db88f9",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "line": 296,
+      "anchor": "// Explicit Pass 18 finite identity-face, no-bleed route",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "line": 79,
+      "anchor": "if(a.finiteRefraction&&kind!==1)",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/air-uniforms.mjs",
+      "line": 5,
+      "anchor": "export function decodeAirBackgroundUniforms",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "86413aa887bff0c75a7bca1d720a78c1db564061",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "web/native-filter.mjs",
+      "line": 138,
+      "anchor": "if(route.nativeFiniteRefraction&&route.bleedPositive)",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
+      "classification": "non-native-or-bounded-native"
+    },
+    {
+      "path": "types/index.d.mts",
+      "line": 208,
+      "anchor": "export interface FiniteRefractionState",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
       "classification": "non-native-or-bounded-native"
     }
   ],
@@ -8211,6 +8275,72 @@
       "baselineSource": "benchmarks/baselines/native-refraction-v1/types-api-optics-bindings.d.mts.prior",
       "reviewedSource": "benchmarks/baselines/native-refraction-v1/types-api-optics-bindings.d.mts.reviewed",
       "scope": "Pass 18: bounded resolved material extrema/profile-to-existing optical ABI handoff, exact observed refraction bytes and noncontracted coordinate diagnostic; no active selection, original source identity or native finite execution equivalence claim."
+    }
+  ],
+  "nativeRefractionV2Changes": [
+    {
+      "path": "rust/air_optics.rs",
+      "priorGitBlob": "37a6edab4164baddfe26b6179808cdd80f2bb391",
+      "gitBlob": "1ac39f5a8f080dc28014a1546213228c59440238",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/rust-air_optics.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/rust-air_optics.rs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "rust/native_filter.rs",
+      "priorGitBlob": "6c013a84c45ad54d4911b072929c5ad97d76d0c4",
+      "gitBlob": "58010b5c8b2fdfab2e0e4764c48e83b08934fd78",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/rust-native_filter.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/rust-native_filter.rs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "types/index.d.mts",
+      "priorGitBlob": "3e7b281f49da4c75da63d4e0a52be4394c0e5ed1",
+      "gitBlob": "086425c0a8dd86e45c1f547e7f777abd36e7842a",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/types-index.d.mts.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/types-index.d.mts.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "4914812803b607fd5953bcd8c23fef212287c750",
+      "gitBlob": "8d13a5a434c648122701665ec32169f50f26419d",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/web-air-optics-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-air-optics-gpu.mjs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "priorGitBlob": "c2888271628bc2909c4d2cfffced7911d30251cd",
+      "gitBlob": "ceec98ab1ae8889dbbc0e01cf10ad93870db88f9",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/web-air-optics.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-air-optics.mjs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "web/air-optics.wgsl",
+      "priorGitBlob": "2ef7bba4d3ebf768886ad0e811d04c6e146488de",
+      "gitBlob": "1828d752dc8da2d8327339c5ec396691b16a8384",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/web-air-optics.wgsl.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-air-optics.wgsl.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "web/air-uniforms.mjs",
+      "priorGitBlob": "0f094307175d7817b0858e0757117c0026dc1c42",
+      "gitBlob": "86413aa887bff0c75a7bca1d720a78c1db564061",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/web-air-uniforms.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-air-uniforms.mjs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
+    },
+    {
+      "path": "web/native-filter.mjs",
+      "priorGitBlob": "35c3e4a026610d1059ffad9fd78e0790cbff06da",
+      "gitBlob": "5852ed00206c9e486b4ecfdf3a53b93002d689dd",
+      "baselineSource": "benchmarks/baselines/native-refraction-v2/web-native-filter.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-refraction-v2/web-native-filter.mjs.reviewed",
+      "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim."
     }
   ]
 }

@@ -71,6 +71,9 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/active_handoff.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/portable-check.py
       - run: node native/refraction-v1/continuous-replay.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/causal.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/lod_order.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/runtime.py
       - run: python3 native/feedback-v1/verify.py
       - run: python3 native/source-v1/verify.py
       - run: python3 native/source-v1/arithmetic.py
@@ -184,6 +187,7 @@ jobs:
       - run: node scripts/native-binding-v1-gpu-check.mjs
       - run: node scripts/native-binding-v2-gpu-check.mjs
       - run: node scripts/native-refraction-v1-gpu-check.mjs
+      - run: node scripts/native-refraction-v2-gpu-check.mjs
       - run: node scripts/lossless-dispatch-check.mjs
       - run: npm run check:extensions:gpu
       - uses: actions/upload-artifact@v4

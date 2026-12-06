@@ -345,6 +345,145 @@ pub fn evaluate_background(
     Ok(out)
 }
 
+// Pass 18: explicitly bound half refraction, distinct from continuous AIR.
+pub(crate) fn nrh(v: f64) -> f64 {
+    let w = crate::output_color::half_bits(v);
+    if w & 0x7c00 == 0x7c00 {
+        return v.signum() * f64::INFINITY;
+    }
+    decode_bgra_half(w & 0x7fff) * if w & 0x8000 != 0 { -1. } else { 1. }
+}
+pub(crate) fn finite_refraction(
+    p: Point,
+    u: &Uniforms,
+    source: &MipSource,
+    bleed: &Bleed,
+    inverse: Vec2,
+    wide: bool,
+) -> Result<Evaluation> {
+    let h = nrh;
+    let f = |x: f64| f64::from(x as f32);
+    if source.native_half.is_none()
+        || u.face_opacity != 0.
+        || u.shadow_opacity != 0.
+        || u.composite.holding_opacity != 0.
+        || u.composite.preserve_hue
+        || u.composite.clamp_limit != 1.
+        || u.composite.edr != 1.
+        || bleed.opacity != 0.
+        || !finite(&p.uv)
+        || !p.uv.iter().all(|v| f(*v).is_finite())
+        || !finite(&inverse)
+        || ![p.normal[0], p.normal[1], p.distance, p.coverage]
+            .iter()
+            .all(|v| v.is_finite() && h(*v) == *v)
+        || !unit(p.coverage)
+        || [u.inner_amount, u.outer_amount]
+            .iter()
+            .zip(inverse)
+            .any(|(a, i)| *a != 0. && (!h(i).is_finite() || h(i) <= 0.))
+        || ![u.inner_amount, u.outer_amount, u.blur_word]
+            .iter()
+            .chain(u.displacement_matrix.iter())
+            .all(|v| h(*v).is_finite())
+        || (0..3)
+            .any(|i| u.blur_weights[i + 1] != 0. && u.blur_distances[i] == u.blur_distances[i + 1])
+    {
+        return Err(Error("outside qualified finite refraction state"));
+    }
+    let mut out = Evaluation {
+        rgba: [0.; 4],
+        discarded: p.coverage == 0.,
+        inner_lod: None,
+        outer_lod: None,
+        shadow_lod: None,
+        shadow_weight: 0.,
+    };
+    if out.discarded {
+        return Ok(out);
+    }
+    let d = p.distance;
+    let n: Vec2 = std::array::from_fn(|i| {
+        h(f(f(u.displacement_matrix[2 * i] * p.normal[0])
+            + f(u.displacement_matrix[2 * i + 1] * p.normal[1])))
+    });
+    let ramp = |d: f64, a: f64, b: f64| {
+        let den = (b - a) as f32;
+        h(f64::from((d as f32).mul_add(1. / den, -(a as f32) / den)).clamp(0., 1.))
+    };
+    let lod = |v: f64| -> Result<f64> {
+        let v = h(v);
+        let a = if v < 2. { h(0.5 * v + 1.) } else { v };
+        if !a.is_finite() || a <= 0. {
+            return Err(Error("finite refraction LOD domain"));
+        }
+        Ok(h(a.log2()).max(0.))
+    };
+    let read = |uv: Vec2, z: f64| -> Result<Color> {
+        let mut c = source.sample(uv, z)?;
+        for v in &mut c[..3] {
+            *v = snap(*v);
+        }
+        Ok(c)
+    };
+    let lens = |a: f64, inv: f64| -> Result<(Color, f64)> {
+        let t = if a == 0. { 0. } else { sat(h(-d * h(inv))) };
+        let r = h(h(h(2. - t) * t).sqrt());
+        let s = h(h(a) - h(a) * r);
+        let q = h(d + s);
+        let w = u.blur_weights;
+        let ds = u.blur_distances;
+        let v: [f64; 3] = std::array::from_fn(|i| {
+            if w[i + 1] == 0. {
+                0.
+            } else {
+                h(w[i + 1] * ramp(q, ds[i], ds[i + 1]))
+            }
+        });
+        let z = lod(f(u.blur_word * h(w[0] - h(v[0] + h(v[1] + v[2])))))?;
+        Ok((
+            read(std::array::from_fn(|i| f(f(p.uv[i]) + n[i] * s)), z)?,
+            z,
+        ))
+    };
+    let mut a;
+    if u.complex {
+        let (v, z) = lens(u.inner_amount, inverse[0])?;
+        a = v;
+        out.inner_lod = Some(z);
+        if u.outer_opacity > 0. {
+            let (b, z) = lens(u.outer_amount, inverse[1])?;
+            out.outer_lod = Some(z);
+            let w = h(u.outer_opacity * ramp(d, u.outer_start, u.outer_end));
+            a = std::array::from_fn(|i| {
+                if wide {
+                    h(a[i] + (b[i] - a[i]) * w)
+                } else {
+                    h(h(a[i] * (1. - w)) + b[i] * w)
+                }
+            });
+        }
+    } else {
+        let z = lod(u.blur_word)?;
+        a = read(p.uv.map(f), z)?;
+        out.inner_lod = Some(z);
+    }
+    let c = p.coverage;
+    out.rgba = std::array::from_fn(|i| {
+        if i == 3 {
+            c
+        } else {
+            let straight = h(a[i] / a[3].max(EPSILON));
+            let v = h(straight * c);
+            h(h(v / c.max(EPSILON)).clamp(-0.75, 1.) * c)
+        }
+    });
+    if !finite(&out.rgba) {
+        return Err(Error("nonfinite refraction result"));
+    }
+    Ok(out)
+}
+
 // Decode the nonnegative finite half returned by encoded UNORM sampling.
 fn decode_bgra_half(word: u16) -> f64 {
     let e = (word >> 10) & 31;
