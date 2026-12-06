@@ -23,11 +23,11 @@ export async function createAirOpticsEvaluator(source){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError();
  const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false,batch=null,boundBatch=null,boundPipeline=null;
+ const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map();let batchEntry=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();boundBatch?.dispose();device.destroy();}};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();pipelines.clear();device.destroy();}};
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
@@ -37,11 +37,16 @@ export async function createAirOpticsEvaluator(source){
  try{
   const module=device.createShaderModule({code:await shaderSource()});
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
-  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
   const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
-  batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);
+  async function executor(entryPoint){
+    check();let pending=pipelines.get(entryPoint);
+    if(!pending){pending=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});pipelines.set(entryPoint,pending);}
+    const pipeline=await pending;check();
+    if(batchEntry!==entryPoint){batch?.dispose();batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);batchEntry=entryPoint;}
+    return batch;
+  }
   check();
-  const dispatchPacked=(packed,count,executor=batch)=>{
+  const dispatchPacked=(packed,count,executor)=>{
     check();
     if(packed.byteLength>limit)throw RangeError("AIR GPU buffer budget");
     return executor.run(packed,count*12*4,Math.ceil(count/64),mapped=>{
@@ -51,17 +56,17 @@ export async function createAirOpticsEvaluator(source){
      return Array.from({length:count},(_,i)=>{const a=data.subarray(i*12,i*12+12);if(a[9]!==1)throw RangeError("AIR GPU operand outside validated domain");return {rgba:Array.from(a.subarray(0,4)),innerLOD:nullable(a[4]),outerLOD:nullable(a[5]),shadowLOD:nullable(a[6]),shadowWeight:a[7],discarded:a[8]===1};});
     });
   };
-  const dispatch=async(points,makeQuery)=>{
+  const dispatch=async(points,makeQuery,entryPoint)=>{
     check();if(!Array.isArray(points)||!points.length||points.length>65536)throw RangeError("Invalid AIR batch");
     const packed=new Float32Array(points.length*92);
     points.forEach((p,i)=>{const q=makeQuery(p);q[69]=source.sampling==="native-bgra8"?2:Number(source.sampling==="native-half");packed.set(q,i*92);});
-    return dispatchPacked(packed,points.length);
+    return dispatchPacked(packed,points.length,await executor(entryPoint));
   };
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
     if(finiteBackground!==null&&source.sampling!=="native-half")throw RangeError("Finite background requires native-half source");
-    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;});
+    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;},finiteBackground!==null?"normalizedFiniteBackground":"normalizedBackground");
    },
    async evaluateBinding(points,bytes,route){
     check();
@@ -86,11 +91,9 @@ export async function createAirOpticsEvaluator(source){
      const normal=fg?foregroundQueryLanes(pt,a.foreground):packAirQuery(pt,a.uniforms),off=i*92;
      floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);packed[off+80]=a.foreground?.nativeFiniteForeground?2:a.finiteRefraction?.background?3:Number(!!a.finiteRefraction);
     });
-    boundPipeline??=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"bindingMain"}});
-    const pipeline=await boundPipeline;check();
-    boundBatch??=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);
-    return dispatchPacked(packed,count,boundBatch);
+    const entry=fg?(a.foreground?.nativeFiniteForeground?"boundFiniteForeground":"boundForeground"):(a.finiteRefraction?.background?"boundFiniteBackground":a.finiteRefraction?"boundFiniteRefraction":"boundBackground");
+    return dispatchPacked(packed,count,await executor(entry));
    },
-   async evaluateForeground(points,u){if(u.nativeFiniteForeground&&source.sampling!=="native-half")throw RangeError("Finite foreground requires native-half source");return (await dispatch(points,p=>foregroundQueryLanes(p,u))).map(r=>r.rgba);},dispose});
+   async evaluateForeground(points,u){if(u.nativeFiniteForeground&&source.sampling!=="native-half")throw RangeError("Finite foreground requires native-half source");return (await dispatch(points,p=>foregroundQueryLanes(p,u),u.nativeFiniteForeground?"normalizedFiniteForeground":"normalizedForeground")).map(r=>r.rgba);},dispose});
  }catch(e){dispose();throw e;}
 }

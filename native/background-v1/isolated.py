@@ -50,7 +50,7 @@ def analyze():
                 p=point(c,x,y);target=list(want[(64*y+x)*4:(64*y+x)*4+4])
                 got=list(map(word,evaluate(c,ls[c['seed']],p,'float','fused','fused','literal')))
                 k=c['name'].split('-',5)[-1];s=stats.setdefault(k,[0,0]);s[0]+=sum(a==b for a,b in zip(got,target));s[1]+=4
-                if got!=target:res.append([c['name'],x,y,p,got,target])
+                if got!=target:res.append([c['name'],x,y,list(p),got,target])
     return dict(cases=len(cs),wordsPerRun=len(cs)*1024,stats=stats,residuals=res,scope='Same-input shadow/face/bleed/holding/clamp interventions; retained residuals.')
 if __name__=='__main__':
     if '--build' in sys.argv:build()

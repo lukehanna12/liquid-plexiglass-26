@@ -17,7 +17,7 @@ def analyze():
                     got=list(map(word,evaluate(c,ls[c['seed']],p,'float','fused',shadow,holding)))
                     key='/'.join([c['name'].split('-')[1],'heldout' if c['heldout'] else 'discovery',shadow,holding])
                     s=stats.setdefault(key,[0,0]);s[0]+=sum(a==b for a,b in zip(got,target));s[1]+=4
-                    if (shadow,holding)==('fused','ratio') and got!=target:res.append([c['name'],x,y,p,got,target])
+                    if (shadow,holding)==('fused','ratio') and got!=target:res.append([c['name'],x,y,list(p),got,target])
     return dict(stats=stats,residuals=res,scope='Shadow scale/bias half contraction and holding association candidate comparison; no fitted coefficients.')
 if __name__=='__main__':
     r=analyze();p=D/'refinement.json'

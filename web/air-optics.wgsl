@@ -593,3 +593,25 @@ fn finiteBackground(q:Query)->Result{
  }
  return Result(vec4<f32>(nrh(m.r*q.output.w),nrh(m.g*q.output.w),nrh(m.b*q.output.w),m.a),diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }
+
+// Portable route-specialized entrypoints: no optical arithmetic change.
+@compute @workgroup_size(64)
+fn normalizedBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluate(queries[gid.x]);}}
+@compute @workgroup_size(64)
+fn boundBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluate(decodeBound(queries[gid.x]));}}
+@compute @workgroup_size(64)
+fn normalizedForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=foreground(queries[gid.x]);}}
+@compute @workgroup_size(64)
+fn boundForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=foreground(decodeBound(queries[gid.x]));}}
+@compute @workgroup_size(64)
+fn normalizedFiniteRefraction(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluateFiniteRefraction(queries[gid.x]);}}
+@compute @workgroup_size(64)
+fn boundFiniteRefraction(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=evaluateFiniteRefraction(decodeBound(queries[gid.x]));}}
+@compute @workgroup_size(64)
+fn normalizedFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(queries[gid.x]);}}
+@compute @workgroup_size(64)
+fn boundFiniteForeground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteForeground(decodeBound(queries[gid.x]));}}
+@compute @workgroup_size(64)
+fn normalizedFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(queries[gid.x]);}}
+@compute @workgroup_size(64)
+fn boundFiniteBackground(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){results[gid.x]=finiteBackground(decodeBound(queries[gid.x]));}}

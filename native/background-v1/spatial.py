@@ -185,7 +185,7 @@ def analyze():
                     got=list(map(word,evaluate(c,ls,p,aux,dot)))
                     key='/'.join([c['name'].split('-')[1],'heldout' if c['heldout'] else 'discovery',aux,dot])
                     s=stats.setdefault(key,[0,0]);s[0]+=sum(a==b for a,b in zip(got,target));s[1]+=4
-                    if (aux,dot)==('float','fused') and got!=target:res.append([c['name'],x,y,p,got,target])
+                    if (aux,dot)==('float','fused') and got!=target:res.append([c['name'],x,y,list(p),got,target])
     return dict(cases=len(cs),wordsPerRun=len(cs)*1024,stats=stats,residuals=res,scope='Owned straight-field four-mip half source; independent candidates; no automatic producer or original compositor lineage.')
 if __name__=='__main__':
     if '--build' in sys.argv:build()

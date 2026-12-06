@@ -27,6 +27,23 @@ Parent: 60108c8ee8551f5db7783aacb9ac6d02038212e6 (25F80 / Apple M2 / G14G).
   The old Pass 18 physical receipt is pinned to its actual historical
   shader, not relabeled as final-source evidence.
 
+## Portable pipeline qualification continuation
+
+The initial hosted run 47706083213 exposed combined-shader pipeline
+creation failure on SwiftShader, an unregenerated precision crosswalk,
+and tuple-versus-JSON-array residual receipt comparisons. The optical
+kernels are unchanged: host-selected, lazy per-route entrypoints compile
+only the requested operation, including independent raw binding decode.
+The original shader is retained as a reviewed source layer. A bounded
+single idle batch is reused without retaining in-flight buffers.
+All three corrected residual comparisons preserve every word and
+record and replay exactly. The precision contract crosswalk now includes
+the new explicitly resolved half-source/half-target boundaries.
+Both new physical Apple background receipts (320 constant and 886
+nonconstant cases) reproduce every 1,234,944 word on each route with
+the specialized shader. The earlier physical receipts remain bound to
+their actual shader source layers. No new native ISA claim.
+
 ## Explicit non-closure
 
 LG-SR-NATIVE stays OPEN, 0/11 full body relations. The new half-target

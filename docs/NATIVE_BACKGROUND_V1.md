@@ -67,3 +67,16 @@ resource identity or automatic geometry/normal/derivative selection.
 Other source formats, arbitrary curves and coverage, active/inactive
 runtime material selection, vibrancy/key fill target finite execution,
 native blending and authoritative executed G14G semantics remain open.
+
+
+### Portable pipeline specialization
+
+The initial combined optical pipeline exceeded the hosted software
+WebGPU pipeline-creation domain. Host dispatch now selects a dedicated
+entrypoint for each resolved route; optical arithmetic and raw ABI
+decoding are unchanged. Both physical Apple background qualification
+groups were repeated with the specialized source: 327,680 constant and
+907,264 nonconstant exact words on each raw and normalized path, zero
+residuals. The earlier receipts are preserved and bound to their actual
+reviewed shader layer. Three historical residual replays now construct
+JSON arrays directly rather than tuples; no retained receipt was edited.
