@@ -136,9 +136,13 @@ jobs:
           path: benchmark-output/
   webgpu:
     runs-on: ubuntu-24.04
-    # The full GPU matrix exceeds 20 minutes on hosted software adapters.
-    # Preserve every regression and release gate; only increase the execution budget.
+    # Independent test groups preserve successful shards on retry.
+    # Each group receives the full previous execution budget.
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [geometry, air-window, shell-controls, feedback-container, material-tint, binding-refraction]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -147,54 +151,99 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: node scripts/gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-capture-descriptor-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-capture-grid-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/presentation-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry'
       - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/interior-point-edge-check.mjs
+        if: matrix.group == 'geometry'
       - run: LP_FACE_BASELINE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry'
       - run: LP_PRODUCTION_BASELINE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-face-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-clear-half-face-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-clear-geometry-frontier-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-regular-geometry-frontier-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-clear-geometry-expansion-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/native-regular-geometry-expansion-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/vector-gpu-check.mjs
+        if: matrix.group == 'geometry'
       - run: node scripts/air-optics-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/window-activation-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/gpu-numeric-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/native-sdf-mesh-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/half-sampler-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/bgra8-native-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/native-source-v1-gpu-check.mjs
+        if: matrix.group == 'air-window'
       - run: node scripts/shell-gpu-check.mjs
+        if: matrix.group == 'shell-controls'
       - run: node scripts/native-appearance-gpu-check.mjs
+        if: matrix.group == 'shell-controls'
       - run: node scripts/adaptive-button-gpu-check.mjs
+        if: matrix.group == 'shell-controls'
       - run: node scripts/backdrop-feedback-gpu-check.mjs
+        if: matrix.group == 'shell-controls'
       - run: node scripts/native-feedback-v1-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/native-feedback-v1-optics-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/public-sdk-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/native-clock-scale-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/native-compositor-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/container-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/native-material-v1-gpu-check.mjs
+        if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v1-gpu-check.mjs
+        if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v2-gpu-check.mjs
+        if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v3-gpu-check.mjs
+        if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v4-gpu-check.mjs
+        if: matrix.group == 'material-tint'
       - run: node scripts/native-binding-v1-gpu-check.mjs
+        if: matrix.group == 'binding-refraction'
       - run: node scripts/native-binding-v2-gpu-check.mjs
+        if: matrix.group == 'binding-refraction'
       - run: node scripts/native-refraction-v1-gpu-check.mjs
+        if: matrix.group == 'binding-refraction'
       - run: node scripts/native-refraction-v2-gpu-check.mjs
+        if: matrix.group == 'binding-refraction'
       - run: node scripts/lossless-dispatch-check.mjs
+        if: matrix.group == 'binding-refraction'
       - run: npm run check:extensions:gpu
+        if: matrix.group == 'binding-refraction'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: webgpu-parity
+          name: webgpu-parity-${{ matrix.group }}
           path: benchmark-output/
 
   native-control-webgpu:
