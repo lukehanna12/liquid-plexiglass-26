@@ -115,7 +115,7 @@ def run():
                             got=[h(h(min(1,max(-.75,z/max(v[3],1678/16777216))))*cov) for z in v[:3]]+[cov] if cov else [0]*4
                             st=results.setdefault(group,{}).setdefault('/'.join((em,co,mix)),dict(words=0,exact=0,maxAbs=0))
                             stats_add(st,got,want)
-    files={p.name:sha(p.read_bytes()) for p in sorted(DATA.iterdir()) if p.is_file() and p.name not in ('receipt.json','coordinates.json','webgpu-apple.json')}
+    files={p.name:sha(p.read_bytes()) for p in sorted(DATA.iterdir()) if p.is_file() and p.name not in ('receipt.json','coordinates.json','coordinates.tsv','webgpu-apple.json')}
     return dict(cases=len(cs),runs=2,repeatWords=len(cs)*1024,halfCases=36,reboundCases=16,changedWords=changed,candidates=results,files=files),fixture
 if __name__=='__main__':
     result,fixture=run()
@@ -125,6 +125,7 @@ if __name__=='__main__':
     else:
         assert result==json.loads((DATA/'receipt.json').read_text())
         assert fixture==json.loads((DATA/'coordinates.json').read_text())
+        assert (DATA/'coordinates.tsv').read_text()==''.join(' '.join(map(str,r))+'\n' for r in fixture)
     for g,r in result['candidates'].items():
         best=max(r,key=lambda k:r[k]['exact'])
         print(g,best,r[best])
