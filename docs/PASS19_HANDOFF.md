@@ -110,3 +110,20 @@ selection are not inferred from continuous logical fields. No status
 promotion, no baseline uncertainty closure, no Pass 20 spatial-order
 claim; all three Oracle obligations remain open. See NATIVE_APPEARANCE,
 NATIVE_BACKGROUND_V1 and NATIVE_FOREGROUND_V1.
+
+
+### Historical dispatch regression qualification
+
+Hosted run 47712577213 attempts 1 and 2 completed all exact native
+refraction comparisons but the old lossless-dispatch harness lost
+its GPU instance while compiling the expanded AIR shader through
+the historical generic entrypoint. The same workload passed locally
+on SwiftShader, with a roughly 150-second historical AIR cold start.
+The historical AIR dispatcher is now paired with its exact
+contemporaneous shader (parent 7fd0bad0b0ffdabcccce0950ef34bef2a092190a,
+blob 131924b4b7b0b59330a638ae80237b5f1ec3456e), already retained in
+the reviewed window-activation source layer. Current execution uses
+the current production shader. No optical runtime code or numerical
+tolerance changes; identical repeated/concurrent/size-changing and
+canvas-resize comparisons remain mandatory. Report both shader blobs;
+startup timings are diagnostic, not a same-shader performance isolation.

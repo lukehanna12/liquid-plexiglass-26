@@ -1,6 +1,7 @@
 // Exact A/B of immediate prior GPU modules, including repeated/concurrent batches.
 // Timings are diagnostic; only bitwise output equality is a qualification gate.
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {chromium} from "playwright";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {startServer} from "./serve.mjs";
@@ -17,13 +18,26 @@ const prior=new Map(await Promise.all(manifest.losslessDispatchChanges.filter(r=
 const oldFacade=manifest.nativeBindingV1Changes.find(r=>r.path==="web/api-core.mjs");
 assert.ok(oldFacade,"Pinned historical facade missing");
 prior.set(oldFacade.path,await readFile(new URL("../"+oldFacade.baselineSource,import.meta.url),"utf8"));
+// The old AIR dispatcher compiles the generic main entrypoint. Later finite
+// routes make that entrypoint unnecessarily large on software WebGPU. Use
+// its actual contemporary shader, pinned to the parent of the lossless
+// dispatch commit (7fd0bad0b0ffdabcccce0950ef34bef2a092190a).
+// The historical host code and shader are both unmodified; the current
+// side still compiles the current production shader and all exact
+// repeated/concurrent/resize assertions are unchanged.
+const oldAirShader=await readFile(new URL("../benchmarks/baselines/window-activation/web-air-optics.wgsl.reviewed",import.meta.url),"utf8");
+const blob=body=>createHash("sha1").update("blob "+Buffer.byteLength(body)+"\0").update(body).digest("hex");
+assert.equal(blob(oldAirShader),"131924b4b7b0b59330a638ae80237b5f1ec3456e");
+prior.set("web/air-optics.wgsl",oldAirShader);
+const currentAirShader=await readFile(new URL("../web/air-optics.wgsl",import.meta.url),"utf8");
+
 const server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:!native,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  async function run(old){
   const page=await browser.newPage();
   try{
-   if(old)for(const [path,body] of prior)await page.route("**/"+path,r=>r.fulfill({status:200,contentType:"text/javascript",body}));
+   if(old)for(const [path,body] of prior)await page.route("**/"+path,r=>r.fulfill({status:200,contentType:path.endsWith(".wgsl")?"text/plain":"text/javascript",body}));
    await page.goto(server.url+"/demo/test.html");
    return await page.evaluate(async appearance=>{
     const {ContinuousScene,createEvaluator,Glass,glassEffect,makeQuery,createAirOpticsEvaluator,createHalfSamplerEvaluator,createCanvasRenderer}=await import("/web/index.mjs");
@@ -72,6 +86,6 @@ try{
  assert.deepEqual(a.results,b.results);
  const median=a=>a.slice().sort((a,b)=>a-b)[a.length>>1];
  const results=Object.keys(a.times).map(name=>({name,oldMedianMs:median(a.times[name]),newMedianMs:median(b.times[name]),oldSamples:a.times[name],newSamples:b.times[name],oldStartupMs:a.startup[name],newStartupMs:b.startup[name]}));
- const report={schema:1,native,adapter:a.adapter,scope:"Exact prior/current evaluator results, repeated/concurrent and size-changing dispatches; canvas resize bytes exact. Single cold-start measurement and nine warmed dispatch timings per evaluator are diagnostic.",sourceBlobs:manifest.losslessDispatchChanges.map(({path,priorGitBlob,gitBlob})=>({path,priorGitBlob,gitBlob})),helperGitBlob:manifest.addedRuntime.find(r=>r.path==="web/gpu-batch.mjs").gitBlob,results,exact:true,canvasBytes:a.results.canvas.reduce((n,r)=>n+r.length,0)};
+ const report={schema:1,native,adapter:a.adapter,scope:"Exact prior/current evaluator results, repeated/concurrent and size-changing dispatches; canvas resize bytes exact. Single cold-start measurement and nine warmed dispatch timings per evaluator are diagnostic.",sourceBlobs:manifest.losslessDispatchChanges.map(({path,priorGitBlob,gitBlob})=>({path,priorGitBlob,gitBlob})),airShaderBlobs:{historicalCommit:"7fd0bad0b0ffdabcccce0950ef34bef2a092190a",historical:blob(oldAirShader),current:blob(currentAirShader)},helperGitBlob:manifest.addedRuntime.find(r=>r.path==="web/gpu-batch.mjs").gitBlob,results,exact:true,canvasBytes:a.results.canvas.reduce((n,r)=>n+r.length,0)};
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/lossless-dispatch-"+(native?"apple":"software")+".json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}
