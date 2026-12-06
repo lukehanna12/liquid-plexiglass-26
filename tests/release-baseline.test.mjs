@@ -179,13 +179,25 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const sdfPrefix=new Map(record.nativeSdfPrefixChanges.map(r=>[r.path,r]));
  assert.equal(sdfPrefix.size,record.nativeSdfPrefixChanges.length);
  for(const path of sdfPrefix.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const backgroundV1=new Map(record.nativeBackgroundV1Changes.map(r=>[r.path,r]));
+ assert.equal(backgroundV1.size,record.nativeBackgroundV1Changes.length);
+ for(const [path,r] of backgroundV1){
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
+  else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ }
+ const foregroundV1=new Map(record.nativeForegroundV1Changes.map(r=>[r.path,r]));
+ assert.equal(foregroundV1.size,record.nativeForegroundV1Changes.length);
+ for(const [path,r] of foregroundV1){
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(backgroundV1.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ }
  const refractionBGRA=new Map(record.nativeRefractionBGRAChanges.map(r=>[r.path,r]));
  assert.equal(refractionBGRA.size,record.nativeRefractionBGRAChanges.length);
  for(const path of refractionBGRA.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const refractionV2=new Map(record.nativeRefractionV2Changes.map(r=>[r.path,r]));
  assert.equal(refractionV2.size,record.nativeRefractionV2Changes.length);
  for(const [path,r] of refractionV2){
-  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(foregroundV1.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const refractionV1=new Map(record.nativeRefractionV1Changes.map(r=>[r.path,r]));
@@ -301,7 +313,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(springState.size,record.nativeSpringStateChanges.length);
  for(const path of springState.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

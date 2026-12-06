@@ -1,0 +1,57 @@
+# Pass 19 | Bounded optical recovery handoff
+
+Parent: 60108c8ee8551f5db7783aacb9ac6d02038212e6 (25F80 / Apple M2 / G14G).
+
+## Completed bounded development
+
+- 794 independently repeated foreground cases: 103,136 exact Rust/JS
+  representative words; 100,408 exact words on each physical Apple WGSL
+  route at the retained foreground source layer. The 4,830 initial
+  discrepancies, nonzero isolated tap factors and negative-mode
+  counterexample are preserved.
+- 1,206 independently repeated background cases: 1,234,944 exact
+  Python/Rust/JS words and 1,234,944 on each physical Apple WGSL route
+  (886 nonconstant + 320 constant, identical final shader SHA-256).
+  Exact explicit raw binding, shadow, face, four-mip bleed/refraction,
+  holding, clamp and RGB EDR arithmetic. The actual wide selector
+  intervention preserves and corrects the historical label ambiguity.
+- 2,000 owned cases / 4,000 native draws across both families. Independent
+  raw source/readback evidence, executable replays, initial residuals,
+  final fixtures, physical receipts and reviewed exact source layers
+  retained. Continuous/default behavior and authored extensions unchanged.
+- Full Rust all-features suite, full JS suite (417 pass, 7 skip), types,
+  format, independent Python final foreground/background replay,
+  ledger/inventory/matrix, exact provenance, parity, installed npm and Rust
+  consumers, and optimized Rust build passed locally. A missing local
+  TypeScript dependency was resolved by fresh pinned dependency install.
+  The old Pass 18 physical receipt is pinned to its actual historical
+  shader, not relabeled as final-source evidence.
+
+## Explicit non-closure
+
+LG-SR-NATIVE stays OPEN, 0/11 full body relations. The new half-target
+unblended foreground proof does not discharge the original blended
+BGRA10_XR pairing. No new target finite execution or causal runtime
+lineage for vibrancy/key fill, arbitrary native geometry/derivatives,
+other source/target formats, general active/inactive material selection,
+or automatic capture/resource selection. All three Oracle obligations
+remain open. No immutable baseline operation is promoted and no baseline
+uncertainty is eliminated. Prior blocked operations were not retried;
+the earlier physical foreground/refraction receipts are source-layer
+bound. Current-source portable GPU qualification and private release
+integrity require the exact-commit hosted workflow, separate from native
+research closure.
+
+## Next-pass dependency
+
+Pass 20 should use these explicit optical consumers and independently
+retained operands to discriminate same-frame native source/attachment,
+draw order, overlap, face/foreground/shadow composition, C-stage blend,
+clipping, intermediate format and actual resource identity. Static
+model-tree equivalence is insufficient. Keep the remaining Pass 19
+producer/ISA/vibrancy/key-fill limits open unless independently resolved.
+
+See NATIVE_FOREGROUND_V1.md, NATIVE_BACKGROUND_V1.md, the shared ledger
+and closure matrix for exact scope. Do not delete any unique local
+evidence before remote preservation and qualification; no universal
+native-equivalence claim follows from a private release.

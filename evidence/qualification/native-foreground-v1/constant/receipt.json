@@ -1,0 +1,1088 @@
+{
+  "cases": 64,
+  "repeatWords": 65536,
+  "distinctOutputs": 61,
+  "candidates": {
+    "half/float/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "half/float/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "half/float/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "half/float/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "half/float/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "half/float/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "half/float/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 89
+      }
+    },
+    "half/float/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "half/float/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "half/float/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 89
+      }
+    },
+    "half/float/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "half/float/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "half/float/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "half/float/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/float/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/float/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "half/float/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/float/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/half/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "half/half/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 76
+      }
+    },
+    "half/half/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 77
+      }
+    },
+    "half/half/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "half/half/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 76
+      }
+    },
+    "half/half/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 77
+      }
+    },
+    "half/half/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "half/half/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/half/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/half/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "half/half/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/half/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "half/half/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "half/half/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 78
+      }
+    },
+    "half/half/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "half/half/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "half/half/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 78
+      }
+    },
+    "half/half/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "reciprocal/float/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "reciprocal/float/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "reciprocal/float/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "reciprocal/float/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "reciprocal/float/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "reciprocal/float/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "reciprocal/float/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 83
+      }
+    },
+    "reciprocal/float/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 84
+      }
+    },
+    "reciprocal/float/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 84
+      }
+    },
+    "reciprocal/float/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 83
+      }
+    },
+    "reciprocal/float/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 84
+      }
+    },
+    "reciprocal/float/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 84
+      }
+    },
+    "reciprocal/float/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "reciprocal/float/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/float/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/float/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "reciprocal/float/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/float/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/half/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 70
+      }
+    },
+    "reciprocal/half/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 70
+      }
+    },
+    "reciprocal/half/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "reciprocal/half/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/half/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/half/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "reciprocal/half/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/half/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 80
+      }
+    },
+    "reciprocal/half/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 71
+      }
+    },
+    "reciprocal/half/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "reciprocal/half/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 69
+      }
+    },
+    "reciprocal/half/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 71
+      }
+    },
+    "reciprocal/half/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "float/float/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "float/float/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "float/float/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "float/float/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "float/float/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 72
+      }
+    },
+    "float/float/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 73
+      }
+    },
+    "float/float/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 89
+      }
+    },
+    "float/float/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "float/float/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "float/float/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 89
+      }
+    },
+    "float/float/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "float/float/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 157
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 91
+      }
+    },
+    "float/float/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "float/float/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/float/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/float/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "float/float/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/float/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 137
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/half/half/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "float/half/half/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 76
+      }
+    },
+    "float/half/half/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 77
+      }
+    },
+    "float/half/half/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "float/half/half/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 76
+      }
+    },
+    "float/half/half/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 77
+      }
+    },
+    "float/half/fused/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "float/half/fused/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/half/fused/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/half/fused/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 85
+      }
+    },
+    "float/half/fused/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/half/fused/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 141
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 87
+      }
+    },
+    "float/half/float/float/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "float/half/float/float/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 78
+      }
+    },
+    "float/half/float/float/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    },
+    "float/half/float/half/air": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 75
+      }
+    },
+    "float/half/float/half/late": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 78
+      }
+    },
+    "float/half/float/half/combined": {
+      "discovery": {
+        "words": 160,
+        "exact": 135
+      },
+      "heldout": {
+        "words": 96,
+        "exact": 79
+      }
+    }
+  },
+  "scope": "Identical owned input fragments, half RGBA target; constant-source accumulation and attenuation only; no shader lowering proof."
+}

@@ -396,3 +396,23 @@ Pass 12 encoded sampler composed with the recovered finite refraction
 kernel. Combined explicit half/BGRA8 Rust/JS/physical WGSL comparison:
 564,032/564,032 words exact (552 cases, 141,008 points). No automatic
 capture/format selection or geometry/appearance qualification.
+
+### Pass 19 foreground bounded continuation
+
+See [NATIVE_FOREGROUND_V1.md](NATIVE_FOREGROUND_V1.md) for independent nonvacuous seven-tap finite native replay and explicit opt-in Rust/JS/WGSL consumers. All 103,136 representative native output words match the independent CPU routes; physical Apple WGSL checks 100,408 words on both routes. The original blended pipeline key, automatic producers and universal ISA/dispatch proof remain open. No immutable baseline status change.
+
+Pass 19 background continuation: see [NATIVE_BACKGROUND_V1.md](NATIVE_BACKGROUND_V1.md).
+The initial constant-source candidate was extended using spatial four-mip,
+isolated, holding and actual wide-selector controls. Across 1,206 independently
+repeated owned draws (2,412 executions), Python, Rust and JS each match all
+1,234,944 output words. Physical Apple WGSL matches all 1,234,944 words on
+each of raw-bound and normalized routes, split into 886 nonconstant and
+320 constant cases with the same final shader. The finite path composes
+refraction, face, shadow, bleed, holding, clamp and EDR on explicit field
+state and owned half sources; continuous/default rendering is unchanged.
+The foreground and refraction physical receipts remain bound to their
+earlier exact source layer; final-source hosted GPU replays are required.
+No new target-native vibrancy/key fill evidence, automatic native source or
+geometry lineage, unrestricted color/output pipeline, or authoritative
+G14G instruction proof. LG-SR-NATIVE remains OPEN (0/11 full body
+relations). No immutable baseline uncertainty closure or status promotion.

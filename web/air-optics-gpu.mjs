@@ -1,7 +1,7 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
-import {validateAirUniforms,validateAirBleed,windowBlurStep,validateFiniteRefraction} from "./air-optics.mjs";
+import {validateAirUniforms,validateAirBleed,windowBlurStep,validateFiniteRefraction,validateFiniteBackground} from "./air-optics.mjs";
 import {decodeNativeBindingV1,unpackNativeBindingV1} from "./native-filter.mjs";
 import {foregroundQueryLanes} from "./air-foreground.mjs";
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
@@ -58,9 +58,10 @@ export async function createAirOpticsEvaluator(source){
     return dispatchPacked(packed,points.length);
   };
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
-   evaluate(points,u,bleed=null){
+   evaluate(points,u,bleed=null,finiteBackground=null){
     if(bleed!==null)validateAirBleed(bleed);
-    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}return a;});
+    if(finiteBackground!==null&&source.sampling!=="native-half")throw RangeError("Finite background requires native-half source");
+    return dispatch(points,p=>{const a=new Float32Array(92);a.set(packAirQuery(p,u));if(bleed){a[70]=1;a.set([...bleed.rows,bleed.amount,bleed.height,bleed.blurWord,bleed.opacity,bleed.start,bleed.end,...bleed.darken],72);if(!a.every(Number.isFinite)||a[85]<=0||a[87]!==0&&a[88]===a[89])throw RangeError("Bleed f32 transport exhausted");}if(finiteBackground!==null){validateFiniteBackground(p,u,bleed,finiteBackground);a[45]=finiteBackground.inverse[0];a[47]=finiteBackground.inverse[1];a[50]=finiteBackground.inverse[2];a[85]=finiteBackground.inverse[3];a[71]=finiteBackground.wide?6:5;}return a;});
    },
    async evaluateBinding(points,bytes,route){
     check();
@@ -76,17 +77,20 @@ export async function createAirOpticsEvaluator(source){
     const count=points.length;
     if(count*92*4>limit)throw RangeError("AIR GPU buffer budget");
     const packed=new Uint32Array(count*92),floats=new Float32Array(packed.buffer),meta=[base,p.programId,p.edrWord,kind];
+    if(a.foreground?.nativeFiniteForeground&&kind!==1)throw RangeError("Finite foreground requires native-half source");
+    if(a.finiteRefraction?.background&&kind!==1)throw RangeError("Finite background requires native-half source");
     if(a.finiteRefraction&&kind!==1)if(kind!==2)throw RangeError("Finite refraction requires native-half or BGRA8 source");
     points.forEach((pt,i)=>{
-     if(a.finiteRefraction)validateFiniteRefraction(pt,a.uniforms,a.bleed,a.finiteRefraction);
+     if(a.finiteRefraction?.background)validateFiniteBackground(pt,a.uniforms,a.bleed,a.finiteRefraction);
+     else if(a.finiteRefraction)validateFiniteRefraction(pt,a.uniforms,a.bleed,a.finiteRefraction);
      const normal=fg?foregroundQueryLanes(pt,a.foreground):packAirQuery(pt,a.uniforms),off=i*92;
-     floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);packed[off+80]=Number(!!a.finiteRefraction);
+     floats.set(normal.subarray(0,8),off);packed.set(words,off+8);packed.set(meta,off+76);packed[off+80]=a.foreground?.nativeFiniteForeground?2:a.finiteRefraction?.background?3:Number(!!a.finiteRefraction);
     });
     boundPipeline??=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"bindingMain"}});
     const pipeline=await boundPipeline;check();
     boundBatch??=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);
     return dispatchPacked(packed,count,boundBatch);
    },
-   async evaluateForeground(points,u){return (await dispatch(points,p=>foregroundQueryLanes(p,u))).map(r=>r.rgba);},dispose});
+   async evaluateForeground(points,u){if(u.nativeFiniteForeground&&source.sampling!=="native-half")throw RangeError("Finite foreground requires native-half source");return (await dispatch(points,p=>foregroundQueryLanes(p,u))).map(r=>r.rgba);},dispose});
  }catch(e){dispose();throw e;}
 }

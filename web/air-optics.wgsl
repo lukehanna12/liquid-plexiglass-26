@@ -253,7 +253,7 @@ fn foreground(q:Query)->Result{
  return Result(vec4<f32>(acc.rgb*vec3<f32>(.5,.333251953125,.5)*q.shadow1.x*a,a)*attenuation,diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }
 @compute @workgroup_size(64)
-fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}}}
+fn main(@builtin(global_invocation_id) gid:vec3<u32>){if(gid.x<arrayLength(&queries)){let q=queries[gid.x];if(q.flags.w==4.0){results[gid.x]=finiteForeground(q);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}}}
 
 // Replays retained native sampler controls through the same optical kernel.
 @compute @workgroup_size(64)
@@ -428,7 +428,7 @@ fn decodeBound(q0:Query)->Query{
   q.face1=vec4<f32>(bf(raw,base,28u),bf(raw,base,32u),bf(raw,base,36u),0.0);
   q.face2=vec4<f32>(bf(raw,base,64u),bf(raw,base,68u),bf(raw,base,40u),bf(raw,base,44u));
   q.shadow0=bf4(raw,base,48u);q.shadow1=vec4<f32>(edr,0.0,0.0,0.0);
-  q.flags=vec4<f32>(0.0,source,0.0,1.0);
+  q.flags=vec4<f32>(0.0,source,0.0,select(1.0,4.0,bitcast<u32>(q0.bleed2.x)==2u));
   return q;
  }
  q.face0=bh4(raw,base,80u);q.face1=bh4(raw,base,88u);q.face2=bh4(raw,base,96u);
@@ -451,12 +451,145 @@ fn decodeBound(q0:Query)->Query{
  q.bleedParameters=vec4<f32>(amount,height,bf(raw,base,44u),opacity);
  q.bleedEdge=vec4<f32>(bh(raw,base,176u),bh(raw,base,178u),bh(raw,base,184u),bh(raw,base,186u));
  if(bitcast<u32>(q0.bleed2.x)==1u){q.lens.y=bf(raw,base,20u);q.lens.w=bf(raw,base,28u);q.flags.w=2.0+bh(raw,base,206u);}
+ if(bitcast<u32>(q0.bleed2.x)==3u){q.lens.y=bf(raw,base,20u);q.lens.w=bf(raw,base,28u);q.blurShadow.z=bf(raw,base,60u);q.bleedParameters.y=binv;q.flags.w=5.0+bh(raw,base,206u);}
  return q;
 }
 @compute @workgroup_size(64)
 fn bindingMain(@builtin(global_invocation_id) gid:vec3<u32>){
  if(gid.x<arrayLength(&queries)){
   let q=decodeBound(queries[gid.x]);
-  if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}
+  if(q.flags.w==4.0){results[gid.x]=finiteForeground(q);}else if(q.flags.w==1.0){results[gid.x]=foreground(q);}else if(q.flags.w>=5.0){results[gid.x]=finiteBackground(q);}else if(q.flags.w>=2.0){results[gid.x]=evaluateFiniteRefraction(q);}else{results[gid.x]=evaluate(q);}
  }
+}
+
+// Explicit finite SDF foreground consumer, Pass 19. Preserve the default
+// continuous entry and distinct Pass18 background finite dispatch.
+fn fgShift(d:f32,p:vec4<f32>)->f32{
+ let t=nrh(nrh(-d-p.z)*nrh(p.y));let x=sat(t);
+ let root=nrh(sqrt(nrh(nrh(2.0-x)*x)));
+ return nrHalfFma(-root,nrh(p.x),nrh(p.x));
+}
+fn fgTransform(n:vec2<f32>,a:vec2<f32>,m:vec4<f32>)->vec2<f32>{
+ let r=vec2<f32>(fma(n.x,a.x,-(n.y*a.y)),fma(n.x,a.y,n.y*a.x));
+ return vec2<f32>(fma(r.x,m.x,r.y*m.y),fma(r.x,m.z,r.y*m.w));
+}
+fn finiteForeground(q:Query)->Result{
+ let diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);let valid=vec4<f32>(0.0,1.0,0.0,0.0);
+ if(q.flags.y!=1.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));}
+ if(q.shape.z<.001){return Result(vec4<f32>(0.0),diag,valid);}
+ let d=q.shape.x;let coverage=sat(.5-d/max(q.shape.y,.0001));
+ if(coverage==0.0){return Result(vec4<f32>(0.0),diag,valid);}
+ let r=fgShift(d,q.face0);let a=fgShift(d,q.face1);
+ let refDir=fgTransform(q.point.zw,q.face2.xy,q.normalMatrix);
+ let ab=fgTransform(q.point.zw,q.face2.zw,q.normalMatrix).yx;
+ let center=fma(vec2<f32>(r),refDir,q.point.xy);let delta=a*ab;
+ var acc=vec4<f32>(0.0);var k=1.0;
+ let third=bitcast<f32>(0x3eaaaaabu);
+ for(var i=0u;i<3u;i++){
+  let c=sampleAir(fma(vec2<f32>(k),delta,center),0.0,1.0);
+  let v=vec2<f32>(nrh(c.r/max(c.a,EPS)),nrh(c.g/max(c.a,EPS)));
+  acc.r=nrh(fma(k,v.x,acc.r));acc.g=nrh(fma(1.0-k,v.y,acc.g));acc.a=nrh(acc.a+c.a);k-=third;
+ }
+ k=0.0;
+ for(var i=0u;i<4u;i++){
+  let c=sampleAir(fma(vec2<f32>(-k),delta,center),0.0,1.0);
+  let v=vec2<f32>(nrh(c.g/max(c.a,EPS)),nrh(c.b/max(c.a,EPS)));
+  acc.g=nrh(fma(1.0-k,v.x,acc.g));acc.b=nrh(fma(k,v.y,acc.b));acc.a=nrh(acc.a+c.a);k+=third;
+ }
+ let a0=nrh(q.shape.z*bitcast<f32>(0x3e124925u)*coverage*acc.a);
+ let z=q.shadow0.y-q.shadow0.x;
+ let t=sat(fma(d,1.0/z,-q.shadow0.x/z));
+ let atten=nrh(1.0-fma(q.shadow0.w-q.shadow0.z,t,q.shadow0.z));
+ let alpha=nrh(a0*atten);
+ let w=vec3<f32>(nrh(.5*q.shadow1.x),nrh(.333251953125*q.shadow1.x),nrh(.5*q.shadow1.x));
+ let rgb=vec3<f32>(nrh(acc.r*nrh(w.r*alpha)),nrh(acc.g*nrh(w.g*alpha)),nrh(acc.b*nrh(w.b*alpha)));
+ return Result(vec4<f32>(rgb,alpha),diag,valid);
+}
+
+// Explicit finite background: same retained source sampler, independently
+// transcribed shadow/face/bleed and holding/clamp arithmetic. No auto route.
+fn bgDot(r:vec3<f32>,v:vec3<f32>)->f32{
+ return nrHalfFma(r.z,v.z,nrHalfFma(r.y,v.y,nrh(r.x*v.x)));
+}
+fn bgMat(r0:vec4<f32>,r1:vec4<f32>,r2:vec4<f32>,v:vec3<f32>,s:f32)->vec3<f32>{
+ return vec3<f32>(nrHalfFma(bgDot(r0.xyz,v),s,r0.w),nrHalfFma(bgDot(r1.xyz,v),s,r1.w),nrHalfFma(bgDot(r2.xyz,v),s,r2.w));
+}
+fn bgStraight(a:vec4<f32>,pre:bool)->vec3<f32>{
+ let den=max(a.a,EPS);var v=a.rgb;
+ if(pre){v=snap(v);}
+ v=vec3<f32>(nrh(v.r/den),nrh(v.g/den),nrh(v.b/den));
+ if(!pre){v=snap(v);}return v;
+}
+fn bgSampleValid(a:vec4<f32>)->bool{return a.a>=0.0&&a.a<=1.0&&all(abs(a.rgb)<=vec3<f32>(4.0*max(a.a,EPS)));}
+fn bgMix4(a:vec4<f32>,b:vec4<f32>,w:f32,wide:bool)->vec4<f32>{
+ return vec4<f32>(nrMix(a.r,b.r,w,wide),nrMix(a.g,b.g,w,wide),nrMix(a.b,b.b,w,wide),nrMix(a.a,b.a,w,wide));
+}
+fn bgHalf4(a:vec4<f32>)->vec4<f32>{return vec4<f32>(nrh(a.r),nrh(a.g),nrh(a.b),nrh(a.a));}
+fn finiteBackground(q:Query)->Result{
+ let d=q.shape.x;let cov=q.shape.z;let wide=q.flags.w==6.0;
+ var diag=vec4<f32>(-1.0,-1.0,-1.0,0.0);
+ let invalid=Result(vec4<f32>(0.0),diag,vec4<f32>(0.0));
+ if(q.flags.y!=1.0){return invalid;}
+ let n=vec2<f32>(nrh(q.normalMatrix.x*q.point.z+q.normalMatrix.y*q.point.w),nrh(q.normalMatrix.z*q.point.z+q.normalMatrix.w*q.point.w));
+ var shadow=vec4<f32>(0.0);var face=vec4<f32>(0.0);
+ if(cov<1.0){
+  let t=nrh(nrh(4.0*sat(nrh(nrh(.25*nrh(q.opacity.x*q.shape.y))+.5)))-2.0);let z=nrh(t*t);
+  var poly=nrHalfFma(nrValue(0x1a0du),z,nrValue(0xa869u));
+  poly=nrHalfFma(poly,z,nrValue(0x3162u));poly=nrHalfFma(poly,z,nrValue(0xb87cu));poly=nrHalfFma(poly,t,.5);
+  let w=nrh(poly*q.opacity.w);diag.w=w;
+  if(w<EPS&&cov==0.0){return Result(vec4<f32>(0.0),diag,vec4<f32>(1.0,1.0,0.0,0.0));}
+  var rgb=vec3<f32>(q.shadow0.w,q.shadow1.w,q.shadow2.w);var a=q.outer.y;
+  if(q.outer.x>EPS){
+   let z0=nrLod(q.opacity.y);if(z0<0.0){return invalid;}diag.z=z0;
+   let s=nrShift(nrh(d+q.blurShadow.w),q.blurShadow.y,q.blurShadow.z);
+   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,1.0);if(!bgSampleValid(tex)){return invalid;}
+   rgb=bgMat(q.shadow0,q.shadow1,q.shadow2,bgStraight(tex,false),q.outer.x);a=nrMix(a,1.0,q.outer.x,wide);
+  }
+  shadow=bgHalf4(vec4<f32>(rgb,a)*w);
+ }
+ if(cov>0.0){
+  var a=vec4<f32>(0.0);
+  if(q.holding.y==1.0){
+   let s=nrShift(d,q.lens.x,q.lens.y);diag.x=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s),q));
+   if(diag.x<0.0){return invalid;}
+   let tex=sampleAir(fma(vec2<f32>(s),n,q.point.xy),diag.x,1.0);if(!bgSampleValid(tex)){return invalid;}
+   a=vec4<f32>(snap(tex.rgb),tex.a);
+   if(q.outer.z>0.0){
+    let s1=nrShift(d,q.lens.z,q.lens.w);diag.y=nrLod(q.blurShadow.x*nrDistribution(nrh(d+s1),q));
+    if(diag.y<0.0){return invalid;}
+    let tex1=sampleAir(fma(vec2<f32>(s1),n,q.point.xy),diag.y,1.0);if(!bgSampleValid(tex1)){return invalid;}
+    let w=nrh(q.outer.z*nrRamp(d,q.outer.w,q.holding.x));
+    a=bgMix4(a,vec4<f32>(snap(tex1.rgb),tex1.a),w,wide);
+   }
+  }else{
+   diag.x=nrLod(q.blurShadow.x);if(diag.x<0.0){return invalid;}a=sampleAir(q.point.xy,diag.x,1.0);
+   if(!bgSampleValid(a)){return invalid;}
+  }
+  let v=bgStraight(a,true);let m=bgMat(q.face0,q.face1,q.face2,v,1.0);
+  face=bgMix4(vec4<f32>(v,1.0),vec4<f32>(m,1.0),q.opacity.z,wide);face.a=1.0;
+  if(q.flags.z==1.0&&q.bleedParameters.w>0.0){
+   let s=nrShift(d,q.bleedParameters.x,q.bleedParameters.y);let z0=nrLod(q.bleedParameters.z);if(z0<0.0){return invalid;}
+   let a0=sampleAir(fma(vec2<f32>(s),n,q.point.xy),z0,1.0);if(!bgSampleValid(a0)){return invalid;}
+   let m0=bgMat(q.bleed0,q.bleed1,q.bleed2,bgStraight(a0,false),1.0);
+   let luma=vec3<f32>(nrValue(0x32cdu),nrValue(0x39b9u),nrValue(0x2c9du));
+   let dark=nrh(nrh(q.bleedEdge.z*sat(bgDot(face.rgb,luma)))+q.bleedEdge.w);
+   let v0=nrh(nrh(dark*dark)*nrRamp(d,q.bleedEdge.x,q.bleedEdge.y));
+   let w=nrh(nrh(v0*v0)*q.bleedParameters.w);
+   face=bgMix4(face,vec4<f32>(m0,1.0),w,wide);face.a=1.0;
+  }
+ }
+ var m=bgMix4(shadow,face,cov,wide);
+ if(q.holding.z>0.0){
+  var t=0.0;if(d<q.holding.w){t=1.0;}else if(d<q.output.x){t=nrMix(1.0,0.0,nrh(nrh(d-q.holding.w)/nrh(q.output.x-q.holding.w)),wide);}
+  let a=sat(m.a);let den=max(m.a,EPS);let k=nrh(q.output.y*a);
+  let v=vec4<f32>(nrh(nrh(k*m.r)/den),nrh(nrh(k*m.g)/den),nrh(nrh(k*m.b)/den),a);
+  m=bgMix4(m,v,nrh(t*q.holding.z),wide);
+ }
+ if(q.output.z>0.0){
+  let a=m.a;let den=max(a,EPS);var rgb=vec3<f32>(nrh(m.r/den),nrh(m.g/den),nrh(m.b/den));
+  if(q.flags.x==1.0){let peak=max(rgb.r,max(rgb.g,rgb.b));if(peak>q.output.z){let w=nrh(q.output.z/peak);rgb=vec3<f32>(nrh(rgb.r*w),nrh(rgb.g*w),nrh(rgb.b*w));}}
+  else{rgb=clamp(rgb,vec3<f32>(-.75),vec3<f32>(q.output.z));}
+  m=vec4<f32>(nrh(rgb.r*a),nrh(rgb.g*a),nrh(rgb.b*a),a);
+ }
+ return Result(vec4<f32>(nrh(m.r*q.output.w),nrh(m.g*q.output.w),nrh(m.b*q.output.w),m.a),diag,vec4<f32>(0.0,1.0,0.0,0.0));
 }

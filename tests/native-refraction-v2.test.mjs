@@ -27,7 +27,10 @@ test("explicit native route retains counterexamples and refuses unqualified stag
  const e=JSON.parse(readFileSync(new URL("../evidence/qualification/native-refraction-v2/webgpu-apple-bgra-inclusive.json",import.meta.url)));
  assert.equal(e.native,true);assert.equal(e.adapter.vendor,"apple");assert.equal(e.adapter.isFallbackAdapter,false);
  assert.equal(e.words,564032);assert.equal(e.exact,e.words);assert.deepEqual(e.residuals,[]);
- assert.equal(e.shaderSHA256,createHash("sha256").update(readFileSync(new URL("../web/air-optics.wgsl",import.meta.url))).digest("hex"));
+ assert.equal(e.shaderSHA256,createHash("sha256").update(readFileSync(new URL("../benchmarks/baselines/native-foreground-v1/web-air-optics.wgsl.prior",import.meta.url))).digest("hex"));
+ const current=JSON.parse(readFileSync(new URL("../evidence/qualification/native-refraction-v2/webgpu-apple-pass19.json",import.meta.url)));
+ assert.equal(current.native,true);assert.equal(current.adapter.vendor,"apple");assert.equal(current.adapter.isFallbackAdapter,false);assert.equal(current.words,564032);assert.equal(current.exact,current.words);assert.deepEqual(current.residuals,[]);
+ assert.equal(current.shaderSHA256,createHash("sha256").update(readFileSync(new URL("../benchmarks/baselines/native-background-v1/web-air-optics.wgsl.prior",import.meta.url))).digest("hex"));
  const prior=JSON.parse(readFileSync(new URL("../evidence/qualification/native-refraction-v2/webgpu-apple-initial.json",import.meta.url)));
  assert.equal(prior.residuals.length,18595);
 });

@@ -142,7 +142,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction]
+        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground, background, background-constant]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -236,6 +236,12 @@ jobs:
         if: matrix.group == 'binding'
       - run: node scripts/native-refraction-v2-gpu-check.mjs
         if: matrix.group == 'refraction'
+      - run: node scripts/native-foreground-v1-gpu-check.mjs
+        if: matrix.group == 'foreground'
+      - run: node scripts/native-background-v1-gpu-check.mjs
+        if: matrix.group == 'background'
+      - run: node scripts/native-background-v1-gpu-check.mjs --constant
+        if: matrix.group == 'background-constant'
       - run: node scripts/lossless-dispatch-check.mjs
         if: matrix.group == 'refraction'
       - run: npm run check:extensions:gpu
@@ -270,8 +276,31 @@ jobs:
           path: benchmark-output/native-controls-gpu.json
           if-no-files-found: error
 
+  foreground-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in foreground constant taps paired_taps accumulation replay final_order spatial edge runtime; do
+            python3 "native/foreground-v1/$name.py" || exit $?
+          done
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/background-v1/replay.py
+
+  background-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in spatial refinement isolated holding runtime; do
+            python3 "native/background-v1/$name.py" || exit $?
+          done
+
   qualify-private-release:
-    needs: [portable, webgpu, native-control-webgpu]
+    needs: [portable, webgpu, native-control-webgpu, foreground-evidence, background-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

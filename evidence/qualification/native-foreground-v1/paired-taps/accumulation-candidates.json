@@ -1,0 +1,3968 @@
+{
+  "0": [
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 62,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 41,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 62,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 41,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 56,
+      "heldout": 28,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 56,
+      "heldout": 28,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 56,
+      "heldout": 28,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 56,
+      "heldout": 28,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 46,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 46,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 45,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 46,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 55,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 46,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 47,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 45,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 14,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 41,
+      "heldout": 16,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 15,
+      "totals": [
+        64,
+        32
+      ]
+    }
+  ],
+  "1": [
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 61,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 44,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 61,
+      "heldout": 31,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 41,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 39,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 62,
+      "heldout": 30,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 38,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 47,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 43,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 42,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 49,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 49,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 49,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 43,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 42,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 41,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 41,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 41,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 36,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 43,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 42,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 43,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 43,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 42,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 41,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 47,
+      "heldout": 26,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 40,
+      "heldout": 19,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 45,
+      "heldout": 20,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 44,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    }
+  ],
+  "2": [
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "loop",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "unrolled",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 22,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 60,
+      "heldout": 29,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "direct",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 45,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 42,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 45,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 38,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 45,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 43,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 38,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 45,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 40,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 25,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "half",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 42,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "forward",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "reverse",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "f32fused",
+      "discovery": 42,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "center-first",
+      "rounding": "separate",
+      "discovery": 40,
+      "heldout": 21,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "all32",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "products",
+      "discovery": 44,
+      "heldout": 23,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "f32fused",
+      "discovery": 64,
+      "heldout": 32,
+      "totals": [
+        64,
+        32
+      ]
+    },
+    {
+      "weights": "rational",
+      "order": "outer-first",
+      "rounding": "separate",
+      "discovery": 48,
+      "heldout": 24,
+      "totals": [
+        64,
+        32
+      ]
+    }
+  ]
+}

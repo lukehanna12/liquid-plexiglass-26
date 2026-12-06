@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "spatial": {
+      "cases": 56,
+      "words": 57344,
+      "exact": 57344
+    },
+    "edge": {
+      "cases": 42,
+      "words": 43008,
+      "exact": 43008
+    },
+    "constant": {
+      "cases": 64,
+      "words": 256,
+      "exact": 256
+    },
+    "taps": {
+      "cases": 104,
+      "words": 416,
+      "exact": 416
+    },
+    "paired-taps": {
+      "cases": 528,
+      "words": 2112,
+      "exact": 2112
+    }
+  },
+  "residuals": [],
+  "scope": "Explicit finite half-source foreground; native output words, not fitted inputs or universal ISA proof.",
+  "fixtureSHA256": "a065368c2bdf33311c6caaabf56f9854ab930bca13fbf03ba08da6e7dc01dd59"
+}

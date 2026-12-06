@@ -202,16 +202,16 @@ export function decodeAirNoBleedUniforms(bytes:Uint8Array,options:{layout:"base2
 export function validateAirUniforms<T extends AirUniforms>(uniforms:T):T;
 export function evaluateAirNoBleed(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA):AirResult;
 export interface AirBleed { rows:readonly number[];darken:Vec2;amount:number;height:number;blurWord:number;start:number;end:number;opacity:number }
-export interface AirForegroundUniforms {displacementMatrix:Vec4;refractionAngle:Vec2;aberrationAngle:Vec2;refractionAmount:number;refractionInvHeight:number;refractionOffset:number;aberrationAmount:number;aberrationInvHeight:number;aberrationOffset:number;edgeStart:number;edgeEnd:number;edgeOpacityStart:number;edgeOpacityEnd:number;edr:number}
+export interface AirForegroundUniforms {nativeFiniteForeground?:boolean;displacementMatrix:Vec4;refractionAngle:Vec2;aberrationAngle:Vec2;refractionAmount:number;refractionInvHeight:number;refractionOffset:number;aberrationAmount:number;aberrationInvHeight:number;aberrationOffset:number;edgeStart:number;edgeEnd:number;edgeOpacityStart:number;edgeOpacityEnd:number;edr:number}
 export interface AirForegroundPoint {uv:Vec2;normal:Vec2;distance:number;fwidth:number;fieldOpacity:number}
 export function validateAirBleed<T extends AirBleed>(bleed:T):T;
-export interface FiniteRefractionState {readonly inverse:Vec2;readonly wide:boolean}
+export type FiniteRefractionState = {readonly inverse:Vec2;readonly wide:boolean;readonly background?:false} | {readonly inverse:Vec4;readonly wide:boolean;readonly background:true};
 export function evaluateAirBackground(p:AirPoint,u:AirUniforms,sample:(uv:Vec2,lod:number)=>RGBA,bleed?:AirBleed|null,finiteRefraction?:FiniteRefractionState|null):AirResult;
-export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number;nativeFiniteRefraction?:boolean}):Readonly<{uniforms:AirUniforms;bleed:AirBleed;finiteRefraction?:FiniteRefractionState}>;
+export function decodeAirBackgroundUniforms(bytes:Uint8Array,options:{layout:"base224"|"sdf272"|"sdf264";edr:number;nativeFiniteRefraction?:boolean;nativeFiniteBackground?:boolean}):Readonly<{uniforms:AirUniforms;bleed:AirBleed;finiteRefraction?:FiniteRefractionState}>;
 export function validateAirForeground<T extends AirForegroundUniforms>(uniforms:T):T;
 export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"base80"|"sdf128";edr:number}):AirForegroundUniforms;
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
-export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
+export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null,finiteBackground?:Extract<FiniteRefractionState,{background:true}>|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
@@ -574,7 +574,7 @@ export function nativeBindMaterialBlurWord(template:Uint8Array,blurWordBits:numb
 export type NativeBindingLayoutV1="base224"|"sdf264"|"sdf272"|"base80"|"sdf128";
 export interface NativeBindingFieldV1{readonly name:string;readonly offset:number;readonly lanes:number;readonly width:2|4}
 export interface NativeBindingWordsV1{readonly layout:NativeBindingLayoutV1;readonly fields:Readonly<Record<string,ArrayLike<number>>>;readonly padding:ArrayLike<number>}
-export interface NativeBindingRouteV1{bleedPositive:boolean|null;edrWord:number;nativeFiniteRefraction?:boolean}
+export interface NativeBindingRouteV1{bleedPositive:boolean|null;edrWord:number;nativeFiniteRefraction?:boolean;nativeFiniteForeground?:boolean;nativeFiniteBackground?:boolean}
 export interface NativeBindingProgramV1{readonly version:1;readonly programId:number;readonly shader:string;readonly precision:"lph";readonly typeInfoIndex:number;readonly recordFlags:number;readonly argumentIndex:1;readonly argumentBytes:number;readonly argumentAlignment:16;readonly edrIndex:6;readonly edrWord:number;readonly sourceUnit:0;readonly sampledSdfUnit:1|null;readonly sourceTextureIndex:3;readonly sampledSdfTextureIndex:4|null}
 export function nativeBindingLayoutV1(layout:NativeBindingLayoutV1):Readonly<{version:1;layout:NativeBindingLayoutV1;size:number;analytic:boolean;foreground:boolean;fields:readonly NativeBindingFieldV1[];paddingOffset:number;paddingLength:number;edrSize:2;alignment:16}>;
 export function unpackNativeBindingV1(bytes:Uint8Array,layout:NativeBindingLayoutV1):NativeBindingWordsV1;

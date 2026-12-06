@@ -635,6 +635,9 @@ impl MipSource {
         let codes = bgra8_q4(&self.native_bgra8, uv, lod)?;
         Ok([2, 1, 0, 3].map(|c| (f64::from(codes[c]) / 4080.) as f32))
     }
+    pub(crate) fn is_native_half(&self) -> bool {
+        self.native_half.is_some()
+    }
     pub(crate) fn is_native_bgra8(&self) -> bool {
         !self.native_bgra8.is_empty()
     }
@@ -1001,4 +1004,295 @@ pub fn public_blit_xr_downsample(
         }
     }
     Ok((w, h, out))
+}
+
+/// Pass19 finite background with explicitly resolved half field state and
+/// raw inverse heights. Separate from the continuous and identity-face routes.
+pub(crate) fn finite_background(
+    p: Point,
+    u: &Uniforms,
+    source: &MipSource,
+    b: &Bleed,
+    inverse: [f64; 4],
+    wide: bool,
+) -> Result<Evaluation> {
+    let h = nrh;
+    let f = |v: f64| f64::from(v as f32);
+    let hv = |v: f64| v.is_finite() && h(v) == v;
+    let fv = |v: f64| v.is_finite() && f(v) == v;
+    let o = u.composite;
+    if !source.is_native_half()
+        || !inverse
+            .into_iter()
+            .all(|v| fv(v) && v > 0. && h(v).is_finite() && h(v) > 0.)
+        || !p.uv.into_iter().all(|v| fv(v) && v.abs() <= 4096.)
+        || !p.normal.into_iter().all(|v| hv(v) && v.abs() <= 1.)
+        || ![
+            p.distance,
+            p.shadow_distance,
+            p.coverage,
+            p.shadow_shape_opacity,
+        ]
+        .into_iter()
+        .all(hv)
+        || p.distance.abs() > 1024.
+        || p.shadow_distance.abs() > 1024.
+        || !unit(p.coverage)
+        || p.shadow_shape_opacity != 1.
+        || !u
+            .displacement_matrix
+            .into_iter()
+            .chain([
+                u.inner_amount,
+                u.outer_amount,
+                u.shadow_amount,
+                u.blur_word,
+                u.shadow_blur_word,
+                u.shadow_coverage_scale,
+                u.outer_start,
+                u.outer_end,
+                b.amount,
+                b.blur_word,
+            ])
+            .all(fv)
+        || u.displacement_matrix.iter().any(|v| v.abs() > 1.)
+        || [u.inner_amount, u.outer_amount, u.shadow_amount, b.amount]
+            .iter()
+            .any(|v| v.abs() > 64.)
+        || u.shadow_coverage_scale > 16.
+        || !u
+            .face_rows
+            .into_iter()
+            .flatten()
+            .chain(u.shadow_rows.into_iter().flatten())
+            .chain(b.rows.into_iter().flatten())
+            .all(|v| hv(v) && v.abs() <= 4.)
+        || !u
+            .blur_weights
+            .into_iter()
+            .chain(u.blur_distances)
+            .chain([
+                u.face_opacity,
+                u.shadow_opacity,
+                u.shadow_face_opacity,
+                u.shadow_base_alpha,
+                u.outer_opacity,
+                u.shadow_distance_offset,
+                o.holding_opacity,
+                o.holding_start,
+                o.holding_end,
+                o.holding_white,
+                o.clamp_limit,
+                o.edr,
+                b.start,
+                b.end,
+                b.opacity,
+                b.darken[0],
+                b.darken[1],
+            ])
+            .all(hv)
+        || o.edr > 4.
+        || o.holding_white < 0.
+        || o.holding_white > 4.
+        || o.clamp_limit > 4.
+        || u.blur_word > 64.
+        || u.shadow_blur_word > 64.
+        || b.blur_word > 64.
+        || u.blur_distances.windows(2).any(|w| w[1] <= w[0])
+        || u.complex && u.outer_opacity > 0. && f(u.outer_end - u.outer_start) == 0.
+        || b.opacity > 0.
+            && (b.start == b.end || !unit(b.darken[1]) || !unit(b.darken[0] + b.darken[1]))
+    {
+        return Err(Error("outside qualified finite background state"));
+    }
+    let d = p.distance;
+    let cov = p.coverage;
+    let n: Vec2 = std::array::from_fn(|i| {
+        h(f(f(u.displacement_matrix[2 * i] * p.normal[0])
+            + f(u.displacement_matrix[2 * i + 1] * p.normal[1])))
+    });
+    let ramp = |v: f64, a: f64, b: f64| {
+        let span = (b - a) as f32;
+        h(f64::from((v as f32).mul_add(1. / span, -(a as f32) / span)).clamp(0., 1.))
+    };
+    let shift = |v: f64, a: f64, i: f64| {
+        let t = sat(h(-v * h(i)));
+        h(h(a) - h(a) * h(h(h(2. - t) * t).sqrt()))
+    };
+    let displaced = |s: f64| std::array::from_fn(|i| f(p.uv[i] + s * n[i]));
+    let lod = |v: f64| -> Result<f64> {
+        let v = h(v);
+        let q = if v < 2. { h(0.5 * v + 1.) } else { v };
+        if !q.is_finite() || q <= 0. {
+            return Err(Error("finite background LOD domain"));
+        }
+        Ok(h(q.log2()).max(0.))
+    };
+    let read = |uv: Vec2, z: f64| -> Result<Color> {
+        let a = source.sample(uv, z)?;
+        if !a.into_iter().all(hv)
+            || !unit(a[3])
+            || a[..3].iter().any(|v| v.abs() > 4. * a[3].max(EPSILON))
+        {
+            return Err(Error("finite background sample outside bounded range"));
+        }
+        Ok(a)
+    };
+    let straight = |a: Color, pre: bool| -> [f64; 3] {
+        std::array::from_fn(|i| {
+            if pre {
+                h(snap(a[i]) / a[3].max(EPSILON))
+            } else {
+                snap(h(a[i] / a[3].max(EPSILON)))
+            }
+        })
+    };
+    let dot = |r: [f64; 3], v: [f64; 3]| h(h(h(r[0] * v[0]) + r[1] * v[1]) + r[2] * v[2]);
+    let mat = |rows: [[f64; 4]; 3], v: [f64; 3], scale: f64| {
+        rows.map(|r| h(dot([r[0], r[1], r[2]], v) * scale + r[3]))
+    };
+    let mix = |a: f64, b: f64, w: f64| {
+        if wide {
+            h(a + (b - a) * w)
+        } else {
+            h(h(a * (1. - w)) + b * w)
+        }
+    };
+    let mut out = Evaluation {
+        rgba: [0.; 4],
+        discarded: false,
+        inner_lod: None,
+        outer_lod: None,
+        shadow_lod: None,
+        shadow_weight: 0.,
+    };
+    let mut shadow = [0.; 4];
+    let mut face = [0.; 4];
+    if cov < 1. {
+        let t = h(h(4.
+            * sat(h(h(
+                0.25 * h(f(u.shadow_coverage_scale * p.shadow_distance))
+            ) + 0.5)))
+            - 2.);
+        let z = h(t * t);
+        let q = [0x1a0d, 0xa869, 0x3162, 0xb87c, 0x3800]
+            .map(|w| decode_bgra_half(w & 0x7fff) * if w & 0x8000 != 0 { -1. } else { 1. });
+        let poly = h(h(h(h(q[0] * z + q[1]) * z + q[2]) * z + q[3]) * t + q[4]);
+        out.shadow_weight = h(poly * u.shadow_opacity);
+        if out.shadow_weight < EPSILON && cov == 0. {
+            out.discarded = true;
+            return Ok(out);
+        }
+        let mut rgb = u.shadow_rows.map(|r| r[3]);
+        let mut alpha = u.shadow_base_alpha;
+        if u.shadow_face_opacity > EPSILON {
+            let z = lod(u.shadow_blur_word)?;
+            out.shadow_lod = Some(z);
+            let a = read(
+                displaced(shift(
+                    h(d + u.shadow_distance_offset),
+                    u.shadow_amount,
+                    inverse[2],
+                )),
+                z,
+            )?;
+            rgb = mat(u.shadow_rows, straight(a, false), u.shadow_face_opacity);
+            alpha = mix(alpha, 1., u.shadow_face_opacity);
+        }
+        shadow = [rgb[0], rgb[1], rgb[2], alpha].map(|v| h(v * out.shadow_weight));
+    }
+    if cov > 0. {
+        let lens = |a: f64, i: f64| -> Result<(Color, f64)> {
+            let s = shift(d, a, i);
+            let q = h(d + s);
+            let w = u.blur_weights;
+            let ds = u.blur_distances;
+            let r: [f64; 3] = std::array::from_fn(|i| h(w[i + 1] * ramp(q, ds[i], ds[i + 1])));
+            let z = lod(f(u.blur_word * h(w[0] - h(r[0] + h(r[1] + r[2])))))?;
+            let mut a = read(displaced(s), z)?;
+            for v in &mut a[..3] {
+                *v = snap(*v);
+            }
+            Ok((a, z))
+        };
+        let mut a;
+        if u.complex {
+            let (v, z) = lens(u.inner_amount, inverse[0])?;
+            a = v;
+            out.inner_lod = Some(z);
+            if u.outer_opacity > 0. {
+                let (b, z) = lens(u.outer_amount, inverse[1])?;
+                out.outer_lod = Some(z);
+                let w = h(u.outer_opacity * ramp(d, u.outer_start, u.outer_end));
+                a = std::array::from_fn(|i| mix(a[i], b[i], w));
+            }
+        } else {
+            let z = lod(u.blur_word)?;
+            out.inner_lod = Some(z);
+            a = read(p.uv, z)?;
+        }
+        let v = straight(a, true);
+        let m = mat(u.face_rows, v, 1.);
+        face = [
+            mix(v[0], m[0], u.face_opacity),
+            mix(v[1], m[1], u.face_opacity),
+            mix(v[2], m[2], u.face_opacity),
+            1.,
+        ];
+        if b.opacity > 0. {
+            let a = read(displaced(shift(d, b.amount, inverse[3])), lod(b.blur_word)?)?;
+            let m = mat(b.rows, straight(a, false), 1.);
+            let luma = [0x32cd, 0x39b9, 0x2c9d].map(decode_bgra_half);
+            let dark =
+                h(h(b.darken[0] * sat(dot([face[0], face[1], face[2]], luma))) + b.darken[1]);
+            let q = h(h(dark * dark) * ramp(d, b.start, b.end));
+            let w = h(h(q * q) * b.opacity);
+            for i in 0..3 {
+                face[i] = mix(face[i], m[i], w);
+            }
+        }
+    }
+    let mut m: Color = std::array::from_fn(|i| mix(shadow[i], face[i], cov));
+    if o.holding_opacity > 0. {
+        let t = if d < o.holding_start {
+            1.
+        } else if d >= o.holding_end {
+            0.
+        } else {
+            mix(
+                1.,
+                0.,
+                h(h(d - o.holding_start) / h(o.holding_end - o.holding_start)),
+            )
+        };
+        let a = h(sat(m[3]));
+        let den = m[3].max(EPSILON);
+        let candidate = [
+            h(h(h(o.holding_white * a) * m[0]) / den),
+            h(h(h(o.holding_white * a) * m[1]) / den),
+            h(h(h(o.holding_white * a) * m[2]) / den),
+            a,
+        ];
+        let w = h(t * o.holding_opacity);
+        m = std::array::from_fn(|i| mix(m[i], candidate[i], w));
+    }
+    if o.clamp_limit > 0. {
+        let a = m[3];
+        let mut rgb = [0, 1, 2].map(|i| h(m[i] / a.max(EPSILON)));
+        if o.preserve_hue {
+            let peak = rgb[0].max(rgb[1]).max(rgb[2]);
+            if peak > o.clamp_limit {
+                let w = h(o.clamp_limit / peak);
+                rgb = rgb.map(|v| h(v * w));
+            }
+        } else {
+            rgb = rgb.map(|v| v.clamp(-0.75, o.clamp_limit));
+        }
+        m = [h(rgb[0] * a), h(rgb[1] * a), h(rgb[2] * a), a];
+    }
+    out.rgba = [h(m[0] * o.edr), h(m[1] * o.edr), h(m[2] * o.edr), m[3]];
+    if !finite(&out.rgba) {
+        return Err(Error("nonfinite finite background output"));
+    }
+    Ok(out)
 }

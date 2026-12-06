@@ -1,0 +1,153 @@
+{
+  "cases": 216,
+  "wordsPerRun": 221184,
+  "candidates": {
+    "discovery/literal": [
+      15574,
+      18432
+    ],
+    "discovery/ratio": [
+      15122,
+      18432
+    ],
+    "discovery/wide": [
+      15122,
+      18432
+    ],
+    "discovery/product": [
+      15122,
+      18432
+    ],
+    "discovery/alpha-first": [
+      18432,
+      18432
+    ],
+    "discovery/v-alpha-first": [
+      15384,
+      18432
+    ],
+    "discovery/divide-first": [
+      14050,
+      18432
+    ],
+    "discovery/divide-last-wide": [
+      16324,
+      18432
+    ],
+    "discovery/scale-first": [
+      15232,
+      18432
+    ],
+    "discovery/ratio-first": [
+      15122,
+      18432
+    ],
+    "discovery/straight-first": [
+      15346,
+      18432
+    ],
+    "discovery/cancel": [
+      15122,
+      18432
+    ],
+    "heldout/literal": [
+      7864,
+      9216
+    ],
+    "heldout/ratio": [
+      7588,
+      9216
+    ],
+    "heldout/wide": [
+      7588,
+      9216
+    ],
+    "heldout/product": [
+      7588,
+      9216
+    ],
+    "heldout/alpha-first": [
+      9216,
+      9216
+    ],
+    "heldout/v-alpha-first": [
+      7676,
+      9216
+    ],
+    "heldout/divide-first": [
+      7092,
+      9216
+    ],
+    "heldout/divide-last-wide": [
+      8206,
+      9216
+    ],
+    "heldout/scale-first": [
+      7592,
+      9216
+    ],
+    "heldout/ratio-first": [
+      7588,
+      9216
+    ],
+    "heldout/straight-first": [
+      7680,
+      9216
+    ],
+    "heldout/cancel": [
+      7588,
+      9216
+    ]
+  },
+  "mix": {
+    "discovery/ramp-quarter/known": [
+      24576,
+      24576
+    ],
+    "discovery/ramp-quarter/wide": [
+      20792,
+      24576
+    ],
+    "discovery/ramp-quarter/narrow": [
+      24576,
+      24576
+    ],
+    "discovery/ramp-threequarters/known": [
+      24576,
+      24576
+    ],
+    "discovery/ramp-threequarters/wide": [
+      24576,
+      24576
+    ],
+    "discovery/ramp-threequarters/narrow": [
+      24576,
+      24576
+    ],
+    "heldout/ramp-quarter/known": [
+      12288,
+      12288
+    ],
+    "heldout/ramp-quarter/wide": [
+      10478,
+      12288
+    ],
+    "heldout/ramp-quarter/narrow": [
+      12288,
+      12288
+    ],
+    "heldout/ramp-threequarters/known": [
+      12288,
+      12288
+    ],
+    "heldout/ramp-threequarters/wide": [
+      12288,
+      12288
+    ],
+    "heldout/ramp-threequarters/narrow": [
+      12288,
+      12288
+    ]
+  },
+  "scope": "Paired holding-only candidate and blend with native same-input base; no output-fitted coefficients."
+}

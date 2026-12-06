@@ -911,6 +911,67 @@ impl BindingWordsV1 {
         }
         Ok(b)
     }
+    /// Explicit finite background route. Keeps raw bound inverse heights and
+    /// mix selector separate from the continuous optical consumer.
+    pub fn evaluate_native_background(
+        &self,
+        bleed_positive: bool,
+        edr_word: u16,
+        point: Point,
+        source: &crate::air_optics::MipSource,
+    ) -> Result<crate::air_optics::Evaluation> {
+        let program = binding_program_v1(self.layout, Some(bleed_positive), edr_word)?;
+        let mut bytes = self.pack()?;
+        let (layout, offset) = match self.layout {
+            BindingLayoutV1::Base224 => (Layout::Base224, 0),
+            BindingLayoutV1::Sdf264 => (Layout::Sdf264, 48),
+            BindingLayoutV1::Sdf272 => (Layout::Sdf272, 48),
+            _ => return Err(Error("finite background binding required")),
+        };
+        let inverse = [20, 28, 60, 52].map(|i| {
+            f64::from(f32::from_le_bytes(
+                bytes[offset + i..offset + i + 4].try_into().unwrap(),
+            ))
+        });
+        let wide = match u16::from_le_bytes(bytes[offset + 206..offset + 208].try_into().unwrap()) {
+            0 => false,
+            0x3c00 => true,
+            _ => return Err(Error("invalid native mix selector")),
+        };
+        // Negative holding opacity is an inactive raw branch (AIR >0).
+        // Normalize only this temporary semantic view; raw bytes are untouched.
+        let raw = half(u16::from_le_bytes(
+            bytes[offset + 194..offset + 196].try_into().unwrap(),
+        ));
+        if raw.is_finite() && raw < 0. {
+            bytes[offset + 194..offset + 196].copy_from_slice(&0u16.to_le_bytes());
+        }
+        let binding = decode_native_refraction(&bytes, layout, half(program.edr_word))?;
+        if !bleed_positive && binding.bleed.opacity != 0. {
+            return Err(Error("producer branch contradicts bound bleed opacity"));
+        }
+        crate::air_optics::finite_background(
+            point,
+            &binding.uniforms,
+            source,
+            &binding.bleed,
+            inverse,
+            wide,
+        )
+    }
+    /// Explicit finite half-source foreground, using the original bound words.
+    pub fn evaluate_native_foreground(
+        &self,
+        edr_word: u16,
+        p: crate::air_foreground::Point,
+        source: &crate::air_optics::MipSource,
+    ) -> Result<Color> {
+        if !source.is_native_half() {
+            return Err(Error("finite foreground requires native-half source"));
+        }
+        let u = self.decode_foreground(edr_word)?;
+        crate::air_foreground::evaluate_finite(p, &u, |uv, lod| source.sample(uv, lod))
+    }
     pub fn decode_foreground(&self, edr_word: u16) -> Result<crate::air_foreground::Uniforms> {
         let p = binding_program_v1(self.layout, None, edr_word)?;
         let bytes = self.pack()?;
