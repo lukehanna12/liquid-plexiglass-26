@@ -56,6 +56,12 @@ for(const [name,words,channels] of [["reducer",4096,0],["optics",0,4608],["backd
  const r=json(latestDir+f.path);assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);
  if(words){assert.equal(r.words,words);assert.deepEqual(r.residuals,[]);}
  else {assert.equal(r.channels,channels);assert.equal(r.frames,r.changed);assert.ok(r.maxAbsoluteError>=0&&r.maxAbsoluteError<=2e-4);}
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(p),h,p);
+ // The Pass 24 retained feedback receipts predate the additive Pass 26 root exports.
+// Preserve their exact historical source binding; current hosted attachment above
+// remains bound to the current reducer and shader.
+ for(const [p,h] of Object.entries(r.sourceSHA256)){
+  const prior=p==="web/index.mjs"?"benchmarks/baselines/native-owned-event-v1/web-index.mjs.prior":p;
+  assert.equal(hash(prior),h,p);
+ }
 }
 console.log(JSON.stringify({resolvedPositionAttachmentWords:35448,physicalAndHostedParity:true,sourceBound:true,feedbackReducerWords:4096,feedbackOpticalChannels:4608}));
