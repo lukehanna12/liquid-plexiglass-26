@@ -37,12 +37,13 @@ fn words(v: &ResolvedMaterialVector, keys: &[ResolvedMaterialStyleKey]) -> Strin
 }
 #[test]
 fn owned_interactive_vector_residuals() {
-    let (mut n, mut mixed, mut residual) = (0, 0, 0);
+    let (mut n, mut mixed, mut residual, mut continuous, mut contexts) = (0, 0, 0, 0, 0);
+    let mut state = ResolvedMaterialSpringState::zero();
     for line in
         include_str!("../evidence/qualification/native-interactive-vector-v1/replay.tsv").lines()
     {
         let a: Vec<_> = line.split_whitespace().collect();
-        assert_eq!(a.len(), 9);
+        assert_eq!(a.len(), 11);
         let keys: Vec<_> = if a[3] == "-" {
             vec![]
         } else {
@@ -79,6 +80,25 @@ fn owned_interactive_vector_residuals() {
             .unwrap();
         assert_eq!(words(&s.position, &keys), a[7], "{line}");
         assert_eq!(s.finished, a[8] == "1");
+        if a[9] == "1" {
+            state = ResolvedMaterialSpringState::zero();
+            contexts += 1;
+        }
+        state = state
+            .advance(
+                ResolvedSpringParameters {
+                    response: 0.5,
+                    damping_fraction: 1.,
+                    blend_duration: 0.,
+                },
+                &lhs,
+                d(a[2]),
+                &orders,
+            )
+            .unwrap();
+        assert_eq!(words(&state.position, &keys), a[5], "{line}");
+        assert_eq!(state.finished, a[10] == "1", "{line}");
+        continuous += 1;
         if a[5] != a[7] {
             assert_eq!(a[0], "trace");
             assert_eq!(a[1], "1005");
@@ -88,5 +108,8 @@ fn owned_interactive_vector_residuals() {
         mixed += usize::from(keys.len() == 2);
         n += 1;
     }
-    assert_eq!((n, mixed, residual), (58, 24, 1));
+    assert_eq!(
+        (n, mixed, residual, continuous, contexts),
+        (58, 24, 1, 58, 8)
+    );
 }

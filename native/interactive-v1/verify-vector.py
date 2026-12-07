@@ -35,10 +35,11 @@ def check(name):
         if name=='trace-control':assert row['event'] is None
         elif row['event'] is not None:assert row['event']['id']==row['id']
     assert snapshots[-1]['snapshot']['actions']==([] if name=='trace-control' else [1010,1013])
-    c=collections.Counter();replay=[];residuals=[];target=None;base=1.;pending=None;observers=[]
+    c=collections.Counter();replay=[];residuals=[];target=None;base=1.;pending=None;observers=[];sequence=None;seq_target=None;seq_keys=None
     for r in j['rows']:
         site=r['site']
         if site=='observer':
+            sequence=mix.state();seq_target=None;seq_keys=None
             if target is not None:base=target
             target=struct.unpack('<f',int(r['word'],16).to_bytes(4,'little'))[0]
             observers.append([r['stage'],target]);c['observers']+=1
@@ -53,14 +54,23 @@ def check(name):
             t=m.D(r['time']);pred,done,_=mix.advance(mix.state(),mk(a,keys),(.5,1.,0.),t)
             p=pred[0]
             actual=vec(b,keys);candidate=position(p,keys)
+            reset=seq_target is None
+            if reset:seq_target=mk(a,keys);seq_keys=keys
+            assert seq_target==mk(a,keys) and seq_keys==keys
+            assert t>=sequence[3]-1/300-1e-9
+            sequence,seq_done,_=mix.advance(sequence,seq_target,(.5,1.,0.),t)
+            continuous=position(sequence[0],keys)
+            assert continuous==actual
+            c['continuousPositionMatch']+=1;c['continuousTerminalCandidate']+=seq_done
+            c['continuousContexts']+=reset
             c['spring']+=1;c['mixed']+=bool(keys);c['exactSubtract']+=1;c['zeroPairLanes']+=6
             c['scalarMatch']+=mix.W(p[0])==mix.W(b[0])
             c['styleWords']+=len(keys)
             c['styleMatch']+=sum(mix.W(x)==mix.W(y) for x,y in zip(p[2][:len(keys)],mk(b,keys)[2][:len(keys)]))
             c['allPositionMatch']+=candidate==actual;c['terminalCandidate']+=done
             if candidate!=actual:residuals.append({'stage':r['stage'],'elapsed':mix.W(t),'candidate':candidate,'observed':actual})
-            replay.append(' '.join([name,str(r['stage']),mix.W(t),','.join(keys) or '-',vec(a,keys),actual,vec(z,keys),candidate,str(int(done))]))
-            q=target if done else m.F(base+b[0]);pending=(q,r['stage'])
+            replay.append(' '.join([name,str(r['stage']),mix.W(t),','.join(keys) or '-',vec(a,keys),actual,vec(z,keys),candidate,str(int(done)),str(int(reset)),str(int(seq_done))]))
+            q=target if seq_done else m.F(base+b[0]);pending=(q,r['stage'])
         elif site=='descriptor':
             if pending is None:assert target is None;c['initialDescriptor']+=1;continue
             q,stage=pending;pending=None;assert stage==r['stage']

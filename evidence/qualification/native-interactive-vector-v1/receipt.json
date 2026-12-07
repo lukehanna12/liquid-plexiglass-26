@@ -20,6 +20,9 @@
       "counts": {
         "initialDescriptor": 1,
         "observers": 4,
+        "continuousPositionMatch": 32,
+        "continuousTerminalCandidate": 4,
+        "continuousContexts": 4,
         "spring": 32,
         "mixed": 12,
         "exactSubtract": 32,
@@ -70,6 +73,9 @@
       "counts": {
         "initialDescriptor": 1,
         "observers": 4,
+        "continuousPositionMatch": 26,
+        "continuousTerminalCandidate": 4,
+        "continuousContexts": 4,
         "spring": 26,
         "mixed": 12,
         "exactSubtract": 26,
@@ -110,5 +116,5 @@
       "positionResiduals": []
     }
   },
-  "replaySHA256": "b5d74074060a752ffa51bcaa4eebccfa1720afbc55ff7cb571b7c61be0e917c4"
+  "replaySHA256": "c5a6b23070c1de85335841eea4d91301df5ff236e00f3f02c04e2f08f67315de"
 }
