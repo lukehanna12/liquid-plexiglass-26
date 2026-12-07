@@ -141,6 +141,12 @@ export interface ContainerElementOwner {readonly groupId:Key;readonly sourceId:K
 export interface ContainerOwnershipChange<T> {readonly id:Key;readonly previous:T|null;readonly current:T|null}
 export interface ResolvedContainerOwnership {readonly groups:readonly ContainerOwnershipChange<ContainerGroupOwner>[];readonly elements:readonly ContainerOwnershipChange<ContainerElementOwner>[]}
 export function nativeResolvedContainerOwnership(previous:readonly ResolvedContainerGroup[],current:readonly ResolvedContainerGroup[]):ResolvedContainerOwnership;
+export interface ContainerTransferOwner {readonly parentId:Key;readonly groupId:Key;readonly sourceId:Key;readonly index:number}
+export interface ContainerTransferMember {readonly id:Key;readonly fromId:Key;readonly toId:Key;readonly rect:Rect;readonly cornerRadius:number}
+export interface ContainerTransferElement {readonly id:Key;readonly logicalId:Key;readonly rect:Rect;readonly cornerRadius:number}
+export interface ResolvedContainerTransferBranch {readonly parentId:Key;readonly index:number;readonly role:"outgoing"|"incoming";readonly phase:number;readonly faceOpacity:number;readonly refractionDistances:Vec2;readonly bleedDistances:Vec2;readonly group:ResolvedContainerGroup;readonly members:readonly ContainerTransferElement[]}
+export function nativeResolvedContainerTransfer(input:{from:ContainerTransferOwner;to:ContainerTransferOwner;members:readonly ContainerTransferMember[];style:"regular"|"clear";scheme:"dark"|"light";spacing:number;phase:number}):readonly ResolvedContainerTransferBranch[];
+export function resolveNativeContainerTransferBinding(branch:ResolvedContainerTransferBranch,binding:NativeBindingWordsV1,inputs:ResolvedFilterInputs,blurAlphas:readonly [number,number,number,number]):Readonly<{rawBytes:Uint8Array;normalized:ReturnType<typeof resolveNativeFilter>}>;
 export class GlassEffectContainer {
   constructor(options?:{spacing?:number|null});
   spacing:number; surfaces:Surface[];

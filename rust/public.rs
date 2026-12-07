@@ -2400,6 +2400,263 @@ pub fn native_resolved_container_group(
     })
 }
 
+/// Host-resolved owner identities and traversal order; not GPU resources.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContainerTransferOwner {
+    pub parent_id: String,
+    pub group_id: String,
+    pub source_id: String,
+    pub index: usize,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContainerTransferMember {
+    pub id: String,
+    pub from_id: String,
+    pub to_id: String,
+    pub rect: [f64; 4],
+    pub corner_radius: f64,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContainerTransferElement {
+    pub id: String,
+    pub logical_id: String,
+    pub rect: [f64; 4],
+    pub corner_radius: f64,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContainerTransferRole {
+    Outgoing,
+    Incoming,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedContainerTransferBranch {
+    pub parent_id: String,
+    pub index: usize,
+    pub role: ContainerTransferRole,
+    pub phase: f64,
+    pub face_opacity: f32,
+    pub refraction_distances: [f32; 2],
+    pub bleed_distances: [f32; 2],
+    pub group: ResolvedContainerGroup,
+    pub members: Vec<ContainerTransferElement>,
+}
+/// Bounded unchanged rounded-rectangle group moving between separate
+/// non-key containers. Full precision phase is a resolved animation value.
+pub fn native_resolved_container_transfer(
+    from: &ContainerTransferOwner,
+    to: &ContainerTransferOwner,
+    members: &[ContainerTransferMember],
+    style: Style,
+    scheme: Scheme,
+    spacing: f64,
+    phase: f64,
+) -> Result<Vec<ResolvedContainerTransferBranch>> {
+    if [
+        &from.parent_id,
+        &from.group_id,
+        &from.source_id,
+        &to.parent_id,
+        &to.group_id,
+        &to.source_id,
+    ]
+    .into_iter()
+    .any(|id| id.is_empty())
+        || from.parent_id == to.parent_id
+        || from.group_id == to.group_id
+        || from.source_id == to.source_id
+        || from.index == to.index
+        || style == Style::Identity
+        || !spacing.is_finite()
+        || spacing < 0.
+        || !phase.is_finite()
+        || !(0. ..=1.).contains(&phase)
+        || members.is_empty()
+    {
+        return Err(Error("invalid resolved container transfer"));
+    }
+    let (mut logical, mut generations) = (
+        std::collections::HashSet::new(),
+        std::collections::HashSet::new(),
+    );
+    for m in members {
+        let d = m.rect[2].min(m.rect[3]);
+        if m.id.is_empty()
+            || m.from_id.is_empty()
+            || m.to_id.is_empty()
+            || !logical.insert(&m.id)
+            || !generations.insert(&m.from_id)
+            || !generations.insert(&m.to_id)
+            || !finite(&m.rect)
+            || d < 1.
+            || !m.corner_radius.is_finite()
+            || m.corner_radius < 0.
+            || m.corner_radius > d / 2.
+        {
+            return Err(Error("invalid resolved transfer member"));
+        }
+    }
+    let branch = |owner: &ContainerTransferOwner,
+                  p: f64,
+                  role: ContainerTransferRole|
+     -> Result<ResolvedContainerTransferBranch> {
+        let elements: Vec<_> = members
+            .iter()
+            .map(|m| {
+                let [x, y, w, h] = m.rect;
+                let (dx, dy) = ((1. - p) * 8f64.min(0.1 * w), (1. - p) * 8f64.min(0.1 * h));
+                ContainerTransferElement {
+                    id: if role == ContainerTransferRole::Outgoing {
+                        m.from_id.clone()
+                    } else {
+                        m.to_id.clone()
+                    },
+                    logical_id: m.id.clone(),
+                    rect: [x - dx, y - dy, w + 2. * dx, h + 2. * dy],
+                    corner_radius: m.corner_radius,
+                }
+            })
+            .collect();
+        let mut lo = f64::INFINITY;
+        let mut hi = 0f64;
+        for m in &elements {
+            let d = m.rect[2].min(m.rect[3]);
+            lo = lo.min(d);
+            hi = hi.max(d);
+        }
+        let rects: Vec<_> = elements
+            .iter()
+            .map(|m| ResolvedContainerElement {
+                id: m.id.clone(),
+                rect: m.rect,
+            })
+            .collect();
+        let group = native_resolved_container_group(
+            &owner.group_id,
+            &owner.source_id,
+            spacing,
+            &rects,
+            Some(ResolvedContainerMaterial {
+                style,
+                scheme,
+                profile: ContainerMaterialProfile::Inactive,
+                min_dimension: lo,
+                max_dimension: hi,
+                progress: p,
+            }),
+        )?;
+        Ok(ResolvedContainerTransferBranch {
+            parent_id: owner.parent_id.clone(),
+            index: owner.index,
+            role,
+            phase: p,
+            face_opacity: p as f32,
+            refraction_distances: [(-p) as f32, (-0.5 * p) as f32],
+            bleed_distances: [p as f32, 0.],
+            group,
+            members: elements,
+        })
+    };
+    let mut out = Vec::with_capacity(2);
+    if phase < 1. {
+        out.push(branch(from, 1. - phase, ContainerTransferRole::Outgoing)?);
+    }
+    if phase > 0. {
+        out.push(branch(to, phase, ContainerTransferRole::Incoming)?);
+    }
+    out.sort_by_key(|b| b.index);
+    Ok(out)
+}
+
+#[derive(Clone, Debug)]
+pub struct ResolvedContainerTransferBinding {
+    pub raw_bytes: Vec<u8>,
+    pub normalized: crate::native_filter::Binding,
+}
+/// Project the admitted inactive transfer scalars through the qualified raw
+/// background writer. Blur alphas, color matrices, Context and source state
+/// remain explicit; no native raw draw is inferred from a mounted descriptor.
+pub fn resolve_native_container_transfer_binding(
+    branch: &ResolvedContainerTransferBranch,
+    words: &crate::native_filter::BindingWordsV1,
+    edr: f64,
+    mut q: crate::native_filter::Inputs,
+    blur_alphas: [f64; 4],
+) -> Result<ResolvedContainerTransferBinding> {
+    use crate::native_filter::{resolve_background_binding_v1, BackgroundScalarsV1};
+    let p = branch
+        .group
+        .filter
+        .ok_or(Error("missing transfer filter"))?;
+    let m = branch
+        .group
+        .material
+        .ok_or(Error("missing transfer material"))?;
+    if m.profile != ContainerMaterialProfile::Inactive
+        || branch.phase != m.progress
+        || !(branch.phase > 0. && branch.phase <= 1.)
+        || branch.phase as f32 != branch.face_opacity
+        || blur_alphas[0] != f64::from(branch.face_opacity)
+        || blur_alphas[1] != blur_alphas[2]
+        || blur_alphas[1] > blur_alphas[3]
+        || blur_alphas[3] > blur_alphas[0]
+        || blur_alphas
+            .iter()
+            .any(|x| !x.is_finite() || !(0. ..=1.).contains(x))
+    {
+        return Err(Error("invalid inactive transfer binding operands"));
+    }
+    q.blur_radius = p.blur_radius;
+    q.bleed_opacity = p.bleed_opacity;
+    q.bleed_blur_radius = p.bleed_blur_radius;
+    q.shadow_opacity = p.shadow_opacity;
+    q.shadow_blur_radius = p.shadow_blur_radius;
+    q.holding_tone_enabled = false;
+    let normalized = resolve_background_binding_v1(
+        words,
+        edr,
+        q,
+        BackgroundScalarsV1 {
+            inner_amount: p.inner_amount,
+            inner_height: p.inner_height,
+            outer_amount: p.outer_amount,
+            outer_height: p.outer_height,
+            thresholds: branch.refraction_distances.map(f64::from),
+            bleed_amount: p.bleed_amount,
+            bleed_height: p.bleed_height,
+            shadow_amount: p.shadow_amount,
+            shadow_height: p.shadow_height,
+            shadow_radius: p.shadow_radius,
+            shadow_contribution: p.shadow_vibrancy_contribution,
+            blur_alphas: [blur_alphas[0]; 4],
+            blur_distances: [-8., -4., -1., 2.],
+            bleed_distances: branch.bleed_distances.map(f64::from),
+            face_opacity: f64::from(branch.face_opacity),
+            shadow_distance_offset: 0.,
+            refraction_opacity: 0.,
+            holding_distances: [0.; 2],
+            holding_white: 1.,
+            preserve_hue: false,
+        },
+    )?;
+    let mut raw_bytes = normalized.bytes.clone();
+    let off = if words.layout == crate::native_filter::BindingLayoutV1::Base224 {
+        0
+    } else {
+        48
+    };
+    let a = blur_alphas.map(|x| x as f32);
+    for i in 0..4 {
+        let w = if i == 0 { a[0] } else { a[i - 1] - a[i] };
+        raw_bytes[off + 160 + 2 * i..off + 162 + 2 * i]
+            .copy_from_slice(&crate::output_color::half_bits(f64::from(w)).to_le_bytes());
+        raw_bytes[off + 168 + 2 * i..off + 170 + 2 * i].copy_from_slice(&0u16.to_le_bytes());
+    }
+    Ok(ResolvedContainerTransferBinding {
+        raw_bytes,
+        normalized,
+    })
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ContainerGroupOwner {
     pub source_id: String,

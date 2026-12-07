@@ -4,7 +4,7 @@ import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} 
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
-import {resolveNativeFilter,resolveNativeAppKitBindingV2,decodeNativeBindingV1,unpackNativeBindingV1} from "./native-filter.mjs";
+import {resolveNativeFilter,resolveNativeAppKitBindingV2,decodeNativeBindingV1,unpackNativeBindingV1,resolveNativeBackgroundBindingV1} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter,resolveNativeAppKitBindingV2};
@@ -674,6 +674,61 @@ export function nativeResolvedContainerOwnership(previous,current){
  const [pg,pe]=flatten(previous),[cg,ce]=flatten(current);
  const changes=(a,b)=>[...b.keys(),...Array.from(a.keys()).filter(k=>!b.has(k))].map(id=>({id,previous:a.get(id)??null,current:b.get(id)??null}));
  return freezeData({groups:changes(pg,cg),elements:changes(pe,ce)});
+}
+// Bounded full-group transfer between separate mounted containers. Phase is
+// a resolved solver output, not wall time or the narrowed face-opacity word.
+// Owner identities are explicitly supplied by the host at this frame.
+export function nativeResolvedContainerTransfer({from,to,members,style,scheme,spacing,phase}){
+ if(!from||!to||![from.parentId,from.groupId,from.sourceId,to.parentId,to.groupId,to.sourceId].every(key)||
+    from.parentId===to.parentId||from.groupId===to.groupId||from.sourceId===to.sourceId||
+    ![from.index,to.index].every(i=>Number.isSafeInteger(i)&&i>=0)||from.index===to.index||
+    !["regular","clear"].includes(style)||!["dark","light"].includes(scheme)||!unit(phase)||
+    !Number.isFinite(spacing)||spacing<0||!Array.isArray(members)||!members.length)throw RangeError("Invalid resolved container transfer");
+ const logical=new Set(),generations=new Set();
+ for(const m of members){
+  if(!m||![m.id,m.fromId,m.toId].every(key)||logical.has(m.id)||generations.has(m.fromId)||generations.has(m.toId)||m.fromId===m.toId||
+     !Array.isArray(m.rect)||m.rect.length!==4||!finite(m.rect)||Math.min(...m.rect.slice(2))<1||
+     !Number.isFinite(m.cornerRadius)||m.cornerRadius<0||m.cornerRadius>Math.min(...m.rect.slice(2))/2)throw RangeError("Invalid resolved transfer member");
+  logical.add(m.id);generations.add(m.fromId);generations.add(m.toId);
+ }
+ const branch=(owner,progress,role)=>{
+  const expanded=members.map(m=>{
+   const [x,y,w,h]=m.rect,dx=(1-progress)*Math.min(8,.1*w),dy=(1-progress)*Math.min(8,.1*h);
+   return {id:role==="outgoing"?m.fromId:m.toId,logicalId:m.id,rect:[x-dx,y-dy,w+2*dx,h+2*dy],cornerRadius:m.cornerRadius};
+  });
+  const ds=expanded.map(m=>Math.min(m.rect[2],m.rect[3]));
+  const extrema=ds.reduce(([lo,hi],d)=>[Math.min(lo,d),Math.max(hi,d)],[Infinity,0]);
+  const group=nativeResolvedContainerGroup({groupId:owner.groupId,sourceId:owner.sourceId,spacing,elements:expanded,
+   material:{style,scheme,profile:"inactive",minDimension:extrema[0],maxDimension:extrema[1],progress}});
+  return {parentId:owner.parentId,index:owner.index,role,phase:progress,faceOpacity:Math.fround(progress),
+   refractionDistances:[Math.fround(-progress),Math.fround(-.5*progress)],bleedDistances:[Math.fround(progress),0],group,members:expanded};
+ };
+ const branches=[];
+ if(phase<1)branches.push(branch(from,1-phase,"outgoing"));
+ if(phase>0)branches.push(branch(to,phase,"incoming"));
+ return freezeData(branches.sort((a,b)=>a.index-b.index));
+}
+// Bind the admitted inactive transfer scalars to the existing LPH layout.
+ // Exact blur alpha producer, current color matrices, Context, and capture
+ // remain explicit inputs. This is not an observed native raw binding join.
+export function resolveNativeContainerTransferBinding(branch,binding,inputs,blurAlphas){
+ const p=branch?.group?.filter,m=branch?.group?.material;
+ if(!p||m?.profile!=="inactive"||branch.phase!==m.progress||!(branch.phase>0&&branch.phase<=1)||
+    !Array.isArray(blurAlphas)||blurAlphas.length!==4||!blurAlphas.every(unit)||
+    blurAlphas[0]!==branch.faceOpacity||blurAlphas[1]!==blurAlphas[2]||blurAlphas[1]>blurAlphas[3]||blurAlphas[3]>blurAlphas[0]||
+    Math.fround(branch.phase)!==branch.faceOpacity)throw RangeError("Invalid inactive transfer binding operands");
+ const normalized=resolveNativeBackgroundBindingV1(binding,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:false},{
+  innerAmount:p.innerAmount,innerHeight:p.innerHeight,outerAmount:p.outerAmount,outerHeight:p.outerHeight,
+  thresholds:branch.refractionDistances,bleedAmount:p.bleedAmount,bleedHeight:p.bleedHeight,shadowAmount:p.shadowAmount,shadowHeight:p.shadowHeight,shadowRadius:p.shadowRadius,
+  shadowContribution:p.shadowVibrancyContribution,blurAlphas:Array(4).fill(blurAlphas[0]),blurDistances:[-8,-4,-1,2],bleedDistances:branch.bleedDistances,faceOpacity:branch.faceOpacity,
+  shadowDistanceOffset:0,refractionOpacity:0,holdingDistances:[0,0],holdingWhite:1,preserveHue:false
+ });
+ // Native direct zero-distance controls match the constant-first route.
+ // Preserve the independently supplied raw alpha words and zero distances;
+ // normalized dead ramp lanes are a separate owned execution projection.
+ const rawBytes=Uint8Array.from(normalized.bytes),d=new DataView(rawBytes.buffer,binding.layout==="base224"?0:48),a=blurAlphas.map(Math.fround);
+ for(let i=0;i<4;i++){d.setUint16(160+2*i,binary16Bits(i===0?a[0]:Math.fround(a[i-1]-a[i])),true);d.setUint16(168+2*i,0,true);}
+ return Object.freeze({rawBytes,normalized});
 }
 const sameContainerDescriptorIdentity=(a,b)=>{
  if(a.unionIdentity!==null||b.unionIdentity!==null)return a.unionIdentity!==null&&b.unionIdentity!==null&&a.unionIdentity.id===b.unionIdentity.id&&a.unionIdentity.namespace===b.unionIdentity.namespace;

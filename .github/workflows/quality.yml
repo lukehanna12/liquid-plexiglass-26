@@ -222,6 +222,8 @@ jobs:
         if: matrix.group == 'feedback-container'
       - run: node scripts/container-gpu-check.mjs
         if: matrix.group == 'feedback-container'
+      - run: node scripts/native-container-transfer-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
       - run: node scripts/native-material-v1-gpu-check.mjs
         if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v1-gpu-check.mjs
@@ -520,6 +522,9 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-cross.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-face.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-physical.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer-optics.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer-physical.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-strengthening.py
 
   temporal-integration-evidence:

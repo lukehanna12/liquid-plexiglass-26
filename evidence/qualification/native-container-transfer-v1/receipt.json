@@ -1,0 +1,109 @@
+{
+  "scope": "Owned non-key mounted model/presentation graphs and actual callback clock; user reported partial obstruction by another window and its shadow. No unobstructed or active native optical/pixel proof.",
+  "target": "25F80 / Apple M2 / G14G",
+  "startingCommit": "1b5071d9e4b07e057e725fe4951d833ab38652a8",
+  "sources": {
+    "Transition.swift": "e72c05cf4cadfa224ca378fbeb08664573ec2f0c073007260e5cca0bc4b8dd81",
+    "transfer-discovery-1.json": "8f1d1e69edf61f7b2a32ba56e7102fc84ae3f5342cd1ec747cb08aa91e519afa",
+    "transfer-discovery-0.json": "9f8ed677c7bd442c4ddd709f35a5992c950f46f3948ae10d9a2d552791f75d2b",
+    "transfer-held-1.json": "67afe3e7e4511f861c0620f682705869dab1759c5c971765de843ec0d926fd4a",
+    "transfer-held-0.json": "dff2e5390fd8c1f3560f8de43eb828eddfadc716d625af39355aeef9dc038fbe",
+    "discovery.json": "5ae9ee97efd9de0d0509a59d8c07f686b589271739ec5bde46b76554d6386a91",
+    "held.json": "4db11c1f2e8cdb530da72ecd9e962c92c42b5fa0f51cdd4026bf4375c13baa2f"
+  },
+  "prior": {
+    "evidence/qualification/native-container-v1/receipt.json": "99e4fa26dbce96b076b76433500bb0349565a384fb3201a2495b04f77944b81e",
+    "evidence/qualification/native-transition-control-closure/manifest.json": "1475c2e1e781a48eb7088ebace1d95e730b4663445cfce32867747dfa2d76b03",
+    "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json": "f8e160c8ac1cf27b20d1c655ce5d67a42860773d21193ac3740d2397d1ae17fd",
+    "evidence/qualification/native-mixed-strengthening-v1/receipt.json": "bc0263bb38e126a58f3d69385594f82727fbcb03b1948b2fc0b54dd16e664e4a"
+  },
+  "runs": {
+    "discovery-dark": {
+      "path": "discovery-dark.jsonl.gz",
+      "sha256": "41950aab9fbf65b404d593af5af2f5e9ea80857b070a2ace75d352648489659a",
+      "rawSHA256": "3a5373dae6352793c957fbfe7b2cecaf861c18bef0ddcc98fa337db44c63bfa7",
+      "stimuli": "discovery.json"
+    },
+    "discovery-light": {
+      "path": "discovery-light.jsonl.gz",
+      "sha256": "7357fc676874f6aef6aeff51273648a4576fd4093b5de500f1f64c39b2191f11",
+      "rawSHA256": "3dcea6052ec386291205654ff8d9348cca620921f85a369e67805ad4be8637ab",
+      "stimuli": "discovery.json"
+    },
+    "held-dark": {
+      "path": "held-dark.jsonl.gz",
+      "sha256": "79e5aded8db6dbeb3869d484ab71b55067dd69afffe70d23757bc8ac169de957",
+      "rawSHA256": "c51ce426e85a4ce19c1ecb80b66d9353cacc6f1fbfc375ed1f9e6158602a7986",
+      "stimuli": "held.json"
+    },
+    "held-light": {
+      "path": "held-light.jsonl.gz",
+      "sha256": "6110fea01454cd8dedca0fea52df9325df5385d57de9c5af69513c9edde1e0fa",
+      "rawSHA256": "db98f2eb833893d1ad39243649f00ff92ab6274f4c2df68c2e942ce36c5e1f09",
+      "stimuli": "held.json"
+    },
+    "transfer-discovery-0-dark": {
+      "path": "transfer-discovery-0-dark.jsonl.gz",
+      "sha256": "b4cb831f1a15fe8336c5320749a2313e196fe68f0ca0f9bfaf4d1776c4de3b7f",
+      "rawSHA256": "41c834575652d6f42ac8a18408d05a7130c1f82a835c042b8eebafab58b03eb2",
+      "stimuli": "transfer-discovery-0.json"
+    },
+    "transfer-discovery-1-dark": {
+      "path": "transfer-discovery-1-dark.jsonl.gz",
+      "sha256": "151c29412849f0a47137ecf2367638db33d60803300179eadaa47718845e372d",
+      "rawSHA256": "e726779ae68c3e0091abac6471c379b768ebbd6bf0ac1f80f2f9fef2ed548b76",
+      "stimuli": "transfer-discovery-1.json"
+    },
+    "transfer-held-0-light": {
+      "path": "transfer-held-0-light.jsonl.gz",
+      "sha256": "4adb2ad7c0c82186f5466dde06b7f7f8ecb6fd5301dda906f5f54ae98b846f41",
+      "rawSHA256": "1d023dc939b7a0fc45d43dccfe1fdeea59523eb00e6769a2a23c8957578a7226",
+      "stimuli": "transfer-held-0.json"
+    },
+    "transfer-held-1-light": {
+      "path": "transfer-held-1-light.jsonl.gz",
+      "sha256": "d2eb8a325ef428c0d383ce0d31c383f4a33337c74c9ca317549d39790ec47d61",
+      "rawSHA256": "95621f58951672659e0ddce6ed043689a77ece5742ad97fd7b5bbcd8a26161ec",
+      "stimuli": "transfer-held-1.json"
+    }
+  },
+  "physical": {
+    "transfer": {
+      "path": "physical-transfer.json",
+      "sha256": "fe16df63e4e0479d71db0cd0f8eb46859ca9e5c767d2c84fd5f9096c8d05e562"
+    },
+    "baseline": {
+      "path": "physical-baseline.json",
+      "sha256": "d5f58cd0e89275ae7df4591bbdbee49fe90f2c1cd6a1f1d709f6ce5707e77d98"
+    },
+    "strengthening": {
+      "path": "physical-strengthening.json",
+      "sha256": "341da03e33593af8d81a70052e141c1482aca08585086b44242d31cbeec0dcc4"
+    },
+    "time-scheduling": {
+      "path": "physical-time-scheduling.json",
+      "sha256": "90a6032edf3514e7fed80acedc4456f289fc142daacaf16fd269410f844f72e7"
+    },
+    "spatial": {
+      "path": "physical-spatial.json",
+      "sha256": "4122ee5953a932b954d9741d8ebceddbe7ff256d3ff73ec9051f46bc13b5821c"
+    },
+    "feedback-reducer": {
+      "path": "physical-feedback-reducer.json",
+      "sha256": "9bde48252c5e0b6c8dda85f45580eefe0891452a72d91f8df271815e58654ca1"
+    },
+    "feedback-optics": {
+      "path": "physical-feedback-optics.json",
+      "sha256": "63f5988aa69c309d6cf95012d02df46888de01e30c610b915e8777ce9dd2fc9d"
+    },
+    "feedback-backdrop": {
+      "path": "physical-feedback-backdrop.json",
+      "sha256": "f2056d88710fceab075b25aa7af31165337a2aa2c48fdbd369c84527dd5a0401"
+    },
+    "container": {
+      "path": "physical-container.json",
+      "sha256": "1ca359160c9074b2a6eefe3fc88af17952156e237587ba4d3bb32840f34363c3"
+    }
+  },
+  "opticalReceiptSHA256": "dcf243a9043f41c0b8de5eec39f15b5f11fa103a60a942cd8b006d99b7ea3df5"
+}

@@ -1,0 +1,26 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "counts": {
+    "N": 448,
+    "S": 12762,
+    "R": 384,
+    "A": 8123,
+    "T": 171,
+    "V": 2161,
+    "Q": 148,
+    "W": 1404,
+    "D": 680
+  },
+  "rows": 4431,
+  "words": 35448,
+  "residuals": [],
+  "fixtureSHA256": "f254cddf14c42ee56b1063def3887e2d9ef3f1392f8fc6bdd54da2211a8bb67a",
+  "reducerSHA256": "d02a8c15a80547ad364b282369d0d06433f71b47fc08e08ab6f03a98982e893b",
+  "shaderSHA256": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+  "scope": "Explicit CPU animation-position to half attachment transport; independent WGSL blend, not native implicit optical selection or presentation clock."
+}

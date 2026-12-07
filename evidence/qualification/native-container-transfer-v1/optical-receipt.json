@@ -1,0 +1,136 @@
+{
+  "scope": "Owned straight-field direct native shader, observed mounted scalar/alpha operands with independent owned texture/matrix/field contexts. Raw collapsed-zero vs normalized constant-first vs last control. Not an actual mounted draw binding or original compositor source.",
+  "counts": {
+    "cases": 20,
+    "nativeDrawsIncludingRepeat": 160,
+    "rawFirstWords": 20480,
+    "rawLastResiduals": 7695,
+    "nativeRepeatWords": 81920,
+    "finiteDeadLaneWords": 20480,
+    "independentWords": 20480,
+    "exact": 20480
+  },
+  "perCase": [
+    {
+      "name": "case-00-coincident",
+      "seed": 0,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-01-coincident",
+      "seed": 3,
+      "controlDifferentWords": 347
+    },
+    {
+      "name": "case-02-coincident",
+      "seed": 0,
+      "controlDifferentWords": 396
+    },
+    {
+      "name": "case-03-coincident",
+      "seed": 3,
+      "controlDifferentWords": 380
+    },
+    {
+      "name": "case-04-coincident",
+      "seed": 0,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-05-coincident",
+      "seed": 3,
+      "controlDifferentWords": 383
+    },
+    {
+      "name": "case-06-coincident",
+      "seed": 0,
+      "controlDifferentWords": 396
+    },
+    {
+      "name": "case-07-coincident",
+      "seed": 3,
+      "controlDifferentWords": 383
+    },
+    {
+      "name": "case-08-coincident",
+      "seed": 0,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-09-coincident",
+      "seed": 3,
+      "controlDifferentWords": 382
+    },
+    {
+      "name": "case-10-coincident",
+      "seed": 0,
+      "controlDifferentWords": 396
+    },
+    {
+      "name": "case-11-coincident",
+      "seed": 3,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-12-coincident",
+      "seed": 0,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-13-coincident",
+      "seed": 3,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-14-coincident",
+      "seed": 0,
+      "controlDifferentWords": 396
+    },
+    {
+      "name": "case-15-coincident",
+      "seed": 3,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-16-coincident",
+      "seed": 0,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-17-coincident",
+      "seed": 3,
+      "controlDifferentWords": 384
+    },
+    {
+      "name": "case-18-coincident",
+      "seed": 0,
+      "controlDifferentWords": 396
+    },
+    {
+      "name": "case-19-coincident",
+      "seed": 3,
+      "controlDifferentWords": 384
+    }
+  ],
+  "residuals": [],
+  "fixtureSHA256": "5dfb8fec6f0c242386c506fc735d1c61262b84ec3da5cacc16c3a3353abb8f1e",
+  "sources": {
+    "evidence/qualification/native-container-transfer-v1/direct-cases.json": "cc4c4f5067032fd1763f640b781d05beaeea278f769062ad224d26f977a2fd54",
+    "evidence/qualification/native-container-transfer-v1/direct-readbacks.json.gz": "ffa1a128b43aa69caa4450a8f47bfbfac3cf6d246df66f2825fbdc164d9216d2",
+    "evidence/qualification/native-container-transfer-v1/finite-cases.json": "bbd8914fa38d6dfa90419d0f86a49193221412da53e7b02d0a0faa3220d6e136",
+    "evidence/qualification/native-container-transfer-v1/finite-readbacks.json.gz": "d09d89215bf06a9721936a9b79f49681b644b01edacb7c4769cac1e64b8e95fd",
+    "evidence/qualification/native-container-transfer-v1/transfer.tsv": "ff1513a29f1153192997d18bf6a5bd153955705b6a73ca8dd88759ff1805b337",
+    "native/background-v1/Probe.swift": "6c18b2b2c87cb05b7c304b9d218210767c65fa1327b28c2c6476eef354ec4868",
+    "native/background-v1/spatial.py": "a496787c505b71638f048fb08b80fcc977431cec1b79ad6553d0dfb413b288ed",
+    "native/background-v1/cases.py": "7ab97e9da9396a96b5a80b5ddbda5f23c5b16626a61a7de3aeca7ff65b96db56",
+    "native/background-v1/replay.py": "95b1e7f62702aa1c871be9b1bb8c0c3270ecddb5c5e1bfb936442757b8b1160d",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-0-0.bin": "f7078584a342ef7418b7c85ab51daf48d510c14fa2a2898015095f37da1a4dda",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-0-1.bin": "b8a3d49a4607974c43a71e46d4a1745894010caf95fd7f26e45f830a65164c13",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-0-2.bin": "cd51d40a32797f243516a52c2218332ac56b7f3c42b9fa4714fffeb6de239e55",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-0-3.bin": "1793e52d351f50535e9eb86149a551200e0705ed4b3429b84708d246721f99d2",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-3-0.bin": "12e38a29adfd0217c8ee2225e919d9cfc82a68f8687142a2afa8c41aa8473217",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-3-1.bin": "8f7bd47a80d185ae70905d2f3ff98ac9c5a31ac04509d79b39b3c5986f84fcda",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-3-2.bin": "40e1de3d8aeb24cf0de94c9963002309fc59259776f1d446d69ce7f6086625fb",
+    "evidence/qualification/native-container-transfer-v1/direct-source/tex-3-3.bin": "135305ff2cd1529097c1986ee2840236ef65235d1f9cb1d6ce5ef4bbc69b7295"
+  }
+}

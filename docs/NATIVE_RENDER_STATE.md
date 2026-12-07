@@ -453,3 +453,7 @@ See [PASS24_HANDOFF.md](PASS24_HANDOFF.md). Explicit mixed spring state integrat
 ## Passes 23/24 strengthening
 
 See [PASS23_24_STRENGTHENING.md](PASS23_24_STRENGTHENING.md). Four-key actual native material vectors, multiple slot traversal orders, exact recurrence and full normal finish branch evidence extend the bounded domains of the existing vector and spring APIs. The ledger classifications and immutable baseline remain unchanged; no claim of unrestricted private producer or physical-clock equivalence.
+
+## Pass 25 bounded advance
+
+See [PASS25_HANDOFF.md](PASS25_HANDOFF.md). 420 mounted non-key layer frames, explicit complementary full-group transfer with actual callback time, expanded geometry and inactive material extrema, separate raw coincident and normalized binding, and 20,480 exact independent owned native optical words. Window occlusion/shadow was reported; no unobstructed mounted output claim. General identity/transition producer, original GPU resources, mixed material/interruptions and presentation remain open. Baseline and closure statuses unchanged.

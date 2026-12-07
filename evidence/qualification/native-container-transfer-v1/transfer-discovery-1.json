@@ -1,0 +1,162 @@
+[
+  {
+    "name": "initial",
+    "items": [
+      {
+        "id": 31,
+        "x": 28,
+        "y": 21,
+        "w": 53,
+        "h": 27,
+        "style": 1,
+        "tint": 0,
+        "union": -1,
+        "parent": 0,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      },
+      {
+        "id": 32,
+        "x": 144,
+        "y": 110,
+        "w": 104,
+        "h": 75,
+        "style": 1,
+        "tint": 2,
+        "union": -1,
+        "parent": 0,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      }
+    ],
+    "spacing": 11,
+    "animated": false,
+    "mode": 0,
+    "delay": 1.2,
+    "duration": 0.48
+  },
+  {
+    "name": "transfer",
+    "items": [
+      {
+        "id": 31,
+        "x": 28,
+        "y": 21,
+        "w": 53,
+        "h": 27,
+        "style": 1,
+        "tint": 0,
+        "union": -1,
+        "parent": 1,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      },
+      {
+        "id": 32,
+        "x": 144,
+        "y": 110,
+        "w": 104,
+        "h": 75,
+        "style": 1,
+        "tint": 2,
+        "union": -1,
+        "parent": 1,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      }
+    ],
+    "spacing": 11,
+    "animated": true,
+    "mode": 0,
+    "delay": 1.2,
+    "duration": 0.48
+  },
+  {
+    "name": "reverseTransfer",
+    "items": [
+      {
+        "id": 31,
+        "x": 28,
+        "y": 21,
+        "w": 53,
+        "h": 27,
+        "style": 1,
+        "tint": 0,
+        "union": -1,
+        "parent": 0,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      },
+      {
+        "id": 32,
+        "x": 144,
+        "y": 110,
+        "w": 104,
+        "h": 75,
+        "style": 1,
+        "tint": 2,
+        "union": -1,
+        "parent": 0,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      }
+    ],
+    "spacing": 11,
+    "animated": true,
+    "mode": 1,
+    "delay": 1.2,
+    "duration": 0.48
+  },
+  {
+    "name": "disabledTransfer",
+    "items": [
+      {
+        "id": 31,
+        "x": 28,
+        "y": 21,
+        "w": 53,
+        "h": 27,
+        "style": 1,
+        "tint": 0,
+        "union": -1,
+        "parent": 1,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      },
+      {
+        "id": 32,
+        "x": 144,
+        "y": 110,
+        "w": 104,
+        "h": 75,
+        "style": 1,
+        "tint": 2,
+        "union": -1,
+        "parent": 1,
+        "transition": 0,
+        "shape": 1,
+        "angle": 0,
+        "scale": 1
+      }
+    ],
+    "spacing": 11,
+    "animated": false,
+    "mode": 0,
+    "delay": 1.2,
+    "duration": 0.48
+  }
+]

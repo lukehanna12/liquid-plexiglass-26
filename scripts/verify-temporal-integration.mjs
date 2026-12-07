@@ -13,10 +13,11 @@ assert.equal(physical.adapter.vendor,"apple");assert.equal(physical.adapter.isFa
 const expected=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl",root+(strengthening?"frames.json":"fixture.json")];
 const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-feedback.mjs.prior";
 const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
+const priorCore="benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior";
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/backdrop-feedback.mjs"?(historical==="pass23"?pass23Reducer:priorReducer):p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/api-core.mjs"?priorCore:p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
 }
 check(physical,true);assert.deepEqual(physical.stats,stats);
 const newDir="evidence/qualification/native-material-vector-v2/";
@@ -31,7 +32,13 @@ const newest=JSON.parse(read(newestDir+"receipt.json")).physical[strengthening?"
 assert.equal(hash(newestDir+newest.path),newest.sha256);
 const repeat=JSON.parse(read(newestDir+newest.path));
 assert.equal(repeat.native,true);assert.equal(repeat.adapter.vendor,"apple");assert.equal(repeat.adapter.isFallbackAdapter,false);
-check(repeat);assert.deepEqual(repeat.stats,stats);
+check(repeat,"pass24");assert.deepEqual(repeat.stats,stats);
+const latestDir="evidence/qualification/native-container-transfer-v1/";
+const latest=JSON.parse(read(latestDir+"receipt.json")).physical[strengthening?"strengthening":"baseline"];
+assert.equal(hash(latestDir+latest.path),latest.sha256);
+const r25=JSON.parse(read(latestDir+latest.path));
+assert.equal(r25.native,true);assert.equal(r25.adapter.vendor,"apple");assert.equal(r25.adapter.isFallbackAdapter,false);
+check(r25);assert.deepEqual(r25.stats,stats);
 const fixture=temporalFrameFixture(strengthening),combined=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
 for(let i=0;i<8;i++){
  const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+(strengthening?"strengthening":"baseline")+"-"+i,"attachment.json")));

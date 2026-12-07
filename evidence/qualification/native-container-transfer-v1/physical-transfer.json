@@ -1,0 +1,31 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "cases": 20,
+  "words": 20480,
+  "exact": 20480,
+  "residuals": [],
+  "transfer": {
+    "channels": 2048,
+    "maxAbsoluteError": 1.1920928955078125e-7,
+    "branches": 16,
+    "nonzero": 16,
+    "distinct": 16,
+    "changed": 8,
+    "frames": 8
+  },
+  "sourceSHA256": {
+    "web/api-core.mjs": "219f4206d4a6a7fd8878055824125bdcf6bb9b4702d6680472330857495732b7",
+    "web/native-filter.mjs": "499036324c8269d49b6022ab2a1f150fef3b08c23f4b08b5e50dc68416a69b6b",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/air-optics.mjs": "91c9a18e5ff69e6fa1f45d5678f39101fabd264121b28213477df87379b4fa21",
+    "rust/public.rs": "84f4d0c20d151812f838ddc6efdf55d2e94e30b22ef27a099d6139bd8ad32448",
+    "evidence/qualification/native-container-transfer-v1/transfer.tsv": "ff1513a29f1153192997d18bf6a5bd153955705b6a73ca8dd88759ff1805b337",
+    "evidence/qualification/native-container-transfer-v1/optical-replay.tsv": "5dfb8fec6f0c242386c506fc735d1c61262b84ec3da5cacc16c3a3353abb8f1e"
+  },
+  "scope": "Owned normalized dead-ramp finite raw/normalized WGSL comparison to native raw direct readback; separately projected actual transfer geometry/phase with explicit owned source and matrix inputs, no original compositor output claim."
+}

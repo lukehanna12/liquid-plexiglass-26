@@ -9,13 +9,19 @@ const names=["api-core.mjs","native-compositor-gpu.mjs","native-compositor.wgsl"
 const hash=n=>createHash("sha256").update(readFileSync(new URL("../web/"+n,import.meta.url))).digest("hex");
 const sourceSHA256=Object.fromEntries(names.map(n=>[n,hash(n)]));
 const count=c=>c.stages.length*(c.width??64)*(c.height??4)*4;
-function check(r,expected,native){
+function check(r,expected,native,hashes=sourceSHA256){
  assert.equal(r.native,native);assert.deepEqual(r.cases,expected.map(c=>c.name));assert.equal(r.frames,expected.length);
- assert.equal(r.words,expected.reduce((n,c)=>n+count(c),0));assert.deepEqual(r.residuals,[]);assert.deepEqual(r.sourceSHA256,sourceSHA256);
+ assert.equal(r.words,expected.reduce((n,c)=>n+count(c),0));assert.deepEqual(r.residuals,[]);assert.deepEqual(r.sourceSHA256,hashes);
  if(native){assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);}
 }
 const evidence=p=>JSON.parse(readFileSync(new URL("../evidence/qualification/"+p,import.meta.url),"utf8"));
-check(evidence("native-spatial-frame-v1/webgpu-apple.json"),cases,true);
+const priorCoreHash=createHash("sha256").update(readFileSync(new URL("../benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior",import.meta.url))).digest("hex");
+check(evidence("native-spatial-frame-v1/webgpu-apple.json"),cases,true,{...sourceSHA256,"api-core.mjs":priorCoreHash});
+const transferDir="native-container-transfer-v1/";
+const receipt=evidence(transferDir+"receipt.json").physical.spatial;
+const raw=readFileSync(new URL("../evidence/qualification/"+transferDir+receipt.path,import.meta.url));
+assert.equal(createHash("sha256").update(raw).digest("hex"),receipt.sha256);
+check(JSON.parse(raw),cases,true);
 let words=0,frames=0;
 for(let s=0;s<8;s++){
  const r=JSON.parse(readFileSync(join(root,"spatial-frame-webgpu-"+s,"spatial.json"),"utf8"));
