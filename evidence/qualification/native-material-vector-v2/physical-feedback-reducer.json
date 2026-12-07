@@ -1,0 +1,17 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "words": 4096,
+  "residuals": [],
+  "sourceSHA256": {
+    "web/backdrop-feedback.mjs": "97201c22e8328fe88fc975905e2a9aacb93525fad2bf36790ec9bca5cac8f5ac",
+    "rust/backdrop_feedback.rs": "995e716680fbe659ae618b04ac19239d71da632432b66f5a71b61e3546a2d0c9",
+    "web/index.mjs": "b2d5c495ae8f5a6a398431e73d5bd1df8acdf95a8c9001576a5f2f4f940860b3",
+    "web/control-gpu.mjs": "01ff437afe1d65f489f401ee694ed538496b7ea46b6881dd1512bf37242fe67c",
+    "native/feedback-v1/Reducer.wgsl": "2c4d83e3d0f732e07ac92834f04659ba9676ea9a8782563f9f0b0fe3bfceab2f",
+    "scripts/native-feedback-v1-gpu-check.mjs": "8109e882d5e0b7b01697087635bc87c1decf4e74e94ce504316b95fa88370170"
+  }
+}

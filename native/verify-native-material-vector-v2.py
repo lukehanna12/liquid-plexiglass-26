@@ -69,6 +69,22 @@ def scale(a,f):
     s,p,k,t=a
     return F(s*F(f)),tuple(x*f for x in p),{i:x*f for i,x in k.items()},{
         i:tuple(F(x*F(f)) for x in v[:4])+(v[4],) for i,v in t.items()}
+def verify_source(path,expected):
+    # A future additive runtime review must retain the exact qualified bytes.
+    current=ROOT/path
+    if current.is_file() and sha(current.read_bytes())==expected:return
+    baseline=json.loads((ROOT/'evidence/release-baseline.json').read_text())
+    for records in baseline.values():
+        if not isinstance(records,list):continue
+        for record in records:
+            if not isinstance(record,dict) or record.get('path')!=path:continue
+            for field,blob in [('baselineSource','priorGitBlob'),('reviewedSource','gitBlob')]:
+                if field not in record or blob not in record:continue
+                data=(ROOT/record[field]).read_bytes()
+                if sha(data)!=expected:continue
+                assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==record[blob]
+                return
+    raise AssertionError(('qualified source unavailable',path,expected))
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--generate',action='store_true');args=parser.parse_args()
     receipt=json.loads((P/'receipt.json').read_text())
@@ -79,7 +95,16 @@ def main():
         x=receipt['physical'][name];b=(P/x['path']).read_bytes();assert sha(b)==x['sha256']
         d=json.loads(b);assert d['native'] and d['adapter']['vendor']=='apple' and not d['adapter']['isFallbackAdapter']
         assert d['stats']['frames']==n and d['stats']['words']==n*4096 and not d['residuals']
-        for f,h in d['sourceSHA256'].items():assert sha((ROOT/f).read_bytes())==h
+        for f,h in d['sourceSHA256'].items():verify_source(f,h)
+    for name in ('reducer','optics','backdrop'):
+        x=receipt['physical']['physical-feedback-'+name];b=(P/x['path']).read_bytes();assert sha(b)==x['sha256']
+        d=json.loads(b);assert d['adapter']['vendor']=='apple' and not d['adapter']['isFallbackAdapter']
+        if name=='reducer':assert d['words']==4096 and d['residuals']==[]
+        else:
+            frames=12 if name=='optics' else 4
+            assert d['frames']==d['changed']==frames and d['channels']==frames*384
+            assert 0<=d['maxAbsoluteError']<=2e-4
+        for f,h in d['sourceSHA256'].items():verify_source(f,h)
     counts={};rows=[]
     for name,r in receipt['batches'].items():
         raw=(P/r['path']).read_bytes();assert sha(raw)==r['sha256']

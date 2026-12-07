@@ -41,7 +41,9 @@
     "evidence/qualification/native-focus-coordinate/receipt.json": "6e2682e3ba8643195fda2c33d7ef43f1b319593cb87489cf1744a4361921cc60",
     "evidence/qualification/native-color-resolution/receipt.json": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
     "evidence/qualification/native-environment/receipt.json": "4ee0ffb3025e6e6d5e6555732d2b33c8475eec89bfdb7feab0850ce010ba4200",
-    "evidence/qualification/native-animation-strengthening-v1/receipt.json": "484f482fce10791f2ac1095cec76e616f18ffae3aca8d71b7648e2d0af37708b"
+    "evidence/qualification/native-animation-strengthening-v1/receipt.json": "484f482fce10791f2ac1095cec76e616f18ffae3aca8d71b7648e2d0af37708b",
+    "evidence/qualification/native-feedback-v1/receipt.json": "83ae5b6411d91dd58835471874ac457d6870991a75744430ad99f32f33ecc9b4",
+    "evidence/qualification/native-feedback-v1/gpu-receipt.json": "1d91860b7164cf5b4cd94161f5f0d2a27694c9c96fcdefcccdc2f3781404bfb4"
   },
   "colorCancellation": {
     "path": "color-cancellation.txt.gz",
@@ -68,6 +70,18 @@
     "physical-strengthening": {
       "path": "physical-strengthening.json",
       "sha256": "98fb62981c108276933f6bc8a8ee5c95ab99789fab12dcb9aafd23a954c51ccd"
+    },
+    "physical-feedback-reducer": {
+      "path": "physical-feedback-reducer.json",
+      "sha256": "1e0dd07308aebd163eea9bb135b03a0ab4e5745485a6aa235d76346366c0d287"
+    },
+    "physical-feedback-optics": {
+      "path": "physical-feedback-optics.json",
+      "sha256": "1c170e248ede980d15832bdd3ebcdcf8e54547442f0144ae8a20626ecaaf118c"
+    },
+    "physical-feedback-backdrop": {
+      "path": "physical-feedback-backdrop.json",
+      "sha256": "062f4c25a1107e9ec064ff717516defd81dbf9258374b617ebe4f1aa85366f54"
     }
   }
 }

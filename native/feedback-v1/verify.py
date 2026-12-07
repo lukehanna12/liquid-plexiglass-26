@@ -109,9 +109,14 @@ def build():
     assert (ROOT/"native/feedback-v1/Reducer.wgsl").is_file()
 
     gpu_receipt=load("gpu-receipt.json")
-    for path,h in gpu_receipt["sourceSHA256"].items():assert sha(ROOT/path)==h
+    # This immutable receipt describes the pre-Pass-23 runtime, not a later additive API.
+    # Recheck those exact source bytes; the new physical regression is verified separately.
+    prior=ROOT/"benchmarks/baselines/native-material-vector-v2"
+    archived={"web/backdrop-feedback.mjs":prior/"web-backdrop-feedback.mjs.prior",
+              "rust/backdrop_feedback.rs":prior/"rust-backdrop_feedback.rs.prior"}
+    for path,h in gpu_receipt["sourceSHA256"].items():assert sha(archived.get(path,ROOT/path))==h
     for path,h in gpu_receipt["reports"].items():assert sha(E/path)==h
-    return {"target":"25F80 / Apple M2 / G14G","scope":"owned non-key public controls, delegate-to-observer event order, settled descriptor, and instruction-derived independent finite arithmetic; no native resource join","counts":dict(counts),"targets":targets,"destination":observations,"actualNativeReductionResourceJoins":0,"actualNativeAggregateOperandJoins":0,"rawSHA256":{p.name:sha(p) for p in sorted(E.iterdir()) if p.is_file() and p.name not in ("receipt.json","gpu-receipt.json")},"sourceSHA256":{str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/"native/feedback-v1").iterdir()) if p.is_file()}}
+    return {"target":"25F80 / Apple M2 / G14G","scope":"owned non-key public controls, delegate-to-observer event order, settled descriptor, and instruction-derived independent finite arithmetic; no native resource join","counts":dict(counts),"targets":targets,"destination":observations,"actualNativeReductionResourceJoins":0,"actualNativeAggregateOperandJoins":0,"rawSHA256":{p.name:sha(p) for p in sorted(E.iterdir()) if p.is_file() and p.name not in ("receipt.json","gpu-receipt.json")},"sourceSHA256":{str(p.relative_to(ROOT)):sha(prior/"native-feedback-v1-verify.py.prior" if p.name=="verify.py" else p) for p in sorted((ROOT/"native/feedback-v1").iterdir()) if p.is_file()}}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--write",action="store_true");a=p.parse_args()
     r=build();out=E/"receipt.json"
