@@ -1216,9 +1216,12 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "native/verify-native-animation-transcendentals.py",
+        "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
       ],
-      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open.",
+      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons.",
       "qualification": "Direct native discovery and held-out numerical batches, retained instruction arithmetic and independent production replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
     },
     {
@@ -2840,9 +2843,12 @@
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
         "tests/native_animation_selection.rs",
-        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json"
+        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
+        "native/verify-native-animation-transcendentals.py",
+        "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
       ],
-      "limitation": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound.",
+      "limitation": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity.",
       "qualification": "768 native contexts, 15360 observations, 8556 nonterminal samples. Retained initial and held-out native samples, independent Python/Rust/JS. Pass 22 bounded repeated native observations and independent replay; no status promotion."
     },
     {
@@ -2862,9 +2868,12 @@
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
         "tests/native_animation_selection.rs",
-        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json"
+        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
+        "native/verify-native-animation-transcendentals.py",
+        "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
       ],
-      "limitation": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open.",
+      "limitation": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified.",
       "qualification": "1536 target-magnitude repeated native terminal boundary observations, 384 parameter contexts; exact sampled completion decisions across 15360 trajectory samples, bounded end-time replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
     },
     {

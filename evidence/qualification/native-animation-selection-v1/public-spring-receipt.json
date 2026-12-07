@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "contexts": 405,
+    "massExact": 405,
+    "nativeFinite": 360,
+    "stiffnessExact": 315,
+    "terminalBeyond8ULP": 205,
+    "terminalExact": 200
+  },
+  "scope": "Negative substitution control: public Spring construction and settlingDuration(target: 1, initialVelocity: iv, epsilon: 0.001) are not the Animation.interpolatingSpring terminal producer.",
+  "sha256": {
+    "SpringPublic.swift": "3206a29777e88b2e2d7ff87192b316f4b0a2be36cc844837be4019e0c95c0ca8",
+    "boundary1.jsonl": "35c44f4d36a027aff7aa7e9e37a747ffac515ad0b40f182e7faa247e0cc5c909",
+    "public-spring1.jsonl": "f45b7730c2114847cdeb5c50c909eb8aff3dbe84ed1fd6c5776a45ccde461c3a",
+    "public-spring2.jsonl": "f45b7730c2114847cdeb5c50c909eb8aff3dbe84ed1fd6c5776a45ccde461c3a"
+  },
+  "target": "macOS 26.5.1 (25F80), Apple M2"
+}
