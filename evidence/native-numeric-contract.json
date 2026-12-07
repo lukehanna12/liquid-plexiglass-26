@@ -476,12 +476,15 @@
         "docs/NATIVE_ENVIRONMENT.md",
         "docs/NATIVE_PUBLIC_RECTANGLES.md",
         "docs/NATIVE_TRANSFORM_SOURCE.md",
+        "docs/PASS26_HANDOFF.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/native-environment-contract.json",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-color-resolution/receipt.json",
+        "evidence/qualification/native-control-action-v1/receipt.json",
         "evidence/qualification/native-environment/recapture/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
+        "evidence/qualification/native-event-v1/receipt.json",
         "evidence/qualification/native-mounted-scale/receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "evidence/qualification/native-transform-source/public-receipt.json",
@@ -489,25 +492,34 @@
         "native/environment/recapture.py",
         "native/environment/settled_sources.py",
         "native/environment/verify.py",
+        "native/event-v1/verify-actions.py",
+        "native/event-v1/verify.py",
         "native/geometry/refinement/verify.py",
         "native/transform/verify_public.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-scale.test.mjs",
+        "tests/native-owned-control-action.test.mjs",
+        "tests/native-owned-view-hit.test.mjs",
         "tests/native-public-affine.test.mjs",
         "tests/native_mounted_scale.rs",
+        "tests/native_owned_control_action.rs",
+        "tests/native_owned_view_hit.rs",
         "tests/native_public_affine.rs"
       ],
       "registeredSourcePaths": [
         "demo/index.html",
         "demo/studio.mjs",
         "rust/lib.rs",
+        "rust/native_interaction.rs",
         "rust/public_sdk.rs",
+        "types/index.d.mts",
+        "web/native-interaction.mjs",
         "web/public-scalars.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 05: 420 inactive mounted affine observations across six explicit environment scales with backing scale 2; no active or arbitrary platform state claimed."
+      "residual": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 05: 420 inactive mounted affine observations across six explicit environment scales with backing scale 2; no active or arbitrary platform state claimed. Pass 26: confirmed 36 hidden non-key non-main inactive backing-scale-2 owned AppKit scenes, no view first responder; 52 non-key inactive programmatic control attempts in visible owned host. No positive key/active/focus state qualified."
     },
     {
       "id": "env-public",
@@ -559,33 +571,48 @@
       "id": "event-dispatch",
       "ledgerStatus": "open",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Actual pointer, gesture, keyboard, focus and cancellation state unestablished.",
+      "rule": "Actual pointer, gesture, keyboard, focus and cancellation state unestablished. Pass 26 hidden owned sendEvent attempts had no callbacks; separate enabled programmatic control actions qualify discrete caller-supplied identity, explicit value and nil binding transaction, not physical event or scheduler.",
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "docs/PASS26_HANDOFF.md",
+        "evidence/qualification/native-control-action-v1/receipt.json",
+        "evidence/qualification/native-event-v1/receipt.json",
+        "native/event-v1/verify-actions.py",
+        "native/event-v1/verify.py",
+        "tests/native-owned-control-action.test.mjs",
+        "tests/native-owned-view-hit.test.mjs",
+        "tests/native_owned_control_action.rs",
+        "tests/native_owned_view_hit.rs"
       ],
       "registeredSourcePaths": [
         "demo/index.html",
         "demo/studio.mjs",
+        "rust/lib.rs",
         "rust/native_interaction.rs",
+        "types/index.d.mts",
         "web/native-interaction.mjs"
       ],
-      "residual": "Native pointer, gesture, keyboard, focus, cancellation and event ordering."
+      "residual": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open."
     },
     {
       "id": "event-hit-test",
-      "ledgerStatus": "portable",
-      "contract": "continuous",
-      "rule": "Portable logical real arithmetic evaluated at final sampling; native-coordinate precision is not viewport zoom. Explicit f64 rebase and finite f32 dispatch/fallback; reject exhausted representation, no fixed optical raster. Pass 10 supplies explicit final sample locations and viewport for native vertex coverage diagnostics; exact ideal dyadic edge equations retain three edge-sensitive 4x residuals, not a universal AA or native subpixel rule. Pass 20 explicit owned original-source finite spatial frame route evaluates logical geometry at fresh final samples and preserves separate source lattice; 53 complete scenes exact, three 4x density cases retain 29 stage-word differences. Pass 21 strengthening: 56 exact temporal frames in named 1x straight-strip domain, authored half coverage/EDR and logical geometry projection; conservative current recapture, not native reuse inference. Default continuous route and arbitrary native automatic frame unresolved.",
+      "ledgerStatus": "bounded-native",
+      "contract": "owned-hit",
+      "rule": "Owned inactive axis-aligned AppKit frame/bounds coordinates and positive scales, exact logical binary64 conversion with explicit parent and child flips, half-open physical edge inclusion and reverse child priority. Finite tested rectangles and full-content Glass wrappers only; no pixel grid, arbitrary affine precision, nonrectangular ownership, private hit geometry, capture or event dispatch proof.",
       "evidence": [
-        "docs/EVIDENCE_POLICY.md",
         "docs/NATIVE_CONTROLS.md",
-        "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
-        "web/precision.mjs"
+        "docs/PASS26_HANDOFF.md",
+        "evidence/qualification/native-event-v1/receipt.json",
+        "native/event-v1/verify.py",
+        "tests/native-owned-view-hit.test.mjs",
+        "tests/native_owned_view_hit.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
+        "rust/lib.rs",
         "rust/native_controls.rs",
         "rust/native_interaction.rs",
+        "types/index.d.mts",
         "web/control-captures.mjs",
         "web/control-evidence.mjs",
         "web/control-gpu.mjs",
@@ -593,7 +620,7 @@
         "web/native-controls.mjs",
         "web/native-interaction.mjs"
       ],
-      "residual": "Portable hit geometry and routing; native ownership and gesture arbitration."
+      "residual": "Portable hit geometry and routing; native ownership and gesture arbitration. Native public AppKit direct hitTest: 36 inactive invisible owned scenes, 17,568 exact hit queries and 34,056 local-coordinate fields including independent repeat pairs; 180 declared geometry nodes and 540 coordinate-basis points. Axis-aligned logical frame/bounds conversions, flipped edge ownership, reverse child priority, hidden exclusion, disabled button remains geometric target, full-size Glass content passthrough. Rotation, arbitrary hit shapes, hardware dispatch, capture, gesture arbitration, focus and SwiftUI private ownership remain open."
     },
     {
       "id": "event-hover",
@@ -4386,9 +4413,11 @@
         "docs/PASS21_HANDOFF.md",
         "docs/PASS21_STRENGTHENING.md",
         "docs/PASS22_STRENGTHENING.md",
+        "docs/PASS26_HANDOFF.md",
         "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
         "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
         "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "evidence/qualification/native-control-action-v1/receipt.json",
         "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "evidence/qualification/native-temporal-frame-v1/receipt.json",
@@ -4396,6 +4425,7 @@
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/event-v1/verify-actions.py",
         "native/temporal-frame-v1/mounted.py",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/strengthening.py",
@@ -4405,23 +4435,27 @@
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-animation-strengthening.test.mjs",
+        "tests/native-owned-control-action.test.mjs",
         "tests/native-temporal-frame.test.mjs",
         "tests/native-time-scheduling.test.mjs",
         "tests/native_animation_strengthening.rs",
+        "tests/native_owned_control_action.rs",
         "tests/native_temporal_frame.rs",
         "tests/native_time_scheduling.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/native_interaction.rs",
         "rust/public.rs",
         "rust/window_appearance.rs",
         "types/index.d.mts",
         "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs",
+        "web/native-interaction.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference."
+      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference. Pass 26: 32 actual enabled programmatic binding joins and 128 observed override/leaf checkpoints, exact 360 app-state fields across 36 sent actions including repeats. Explicit declared modifiers and caller-provided visits; root checkpoint unobserved, no private transaction identity, hardware input, batching, scheduler or animation-default proof."
     },
     {
       "id": "time-transaction-resolved-traversal",
