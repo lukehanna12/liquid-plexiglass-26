@@ -16,3 +16,5 @@ export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./v
 export {resolvedNativeAnimationDescriptor,resolvedNativeAnimationPreset,resolvedTemporalZero,resolvedTemporalStep,resolvedTemporalDispatch,resolvedTemporalSpatialStages,renderResolvedTemporalFrame} from "./api-rendering-frame.mjs";
 export {nativeOwnedViewHitTest} from "./native-interaction.mjs";
 export {nativeOwnedControlAction} from "./native-interaction.mjs";
+
+export {nativeResolvedBackdropStyleFace} from "./native-interaction.mjs";

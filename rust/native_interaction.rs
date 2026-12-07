@@ -276,3 +276,34 @@ pub fn owned_control_action(
         }),
     })
 }
+
+/// Explicit two-style Regular light-host face from a resolved binary64 dark
+/// style weight. Black and premultiplied fill must be supplied; neither has
+/// an exact automatic mixed-branch law. The caller selects the observed route.
+pub fn resolved_backdrop_style_face(
+    luminance: f32,
+    dark_weight: f64,
+    black: f32,
+    premultiplied_fill: [f32; 4],
+) -> crate::Result<crate::native_filter::Matrix> {
+    if !(0. ..=1.).contains(&luminance)
+        || !(0. ..=1.).contains(&dark_weight)
+        || !(0. ..=1.).contains(&black)
+        || !premultiplied_fill.iter().all(|x| (0. ..=1.).contains(x))
+        || premultiplied_fill[..3]
+            .iter()
+            .any(|x| *x > premultiplied_fill[3])
+    {
+        return Err(crate::Error("invalid resolved style face"));
+    }
+    let light = crate::backdrop_feedback::native_backdrop_face(luminance, Scheme::Light)?;
+    let dark = crate::backdrop_feedback::native_backdrop_face(luminance, Scheme::Dark)?;
+    // Two separately rounded Float32 products and a rounded Float32 sum.
+    let white = light.white * (1. - dark_weight) as f32 + dark.white * dark_weight as f32;
+    Ok(crate::native_filter::Matrix {
+        white,
+        black,
+        saturation: 1.,
+        premultiplied_fill,
+    })
+}

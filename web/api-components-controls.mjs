@@ -18,3 +18,5 @@ export {glassProminentButtonStyle} from "./api-core.mjs";
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
 export {nativeOwnedViewHitTest} from "./native-interaction.mjs";
 export {nativeOwnedControlAction} from "./native-interaction.mjs";
+
+export {nativeResolvedBackdropStyleFace} from "./native-interaction.mjs";

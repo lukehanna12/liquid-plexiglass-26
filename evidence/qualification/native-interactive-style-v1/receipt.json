@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2",
+  "scope": "Resolved two-style Regular light-host white coefficient from continuous mixed vector, explicit observed black/fill and independent derived half binding; not a private focus/event producer or native output proof.",
+  "sources": {
+    "OwnedStyleHeld.swift": "63c5f52f390b86654a9447792b3508c2d4a308cd9833348b40c08f19757d979d",
+    "held-control-snapshots.jsonl.gz": "cfeda92ae382d85297924620fa04e3d8dfb9c6676559f4f13553edfec68f3459",
+    "held-control.json.gz": "c8d041505a2777e15cc5b23a3047b6da0014b183d9c8b31ad7ec2a86f7b4c32f",
+    "held-event-snapshots.jsonl.gz": "f52a9604aabb88f3234958db05115118fac214427e2744e8a1b8afd1aba0917f",
+    "held-event.json.gz": "0cbb4a967e7d54807457bdea03ca7d840514d21d74328973e20671e8cad34168"
+  },
+  "retained": {
+    "native/interactive-v1/verify-vector.py": "e256a67949fc7c69c4e6548b3d371d83ffd87102e3b5ce6db52a8eb48a5a85d2",
+    "native/verify-native-material-vector-v2.py": "34c3ce1b4b810de1f7b0b7968eab837b9e3981a02286df92530aebfac4e044bf",
+    "native/verify-native-mixed-spring.py": "c582edb00341361817449530f4dcc82a3c6a213b4f856b2a37c5255d2c3a6f68",
+    "native/verify-native-mixed-spring-face.py": "af02247f65733a8d78bc6f536621f35673e0e31efd2c93da086782804563077d",
+    "native/tint-v4/verify.py": "d3ae4f9d3a2dd4ef4bf133e1873cc3941ba86bfa5a39c9d17f5bddea0c9d3313",
+    "evidence/qualification/native-interactive-vector-v1/receipt.json": "d1a5b58756269cde53dced150caee7500a6a426c499dcfd0adb48bdf9601c00f",
+    "evidence/qualification/native-interactive-vector-v1/interactive_trace.py": "03982172306177e5089da2290e06561fe276f8ae8801685c708dab7327486106",
+    "evidence/qualification/native-interactive-vector-v1/trace.json.gz": "b579385b5b0093504c411a8812b7dc89daa2c147bf59a4560d4b4f47b27fe925",
+    "evidence/qualification/native-interactive-vector-v1/trace-snapshots.jsonl.gz": "1a478d85266cc44af59837ca01bb3edf61abef57af954ee1d56dd595c3d9f709",
+    "evidence/qualification/native-interactive-vector-v1/trace-control.json.gz": "986c1e73f97fe4ad0cd428b192a6dbd29f8e01f0cdc5c5b3cc580dc0a83d4aac",
+    "evidence/qualification/native-interactive-vector-v1/trace-control-snapshots.jsonl.gz": "84d278b28568276e43d777fefdb58ad0b049b7d5ec01ef0345f7af02ab818b0a"
+  },
+  "runs": {
+    "trace": {
+      "counts": {
+        "initialDescriptors": 1,
+        "positions": 32,
+        "singleSamples": 20,
+        "oldResidual:black": 7,
+        "weightedResidual:black": 3,
+        "oldResidual:white": 11,
+        "weightedResidual:white": 0,
+        "oldResidual:alpha": 17,
+        "weightedResidual:alpha": 8,
+        "mixedSamples": 12,
+        "qualifiedWhite": 12,
+        "derivedHalfWords": 144
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.125
+        ],
+        [
+          1006,
+          0.875
+        ],
+        [
+          1011,
+          0.25
+        ]
+      ],
+      "residuals": [
+        {
+          "stage": 0,
+          "time": "3fc8f7e4de200000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "cf27da3e",
+          "observed": "d027da3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fd1c7b000900000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "1c68ee3e",
+          "observed": "1d68ee3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fdbf80187700000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "db59fc3e",
+          "observed": "dc59fc3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fe0cc35e4700000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "2b7cfe3e",
+          "observed": "2c7cfe3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fe5e1ba96200000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "1fb5ff3e",
+          "observed": "20b5ff3e"
+        },
+        {
+          "stage": 1006,
+          "time": "3fbeeb313c000000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "26e9a43e",
+          "observed": "22e9a43e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fdd4e410b600000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "47ec283f",
+          "observed": "46ec283f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fdd4e410b600000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "249ba63e",
+          "observed": "259ba63e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe9a785f8d00000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "bdaf2c3f",
+          "observed": "beaf2c3f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe9a785f8d00000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "4932a03e",
+          "observed": "4832a03e"
+        },
+        {
+          "stage": 1011,
+          "time": "3fc832969ce00000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "20ec063f",
+          "observed": "21ec063f"
+        }
+      ]
+    },
+    "trace-control": {
+      "counts": {
+        "initialDescriptors": 1,
+        "positions": 26,
+        "singleSamples": 14,
+        "oldResidual:black": 7,
+        "weightedResidual:black": 4,
+        "oldResidual:white": 11,
+        "weightedResidual:white": 0,
+        "oldResidual:alpha": 14,
+        "weightedResidual:alpha": 5,
+        "mixedSamples": 12,
+        "qualifiedWhite": 12,
+        "derivedHalfWords": 144
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.125
+        ],
+        [
+          1006,
+          0.875
+        ],
+        [
+          1011,
+          0.25
+        ]
+      ],
+      "residuals": [
+        {
+          "stage": 0,
+          "time": "3fdc1089cce00000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "db59fc3e",
+          "observed": "dc59fc3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fe215178e000000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "65fefe3e",
+          "observed": "66fefe3e"
+        },
+        {
+          "stage": 1004,
+          "time": "3fbb2b7830000000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "ed9d463e",
+          "observed": "ec9d463e"
+        },
+        {
+          "stage": 1006,
+          "time": "3fbf04d286000000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "26e9a43e",
+          "observed": "22e9a43e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe3d767e9a80000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "b6112c3f",
+          "observed": "b5112c3f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe3d767e9a80000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "dc42a13e",
+          "observed": "dd42a13e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe8fe4121c00000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "09a92c3f",
+          "observed": "0aa92c3f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe8fe4121c00000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "e03da03e",
+          "observed": "df3da03e"
+        },
+        {
+          "stage": 1012,
+          "time": "3fd12c498da00000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "92e9133f",
+          "observed": "93e9133f"
+        }
+      ]
+    },
+    "held-event": {
+      "counts": {
+        "initialDescriptors": 1,
+        "positions": 28,
+        "singleSamples": 18,
+        "oldResidual:black": 6,
+        "weightedResidual:black": 3,
+        "oldResidual:white": 10,
+        "weightedResidual:white": 1,
+        "oldResidual:alpha": 14,
+        "weightedResidual:alpha": 8,
+        "mixedSamples": 10,
+        "qualifiedWhite": 10,
+        "derivedHalfWords": 120
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.1875
+        ],
+        [
+          1006,
+          0.8125
+        ],
+        [
+          1011,
+          0.3125
+        ]
+      ],
+      "residuals": [
+        {
+          "stage": 0,
+          "time": "3fda3e79ee100000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "193bfb3e",
+          "observed": "1a3bfb3e"
+        },
+        {
+          "stage": 1005,
+          "time": "3fd73ba696400000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "4c91d93d",
+          "observed": "4b91d93d"
+        },
+        {
+          "stage": 1005,
+          "time": "3fe1a5b7cfe00000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "1e1aa43e",
+          "observed": "1d1aa43e"
+        },
+        {
+          "stage": 1005,
+          "time": "3feef3a647f80000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "2549a23e",
+          "observed": "2449a23e"
+        },
+        {
+          "stage": 1006,
+          "time": "3fc1b7d57d400000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "4875b93e",
+          "observed": "4775b93e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe16c070e580000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "d5801b3f",
+          "observed": "d4801b3f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fe16c070e580000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "fb4cb23e",
+          "observed": "fc4cb23e"
+        },
+        {
+          "stage": 1012,
+          "time": "3fdb43872c700000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "ece9153f",
+          "observed": "ede9153f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe1167620f00000",
+          "mixed": false,
+          "field": "white",
+          "predicted": "95c4373f",
+          "observed": "94c4373f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe1167620f00000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "e950173f",
+          "observed": "ea50173f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe3ef7164c80000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "0bb8173f",
+          "observed": "0cb8173f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe6d316cd180000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "95e3173f",
+          "observed": "96e3173f"
+        }
+      ]
+    },
+    "held-control": {
+      "counts": {
+        "initialDescriptors": 1,
+        "positions": 32,
+        "singleSamples": 18,
+        "oldResidual:black": 11,
+        "weightedResidual:black": 4,
+        "oldResidual:white": 15,
+        "weightedResidual:white": 2,
+        "oldResidual:alpha": 20,
+        "weightedResidual:alpha": 10,
+        "mixedSamples": 14,
+        "qualifiedWhite": 14,
+        "derivedHalfWords": 168
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.1875
+        ],
+        [
+          1006,
+          0.8125
+        ],
+        [
+          1011,
+          0.3125
+        ]
+      ],
+      "residuals": [
+        {
+          "stage": 0,
+          "time": "3fe05c7b72a80000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "ae43fe3e",
+          "observed": "af43fe3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fe32557b1500000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "0a49ff3e",
+          "observed": "0b49ff3e"
+        },
+        {
+          "stage": 0,
+          "time": "3fe5fbc973c00000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "a8b7ff3e",
+          "observed": "a9b7ff3e"
+        },
+        {
+          "stage": 1004,
+          "time": "3fb851cedc000000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "07e1fe3e",
+          "observed": "08e1fe3e"
+        },
+        {
+          "stage": 1005,
+          "time": "3fd7f840cb100000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "9416d53d",
+          "observed": "9316d53d"
+        },
+        {
+          "stage": 1005,
+          "time": "3feffaeebc980000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "2549a23e",
+          "observed": "2449a23e"
+        },
+        {
+          "stage": 1006,
+          "time": "3fb7e5a78f000000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "9c5e883e",
+          "observed": "9d5e883e"
+        },
+        {
+          "stage": 1007,
+          "time": "3fd8470c99600000",
+          "mixed": true,
+          "field": "black",
+          "predicted": "bcd1153f",
+          "observed": "bdd1153f"
+        },
+        {
+          "stage": 1007,
+          "time": "3fd8470c99600000",
+          "mixed": true,
+          "field": "alpha",
+          "predicted": "ae08bc3e",
+          "observed": "ad08bc3e"
+        },
+        {
+          "stage": 1011,
+          "time": "3f73cdd240000000",
+          "mixed": false,
+          "field": "black",
+          "predicted": "4e931c3f",
+          "observed": "4f931c3f"
+        },
+        {
+          "stage": 1011,
+          "time": "3f73cdd240000000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "7f39b03e",
+          "observed": "7e39b03e"
+        },
+        {
+          "stage": 1011,
+          "time": "3fb815336e000000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "c59adb3e",
+          "observed": "c69adb3e"
+        },
+        {
+          "stage": 1011,
+          "time": "3fc853d5e7800000",
+          "mixed": false,
+          "field": "white",
+          "predicted": "c55e5d3f",
+          "observed": "c45e5d3f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fde4c8c23500000",
+          "mixed": false,
+          "field": "white",
+          "predicted": "5deb383f",
+          "observed": "5ceb383f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe242d08be80000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "b587173f",
+          "observed": "b687173f"
+        },
+        {
+          "stage": 1012,
+          "time": "3fe4faf842e80000",
+          "mixed": false,
+          "field": "alpha",
+          "predicted": "f7cc173f",
+          "observed": "f8cc173f"
+        }
+      ]
+    }
+  },
+  "replaySHA256": "9cebe0b1dcea247ecdc9322b0987b99d371879cf4d92aa3481ce1e671b1f238e",
+  "totals": {
+    "initialDescriptors": 4,
+    "positions": 118,
+    "singleSamples": 70,
+    "oldResidual:black": 31,
+    "weightedResidual:black": 14,
+    "oldResidual:white": 47,
+    "weightedResidual:white": 3,
+    "oldResidual:alpha": 65,
+    "weightedResidual:alpha": 31,
+    "mixedSamples": 48,
+    "qualifiedWhite": 48,
+    "derivedHalfWords": 576
+  }
+}

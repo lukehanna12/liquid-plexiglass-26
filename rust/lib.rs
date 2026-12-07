@@ -1999,7 +1999,7 @@ pub mod components {
         pub use crate::native_interaction::ButtonEvent;
         pub use crate::native_interaction::ButtonState;
         pub use crate::native_interaction::{
-            appearance, resolved_appearance, ResolvedButtonAppearance,
+            appearance, resolved_appearance, resolved_backdrop_style_face, ResolvedButtonAppearance,
         };
         pub use crate::native_interaction::{
             owned_control_action, OwnedControlAction, OwnedControlValue,

@@ -1,4 +1,5 @@
 // Native measured stable button appearance, separated from authored optical interaction.
+import {nativeBackdropFace} from "./backdrop-feedback.mjs";
 const validScheme=s=>s==="dark"||s==="light";
 function matrix(sign,a){
  return Object.freeze([1,0,0,0,sign,0,1,0,0,sign,0,0,1,0,sign,0,0,0,Math.fround(a),0]);
@@ -78,4 +79,16 @@ export function nativeOwnedControlAction({kind,previous,requested,eventID,enable
  const delivered=kind!=="slider"||previous!==requested;
  return Object.freeze({eventID,kind,value:delivered?requested:previous,
   bindingTransaction:delivered?Object.freeze({animation:null,disablesAnimations:false}):null});
+}
+
+// Observed two-style Regular light-host face route. The supplied binary64
+// dark weight is already resolved from the mixed spring. Black and fill
+// remain explicit: their candidate weighted laws have native residuals.
+export function nativeResolvedBackdropStyleFace(luminance,darkWeight,black,fill){
+ const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+ if(!unit(luminance)||!unit(darkWeight)||!unit(black)||!Array.isArray(fill)||fill.length!==4||
+    !fill.every(unit)||fill.slice(0,3).some(x=>x>fill[3]))throw RangeError("Invalid resolved style face");
+ const f=Math.fround,light=nativeBackdropFace(luminance,"light"),dark=nativeBackdropFace(luminance,"dark");
+ const white=f(f(light.white*f(1-darkWeight))+f(dark.white*f(darkWeight)));
+ return Object.freeze({white,black:f(black),saturation:1,fill:Object.freeze(fill.map(f))});
 }

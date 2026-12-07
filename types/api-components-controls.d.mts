@@ -33,3 +33,5 @@ export {nativeOwnedViewHitTest} from "./index.mjs";
 export type {OwnedHitView,OwnedViewHit} from "./index.mjs";
 export {nativeOwnedControlAction} from "./index.mjs";
 export type {OwnedControlActionInput,OwnedControlActionResult} from "./index.mjs";
+
+export {nativeResolvedBackdropStyleFace} from "./index.mjs";
