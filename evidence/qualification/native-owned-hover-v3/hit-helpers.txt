@@ -1,0 +1,234 @@
+(lldb) image list AppKit SwiftUI
+[  0] CF57A4FC-4BE3-3D95-B543-D744E8718B26 0x000000018acaf000 /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+[  1] 90F7FA24-A280-3E8A-A62D-148B11BFC28D 0x00000001bb51b000 /System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI
+(lldb) disassemble -n "-[NSView _convertPointFromSuperview:test:]" --bytes
+AppKit`-[NSView _convertPointFromSuperview:test:]:
+    0x18ae370e8 <+0>:   0xd503237f   pacibsp
+    0x18ae370ec <+4>:   0xa9bc5ff8   stp    x24, x23, [sp, #-0x40]!
+    0x18ae370f0 <+8>:   0xa90157f6   stp    x22, x21, [sp, #0x10]
+    0x18ae370f4 <+12>:  0xa9024ff4   stp    x20, x19, [sp, #0x20]
+    0x18ae370f8 <+16>:  0xa9037bfd   stp    x29, x30, [sp, #0x30]
+    0x18ae370fc <+20>:  0x9100c3fd   add    x29, sp, #0x30
+    0x18ae37100 <+24>:  0xaa0303f5   mov    x21, x3
+    0x18ae37104 <+28>:  0xaa0203f3   mov    x19, x2
+    0x18ae37108 <+32>:  0xaa0003f4   mov    x20, x0
+    0x18ae3710c <+36>:  0xf0328d17   adrp   x23, 414115
+    0x18ae37110 <+40>:  0xb9897ee8   ldrsw  x8, [x23, #0x97c]
+    0x18ae37114 <+44>:  0x3ce86800   ldr    q0, [x0, x8]
+    0x18ae37118 <+48>:  0x3dc00041   ldr    q1, [x2]
+    0x18ae3711c <+52>:  0x4ee0d420   fsub.2d v0, v1, v0
+    0x18ae37120 <+56>:  0x3d800040   str    q0, [x2]
+    0x18ae37124 <+60>:  0xf0328d08   adrp   x8, 414115
+    0x18ae37128 <+64>:  0xb988e908   ldrsw  x8, [x8, #0x8e8]
+    0x18ae3712c <+68>:  0xf8686800   ldr    x0, [x0, x8]
+    0x18ae37130 <+72>:  0xb4000080   cbz    x0, 0x18ae37140           ; <+88>
+    0x18ae37134 <+76>:  0x5e180401   mov    d1, v0[1]
+    0x18ae37138 <+80>:  0x9454f86a   bl     0x18c3752e0               ; objc_msgSend$inverseTransformPoint:
+    0x18ae3713c <+84>:  0x6d000660   stp    d0, d1, [x19]
+    0x18ae37140 <+88>:  0xf0328d08   adrp   x8, 414115
+    0x18ae37144 <+92>:  0xb9898508   ldrsw  x8, [x8, #0x984]
+    0x18ae37148 <+96>:  0xf8686a80   ldr    x0, [x20, x8]
+    0x18ae3714c <+100>: 0xf0328d18   adrp   x24, 414115
+    0x18ae37150 <+104>: 0xb4000100   cbz    x0, 0x18ae37170           ; <+136>
+    0x18ae37154 <+108>: 0xb988d308   ldrsw  x8, [x24, #0x8d0]
+    0x18ae37158 <+112>: 0xb8686808   ldr    w8, [x0, x8]
+    0x18ae3715c <+116>: 0x37380108   tbnz   w8, #0x7, 0x18ae3717c     ; <+148>
+    0x18ae37160 <+120>: 0x94550018   bl     0x18c3771c0               ; objc_msgSend$isFlipped
+    0x18ae37164 <+124>: 0xaa0003f6   mov    x22, x0
+    0x18ae37168 <+128>: 0x350000f5   cbnz   w21, 0x18ae37184          ; <+156>
+    0x18ae3716c <+132>: 0x1400000f   b      0x18ae371a8               ; <+192>
+    0x18ae37170 <+136>: 0x52800016   mov    w22, #0x0                 ; =0
+    0x18ae37174 <+140>: 0x35000095   cbnz   w21, 0x18ae37184          ; <+156>
+    0x18ae37178 <+144>: 0x1400000c   b      0x18ae371a8               ; <+192>
+    0x18ae3717c <+148>: 0x530b2d16   ubfx   w22, w8, #11, #1
+    0x18ae37180 <+152>: 0x34000155   cbz    w21, 0x18ae371a8          ; <+192>
+    0x18ae37184 <+156>: 0xb9897ee8   ldrsw  x8, [x23, #0x97c]
+    0x18ae37188 <+160>: 0x8b080288   add    x8, x20, x8
+    0x18ae3718c <+164>: 0x6d411504   ldp    d4, d5, [x8, #0x10]
+    0x18ae37190 <+168>: 0x6d400660   ldp    d0, d1, [x19]
+    0x18ae37194 <+172>: 0x6f00e402   movi.2d v2, #0000000000000000
+    0x18ae37198 <+176>: 0x6f00e403   movi.2d v3, #0000000000000000
+    0x18ae3719c <+180>: 0xaa1603e0   mov    x0, x22
+    0x18ae371a0 <+184>: 0x943dc68e   bl     0x18bda8bd8               ; symbol stub for: NSMouseInRect
+    0x18ae371a4 <+188>: 0x34000460   cbz    w0, 0x18ae37230           ; <+328>
+    0x18ae371a8 <+192>: 0xb988d308   ldrsw  x8, [x24, #0x8d0]
+    0x18ae371ac <+196>: 0xb8686a88   ldr    w8, [x20, x8]
+    0x18ae371b0 <+200>: 0x37380088   tbnz   w8, #0x7, 0x18ae371c0     ; <+216>
+    0x18ae371b4 <+204>: 0xaa1403e0   mov    x0, x20
+    0x18ae371b8 <+208>: 0x94550002   bl     0x18c3771c0               ; objc_msgSend$isFlipped
+    0x18ae371bc <+212>: 0x14000002   b      0x18ae371c4               ; <+220>
+    0x18ae371c0 <+216>: 0x530b2d00   ubfx   w0, w8, #11, #1
+    0x18ae371c4 <+220>: 0x6b0002df   cmp    w22, w0
+    0x18ae371c8 <+224>: 0x540000e0   b.eq   0x18ae371e4               ; <+252>
+    0x18ae371cc <+228>: 0xb9897ee8   ldrsw  x8, [x23, #0x97c]
+    0x18ae371d0 <+232>: 0x8b080288   add    x8, x20, x8
+    0x18ae371d4 <+236>: 0xfd400d00   ldr    d0, [x8, #0x18]
+    0x18ae371d8 <+240>: 0xfd400661   ldr    d1, [x19, #0x8]
+    0x18ae371dc <+244>: 0x1e613800   fsub   d0, d0, d1
+    0x18ae371e0 <+248>: 0xfd000660   str    d0, [x19, #0x8]
+    0x18ae371e4 <+252>: 0xf0328d08   adrp   x8, 414115
+    0x18ae371e8 <+256>: 0xb9897108   ldrsw  x8, [x8, #0x970]
+    0x18ae371ec <+260>: 0x38686a88   ldrb   w8, [x20, x8]
+    0x18ae371f0 <+264>: 0x372000e8   tbnz   w8, #0x4, 0x18ae3720c     ; <+292>
+    0x18ae371f4 <+268>: 0xf0328d08   adrp   x8, 414115
+    0x18ae371f8 <+272>: 0xb9897908   ldrsw  x8, [x8, #0x978]
+    0x18ae371fc <+276>: 0x3ce86a80   ldr    q0, [x20, x8]
+    0x18ae37200 <+280>: 0x3dc00261   ldr    q1, [x19]
+    0x18ae37204 <+284>: 0x4e61d400   fadd.2d v0, v0, v1
+    0x18ae37208 <+288>: 0x14000008   b      0x18ae37228               ; <+320>
+    0x18ae3720c <+292>: 0xb03b34c8   adrp   x8, 485017
+    0x18ae37210 <+296>: 0x9133b901   add    x1, x8, #0xcee
+    0x18ae37214 <+300>: 0xaa1403e0   mov    x0, x20
+    0x18ae37218 <+304>: 0x943dd6f4   bl     0x18bdacde8               ; symbol stub for: objc_getAssociatedObject
+    0x18ae3721c <+308>: 0x6d400660   ldp    d0, d1, [x19]
+    0x18ae37220 <+312>: 0x9454f830   bl     0x18c3752e0               ; objc_msgSend$inverseTransformPoint:
+    0x18ae37224 <+316>: 0x6e180420   mov.d  v0[1], v1[0]
+    0x18ae37228 <+320>: 0x3d800260   str    q0, [x19]
+    0x18ae3722c <+324>: 0x52800020   mov    w0, #0x1                  ; =1
+    0x18ae37230 <+328>: 0xa9437bfd   ldp    x29, x30, [sp, #0x30]
+    0x18ae37234 <+332>: 0xa9424ff4   ldp    x20, x19, [sp, #0x20]
+    0x18ae37238 <+336>: 0xa94157f6   ldp    x22, x21, [sp, #0x10]
+    0x18ae3723c <+340>: 0xa8c45ff8   ldp    x24, x23, [sp], #0x40
+    0x18ae37240 <+344>: 0xd65f0fff   retab
+(lldb) disassemble -n "$s7SwiftUI13NSHostingViewC7hitTestySo6NSViewCSgSo7CGPointVFTo" --bytes
+SwiftUI`hitTest:
+    0x1bbd945ec <+0>:  0xd503237f   pacibsp
+    0x1bbd945f0 <+4>:  0x6dbd23e9   stp    d9, d8, [sp, #-0x30]!
+    0x1bbd945f4 <+8>:  0xa9014ff4   stp    x20, x19, [sp, #0x10]
+    0x1bbd945f8 <+12>: 0xa9027bfd   stp    x29, x30, [sp, #0x20]
+    0x1bbd945fc <+16>: 0x910083fd   add    x29, sp, #0x20
+    0x1bbd94600 <+20>: 0x4ea11c28   mov.16b v8, v1
+    0x1bbd94604 <+24>: 0x4ea01c09   mov.16b v9, v0
+    0x1bbd94608 <+28>: 0x943084d6   bl     0x1bc9b5960               ; symbol stub for: objc_retain
+    0x1bbd9460c <+32>: 0xaa0003f4   mov    x20, x0
+    0x1bbd94610 <+36>: 0x4ea91d20   mov.16b v0, v9
+    0x1bbd94614 <+40>: 0x4ea81d01   mov.16b v1, v8
+    0x1bbd94618 <+44>: 0x97ffff83   bl     0x1bbd94424               ; SwiftUI.NSHostingView.hitTest(__C.CGPoint) -> Swift.Optional<__C.NSView>
+    0x1bbd9461c <+48>: 0xaa0003f3   mov    x19, x0
+    0x1bbd94620 <+52>: 0xaa1403e0   mov    x0, x20
+    0x1bbd94624 <+56>: 0x943084cb   bl     0x1bc9b5950               ; symbol stub for: objc_release
+    0x1bbd94628 <+60>: 0xaa1303e0   mov    x0, x19
+    0x1bbd9462c <+64>: 0xa9427bfd   ldp    x29, x30, [sp, #0x20]
+    0x1bbd94630 <+68>: 0xa9414ff4   ldp    x20, x19, [sp, #0x10]
+    0x1bbd94634 <+72>: 0x6cc323e9   ldp    d9, d8, [sp], #0x30
+    0x1bbd94638 <+76>: 0xd50323ff   autibsp
+    0x1bbd9463c <+80>: 0xca1e07d0   eor    x16, x30, x30, lsl #1
+    0x1bbd94640 <+84>: 0xb6f00050   tbz    x16, #0x3e, 0x1bbd94648   ; <+92>
+    0x1bbd94644 <+88>: 0xd4388e20   brk    #0xc471
+    0x1bbd94648 <+92>: 0x14308496   b      0x1bc9b58a0               ; symbol stub for: objc_autoreleaseReturnValue
+(lldb) disassemble -n "$s7SwiftUI13NSHostingViewC7hitTestySo6NSViewCSgSo7CGPointVF" --bytes
+SwiftUI`hitTest:
+    0x1bbd94424 <+0>:   0xd503237f   pacibsp
+    0x1bbd94428 <+4>:   0xd10183ff   sub    sp, sp, #0x60
+    0x1bbd9442c <+8>:   0x6d0123e9   stp    d9, d8, [sp, #0x10]
+    0x1bbd94430 <+12>:  0xa9025ff8   stp    x24, x23, [sp, #0x20]
+    0x1bbd94434 <+16>:  0xa90357f6   stp    x22, x21, [sp, #0x30]
+    0x1bbd94438 <+20>:  0xa9044ff4   stp    x20, x19, [sp, #0x40]
+    0x1bbd9443c <+24>:  0xa9057bfd   stp    x29, x30, [sp, #0x50]
+    0x1bbd94440 <+28>:  0x910143fd   add    x29, sp, #0x50
+    0x1bbd94444 <+32>:  0x4ea11c28   mov.16b v8, v1
+    0x1bbd94448 <+36>:  0x4ea01c09   mov.16b v9, v0
+    0x1bbd9444c <+40>:  0xf9400288   ldr    x8, [x20]
+    0x1bbd94450 <+44>:  0xb017f417   adrp   x23, 196225
+    0x1bbd94454 <+48>:  0xf945fef7   ldr    x23, [x23, #0xbf8]
+    0x1bbd94458 <+52>:  0xf94002e9   ldr    x9, [x23]
+    0x1bbd9445c <+56>:  0x8a080130   and    x16, x9, x8
+    0x1bbd94460 <+60>:  0xaa1403f1   mov    x17, x20
+    0x1bbd94464 <+64>:  0xf2ed5c31   movk   x17, #0x6ae1, lsl #48
+    0x1bbd94468 <+68>:  0xdac11a30   autda  x16, x17
+    0x1bbd9446c <+72>:  0xaa1003f1   mov    x17, x16
+    0x1bbd94470 <+76>:  0xdac147f1   xpacd  x17
+    0x1bbd94474 <+80>:  0xeb11021f   cmp    x16, x17
+    0x1bbd94478 <+84>:  0x54000040   b.eq   0x1bbd94480               ; <+92>
+    0x1bbd9447c <+88>:  0xd4388e40   brk    #0xc472
+    0x1bbd94480 <+92>:  0xaa1003f3   mov    x19, x16
+    0x1bbd94484 <+96>:  0xf017efe8   adrp   x8, 196095
+    0x1bbd94488 <+100>: 0xf947f100   ldr    x0, [x8, #0xfe0]
+    0x1bbd9448c <+104>: 0x94308529   bl     0x1bc9b5930               ; symbol stub for: objc_opt_self
+    0x1bbd94490 <+108>: 0x943b3ae4   bl     0x1bcc63020               ; objc_msgSend$sharedApplication
+    0x1bbd94494 <+112>: 0xaa1d03fd   mov    x29, x29
+    0x1bbd94498 <+116>: 0x9430853a   bl     0x1bc9b5980               ; symbol stub for: objc_retainAutoreleasedReturnValue
+    0x1bbd9449c <+120>: 0xaa0003f6   mov    x22, x0
+    0x1bbd944a0 <+124>: 0x943b1b28   bl     0x1bcc5b140               ; objc_msgSend$currentEvent
+    0x1bbd944a4 <+128>: 0xaa1d03fd   mov    x29, x29
+    0x1bbd944a8 <+132>: 0x94308536   bl     0x1bc9b5980               ; symbol stub for: objc_retainAutoreleasedReturnValue
+    0x1bbd944ac <+136>: 0xaa0003f5   mov    x21, x0
+    0x1bbd944b0 <+140>: 0xaa1603e0   mov    x0, x22
+    0x1bbd944b4 <+144>: 0x94308527   bl     0x1bc9b5950               ; symbol stub for: objc_release
+    0x1bbd944b8 <+148>: 0xb40002b5   cbz    x21, 0x1bbd9450c          ; <+232>
+    0x1bbd944bc <+152>: 0xaa1503e0   mov    x0, x21
+    0x1bbd944c0 <+156>: 0x943b3eb0   bl     0x1bcc63f80               ; objc_msgSend$type
+    0x1bbd944c4 <+160>: 0xaa0003f6   mov    x22, x0
+    0x1bbd944c8 <+164>: 0xaa1503e0   mov    x0, x21
+    0x1bbd944cc <+168>: 0x94308521   bl     0x1bc9b5950               ; symbol stub for: objc_release
+    0x1bbd944d0 <+172>: 0xf10046df   cmp    x22, #0x11
+    0x1bbd944d4 <+176>: 0x540001c1   b.ne   0x1bbd9450c               ; <+232>
+    0x1bbd944d8 <+180>: 0xaa1403e8   mov    x8, x20
+    0x1bbd944dc <+184>: 0xf2ed5c28   movk   x8, #0x6ae1, lsl #48
+    0x1bbd944e0 <+188>: 0xf9400289   ldr    x9, [x20]
+    0x1bbd944e4 <+192>: 0xf94002ea   ldr    x10, [x23]
+    0x1bbd944e8 <+196>: 0x8a090150   and    x16, x10, x9
+    0x1bbd944ec <+200>: 0xdac11910   autda  x16, x8
+    0x1bbd944f0 <+204>: 0xf9408608   ldr    x8, [x16, #0x108]
+    0x1bbd944f4 <+208>: 0xf8686a88   ldr    x8, [x20, x8]
+    0x1bbd944f8 <+212>: 0xb01b82a9   adrp   x9, 225365
+    0x1bbd944fc <+216>: 0x91118129   add    x9, x9, #0x460            ; direct field offset for SwiftUI.PointerBridge.hasPointerCustomizations : Swift.Bool
+    0x1bbd94500 <+220>: 0xf9400129   ldr    x9, [x9]
+    0x1bbd94504 <+224>: 0x38696908   ldrb   w8, [x8, x9]
+    0x1bbd94508 <+228>: 0x36000468   tbz    w8, #0x0, 0x1bbd94594     ; <+368>
+    0x1bbd9450c <+232>: 0x97e13127   bl     0x1bb5e09a8               ; AXIsClientMakingRequest
+    0x1bbd94510 <+236>: 0x34000260   cbz    w0, 0x1bbd9455c           ; <+312>
+    0x1bbd94514 <+240>: 0xa9450a61   ldp    x1, x2, [x19, #0x50]
+    0x1bbd94518 <+244>: 0xd2800000   mov    x0, #0x0                  ; =0
+    0x1bbd9451c <+248>: 0x94003cbe   bl     0x1bbda3814               ; type metadata accessor for SwiftUI.NSHostingView
+    0x1bbd94520 <+252>: 0xf01e3ee1   adrp   x1, 247775
+    0x1bbd94524 <+256>: 0x9130c021   add    x1, x1, #0xc30            ; protocol witness table for SwiftUI.NSHostingView<τ_0_0> : SwiftUI.HitTestingLeafPlatformView in SwiftUI
+    0x1bbd94528 <+260>: 0x4ea91d20   mov.16b v0, v9
+    0x1bbd9452c <+264>: 0x4ea81d01   mov.16b v1, v8
+    0x1bbd94530 <+268>: 0xa9457bfd   ldp    x29, x30, [sp, #0x50]
+    0x1bbd94534 <+272>: 0xa9444ff4   ldp    x20, x19, [sp, #0x40]
+    0x1bbd94538 <+276>: 0xa94357f6   ldp    x22, x21, [sp, #0x30]
+    0x1bbd9453c <+280>: 0xa9425ff8   ldp    x24, x23, [sp, #0x20]
+    0x1bbd94540 <+284>: 0x6d4123e9   ldp    d9, d8, [sp, #0x10]
+    0x1bbd94544 <+288>: 0x910183ff   add    sp, sp, #0x60
+    0x1bbd94548 <+292>: 0xd50323ff   autibsp
+    0x1bbd9454c <+296>: 0xca1e07d0   eor    x16, x30, x30, lsl #1
+    0x1bbd94550 <+300>: 0xb6f00050   tbz    x16, #0x3e, 0x1bbd94558   ; <+308>
+    0x1bbd94554 <+304>: 0xd4388e20   brk    #0xc471
+    0x1bbd94558 <+308>: 0x140f4103   b      0x1bc164964               ; SwiftUI.HitTestingLeafPlatformView.pointContainmentHitTest(__C.CGPoint) -> Swift.Optional<__C.NSView>
+    0x1bbd9455c <+312>: 0x4ea91d20   mov.16b v0, v9
+    0x1bbd94560 <+316>: 0x4ea81d01   mov.16b v1, v8
+    0x1bbd94564 <+320>: 0xd2c00020   mov    x0, #0x100000000          ; =4294967296
+    0x1bbd94568 <+324>: 0xa9457bfd   ldp    x29, x30, [sp, #0x50]
+    0x1bbd9456c <+328>: 0xa9444ff4   ldp    x20, x19, [sp, #0x40]
+    0x1bbd94570 <+332>: 0xa94357f6   ldp    x22, x21, [sp, #0x30]
+    0x1bbd94574 <+336>: 0xa9425ff8   ldp    x24, x23, [sp, #0x20]
+    0x1bbd94578 <+340>: 0x6d4123e9   ldp    d9, d8, [sp, #0x10]
+    0x1bbd9457c <+344>: 0x910183ff   add    sp, sp, #0x60
+    0x1bbd94580 <+348>: 0xd50323ff   autibsp
+    0x1bbd94584 <+352>: 0xca1e07d0   eor    x16, x30, x30, lsl #1
+    0x1bbd94588 <+356>: 0xb6f00050   tbz    x16, #0x3e, 0x1bbd94590   ; <+364>
+    0x1bbd9458c <+360>: 0xd4388e20   brk    #0xc471
+    0x1bbd94590 <+364>: 0x17ffbf9b   b      0x1bbd843fc               ; SwiftUI.NSHostingView.hitTest(_: __C.CGPoint, cacheKey: Swift.Optional<Swift.UInt32>) -> Swift.Optional<__C.NSView>
+    0x1bbd94594 <+368>: 0xa9450a61   ldp    x1, x2, [x19, #0x50]
+    0x1bbd94598 <+372>: 0xd2800000   mov    x0, #0x0                  ; =0
+    0x1bbd9459c <+376>: 0x94003c9e   bl     0x1bbda3814               ; type metadata accessor for SwiftUI.NSHostingView
+    0x1bbd945a0 <+380>: 0xa90003f4   stp    x20, x0, [sp]
+    0x1bbd945a4 <+384>: 0x9022bde8   adrp   x8, 284604
+    0x1bbd945a8 <+388>: 0x9139e901   add    x1, x8, #0xe7a
+    0x1bbd945ac <+392>: 0x910003e0   mov    x0, sp
+    0x1bbd945b0 <+396>: 0x4ea91d20   mov.16b v0, v9
+    0x1bbd945b4 <+400>: 0x4ea81d01   mov.16b v1, v8
+    0x1bbd945b8 <+404>: 0x943084ce   bl     0x1bc9b58f0               ; symbol stub for: objc_msgSendSuper2
+    0x1bbd945bc <+408>: 0xaa1d03fd   mov    x29, x29
+    0x1bbd945c0 <+412>: 0xa9457bfd   ldp    x29, x30, [sp, #0x50]
+    0x1bbd945c4 <+416>: 0xa9444ff4   ldp    x20, x19, [sp, #0x40]
+    0x1bbd945c8 <+420>: 0xa94357f6   ldp    x22, x21, [sp, #0x30]
+    0x1bbd945cc <+424>: 0xa9425ff8   ldp    x24, x23, [sp, #0x20]
+    0x1bbd945d0 <+428>: 0x6d4123e9   ldp    d9, d8, [sp, #0x10]
+    0x1bbd945d4 <+432>: 0x910183ff   add    sp, sp, #0x60
+    0x1bbd945d8 <+436>: 0xd50323ff   autibsp
+    0x1bbd945dc <+440>: 0xca1e07d0   eor    x16, x30, x30, lsl #1
+    0x1bbd945e0 <+444>: 0xb6f00050   tbz    x16, #0x3e, 0x1bbd945e8   ; <+452>
+    0x1bbd945e4 <+448>: 0xd4388e20   brk    #0xc471
+    0x1bbd945e8 <+452>: 0x143084e6   b      0x1bc9b5980               ; symbol stub for: objc_retainAutoreleasedReturnValue

@@ -1,0 +1,97 @@
+(lldb) disassemble --frame --bytes
+AppKit`-[NSView hitTest:]:
+->  0x18ae36f6c <+0>:   0xd503237f   pacibsp
+    0x18ae36f70 <+4>:   0xd101c3ff   sub    sp, sp, #0x70
+    0x18ae36f74 <+8>:   0xa9035ff8   stp    x24, x23, [sp, #0x30]
+    0x18ae36f78 <+12>:  0xa90457f6   stp    x22, x21, [sp, #0x40]
+    0x18ae36f7c <+16>:  0xa9054ff4   stp    x20, x19, [sp, #0x50]
+    0x18ae36f80 <+20>:  0xa9067bfd   stp    x29, x30, [sp, #0x60]
+    0x18ae36f84 <+24>:  0x910183fd   add    x29, sp, #0x60
+    0x18ae36f88 <+28>:  0xaa0003f3   mov    x19, x0
+    0x18ae36f8c <+32>:  0x6d0207e0   stp    d0, d1, [sp, #0x20]
+    0x18ae36f90 <+36>:  0x94550184   bl     0x18c3775a0               ; objc_msgSend$isHiddenOrHasHiddenAncestor
+    0x18ae36f94 <+40>:  0x340000a0   cbz    w0, 0x18ae36fa8           ; <+60>
+    0x18ae36f98 <+44>:  0x90328d28   adrp   x8, 414116
+    0x18ae36f9c <+48>:  0xb988d508   ldrsw  x8, [x8, #0x8d4]
+    0x18ae36fa0 <+52>:  0x38686a68   ldrb   w8, [x19, x8]
+    0x18ae36fa4 <+56>:  0x362805a8   tbz    w8, #0x5, 0x18ae37058     ; <+236>
+    0x18ae36fa8 <+60>:  0x910083e2   add    x2, sp, #0x20
+    0x18ae36fac <+64>:  0xaa1303e0   mov    x0, x19
+    0x18ae36fb0 <+68>:  0x52800023   mov    w3, #0x1                  ; =1
+    0x18ae36fb4 <+72>:  0x94528cd3   bl     0x18c2da300               ; objc_msgSend$_convertPointFromSuperview:test:
+    0x18ae36fb8 <+76>:  0x34000500   cbz    w0, 0x18ae37058           ; <+236>
+    0x18ae36fbc <+80>:  0x9419a416   bl     0x18b4a0014               ; NSDebugCursorRects
+    0x18ae36fc0 <+84>:  0x34000240   cbz    w0, 0x18ae37008           ; <+156>
+    0x18ae36fc4 <+88>:  0x6d4207e0   ldp    d0, d1, [sp, #0x20]
+    0x18ae36fc8 <+92>:  0xaa1303e0   mov    x0, x19
+    0x18ae36fcc <+96>:  0xd2800002   mov    x2, #0x0                  ; =0
+    0x18ae36fd0 <+100>: 0x9454675c   bl     0x18c350d40               ; objc_msgSend$convertPoint:toView:
+    0x18ae36fd4 <+104>: 0x943dc769   bl     0x18bda8d78               ; symbol stub for: NSStringFromPoint
+    0x18ae36fd8 <+108>: 0xaa0003f4   mov    x20, x0
+    0x18ae36fdc <+112>: 0xaa1303e0   mov    x0, x19
+    0x18ae36fe0 <+116>: 0x94543ea0   bl     0x18c346a60               ; objc_msgSend$bounds
+    0x18ae36fe4 <+120>: 0xaa1303e0   mov    x0, x19
+    0x18ae36fe8 <+124>: 0xd2800002   mov    x2, #0x0                  ; =0
+    0x18ae36fec <+128>: 0x9454681d   bl     0x18c351060               ; objc_msgSend$convertRect:toView:
+    0x18ae36ff0 <+132>: 0x943dc76e   bl     0x18bda8da8               ; symbol stub for: NSStringFromRect
+    0x18ae36ff4 <+136>: 0xa90083f3   stp    x19, x0, [sp, #0x8]
+    0x18ae36ff8 <+140>: 0xf90003f4   str    x20, [sp]
+    0x18ae36ffc <+144>: 0x9034b1e0   adrp   x0, 431676
+    0x18ae37000 <+148>: 0x91166000   add    x0, x0, #0x598            ; @"hitTest at window point %@ in view %@ with window-rel bounds %@"
+    0x18ae37004 <+152>: 0x943dc6d5   bl     0x18bda8b58               ; symbol stub for: NSLog
+    0x18ae37008 <+156>: 0xf0328d08   adrp   x8, 414115
+    0x18ae3700c <+160>: 0xb9898916   ldrsw  x22, [x8, #0x988]
+    0x18ae37010 <+164>: 0xf8766a60   ldr    x0, [x19, x22]
+    0x18ae37014 <+168>: 0x9453163b   bl     0x18c2fc900               ; objc_msgSend$_lockViewHierarchyForReading
+    0x18ae37018 <+172>: 0xf0328d08   adrp   x8, 414115
+    0x18ae3701c <+176>: 0xb9898117   ldrsw  x23, [x8, #0x980]
+    0x18ae37020 <+180>: 0xf8776a60   ldr    x0, [x19, x23]
+    0x18ae37024 <+184>: 0x94546b87   bl     0x18c351e40               ; objc_msgSend$count
+    0x18ae37028 <+188>: 0xd1000415   sub    x21, x0, #0x1
+    0x18ae3702c <+192>: 0xb7f801b5   tbnz   x21, #0x3f, 0x18ae37060   ; <+244>
+    0x18ae37030 <+196>: 0xf8776a60   ldr    x0, [x19, x23]
+    0x18ae37034 <+200>: 0xaa1503e2   mov    x2, x21
+    0x18ae37038 <+204>: 0x945538ca   bl     0x18c385360               ; objc_msgSend$objectAtIndex:
+    0x18ae3703c <+208>: 0x6d4207e0   ldp    d0, d1, [sp, #0x20]
+    0x18ae37040 <+212>: 0x9454c4f8   bl     0x18c368420               ; objc_msgSend$hitTest:
+    0x18ae37044 <+216>: 0xaa0003f4   mov    x20, x0
+    0x18ae37048 <+220>: 0xd10006b5   sub    x21, x21, #0x1
+    0x18ae3704c <+224>: 0xb4ffff00   cbz    x0, 0x18ae3702c           ; <+192>
+    0x18ae37050 <+228>: 0x52800015   mov    w21, #0x0                 ; =0
+    0x18ae37054 <+232>: 0x14000005   b      0x18ae37068               ; <+252>
+    0x18ae37058 <+236>: 0xd2800014   mov    x20, #0x0                 ; =0
+    0x18ae3705c <+240>: 0x1400000d   b      0x18ae37090               ; <+292>
+    0x18ae37060 <+244>: 0x52800015   mov    w21, #0x0                 ; =0
+    0x18ae37064 <+248>: 0xd2800014   mov    x20, #0x0                 ; =0
+    0x18ae37068 <+252>: 0xf8766a60   ldr    x0, [x19, x22]
+    0x18ae3706c <+256>: 0x9453d755   bl     0x18c32cdc0               ; objc_msgSend$_unlockViewHierarchyForReading
+    0x18ae37070 <+260>: 0x350001f5   cbnz   w21, 0x18ae370ac          ; <+320>
+    0x18ae37074 <+264>: 0xb50000f4   cbnz   x20, 0x18ae37090          ; <+292>
+    0x18ae37078 <+268>: 0xf0328d08   adrp   x8, 414115
+    0x18ae3707c <+272>: 0xb988d108   ldrsw  x8, [x8, #0x8d0]
+    0x18ae37080 <+276>: 0x8b080268   add    x8, x19, x8
+    0x18ae37084 <+280>: 0x39400508   ldrb   w8, [x8, #0x1]
+    0x18ae37088 <+284>: 0x7200011f   tst    w8, #0x1
+    0x18ae3708c <+288>: 0x9a9f0274   csel   x20, x19, xzr, eq
+    0x18ae37090 <+292>: 0xaa1403e0   mov    x0, x20
+    0x18ae37094 <+296>: 0xa9467bfd   ldp    x29, x30, [sp, #0x60]
+    0x18ae37098 <+300>: 0xa9454ff4   ldp    x20, x19, [sp, #0x50]
+    0x18ae3709c <+304>: 0xa94457f6   ldp    x22, x21, [sp, #0x40]
+    0x18ae370a0 <+308>: 0xa9435ff8   ldp    x24, x23, [sp, #0x30]
+    0x18ae370a4 <+312>: 0x9101c3ff   add    sp, sp, #0x70
+    0x18ae370a8 <+316>: 0xd65f0fff   retab
+    0x18ae370ac <+320>: 0x943dd747   bl     0x18bdacdc8               ; symbol stub for: objc_exception_rethrow
+    0x18ae370b0 <+324>: 0xd4200020   brk    #0x1
+    0x18ae370b4 <+328>: 0xaa0003f3   mov    x19, x0
+    0x18ae370b8 <+332>: 0x14000003   b      0x18ae370c4               ; <+344>
+    0x18ae370bc <+336>: 0xaa0003f3   mov    x19, x0
+    0x18ae370c0 <+340>: 0x34000055   cbz    w21, 0x18ae370c8          ; <+348>
+    0x18ae370c4 <+344>: 0x943dd739   bl     0x18bdacda8               ; symbol stub for: objc_end_catch
+    0x18ae370c8 <+348>: 0xaa1303e0   mov    x0, x19
+    0x18ae370cc <+352>: 0x943dd223   bl     0x18bdab958               ; symbol stub for: _Unwind_Resume
+    0x18ae370d0 <+356>: 0x943dd7ce   bl     0x18bdad008               ; symbol stub for: objc_terminate
+    0x18ae370d4 <+360>: 0x14000001   b      0x18ae370d8               ; <+364>
+    0x18ae370d8 <+364>: 0x943dd718   bl     0x18bdacd38               ; symbol stub for: objc_begin_catch
+    0x18ae370dc <+368>: 0xd2800014   mov    x20, #0x0                 ; =0
+    0x18ae370e0 <+372>: 0x52800035   mov    w21, #0x1                 ; =1
+    0x18ae370e4 <+376>: 0x17ffffe1   b      0x18ae37068               ; <+252>

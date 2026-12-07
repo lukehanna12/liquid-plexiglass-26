@@ -1,0 +1,20 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "words": 53248,
+  "residuals": 0,
+  "first": null,
+  "sourceSHA256": {
+    "evidence/qualification/native-owned-hover-v3/optical.tsv": "1cb07ca0cd3fef1db975f7d96eb7846c914eaec9b3465e2da3a4b0e23bd29888",
+    "evidence/qualification/native-owned-hover-v3/shader-runtime.tsv": "7ca6fdb3c8a953ea0b2f29fe08a1e895207399c1b2a859ac03b6d245a498518e",
+    "scripts/owned-hover-v3-fixtures.mjs": "f50c1fd8e4df3d7ed1f5b3f7bdc67a4194e81439a1ac084f057f0ba623d5fdcb",
+    "scripts/native-owned-hover-v3-gpu.mjs": "2f9578ea8e6d85d636b45da4256fda70ad1ca1e5e1edad3f4e6749cb2eae3f0f",
+    "benchmarks/baselines/native-owned-hover-v3/web-native-interaction.mjs.reviewed": "7a37ee740fca33cbde3696e68045b0a2de20349fa8a0dbbbdfae0db4fe181608",
+    "benchmarks/baselines/native-owned-hover-v3/rust-native_interaction.rs.reviewed": "47e02e25be6c97dd71e5ced2dacd4f79b4e3db4448c5068bc32117341d1d0bda",
+    "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf"
+  }
+}

@@ -1,4 +1,5 @@
 // Native measured stable button appearance, separated from authored optical interaction.
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {nativeBackdropFace} from "./backdrop-feedback.mjs";
 const validScheme=s=>s==="dark"||s==="light";
 function matrix(sign,a){
@@ -160,4 +161,44 @@ export function nativeOwnedDirectEvent(state,event){
   if(kind==="up"||kind==="rightUp"){if(left)lastLeft=capture;capture=null;button=null;count=0;}
  }else throw RangeError("Unqualified event kind");
  return Object.freeze({state:Object.freeze({capture,button,lastLeft,clickCount:count}),target});
+}
+
+// Observed active SwiftUI rectangular hover callback ordering. The resolved
+// window rect is not the painted capsule contour, and the host supplies the
+// pointer or layout observation; this does not produce private focus optics.
+export function nativeOwnedHover(previous,rect,pointer){
+ const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+ if(!(previous===null||pair(previous))||!Array.isArray(rect)||rect.length!==4||
+  !rect.every(Number.isFinite)||!pair(pointer)||rect[2]<=0||rect[3]<=0||
+  !Number.isFinite(rect[0]+rect[2])||!Number.isFinite(rect[1]+rect[3]))throw RangeError("Invalid resolved owned hover input");
+ const [x,y,w,h]=rect,[u,v]=pointer;
+ const point=u>=x&&u<x+w&&v>y&&v<=y+h?Object.freeze([u-x,y+h-v]):null;
+ let callbacks=[];
+ if(point!==null){
+  if(previous===null)callbacks=[{kind:"active",point},{kind:"enter"}];
+  else if(previous[0]!==point[0]||previous[1]!==point[1])callbacks=[{kind:"active",point}];
+ }else if(previous!==null)callbacks=[{kind:"exit"},{kind:"ended"}];
+ return Object.freeze({point,callbacks:Object.freeze(callbacks.map(Object.freeze))});
+}
+
+// Explicit half transport of observed enabled active Regular/Clear matrices.
+// Native layer selection, coverage, sampled/destination textures remain resolved.
+export function nativeActiveButtonFiniteMatrix(scheme,pressed,layer){
+ if(!validScheme(scheme)||typeof pressed!=="boolean"||!["text","overlay"].includes(layer))throw RangeError("Invalid active button matrix input");
+ const a=nativeButtonAppearance(scheme,pressed,nativeActiveButtonOperands(scheme==="dark"?1:-1));
+ const matrix=layer==="text"?a.textMatrix:a.overlay?.matrix;
+ return matrix?Object.freeze(matrix.map(x=>decodeBinary16(binary16Bits(x)))):null;
+}
+
+// Direct owned-window interruption boundary. Escape/key loss do not cancel
+// the observed serial route; other keyboard/gesture cancellation is unresolved.
+export function nativeOwnedPress(state,event,inside){
+ const s=state??{enabled:true,tracking:false,pressed:false,activate:false};
+ if(typeof s.enabled!=="boolean"||typeof s.tracking!=="boolean"||typeof s.pressed!=="boolean"||
+  s.pressed&&!s.tracking||!s.enabled&&(s.tracking||s.pressed)||typeof inside!=="boolean"||
+  !["down","move","up","disable","enable","directEscape","keyLost","keyRestored"].includes(event))throw RangeError("Invalid owned press state");
+ if(event==="disable")return Object.freeze({enabled:false,tracking:false,pressed:false,activate:false});
+ if(event==="enable")return Object.freeze({enabled:true,tracking:s.tracking,pressed:s.pressed,activate:false});
+ if(s.enabled&&["down","move","up"].includes(event))return Object.freeze({enabled:true,...nativeButtonState(s,event,inside)});
+ return Object.freeze({...s,activate:false});
 }

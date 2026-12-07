@@ -473,3 +473,7 @@ See [PASS26_HANDOFF.md](PASS26_HANDOFF.md). Finite independently repeated AppKit
 Paired private-vector strengthening: 58 actual residual-to-descriptor joins, 24 two-style mixed states, 58/58 exact continuous pre-settling positions and 348 zero pair lanes. Matched no-event controls preserve the same observer targets. One isolated zero-seed negative-control position and 67/174 fixed-light descriptor candidate field residuals remain; no positive event-derived focus or full native optical producer.
 
 Pass 27 strengthening: 118 exact continuous mixed spring positions from four matched owned-process traces; 48/48 exact mixed white coefficients and 576 derived face-binding half words. A weighted candidate reduces the 354-field fixed-light comparison from 143 to 48 discrepancies; only the mixed white law is admitted. The explicit mixed face path agrees across 96 independent projected Rust/JS frames, at two densities. No automatic event producer, positive private focus lane or new native draw closure; ledger classifications remain unchanged.
+
+### Passes 26–27 owned hover and optical strengthening
+
+See [the continuation](PASS26_27_HOVER_OPTICS_STRENGTHENING.md): actual native hover callbacks and event-derived native foreground matrix-to-owned target shader joins advance event-hover and event-optics to bounded-native. Hit-test and press remain bounded-native; native structural dispatch and interruption evidence do not close their entire original scope. The baseline denominator and closure criteria are unchanged.

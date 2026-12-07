@@ -702,3 +702,12 @@ export function nativeOwnedAffineHitTest(root:OwnedAffineHitView,point:Vec2):Rea
 export interface OwnedDirectEventState {readonly capture:string|null;readonly button:"left"|"right"|null;readonly lastLeft:string|null;readonly clickCount:0|1|2}
 export interface OwnedDirectEventInput {readonly kind:"move"|"down"|"drag"|"up"|"rightDown"|"rightDrag"|"rightUp";readonly clickCount:number;readonly hit:string|null;readonly firstResponder:string|null}
 export function nativeOwnedDirectEvent(state:OwnedDirectEventState|undefined,event:OwnedDirectEventInput):Readonly<{state:Readonly<OwnedDirectEventState>;target:string|null}>;
+
+/** Explicit active owned SwiftUI rectangular hover, not private optical focus. */
+export type OwnedHoverCallback = Readonly<{kind:"active";point:Vec2}|{kind:"enter"|"exit"|"ended"}>;
+export function nativeOwnedHover(previous:Vec2|null,rect:Rect,pointer:Vec2):Readonly<{point:Vec2|null;callbacks:readonly OwnedHoverCallback[]}>;
+/** Explicit finite half transport of observed enabled active button matrices. */
+export function nativeActiveButtonFiniteMatrix(scheme:"dark"|"light",pressed:boolean,layer:"text"|"overlay"):readonly number[]|null;
+export type OwnedPressEvent = "down"|"move"|"up"|"disable"|"enable"|"directEscape"|"keyLost"|"keyRestored";
+export type OwnedPressState = Readonly<{enabled:boolean;tracking:boolean;pressed:boolean;activate:boolean}>;
+export function nativeOwnedPress(state:OwnedPressState|undefined,event:OwnedPressEvent,inside:boolean):OwnedPressState;

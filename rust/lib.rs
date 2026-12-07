@@ -1999,11 +1999,12 @@ pub mod components {
         pub use crate::native_interaction::ButtonEvent;
         pub use crate::native_interaction::ButtonState;
         pub use crate::native_interaction::{
-            appearance, resolved_appearance, resolved_backdrop_style_face, ResolvedButtonAppearance,
+            active_button_finite_matrix, owned_affine_hit_test, owned_view_hit_test,
+            OwnedAffineHitView, OwnedDirectEventKind, OwnedDirectEventState, OwnedHitView,
+            OwnedHoverCallback, OwnedHoverState, OwnedPressEvent, OwnedPressState, OwnedViewHit,
         };
         pub use crate::native_interaction::{
-            owned_affine_hit_test, owned_view_hit_test, OwnedAffineHitView, OwnedDirectEventKind,
-            OwnedDirectEventState, OwnedHitView, OwnedViewHit,
+            appearance, resolved_appearance, resolved_backdrop_style_face, ResolvedButtonAppearance,
         };
         pub use crate::native_interaction::{
             owned_control_action, OwnedControlAction, OwnedControlValue,

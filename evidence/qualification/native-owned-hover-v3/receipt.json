@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "Actual owned active SwiftUI rectangular hover, serial direct press and interruption, native foreground layer matrices. No physical pointer injection, private nonzero focus, arbitrary gesture arbitration, or unrestricted hit/press proof. Optical shader handoff separately verified.",
+  "hover": {
+    "runs": 6,
+    "layoutSteps": 48,
+    "callbacks": 222,
+    "coordinates": 180,
+    "duplicateOrOutsideSilence": 12,
+    "directMoves": 96,
+    "staticBackdropSnapshots": 138
+  },
+  "press": {
+    "rejectedOcclusion": 1,
+    "runs": 10,
+    "directEvents": 88,
+    "settledSnapshots": 120,
+    "textJoins": 120,
+    "earlierSnapshots": 220,
+    "overlayJoins": 16,
+    "actions": 6,
+    "comparisonSnapshots": 48
+  },
+  "interruption": {
+    "snapshots": 92,
+    "pressed": 32,
+    "actions": 12,
+    "runs": 4
+  },
+  "structure": {
+    "appKitInstructions": 95,
+    "appKitHitOffset": "187f6c",
+    "swiftUIHitThunkOffset": "8795ec",
+    "hiddenOverrideAndFallbackFlagsRetained": true,
+    "swiftUIEventDependentOverrideRetained": true
+  },
+  "sourceSHA256": {
+    "HitStructuralProbe.swift": "3c3a86e34d8efea0cb8d2b13dea0df0bfc2daf3585d51cf974bebd1df082e721",
+    "HoverBoundaryProbe.Info.plist": "fcabee778e61e3691652ae4403645d516fd5987a0d4a06b2f827f95295f1f2de",
+    "HoverBoundaryProbe.swift": "944855b8029601c7859f1adda94c4ac432295f342a5a4426d075a7db05edea9b",
+    "PressCancellationProbe.Info.plist": "8c98a6739fe10804f9cb21413fd0d073504d878674788f214b3f111568a07941",
+    "PressCancellationProbe.swift": "56d74059952959fd31128940b11f46b37eef10603cc3a341ba5f606c8baed95e",
+    "PressOpticalFinal.Info.plist": "8804b4a7eb54e0d4f870b95aaf0152851d85b3b3d52f5cb9194222ac6845eb8a",
+    "PressOpticalFinal.swift": "c290945574159eb417abe773e0fb61b5769d1c920ba333e8937bddbe458d4d14",
+    "appkit-hit-body.txt": "6345b5024a9270b6db060215fe7c4ecb416c4ff5f1e7fe4d293c408a49131135",
+    "boundary-control-a.jsonl.gz": "97557668017e4a396c22aa4b67cce007657694c37b860d9e2265ec5525be6f2c",
+    "boundary-control-b.jsonl.gz": "92b13a5a4b65fcbf0cf7fc8ef554c1d61a8d84aeedf5695033000be85f32f9e9",
+    "boundary-discovery-a.jsonl.gz": "114c7ba9af825f364eacd3b528dc0e299eef06df09a64be9038bfd23c3a7ac69",
+    "boundary-discovery-b.jsonl.gz": "cf3fbf739f0f646f02b33ecdfdff83b736da5ba45301a0cd1e6902eb44f90874",
+    "boundary-held-a.jsonl.gz": "301e45e9deee2efca66ca31c5f3411ddbcba46febeae8726da2d5ac7bf023b84",
+    "boundary-held-b.jsonl.gz": "1f7451109486510d59400e83c60165a27be9128820c272edf6c84515dcfb347c",
+    "cancel-discovery-a.jsonl.gz": "65323f13f60a6adce1439e5d7e9c949bccd716fe0597d0711ce85e14911f5c1a",
+    "cancel-discovery-b.jsonl.gz": "6850fe68e229262bf242baca29a2479455c96ec1649209ddf33ea7fc08b2c736",
+    "cancel-held-a.jsonl.gz": "231edbfe3990937a9478832c8ff4232c4b62719d77a5d6008d0ffc6e3dc3f581",
+    "cancel-held-b.jsonl.gz": "ca6048526986e64cbc6c4551baa78a9444001d5170b6c0c6e36b9de9059724bf",
+    "hit-dispatch.txt": "384f776c0c786bd76b7a32d4842a77a55e48eaf899f85399bf87b9321a3a3680",
+    "hit-helpers.txt": "40fd3e89125fc26933f557a74072abadf40d26f002bd226b0a434e1866d9ac83",
+    "optical-control-a.jsonl.gz": "88a696a9313b0c62e0c95320e619e66283219f3aa55093aa6afa3606e83a5d1b",
+    "optical-control-b.jsonl.gz": "ddef62648f94456897d869d9055956ecd6db23a9a1aa989899ef99136b5aeada",
+    "optical-discovery-a.jsonl.gz": "99894efdce73f3cb8ad80eba89da1aa8c6ad4006eb4d43734f637a260cc9854d",
+    "optical-discovery-b.jsonl.gz": "2e5b7f7ef96e2a74241316387749a392b93768e3c1c54f8ade24fc22c82f0360",
+    "optical-held-a.jsonl.gz": "c4da0cb3b763a7afb44f049ab27a25c872b9e05d4acb67fa8a18c943a5c4f2d6",
+    "optical-held-b.jsonl.gz": "3ef8c198d39b356cef6ac4cd97cdd5a00e2ed7de8b91972a7b6762cd9849d3f7",
+    "optical-plain-a.jsonl.gz": "f26f232eea89209594a00e31ca8127651f48edcf16f98f501784f50715ce67bf",
+    "optical-plain-b.jsonl.gz": "21da76688fbe4e01a0ff61f67e80cecb842496b711573deed9fba982401cb464",
+    "optical-tap-a.jsonl.gz": "99b55a7f0ea5b7753110edfd7c7f49163727fbd0a16558724f550a26a504bf33",
+    "optical-tap-b-retest.jsonl.gz": "2930bccf3b3d8408618352f2416b4ddbcc38039cb18497faed4b0cf2cb528691",
+    "optical-tap-b.jsonl.gz": "ace7f9209331602e8f90d8466ef6a9ab92f37996763c3157661075199ff2aff1"
+  },
+  "replaySHA256": {
+    "hover.tsv": "fae1a1833db27b83b9ef19e7881d6606da51cae87efadfd1b99f78dbdb878517",
+    "optical.tsv": "1cb07ca0cd3fef1db975f7d96eb7846c914eaec9b3465e2da3a4b0e23bd29888",
+    "cancel.tsv": "cb734c97d0e8003fe24f5cc7698f7ea56c2acf025d129fa8cb05438c16cf7dd7"
+  }
+}

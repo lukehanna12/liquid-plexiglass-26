@@ -510,3 +510,128 @@ impl OwnedDirectEventState {
         }
     }
 }
+
+/// Ordered callbacks from the observed active SwiftUI rectangular hover target.
+/// The rect is already resolved in window points, not the painted SDF contour.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum OwnedHoverCallback {
+    Active([f64; 2]),
+    Enter,
+    Exit,
+    Ended,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct OwnedHoverState {
+    pub point: Option<[f64; 2]>,
+}
+
+impl OwnedHoverState {
+    /// A native layout intervention or direct mouseMoved provides the same
+    /// resolved input. No WindowServer delivery or private optical focus inferred.
+    pub fn advance(
+        &mut self,
+        rect: [f64; 4],
+        pointer: [f64; 2],
+    ) -> Result<Vec<OwnedHoverCallback>, crate::Error> {
+        use OwnedHoverCallback::*;
+        let [x, y, w, h] = rect;
+        if !rect.iter().chain(&pointer).all(|v| v.is_finite())
+            || self.point.is_some_and(|p| !p.iter().all(|v| v.is_finite()))
+            || w <= 0.
+            || h <= 0.
+            || !(x + w).is_finite()
+            || !(y + h).is_finite()
+        {
+            return Err(crate::Error("invalid resolved owned hover input"));
+        }
+        let [u, v] = pointer;
+        let next = (u >= x && u < x + w && v > y && v <= y + h).then(|| [u - x, y + h - v]);
+        let result = match (self.point, next) {
+            (None, Some(p)) => vec![Active(p), Enter],
+            (Some(a), Some(b)) if a != b => vec![Active(b)],
+            (Some(_), None) => vec![Exit, Ended],
+            _ => vec![],
+        };
+        self.point = next;
+        Ok(result)
+    }
+}
+
+/// Finite, explicitly resolved active Regular/Clear button foreground matrix.
+/// Half conversion is explicit and separate from the observed Float32 layer.
+/// The host still owns coverage, sampled/destination resources and draw selection.
+pub fn active_button_finite_matrix(
+    scheme: Scheme,
+    pressed: bool,
+    overlay: bool,
+) -> Result<Option<[[f64; 5]; 4]>, crate::Error> {
+    let bias = if scheme == Scheme::Dark { 1. } else { -1. };
+    let a = resolved_appearance(pressed, ResolvedButtonAppearance::active(bias)?)?;
+    let m = if overlay {
+        a.overlay_matrix
+    } else {
+        Some(a.text_matrix)
+    };
+    Ok(m.map(|m| {
+        std::array::from_fn(|r| {
+            std::array::from_fn(|c| crate::air_optics::nrh(f64::from(m[5 * r + c])))
+        })
+    }))
+}
+
+/// Enabled/disabled transitions observed for a serial direct owned SwiftUI
+/// glass button. Key loss and Escape are not assumed to cancel physical input.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OwnedPressEvent {
+    Down,
+    Move,
+    Up,
+    Disable,
+    Enable,
+    DirectEscape,
+    KeyLost,
+    KeyRestored,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OwnedPressState {
+    pub enabled: bool,
+    pub button: ButtonState,
+}
+
+impl Default for OwnedPressState {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            button: ButtonState::default(),
+        }
+    }
+}
+
+impl OwnedPressState {
+    pub fn advance(mut self, event: OwnedPressEvent, inside: bool) -> Self {
+        use OwnedPressEvent::*;
+        self.button.activate = false;
+        match event {
+            Disable => {
+                self.enabled = false;
+                self.button = ButtonState::default();
+            }
+            Enable => self.enabled = true,
+            Down | Move | Up if self.enabled => {
+                self.button = self.button.advance(
+                    match event {
+                        Down => ButtonEvent::Down,
+                        Move => ButtonEvent::Move,
+                        Up => ButtonEvent::Up,
+                        _ => unreachable!(),
+                    },
+                    inside,
+                );
+            }
+            _ => {}
+        }
+        self
+    }
+}
