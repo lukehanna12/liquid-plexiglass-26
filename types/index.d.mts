@@ -277,6 +277,14 @@ export function resolvedMaterialVectorDecodeTints(vector:ResolvedMaterialVector)
 export function resolvedMaterialVectorCombine(lhs:ResolvedMaterialVector,rhs:ResolvedMaterialVector,subtract?:boolean):ResolvedMaterialVector;
 export function resolvedMaterialVectorScale(vector:ResolvedMaterialVector,factor:number):ResolvedMaterialVector;
 export function resolvedMaterialVectorNorm(vector:ResolvedMaterialVector,styleOrder:readonly ResolvedMaterialStyleKey[],tintOrder:readonly number[]):ResolvedMaterialNorm;
+/** Explicit ordered key universes; active subsets reduced at each norm. */
+export interface ResolvedMaterialSpringOrder {readonly styles:readonly ResolvedMaterialStyleKey[];readonly tints:readonly number[];}
+export interface ResolvedMaterialSpringNormOrders {readonly velocity:ResolvedMaterialSpringOrder;readonly acceleration:ResolvedMaterialSpringOrder;readonly tolerance:ResolvedMaterialSpringOrder;readonly residual:ResolvedMaterialSpringOrder;}
+export interface ResolvedMaterialSpringState {readonly position:ResolvedMaterialVector;readonly velocity:ResolvedMaterialVector;readonly acceleration:ResolvedMaterialVector;readonly time:number;readonly start:number;readonly blendDelta:number;readonly logicalComplete:boolean;readonly finished:boolean;}
+export function resolvedMaterialSpringZero():ResolvedMaterialSpringState;
+export function resolvedMaterialSpringFromSample(position:ResolvedMaterialVector,elapsed:number,logicalComplete:boolean):ResolvedMaterialSpringState;
+export function resolvedMaterialSpringAdvance(state:ResolvedMaterialSpringState,params:ResolvedSpringParameters,target:ResolvedMaterialVector,elapsed:number,orders:ResolvedMaterialSpringNormOrders):ResolvedMaterialSpringState;
+export function resolvedMaterialSpringRetarget(state:ResolvedMaterialSpringState,previous:ResolvedSpringParameters,previousTarget:ResolvedMaterialVector,next:ResolvedSpringParameters,elapsed:number,previousOrders:ResolvedMaterialSpringNormOrders):ResolvedMaterialSpringState;
 export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;

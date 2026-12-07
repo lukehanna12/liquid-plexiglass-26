@@ -56,7 +56,7 @@ test('default native spring trajectory, bounded Float32 face reconstruction',()=
   }
   assert.ok(last.settled);assert.equal(last.luminance,last.target);
  }
- assert.equal(count,90);assert.ok(max<=9e-8);assert.equal(different,52);
+ assert.equal(count,90);assert.ok(max<=9e-8);assert.equal(different,45);
  const s={position:0,velocity:0,acceleration:0,time:0},a=spring(s,1,.1),b=spring(spring(s,1,.05),1,.1);
  assert.deepEqual(a,b);
  assert.throws(()=>feedback(1,.1,'light',.1));

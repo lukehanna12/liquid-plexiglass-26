@@ -12,10 +12,11 @@ assert.equal(physical.native,true);
 assert.equal(physical.adapter.vendor,"apple");assert.equal(physical.adapter.isFallbackAdapter,false);
 const expected=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl",root+(strengthening?"frames.json":"fixture.json")];
 const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-feedback.mjs.prior";
+const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/backdrop-feedback.mjs"?priorReducer:p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/backdrop-feedback.mjs"?(historical==="pass23"?pass23Reducer:priorReducer):p),h,p);
 }
 check(physical,true);assert.deepEqual(physical.stats,stats);
 const newDir="evidence/qualification/native-material-vector-v2/";
@@ -24,7 +25,13 @@ const fresh=qualification.physical[strengthening?"physical-strengthening":"physi
 assert.equal(hash(newDir+fresh.path),fresh.sha256);
 const current=JSON.parse(read(newDir+fresh.path));
 assert.equal(current.native,true);assert.equal(current.adapter.vendor,"apple");assert.equal(current.adapter.isFallbackAdapter,false);
-check(current);assert.deepEqual(current.stats,stats);
+check(current,"pass23");assert.deepEqual(current.stats,stats);
+const newestDir="evidence/qualification/native-mixed-spring-v1/";
+const newest=JSON.parse(read(newestDir+"receipt.json")).physical[strengthening?"physical-strengthening":"physical-baseline"];
+assert.equal(hash(newestDir+newest.path),newest.sha256);
+const repeat=JSON.parse(read(newestDir+newest.path));
+assert.equal(repeat.native,true);assert.equal(repeat.adapter.vendor,"apple");assert.equal(repeat.adapter.isFallbackAdapter,false);
+check(repeat);assert.deepEqual(repeat.stats,stats);
 const fixture=temporalFrameFixture(strengthening),combined=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
 for(let i=0;i<8;i++){
  const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+(strengthening?"strengthening":"baseline")+"-"+i,"attachment.json")));

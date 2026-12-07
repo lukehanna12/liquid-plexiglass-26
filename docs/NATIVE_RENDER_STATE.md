@@ -445,3 +445,7 @@ See [Pass 22 handoff](PASS22_HANDOFF.md) for the public named animation selectio
 ## Pass 23 bounded advance
 
 See [Pass 23 handoff](PASS23_HANDOFF.md) for the concrete mixed material vector, actual nested HDR operation and multi-tint slot-order witnesses, finite target nonlinear residual discrimination, and explicit disposition of all 15 assigned operations. No native status is promoted; arbitrary automatic construction, nonzero private focus production, full getter/setter lineage and native allocation remain open. Prior animation terminal guards and the immutable baseline are unchanged.
+
+## Pass 24 — bounded mixed spring state
+
+See [PASS24_HANDOFF.md](PASS24_HANDOFF.md). Explicit mixed spring state integrates the recovered typed material vector with separate whole-vector norm orders, exact public merge and non-fluid handoff contexts, and actual private two-tint recurrence-to-gate joins. The original dynamic descriptor residual count decreases from 52 to 45; 53 new scalar positions and all corresponding white fields match exactly. No baseline status promotion, true private early-finish, automatic private initialization, or physical clock claim.

@@ -1833,6 +1833,241 @@ pub fn resolved_spring_retarget<const N: usize>(
     Ok(state)
 }
 
+/// Explicit ordered key universe for a resolved mixed spring. Each norm
+/// reduces the active subset in the supplied order. This is not an
+/// automatic native dictionary allocator. The four norm sites may use
+/// independently supplied orders.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedMaterialSpringOrder {
+    pub styles: Vec<ResolvedMaterialStyleKey>,
+    pub tints: Vec<u64>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedMaterialSpringNormOrders {
+    pub velocity: ResolvedMaterialSpringOrder,
+    pub acceleration: ResolvedMaterialSpringOrder,
+    pub tolerance: ResolvedMaterialSpringOrder,
+    pub residual: ResolvedMaterialSpringOrder,
+}
+impl ResolvedMaterialSpringOrder {
+    fn validate(&self) -> Result<()> {
+        if self.styles.len() > 64
+            || self.tints.len() > 64
+            || !self.styles.iter().all(material_style_key_valid)
+            || self.tints.iter().any(|k| *k > 9_007_199_254_740_991)
+            || self
+                .styles
+                .iter()
+                .collect::<std::collections::BTreeSet<_>>()
+                .len()
+                != self.styles.len()
+            || self
+                .tints
+                .iter()
+                .collect::<std::collections::BTreeSet<_>>()
+                .len()
+                != self.tints.len()
+        {
+            return Err(Error("invalid mixed spring key order"));
+        }
+        Ok(())
+    }
+    fn norm(&self, value: &ResolvedMaterialVector) -> Result<f64> {
+        let styles: Vec<_> = self
+            .styles
+            .iter()
+            .copied()
+            .filter(|k| value.styles.iter().any(|e| e.0 == *k))
+            .collect();
+        let tints: Vec<_> = self
+            .tints
+            .iter()
+            .copied()
+            .filter(|k| value.tints.iter().any(|e| e.0 == *k))
+            .collect();
+        Ok(value.norm(&styles, &tints)?.total)
+    }
+}
+/// Caller-resolved finite generic spring over the Pass 23 typed vector
+/// arithmetic. Native public custom mixed-vector controls and actual
+/// private arithmetic joins support the recurrence, not private
+/// producer/allocator, nonzero private focus, early finish or scheduling.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedMaterialSpringState {
+    pub position: ResolvedMaterialVector,
+    pub velocity: ResolvedMaterialVector,
+    pub acceleration: ResolvedMaterialVector,
+    pub time: f64,
+    pub start: f64,
+    pub blend_delta: f64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+impl ResolvedMaterialSpringState {
+    fn vector_zero() -> ResolvedMaterialVector {
+        ResolvedMaterialVector {
+            scalar: 0.,
+            pair: [0.; 2],
+            styles: vec![],
+            tints: vec![],
+        }
+    }
+    pub fn zero() -> Self {
+        Self {
+            position: Self::vector_zero(),
+            velocity: Self::vector_zero(),
+            acceleration: Self::vector_zero(),
+            time: 0.,
+            start: 0.,
+            blend_delta: 0.,
+            logical_complete: false,
+            finished: false,
+        }
+    }
+    fn validate_vector(v: &ResolvedMaterialVector) -> Result<()> {
+        if v.styles.len() > 64
+            || v.tints.len() > 64
+            || v.pair.iter().any(|v| v.abs() > 1e100)
+            || v.styles.iter().any(|e| e.1.abs() > 1e100)
+        {
+            return Err(Error("invalid mixed spring vector extent"));
+        }
+        v.validate()
+    }
+    /// Resolved non-fluid handoff: caller provides independently evaluated
+    /// old position (or old target on nil), not an inferred velocity.
+    pub fn from_sample(
+        position: ResolvedMaterialVector,
+        elapsed: f64,
+        logical_complete: bool,
+    ) -> Result<Self> {
+        Self::validate_vector(&position)?;
+        if !(0. ..=1e6).contains(&elapsed) {
+            return Err(Error("invalid mixed spring clock"));
+        }
+        let mut s = Self::zero();
+        s.position = position;
+        s.time = elapsed;
+        s.start = elapsed;
+        s.logical_complete = logical_complete;
+        Ok(s)
+    }
+    fn validate(
+        &self,
+        params: ResolvedSpringParameters,
+        target: &ResolvedMaterialVector,
+        elapsed: f64,
+        order: &ResolvedMaterialSpringNormOrders,
+    ) -> Result<()> {
+        if ![
+            params.response,
+            params.damping_fraction,
+            params.blend_duration,
+            self.time,
+            self.start,
+            self.blend_delta,
+            elapsed,
+        ]
+        .into_iter()
+        .all(f64::is_finite)
+            || params.response < 0.
+            || params.damping_fraction <= 0.
+            || params.blend_duration < 0.
+            || !(0. ..=1e6).contains(&elapsed)
+            || !(0. ..=elapsed).contains(&self.start)
+            || !(0. ..=1e6 + 1. / 300.).contains(&self.time)
+            || elapsed < self.time - 1. / 300. - 1e-9
+        {
+            return Err(Error("invalid mixed spring operands"));
+        }
+        for v in [&self.position, &self.velocity, &self.acceleration, target] {
+            Self::validate_vector(v)?;
+        }
+        for o in [
+            &order.velocity,
+            &order.acceleration,
+            &order.tolerance,
+            &order.residual,
+        ] {
+            o.validate()?;
+        }
+        Ok(())
+    }
+    /// Exact resolved fixed-step operation order. Rejects unqualified zero
+    /// scale and overflow instead of guessing private table semantics.
+    /// Only the combined whole-vector normal finish gate is evaluated.
+    pub fn advance(
+        &self,
+        params: ResolvedSpringParameters,
+        target: &ResolvedMaterialVector,
+        elapsed: f64,
+        orders: &ResolvedMaterialSpringNormOrders,
+    ) -> Result<Self> {
+        self.validate(params, target, elapsed, orders)?;
+        let (response, k, c) = resolved_spring_coefficients(
+            params.response,
+            params.damping_fraction,
+            params.blend_duration,
+            self.blend_delta,
+            self.start,
+            elapsed,
+        )?;
+        let mut s = self.clone();
+        const DT: f64 = 1. / 300.;
+        const HALF: f64 = 1. / 600.;
+        if elapsed - s.time > 1. {
+            s.time = elapsed - 1. / 60.;
+        }
+        while s.time < elapsed {
+            let mid = s.acceleration.scale(HALF)?.combine(&s.velocity, false)?;
+            s.position = s.position.combine(&mid.scale(DT)?, false)?;
+            let damping = mid.scale(c)?;
+            let force = target.combine(&s.position, true)?.scale(k)?;
+            s.acceleration = damping.combine(&force, false)?;
+            s.velocity = s.acceleration.scale(HALF)?.combine(&mid, false)?;
+            for v in [&s.position, &s.velocity, &s.acceleration] {
+                Self::validate_vector(v)?;
+            }
+            s.time += DT;
+        }
+        let residual = target.combine(&s.position, true)?;
+        let vn = orders.velocity.norm(&s.velocity)?;
+        let an = orders.acceleration.norm(&s.acceleration)?;
+        s.finished = false;
+        if vn.max(an) <= 0.0036 {
+            let tn = orders.tolerance.norm(&target.scale(0.01)?)?;
+            s.finished = tn <= 0. || orders.residual.norm(&residual)? <= tn;
+        }
+        s.logical_complete |= elapsed - s.start >= response;
+        Ok(s)
+    }
+    /// The previous solver is sampled at the actual merge time; keep its
+    /// pre-merge velocity/acceleration (not the sampled copies).
+    pub fn retarget(
+        &self,
+        previous: ResolvedSpringParameters,
+        previous_target: &ResolvedMaterialVector,
+        next: ResolvedSpringParameters,
+        elapsed: f64,
+        previous_orders: &ResolvedMaterialSpringNormOrders,
+    ) -> Result<Self> {
+        let sampled = self.advance(previous, previous_target, elapsed, previous_orders)?;
+        let mut s = self.clone();
+        s.position = if sampled.finished {
+            previous_target.clone()
+        } else {
+            sampled.position
+        };
+        s.time = elapsed;
+        s.start = elapsed;
+        s.blend_delta = previous.response - next.response;
+        s.logical_complete = sampled.logical_complete;
+        s.finished = false;
+        s.validate(next, previous_target, elapsed, previous_orders)?;
+        Ok(s)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BackdropSpringState {
     pub position: f64,
@@ -1897,8 +2132,11 @@ pub fn native_backdrop_face(luminance: f32, material_scheme: Scheme) -> Result<M
     let light = material_scheme == Scheme::Light;
     let q = f64::from(luminance);
     let black = ((q - f64::from(if light { 0.2_f32 } else { 0.1_f32 })) as f32).clamp(0.1, 0.8);
-    let white = ((q + f64::from(if light { 0.4_f32 } else { 0.5_f32 })) as f32)
-        .clamp(0.5, if light { 0.97 } else { 0.9 });
+    // Pass 24: direct scalar spring-to-descriptor joins discriminate
+    // the wider light-white add from the old prematurely rounded constant.
+    // Exact on admitted dynamic and settled controls, not a general producer proof.
+    let white =
+        ((q + if light { 0.4 } else { 0.5 }) as f32).clamp(0.5, if light { 0.97 } else { 0.9 });
     let alpha = if light {
         (0.75 - 0.5 * q).clamp(0.25, 0.6)
     } else {

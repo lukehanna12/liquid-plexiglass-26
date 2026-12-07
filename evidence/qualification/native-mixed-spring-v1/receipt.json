@@ -1,0 +1,127 @@
+{
+  "target": "25F80 / Apple M2",
+  "scope": "Owned public custom mixed vector arithmetic callbacks to native generic solver; no private material producer or hash allocator, no early-finish context assertion.",
+  "sources": {
+    "MixedSpring.swift": "4af67747a427c9c78e4c7eb446a7448a7b5194983bb6a45d50cc267e42a16c9d",
+    "Compound.swift": "b3fc0ade3fd9bd9ed98b3e8e8a13ce7fdc9497e89c5a2402a71eb9b44f96dc39",
+    "private_trace_initial.py": "73c38f64e55347853581b6d67c16439e5455ddc1fd960a8cff3afa1d42681446",
+    "private_trace.py": "f8532f3fe335bb7dc1429a6db6d759076c26dae4e3bc9b2a4fb110b010d79d3a",
+    "CrossMixed.swift": "b0a609a746c4b2c0290076904631ca4c3a11899bc3a6d1a0085e3fa9bbe38427",
+    "Face.swift": "5caad46997d9da9d8a11927104536bc9ff9ea025f322abc271e0929f7c28ffe7",
+    "face_trace.py": "46946a02a1138e6873ba5547ffda83849268486e2073eaa5f06eabb18a21730c"
+  },
+  "retained": {
+    "evidence/qualification/native-spring-state/receipt.json": "41b3f2c1f27e8c2cb1e46b1e5576dbd5585457777492a3860226dcdd4c5347df",
+    "evidence/qualification/native-spring-batch/receipt.json": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+    "evidence/qualification/native-vector-merge/receipt.json": "684d56faa19f0e02fffac2b626b8c9c66bc1e5c3f50e2e3bbcccc027dbe52f08",
+    "evidence/qualification/native-cross-merge/receipt.json": "37c2a8d0e7300f2f6494e289e807280a05631087ba5215c45e866a4e59d39887",
+    "evidence/qualification/native-material-vector-v2/receipt.json": "1a482679b474657969d710d6f233950f0a0beb28987e5b98c4cd0ef59f53bab9",
+    "evidence/qualification/native-cubic-timing/receipt.json": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+    "evidence/qualification/native-circular-analytic/receipt.json": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+    "evidence/qualification/backdrop-feedback/face-trajectories.tsv": "05b7d6e8b0cedaaa5e7d503f8b33ad8a5ddc6496846d27cea21d78c52d5d6e57",
+    "evidence/qualification/backdrop-feedback/native-traces.json": "e1b0087d4ca9452d15371bcb5e823985cce37ea633754a413e18f243d647eb9d",
+    "evidence/qualification/adaptive-descriptor/receipt.json": "3268fb4c78f010ca5348d2d373fc5b01d84d5b59012e17997c085ac547f79dd7"
+  },
+  "batches": {
+    "discovery": {
+      "path": "discovery.jsonl.gz",
+      "sha256": "574a2c5f3f78605f7e774374d06df132cbd21ae363f77af4064653f6dee7d41e",
+      "rawSHA256": "02845d651e30eca3bcfc00617b505179006b694f7b956d1dbd9d68ccfe212249"
+    },
+    "held": {
+      "path": "held.jsonl.gz",
+      "sha256": "6129d1869cdf5393bdf4dea27a91dc5934514b657628038d73ea3038d815140b",
+      "rawSHA256": "658d1b2b9ba6e19581275c805de3abf2dd4796ab08b790eeaaebfbbb814c1644"
+    }
+  },
+  "private": {
+    "initial": {
+      "path": "private-initial.json.gz",
+      "sha256": "6eb45519b82298c0159b1b19cd95496d8d3e33ef16d4bffca9e649371256f748",
+      "rawSHA256": "5f47b716261af9ddcebfd6fe22ad5101d4d3487203c6c3849adf91f0bde6560d",
+      "scope": "discovery; targeted capture repeats the same mounted input, not a held-out case"
+    },
+    "targeted": {
+      "path": "private-targeted.json.gz",
+      "sha256": "fea5f98ec923472b56a9589e2ad864964184bd0cda460370d8ec30acaf91df0b",
+      "rawSHA256": "7c4d064a1ced46c0f2d7e15925e3502065f41289f4089b9534875fb646c9237a",
+      "scope": "discovery; targeted capture repeats the same mounted input, not a held-out case"
+    }
+  },
+  "cross": {
+    "discovery": {
+      "path": "cross-discovery.jsonl.gz",
+      "sha256": "8ef9b1f61de8a4ce820be48a40082e9151cb617ec49c4f7a5981e494a19f1dd3",
+      "rawSHA256": "73f7f8b29dfdc26d172b0ea3627ce147189b5c4cfec21d7406d99ff9a91dca5b"
+    },
+    "held": {
+      "path": "cross-held.jsonl.gz",
+      "sha256": "c68766220e73b291a9081b75e0676d4f0915df42040636349a3ee60ab325b188",
+      "rawSHA256": "bf5d8222f8d0399d8e6a3850e14ce298eb5a7df4a494a4e96560ee54866a0346"
+    }
+  },
+  "face": {
+    "face-light-5625": {
+      "path": "face-light-5625.json.gz",
+      "sha256": "1c392f3ce613d79b346849164f171195bef2bd08d667eeb8dc7048d0f8fe1ef7",
+      "rawSHA256": "3ae6fd2db0c583b94a882cd33eeced4d61fe28a1718fb1f8d311a96717455b75",
+      "heldOut": false
+    },
+    "face-light-34375": {
+      "path": "face-light-34375.json.gz",
+      "sha256": "6f6c230bd2ab2c1a91395609cd83e12ae8651be6106b624182eb3cc80e3d330d",
+      "rawSHA256": "194d05140536bf6589d2f4a2ed30afe21c262fb3b2ac7391b4fea053ca02bfe2",
+      "heldOut": false
+    },
+    "face-light-75": {
+      "path": "face-light-75.json.gz",
+      "sha256": "e44318d1c90e50f91f9ea77863125ff58973abe19cdc27705874475c10273937",
+      "rawSHA256": "046c365298d680f2806c19b830cb710b3e2feaf8f6eeb9ac54a59248d562a755",
+      "heldOut": false
+    },
+    "face-dark-625": {
+      "path": "face-dark-625.json.gz",
+      "sha256": "8255d5eebcf68678fdb570390a142d57c2b072e66ea780770f0eda28c268e626",
+      "rawSHA256": "2b56d28c7029c0b11ffc2333c3fc9f622be3e2e42ae15dd49a17acb03b350e43",
+      "heldOut": false
+    },
+    "face-light-4375": {
+      "path": "face-light-4375.json.gz",
+      "sha256": "a44ef95b4f6e450d7414ec9d8c1be644d86c2f824e1fd0b21a224bc30544248b",
+      "rawSHA256": "153675cbd3b96dc703a8d21365e683a2fb8e871a7b7c4270b35aaa9c7400b408",
+      "heldOut": true
+    },
+    "face-dark-6875": {
+      "path": "face-dark-6875.json.gz",
+      "sha256": "0fe3af7819a9d3794cf34bb3219c546c6cee111c2cfbe24f1b717aae86571f00",
+      "rawSHA256": "8aedff5fba850449238da6df680a038fa49a6be896035a7bc89298dc373553f0",
+      "heldOut": true
+    }
+  },
+  "physical": {
+    "physical-baseline": {
+      "path": "physical-baseline.json",
+      "sha256": "9a296852522bc04647e420557f597cf5c3da322949d2839cd1e8f8e6fc4b4f25"
+    },
+    "physical-strengthening": {
+      "path": "physical-strengthening.json",
+      "sha256": "a3f69636e077cdddf9fe774042aa16a1c1950809948d628ec01396ac74bed716"
+    },
+    "physical-time-scheduling": {
+      "path": "physical-time-scheduling.json",
+      "sha256": "90a6032edf3514e7fed80acedc4456f289fc142daacaf16fd269410f844f72e7"
+    },
+    "physical-feedback-reducer": {
+      "path": "physical-feedback-reducer.json",
+      "sha256": "9bde48252c5e0b6c8dda85f45580eefe0891452a72d91f8df271815e58654ca1"
+    },
+    "physical-feedback-optics": {
+      "path": "physical-feedback-optics.json",
+      "sha256": "63f5988aa69c309d6cf95012d02df46888de01e30c610b915e8777ce9dd2fc9d"
+    },
+    "physical-feedback-backdrop": {
+      "path": "physical-feedback-backdrop.json",
+      "sha256": "f2056d88710fceab075b25aa7af31165337a2aa2c48fdbd369c84527dd5a0401"
+    }
+  }
+}

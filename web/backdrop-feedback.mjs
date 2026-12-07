@@ -601,6 +601,64 @@ export function resolvedSpringRetarget(state,previousParams,previousTarget,nextP
  springInputs(next,nextParams,previousTarget,elapsed);
  return freezeSpring(next);
 }
+// Explicit mixed spring over resolved material vectors, not automatic
+// private key allocation, clock/event selection or early finish.
+const mixedZero=()=>materialVector({scalar:0,pair:[0,0],styles:[],tints:[]});
+function mixedVector(v){
+ const a=materialVector(v);
+ if(a.styles.length>64||a.tints.length>64||a.pair.some(x=>Math.abs(x)>1e100)||a.styles.some(e=>Math.abs(e[1])>1e100))throw RangeError("Invalid mixed spring vector extent");
+ return a;
+}
+function mixedOrder(o){
+ if(!o||!Array.isArray(o.styles)||!Array.isArray(o.tints)||o.styles.length>64||o.tints.length>64||new Set(o.styles).size!==o.styles.length||new Set(o.tints).size!==o.tints.length)throw RangeError("Invalid mixed spring key order");
+ // Use the existing semantic key guard; the supplied keys are not allocated here.
+ resolvedMaterialStyleCombine(Array.from(o.styles,k=>[k,1]),[]);
+ if(!Array.from(o.tints).every(k=>Number.isSafeInteger(k)&&k>=0))throw RangeError("Invalid mixed spring tint order");
+ return {styles:[...o.styles],tints:[...o.tints]};
+}
+function mixedOrders(o){
+ if(!o)throw RangeError("Expected mixed spring norm orders");
+ return {velocity:mixedOrder(o.velocity),acceleration:mixedOrder(o.acceleration),tolerance:mixedOrder(o.tolerance),residual:mixedOrder(o.residual)};
+}
+function mixedNorm(v,o){
+ return resolvedMaterialVectorNorm(v,o.styles.filter(k=>v.styles.some(e=>e[0]===k)),o.tints.filter(k=>v.tints.some(e=>e[0]===k))).total;
+}
+export function resolvedMaterialSpringZero(){
+ return Object.freeze({position:mixedZero(),velocity:mixedZero(),acceleration:mixedZero(),time:0,start:0,blendDelta:0,logicalComplete:false,finished:false});
+}
+export function resolvedMaterialSpringFromSample(position,elapsed,logicalComplete){
+ if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1e6||typeof logicalComplete!=="boolean")throw RangeError("Invalid mixed spring handoff");
+ return Object.freeze({...resolvedMaterialSpringZero(),position:mixedVector(position),time:elapsed,start:elapsed,logicalComplete});
+}
+function mixedInputs(s,p,target,elapsed){
+ if(!s||!p||![p.response,p.dampingFraction,p.blendDuration,s.time,s.start,s.blendDelta,elapsed].every(Number.isFinite)||p.response<0||p.dampingFraction<=0||p.blendDuration<0||elapsed<0||elapsed>1e6||s.start<0||s.start>elapsed||s.time<0||s.time>1e6+dt||elapsed<s.time-dt-1e-9||typeof s.logicalComplete!=="boolean"||typeof s.finished!=="boolean")throw RangeError("Invalid mixed spring operands");
+ return {state:{...s,position:mixedVector(s.position),velocity:mixedVector(s.velocity),acceleration:mixedVector(s.acceleration)},target:mixedVector(target)};
+}
+export function resolvedMaterialSpringAdvance(input,params,target,elapsed,orders){
+ const a=mixedInputs(input,params,target,elapsed),s=a.state,x=a.target,o=mixedOrders(orders);
+ const {response,stiffness:k,damping:c}=resolvedSpringCoefficients(params.response,params.dampingFraction,params.blendDuration,s.blendDelta,s.start,elapsed);
+ const add=resolvedMaterialVectorCombine,mul=resolvedMaterialVectorScale;
+ if(elapsed-s.time>1)s.time=elapsed-1/60;
+ while(s.time<elapsed){
+  const mid=add(mul(s.acceleration,halfDt),s.velocity);
+  s.position=mixedVector(add(s.position,mul(mid,dt)));
+  const damping=mul(mid,c),force=mul(add(x,s.position,true),k);
+  s.acceleration=mixedVector(add(damping,force));
+  s.velocity=mixedVector(add(mul(s.acceleration,halfDt),mid));
+  s.time+=dt;
+ }
+ const residual=add(x,s.position,true),vn=mixedNorm(s.velocity,o.velocity),an=mixedNorm(s.acceleration,o.acceleration);
+ s.finished=false;
+ if(Math.max(vn,an)<=.0036){const tn=mixedNorm(mul(x,.01),o.tolerance);s.finished=tn<=0||mixedNorm(residual,o.residual)<=tn;}
+ s.logicalComplete=s.logicalComplete||elapsed-s.start>=response;
+ return Object.freeze(s);
+}
+export function resolvedMaterialSpringRetarget(input,previous,previousTarget,next,elapsed,previousOrders){
+ if(!next)throw RangeError("Expected mixed spring parameters");
+ const sampled=resolvedMaterialSpringAdvance(input,previous,previousTarget,elapsed,previousOrders);
+ const state={...input,position:sampled.finished?mixedVector(previousTarget):sampled.position,time:elapsed,start:elapsed,blendDelta:previous.response-next.response,logicalComplete:sampled.logicalComplete,finished:false};
+ return Object.freeze(mixedInputs(state,next,previousTarget,elapsed).state);
+}
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const unit=x=>valid(x)&&x>=0&&x<=1;
 const word=x=>valid(x)&&x>=0&&Number.isFinite(f(x));
@@ -673,7 +731,8 @@ export function nativeBackdropFace(luminance,materialScheme){
  if(!unit(luminance)||!schemes.includes(materialScheme))throw RangeError("Expected unit resolved luminance and face branch");
  const q=f(luminance),light=materialScheme==="light",clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const black=clamp(f(q-f(light?.2:.1)),f(.1),f(.8));
- const white=clamp(f(q+f(light?.4:.5)),f(.5),f(light?.97:.9));
+ // Pass 24: wider light-white add matches direct descriptor observations.
+ const white=clamp(f(q+(light?.4:.5)),f(.5),f(light?.97:.9));
  const alpha=f(clamp(light?.75-.5*q:.25+q*5/14,.25,light?.6:.5)),rgb=light?alpha:0;
  return Object.freeze({white,black,saturation:1,fill:Object.freeze([rgb,rgb,rgb,alpha])});
 }

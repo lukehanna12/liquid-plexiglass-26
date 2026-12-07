@@ -515,6 +515,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-vector-v2.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-color-cancellation.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-private.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-cross.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-face.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-physical.py
 
   temporal-integration-evidence:
     runs-on: ubuntu-24.04

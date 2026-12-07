@@ -4,13 +4,14 @@ import {createHash} from "node:crypto";
 const hash=p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex");
 const archived="benchmarks/baselines/native-material-vector-v2/";
 const oldRuntime=p=>p==="web/backdrop-feedback.mjs"||p==="rust/backdrop_feedback.rs"?archived+p.replaceAll("/","-")+".prior":p;
+const pass23=p=>["web/backdrop-feedback.mjs","rust/backdrop_feedback.rs","web/index.mjs"].includes(p)?"benchmarks/baselines/native-mixed-spring-v1/"+p.replaceAll("/","-")+".prior":p;
 const check=(r,native,historical=false)=>{
  assert.equal(r.native,native);
  if(native)assert.ok(r.adapter.vendor==="apple"&&!r.adapter.isFallbackAdapter);
  assert.deepEqual(r.counts,{N:448,S:12762,R:384,A:8123,T:171,V:2161,Q:148,W:1404,D:680});
  assert.equal(r.rows,4431);assert.equal(r.words,35448);assert.deepEqual(r.residuals,[]);
  assert.equal(r.fixtureSHA256,hash("evidence/qualification/native-time-scheduling-v1/replay.tsv"));
- assert.equal(r.reducerSHA256,hash(historical?oldRuntime("web/backdrop-feedback.mjs"):"web/backdrop-feedback.mjs"));
+ assert.equal(r.reducerSHA256,hash(historical==="pass23"?pass23("web/backdrop-feedback.mjs"):historical?oldRuntime("web/backdrop-feedback.mjs"):"web/backdrop-feedback.mjs"));
  assert.equal(r.shaderSHA256,hash("web/native-compositor.wgsl"));
 };
 check(JSON.parse(readFileSync(new URL("../evidence/qualification/native-time-scheduling-v1/physical-gpu.json",import.meta.url))),true,true);
@@ -36,12 +37,23 @@ const newDir="evidence/qualification/native-material-vector-v2/";
 const receipt=json(newDir+"receipt.json");
 const fresh=receipt.physical["physical-time-scheduling"];
 assert.equal(hash(newDir+fresh.path),fresh.sha256);
-check(json(newDir+fresh.path),true);
+check(json(newDir+fresh.path),true,"pass23");
 for(const [name,words,channels] of [["reducer",4096,0],["optics",0,4608],["backdrop",0,1536]]){
  const f=receipt.physical["physical-feedback-"+name];
  assert.equal(hash(newDir+f.path),f.sha256);
  const r=json(newDir+f.path);
  assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);
+ if(words){assert.equal(r.words,words);assert.deepEqual(r.residuals,[]);}
+ else {assert.equal(r.channels,channels);assert.equal(r.frames,r.changed);assert.ok(r.maxAbsoluteError>=0&&r.maxAbsoluteError<=2e-4);}
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(pass23(p)),h,p);
+}
+const latestDir="evidence/qualification/native-mixed-spring-v1/";
+const latest=json(latestDir+"receipt.json").physical;
+const q=latest["physical-time-scheduling"];
+assert.equal(hash(latestDir+q.path),q.sha256);check(json(latestDir+q.path),true);
+for(const [name,words,channels] of [["reducer",4096,0],["optics",0,4608],["backdrop",0,1536]]){
+ const f=latest["physical-feedback-"+name];assert.equal(hash(latestDir+f.path),f.sha256);
+ const r=json(latestDir+f.path);assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);
  if(words){assert.equal(r.words,words);assert.deepEqual(r.residuals,[]);}
  else {assert.equal(r.channels,channels);assert.equal(r.frames,r.changed);assert.ok(r.maxAbsoluteError>=0&&r.maxAbsoluteError<=2e-4);}
  for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(p),h,p);

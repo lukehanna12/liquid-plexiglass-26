@@ -1878,17 +1878,26 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim.",
+      "remainingOrProofScope": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference.",
       "evidence": [
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "tests/native-spring-batch.test.mjs",
-        "tests/native_spring_batch.rs"
+        "tests/native_spring_batch.rs",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference."
     },
     {
       "id": "time-wrapper-clock-resolved",
@@ -2189,17 +2198,26 @@
       "prerequisites": [
         "time-animation-selection"
       ],
-      "remainingOrProofScope": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim.",
+      "remainingOrProofScope": "960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim. Pass 24: 360 additional actual native shouldMerge acceptances for named non-fluid predecessors and fluid successor. Not a general reverse or custom-wrapper dispatch proof.",
       "evidence": [
         "evidence/qualification/native-cross-merge/receipt.json",
         "native/verify-native-cross-merge.py",
         "tests/native-spring-batch.test.mjs",
-        "tests/native_spring_batch.rs"
+        "tests/native_spring_batch.rs",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 960 native shouldMerge decisions across eight tested public animation configurations, fresh/on-frame/off-frame contexts. No unrestricted wrapper, custom animation, or private transaction dispatch claim. Pass 24: 360 additional actual native shouldMerge acceptances for named non-fluid predecessors and fluid successor. Not a general reverse or custom-wrapper dispatch proof."
     },
     {
       "id": "time-response-blend-resolved",
@@ -2212,17 +2230,26 @@
         "time-animation-selection",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open.",
+      "remainingOrProofScope": "Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open. Pass 24: exact mixed public twice-interrupted response blends with explicit finite parameters. Actual native private blend/clock producer unqualified.",
       "evidence": [
         "evidence/qualification/native-spring-state/receipt.json",
         "native/verify-native-spring-state.py",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved Float64 spring merge traces extend native response blend evidence; automatic selection and unrestricted private context remain open. Pass 24: exact mixed public twice-interrupted response blends with explicit finite parameters. Actual native private blend/clock producer unqualified."
     },
     {
       "id": "time-spring-public-parameters",
@@ -2303,18 +2330,27 @@
         "time-transaction",
         "time-spring-parameters"
       ],
-      "remainingOrProofScope": "Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open.",
+      "remainingOrProofScope": "Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open. Pass 24: exact fresh mixed zero state and 360 independently evaluated prior samples with zero momentum, 108 prior nil/target handoffs. Private initial state and target selection not inferred.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "evidence/qualification/native-cross-merge/receipt.json",
-        "native/verify-native-cross-merge.py"
+        "native/verify-native-cross-merge.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Fresh zero state and resolved non-fluid-to-fluid handoff from independently sampled previous position in three vector domains; private state initialization and transaction producers remain open. Pass 24: exact fresh mixed zero state and 360 independently evaluated prior samples with zero momentum, 108 prior nil/target handoffs. Private initial state and target selection not inferred."
     },
     {
       "id": "time-spring-resolved-recurrence",
@@ -2327,17 +2363,26 @@
         "numeric-cpu",
         "time-response-blend-resolved"
       ],
-      "remainingOrProofScope": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish.",
+      "remainingOrProofScope": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof.",
       "evidence": [
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "tests/native-spring-batch.test.mjs",
-        "tests/native_spring_batch.rs"
+        "tests/native_spring_batch.rs",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof."
     },
     {
       "id": "time-spring-cross-family-handoff",
@@ -2350,7 +2395,7 @@
         "time-spring-resolved-recurrence",
         "time-spring-resolved-clock"
       ],
-      "remainingOrProofScope": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence.",
+      "remainingOrProofScope": "Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence. Pass 24: 360 mixed public contexts from independently evaluated six predecessor configurations, including delay and speed wrappers; 2430 exact continuation states. Analytic boundary guard and unrestricted prior-family/private handoff remain open.",
       "evidence": [
         "evidence/qualification/native-cross-merge/receipt.json",
         "native/verify-native-cross-merge.py",
@@ -2359,12 +2404,21 @@
         "evidence/qualification/native-cubic-timing/receipt.json",
         "native/verify-native-cubic-timing.py",
         "evidence/qualification/native-circular-analytic/receipt.json",
-        "native/verify-native-circular-analytic.py"
+        "native/verify-native-circular-analytic.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit previous non-fluid animation sample and logical flag, zero momentum, three vector kinds. Does not recover the non-fluid evaluator or arbitrary prior private spring state. Prior cubic position is now independently evaluated by the portable resolved cubic kernel for five timing configurations; interpolating spring evaluator remains unresolved. All six retained non-fluid predecessor configurations now use independent portable prior-position evaluation (675 cubic and 135 interpolating contexts); Float64 analytic handoff is numerically bounded, not unrestricted bit equivalence. Pass 24: 360 mixed public contexts from independently evaluated six predecessor configurations, including delay and speed wrappers; 2430 exact continuation states. Analytic boundary guard and unrestricted prior-family/private handoff remain open."
     },
     {
       "id": "time-spring-recurrence",
@@ -2378,18 +2432,27 @@
         "numeric-cpu",
         "time-spring-resolved-recurrence"
       ],
-      "remainingOrProofScope": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open.",
+      "remainingOrProofScope": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-vector-dispatch/receipt.json",
         "evidence/qualification/native-spring-state/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
-        "native/verify-native-spring-batch.py"
+        "native/verify-native-spring-batch.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open."
     },
     {
       "id": "time-spring-resolved-merge",
@@ -2403,19 +2466,28 @@
         "time-spring-resolved-clock",
         "time-response-blend-resolved"
       ],
-      "remainingOrProofScope": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open.",
+      "remainingOrProofScope": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed.",
       "evidence": [
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "tests/native-spring-batch.test.mjs",
         "tests/native_spring_batch.rs",
         "evidence/qualification/native-vector-merge/receipt.json",
-        "native/verify-native-vector-merge.py"
+        "native/verify-native-vector-merge.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed."
     },
     {
       "id": "time-material-hdr-encode-resolved",
@@ -2913,7 +2985,7 @@
         "time-spring-cross-family-handoff",
         "time-animation-merge-dispatch"
       ],
-      "remainingOrProofScope": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
@@ -2928,12 +3000,21 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: 1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins."
     },
     {
       "id": "event-hover",
@@ -3031,15 +3112,24 @@
         "time-vector-transport",
         "time-spring-recurrence"
       ],
-      "remainingOrProofScope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof.",
+      "remainingOrProofScope": "Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof. Pass 24: preserved prior finite resolved scalar proof unchanged; 53 additional exact pre-settling scalar position observations. Whole mixed normal gate separately bounded; no true early finish.",
       "evidence": [
         "evidence/qualification/native-spring-state/receipt.json",
-        "native/verify-native-spring-state.py"
+        "native/verify-native-spring-state.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Closed only for finite resolved Float32 scalar operands with inactive double/sparse lanes, zero extra norm, no early-finish override and finite square results. Not a context or parameter-producer proof. Pass 24: preserved prior finite resolved scalar proof unchanged; 53 additional exact pre-settling scalar position observations. Whole mixed normal gate separately bounded; no true early finish."
     },
     {
       "id": "time-wrapper-logical-resolved",
@@ -3102,7 +3192,7 @@
         "time-material-mixed-norm-join",
         "time-material-extra-norm-reduction"
       ],
-      "remainingOrProofScope": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
@@ -3119,12 +3209,21 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS24_HANDOFF.md",
+        "evidence/qualification/native-mixed-spring-v1/receipt.json",
+        "native/verify-native-mixed-spring.py",
+        "native/verify-native-mixed-spring-private.py",
+        "native/verify-native-mixed-spring-cross.py",
+        "native/verify-native-mixed-spring-face.py",
+        "native/verify-native-mixed-spring-physical.py",
+        "tests/native_mixed_spring.rs",
+        "tests/native-mixed-spring.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/23",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open."
     },
     {
       "id": "feedback-dynamic-face",
