@@ -17,7 +17,7 @@ const scalar="scalar64";
 const freeze=s=>Object.freeze({...s,values:Object.freeze(s.values.slice())});
 export function resolvedTemporalZero(value=0){
  if(!valid(value)||Math.abs(value)>1e6)throw RangeError("Invalid temporal scalar");
- return freeze({time:0,dispatchTime:0,position:value,target:value,origin:value,start:0,logicalComplete:false,finished:true,animation:null,eventID:0,sourceGeneration:null,pending:null,values:[],stack:resolvedAnimationStackZero(),spring:resolvedSpringZero(scalar)});
+ return freeze({time:0,dispatchTime:0,position:value,target:value,origin:value,start:0,logicalComplete:false,finished:true,animation:null,animationID:null,sampleAnimationID:null,sampleTime:null,childTime:null,sampledPosition:null,childPosition:null,velocity:null,velocitySingular:false,eventID:0,sourceGeneration:null,pending:null,values:[],stack:resolvedAnimationStackZero(),spring:resolvedSpringZero(scalar)});
 }
 // Named, public SwiftUI presets observed on 25F80; private control and
 // context-specific selections are deliberately not inferred from opaque IDs.
@@ -35,6 +35,41 @@ export function resolvedNativeAnimationPreset(name){
  if(Object.hasOwn(curves,name))return animationSpec({kind:"cubic",controls:curves[name],duration:.35});
  throw RangeError("Unknown native public animation preset");
 }
+// Decode concrete public Animation.base observations, not control labels.
+// A cubic descriptor is accepted only if the existing finite evaluator
+// can reconstruct every supplied coefficient word. No fitted controls.
+function observedCubicControls(coefficients){
+ if(!Array.isArray(coefficients)||coefficients.length!==6||!coefficients.every(valid))throw RangeError("Invalid native cubic coefficients");
+ const d=new DataView(new ArrayBuffer(8));
+ const adjacent=(x,up)=>{
+  if(x===0)return up?Number.MIN_VALUE:-Number.MIN_VALUE;
+  d.setFloat64(0,x);const w=d.getBigUint64(0);d.setBigUint64(0,w+((x>0)===up?1n:-1n));return d.getFloat64(0);
+ };
+ const near=x=>[x,adjacent(x,false),adjacent(x,true),adjacent(adjacent(x,false),false),adjacent(adjacent(x,true),true)];
+ const axis=([a,b,c],lo,hi)=>{
+  for(const p of near(c/3))for(const q of near(p+(b+c)/3)){
+   if(p<lo||p>hi||q<lo||q>hi)continue;
+   const cc=3*p,bb=3*(q-p)-cc,aa=1-cc-bb;
+   if(Object.is(aa,a)&&Object.is(bb,b)&&Object.is(cc,c))return [p,q];
+  }
+  throw RangeError("Unqualified native cubic coefficient reconstruction");
+ };
+ const [x0,x1]=axis(coefficients.slice(0,3),0,1),[y0,y1]=axis(coefficients.slice(3),-4,4);
+ return [x0,y0,x1,y1];
+}
+export function resolvedNativeAnimationDescriptor(descriptor){
+ if(!descriptor||!Array.isArray(descriptor.wrappers??[]))throw RangeError("Invalid observed animation descriptor");
+ const wrappers=descriptor.wrappers??[];
+ let a;
+ switch(descriptor.kind){
+  case "default":a=resolvedNativeAnimationPreset("default");break;
+  case "spring":case "interpolating":a={kind:descriptor.kind,parameters:descriptor.parameters};break;
+  case "cubic":a={kind:"cubic",controls:observedCubicControls(descriptor.coefficients),duration:descriptor.duration};break;
+  case "circular":a={kind:"circular",curve:descriptor.curve,duration:descriptor.duration};break;
+  default:throw RangeError("Unqualified observed animation family");
+ }
+ return animationSpec({...a,wrappers});
+}
 function animationSpec(a){
  if(!a||!Array.isArray(a.wrappers??[])||(a.wrappers??[]).length>64)throw RangeError("Invalid resolved temporal animation");
  const wrappers=(a.wrappers??[]).map(w=>Object.freeze({...w}));
@@ -51,8 +86,9 @@ function animationSpec(a){
  }else if(a.kind==="interpolating"){
   const p=a.parameters;
   if(!p||![p.mass,p.stiffness,p.damping,p.initialVelocity].every(valid)||p.mass<.125||p.mass>4||p.stiffness<1||p.stiffness>500||p.damping<0||Math.abs(p.initialVelocity)>6)throw RangeError("Invalid temporal interpolating spring");
-  // Pass 22 qualifies only the unwrapped nonnegative resolved-time route.
-  if(wrappers.length)throw RangeError("Wrapped temporal interpolating spring unqualified");
+  // Shared-state wrapper reducers are admitted for nonnegative local
+  // clocks; unsupported negative nested-repeat samples still fail closed.
+  if(wrappers.some(w=>w.kind==="repeat"?!(w.count===null||(Number.isSafeInteger(w.count)&&w.count>=0))||typeof w.autoreverses!=="boolean":!["delay","speed","logical"].includes(w.kind)||!valid(w.value)||w.value<0||w.kind==="speed"&&w.value===0))throw RangeError("Unqualified interpolating wrapper");
   spec={kind:a.kind,parameters:Object.freeze({mass:p.mass,stiffness:p.stiffness,damping:p.damping,initialVelocity:p.initialVelocity})};
  }else throw RangeError("Unselected temporal animation family");
  return Object.freeze({...spec,wrappers:Object.freeze(wrappers)});
@@ -62,26 +98,28 @@ function sample(s,t){
  const a=s.animation,elapsed=t-s.start,wrapped=a.wrappers.length!==0;
  const clock=wrapped?resolvedAnimationStackClock(a.wrappers,s.stack,elapsed):{time:elapsed,logicalComplete:s.logicalComplete};
  const goal=a.kind==="spring"&&!wrapped?s.target:s.target-s.origin;
- let child,logical=clock.logicalComplete,spring=s.spring;
+ let child,logical=clock.logicalComplete,spring=s.spring,velocity=null,velocitySingular=false;
  if(a.kind==="spring"){
   spring=resolvedSpringAdvance({...spring,logicalComplete:logical},a.parameters,[goal],clock.time);
-  child=spring.finished?null:spring.position;logical=spring.logicalComplete;
+  child=spring.finished?null:spring.position;logical=spring.logicalComplete;velocity=spring.velocity[0];
  }else if(a.kind==="interpolating"){
   const r=resolvedInterpolatingSpring(scalar,a.parameters,[goal],clock.time,logical);
   child=r.position;logical=r.logicalComplete;
  }else{
   const r=a.kind==="cubic"?resolvedCubicAnimation(scalar,a.controls,a.duration,[goal],clock.time):resolvedCircularAnimation(scalar,a.curve,a.duration,[goal],clock.time);
-  child=r.position;
+  child=r.position;velocity=r.velocity===null?null:r.velocity[0];velocitySingular=r.velocitySingular??false;
  }
+ const childPosition=child===null?null:child[0];
  let stack=s.stack,finished=child===null;
  if(wrapped){
   const r=resolvedAnimationStackAdvance(scalar,a.wrappers,stack,[goal],elapsed,child,logical);
   stack=r.state;child=r.position;logical=stack.logicalComplete;finished=stack.finished;
   if(r.resetChild)spring=resolvedSpringZero(scalar);
+  velocity=null;velocitySingular=false;
  }
  const position=finished?s.target:(a.kind==="spring"&&!wrapped?child[0]:s.origin+child[0]);
  if(!valid(position)||Math.abs(position)>1e6)throw RangeError("Temporal position overflow");
- return freeze({...s,time:t,position,logicalComplete:logical,finished,stack,spring});
+ return freeze({...s,time:t,position,logicalComplete:logical,finished,stack,spring,sampleAnimationID:s.animationID,sampleTime:t,childTime:clock.time,childPosition,sampledPosition:child===null?null:child[0],velocity,velocitySingular});
 }
 // One observed visit per call. Value history is advanced even for an
 // unchanged target (including default-root replay). An explicitly selected
@@ -98,19 +136,21 @@ export function resolvedTemporalStep(state,time,visit=null){
  if(selected!==null){
   if(!Array.isArray(visit.animations))throw RangeError("Explicit animation selection required");
   const matches=visit.animations.filter(x=>x.id===selected);if(matches.length!==1)throw RangeError("Unresolved animation identity");
-  a=animationSpec(matches[0].animation);
+  const entry=matches[0];
+  if((entry.animation!==undefined)===(entry.descriptor!==undefined))throw RangeError("Exactly one resolved animation transport required");
+  a=entry.descriptor!==undefined?resolvedNativeAnimationDescriptor(entry.descriptor):animationSpec(entry.animation);
  }
  const merge=visit.merge??false;
  if(typeof merge!=="boolean")throw RangeError("Invalid merge admission");
  if(merge){
   if(state.finished||state.animation?.kind!=="spring"||a?.kind!=="spring"||state.animation.wrappers.length||a.wrappers.length)throw RangeError("Only resolved unwrapped fluid merge is admitted");
   const spring=resolvedSpringRetarget(state.spring,state.animation.parameters,[state.target],a.parameters,time-state.start);
-  return freeze({...state,time,position:spring.position[0],target:visit.target,animation:a,spring,logicalComplete:spring.logicalComplete,finished:false,values:path.values,eventID:visit.eventID});
+  return freeze({...state,time,position:spring.position[0],target:visit.target,animation:a,animationID:selected,sampleAnimationID:state.animationID,sampleTime:time,childTime:time-state.start,childPosition:spring.position[0],sampledPosition:spring.position[0],velocity:spring.velocity[0],velocitySingular:false,spring,logicalComplete:spring.logicalComplete,finished:false,values:path.values,eventID:visit.eventID});
  }
  const old=time===state.time?state:sample(state,time);
  if(a===null)return freeze({...resolvedTemporalZero(visit.target),time,start:time,values:path.values,eventID:visit.eventID,sourceGeneration:state.sourceGeneration,pending:state.pending,dispatchTime:state.dispatchTime});
  const spring=a.kind==="spring"&&!a.wrappers.length?resolvedSpringFromSample(scalar,[old.position],0,false):resolvedSpringZero(scalar);
- const next=freeze({...old,time,start:time,target:visit.target,origin:old.position,animation:a,finished:false,logicalComplete:false,stack:resolvedAnimationStackZero(),spring,values:path.values,eventID:visit.eventID});
+ const next=freeze({...old,time,start:time,target:visit.target,origin:old.position,animation:a,animationID:selected,finished:false,logicalComplete:false,stack:resolvedAnimationStackZero(),spring,values:path.values,eventID:visit.eventID});
  return sample(next,time);
 }
 // Bounded marked write/drain integration. The explicit flush clock is

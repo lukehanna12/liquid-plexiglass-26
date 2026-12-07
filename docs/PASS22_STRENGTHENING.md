@@ -1,0 +1,25 @@
+# Pass 22 strengthening | Observed selection and integrated sampled-state handoff
+
+Starting main: d14301038320bfc3b05dd5685c6e425ddd4ebb5a. Target: macOS 26.5.1 (25F80), Apple M2/G14G. Bounded advance only; unrestricted Pass 22 closure remains open.
+
+## Actual selection and wrapper integration
+
+Two discovery and two held-out owned mounted transaction captures join 288 material-changing visits and 882 checkpoints to concrete observed public Animation.base descriptors and 1,440 selected solver contexts. Default, fluid spring, cubic, circular and interpolating families are independently replayed; cubic coefficient words are round-tripped, not inferred from a preset label. Six successful owned control actions supply 18 nil checkpoints and do not establish private control-default animation selection. The public descriptor resolver rejects unsupported descriptors rather than guessing.
+
+Two discovery and two held-out analytic wrapper captures cover 208 contexts and 3,152 samples, including delay, positive speed, logical completion, repetition, autoreversal and supported nesting. The shared Pass 21 start/cycle snapshot and unwind writes are retained. Negative child-clock cases (12 rejections) remain excluded. Early-finish/merge semantics are not invented. The combined selection and wrapper replay admits 13,420 samples: 7,344 exact nonanalytic active positions, 4,492 bounded analytic active positions, 1,584 terminal positions, 5,760 finite velocity observations, 288 singular velocity observations and 3,810 logical-complete observations. Wrapped and analytic absent velocity remains absent, distinct from finite zero and the separate singular flag.
+
+Rust and JavaScript expose observed descriptor resolution and an explicit sampled-state handoff (selected animation identity, sample identity/time, child time/position, sampled position, velocity/singularity, logical completion and finished state). This is a resolved scalar contract, not a private material-vector, automatic physical clock or complete merge producer.
+
+## Analytic residual discrimination
+
+Repeated public primitive and animation measurements add 171 parameter contexts, 17,955 samples and 513 threshold-target joins. Combined Apple sine/cosine evaluation reproduces 501 of 501 controlled position words versus 477 of 501 for separate calls, explaining all four original Apple arithmetic position discrepancies within the measured domain. This does not establish a universal native instruction or host-libm bound. The directed mathematical reference matches 10,581 of 10,608 active words and 134 of 171 terminal words. Candidate operation-order changes do not establish one universal terminal rule. All 7,197 newly admitted branch decisions match; 10,758 new guarded samples and the original 1,620 guarded samples remain outside exact terminal qualification. The original eight distinct settling-time residuals remain unresolved. No tolerance is loosened and the public Spring substitution remains rejected.
+
+## Integrated frame qualification
+
+Eight new independently generated sequences (73 frames) use observed public descriptors and resolved child clocks to drive the existing explicit original-source optical renderer. Scalar coverage and EDR projection is authored; it does not claim native automatic optical operand or graph-clock recovery. The Python predictor uses the directed finite analytic reference and predicts attachments from fresh source data, never captured native output. Two identical owned Metal runs match 299,008 ordered attachment words, 392,448 original mip words and 392,448 recapture words. Independent Rust, JavaScript and physical Apple WebGPU reproduce all 299,008 attachments; the previous 56-frame, 229,376-word physical suite is requalified unchanged. The physical receipts are source/fixture-hash bound. The original physical receipt is retained separately.
+
+## Reproduction and limits
+
+Run the new Python verifiers `native/verify-native-animation-strengthening.py`, `native/verify-native-animation-residuals.py`, and `native/temporal-frame-v1/strengthening.py`; run the Rust and JS native-animation-strengthening and native-temporal-frame tests. For physical WebGPU use LP_NATIVE=1 and LP_TEMPORAL_STRENGTHENING=1 with scripts/native-temporal-frame-gpu-check.mjs. Raw captures, probe source, fixture, full residuals and receipts reside in evidence/qualification/native-animation-strengthening-v1/.
+
+No baseline status promotion, no change to the immutable 116-operation baseline, no baseline uncertainty reduction. All three Oracle obligations remain open. Passes 23–25 may consume the explicit observed selection and resolved scalar sample handoff while preserving terminal guards and the absent/singular/zero distinction. Private control selection, unrestricted cubic helper and transcendental equivalence, exact underdamped terminal decisions, negative analytic child clocks, early-finish/merge behavior and physical graph-clock scheduling remain open. No blocked private inspection was retried.

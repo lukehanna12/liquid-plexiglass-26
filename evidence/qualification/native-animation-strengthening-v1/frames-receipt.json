@@ -1,0 +1,25 @@
+{
+  "frames": 73,
+  "sequences": 8,
+  "stats": {
+    "attachmentWords": 299008,
+    "originalWords": 392448,
+    "recaptureWords": 392448
+  },
+  "fixtureSHA256": "5ddb7ed7693c8deca5ff16f6b2ff4a1397060e866670bd1c0aad152dc232fb80",
+  "tsvSHA256": "dceb0e3b279acd65ae5aeb798ef94cef236efecfdb1d95361eed2a6e392131c8",
+  "sourceSHA256": {
+    "native/temporal-frame-v1/strengthening.py": "2c802b67e304a0e2bdcc11cf5f00b61d181e84d19e455db6a2db530be76af365",
+    "native/temporal-frame-v1/replay.py": "542ab47a5aab4535ea99f35f681400dfb77e7be3ad60bfa9237976b37b0fe7db",
+    "native/temporal-frame-v1/Probe.swift": "aa6ded03edf33df5b45ceab25f8c45956917b3f0aed19a483c9f22273158e35c",
+    "native/spatial-frame-v1/Capture.m": "8e371ce19e794c2de5f7649791ef392826403d9cc11edb0bd37afc40ffd4ec5e",
+    "native/spatial-frame-v1/Capture.h": "dcd70d1cb2375aa613ac8d67c78221b53ecd9a0992001ea7d9f8b654ab23337a",
+    "native/verify-native-animation-strengthening.py": "c6c71b3e2671490607cd642d1e3c224c28fe4fd6dab2b04c23dd996293a95f00",
+    "native/verify-native-animation-transcendentals.py": "d0b9253081185c120ccc820567bf7eacba63795f7af81d1542e1e42378888c0e",
+    "evidence/qualification/native-animation-strengthening-v1/held-a.jsonl": "f666e18c7b050bce726d00174f80a998ce9bad0bc895947588ef2d1af046c5c4",
+    "evidence/qualification/native-animation-strengthening-v1/tx-a.jsonl": "46d0e2123d192ce69a188e8cb112993659db86d66ed7cef2eea137774bfbf283",
+    "evidence/qualification/native-animation-strengthening-v1/tx-held-a.jsonl": "7803137997a9be0cd99b55e144fd031ed28b8a550c6ab2bda7ab3b0254f90ace",
+    "evidence/qualification/native-animation-strengthening-v1/wrapper-a.jsonl": "0747020a69e36f18b21e56ca5738403cc982a565b1eed2881ca96707e88541b6"
+  },
+  "scope": "Prospective explicit observed public descriptor and admitted child clocks; independently computed scalar/wrapper state and original-source optical attachments; two owned Metal repeats. Authored scalar coverage/EDR projection only, not automatic mounted optical parameter or physical clock selection."
+}

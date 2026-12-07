@@ -1,0 +1,673 @@
+{
+  "combinedPrimitiveDifferences": [
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "seed-8",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-8-0-0",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-8-0-1",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-8-3-0",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-8-3-1",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "seed-9",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-9-0-0",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-9-0-1",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-9-3-0",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    },
+    {
+      "argument": "3fcd35ee302907c0",
+      "combined": [
+        "3fccf531262b9a54",
+        "3fef2b9bc166c2b7"
+      ],
+      "label": "neighbor-9-3-1",
+      "separate": [
+        "3fccf531262b9a53",
+        "3fef2b9bc166c2b7"
+      ]
+    }
+  ],
+  "counts": {
+    "admitted": 7197,
+    "combinedPrimitiveAffectedContexts": 10,
+    "contexts": 171,
+    "criticalNeighbors": 4,
+    "directedActivePositions": 10608,
+    "directedExactPositions": 10581,
+    "directedTerminalExact": 134,
+    "guarded": 10758,
+    "originalFourPositionResidualsReproduced": 4,
+    "samples": 17955,
+    "swiftTerminalExact": 130,
+    "targetThresholdJoins": 513
+  },
+  "positionControls": {
+    "combinedExact": 501,
+    "divideThenMultiplyExact": 483,
+    "fusedInnerExact": 477,
+    "fusedOuterExact": 31,
+    "multiplyThenDivideExact": 474,
+    "separateExact": 477
+  },
+  "primitiveArguments": 54,
+  "priorResidualSHA256": "3e672293d29b8eb05acaeea185713ac47912affd5bbe3508486845f3b9a7d155",
+  "scope": "Finite public primitive causal discrimination, not a universal libm or terminal proof. Original underdamped guard unchanged; neighboring critical/underdamped transitions and admitted outer boundary samples tested.",
+  "sourceSHA256": {
+    "Residuals.swift": "2f064540699aa76e8c73ca85e70d72dee0f17abced304216ae17970802b0ce2a",
+    "SinCos.c": "32152a5fad3e926ff5e852a3c250b3775deb283f5b86720b6eb7af4e2c718787",
+    "owned-primitive-symbols.txt": "cfa24324f0bc921bc5ca5755e0f11886e136109e1a629b5ee2fe9ee795e57533",
+    "residuals-a.jsonl": "32a677aa109715aba0bbf712c9acfd766766dfcac8e91785e6c8efbe815f60d3",
+    "residuals-b.jsonl": "32a677aa109715aba0bbf712c9acfd766766dfcac8e91785e6c8efbe815f60d3",
+    "sincos-a.tsv": "a5f8202b8496df6d2a88d3f9e1b2f43ae91a3ef110c266e99db2d642102a944f",
+    "sincos-b.tsv": "a5f8202b8496df6d2a88d3f9e1b2f43ae91a3ef110c266e99db2d642102a944f"
+  },
+  "target": "25F80 / Apple M2",
+  "terminalCandidates": {
+    "directDamping": {
+      "heldExact": 49,
+      "heldTotal": 81,
+      "neighborhoodExact": 38,
+      "neighborhoodTotal": 86
+    },
+    "directed": {
+      "heldExact": 80,
+      "heldTotal": 81,
+      "neighborhoodExact": 50,
+      "neighborhoodTotal": 86
+    },
+    "factorizedRadicand": {
+      "heldExact": 80,
+      "heldTotal": 81,
+      "neighborhoodExact": 50,
+      "neighborhoodTotal": 86
+    },
+    "frequencyDifference": {
+      "heldExact": 73,
+      "heldTotal": 81,
+      "neighborhoodExact": 42,
+      "neighborhoodTotal": 86
+    },
+    "frequencyProduct": {
+      "heldExact": 75,
+      "heldTotal": 81,
+      "neighborhoodExact": 42,
+      "neighborhoodTotal": 86
+    },
+    "fusedRadicand": {
+      "heldExact": 80,
+      "heldTotal": 81,
+      "neighborhoodExact": 50,
+      "neighborhoodTotal": 86
+    },
+    "logDifference": {
+      "heldExact": 71,
+      "heldTotal": 81,
+      "neighborhoodExact": 71,
+      "neighborhoodTotal": 86
+    },
+    "logSum": {
+      "heldExact": 71,
+      "heldTotal": 81,
+      "neighborhoodExact": 71,
+      "neighborhoodTotal": 86
+    },
+    "massFrequencyDifference": {
+      "heldExact": 75,
+      "heldTotal": 81,
+      "neighborhoodExact": 40,
+      "neighborhoodTotal": 86
+    },
+    "multiply1000": {
+      "heldExact": 79,
+      "heldTotal": 81,
+      "neighborhoodExact": 56,
+      "neighborhoodTotal": 86
+    },
+    "reciprocalMultiply": {
+      "heldExact": 56,
+      "heldTotal": 81,
+      "neighborhoodExact": 29,
+      "neighborhoodTotal": 86
+    }
+  },
+  "terminalResiduals": [
+    {
+      "label": "seed-0",
+      "native": "40226b6c929ed3c9",
+      "parameters": [
+        "3fd8000000000000",
+        "4000000000000000",
+        "3ffbb67ae8584ca9",
+        "4002000000000000"
+      ],
+      "reference": "40226b6c929ed3c8",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-0-1-0",
+      "native": "40226b6c929ed3c9",
+      "parameters": [
+        "3fd8000000000000",
+        "3fffffffffffffff",
+        "3ffbb67ae8584ca9",
+        "4002000000000000"
+      ],
+      "reference": "40226b6c929ed3c8",
+      "ulp": 1
+    },
+    {
+      "label": "seed-1",
+      "native": "3fe6f1bcfe76bd99",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "c016000000000000"
+      ],
+      "reference": "3fe6f1bcfe76bd9a",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-1-0-0",
+      "native": "3fe6f1bcfe76bd99",
+      "parameters": [
+        "3fd7ffffffffffff",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "c016000000000000"
+      ],
+      "reference": "3fe6f1bcfe76bd9a",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-1-1-0",
+      "native": "3fe6f1bcfe76bd9a",
+      "parameters": [
+        "3fd8000000000000",
+        "40523fffffffffff",
+        "4020be257ebc0d98",
+        "c016000000000000"
+      ],
+      "reference": "3fe6f1bcfe76bd9b",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-1-3-0",
+      "native": "3fe6f1bcfe76bd99",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "c016000000000001"
+      ],
+      "reference": "3fe6f1bcfe76bd9a",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-1-3-1",
+      "native": "3fe6f1bcfe76bd99",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "c015ffffffffffff"
+      ],
+      "reference": "3fe6f1bcfe76bd9a",
+      "ulp": 1
+    },
+    {
+      "label": "seed-2",
+      "native": "3fe53bc3c0aeae36",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "4017000000000000"
+      ],
+      "reference": "3fe53bc3c0aeae35",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-2-0-0",
+      "native": "3fe53bc3c0aeae36",
+      "parameters": [
+        "3fd7ffffffffffff",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "4017000000000000"
+      ],
+      "reference": "3fe53bc3c0aeae35",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-2-2-1",
+      "native": "3fe53bc3c0aeae36",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d99",
+        "4017000000000000"
+      ],
+      "reference": "3fe53bc3c0aeae35",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-2-3-0",
+      "native": "3fe53bc3c0aeae36",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "4016ffffffffffff"
+      ],
+      "reference": "3fe53bc3c0aeae35",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-2-3-1",
+      "native": "3fe53bc3c0aeae36",
+      "parameters": [
+        "3fd8000000000000",
+        "4052400000000000",
+        "4020be257ebc0d98",
+        "4017000000000001"
+      ],
+      "reference": "3fe53bc3c0aeae35",
+      "ulp": 1
+    },
+    {
+      "label": "seed-3",
+      "native": "3feb45d345b93f8e",
+      "parameters": [
+        "3fd8000000000000",
+        "4074100000000000",
+        "4035f16f8af283ac",
+        "bfc5c28f5c28f5c3"
+      ],
+      "reference": "3feb45d345b93f8d",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-3-0-1",
+      "native": "3feb45d345b93f8e",
+      "parameters": [
+        "3fd8000000000001",
+        "4074100000000000",
+        "4035f16f8af283ac",
+        "bfc5c28f5c28f5c3"
+      ],
+      "reference": "3feb45d345b93f8d",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-3-3-0",
+      "native": "3feb45d345b93f8e",
+      "parameters": [
+        "3fd8000000000000",
+        "4074100000000000",
+        "4035f16f8af283ac",
+        "bfc5c28f5c28f5c4"
+      ],
+      "reference": "3feb45d345b93f8d",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-3-3-1",
+      "native": "3feb45d345b93f8e",
+      "parameters": [
+        "3fd8000000000000",
+        "4074100000000000",
+        "4035f16f8af283ac",
+        "bfc5c28f5c28f5c2"
+      ],
+      "reference": "3feb45d345b93f8d",
+      "ulp": 1
+    },
+    {
+      "label": "seed-4",
+      "native": "4022daf9a4b33b48",
+      "parameters": [
+        "3ffc000000000000",
+        "4000000000000000",
+        "4007f254dab9cc3b",
+        "4002000000000000"
+      ],
+      "reference": "4022daf9a4b33b4a",
+      "ulp": 2
+    },
+    {
+      "label": "neighbor-4-0-0",
+      "native": "4022daf9a4b33b48",
+      "parameters": [
+        "3ffbffffffffffff",
+        "4000000000000000",
+        "4007f254dab9cc3b",
+        "4002000000000000"
+      ],
+      "reference": "4022daf9a4b33b4a",
+      "ulp": 2
+    },
+    {
+      "label": "neighbor-4-1-0",
+      "native": "4022daf9a4b33b48",
+      "parameters": [
+        "3ffc000000000000",
+        "3fffffffffffffff",
+        "4007f254dab9cc3b",
+        "4002000000000000"
+      ],
+      "reference": "4022daf9a4b33b4a",
+      "ulp": 2
+    },
+    {
+      "label": "seed-5",
+      "native": "4012fe9efde6b2f8",
+      "parameters": [
+        "3ffc000000000000",
+        "4052400000000000",
+        "40169af589b35963",
+        "c016000000000000"
+      ],
+      "reference": "4012fe9efde6b2f9",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-0-0",
+      "native": "4012fe9efde6b2f8",
+      "parameters": [
+        "3ffbffffffffffff",
+        "4052400000000000",
+        "40169af589b35963",
+        "c016000000000000"
+      ],
+      "reference": "4012fe9efde6b2f9",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-1-0",
+      "native": "4012fe9efde6b2f9",
+      "parameters": [
+        "3ffc000000000000",
+        "40523fffffffffff",
+        "40169af589b35963",
+        "c016000000000000"
+      ],
+      "reference": "4012fe9efde6b2fa",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-1-1",
+      "native": "4012fe9efde6b2f9",
+      "parameters": [
+        "3ffc000000000000",
+        "4052400000000001",
+        "40169af589b35963",
+        "c016000000000000"
+      ],
+      "reference": "4012fe9efde6b2fa",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-2-0",
+      "native": "4012fe9efde6b2f9",
+      "parameters": [
+        "3ffc000000000000",
+        "4052400000000000",
+        "40169af589b35962",
+        "c016000000000000"
+      ],
+      "reference": "4012fe9efde6b2fa",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-3-0",
+      "native": "4012fe9efde6b2f8",
+      "parameters": [
+        "3ffc000000000000",
+        "4052400000000000",
+        "40169af589b35963",
+        "c016000000000001"
+      ],
+      "reference": "4012fe9efde6b2f9",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-5-3-1",
+      "native": "4012fe9efde6b2f8",
+      "parameters": [
+        "3ffc000000000000",
+        "4052400000000000",
+        "40169af589b35963",
+        "c015ffffffffffff"
+      ],
+      "reference": "4012fe9efde6b2f9",
+      "ulp": 1
+    },
+    {
+      "label": "seed-6",
+      "native": "3fe5d639fd514037",
+      "parameters": [
+        "3ffc000000000000",
+        "4074100000000000",
+        "4042f604ec7dfcc3",
+        "4017000000000000"
+      ],
+      "reference": "3fe5d639fd514036",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-6-3-0",
+      "native": "3fe5d639fd514037",
+      "parameters": [
+        "3ffc000000000000",
+        "4074100000000000",
+        "4042f604ec7dfcc3",
+        "4016ffffffffffff"
+      ],
+      "reference": "3fe5d639fd514036",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-6-3-1",
+      "native": "3fe5d639fd514037",
+      "parameters": [
+        "3ffc000000000000",
+        "4074100000000000",
+        "4042f604ec7dfcc3",
+        "4017000000000001"
+      ],
+      "reference": "3fe5d639fd514036",
+      "ulp": 1
+    },
+    {
+      "label": "seed-7",
+      "native": "40399d700f81f63f",
+      "parameters": [
+        "400c000000000000",
+        "4074100000000000",
+        "400016c59b312849",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f640",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-0-0",
+      "native": "40399d700f81f63c",
+      "parameters": [
+        "400bffffffffffff",
+        "4074100000000000",
+        "400016c59b312849",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f63d",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-0-1",
+      "native": "40399d700f81f63f",
+      "parameters": [
+        "400c000000000001",
+        "4074100000000000",
+        "400016c59b312849",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f640",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-1-1",
+      "native": "40399d700f81f63f",
+      "parameters": [
+        "400c000000000000",
+        "4074100000000001",
+        "400016c59b312849",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f640",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-2-0",
+      "native": "40399d700f81f640",
+      "parameters": [
+        "400c000000000000",
+        "4074100000000000",
+        "400016c59b312848",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f641",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-2-1",
+      "native": "40399d700f81f63c",
+      "parameters": [
+        "400c000000000000",
+        "4074100000000000",
+        "400016c59b31284a",
+        "4017000000000000"
+      ],
+      "reference": "40399d700f81f63d",
+      "ulp": 1
+    },
+    {
+      "label": "neighbor-7-3-1",
+      "native": "40399d700f81f63f",
+      "parameters": [
+        "400c000000000000",
+        "4074100000000000",
+        "400016c59b312849",
+        "4017000000000001"
+      ],
+      "reference": "40399d700f81f640",
+      "ulp": 1
+    },
+    {
+      "label": "held",
+      "native": "4031e1a87da13d42",
+      "parameters": [
+        "4003000000000000",
+        "402a000000000000",
+        "4000ab69cbeeb194",
+        "c009000000000000"
+      ],
+      "reference": "4031e1a87da13d43",
+      "ulp": 1
+    }
+  ]
+}

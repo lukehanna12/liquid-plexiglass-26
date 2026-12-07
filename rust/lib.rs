@@ -1896,12 +1896,13 @@ pub mod rendering {
     pub mod frame {
         pub use crate::presentation::*;
         pub use crate::public::{
-            resolved_native_animation_preset, resolved_temporal_dispatch,
-            resolved_temporal_spatial_stages, resolved_temporal_step, resolved_temporal_zero,
-            ResolvedNativeAnimationPreset, ResolvedTemporalAnimation,
-            ResolvedTemporalDispatchAction, ResolvedTemporalDispatchPlan, ResolvedTemporalFamily,
-            ResolvedTemporalFrame, ResolvedTemporalState, ResolvedTemporalTrack,
-            ResolvedTemporalTrackKind, ResolvedTemporalVisit,
+            resolved_native_animation_descriptor, resolved_native_animation_preset,
+            resolved_temporal_dispatch, resolved_temporal_spatial_stages, resolved_temporal_step,
+            resolved_temporal_zero, ResolvedNativeAnimationFamily, ResolvedNativeAnimationPreset,
+            ResolvedTemporalAnimation, ResolvedTemporalDispatchAction,
+            ResolvedTemporalDispatchPlan, ResolvedTemporalFamily, ResolvedTemporalFrame,
+            ResolvedTemporalState, ResolvedTemporalTrack, ResolvedTemporalTrackKind,
+            ResolvedTemporalVisit,
         };
     }
     pub mod precision {

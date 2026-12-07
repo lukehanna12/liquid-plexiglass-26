@@ -36,6 +36,8 @@ jobs:
       - run: python3 native/verify-native-circular-analytic.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-selection.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-transcendentals.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-strengthening.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-residuals.py
       - run: python3 native/verify-native-wrapper-transaction.py
       - run: python3 native/verify-native-material-vector.py
       - run: python3 native/verify-native-hdr-producer.py
@@ -512,6 +514,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/replay.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/strengthening.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/unmarked.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/mounted.py
 
@@ -531,10 +534,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: mkdir -p temporal-qualification
       - run: LP_TEMPORAL_SHARD=${{ matrix.shard }} LP_TEMPORAL_SHARDS=8 LP_TEMPORAL_EVIDENCE=temporal-qualification/attachment.json node scripts/native-temporal-frame-gpu-check.mjs
+      - run: LP_TEMPORAL_STRENGTHENING=1 LP_TEMPORAL_SHARD=${{ matrix.shard }} LP_TEMPORAL_SHARDS=8 LP_TEMPORAL_EVIDENCE=temporal-qualification/strengthening.json node scripts/native-temporal-frame-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: temporal-integration-webgpu-${{ matrix.shard }}
-          path: temporal-qualification/attachment.json
+          path: |
+            temporal-qualification/attachment.json
+            temporal-qualification/strengthening.json
           retention-days: 7
 
   qualify-private-release:

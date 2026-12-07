@@ -47,3 +47,11 @@ test("new mounted unmarked and marked checkpoint corpus",async()=>{
  }
  assert.equal(count,1374);
 });
+
+test("Pass 22 observed animation descriptor and analytic wrapper frames",async()=>{
+ const fixture=temporalFrameFixture(true),r=await replayTemporalFrames(fixture,{...api,binary16Bits},"cpu");
+ assert.deepEqual(r.residuals,[]);assert.equal(r.stats.sequences,8);
+ assert.equal(r.stats.frames,fixture.sequences.reduce((n,s)=>n+s.frames.length,0));
+ assert.equal(r.stats.words,r.stats.frames*4096);assert.equal(r.stats.currentCaptures,r.stats.frames);
+ assert.ok(r.stats.finished>=8&&r.stats.logical>0&&r.stats.sourceChanges>8);
+});

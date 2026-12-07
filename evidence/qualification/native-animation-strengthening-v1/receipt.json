@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "admittedSamples": 13420,
+    "boundedPositions": 4492,
+    "controlActions": 6,
+    "controlNilCheckpoints": 18,
+    "exactNonanalyticPositions": 7344,
+    "finiteVelocities": 5760,
+    "logicalSamples": 3810,
+    "mountedCheckpoints": 882,
+    "mountedVisits": 288,
+    "negativeClockRejections": 12,
+    "selectedObservedSamples": 10368,
+    "selectedSolverContexts": 1440,
+    "singularVelocities": 288,
+    "terminalSamples": 1584,
+    "wrapperContexts": 208,
+    "wrapperObservedSamples": 3152
+  },
+  "scope": "Repeated public mounted transaction descriptors and their actual selected Animation evaluator; independent wrapper model on admitted nonnegative local clocks. Control action bindings nil, no internal control solver inference.",
+  "sourceSHA256": {
+    "Transactions.swift": "1c1f677b47e77e49ee785894336a8cb03e73882c2f7f6bc56b3f727923816e4a",
+    "Wrappers.swift": "5c11828c6e7c1d15aa706d3941afefbaa3757273f364254433aeed9ccbb22921",
+    "held-a.jsonl": "f666e18c7b050bce726d00174f80a998ce9bad0bc895947588ef2d1af046c5c4",
+    "held-b.jsonl": "f666e18c7b050bce726d00174f80a998ce9bad0bc895947588ef2d1af046c5c4",
+    "tx-a.jsonl": "46d0e2123d192ce69a188e8cb112993659db86d66ed7cef2eea137774bfbf283",
+    "tx-b.jsonl": "46d0e2123d192ce69a188e8cb112993659db86d66ed7cef2eea137774bfbf283",
+    "tx-held-a.jsonl": "7803137997a9be0cd99b55e144fd031ed28b8a550c6ab2bda7ab3b0254f90ace",
+    "tx-held-b.jsonl": "7803137997a9be0cd99b55e144fd031ed28b8a550c6ab2bda7ab3b0254f90ace",
+    "wrapper-a.jsonl": "0747020a69e36f18b21e56ca5738403cc982a565b1eed2881ca96707e88541b6",
+    "wrapper-b.jsonl": "0747020a69e36f18b21e56ca5738403cc982a565b1eed2881ca96707e88541b6"
+  },
+  "target": "25F80 / Apple M2"
+}

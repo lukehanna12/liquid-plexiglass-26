@@ -4012,7 +4012,7 @@ pub enum ResolvedTemporalFamily {
         duration: f64,
     },
     Spring(temporal::ResolvedSpringParameters),
-    /// Explicit, unwrapped analytic interpolating spring.
+    /// Explicit analytic interpolating spring with admitted nonnegative wrapper clocks.
     Interpolating(temporal::ResolvedInterpolatingSpringParameters),
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -4065,6 +4065,83 @@ pub fn resolved_native_animation_preset(
         wrappers: vec![],
     }
 }
+/// Concrete family descriptor read from an observed public native animation.
+/// Cubic coefficients must reconstruct exactly before the resolved evaluator
+/// is used; opaque or private control identities are not guessed.
+#[derive(Clone, Debug, PartialEq)]
+pub enum ResolvedNativeAnimationFamily {
+    Default,
+    Fluid(temporal::ResolvedSpringParameters),
+    Cubic {
+        coefficients: [f64; 6],
+        duration: f64,
+    },
+    Circular {
+        curve: temporal::ResolvedCircularKind,
+        duration: f64,
+    },
+    Interpolating(temporal::ResolvedInterpolatingSpringParameters),
+}
+fn observed_cubic_controls(c: [f64; 6]) -> Result<[f64; 4]> {
+    fn near(x: f64) -> [f64; 5] {
+        [
+            x,
+            x.next_down(),
+            x.next_up(),
+            x.next_down().next_down(),
+            x.next_up().next_up(),
+        ]
+    }
+    fn axis(a: f64, b: f64, c: f64, lo: f64, hi: f64) -> Result<[f64; 2]> {
+        if ![a, b, c].into_iter().all(f64::is_finite) {
+            return Err(Error("invalid native cubic coefficients"));
+        }
+        for p in near(c / 3.) {
+            for q in near(p + (b + c) / 3.) {
+                if !(lo..=hi).contains(&p) || !(lo..=hi).contains(&q) {
+                    continue;
+                }
+                let cc = 3. * p;
+                let bb = 3. * (q - p) - cc;
+                let aa = 1. - cc - bb;
+                if [aa.to_bits(), bb.to_bits(), cc.to_bits()]
+                    == [a.to_bits(), b.to_bits(), c.to_bits()]
+                {
+                    return Ok([p, q]);
+                }
+            }
+        }
+        Err(Error("unqualified native cubic coefficient reconstruction"))
+    }
+    let x = axis(c[0], c[1], c[2], 0., 1.)?;
+    let y = axis(c[3], c[4], c[5], -4., 4.)?;
+    Ok([x[0], y[0], x[1], y[1]])
+}
+pub fn resolved_native_animation_descriptor(
+    family: ResolvedNativeAnimationFamily,
+    wrappers: Vec<temporal::ResolvedAnimationStackWrapper>,
+) -> Result<ResolvedTemporalAnimation> {
+    let family = match family {
+        ResolvedNativeAnimationFamily::Default => {
+            resolved_native_animation_preset(ResolvedNativeAnimationPreset::Default).family
+        }
+        ResolvedNativeAnimationFamily::Fluid(p) => ResolvedTemporalFamily::Spring(p),
+        ResolvedNativeAnimationFamily::Cubic {
+            coefficients,
+            duration,
+        } => ResolvedTemporalFamily::Cubic {
+            controls: observed_cubic_controls(coefficients)?,
+            duration,
+        },
+        ResolvedNativeAnimationFamily::Circular { curve, duration } => {
+            ResolvedTemporalFamily::Circular { curve, duration }
+        }
+        ResolvedNativeAnimationFamily::Interpolating(p) => ResolvedTemporalFamily::Interpolating(p),
+    };
+    let a = ResolvedTemporalAnimation { family, wrappers };
+    temporal_validate(&a)?;
+    Ok(a)
+}
 #[derive(Clone, Debug, PartialEq)]
 pub struct ResolvedTemporalState {
     pub time: f64,
@@ -4076,6 +4153,16 @@ pub struct ResolvedTemporalState {
     pub logical_complete: bool,
     pub finished: bool,
     pub animation: Option<ResolvedTemporalAnimation>,
+    pub animation_id: Option<String>,
+    /// Identity and clock of the last actual solver evaluation, retained
+    /// across later finished-frame reads. On merge it identifies the old solver.
+    pub sample_animation_id: Option<String>,
+    pub sample_time: Option<f64>,
+    pub child_time: Option<f64>,
+    pub sampled_position: Option<f64>,
+    pub child_position: Option<f64>,
+    pub velocity: Option<f64>,
+    pub velocity_singular: bool,
     pub event_id: u64,
     pub source_generation: Option<u64>,
     pub pending: Option<temporal::ResolvedScheduledInput>,
@@ -4109,6 +4196,14 @@ pub fn resolved_temporal_zero(value: f64) -> Result<ResolvedTemporalState> {
         logical_complete: false,
         finished: true,
         animation: None,
+        animation_id: None,
+        sample_animation_id: None,
+        sample_time: None,
+        child_time: None,
+        sampled_position: None,
+        child_position: None,
+        velocity: None,
+        velocity_singular: false,
         event_id: 0,
         source_generation: None,
         pending: None,
@@ -4127,10 +4222,16 @@ fn temporal_validate(a: &ResolvedTemporalAnimation) -> Result<()> {
             .into_iter()
             .all(|v| v.is_finite() && v >= 0.),
         ResolvedTemporalFamily::Interpolating(p) => {
-            a.wrappers.is_empty()
-                && [p.mass, p.stiffness, p.damping, p.initial_velocity]
-                    .into_iter()
-                    .all(f64::is_finite)
+            a.wrappers.iter().all(|w| match w {
+                temporal::ResolvedAnimationStackWrapper::Delay(x)
+                | temporal::ResolvedAnimationStackWrapper::Logical(x) => x.is_finite() && *x >= 0.,
+                temporal::ResolvedAnimationStackWrapper::Speed(x) => x.is_finite() && *x > 0.,
+                temporal::ResolvedAnimationStackWrapper::Repeat { count, .. } => {
+                    count.is_none_or(|x| x <= 9007199254740991)
+                }
+            }) && [p.mass, p.stiffness, p.damping, p.initial_velocity]
+                .into_iter()
+                .all(f64::is_finite)
                 && (0.125..=4.).contains(&p.mass)
                 && (1. ..=500.).contains(&p.stiffness)
                 && p.damping >= 0.
@@ -4166,11 +4267,14 @@ fn temporal_sample(mut s: ResolvedTemporalState, t: f64) -> Result<ResolvedTempo
     } else {
         s.target - s.origin
     }];
+    let mut velocity = None;
+    let mut velocity_singular = false;
     let mut child = match a.family {
         ResolvedTemporalFamily::Spring(p) => {
             s.spring.logical_complete = logical;
             s.spring = temporal::resolved_spring_advance(s.spring, p, goal, ct)?;
             logical = s.spring.logical_complete;
+            velocity = Some(s.spring.velocity[0]);
             (!s.spring.finished).then_some(s.spring.position)
         }
         ResolvedTemporalFamily::Interpolating(p) => {
@@ -4182,9 +4286,13 @@ fn temporal_sample(mut s: ResolvedTemporalState, t: f64) -> Result<ResolvedTempo
             temporal::resolved_cubic_animation(kind, controls, duration, goal, ct)?.position
         }
         ResolvedTemporalFamily::Circular { curve, duration } => {
-            temporal::resolved_circular_animation(kind, curve, duration, goal, ct)?.position
+            let r = temporal::resolved_circular_animation(kind, curve, duration, goal, ct)?;
+            velocity = r.velocity.map(|v| v[0]);
+            velocity_singular = r.velocity_singular;
+            r.position
         }
     };
+    let child_position = child.map(|p| p[0]);
     if wrapped {
         let r = temporal::resolved_animation_stack_advance(
             kind,
@@ -4201,9 +4309,18 @@ fn temporal_sample(mut s: ResolvedTemporalState, t: f64) -> Result<ResolvedTempo
         if r.reset_child {
             s.spring = temporal::resolved_spring_zero(kind)?;
         }
+        velocity = None;
+        velocity_singular = false;
     }
     s.finished = child.is_none();
     s.logical_complete = logical;
+    s.sample_animation_id = s.animation_id.clone();
+    s.sample_time = Some(t);
+    s.child_time = Some(ct);
+    s.child_position = child_position;
+    s.sampled_position = child.map(|p| p[0]);
+    s.velocity = velocity;
+    s.velocity_singular = velocity_singular;
     s.position = child.map_or(s.target, |p| if absolute { p[0] } else { s.origin + p[0] });
     if !temporal_scalar(s.position) {
         return Err(Error("temporal position overflow"));
@@ -4303,6 +4420,14 @@ pub fn resolved_temporal_step(
         s.position = spring.position[0];
         s.target = v.target;
         s.animation = a;
+        s.sample_animation_id = state.animation_id.clone();
+        s.animation_id = selected.clone();
+        s.sample_time = Some(time);
+        s.child_time = Some(time - state.start);
+        s.child_position = Some(spring.position[0]);
+        s.sampled_position = Some(spring.position[0]);
+        s.velocity = Some(spring.velocity[0]);
+        s.velocity_singular = false;
         s.spring = spring;
         s.logical_complete = spring.logical_complete;
         s.finished = false;
@@ -4338,6 +4463,7 @@ pub fn resolved_temporal_step(
     s.target = v.target;
     s.origin = s.position;
     s.animation = Some(a);
+    s.animation_id = selected.clone();
     s.finished = false;
     s.logical_complete = false;
     s.stack = temporal::resolved_animation_stack_zero();

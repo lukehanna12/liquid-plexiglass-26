@@ -996,10 +996,20 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 21: 148 marked scenes, 508 distinct-write causal joins, 384 prospective drain-visit joins and 48 empty drains; explicit caller-provided drain. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 21: 148 marked scenes, 508 distinct-write causal joins, 384 prospective drain-visit joins and 48 empty drains; explicit caller-provided drain. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-animation-selection",
@@ -1019,10 +1029,20 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open.",
-      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-spring-parameters",
@@ -1044,10 +1064,20 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-spring-recurrence",
@@ -1219,10 +1249,20 @@
         "tests/native_animation_selection.rs",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons.",
-      "qualification": "Direct native discovery and held-out numerical batches, retained instruction arithmetic and independent production replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
+      "qualification": "Direct native discovery and held-out numerical batches, retained instruction arithmetic and independent production replay. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-transition",
@@ -2072,10 +2112,15 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "Named owned explicit straight-strip spatial frame domain; 53 independently reproduced complete scenes and 334,848 ordered attachment words, including live current-attachment capture; explicit inputs and three density counterexample cases excluded from exact qualification. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference.",
+      "qualification": "Named owned explicit straight-strip spatial frame domain; 53 independently reproduced complete scenes and 334,848 ordered attachment words, including live current-attachment capture; explicit inputs and three density counterexample cases excluded from exact qualification. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "display-working-space",
@@ -2733,10 +2778,20 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable.",
-      "qualification": "Direct public native discovery and separate randomized held-out batch, independent Python, Rust and JavaScript numerical replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
+      "qualification": "Direct public native discovery and separate randomized held-out batch, independent Python, Rust and JavaScript numerical replay. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-cubic-quantization",
@@ -2777,10 +2832,20 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open.",
-      "qualification": "13,870 direct native animation samples in both scalar lanes plus 675 reused native timing-to-fluid contexts with 4,758 exact subsequent samples and independently calculated prior position. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
+      "qualification": "13,870 direct native animation samples in both scalar lanes plus 675 reused native timing-to-fluid contexts with 4,758 exact subsequent samples and independently calculated prior position. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-circular-value-resolved",
@@ -2821,10 +2886,20 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim.",
-      "qualification": "363 native direct duration/target/time samples in three vector domains, including 40 singular animation velocity samples, exact finite native position and velocity replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
+      "qualification": "363 native direct duration/target/time samples in three vector domains, including 40 singular animation velocity samples, exact finite native position and velocity replay. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-interpolating-factor-resolved",
@@ -2846,10 +2921,17 @@
         "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
-      "limitation": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity.",
-      "qualification": "768 native contexts, 15360 observations, 8556 nonterminal samples. Retained initial and held-out native samples, independent Python/Rust/JS. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
+      "qualification": "768 native contexts, 15360 observations, 8556 nonterminal samples. Retained initial and held-out native samples, independent Python/Rust/JS. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-interpolating-settling-resolved",
@@ -2871,10 +2953,17 @@
         "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
-      "limitation": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified.",
-      "qualification": "1536 target-magnitude repeated native terminal boundary observations, 384 parameter contexts; exact sampled completion decisions across 15360 trajectory samples, bounded end-time replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
+      "qualification": "1536 target-magnitude repeated native terminal boundary observations, 384 parameter contexts; exact sampled completion decisions across 15360 trajectory samples, bounded end-time replay. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-interpolating-logical-clock",
@@ -2893,10 +2982,17 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
-      "limitation": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded.",
-      "qualification": "4608 direct before/at/after threshold checks and all 15360 sampled sticky flags; independent Python, Rust and JS replay. Pass 22 bounded repeated native observations and independent replay; no status promotion."
+      "limitation": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
+      "qualification": "4608 direct before/at/after threshold checks and all 15360 sampled sticky flags; independent Python, Rust and JS replay. Pass 22 bounded repeated native observations and independent replay; no status promotion. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-wrapper-clock-resolved",
@@ -2923,10 +3019,20 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "9572 direct causal child-clock and logical observations including 8192 independently randomized held-out samples; 1108 real cubic/circular/fluid wrapper samples reproduced in both scalar domains. Pass 21: 12,762 bit-exact custom child samples, 448 contexts, separately seeded held-out traces; independent alternatives rejected. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
+      "qualification": "9572 direct causal child-clock and logical observations including 8192 independently randomized held-out samples; 1108 real cubic/circular/fluid wrapper samples reproduced in both scalar domains. Pass 21: 12,762 bit-exact custom child samples, 448 contexts, separately seeded held-out traces; independent alternatives rejected. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-wrapper-logical-resolved",
@@ -2953,10 +3059,20 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "Direct native custom child logical-state traces and actual fluid-spring suppression of the child latch, with independent Python/Rust/JS replay. Pass 21: All retained nested wrapper logical and terminal decisions match, plus 8,123 real native solver samples. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
+      "qualification": "Direct native custom child logical-state traces and actual fluid-spring suppression of the child latch, with independent Python/Rust/JS replay. Pass 21: All retained nested wrapper logical and terminal decisions match, plus 8,123 real native solver samples. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-wrapper-repeat-resolved",
@@ -2983,10 +3099,20 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "3771 causal repeat traces including 3541 randomized held-out, explicit child context reset/counter and target/clock joins; 96 real native repeat contexts, 5577 sampled outer rows and 16243 admitted scalar/pair vector samples. Analytic Float64 repeats retain inherited 2e-12 numerical tolerance. Pass 21: 265 nested-repeat contexts, 669 continuing resets, 4,732 negative child clocks; 6,605 exact real vector samples and 1,518 inherited bounded analytic samples. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
+      "qualification": "3771 causal repeat traces including 3541 randomized held-out, explicit child context reset/counter and target/clock joins; 96 real native repeat contexts, 5577 sampled outer rows and 16243 admitted scalar/pair vector samples. Analytic Float64 repeats retain inherited 2e-12 numerical tolerance. Pass 21: 265 nested-repeat contexts, 669 continuing resets, 4,732 negative child clocks; 6,605 exact real vector samples and 1,518 inherited bounded analytic samples. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-transaction-resolved-traversal",
@@ -3013,10 +3139,20 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
-      "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
-      "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption. Pass 21: 2,140 actual visits, 10,700 exact checkpoints, 632 additional default-root visits in marked scenes; 35 old additional checkpoints replayed conditionally. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
+      "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
+      "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption. Pass 21: 2,140 actual visits, 10,700 exact checkpoints, 632 additional default-root visits in marked scenes; 35 old additional checkpoints replayed conditionally. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 22 strengthening: retained independent repeated owned observations and bounded deterministic replay; no status promotion."
     },
     {
       "id": "time-material-sparse-add-resolved",
@@ -3717,7 +3853,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "514e2a870fee5327ad7be018aadf6efd8ada9559",
+      "gitBlob": "28f78b36d9b33d11ad2c5c77253ce115d9c79459",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -3762,8 +3898,10 @@
         "source-continuous",
         "source-mip-generation",
         "time-animation-selection",
+        "time-circular-animation-resolved",
         "time-clock",
         "time-cubic-animation-resolved",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
@@ -3886,7 +4024,7 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "69d5ce1d3599e0294c9fcff0a65ac36f9badd355",
+      "gitBlob": "4b2dc98069bf8d42168c4d6ac28a91ef09e35f55",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -3912,8 +4050,10 @@
         "source-mip-generation",
         "source-scale",
         "time-animation-selection",
+        "time-circular-animation-resolved",
         "time-clock",
         "time-cubic-animation-resolved",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
@@ -4237,7 +4377,7 @@
     },
     {
       "path": "types/api-rendering-frame.d.mts",
-      "gitBlob": "f90119b98ba8b4915669db0ab894b6553462a5de",
+      "gitBlob": "2c3be6401f92c87b6fbd32a213532f4239916713",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4321,7 +4461,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "5a8cc50860188c6359b1eef0046028665d9ab6e5",
+      "gitBlob": "a89c99b1e662a38c07e9f83111d1cfca659f0d73",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -4367,8 +4507,10 @@
         "source-mip-generation",
         "source-scale",
         "time-animation-selection",
+        "time-circular-animation-resolved",
         "time-clock",
         "time-cubic-animation-resolved",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
@@ -4823,7 +4965,7 @@
     },
     {
       "path": "web/api-rendering-frame.mjs",
-      "gitBlob": "889efe05233f136d311881bdf858d191cb384fb1",
+      "gitBlob": "fc0fa5aa86eb7ee6ff2f394984637d661e11b736",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -4831,8 +4973,10 @@
         "source-capture",
         "source-mip-generation",
         "time-animation-selection",
+        "time-circular-animation-resolved",
         "time-clock",
         "time-cubic-animation-resolved",
+        "time-cubic-root-resolved",
         "time-finish",
         "time-interpolating-factor-resolved",
         "time-interpolating-logical-clock",
@@ -5294,7 +5438,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "942e205b6930b2dce23b13b27ff861de0c381d76",
+      "gitBlob": "cf35b2ca2a62a6e938c8c87940dfc14618a240f4",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -6140,7 +6284,7 @@
       ]
     },
     {
-      "annotationSHA256": "0fef37893a01554372ae404dc8cc0e55354991a6e99a3ae4028d4d48f0ed21fa",
+      "annotationSHA256": "6a5f911d2c64928c687e4d22d4218f600f10757b8f3e8a669d3c3e60fe15c985",
       "path": "rust/public.rs",
       "anchor": "material_with_context",
       "operations": [
@@ -6164,7 +6308,7 @@
       ]
     },
     {
-      "annotationSHA256": "627a6aecfabbed9034bc37e745eba55f84ba73ea00cb9f3a3af544188b753e8e",
+      "annotationSHA256": "9f4ae5bf12e6eb1675601854c263825bf4fa6d65e184508125780ad701030ec3",
       "path": "rust/public.rs",
       "anchor": "union_field",
       "operations": [
@@ -6188,7 +6332,7 @@
       ]
     },
     {
-      "annotationSHA256": "141dd6b9cc41925403dd05801627a33c27bbfcd20bb75d1162c7bdc6603e70e7",
+      "annotationSHA256": "c9761b36cad7e4ab6c114ac86638c15636e76bb2e7b824dffba708715c58e0aa",
       "path": "rust/public.rs",
       "anchor": "Authored host transition",
       "operations": [
@@ -6212,7 +6356,7 @@
       ]
     },
     {
-      "annotationSHA256": "42c323fc0fb644d4f56377ffa664835bfe93ab816e9ae9f60d383edd940ea5e6",
+      "annotationSHA256": "69ce8474cd3a5911a496e5926befa6e82fb9e728180a50c145087b8a6a22f00a",
       "path": "rust/public.rs",
       "anchor": "interaction_step",
       "operations": [
@@ -6236,7 +6380,7 @@
       ]
     },
     {
-      "annotationSHA256": "d3b67fb2df5b1f6af488ccb348880ca9d619f7660aa5f9a942e6a2aa902b402b",
+      "annotationSHA256": "dd9c702e4576dd4654f6dac68807357fe03a058d3cccfb3a492d4b4ee7b24ce8",
       "path": "rust/public.rs",
       "anchor": "sample_resolved_group",
       "operations": [
@@ -6260,7 +6404,7 @@
       ]
     },
     {
-      "annotationSHA256": "03608f0db426ebd03e6994e3128fa2ac96896e0b335426b257afa595fb9b8f87",
+      "annotationSHA256": "6fe6bdb6d1200b3838d839a6003fff63d2fbf0ba8b1f394eff0453495336b20f",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -6583,7 +6727,7 @@
       ]
     },
     {
-      "annotationSHA256": "0c31221ac5cb618e9fcb0575ee3d2fb3a53887142cde242906d63ce34abafbc4",
+      "annotationSHA256": "bccf8b3e660eb765e833f8ff7d11adcbd1ee599c69934176b4a2eea593bbc621",
       "path": "rust/public.rs",
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "operations": [
@@ -6631,7 +6775,7 @@
       ]
     },
     {
-      "annotationSHA256": "5ee8a4b70610bceec4c79c471464e42b74c86d7a2bc6c2c93e7992636ac61e3a",
+      "annotationSHA256": "101f0a3635beaa2a729a6ccf7d1ca2c00365948ef54986d091d7e8c6992e3fd8",
       "path": "rust/public.rs",
       "anchor": "Target-observed native YCC affine matrix constructor",
       "operations": [
@@ -6665,7 +6809,7 @@
       ]
     },
     {
-      "annotationSHA256": "af9ebef3ceb664f08f092bb21cefb0026806807ff0550bb5af3edc679a5f9fe7",
+      "annotationSHA256": "9e676b2c90ec95335de7183ac7fe49c47eeb3918e101e0b9ed618889d177ab03",
       "path": "rust/public.rs",
       "anchor": "Sparse target-observed native YCC affine constructor",
       "operations": [
@@ -6713,7 +6857,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e7606aa4db4e5d62822fa26e8fb718dbe06b4115e6abdb82fbc640466ee0d51",
+      "annotationSHA256": "882024445749dd6b552168e94964270cf675764394251e0fd3280accc774e771",
       "path": "rust/public.rs",
       "anchor": "Bounded settled 320x64 static untinted Regular capsule binding.",
       "operations": [
@@ -6830,7 +6974,7 @@
       ]
     },
     {
-      "annotationSHA256": "a6f9021800337104f7fdd23a224220e5847ceb83d57fa1f58f01aa5fa3b6ab8f",
+      "annotationSHA256": "4e8456f36b680350f579020864faca74eecffe7c87103a8d9e73c1804185f955",
       "path": "rust/public.rs",
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "operations": [
@@ -6854,7 +6998,7 @@
       ]
     },
     {
-      "annotationSHA256": "12f7604cfb0d97cd4d0623a9318bd3125c40ad923b9be3147457e871168a7183",
+      "annotationSHA256": "97d2a40eeec5541e9c6b5662e4a77487f63fafd9536d20ee106177ae2db8bb9e",
       "path": "rust/public.rs",
       "anchor": "Bounded settled Regular capsule handoff",
       "operations": [
@@ -6959,7 +7103,7 @@
       ]
     },
     {
-      "annotationSHA256": "d17bc219a0edee46046300ec0ef362e3d2f77aaca92ddc71fa70e5e5b0dae952",
+      "annotationSHA256": "5b1e1954e8f58bc52cc2d9be72d6c439da11439f5f536af4d0abe67b91c2c2af",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_face_binding",
       "operations": [
@@ -7011,7 +7155,7 @@
       ]
     },
     {
-      "annotationSHA256": "0eec5a2fd4cbcbfba0e7936c7df22a9049405ab3dc9467b8355c87596548b699",
+      "annotationSHA256": "42a69d30b40ba433002653f48e58ef2847ab608dd849f7957fd43e22a4af48f0",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -7219,7 +7363,7 @@
       ]
     },
     {
-      "annotationSHA256": "b6793ae73c82273cbdbc83bfdf33358ddeb5453520cd96b622baedcf0ab251e1",
+      "annotationSHA256": "1774fcaba9d0f33ef192e50aa779009399bcca15988f1d309cd23628852fdd2a",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_frame(",
       "operations": [
@@ -7300,7 +7444,7 @@
       ]
     },
     {
-      "annotationSHA256": "da3638c1e96f5b7a2ad30dcf97e365291d31ef58e9981c1647e338df64d0c9d2",
+      "annotationSHA256": "59235bdaefa1000c1d6c4d7ef17e32f5acf4e4019862831357797f37d4f4fc44",
       "path": "rust/public.rs",
       "anchor": "pub fn native_regular_capsule_resolved_binding",
       "operations": [
@@ -7324,7 +7468,7 @@
       ]
     },
     {
-      "annotationSHA256": "ab1d8773f6736d9526b34f9c7bc4140d31120d347c4876fde361dfe9a3a81701",
+      "annotationSHA256": "d843d5e4375c4749700bce14f0b769f2f4137c9f00040a132cf323230de6bca9",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_native_luma",
       "operations": [
@@ -7668,7 +7812,7 @@
       ]
     },
     {
-      "annotationSHA256": "866752d0e1ed3be63c15e4ca63a1156c2a328128d02030a5618365da7e2e14ab",
+      "annotationSHA256": "c089c418e96704af96edd12361fb52a13ebe4c1fc43993a8ef6aeb19e9cef263",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7706,7 +7850,7 @@
       ]
     },
     {
-      "annotationSHA256": "c7e1fa7435334782d533aed0eaacfd9b8750e1022e2d7e8656ea1b36f41bb513",
+      "annotationSHA256": "2022548cfcc7fa4680f7eea4894c5dedd2835bdc4a144f55c4b61e8b2a4f3a59",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -7730,7 +7874,7 @@
       ]
     },
     {
-      "annotationSHA256": "269b913bf6c37bcbfa23e2ef9cfef8bb9358a79f806b70fdec798742ee8ee885",
+      "annotationSHA256": "710cd002e7b241e8d4a6b27617cd8fec7859397b949528b5fde583f47c8a882a",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7894,7 +8038,7 @@
       ]
     },
     {
-      "annotationSHA256": "f4f295fec4187922001954d8480f8456627f8aa84146205af37dc8bbb6604808",
+      "annotationSHA256": "cd6aabec927e81986e31bb1698eb348e0611431bc16d0978077aa4ed2be5658b",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7964,7 +8108,7 @@
       ]
     },
     {
-      "annotationSHA256": "0a756cf36c63d32f7946961c857a82b0d45d58f1da074f3fa9cf0663245df6c4",
+      "annotationSHA256": "3e1b04d6fcd75ffbbb22497f44c7e44da06677db5798d10af6791580b92b0002",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8122,7 +8266,7 @@
       ]
     },
     {
-      "annotationSHA256": "4ec3cad0d0421046afe39304468cdeb0c1e55fb44f9fe760b535d5a592ea5b91",
+      "annotationSHA256": "1acdc070e14df529e477f1b94156723416809781628cad55219e1ee63aa1a230",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8151,7 +8295,7 @@
       ]
     },
     {
-      "annotationSHA256": "0423323b3931c1b49fecfecc23e045639fa8b494e42ec16dc9df4e482b52de09",
+      "annotationSHA256": "111160a008f48def01678af9c73b8b8e9d368ade5dfccf961e19de3885d9baa8",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -8175,7 +8319,7 @@
       ]
     },
     {
-      "annotationSHA256": "c473f253e1b404030e86c0faf8df2b82b9b060dbc9752a984bafb5e627a6edd2",
+      "annotationSHA256": "1de91b116e67869d2daddfe0b3918a07b5cf09ed86bdd44ae0e15bb305aec186",
       "path": "rust/public.rs",
       "anchor": "pub fn resolve_scene_material",
       "operations": [
@@ -8199,7 +8343,7 @@
       ]
     },
     {
-      "annotationSHA256": "c577d170489d6ae62da2915bcc96f8a9514b51ff2777d63578de7612474e02c2",
+      "annotationSHA256": "57a15a30a09e426dbf3e8a5a40ea3e9f6871fb1c59f9fa48f333e97c90d6ad1b",
       "path": "rust/public.rs",
       "anchor": "fn resolve_for_scene",
       "operations": [
@@ -8223,7 +8367,7 @@
       ]
     },
     {
-      "annotationSHA256": "b8a87cdf3dbf845f5a51af8d4d83f1f3d3a1c73060beba236ee65ffb761ed1e2",
+      "annotationSHA256": "52ab2ef4a424fddb6552a42db261c66d86341208cda48a84b00af18c2000ed17",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8306,7 +8450,7 @@
       ]
     },
     {
-      "annotationSHA256": "e9618bbb1b1273b19b49c416f40f99623502a094c68290c0c3bb2bf7f4c9441c",
+      "annotationSHA256": "e10370b3dd405a57fdaf64b24424a67892cc331bde44572119c882cdd8619606",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -8340,7 +8484,7 @@
       ]
     },
     {
-      "annotationSHA256": "678161683b77b79111f4117bed819e7f4eb5df6f867598890b6f581a39bb557b",
+      "annotationSHA256": "4832cf65c52d2ab74a4a8cfe3f74a14b1395b8381cd4bab4c91a30553686ebd3",
       "path": "rust/public.rs",
       "anchor": "const LIGHT: &[(f64, u8)]",
       "operations": [
@@ -8381,7 +8525,7 @@
       ]
     },
     {
-      "annotationSHA256": "a6903169d5c077d89ea008dbcc1e550c88ea1d0c97d774c42febe470e3b32be1",
+      "annotationSHA256": "9f4b32eaea58a594ecdb3f7a7f9039a298be17000fab12713925f20e531c51c9",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -8390,7 +8534,7 @@
       ]
     },
     {
-      "annotationSHA256": "2be20b4bb6ab051987c176a3e61a371712a276eeb0fd58ed0b6106f214428749",
+      "annotationSHA256": "3b927d9ad825ad69c410f4bf1d6535e4b32c3453af043851cd44dbc4048da2fa",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -8419,7 +8563,7 @@
       ]
     },
     {
-      "annotationSHA256": "74356be2ce7c308aa19b331bee618b4620854d4748442a156b3f6b5b59c71416",
+      "annotationSHA256": "0bbdc67e979939d7e8aaa864e45a63aefed67c4f3e6cd2961df68836f67dc34d",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10041,7 +10185,7 @@
       ]
     },
     {
-      "annotationSHA256": "d3d91076abe78bb0423358f060e224489f4c0c1f9cebe71e0157838f84f6869e",
+      "annotationSHA256": "540efb951f9b9a716381c9bc37f3f70c462403cd5a406698e831f2ca7f68797d",
       "path": "rust/public.rs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
@@ -10459,7 +10603,7 @@
       ]
     },
     {
-      "annotationSHA256": "d9ae37e48a66e0966b41b490c1c74edf83fd32511a7022455033bfb1ef403687",
+      "annotationSHA256": "e58ab1565746a58f4738008d8303df3151ed78eb5fb98930535b0e373b745c6e",
       "path": "rust/public.rs",
       "anchor": "pub fn native_container_filter_scalars",
       "operations": [
@@ -10483,7 +10627,7 @@
       ]
     },
     {
-      "annotationSHA256": "a656e2842afda8125d85683f84bbacfc097c390c5e34661aeba4ca3d7eb881e3",
+      "annotationSHA256": "dff43940468d50fc65500e04aa07dc47398f9c3abdf06b68778e26b1dcb958e9",
       "path": "rust/public.rs",
       "anchor": "fn collapse_container_union",
       "operations": [
@@ -10579,7 +10723,7 @@
       ]
     },
     {
-      "annotationSHA256": "0f33800af376c511db839c0f5dd0d140c9dcfefdad6d740353600209bb83a6d5",
+      "annotationSHA256": "396792b5f803ea0b288c92a7c5102c502fc2dc8c10323e3738e52ec37a494fba",
       "path": "rust/public.rs",
       "anchor": "pub fn backdrop_batches",
       "operations": [
@@ -10603,7 +10747,7 @@
       ]
     },
     {
-      "annotationSHA256": "48f2d8fa3aa97ec7ecd905301c1268304919cfc0d1d66f2a2c12a632197d3e3c",
+      "annotationSHA256": "aeba5214b7116c7231c7c13bf9ad1867108134e626d6c2d10161f72e402c99d7",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_frame",
       "operations": [
@@ -10681,7 +10825,7 @@
       ]
     },
     {
-      "annotationSHA256": "659e0527c996112d115b9eef4c3f3271fd8751f3b5132ab6c7b0ef1b8fabef9d",
+      "annotationSHA256": "c16b4a680a5aba5c1cd81d482aa025b05a280e1f6d181dfb279044ff35976086",
       "path": "rust/public.rs",
       "anchor": "pub fn container_appearance_plan",
       "operations": [
@@ -10705,7 +10849,7 @@
       ]
     },
     {
-      "annotationSHA256": "905a2fd187c4f995b0245b1df66ed5f5839db0d94eaaba310de1450f3784afc8",
+      "annotationSHA256": "bc4f6f5f5e422dabb6a7ed1dfeeaaf74da912b502e34786ce8e9dd218569d5e0",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_with_tint",
       "operations": [
@@ -10749,7 +10893,7 @@
       ]
     },
     {
-      "annotationSHA256": "4994130b474021b12e726ede3689da9abe41cdefcbeba5c555c6c8c5c895bb82",
+      "annotationSHA256": "4c7cdbfd275007ba766d79aa6077f1d743ef805de505a919e576ea17ec5f0d09",
       "path": "rust/public.rs",
       "anchor": "pub fn native_sdf_union_pair",
       "operations": [
@@ -10832,7 +10976,7 @@
       ]
     },
     {
-      "annotationSHA256": "4d840a811b837f75ad0e7cbd3ba8b56a18142f6dc7882cf85dd933763317166f",
+      "annotationSHA256": "1d61445f6ab1378780389280c92811e0cb6b7f2c2cca04724ea9e8cbc94579c0",
       "path": "rust/public.rs",
       "anchor": "pub fn native_materialization_phases",
       "operations": [
@@ -11076,7 +11220,7 @@
       ]
     },
     {
-      "annotationSHA256": "1047ba243d349c28a1418b84d1c2f3df1cd4e2082298afe0d339196faea2ba23",
+      "annotationSHA256": "8f3f9752cc84568e796a1dc60a4ce7fbdf1115f4f52943012474b54309523ef2",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -11169,7 +11313,7 @@
       ]
     },
     {
-      "annotationSHA256": "b6283058785a9646865b1937a61a092e649df1460ce002bcb5c331c275fe5c69",
+      "annotationSHA256": "882cc6f6ce190a6e2df99bcefb03e2d61e7b213cc66b2247ad43656dcca5588f",
       "path": "rust/public.rs",
       "anchor": "pub fn native_readback_transform_scale",
       "operations": [
@@ -11193,7 +11337,7 @@
       ]
     },
     {
-      "annotationSHA256": "18d3f9b1e9d7f4f014fad7269843e7df6334ac32a58099365aa8b72ccab4c20e",
+      "annotationSHA256": "280c22b9c3092153de7c2636dac7f0c31e0a7cd876e34e4fff9330da58d79732",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_blur",
       "operations": [
@@ -11217,7 +11361,7 @@
       ]
     },
     {
-      "annotationSHA256": "5bf4a135b4f6f39745644953ccd6e0fb88f1783f656d881603e1537499eb51f9",
+      "annotationSHA256": "d47a0ef1594f6c6ac917619b6dd8afad2ff9e0886b283443794b1536a0f1f5a9",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_blur",
       "operations": [
@@ -11261,7 +11405,7 @@
       ]
     },
     {
-      "annotationSHA256": "2d683bc84d212df9ee2222b0b3d9668057dc2bc9d685f3edb215706aa669ea24",
+      "annotationSHA256": "bd1c4d4fa97b852bc3c8232574710b3de661ed155e4f0ddfe360a9bbab744ee5",
       "path": "rust/public.rs",
       "anchor": "let dimension = (f64::from(width.max(height) as f32).log2() as f32).floor() as u32 + 1;",
       "operations": [
@@ -11305,7 +11449,7 @@
       ]
     },
     {
-      "annotationSHA256": "a322ab8b988b1692007dd633cdaf2619b7ac863829a009ef0a9b092fb7aa6a23",
+      "annotationSHA256": "a3a9ab99a21c6955c83a3009a715f1635eeac50f394f6cb67a0e98dddaca6952",
       "path": "rust/public.rs",
       "anchor": "let squared = (a * a + b * b).max(c * c + d * d);",
       "operations": [
@@ -11418,7 +11562,7 @@
       ]
     },
     {
-      "annotationSHA256": "e3532490c81d1c9b9c30c93e60694ef1ba0fb45396344028c43c5be57fb0c7e4",
+      "annotationSHA256": "25765ca1a02a1c8e7e2920e3fc56cc0e9d26187b3e454e18c0824489aed917a4",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -11447,7 +11591,7 @@
       ]
     },
     {
-      "annotationSHA256": "dec7940d94c11baa72b88380c92b5eae8c46fee25936cb3b34b9bfc971e5e253",
+      "annotationSHA256": "1f5cd432856480fe18720f5db4602f29e8747289376f4ffa183d522174a732c7",
       "path": "rust/public.rs",
       "anchor": "const COLORS:",
       "operations": [
@@ -11495,7 +11639,7 @@
       ]
     },
     {
-      "annotationSHA256": "70871760a1bd3789b238cfb428d003e3919a30dd459d755fb798bd41e49cc052",
+      "annotationSHA256": "b1227ab92de89e50bbedadf2fc0401e2d0680ec75942ade433b3dde1aa6691d8",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_uniform_srgb",
       "operations": [
@@ -11543,7 +11687,7 @@
       ]
     },
     {
-      "annotationSHA256": "f8c3d40968a8dfa4c26dfd84c4ca70d03d454b8decdfad52198b16fa75816455",
+      "annotationSHA256": "b46814de12c2142dcc56256c3f2c16938080e0bb6bcddfc5ffe20dd699cf1063",
       "path": "rust/public.rs",
       "anchor": "const GRAY_SOURCE_CODES",
       "operations": [
@@ -11855,7 +11999,7 @@
       ]
     },
     {
-      "annotationSHA256": "a5bc15e7aaac30eee81c759744076b0a7eaf84158c9aed9a72d72bfa05651c93",
+      "annotationSHA256": "934cd81840d55b589e526e68c7f85699aaedf850172677ee71155f027d8f8391",
       "path": "rust/public.rs",
       "anchor": "let observed = static_regular",
       "operations": [
@@ -11903,7 +12047,7 @@
       ]
     },
     {
-      "annotationSHA256": "186c6c21a2aae05b06ea70ccd984cd2e7f37b7947c11587c5e68d9f1d283164e",
+      "annotationSHA256": "041ec7f1f1360c3a302b2ce38ae8fbab3acef7e86e288c1812b1f099ef0ea781",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -11951,7 +12095,7 @@
       ]
     },
     {
-      "annotationSHA256": "5e7e3d8fa9463c950c1ebc54b4b84814fc603983fc8b869e1fbb15ee7c836194",
+      "annotationSHA256": "9b35aa8500c5890998b29fe56e964905baf8e746f0999488c1781814b7d02c9e",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -11996,7 +12140,7 @@
       ]
     },
     {
-      "annotationSHA256": "bfc6a85d4326e121af885f6b436ca90a62cdbc5c9f2589a1e82c71104ea0730c",
+      "annotationSHA256": "f0b479972941df9ebf452c4de9e4ae65bacc32e37f342844428ea4763c74b78e",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -12025,7 +12169,7 @@
       ]
     },
     {
-      "annotationSHA256": "d51c2ea194d54e7434882576dddb6edb59d48ed0e609c30720b07569d2b67e2e",
+      "annotationSHA256": "bcbd083ab6a87d5eb5eb833f86674f3a5f4bd6cb132a519bd6e6919a85683a74",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -12096,7 +12240,7 @@
       ]
     },
     {
-      "annotationSHA256": "5cc4ce64bd23c15adae75b9170f2cb121193e0cdd7bf73853a50cd557c486348",
+      "annotationSHA256": "94820f9247e782b91f9096e5bf6a3fdc700d785853a5f0f438a13a5533ce8087",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -12146,7 +12290,7 @@
       ]
     },
     {
-      "annotationSHA256": "d1dedf790d9fd9f3b64641ee926cc01bd8e3a646a437c8920d462ea15446cf23",
+      "annotationSHA256": "49aa56014e06b92c48f67e24c24a4012551ba2783f80a68dda3dcc5d0c6dd59b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -12196,7 +12340,7 @@
       ]
     },
     {
-      "annotationSHA256": "7c378531e03e03a5a9a7b51f61dce620a2f39949abfa458add79d5d93eaa74b3",
+      "annotationSHA256": "713c68581b6ed6f82413ba510efdddd068162154974f7459fbb5135894ea60f5",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -12246,7 +12390,7 @@
       ]
     },
     {
-      "annotationSHA256": "bcd3567fdf7358a6f75d4696ab380c8c11211d316e92f303bf9c8b5ee0f4c53f",
+      "annotationSHA256": "1a45ead8bc1d0f6fb9961174df8d11b63fd517a638e6fb4c5f01a97f7364091f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -12296,7 +12440,7 @@
       ]
     },
     {
-      "annotationSHA256": "9f4e83bfef1d21e7c41a79f9ccad5e72b5add6da512b62adee5381c0b4748551",
+      "annotationSHA256": "d9fe3d1d3e45d462662d686e2451c3c4d2c079d1069452fe77e41f87fb50bbbd",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -12325,7 +12469,7 @@
       ]
     },
     {
-      "annotationSHA256": "3433b214014bec894ac9be766e78dc45b685325419769dbd72b20f9e4205e8bf",
+      "annotationSHA256": "2a772f2940f5f633bf0f01dbf356624bae409683b4052725f1da6005509f8eb5",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -12336,7 +12480,7 @@
       ]
     },
     {
-      "annotationSHA256": "745f280f7598f7cebef67df6dbb11047683140fea6218bdfbcb7f80815107168",
+      "annotationSHA256": "6aae1e10410ae4bb4d2ead00baaf02f14c33610311d044602428ff26ff8365f8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -12369,7 +12513,7 @@
       ]
     },
     {
-      "annotationSHA256": "bd61bf054b45a24af10e4165934b607a3258426944c97c8a3e77bbafa4c2d8b6",
+      "annotationSHA256": "f117547c651ccdf9abd273dfca05a9f1a6eb60c4f70413fb9a08bc90d64af0d1",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -12382,7 +12526,7 @@
       ]
     },
     {
-      "annotationSHA256": "3974bc5bffd3144f7b58da7f34e25382c8826c16bd6ac90fd5a8b9b955481c09",
+      "annotationSHA256": "12990a86f81594ae56a86d259edbf271253c129463ebc38de76aab10319fd499",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -12421,7 +12565,7 @@
       ]
     },
     {
-      "annotationSHA256": "3b0922a4343e0c2db653222e77a0a776f7968561c04a7d7db27f7ae5151ea1c1",
+      "annotationSHA256": "e81c197f288686ea3383a646073db4307bc0d283357332cff05361e004300aec",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -12432,7 +12576,7 @@
       ]
     },
     {
-      "annotationSHA256": "88a39bf048682de7e7ff3406e1d0b6c82b5dc93f4854b799ecda498246e92c4b",
+      "annotationSHA256": "0faed5a5b992dedf67b4a18fba89808e5c55a9b764b2a0a200cadd75b63a5374",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -12465,7 +12609,7 @@
       ]
     },
     {
-      "annotationSHA256": "09d2279a473cee0b7c0a57cddb9af7d9725d816b115f0c1bf29dbf7c4f1bf58b",
+      "annotationSHA256": "555369733ae2e1e9aa64adfa32b8498db59dc5db1099f6c28a1c5451bf80c3f6",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -12505,7 +12649,7 @@
       ]
     },
     {
-      "annotationSHA256": "225455716f5e92c34f0eebe8ecc489ae0e8a41b6fe4d46088bdf40e97bdfd926",
+      "annotationSHA256": "c0add995f60ef0521e3912717bf81d44373488de569ff9184d10e79c02893bd2",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_descriptor",
       "operations": [
@@ -12515,7 +12659,7 @@
       ]
     },
     {
-      "annotationSHA256": "81e3c67580ccaad79b309a50d454f636ed8ef3d7c108336b202939f9c8cadb52",
+      "annotationSHA256": "bf9e64c5cd0948a862044db2ecbb62aed01ccab4aa384d3187182b9b0fb4ffc8",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -12545,7 +12689,7 @@
       ]
     },
     {
-      "annotationSHA256": "dad0db50842caa604a3e7b2e3ec58f6d02243acfcd5302ac33e224cbb33cc3a2",
+      "annotationSHA256": "e0c9e9ca756a50d559da6a3ac3a929e52abcd29960e06c68336fafc7eb65a016",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_grid_rect",
       "operations": [
@@ -12555,7 +12699,7 @@
       ]
     },
     {
-      "annotationSHA256": "63f1c667a6a7284aae41168ae807aa4b646ef78aafc677c1833de3a825d672cf",
+      "annotationSHA256": "d44e9af1b71af47341fffa439d800beb3233995f04e78516ee3c7acba4827023",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_surface_descriptor",
       "operations": [
@@ -12585,7 +12729,7 @@
       ]
     },
     {
-      "annotationSHA256": "4e1b3febcb49527a99f1a33161b611a832286dc6040064ae2e65de6d1407c7cc",
+      "annotationSHA256": "90f6850e33d149f33e473fc55458020ceeb5c3b33373a1884fe2d620f862ad45",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -12595,7 +12739,7 @@
       ]
     },
     {
-      "annotationSHA256": "bac17e4c8a25d14aab6de31db10b1a85cf6e053460483e18211a1a28fe8d8d20",
+      "annotationSHA256": "db998e5b01bc73a8fe55e70f45fd7496778c2bdc8dea4efc274d6700641f984c",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -12669,7 +12813,7 @@
       ]
     },
     {
-      "annotationSHA256": "ad31f379f53a9cb2aa7f690191435a9f04e83655c639c347cc0fde058dce935b",
+      "annotationSHA256": "2c5d33b740cf5c4e692c964b619c9fcc3abb0efc7c4c70acd03a8ee7c85c3b6f",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -12730,7 +12874,7 @@
       ]
     },
     {
-      "annotationSHA256": "c88a570fc27a22bf446e74a5e01d0acd3d3e9336770f1e10613fd855fea3d52e",
+      "annotationSHA256": "34f45973b6d8d801b15a10277f68c5801eeb61aefe08843dd99205ab3d51ec22",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -12772,7 +12916,7 @@
       ]
     },
     {
-      "annotationSHA256": "20252045f521eeb1616914c9d3dc6af211113806ad59041e64b43f65d1dcbc36",
+      "annotationSHA256": "1458df9a242790c72f3eb74fcdfcdea021e3270826a04e4de75c95fc4a404617",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_container_group",
       "operations": [
@@ -12783,7 +12927,7 @@
       ]
     },
     {
-      "annotationSHA256": "39cd86365f153d8d6cd0e13f0f11c1fd72039c580bc563fbfc3742db93f2ea43",
+      "annotationSHA256": "830f80237d56d102143fd0e95473e0c04778150807b0d8ecf820c9d1dac0dc1e",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_container_ownership",
       "operations": [
@@ -12794,7 +12938,7 @@
       ]
     },
     {
-      "annotationSHA256": "2bcf51ca48df744025bee549c870693900fb7980a36dcd34171fb350fa186363",
+      "annotationSHA256": "2452db2f0b5324f48393104b135b5d678fea83d5dd65e08f2d394a8cfe8bafc5",
       "path": "rust/public.rs",
       "anchor": "pub fn backdrop_descriptors_after",
       "operations": [
@@ -12846,7 +12990,7 @@
       ]
     },
     {
-      "annotationSHA256": "b1dc212d776765eed2a0db981ac474611c0be89b1cbb35b3e07f2ca267b1bf6a",
+      "annotationSHA256": "bbaf2d6b9f3a3929aff94e98e497e9c25b51c5d561dc9a0069f3360490cfb045",
       "path": "rust/public.rs",
       "anchor": "pub fn native_material_scalars",
       "operations": [
@@ -12856,7 +13000,7 @@
       ]
     },
     {
-      "annotationSHA256": "110a71f860f4fca3b77b284342be31a4ca1b352dc5c43afc4703ba60052f88c5",
+      "annotationSHA256": "84084bf9960abb05f9012148ffd646f58f6c43c8342cf1c866e2888146d79fbd",
       "path": "rust/public.rs",
       "anchor": "pub fn native_appkit_inactive_material",
       "operations": [
@@ -12866,7 +13010,7 @@
       ]
     },
     {
-      "annotationSHA256": "f28ec7d74912f59886af08051e1f4feeda8e39bc92b82415274001b18a846291",
+      "annotationSHA256": "7719167bc1862f06c32d94c654f8b4733d9c32acc29d1c694f4c84436735fa22",
       "path": "rust/public.rs",
       "anchor": "pub fn native_material_blur_chain",
       "operations": [
@@ -12877,7 +13021,7 @@
       ]
     },
     {
-      "annotationSHA256": "0364573afe37ee1e825a7384dac591cbd6bcd418610426008c345b9affddc92f",
+      "annotationSHA256": "6c3f0b5d76914f5c22d77271ffbedeb1c492eb249a00dc437331b96f3b18b3a1",
       "path": "rust/public.rs",
       "anchor": "pub fn native_bind_material_blur_word",
       "operations": [
@@ -12915,7 +13059,7 @@
       ]
     },
     {
-      "annotationSHA256": "d091ac6396b8d1dc89938d93314073c7844b61e9baea681f8545c8bf04e84a1c",
+      "annotationSHA256": "e4404538515c8ffb0b899449c574e540f33546bff09b501ac4c187917b5639ab",
       "path": "rust/public.rs",
       "anchor": "fn observed_transparent_tint(&self)",
       "operations": [
@@ -12934,7 +13078,7 @@
       ]
     },
     {
-      "annotationSHA256": "2400431a59d9c5cc6fa66665413de4e77ed21f28a77639ded384517ac82aee79",
+      "annotationSHA256": "884de8f88f73d26dd2315d70630b6b49bcbe0ef865afea8ef03c67d1b1a88c0a",
       "path": "rust/public.rs",
       "anchor": "pub fn inactive_window_foreground(&self)",
       "operations": [
@@ -12943,7 +13087,7 @@
       ]
     },
     {
-      "annotationSHA256": "b380700245cb64e819a851414fd09d413ac77928de8cbb8c54177ca3ec71954f",
+      "annotationSHA256": "574fda7246b03b53e3761342c5a698211d793db180e86c63e682e675f6512491",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -13095,7 +13239,7 @@
       ]
     },
     {
-      "annotationSHA256": "6638c955879215a29e758b288a01ce840382e883fd56d81b3d3b4a3dcbe4aabc",
+      "annotationSHA256": "d09a33af9b37bd236ccb8aaa960c6d8595d7265205b825f1b110e9cb5d23bc5c",
       "path": "rust/public.rs",
       "anchor": "pub fn render_native_analytic",
       "operations": [
@@ -13129,7 +13273,7 @@
       ]
     },
     {
-      "annotationSHA256": "a107a0a67fd2c5da2358c5f6ba564f738abf8cd45ac1a22c95fd13f9b80f9ee3",
+      "annotationSHA256": "8c326bdb3800aa1a98cb2764c7f5538c84ecc734a1e9519c4d6f0fb867a24004",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -13211,7 +13355,7 @@
       ]
     },
     {
-      "annotationSHA256": "365ec140cc59fcec309f115a5abad0beaf31fce475984c6dac0da64a654943a4",
+      "annotationSHA256": "380a7fb4fa285c37dd92cef3ff74519485b238edb991387136030a41724daf14",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -13281,7 +13425,7 @@
       ]
     },
     {
-      "annotationSHA256": "4386fc0ad1170d7639cd61feaeffae9528698271793aae3c209509218020ec6e",
+      "annotationSHA256": "f539c74a3ad9be03427bf333677982a8c2bd2851bf2f79a9c2b7187404116c58",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -13361,7 +13505,7 @@
       ]
     },
     {
-      "annotationSHA256": "b86cdc77f8e84d2c73413276edbab52318f79e50255a64d93d1e8dec7963dd59",
+      "annotationSHA256": "f06a4c6d0facb77239fe3b33035b2c45e2863e51ca45ac60a7819f9c9469159e",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -13596,7 +13740,7 @@
       ]
     },
     {
-      "annotationSHA256": "1ba1130e24f39f44b8a086a6c4da0bbb9989299129f8f552c319b526fe1e3b77",
+      "annotationSHA256": "637ed706ed9a5c673889931ea2458fd32844536d5d9355b50b26f01bf2b2cd87",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -13684,7 +13828,7 @@
       ]
     },
     {
-      "annotationSHA256": "8beea7f742f4a4a0af94bd0e671d1ade345bbf69a3080e2b4a4eaf4dd8f63c36",
+      "annotationSHA256": "604ae2600ef52751d1aade851e218fae24e060204604cb6a53403118346ca2e4",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_finite_spatial_frame",
       "operations": [
@@ -13696,7 +13840,7 @@
       ]
     },
     {
-      "annotationSHA256": "521918c439db4c936ee7c3b096bbfa80e8ba60b763bcf25cedd60963b7a57199",
+      "annotationSHA256": "4740bd5ac75bcc99b69eedd6d99d33f9919316c8df9b0a3ea143492b37971749",
       "path": "types/index.d.mts",
       "anchor": "export interface FiniteSpatialFrame",
       "operations": [
@@ -13765,7 +13909,7 @@
       ]
     },
     {
-      "annotationSHA256": "6781c7e0944912ff71befadf5b59b41a86be017ecddbede7cb0346445b1bbb60",
+      "annotationSHA256": "76630e14e9b29f39bf361a5cecbca8aecaa0c59023831435a98888b55e4abd1a",
       "path": "rust/lib.rs",
       "anchor": "resolved_animation_schedule,",
       "operations": [
@@ -13791,7 +13935,7 @@
       ]
     },
     {
-      "annotationSHA256": "a311e4d8a4605d73967c5845d55ddf9819cab1b9a449d5c9409f92adedb57028",
+      "annotationSHA256": "1c51c49e1cda5ed1346e6ad7f15e37549688bf475b6ce92da7b93d4f86255aac",
       "path": "web/index.mjs",
       "anchor": "resolvedAnimationStackZero",
       "operations": [
@@ -13817,7 +13961,7 @@
       ]
     },
     {
-      "annotationSHA256": "a186a6435421d7b42c84c8bc0b45be1eee18477f509ce67dcaba801151f7b9c2",
+      "annotationSHA256": "1514bcee85527205ddb6ddc301a9dffc116eec0ed13b6b769edfeb4ebc1eaedb",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedAnimationStackWrapper=",
       "operations": [
@@ -13843,7 +13987,7 @@
       ]
     },
     {
-      "annotationSHA256": "d4208eca4331528fa018c375cff5657fa902db5c07aa86333c68e0528cd2fbd0",
+      "annotationSHA256": "a125d405ba6ed1e6b97f9e59f63129e88c6c0c24ed436837a6a5079185281fda",
       "path": "rust/public.rs",
       "anchor": "pub fn resolved_temporal_zero",
       "operations": [
@@ -13862,7 +14006,7 @@
       ]
     },
     {
-      "annotationSHA256": "685dbcf5beae8ebf6b660fc25676bbc92c00af3041a9cc68416de8d2a6e577be",
+      "annotationSHA256": "670a58939e2e62218c39fceee58a6a96ce5ffec61a32f577518668723e74870c",
       "path": "rust/lib.rs",
       "anchor": "resolved_temporal_dispatch,",
       "operations": [
@@ -13881,7 +14025,7 @@
       ]
     },
     {
-      "annotationSHA256": "05bddcb994fd9cced1b024a76fc1f7beb77d6b7b45f98b96ff4eb7d982cc8272",
+      "annotationSHA256": "1d336b2f02ab35dccca643147a7e6719dcd36aa821d1fe7eb605c00ab6b5d184",
       "path": "web/api-rendering-frame.mjs",
       "anchor": "export function resolvedTemporalZero",
       "operations": [
@@ -13900,7 +14044,7 @@
       ]
     },
     {
-      "annotationSHA256": "5ba3563c82a76d40013987d1e372f219c7d5ddc267c0cc943ac5bdf4f7733784",
+      "annotationSHA256": "7a4485c02d528a2482d74b7ea73e8da5982808be63556d8fa2afdcb4e0e6dd50",
       "path": "web/index.mjs",
       "anchor": "resolvedTemporalZero",
       "operations": [
@@ -13919,7 +14063,7 @@
       ]
     },
     {
-      "annotationSHA256": "0d7bcef4a73c70603ba0cdb07ee3bc63d72959c9aefe96d2e6511411137cb9fa",
+      "annotationSHA256": "a6ed8a9df61b2b2fdb8ee78d321772230285ab1cb1cbb2fab6d49995e8d4696e",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedTemporalState",
       "operations": [
@@ -13938,7 +14082,7 @@
       ]
     },
     {
-      "annotationSHA256": "c6ffdd99bca9678bbf85b6f57c70d35c1a71d39e84c8ac2c9f8227e8fcc9adc0",
+      "annotationSHA256": "414f2151ec35641f5ccb45eb7dff79bbeeec5183265439d2c902f8cbca278ae0",
       "path": "types/api-rendering-frame.d.mts",
       "anchor": "resolvedTemporalZero",
       "operations": [
@@ -13957,9 +14101,9 @@
       ]
     },
     {
-      "annotationSHA256": "cf9182403a84c1372cf3e2c031c64884ac6052d700b1024fda5151e4c129530e",
+      "annotationSHA256": "d7dcc07c3f17c6207323b186bfd9facaf2afe9dac5cbce76af4cc55e1e1bf125",
       "path": "rust/lib.rs",
-      "anchor": "resolved_native_animation_preset, resolved_temporal_dispatch,",
+      "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
       "operations": [
         "time-animation-selection",
         "time-nonspring",
@@ -13971,7 +14115,7 @@
       ]
     },
     {
-      "annotationSHA256": "842aac5560817fa0edea564ff7a0d8aa3da0d1e72658128199440c58a34606f8",
+      "annotationSHA256": "7ef3635e3eee0b27ea6874217fa5ad770d4cd8d3ea34305d07b69291f5fc3a12",
       "path": "rust/public.rs",
       "anchor": "pub fn resolved_native_animation_preset(",
       "operations": [
@@ -13985,7 +14129,7 @@
       ]
     },
     {
-      "annotationSHA256": "4f76efd53d1a0f103292406ab26c49e32a12927863b55728b5eb49b05cadd15f",
+      "annotationSHA256": "a16165a9e137e1c69e4b225fc74990607d947b32316967294775efabe3516957",
       "path": "web/api-rendering-frame.mjs",
       "anchor": "export function resolvedNativeAnimationPreset(name)",
       "operations": [
@@ -13999,9 +14143,9 @@
       ]
     },
     {
-      "annotationSHA256": "f433ecbc98fd24ac9fdb01617f6fb80b9b016ba56cfe0b988dcf664839366806",
+      "annotationSHA256": "7ad1162c5545a43450cb546ee2e2523bd2b1b2f837cf7fc90adc0348571840cd",
       "path": "web/index.mjs",
-      "anchor": "export {resolvedNativeAnimationPreset,",
+      "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
         "time-animation-selection",
         "time-nonspring",
@@ -14013,7 +14157,7 @@
       ]
     },
     {
-      "annotationSHA256": "be031393b652106331ec129359dd8075bd5cbfe65700fc101c65f726d7643ec7",
+      "annotationSHA256": "1ee17162a799fc7c1c793362dbb66b71d1f9b6ef6ed9c2a4178abc9f4ce86671",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationPreset(",
       "operations": [
@@ -14027,9 +14171,9 @@
       ]
     },
     {
-      "annotationSHA256": "17c1b3f77488386983652d9c0846d1749a0ddd0d122b9df15145600ab1ec982e",
+      "annotationSHA256": "02c6b813a747b2b6a0df05d4748d9c10c9385fdde7c4f9b46ea902799424cf9c",
       "path": "types/api-rendering-frame.d.mts",
-      "anchor": "export {resolvedNativeAnimationPreset,",
+      "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
         "time-animation-selection",
         "time-nonspring",
@@ -14038,6 +14182,132 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-settling-resolved",
         "time-interpolating-logical-clock"
+      ]
+    },
+    {
+      "annotationSHA256": "1a8d4d3a8a436520bca2b7c35df6eda0e8d98fcadfc13eb43d34234fa4c0c21e",
+      "path": "rust/lib.rs",
+      "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
+      ]
+    },
+    {
+      "annotationSHA256": "fdc365a522f6132e0a12437ee59ea8b4afb096d3c1a71f3051f4f4978e4bdfc4",
+      "path": "rust/public.rs",
+      "anchor": "pub fn resolved_native_animation_descriptor(",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
+      ]
+    },
+    {
+      "annotationSHA256": "8cebd6188917cb5f0a2ec1ebccee51176432b65800e89794284ff8a40fbb9593",
+      "path": "web/api-rendering-frame.mjs",
+      "anchor": "export function resolvedNativeAnimationDescriptor(",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
+      ]
+    },
+    {
+      "annotationSHA256": "b19e34a21845355834229a2e4932b5c3072a778d91263e0372508eb1e4739594",
+      "path": "web/index.mjs",
+      "anchor": "export {resolvedNativeAnimationDescriptor,",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
+      ]
+    },
+    {
+      "annotationSHA256": "24770d48852c47dba0ff213d840202ed9a86150411b81c0755b18b486bada004",
+      "path": "types/index.d.mts",
+      "anchor": "export function resolvedNativeAnimationDescriptor(",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
+      ]
+    },
+    {
+      "annotationSHA256": "d06e14680e966d81095a93780468ec489ea7318bd009d51e81e097a4ed3d3f0e",
+      "path": "types/api-rendering-frame.d.mts",
+      "anchor": "export {resolvedNativeAnimationDescriptor,",
+      "operations": [
+        "time-animation-selection",
+        "time-nonspring",
+        "time-spring-parameters",
+        "time-cubic-root-resolved",
+        "time-cubic-animation-resolved",
+        "time-circular-animation-resolved",
+        "time-interpolating-factor-resolved",
+        "time-interpolating-settling-resolved",
+        "time-interpolating-logical-clock",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved",
+        "time-transaction-resolved-traversal",
+        "comp-frame"
       ]
     }
   ],

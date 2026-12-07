@@ -1900,7 +1900,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
@@ -1919,12 +1919,22 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified."
     },
     {
       "id": "time-clock",
@@ -1977,7 +1987,7 @@
       "prerequisites": [
         "env-public"
       ],
-      "remainingOrProofScope": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
@@ -1996,12 +2006,22 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference."
     },
     {
       "id": "time-transaction",
@@ -2017,7 +2037,7 @@
         "env-platform",
         "time-transaction-resolved-traversal"
       ],
-      "remainingOrProofScope": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
@@ -2035,12 +2055,22 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference."
     },
     {
       "id": "event-dispatch",
@@ -2074,7 +2104,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
@@ -2093,12 +2123,22 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified."
     },
     {
       "id": "time-animation-selection",
@@ -2111,7 +2151,7 @@
         "time-transaction",
         "time-wrapper-repeat-resolved"
       ],
-      "remainingOrProofScope": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open.",
+      "remainingOrProofScope": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-cross-merge/receipt.json",
@@ -2122,12 +2162,22 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference."
     },
     {
       "id": "time-animation-merge-dispatch",
@@ -2213,7 +2263,7 @@
         "time-response-blend-resolved",
         "time-spring-public-parameters"
       ],
-      "remainingOrProofScope": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer.",
+      "remainingOrProofScope": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-spring-state/receipt.json",
@@ -2225,12 +2275,22 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer. Pass 22 strengthening: 288 mounted material-changing visits, 882 checkpoints and 1,440 selected evaluator contexts; concrete public Animation.base descriptors join transaction selection and actual selected evaluator observations. Six successful control actions yielded 18 nil binding checkpoints; no private control-default inference."
     },
     {
       "id": "time-initialization",
@@ -2893,7 +2953,7 @@
       "prerequisites": [
         "time-wrapper-clock-resolved"
       ],
-      "remainingOrProofScope": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
@@ -2912,12 +2972,22 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified."
     },
     {
       "id": "time-finish",
@@ -3282,7 +3352,7 @@
         "optics-shadow",
         "optics-presentation"
       ],
-      "remainingOrProofScope": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "remainingOrProofScope": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference.",
       "evidence": [
         "docs/COMPOSITOR.md",
         "docs/PASS20_HANDOFF.md",
@@ -3301,12 +3371,17 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/19",
-      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "falsifier": "A same-frame distinct input exposes a different native pass order, resource or blend word. Evaluate specifically against: Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference."
     },
     {
       "id": "control-layout",
@@ -3411,7 +3486,7 @@
         "time-circular-value-resolved",
         "time-spring-cross-family-handoff"
       ],
-      "remainingOrProofScope": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim.",
+      "remainingOrProofScope": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
       "evidence": [
         "evidence/qualification/native-circular-analytic/receipt.json",
         "native/verify-native-circular-analytic.py",
@@ -3421,12 +3496,22 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open."
     },
     {
       "id": "time-cubic-quantization",
@@ -3465,7 +3550,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable.",
+      "remainingOrProofScope": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
       "evidence": [
         "evidence/qualification/native-cubic-timing/receipt.json",
         "native/verify-native-cubic-timing.py",
@@ -3475,12 +3560,22 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open."
     },
     {
       "id": "time-cubic-animation-resolved",
@@ -3494,7 +3589,7 @@
         "time-cubic-quantization",
         "time-spring-cross-family-handoff"
       ],
-      "remainingOrProofScope": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open.",
+      "remainingOrProofScope": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
       "evidence": [
         "evidence/qualification/native-cubic-timing/receipt.json",
         "native/verify-native-cubic-timing.py",
@@ -3504,12 +3599,22 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open."
     },
     {
       "id": "time-interpolating-factor-resolved",
@@ -3521,7 +3626,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity.",
+      "remainingOrProofScope": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
       "evidence": [
         "evidence/qualification/native-circular-analytic/receipt.json",
         "native/verify-native-circular-analytic.py",
@@ -3535,12 +3640,19 @@
         "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound. Directed 90-digit Decimal enclosures and exact binary64 midpoint tests certify 24 sqrt, 756 exp, 152 log and 369 sin/cos argument pairs for the fixed candidate operation order; 9,217/9,255 active native words exact, 38 residuals, maximum normalized error 13/2^54. This finite comparison is not a universal host libm bound or a proof of native implementation identity. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change."
     },
     {
       "id": "time-interpolating-settling-resolved",
@@ -3552,7 +3664,7 @@
       "prerequisites": [
         "time-interpolating-factor-resolved"
       ],
-      "remainingOrProofScope": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified.",
+      "remainingOrProofScope": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
       "evidence": [
         "evidence/qualification/native-circular-analytic/receipt.json",
         "native/verify-native-circular-analytic.py",
@@ -3566,12 +3678,19 @@
         "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open. The correctly-rounded finite candidate matches 397/405 terminal words, with eight differences of one or two ULP; 11,340 unguarded branch comparisons exact. Direct repeated public Spring construction and settlingDuration observations match only 200/405 native Animation terminal values; 205 differ by more than eight ULP or finiteness. Neither substitution nor removal of the terminal guard is justified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change."
     },
     {
       "id": "time-interpolating-logical-clock",
@@ -3584,7 +3703,7 @@
         "time-interpolating-factor-resolved",
         "time-interpolating-settling-resolved"
       ],
-      "remainingOrProofScope": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded.",
+      "remainingOrProofScope": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change.",
       "evidence": [
         "evidence/qualification/native-circular-analytic/receipt.json",
         "native/verify-native-circular-analytic.py",
@@ -3594,12 +3713,19 @@
         "evidence/qualification/native-animation-selection-v1/receipt.json",
         "native/verify-native-animation-selection.py",
         "tests/native-animation-selection.test.mjs",
-        "tests/native_animation_selection.rs"
+        "tests/native_animation_selection.rs",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/residual-study.json",
+        "native/verify-native-animation-residuals.py"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded. Pass 22 strengthening: 208 analytic wrapper contexts, 3,152 observed samples; shared cycle/start, delay, positive speed, logical completion, repeat/reverse and supported nesting on nonnegative child clocks. Twelve negative-clock cases rejected. Wrapped velocity is absent, not zero; arbitrary negative clocks, private early-finish and merge remain unqualified. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open. Pass 22 strengthening: 171 analytic contexts, 17,955 new samples; 501/501 controlled position words reproduced by combined Apple sin/cos primitive versus 477/501 separate calls, explaining all four earlier Apple position-word residuals on observed inputs. Directed reference 134/171 exact terminal words; 7,197 admitted terminal decisions and 10,758 guarded samples. Alternative operation orderings do not establish a universal terminal rule; all prior 1,620 guarded samples retained. No runtime tolerance or guard change."
     },
     {
       "id": "time-nonspring",
@@ -3616,7 +3742,7 @@
         "time-interpolating-settling-resolved",
         "time-interpolating-logical-clock"
       ],
-      "remainingOrProofScope": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons.",
+      "remainingOrProofScope": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "evidence/qualification/native-cubic-timing/receipt.json",
@@ -3632,12 +3758,22 @@
         "tests/native_animation_selection.rs",
         "native/verify-native-animation-transcendentals.py",
         "evidence/qualification/native-animation-selection-v1/transcendental-reference.json",
-        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json"
+        "evidence/qualification/native-animation-selection-v1/public-spring-receipt.json",
+        "docs/PASS22_STRENGTHENING.md",
+        "evidence/qualification/native-animation-strengthening-v1/receipt.json",
+        "native/verify-native-animation-strengthening.py",
+        "tests/native-animation-strengthening.test.mjs",
+        "tests/native_animation_strengthening.rs",
+        "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
+        "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
+        "native/temporal-frame-v1/strengthening.py",
+        "tests/native-temporal-frame.test.mjs",
+        "tests/native_temporal_frame.rs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/21",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open. A further independent finite correctly-rounded primitive reference retains 38 position-word and eight terminal-word residuals; public Spring substitution is rejected by 205 of 405 terminal comparisons. Pass 22 strengthening: 13,420 admitted selected/wrapper samples, 7,344 exact nonanalytic and 4,492 bounded analytic active positions, 5,760 finite and 288 singular velocity observations, 1,584 terminal and 3,810 logical-complete samples. Concrete descriptors preserve exact cubic coefficient words; unrestricted root/helper proof remains open."
     },
     {
       "id": "time-transition",

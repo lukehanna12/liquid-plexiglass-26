@@ -8,7 +8,7 @@ const native=process.env.LP_NATIVE==="1",server=await startServer();let browser;
 try{
  browser=await chromium.launch({channel:"chromium",headless:true,args:native?[]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
  const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
- const fixture=temporalFrameFixture();
+ const strengthening=process.env.LP_TEMPORAL_STRENGTHENING==="1",fixture=temporalFrameFixture(strengthening);
  const shard=+(process.env.LP_TEMPORAL_SHARD??0),shards=+(process.env.LP_TEMPORAL_SHARDS??1);
  assert.ok(Number.isInteger(shard)&&Number.isInteger(shards)&&shard>=0&&shard<shards&&shards<=8);
  fixture.sequences=fixture.sequences.filter((_,i)=>i%shards===shard);
@@ -23,7 +23,7 @@ try{
  },{fixture,runner:replayTemporalFrames.toString()});
  if(native)assert.ok(r.adapter.vendor==="apple"&&!r.adapter.isFallbackAdapter);
  const hash=p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex");
- const sources=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl","evidence/qualification/native-temporal-frame-v1/fixture.json"];
+ const sources=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl",strengthening?"evidence/qualification/native-animation-strengthening-v1/frames.json":"evidence/qualification/native-temporal-frame-v1/fixture.json"];
  const receipt={native,...(shards!==1?{shard,shards,sequences:names}:{}),...r,sourceSHA256:Object.fromEntries(sources.map(p=>[p,hash(p)]))};
  console.log(JSON.stringify({...receipt,residuals:r.residuals.slice(0,8),residualCount:r.residuals.length}));
  if(process.env.LP_TEMPORAL_EVIDENCE)writeFileSync(process.env.LP_TEMPORAL_EVIDENCE,JSON.stringify(receipt,null,2)+"\n");

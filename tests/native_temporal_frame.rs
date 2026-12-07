@@ -98,7 +98,78 @@ fn stage(a: &[&str]) -> Stage {
         scissor: std::array::from_fn(|i| a[9 + i].parse().unwrap()),
     }
 }
+fn observed_descriptor(token: &str) -> Option<(ResolvedNativeAnimationFamily, Vec<Wrapper>)> {
+    let (family_token, ws) = token.split_once(';').unwrap();
+    let mut parts = family_token.split(':');
+    let kind = parts.next().unwrap();
+    if kind == "nil" {
+        return None;
+    }
+    let p: Vec<_> = parts.filter(|x| !x.is_empty()).map(f).collect();
+    let wrappers = if ws == "-" {
+        vec![]
+    } else {
+        ws.split(',')
+            .map(|w| {
+                let a: Vec<_> = w.split(':').collect();
+                match a[0] {
+                    "r" => Wrapper::Repeat {
+                        count: if a[1] == "-" {
+                            None
+                        } else {
+                            Some(a[1].parse().unwrap())
+                        },
+                        autoreverses: a[2] == "1",
+                    },
+                    "delay" => Wrapper::Delay(f(a[1])),
+                    "speed" => Wrapper::Speed(f(a[1])),
+                    "logical" => Wrapper::Logical(f(a[1])),
+                    _ => panic!("bad wrapper"),
+                }
+            })
+            .collect()
+    };
+    let family = match kind {
+        "default" => ResolvedNativeAnimationFamily::Default,
+        "spring" => ResolvedNativeAnimationFamily::Fluid(Spring {
+            response: p[0],
+            damping_fraction: p[1],
+            blend_duration: p[2],
+        }),
+        "interpolating" => ResolvedNativeAnimationFamily::Interpolating(
+            liquid_plexiglass_26::optics::bindings::ResolvedInterpolatingSpringParameters {
+                mass: p[0],
+                stiffness: p[1],
+                damping: p[2],
+                initial_velocity: p[3],
+            },
+        ),
+        "cubic" => ResolvedNativeAnimationFamily::Cubic {
+            coefficients: p[..6].try_into().unwrap(),
+            duration: p[6],
+        },
+        "circular" => ResolvedNativeAnimationFamily::Circular {
+            curve: match p[0] as i32 {
+                1 => Curve::In,
+                2 => Curve::Out,
+                3 => Curve::InOut,
+                _ => panic!("bad circle"),
+            },
+            duration: p[1],
+        },
+        _ => panic!("bad descriptor"),
+    };
+    Some((family, wrappers))
+}
+
+fn observed_animation(token: &str) -> ResolvedTemporalAnimation {
+    let (family, wrappers) = observed_descriptor(token).unwrap();
+    resolved_native_animation_descriptor(family, wrappers).unwrap()
+}
 fn animation(s: &str) -> ResolvedTemporalAnimation {
+    if let Some(token) = s.strip_prefix("observed|") {
+        return observed_animation(token);
+    }
     let (spec, ws) = s.split_once(';').unwrap();
     let a: Vec<_> = spec.split(':').collect();
     let family = match a[0] {
@@ -177,8 +248,7 @@ fn visit(a: &[&str]) -> Option<ResolvedTemporalVisit> {
         ],
     })
 }
-#[test]
-fn resolved_time_to_spatial_attachments() {
+fn replay_spatial_frames(data: &str, strengthening: bool) -> (usize, usize, usize, usize) {
     let e = Effect::new(
         "temporal",
         [0., 0., 64., 4.],
@@ -197,10 +267,7 @@ fn resolved_time_to_spatial_attachments() {
     let source_rect = [-96., -14., 256., 32.];
     let mut state = resolved_temporal_zero(0.).unwrap();
     let (mut stages, mut tracks, mut sources, mut initials) = (vec![], vec![], vec![], vec![]);
-    let lines: Vec<_> =
-        include_str!("../evidence/qualification/native-temporal-frame-v1/fixture.tsv")
-            .lines()
-            .collect();
+    let lines: Vec<_> = data.lines().collect();
     let (mut i, mut frames, mut total, mut changes, mut captures) = (0, 0, 0, 0, 0);
     while i < lines.len() {
         let a: Vec<_> = lines[i].split('\t').collect();
@@ -250,12 +317,41 @@ fn resolved_time_to_spatial_attachments() {
                         generation,
                     )
                     .unwrap();
-                assert_eq!(
-                    frame.state.position.to_bits(),
-                    f(a[4]).to_bits(),
-                    "{}",
-                    a[1]
-                );
+                if strengthening {
+                    let h: Vec<_> = lines[i].split('\t').collect();
+                    i += 1;
+                    assert_eq!(h[0], "H");
+                    let analytic = bit(h[8]);
+                    let compare = |x: Option<f64>, y: &str, bounded: bool| {
+                        if y == "-" {
+                            assert!(x.is_none());
+                        } else {
+                            let x = x.unwrap();
+                            let y = f(y);
+                            if bounded {
+                                assert!((x - y).abs() <= 2e-12 * y.abs().max(1.));
+                            } else {
+                                assert_eq!(x.to_bits(), y.to_bits());
+                            }
+                        }
+                    };
+                    compare(Some(frame.state.position), a[4], analytic);
+                    assert_eq!(frame.state.animation_id.as_deref(), Some(h[1]));
+                    assert_eq!(frame.state.sample_animation_id.as_deref(), Some(h[1]));
+                    compare(frame.state.sample_time, h[2], false);
+                    compare(frame.state.child_time, h[3], false);
+                    compare(frame.state.child_position, h[4], analytic);
+                    compare(frame.state.sampled_position, h[5], analytic);
+                    compare(frame.state.velocity, h[6], false);
+                    assert_eq!(frame.state.velocity_singular, bit(h[7]));
+                } else {
+                    assert_eq!(
+                        frame.state.position.to_bits(),
+                        f(a[4]).to_bits(),
+                        "{}",
+                        a[1]
+                    );
+                }
                 assert_eq!(frame.state.logical_complete, bit(a[5]));
                 assert_eq!(frame.state.finished, bit(a[6]));
                 assert_eq!(frame.state.stack.cycle, a[7].parse::<u64>().unwrap());
@@ -303,7 +399,27 @@ fn resolved_time_to_spatial_attachments() {
             _ => panic!("unknown record"),
         }
     }
-    assert_eq!((frames, total, changes, captures), (56, 229376, 24, 56));
+    (frames, total, changes, captures)
+}
+#[test]
+fn resolved_time_to_spatial_attachments() {
+    assert_eq!(
+        replay_spatial_frames(
+            include_str!("../evidence/qualification/native-temporal-frame-v1/fixture.tsv"),
+            false
+        ),
+        (56, 229376, 24, 56)
+    );
+}
+#[test]
+fn observed_animation_strengthening_spatial_attachments() {
+    let (frames, total, changes, captures) = replay_spatial_frames(
+        include_str!("../evidence/qualification/native-animation-strengthening-v1/frames.tsv"),
+        true,
+    );
+    assert!(frames >= 56 && changes > 8);
+    assert_eq!(total, frames * 4096);
+    assert_eq!(captures, frames);
 }
 #[test]
 fn marked_dispatch_and_default_replay_preserve_active_state() {
