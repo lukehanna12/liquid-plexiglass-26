@@ -1999,6 +1999,10 @@ pub mod components {
         pub use crate::native_interaction::ButtonAppearance;
         pub use crate::native_interaction::ButtonEvent;
         pub use crate::native_interaction::ButtonState;
+        pub use crate::native_interaction::{
+            owned_control_action, OwnedControlAction, OwnedControlValue,
+        };
+        pub use crate::native_interaction::{owned_view_hit_test, OwnedHitView, OwnedViewHit};
         pub use crate::public::glass_button_style;
         pub use crate::public::glass_button_style_for;
         pub use crate::public::glass_prominent_button_style;

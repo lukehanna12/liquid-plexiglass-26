@@ -89,3 +89,157 @@ mod tests {
         );
     }
 }
+
+/// Resolved public axis-aligned view hierarchy. This is a bounded direct
+/// hit-test contract, not an event dispatcher or a private Glass producer.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnedHitView {
+    pub id: String,
+    pub frame: [f64; 4],
+    pub bounds: [f64; 4],
+    pub flipped: bool,
+    pub hidden: bool,
+    /// Explicit full-size content wrapper (observed AppKit Glass/container).
+    pub content_wrapper: bool,
+    /// Back-to-front public child order.
+    pub children: Vec<OwnedHitView>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnedViewHit<'a> {
+    pub id: &'a str,
+    pub local: [f64; 2],
+}
+
+/// Geometric ownership in logical points, with parent-axis edge semantics.
+/// Disabled state is deliberately not a geometric exclusion. Event delivery,
+/// control activation, and private shapes are separate unresolved contracts.
+pub fn owned_view_hit_test(
+    root: &OwnedHitView,
+    point: [f64; 2],
+    parent_flipped: bool,
+) -> Result<Option<OwnedViewHit<'_>>, crate::Error> {
+    use crate::Error;
+    use std::collections::HashSet;
+    fn valid_rect(r: [f64; 4]) -> bool {
+        r.iter().all(|v| v.is_finite())
+            && r[2] > 0.
+            && r[3] > 0.
+            && (r[0] + r[2]).is_finite()
+            && (r[1] + r[3]).is_finite()
+    }
+    if !point.iter().all(|v| v.is_finite()) {
+        return Err(Error("invalid owned hit point"));
+    }
+    let mut seen = HashSet::new();
+    let mut pending = vec![root];
+    while let Some(n) = pending.pop() {
+        if n.id.is_empty()
+            || !seen.insert(n.id.as_str())
+            || !valid_rect(n.frame)
+            || !valid_rect(n.bounds)
+        {
+            return Err(Error("invalid owned hit hierarchy"));
+        }
+        if n.content_wrapper
+            && (n.children.len() != 1 || n.children[0].hidden || n.children[0].frame != n.bounds)
+        {
+            return Err(Error("unqualified owned content wrapper"));
+        }
+        pending.extend(n.children.iter());
+    }
+    enum Visit<'a> {
+        Enter(&'a OwnedHitView, [f64; 2], bool),
+        Return(&'a OwnedHitView, [f64; 2]),
+    }
+    let mut stack = vec![Visit::Enter(root, point, parent_flipped)];
+    while let Some(v) = stack.pop() {
+        let (n, p, flip) = match v {
+            Visit::Return(n, p) => {
+                return Ok(Some(OwnedViewHit {
+                    id: &n.id,
+                    local: p,
+                }))
+            }
+            Visit::Enter(n, p, flip) => (n, p, flip),
+        };
+        let [x, y, w, h] = n.frame;
+        let in_y = if flip {
+            p[1] >= y && p[1] < y + h
+        } else {
+            p[1] > y && p[1] <= y + h
+        };
+        if n.hidden || p[0] < x || p[0] >= x + w || !in_y {
+            continue;
+        }
+        let [bx, by, bw, bh] = n.bounds;
+        let dy = p[1] - y;
+        let oriented = if n.flipped == flip { dy } else { h - dy };
+        let q = [bx + (p[0] - x) * bw / w, by + oriented * bh / h];
+        if !q.iter().all(|v| v.is_finite()) {
+            return Err(Error("nonfinite owned hit conversion"));
+        }
+        if !n.content_wrapper {
+            stack.push(Visit::Return(n, q));
+        }
+        for c in &n.children {
+            stack.push(Visit::Enter(c, q, n.flipped));
+        }
+    }
+    Ok(None)
+}
+
+/// Explicit enabled public owned SwiftUI control's programmatic target-action
+/// value. No pointer/keyboard delivery or disabled-control policy is inferred.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum OwnedControlValue {
+    Switch(bool),
+    Slider(f64),
+    Picker(u8),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnedControlAction {
+    pub event_id: u64,
+    pub value: OwnedControlValue,
+    /// The observed binding transaction, not a private control animation.
+    pub binding_transaction: Option<crate::backdrop_feedback::ResolvedAnimationTransaction>,
+}
+
+/// Bounded serial programmatic action-to-binding handoff. A same-value
+/// slider suppresses the binding; a same-value switch/picker does not in
+/// the observed host. The caller supplies the observed action identity.
+pub fn owned_control_action(
+    previous: OwnedControlValue,
+    requested: OwnedControlValue,
+    event_id: u64,
+    enabled: bool,
+) -> Result<OwnedControlAction, crate::Error> {
+    use OwnedControlValue::*;
+    let delivered = match (previous, requested) {
+        (Switch(_), Switch(_)) => true,
+        (Slider(a), Slider(b))
+            if a.is_finite()
+                && b.is_finite()
+                && (0. ..=1.).contains(&a)
+                && (0. ..=1.).contains(&b) =>
+        {
+            a != b
+        }
+        (Picker(a), Picker(b)) if a <= 2 && b <= 2 => true,
+        _ => return Err(crate::Error("unqualified owned control action")),
+    };
+    if !enabled || event_id > 9_007_199_254_740_991 {
+        return Err(crate::Error("unqualified owned control action"));
+    }
+    Ok(OwnedControlAction {
+        event_id,
+        value: if delivered { requested } else { previous },
+        binding_transaction: delivered.then(|| {
+            crate::backdrop_feedback::ResolvedAnimationTransaction {
+                animation: None,
+                disables_animations: false,
+            }
+        }),
+    })
+}

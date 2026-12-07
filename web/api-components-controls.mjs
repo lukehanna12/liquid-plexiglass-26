@@ -16,3 +16,5 @@ export {glassSegmentLayerMatrix} from "./native-controls.mjs";
 export {glassButtonStyle} from "./api-core.mjs";
 export {glassProminentButtonStyle} from "./api-core.mjs";
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./public-sdk.mjs";
+export {nativeOwnedViewHitTest} from "./native-interaction.mjs";
+export {nativeOwnedControlAction} from "./native-interaction.mjs";

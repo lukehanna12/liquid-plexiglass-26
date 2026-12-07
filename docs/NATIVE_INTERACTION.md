@@ -119,3 +119,7 @@ equivalence. All raw observation words and probe identities are in
 
 ### Pass 21: resolved nested wrapper and observed transaction scheduling
 The opt-in shared-context wrapper stack and explicit value-history/marked write-drain reducers are qualified in [Pass 21](PASS21_HANDOFF.md). Repeated wrappers read one incoming repeat snapshot, then write on unwind; nested independent clocks are rejected by the retained controls. Native elapsed and requested render time are not interchangeable. The observed default-root replay and registration-sensitive unmarked controls do not identify arbitrary private transaction scheduling. Existing public solver and optical defaults are unchanged.
+
+## Owned direct hit and programmatic action boundary (Pass 26)
+
+See [PASS26_HANDOFF.md](PASS26_HANDOFF.md) for the native receipts, exact domains and retained negative controls. The additive nativeOwnedViewHitTest / owned_view_hit_test takes explicit logical axis-aligned view geometry and ordering, not rendered pixels. nativeOwnedControlAction / owned_control_action supplies only the qualified enabled programmatic binding result with an explicit action ID. Actual physical dispatch, focus, capture, gestures, cancellation and native scheduling remain unproved.

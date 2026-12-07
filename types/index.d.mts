@@ -667,3 +667,22 @@ export function renderResolvedTemporalFrame(surface:Surface,source:AirMipSource,
 export type ResolvedTemporalDispatchAction={readonly kind:"write";readonly input:{readonly eventID:number;readonly root:ResolvedAnimationTransaction;readonly target:number;readonly values:readonly string[]}}|{readonly kind:"drain"};
 export interface ResolvedTemporalDispatchPlan {readonly operations:readonly ResolvedTraversalOperation[];readonly animations?:readonly ResolvedTemporalAnimationEntry[];}
 export function resolvedTemporalDispatch(state:ResolvedTemporalState,time:number,action:ResolvedTemporalDispatchAction,plan:ResolvedTemporalDispatchPlan):ResolvedTemporalState;
+/** Explicit, resolved axis-aligned public view hierarchy, not a native event source. */
+export interface OwnedHitView {
+  readonly id:string;
+  readonly frame:Vec4;
+  readonly bounds:Vec4;
+  readonly flipped:boolean;
+  readonly hidden:boolean;
+  readonly contentWrapper:boolean;
+  readonly children:readonly OwnedHitView[];
+}
+export interface OwnedViewHit { readonly id:string; readonly local:Vec2 }
+export function nativeOwnedViewHitTest(root:OwnedHitView,point:Vec2,parentFlipped?:boolean):Readonly<OwnedViewHit>|null;
+/** Programmatic public enabled owned-control binding route, not event dispatch. */
+export type OwnedControlActionInput =
+  {readonly eventID:number;readonly enabled:true}&
+  ({readonly kind:"switch";readonly previous:boolean;readonly requested:boolean}|
+   {readonly kind:"slider"|"picker";readonly previous:number;readonly requested:number});
+export interface OwnedControlActionResult { readonly eventID:number; readonly kind:OwnedControlActionInput["kind"];readonly value:boolean|number;readonly bindingTransaction:ResolvedAnimationTransaction|null; }
+export function nativeOwnedControlAction(input:OwnedControlActionInput):Readonly<OwnedControlActionResult>;

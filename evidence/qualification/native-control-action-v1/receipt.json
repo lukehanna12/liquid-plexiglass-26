@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "attempts": 52,
+    "bindingJoins": 32,
+    "modifierCheckpoints": 128,
+    "sameValueBindingJoins": 8,
+    "sameValueSliderSuppressions": 4,
+    "sent": 36,
+    "stateWords": 360,
+    "unavailableSwiftUIButtonActions": 16
+  },
+  "residuals": [],
+  "scope": "Sequential enabled public NSControl target-action from an owned non-key inactive SwiftUI host, explicit authored implicit/override path; no hardware event, no inferred root checkpoint or scheduler",
+  "sourceSHA256": {
+    "OwnedControlActionProbe.swift": "2437d9041999c5b381571e1350c57868af7ce06f9776d5b464722c4d0f0546d8",
+    "discovery-a.jsonl.gz": "ac52554d005fee6b71147d6ae21b2e6af9d62f105bea8deff9e6d0ad976db607",
+    "discovery-b.jsonl.gz": "ac52554d005fee6b71147d6ae21b2e6af9d62f105bea8deff9e6d0ad976db607",
+    "held-a.jsonl.gz": "1cae7a50e4a1ae3ee6fd756db048156767026943862bbea6064bb32df1f13667",
+    "held-b.jsonl.gz": "1cae7a50e4a1ae3ee6fd756db048156767026943862bbea6064bb32df1f13667",
+    "replay.tsv": "d385aa874b25cb16e6a831a88ee0265e386495b94c67008ae3497cbad12e4a82"
+  },
+  "target": "25F80 / Apple M2"
+}

@@ -19,3 +19,55 @@ export function nativeButtonState(state={tracking:false,pressed:false},event,ins
  else {activate=event==="up"&&tracking&&inside;tracking=false;pressed=false;}
  return Object.freeze({tracking,pressed,activate});
 }
+
+// Resolved, axis-aligned owned AppKit hierarchy, not a native event source.
+// Children are supplied in back-to-front NSView order; contentWrapper is
+// explicitly selected only for a full-size public Glass content view.
+export function nativeOwnedViewHitTest(root,point,parentFlipped=false){
+ const finitePair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+ const rect=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&
+  r[2]>0&&r[3]>0&&Number.isFinite(r[0]+r[2])&&Number.isFinite(r[1]+r[3]);
+ if(!finitePair(point)||typeof parentFlipped!=="boolean")throw RangeError("Invalid owned hit point");
+ const ids=new Set(),pending=[root];
+ while(pending.length){
+  const n=pending.pop();
+  if(!n||typeof n.id!=="string"||!n.id||ids.has(n.id)||!rect(n.frame)||!rect(n.bounds)||
+    typeof n.flipped!=="boolean"||typeof n.hidden!=="boolean"||typeof n.contentWrapper!=="boolean"||
+    !Array.isArray(n.children))throw RangeError("Invalid owned hit hierarchy");
+  if(n.contentWrapper&&(n.children.length!==1||!n.children[0]||n.children[0].hidden||
+    !rect(n.children[0].frame)||!n.children[0].frame.every((x,i)=>x===n.bounds[i])))
+   throw RangeError("Unqualified owned content wrapper");
+  ids.add(n.id);
+  for(const c of n.children)pending.push(c);
+ }
+ // A depth-first last-sibling-first search. A fallback is evaluated only
+ // after the descendants. The explicit stack avoids recursion limits.
+ const stack=[{n:root,p:point,flip:parentFlipped,returnSelf:false}];
+ while(stack.length){
+  const {n,p,flip,returnSelf}=stack.pop();
+  if(returnSelf)return Object.freeze({id:n.id,local:Object.freeze(p)});
+  const [x,y,w,h]=n.frame;
+  if(n.hidden||p[0]<x||p[0]>=x+w||
+    (flip?(p[1]<y||p[1]>=y+h):(p[1]<=y||p[1]>y+h)))continue;
+  const [bx,by,bw,bh]=n.bounds;
+  const dy=p[1]-y;
+  const q=[bx+(p[0]-x)*bw/w,by+(n.flipped!==flip?h-dy:dy)*bh/h];
+  if(!finitePair(q))throw RangeError("Nonfinite owned hit conversion");
+  if(!n.contentWrapper)stack.push({n,p:q,flip:n.flipped,returnSelf:true});
+  for(const c of n.children)stack.push({n:c,p:q,flip:n.flipped,returnSelf:false});
+ }
+ return null;
+}
+
+// Explicit public programmatic target-action route in the observed enabled
+// owned SwiftUI host. This is not a pointer/keyboard event dispatcher.
+export function nativeOwnedControlAction({kind,previous,requested,eventID,enabled}){
+ const valid=v=>kind==="switch"?typeof v==="boolean":
+  kind==="slider"?Number.isFinite(v)&&v>=0&&v<=1:
+  kind==="picker"?Number.isInteger(v)&&v>=0&&v<=2:false;
+ if(enabled!==true||!Number.isSafeInteger(eventID)||eventID<0||
+   !valid(previous)||!valid(requested))throw RangeError("Unqualified owned control action");
+ const delivered=kind!=="slider"||previous!==requested;
+ return Object.freeze({eventID,kind,value:delivered?requested:previous,
+  bindingTransaction:delivered?Object.freeze({animation:null,disablesAnimations:false}):null});
+}

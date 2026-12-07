@@ -29,3 +29,7 @@ export type {NativeControlLayout} from "./index.mjs";
 export type {NativeControlBinding} from "./index.mjs";
 export {sharedBackgroundVisibility,toolbarSpacer,appKitGlassBezelStyle,appKitGlassButtonEffect,appKitToolbarItemAppearance,toolbarBackgroundPlan,toolbarGlassBackground} from "./index.mjs";
 export type {ToolbarVisibility,ToolbarSpacerSizing,AppKitToolbarItemAppearance,ToolbarItem,ToolbarSpacer,ToolbarBackgroundGroup} from "./index.mjs";
+export {nativeOwnedViewHitTest} from "./index.mjs";
+export type {OwnedHitView,OwnedViewHit} from "./index.mjs";
+export {nativeOwnedControlAction} from "./index.mjs";
+export type {OwnedControlActionInput,OwnedControlActionResult} from "./index.mjs";

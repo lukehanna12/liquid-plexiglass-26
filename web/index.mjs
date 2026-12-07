@@ -14,3 +14,5 @@ export {decodeNativeSdfPrefix,nativeSdfMode,nativeSdfMaterialize,nativeSdfTransf
 export {nativeMountedFilterScalars,nativeMountedShapeBounds,nativeMountedShapeElement,nativePublicMountedShapeRoute,nativePublicAnalyticRadiusCandidate,nativeMountedAffine,nativeMountedAffineChain,nativePublicAffineConcat,nativePublicAffinePoint,nativePublicRectRelations,nativePublicRectTransform,nativeObservedSdfContentImage,nativeMountedTransformedShapeBounds} from "./public-scalars.mjs";
 export {nativePublicPath,nativePublicOutline,nativePublicPathElements} from "./vector-field.mjs";
 export {resolvedNativeAnimationDescriptor,resolvedNativeAnimationPreset,resolvedTemporalZero,resolvedTemporalStep,resolvedTemporalDispatch,resolvedTemporalSpatialStages,renderResolvedTemporalFrame} from "./api-rendering-frame.mjs";
+export {nativeOwnedViewHitTest} from "./native-interaction.mjs";
+export {nativeOwnedControlAction} from "./native-interaction.mjs";

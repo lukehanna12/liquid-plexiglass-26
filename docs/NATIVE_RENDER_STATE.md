@@ -461,3 +461,7 @@ See [PASS25_HANDOFF.md](PASS25_HANDOFF.md). 420 mounted non-key layer frames, ex
 ## Pass 25 subsequent strengthening
 
 See [PASS25_STRENGTHENING.md](PASS25_STRENGTHENING.md). Separate logical registration and native generation identity, explicit scale-2 edge snap from actual prior/new solver phases, independent incoming/outgoing member orders, area-selected material dimensions and exact independently narrowed phase/complement blur alpha transport. The 90 earlier material residuals are reduced to ten without new regressions, and the 12 earlier blur alpha residuals are eliminated within the observed domain. Native mounted optical output remains unqualified; owned direct shader and CPU/GPU replay separately match. No baseline or ledger status promotion.
+
+## Pass 26 | owned public event frontier
+
+See [PASS26_HANDOFF.md](PASS26_HANDOFF.md). Finite independently repeated AppKit direct hitTest and logical coordinate conversion are bounded-native (17,568 hits, 34,056 local-coordinate fields including repeats). The 160 hidden-window sendEvent attempts produced no responder callbacks. Separate owned non-key inactive programmatic actions establish 32 public control binding joins and 128 explicit modifier checkpoints, not hardware input or private transaction scheduling. No native-proof closure; event-dispatch remains open.
