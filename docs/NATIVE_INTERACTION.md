@@ -116,3 +116,6 @@ each differs from the fixed-face baseline. These are cross-backend
 render tests on a captured template, not native final-display pixel
 equivalence. All raw observation words and probe identities are in
 `evidence/qualification/adaptive-button-backdrop`.
+
+### Pass 21: resolved nested wrapper and observed transaction scheduling
+The opt-in shared-context wrapper stack and explicit value-history/marked write-drain reducers are qualified in [Pass 21](PASS21_HANDOFF.md). Repeated wrappers read one incoming repeat snapshot, then write on unwind; nested independent clocks are rejected by the retained controls. Native elapsed and requested render time are not interchangeable. The observed default-root replay and registration-sensitive unmarked controls do not identify arbitrary private transaction scheduling. Existing public solver and optical defaults are unchanged.

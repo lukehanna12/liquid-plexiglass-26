@@ -1876,17 +1876,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim.",
+      "remainingOrProofScope": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified."
     },
     {
       "id": "time-clock",
@@ -1902,18 +1908,24 @@
         "time-spring-resolved-clock",
         "time-wrapper-clock-resolved"
       ],
-      "remainingOrProofScope": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open.",
+      "remainingOrProofScope": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved.",
       "evidence": [
         "docs/NATIVE_INTERACTION.md",
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved."
     },
     {
       "id": "time-transaction-resolved-traversal",
@@ -1925,17 +1937,23 @@
       "prerequisites": [
         "env-public"
       ],
-      "remainingOrProofScope": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open.",
+      "remainingOrProofScope": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved."
     },
     {
       "id": "time-transaction",
@@ -1951,16 +1969,22 @@
         "env-platform",
         "time-transaction-resolved-traversal"
       ],
-      "remainingOrProofScope": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open.",
+      "remainingOrProofScope": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved."
     },
     {
       "id": "event-dispatch",
@@ -1994,17 +2018,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed.",
+      "remainingOrProofScope": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse."
     },
     {
       "id": "time-animation-selection",
@@ -2776,17 +2806,23 @@
       "prerequisites": [
         "time-wrapper-clock-resolved"
       ],
-      "remainingOrProofScope": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open.",
+      "remainingOrProofScope": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference.",
       "evidence": [
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/20",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference."
     },
     {
       "id": "time-finish",

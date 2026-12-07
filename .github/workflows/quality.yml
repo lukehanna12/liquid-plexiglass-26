@@ -479,8 +479,33 @@ jobs:
           path: spatial-qualification/highlight.json
           retention-days: 7
 
+  time-scheduling-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/time-scheduling-v1/replay.py
+
+  time-scheduling-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p time-qualification
+      - run: LP_TIME_EVIDENCE=time-qualification/attachment.json node scripts/native-time-scheduling-gpu-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: time-scheduling-webgpu
+          path: time-qualification/attachment.json
+          retention-days: 7
+
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -520,6 +545,11 @@ jobs:
         with:
           name: spatial-highlight-webgpu
           path: spatial-qualification/spatial-highlight-webgpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: time-scheduling-webgpu
+          path: time-qualification
+      - run: node scripts/verify-time-scheduling.mjs time-qualification/attachment.json
       - run: node scripts/verify-spatial-strengthening.mjs spatial-qualification
       - run: node scripts/verify-compositor-lineage.mjs compositor-qualification
       - run: node scripts/verify-optical-strengthening.mjs optical-strengthening-qualification

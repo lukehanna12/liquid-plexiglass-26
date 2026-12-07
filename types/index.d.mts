@@ -270,6 +270,13 @@ export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";re
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;
 export function resolvedAnimationClockComplete(clock:ResolvedAnimationClock,childLogicalComplete:boolean):boolean;
+/** Shared repeat state within a single resolved native animation context. */
+export type ResolvedAnimationStackWrapper=ResolvedAnimationWrapper|{readonly kind:"repeat";readonly count:number|null;readonly autoreverses:boolean};
+export interface ResolvedAnimationStackState {readonly start:number;readonly lastTime:number;readonly cycle:number;readonly logicalComplete:boolean;readonly finished:boolean;}
+export interface ResolvedAnimationStackStep {readonly state:ResolvedAnimationStackState;readonly position:readonly number[]|null;readonly resetChild:boolean;readonly velocity:null;}
+export function resolvedAnimationStackZero():ResolvedAnimationStackState;
+export function resolvedAnimationStackClock(wrappers:readonly ResolvedAnimationStackWrapper[],state:ResolvedAnimationStackState,elapsed:number):ResolvedAnimationClock;
+export function resolvedAnimationStackAdvance(kind:ResolvedSpringKind,wrappers:readonly ResolvedAnimationStackWrapper[],state:ResolvedAnimationStackState,target:readonly number[],elapsed:number,childPosition:readonly number[]|null,childLogicalComplete:boolean):ResolvedAnimationStackStep;
 export interface ResolvedRepeatState {readonly start:number;readonly lastTime:number;readonly cycle:number;readonly logicalComplete:boolean;readonly finished:boolean;}
 export interface ResolvedRepeatStep {readonly state:ResolvedRepeatState;readonly position:readonly number[]|null;readonly resetChild:boolean;readonly velocity:null;}
 export function resolvedRepeatZero():ResolvedRepeatState;
@@ -278,6 +285,13 @@ export function resolvedRepeatAdvance(kind:ResolvedSpringKind,state:ResolvedRepe
 export interface ResolvedAnimationTransaction {readonly animation:string|null;readonly disablesAnimations:boolean;}
 export type ResolvedTransactionOperation={readonly kind:"implicit";readonly animation:string|null;readonly changed:boolean}|{readonly kind:"explicit";readonly animation:string|null}|{readonly kind:"disable";readonly value:boolean};
 export function resolvedAnimationTransaction(state:ResolvedAnimationTransaction,operation:ResolvedTransactionOperation):ResolvedAnimationTransaction;
+export type ResolvedTraversalOperation={readonly kind:"checkpoint"}|{readonly kind:"implicit";readonly animation:string|null;readonly value:string}|Exclude<ResolvedTransactionOperation,{readonly kind:"implicit"}>;
+export interface ResolvedAnimationTraversal {readonly eventID:number;readonly values:readonly string[];readonly checkpoints:readonly ResolvedAnimationTransaction[];}
+export function resolvedAnimationTraversal(previous:readonly string[],root:ResolvedAnimationTransaction,eventID:number,operations:readonly ResolvedTraversalOperation[]):ResolvedAnimationTraversal;
+export interface ResolvedScheduledInput {readonly eventID:number;readonly root:ResolvedAnimationTransaction;readonly payload:string;readonly values:readonly string[];}
+export type ResolvedScheduleAction={readonly kind:"write";readonly input:ResolvedScheduledInput}|{readonly kind:"drain"};
+export interface ResolvedScheduleStep {readonly pending:ResolvedScheduledInput|null;readonly visits:readonly ResolvedScheduledInput[];}
+export function resolvedAnimationSchedule(pending:ResolvedScheduledInput|null,action:ResolvedScheduleAction):ResolvedScheduleStep;
 export type ResolvedCircularKind="in"|"out"|"inOut";
 export interface ResolvedCircularAnimation {readonly position:readonly number[]|null;readonly velocity:readonly number[]|null;readonly logicalComplete:false;readonly finished:boolean;readonly velocitySingular:boolean;}
 export interface ResolvedInterpolatingSpringParameters {readonly mass:number;readonly stiffness:number;readonly damping:number;readonly initialVelocity:number;}

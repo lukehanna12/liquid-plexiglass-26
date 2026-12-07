@@ -2986,9 +2986,11 @@
       "id": "time-animation-merge-dispatch",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "evidence/qualification/native-cross-merge/receipt.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-spring-batch.test.mjs",
@@ -3004,11 +3006,13 @@
       "id": "time-animation-selection",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-cross-merge/receipt.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py"
       ],
@@ -3054,17 +3058,28 @@
       "id": "time-clock",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/NATIVE_INTERACTION.md",
+        "docs/PASS21_HANDOFF.md",
         "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-spring-batch.py",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs"
       ],
-      "registeredSourcePaths": [],
-      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open."
+      "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
+        "web/backdrop-feedback.mjs"
+      ],
+      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved."
     },
     {
       "id": "time-color-hdr-chain",
@@ -3744,36 +3759,54 @@
       "id": "time-transaction",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
+        "docs/PASS21_HANDOFF.md",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs"
       ],
       "registeredSourcePaths": [
+        "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
         "rust/window_appearance.rs",
+        "types/index.d.mts",
+        "web/backdrop-feedback.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open."
+      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved."
     },
     {
       "id": "time-transaction-resolved-traversal",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
+        "docs/PASS21_HANDOFF.md",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
         "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_time_scheduling.rs",
         "tests/native_wrapper_transaction.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open."
+      "residual": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved."
     },
     {
       "id": "time-transition",
@@ -3827,55 +3860,79 @@
       "id": "time-wrapper-clock-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
+        "docs/PASS21_HANDOFF.md",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
         "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_time_scheduling.rs",
         "tests/native_wrapper_transaction.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim."
+      "residual": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified."
     },
     {
       "id": "time-wrapper-logical-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
+        "docs/PASS21_HANDOFF.md",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
         "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_time_scheduling.rs",
         "tests/native_wrapper_transaction.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open."
+      "residual": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference."
     },
     {
       "id": "time-wrapper-repeat-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "wrapper",
-      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Reject exhausted state; no quantization of physical clock or proof of automatic transaction scheduling.",
+      "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
+        "docs/PASS21_HANDOFF.md",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
+        "tests/native-time-scheduling.test.mjs",
         "tests/native-wrapper-transaction.test.mjs",
+        "tests/native_time_scheduling.rs",
         "tests/native_wrapper_transaction.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed."
+      "residual": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse."
     },
     {
       "id": "window-material",

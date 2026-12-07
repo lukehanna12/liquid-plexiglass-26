@@ -433,3 +433,5 @@ Pass 20 advances bounded executed compositor lineage and explicit finite source/
 
 ### Pass 20 strengthening
 The named explicit owned spatial-frame operation advances from portable to bounded-native on independently repeated source-to-frame and live current-attachment recapture native scenes. The original default continuous frame path, automatic mounted crop/binding/geometry, general field/raster and active display are not proved. The native-density frontier retains 29 stage-word residuals in three controls. Varying-normal key/fill with resolved derivative now qualifies all retained and new controls. See PASS20_HANDOFF.md for details and evidence. No immutable baseline uncertainty is eliminated and all three Oracle obligations remain open.
+
+Pass 21 strengthens the six existing timing/transaction entries without promoting any to native-proof or changing the immutable baseline. See [Pass 21 handoff](PASS21_HANDOFF.md) for exact nested wrapper and marked transaction replay, physical timing counterexamples and remaining clock-origin/presentation blockers.

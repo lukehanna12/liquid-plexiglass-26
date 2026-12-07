@@ -265,6 +265,61 @@ export function resolvedRepeatAdvance(kind,state,count,autoreverses,target,elaps
  if(position!==null&&!position.every(Number.isFinite))throw RangeError("Repeat position overflow");
  return Object.freeze({state:Object.freeze({start,lastTime:elapsed,cycle,logicalComplete:childLogicalComplete,finished}),position:position===null?null:Object.freeze(position),resetChild,velocity:null});
 }
+// Explicit native context shared repeat state. Nested repeats read the same
+// entry snapshot and write on unwind. Leaf state reset is separate from
+// shared repeat start/cycle and the logical completion flag.
+export function resolvedAnimationStackZero(){
+ return Object.freeze({start:0,lastTime:0,cycle:0,logicalComplete:false,finished:false});
+}
+function animationStackPlan(wrappers,state,elapsed){
+ if(!Array.isArray(wrappers)||wrappers.length<1||wrappers.length>64||!state||state.finished!==false||
+    ![state.start,state.lastTime,elapsed].every(Number.isFinite)||state.lastTime<0||elapsed<state.lastTime||elapsed>1e6||
+    !Number.isSafeInteger(state.cycle)||state.cycle<0||typeof state.logicalComplete!=="boolean")throw RangeError("Invalid or completed animation stack");
+ const times=new Array(wrappers.length);let time=elapsed;
+ for(let i=wrappers.length-1;i>=0;i--){
+  const w=wrappers[i];times[i]=time;
+  if(w?.kind==="repeat"){
+   if(!(w.count===null||(Number.isSafeInteger(w.count)&&w.count>=0))||typeof w.autoreverses!=="boolean")throw RangeError("Invalid repeat wrapper");
+   time-=state.start;
+  }else if(w&&Number.isFinite(w.value)){
+   if(w.kind==="delay")time=Math.max(0,time-w.value);
+   else if(w.kind==="speed")time*=w.value;
+   else if(w.kind!=="logical")throw RangeError("Invalid animation stack wrapper");
+  }else throw RangeError("Invalid animation stack wrapper");
+  if(!Number.isFinite(time))throw RangeError("Animation stack clock overflow");
+ }
+ return {time,times};
+}
+export function resolvedAnimationStackClock(wrappers,state,elapsed){
+ const {time,times}=animationStackPlan(wrappers,state,elapsed);let logicalOverride=null;
+ for(let i=wrappers.length-1;i>=0;i--)if(wrappers[i].kind==="logical"){
+  logicalOverride=state.logicalComplete||times[i]>=wrappers[i].value;break;
+ }
+ return Object.freeze({time,logicalComplete:state.logicalComplete,logicalOverride,delegatesVelocity:false,delegatesMerge:false});
+}
+export function resolvedAnimationStackAdvance(kind,wrappers,state,target,elapsed,childPosition,childLogicalComplete){
+ const {times}=animationStackPlan(wrappers,state,elapsed),n=vectorWidth(kind),round=springRound(kind);
+ const valid=v=>finiteVector(v,n)&&v.every(x=>round(x)===x);
+ if(!n||!valid(target)||!(childPosition===null||valid(childPosition))||typeof childLogicalComplete!=="boolean")throw RangeError("Invalid animation stack child");
+ let start=state.start,cycle=state.cycle,logical=childLogicalComplete,position=childPosition===null?null:childPosition.slice(),reset=false;
+ for(let i=0;i<wrappers.length;i++){
+  const w=wrappers[i];
+  if(w.kind==="logical")logical=state.logicalComplete||times[i]>=w.value;
+  else if(w.kind==="repeat"){
+   const reversed=w.autoreverses&&state.cycle%2===1;
+   if(position!==null){
+    if(reversed)position=target.map((v,j)=>round(v-position[j]));
+   }else{
+    if(state.cycle===Number.MAX_SAFE_INTEGER)throw RangeError("Animation stack cycle overflow");
+    cycle=state.cycle+1;start=times[i];reset=true;
+    if(w.count===null||cycle<Math.max(1,w.count))position=reversed?Array(n).fill(0):target.slice();
+   }
+  }
+  if(position!==null&&!valid(position))throw RangeError("Animation stack position overflow");
+ }
+ const finished=position===null;
+ return Object.freeze({state:Object.freeze({start,lastTime:elapsed,cycle,logicalComplete:logical,finished}),position:finished?null:Object.freeze(position),resetChild:reset&&!finished,velocity:null});
+}
 // Transaction path is supplied in traversal order. A value-driven implicit
 // assignment respects disablesAnimations; explicit assignments do not.
 export function resolvedAnimationTransaction(state,operation){
@@ -281,6 +336,46 @@ export function resolvedAnimationTransaction(state,operation){
   disablesAnimations=operation.value;
  }else throw RangeError("Unsupported transaction operation");
  return Object.freeze({animation,disablesAnimations});
+}
+// The traversal marker is supplied by the host observation; this is a
+// deterministic reducer of actual visits, not a frame scheduler. Value
+// history advances even when the implicit animation is disabled.
+export function resolvedAnimationTraversal(previous,root,eventID,operations){
+ if(!Array.isArray(previous)||!previous.every(x=>typeof x==="string")||!root||
+    typeof root.disablesAnimations!=="boolean"||!(root.animation===null||typeof root.animation==="string")||
+    !Number.isSafeInteger(eventID)||eventID<0||!Array.isArray(operations)||!operations.length||operations.length>256||
+    (previous.length&&previous.length!==operations.filter(o=>o?.kind==="implicit").length))throw RangeError("Invalid animation traversal");
+ let state=Object.freeze({animation:root.animation,disablesAnimations:root.disablesAnimations});const values=[],checkpoints=[];
+ for(const op of operations){
+  if(op?.kind==="checkpoint"){checkpoints.push(state);continue;}
+  if(op?.kind==="implicit"){
+   if(typeof op.value!=="string")throw RangeError("Invalid animation traversal value");
+   const changed=previous.length!==0&&previous[values.length]!==op.value;values.push(op.value);
+   state=resolvedAnimationTransaction(state,{kind:"implicit",animation:op.animation,changed});
+  }else state=resolvedAnimationTransaction(state,op);
+ }
+ return Object.freeze({eventID,values:Object.freeze(values),checkpoints:Object.freeze(checkpoints)});
+}
+// Bounded marked owned-model write/drain protocol. This is not an
+// implicit scheduler: actual drain and event identity are explicit inputs.
+export function resolvedAnimationSchedule(pending,action){
+ const valid=x=>x&&Number.isSafeInteger(x.eventID)&&x.eventID>0&&typeof x.payload==="string"&&
+   Array.isArray(x.values)&&x.values.length<=256&&x.values.every(v=>typeof v==="string")&&
+   x.root&&typeof x.root.disablesAnimations==="boolean"&&(x.root.animation===null||typeof x.root.animation==="string");
+ const copy=x=>Object.freeze({eventID:x.eventID,payload:x.payload,values:Object.freeze(x.values.slice()),root:Object.freeze({animation:x.root.animation,disablesAnimations:x.root.disablesAnimations})});
+ if(pending!==null&&!valid(pending))throw RangeError("Invalid scheduled input");
+ let next=pending===null?null:copy(pending);const visits=[];
+ if(action?.kind==="write"){
+  const x=action.input;if(!valid(x))throw RangeError("Invalid scheduled input");
+  if(next){
+   if(next.values.length!==x.values.length||next.eventID===x.eventID&&(next.root.animation!==x.root.animation||next.root.disablesAnimations!==x.root.disablesAnimations))throw RangeError("Inconsistent marked transaction input");
+   if(next.eventID!==x.eventID)visits.push(next);
+  }
+  next=copy(x);
+ }else if(action?.kind==="drain"){
+  if(next){visits.push(next,copy({...next,eventID:0,root:{animation:null,disablesAnimations:false}}));next=null;}
+ }else throw RangeError("Invalid scheduling action");
+ return Object.freeze({pending:next,visits:Object.freeze(visits)});
 }
 // Resolved native cubic UnitCurve. The retained public probe qualifies
 // the numerical root reconstruction, not the inaccessible helper body.

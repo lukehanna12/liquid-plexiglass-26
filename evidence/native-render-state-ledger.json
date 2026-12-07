@@ -933,10 +933,16 @@
         "evidence/qualification/native-spring-batch/receipt.json",
         "native/verify-native-spring-batch.py",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open.",
-      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
+      "limitation": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 21: Explicit clock reducer is exact on admitted wrapper traces; observed event and callback joins, not a recovered physical timestamp mapping."
     },
     {
       "id": "time-transaction",
@@ -950,10 +956,16 @@
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open.",
-      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope."
+      "limitation": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Pass 21: 148 marked scenes, 508 distinct-write causal joins, 384 prospective drain-visit joins and 48 empty drains; explicit caller-provided drain."
     },
     {
       "id": "time-animation-selection",
@@ -2760,10 +2772,16 @@
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim.",
-      "qualification": "9572 direct causal child-clock and logical observations including 8192 independently randomized held-out samples; 1108 real cubic/circular/fluid wrapper samples reproduced in both scalar domains."
+      "limitation": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified.",
+      "qualification": "9572 direct causal child-clock and logical observations including 8192 independently randomized held-out samples; 1108 real cubic/circular/fluid wrapper samples reproduced in both scalar domains. Pass 21: 12,762 bit-exact custom child samples, 448 contexts, separately seeded held-out traces; independent alternatives rejected."
     },
     {
       "id": "time-wrapper-logical-resolved",
@@ -2776,10 +2794,16 @@
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open.",
-      "qualification": "Direct native custom child logical-state traces and actual fluid-spring suppression of the child latch, with independent Python/Rust/JS replay."
+      "limitation": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference.",
+      "qualification": "Direct native custom child logical-state traces and actual fluid-spring suppression of the child latch, with independent Python/Rust/JS replay. Pass 21: All retained nested wrapper logical and terminal decisions match, plus 8,123 real native solver samples."
     },
     {
       "id": "time-wrapper-repeat-resolved",
@@ -2792,10 +2816,16 @@
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed.",
-      "qualification": "3771 causal repeat traces including 3541 randomized held-out, explicit child context reset/counter and target/clock joins; 96 real native repeat contexts, 5577 sampled outer rows and 16243 admitted scalar/pair vector samples. Analytic Float64 repeats retain inherited 2e-12 numerical tolerance."
+      "limitation": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse.",
+      "qualification": "3771 causal repeat traces including 3541 randomized held-out, explicit child context reset/counter and target/clock joins; 96 real native repeat contexts, 5577 sampled outer rows and 16243 admitted scalar/pair vector samples. Analytic Float64 repeats retain inherited 2e-12 numerical tolerance. Pass 21: 265 nested-repeat contexts, 669 continuing resets, 4,732 negative child clocks; 6,605 exact real vector samples and 1,518 inherited bounded analytic samples."
     },
     {
       "id": "time-transaction-resolved-traversal",
@@ -2808,10 +2838,16 @@
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/verify-native-wrapper-transaction.py",
         "tests/native-wrapper-transaction.test.mjs",
-        "tests/native_wrapper_transaction.rs"
+        "tests/native_wrapper_transaction.rs",
+        "docs/PASS21_HANDOFF.md",
+        "native/time-scheduling-v1/replay.py",
+        "evidence/qualification/native-time-scheduling-v1/receipt.json",
+        "tests/native-time-scheduling.test.mjs",
+        "tests/native_time_scheduling.rs",
+        "evidence/qualification/native-time-scheduling-v1/physical-gpu.json"
       ],
-      "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open.",
-      "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption."
+      "limitation": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved.",
+      "qualification": "400 direct hosted-view updates (320 glass-bearing), 2000 exact first-traversal checkpoints. Seven additional five-checkpoint traversals retained but not causally explained; no one-traversal-per-update assumption. Pass 21: 2,140 actual visits, 10,700 exact checkpoints, 632 additional default-root visits in marked scenes; 35 old additional checkpoints replayed conditionally."
     },
     {
       "id": "time-material-sparse-add-resolved",
@@ -3376,7 +3412,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "fe52e4c0fe11e7d05bc9027b3a6790776e8b63b0",
+      "gitBlob": "aa44635504b3773d9c5faf2afb1c32f22197af03",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -3390,6 +3426,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-clock",
         "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
@@ -3421,6 +3458,7 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
+        "time-transaction",
         "time-transaction-resolved-traversal",
         "time-vector-transport",
         "time-wrapper-clock-resolved",
@@ -3510,15 +3548,26 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "47b2b00143f0a4932928e8adc22955daef96a13a",
+      "gitBlob": "ed5d14306fccbe1dbb986ab0e52277741b813e5f",
       "classification": "mixed",
       "operations": [
         "comp-topology",
         "env-platform",
+        "geometry-container-bounds",
+        "geometry-container-group",
+        "geometry-container-material",
+        "geometry-container-union",
         "geometry-coverage",
         "geometry-public",
         "geometry-sdf-field",
         "geometry-sdf-shadow",
+        "material-blur-helper",
+        "material-blur-radius",
+        "material-blur-word",
+        "material-filter-scalar",
+        "material-public",
+        "material-tint-graph",
+        "material-tint-hue",
         "numeric-cpu",
         "numeric-transport",
         "optics-envelope",
@@ -3541,17 +3590,12 @@
         "sdf.transform-source",
         "source-capture",
         "source-continuous",
-        "geometry-container-group",
-        "geometry-container-bounds",
-        "geometry-container-union",
-        "geometry-container-material",
-        "material-public",
-        "material-filter-scalar",
-        "material-blur-radius",
-        "material-blur-word",
-        "material-blur-helper",
-        "material-tint-graph",
-        "material-tint-hue"
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ],
       "exclusion": null
     },
@@ -3956,7 +4000,7 @@
     },
     {
       "path": "types/api-optics-bindings.d.mts",
-      "gitBlob": "e70169cfdac582f901eca8aec043c02c773700cf",
+      "gitBlob": "b98b2fc30fc7a2d8ab5efe72665c60b14e1000ff",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4082,7 +4126,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "3b1ce5edc88d92979f522aa7d7a178312eee479c",
+      "gitBlob": "16d493b3e3e3b1c28b4e3383b7ff56578ca3ef70",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -4126,7 +4170,13 @@
         "sdf.shape-word-and-cache-dispatch",
         "source-capture",
         "source-mip-generation",
-        "source-scale"
+        "source-scale",
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ],
       "exclusion": null
     },
@@ -4527,7 +4577,7 @@
     },
     {
       "path": "web/api-optics-bindings.mjs",
-      "gitBlob": "c3e9da3e9cecfdc4a9b47d3628750a8d2abd1020",
+      "gitBlob": "8681c96a057e1ba35ea6bf1c562ea6128885a14d",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4632,7 +4682,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "c67bdd126df58d502492f09347273466711ebd99",
+      "gitBlob": "64d7b1ea54e6321e2f0ba09d8599c7e81df161a4",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -4648,6 +4698,7 @@
         "time-animation-merge-dispatch",
         "time-circular-animation-resolved",
         "time-circular-value-resolved",
+        "time-clock",
         "time-color-hdr-chain",
         "time-cubic-animation-resolved",
         "time-cubic-quantization",
@@ -4679,6 +4730,7 @@
         "time-spring-resolved-clock",
         "time-spring-resolved-merge",
         "time-spring-resolved-recurrence",
+        "time-transaction",
         "time-transaction-resolved-traversal",
         "time-vector-transport",
         "time-wrapper-clock-resolved",
@@ -5018,7 +5070,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "92285b5b27027c8286f370682f0415918edd79b8",
+      "gitBlob": "221cc221260946c87f91fbdb807790721e3eaacb",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -5984,7 +6036,7 @@
       ]
     },
     {
-      "annotationSHA256": "aae31b5d015f21121774daebb676a1c0f0ab1efaed8ebf37dcee11192de0fa0a",
+      "annotationSHA256": "3db2be477882ed3d62bd6f9004b49f87b8cb989f4a3b1d9677a24c4f9f19a268",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -6735,7 +6787,7 @@
       ]
     },
     {
-      "annotationSHA256": "40508ef41f32ab2b3120561629c0ca8f9b8f2b2649f609dede9742ca1cac3bb7",
+      "annotationSHA256": "9f9e302ef080ba0866f3208d487935854130c23e72551e41f708a8beae6a9d37",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -7392,7 +7444,7 @@
       ]
     },
     {
-      "annotationSHA256": "472d07a22ce321b799cd6377ab9f94a75d24169413076535281bcb246f0257a7",
+      "annotationSHA256": "7a2ec8893081dc4cd06b6bb3a11c3c89ef8a24fa15fc6b6a4d6b34cf3c2d9622",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7454,7 +7506,7 @@
       ]
     },
     {
-      "annotationSHA256": "60fe15c1af0269b91d86bdfcb3113569b21925fb585ea4940a4f63cabd3869f9",
+      "annotationSHA256": "fe07cfb924e2b42634d56c8b13bad997270259182898cc3fc8903af73b5bdf90",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7618,7 +7670,7 @@
       ]
     },
     {
-      "annotationSHA256": "45bcfb5d92d9f01cc5fb95a2548da1594a5a0b4ef3b842e0dc246d31026f8128",
+      "annotationSHA256": "5325479f48f6c9a8070f50bf8ef351de51294f7847eb1fec7f66888df0016287",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7688,7 +7740,7 @@
       ]
     },
     {
-      "annotationSHA256": "8edfc56850b91ca8aeb1b4ce365c24d091b4abd97cab90462009819ae73aad9d",
+      "annotationSHA256": "b97094ee9d792f93a2cfbaa5f3d74b4d42112a81d10c289820503d52ddf19c80",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7846,7 +7898,7 @@
       ]
     },
     {
-      "annotationSHA256": "2b6cd24014cec855a447873e789d080e0f3619fbff071b1b074be21fc0796397",
+      "annotationSHA256": "709b15b3a7af9ef7675a60a70234f7c753863ac091003a7fab584fba4dcfa567",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -7947,7 +7999,7 @@
       ]
     },
     {
-      "annotationSHA256": "796f6c2f63bae05c087b3e8e2cc1a319c788ed0e66dfdc77398958aaa8892fd7",
+      "annotationSHA256": "d8991a44bcdc4edaff5efa135210897d7256e276e670a731f9fa4a2ddedab48c",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8030,7 +8082,7 @@
       ]
     },
     {
-      "annotationSHA256": "dca493caacffcd7363fd8bde0b158b3e661bb4d7cbe427a1aed502aa048ffce2",
+      "annotationSHA256": "c7e90a0500c583a568f19e9c3c324d661cd61cdb5172f5331b4041b415e22084",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -8105,7 +8157,7 @@
       ]
     },
     {
-      "annotationSHA256": "7828b707a40d8a5fee5de31b1ac611cdcf1ebfaa1ba167b04565c7c765b5880b",
+      "annotationSHA256": "35bf38ad742938d50e252b51022e3ee8031b01dd5d7d7fa3b4388580320531c6",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -8114,7 +8166,7 @@
       ]
     },
     {
-      "annotationSHA256": "4a3dd37b08e080668be41525c2a59b9a45763a460f708cde184cc5acd361335e",
+      "annotationSHA256": "49f167442d4e48629ccaa04721775b2b60ac9dee314d3e928fbff999a333a9d0",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -8143,7 +8195,7 @@
       ]
     },
     {
-      "annotationSHA256": "e87141a855fcc7df50eebf7ce4b72d361ec2fa49b5467e59f0397b7854712739",
+      "annotationSHA256": "58c61a6cf850a85b6963ca315239bba64c8bb695e0562112a48c82407ac3b2e0",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10800,7 +10852,7 @@
       ]
     },
     {
-      "annotationSHA256": "813fd8f4821bc0c6692b176d11bd8b0b01bcc9328232427bbb99c23087dfad17",
+      "annotationSHA256": "9934411647b111139e96c9302c709a375d287642fc07ec5b0e7df7c620f553f6",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -11142,7 +11194,7 @@
       ]
     },
     {
-      "annotationSHA256": "616a24dc2e80e9ccbb2c9f6ae06e4fbd6db1124fa4cf5928bdcaebc743929332",
+      "annotationSHA256": "094230f9dbd2ca0a1b1c21711819d8b486f4fccc62044e1a12a7fbd6d604f46c",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -11421,7 +11473,7 @@
       ]
     },
     {
-      "annotationSHA256": "c91f7e10eb0b0f5c458be7e2cf997b106b0cf986141e15e51906bd90ce9a417b",
+      "annotationSHA256": "77d4e93d26efe0ae78d7ac11d0abe060859993c03242650548c5acd2c4adde14",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -11475,7 +11527,7 @@
       ]
     },
     {
-      "annotationSHA256": "bfbeb8b81d93171a7f816b228841ca53999a861b174ebc8375673278adeaa5cb",
+      "annotationSHA256": "4c3185af361b9435d02d28b7650f4c95e518e383dbab623ebbdbeecb7db6bf41",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -11720,7 +11772,7 @@
       ]
     },
     {
-      "annotationSHA256": "45b91f46656a0a38af5eac799c80fcc21522e1bb1216def39a7be9554f7dc4c0",
+      "annotationSHA256": "5cbc3a737b9114f7f0ebc0797e1ef4f33d0973eefbf6fc47a0d89586b25a179f",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -11749,7 +11801,7 @@
       ]
     },
     {
-      "annotationSHA256": "9818f09aff6185fef5b8257a7939a011d2946084c43e78f8654d77f579d9e686",
+      "annotationSHA256": "c5f8e73d646440fe4f4867621442da3912f72d44d52b4b3a0c35c2bd05cdf81b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -11820,7 +11872,7 @@
       ]
     },
     {
-      "annotationSHA256": "573fc1df43b2a5fdef104aff01fd18f3a1c147d91c8ec8ef60cede008bf21cba",
+      "annotationSHA256": "348877b67df65099482dc613a289794917dc445187340f6938528b4fd1c8918b",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -11870,7 +11922,7 @@
       ]
     },
     {
-      "annotationSHA256": "97d16b32fdf914856582ccb42cda1d316885bc25cd24dcb8d224beb338fd0a05",
+      "annotationSHA256": "5390b1864bdcf0184f5e1e8c83d47e1f60eeb17271b6be7ea3f1cea0b1717a98",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -11920,7 +11972,7 @@
       ]
     },
     {
-      "annotationSHA256": "c1ccbeb7cc3ec44413e057eaf0a90e79d7c50599928a4e73bcaceee7526f8ac8",
+      "annotationSHA256": "545282b2f6867e759affd4adca94e4403ef1ae915d91f80e5797b82989656246",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -11970,7 +12022,7 @@
       ]
     },
     {
-      "annotationSHA256": "0756cf7c69d5265b0dfc1f9079e07dbd35428aedf60a5e48375362cbb112257e",
+      "annotationSHA256": "c44779cfd753529532b819ad6d97c39d416bdc201f51003dfbbcd3d91d1c317f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -12020,7 +12072,7 @@
       ]
     },
     {
-      "annotationSHA256": "3fd4a8fd9798406b963c8db9c5315da2473098c87a6265e0e6ea57c2688aad70",
+      "annotationSHA256": "ce5b875d7b2c20f4f39804ad07d00b599f7d4c50ef601da1117abf05a50b215d",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -12049,7 +12101,7 @@
       ]
     },
     {
-      "annotationSHA256": "67e91ab14eac0e202ed25cac58eab2ec8f5769bbcc265e55f7515577614d7109",
+      "annotationSHA256": "7f9e2642fce8bd0d0928f961e352bded52ad5ed46ac8a3b17bc2a868e45abd51",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -12060,7 +12112,7 @@
       ]
     },
     {
-      "annotationSHA256": "4d35f2dbce6239b0f252274799484bd69c57079cec08993487648b4ec7ff0f7e",
+      "annotationSHA256": "f9d4d81bccb4c8a09b3001f0aa8f613d2ff773033466b8b2f3e201a57389e871",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -12093,7 +12145,7 @@
       ]
     },
     {
-      "annotationSHA256": "ba7840c8a8ffbd1cbd957fb443f36dc7f77624b75e050d4256cc5c1caf69d3ce",
+      "annotationSHA256": "8f3afa5863190cf63c917f80f1f0529d603b9c9567a5a9e6650f64db65b81b57",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -12106,7 +12158,7 @@
       ]
     },
     {
-      "annotationSHA256": "3cf4f9a37c20744d064655c3fd562ab6a4a44a5a546fc1218cf9cbe4ee6b8db8",
+      "annotationSHA256": "23ecb1496d4251077f628d579d039a097238e44bef1cbb1a59caf41e51583924",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -12145,7 +12197,7 @@
       ]
     },
     {
-      "annotationSHA256": "b228ceb7fb91aa0d49c044a9e0212e030cec68bbbc3b9ce2c9bc92233f591201",
+      "annotationSHA256": "3201126e213fdb909e15487e48a32f675c404724ac63edfb9df4b1a24b932b5f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -12156,7 +12208,7 @@
       ]
     },
     {
-      "annotationSHA256": "aba1e7b1e52d8c5230f0eba2b61bffc00cf8ad6302bb87f961355998c9e6df9f",
+      "annotationSHA256": "cf76756087096171da15ce014987ee82561280e2a5bff025339ae4f7b84269f0",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -12189,7 +12241,7 @@
       ]
     },
     {
-      "annotationSHA256": "b8bc729dba232a1a80b63ee4fcf146146282ee5a06694f975f1d1f3a8ea3ea8f",
+      "annotationSHA256": "a490ca52b39204660c67692849faa76296911c1d036177aec19f1259443c7c96",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -12239,7 +12291,7 @@
       ]
     },
     {
-      "annotationSHA256": "49926979313a839b991b6e51e007ddb6535cd19fb96fcc3d8956cc1bfbed8075",
+      "annotationSHA256": "efb9030f87f95ef1f620e228c4f0c50e8a6bcead795572743aa6cc629614ac19",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -12309,7 +12361,7 @@
       ]
     },
     {
-      "annotationSHA256": "37524104b80044cc7985f141b828d69180cd1dd4916f149d60b12554518936b6",
+      "annotationSHA256": "bd15f9adae21dea75558a0ac0a5928d397700f14fd2d865d96d881a38afdacb6",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -12319,7 +12371,7 @@
       ]
     },
     {
-      "annotationSHA256": "9ae2d9715d1985548e4a61096e03e604d14bf0f0803863bace07d0626e922a17",
+      "annotationSHA256": "f9390982f154b619eab5c9ff7f7c850590a0e8df7df170b156658854b6def538",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -12393,7 +12445,7 @@
       ]
     },
     {
-      "annotationSHA256": "486bee7432f6d5554a8f9c01e151e715c6229b6afd17b56de89d6154232409cd",
+      "annotationSHA256": "05d2b36fbcc8f4f057288131e900cf2e27d4d411a5c9039a2c87110738100cbb",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -12402,7 +12454,7 @@
       ]
     },
     {
-      "annotationSHA256": "40eeca157cae548156f9ed5ba3e042766b52cb53905c992dec64c5369fb2b68b",
+      "annotationSHA256": "e52f977b4846732310434b67ee31034f2821c6418f866e5c186ea32198cd9476",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function nativeResolvedBackdropReduction",
       "operations": [
@@ -12410,7 +12462,7 @@
       ]
     },
     {
-      "annotationSHA256": "f35fb26b4e65bd6e6cf5087c524f76db84b21881da615a424c268a689342d4bb",
+      "annotationSHA256": "45f276da4034270f2fc962a07a9d3256247db69f5c456780ba24eb857c4ce92d",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function nativeBackdropObserverTarget",
       "operations": [
@@ -12419,7 +12471,7 @@
       ]
     },
     {
-      "annotationSHA256": "2e399639715ab1258cd3aad703b38538d07611b6f896f884cdb25ef46f155dd3",
+      "annotationSHA256": "6e81846ef37e9399f6475bd0c13cb2038255c921271aacf4ef9ec4bf294fdb47",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function resolvedBackdropDelivery",
       "operations": [
@@ -12428,7 +12480,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e4535abe61aaed73fbca275e6565e5b11129b396a55fbe6dc5b06e853b4de2f",
+      "annotationSHA256": "f60ecb01c6cb520c9ce7e86fe78b9d017c7e84a30eb663915f51c62a9757996e",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn native_resolved_backdrop_reduction",
       "operations": [
@@ -12436,7 +12488,7 @@
       ]
     },
     {
-      "annotationSHA256": "0f3d7cfaae965a663c0149144485be0fa620c4c8625aca0ecaea45808687095f",
+      "annotationSHA256": "44e10c2a950c7561fcead12d3402d33eb9f3a2339bc660905b343d2214758d66",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn native_backdrop_observer_target",
       "operations": [
@@ -12445,7 +12497,7 @@
       ]
     },
     {
-      "annotationSHA256": "d4aab3ea405300e9472927c5a2e522263492462d9516ab6e9d6594fbeb5a1139",
+      "annotationSHA256": "1b77ed88937bef8d50cae942581e8311eef03c07aed53c518fc2270c4ae9271b",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn resolved_backdrop_delivery",
       "operations": [
@@ -12454,7 +12506,7 @@
       ]
     },
     {
-      "annotationSHA256": "a65c0c8fcd03173867c43d977070bf2ce2a82d4fe7eb19a59c8e1d80b02d3061",
+      "annotationSHA256": "107c17b402a29442865afb4a4cd6280361a371c9049c0e8dda218a44a360e66e",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -12667,7 +12719,7 @@
       ]
     },
     {
-      "annotationSHA256": "521a929c11b9ea596656875e5efdaee2cc3fd78f220a6611c60e43cff29fbc7e",
+      "annotationSHA256": "bcf232c368def6d1dd56854b71ab14f68b977bc518eb0438b7916ed7933d7172",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -12853,7 +12905,7 @@
       ]
     },
     {
-      "annotationSHA256": "82c9ccf50eb6f01cb5a5ce9b2ea4dc0051f855a89fd4081f1fb006720e4c5460",
+      "annotationSHA256": "40c9b35a453e5cf1f24a15323905faedca4c85cc6d05961edd4756e55aad6ab9",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -12935,7 +12987,7 @@
       ]
     },
     {
-      "annotationSHA256": "5aa1bd7515710da914c03e049437cd866ea5d8f7a5b7a802b7452a01b051ec60",
+      "annotationSHA256": "5d98a9ac13482508449eedbe72fb967c4e72ca46edea66868fbee655b66ab270",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -13005,7 +13057,7 @@
       ]
     },
     {
-      "annotationSHA256": "19a25cc49e86ab251ebdb13079e16a694c4fcc6e7150a665df3ac3c57c787ce9",
+      "annotationSHA256": "db2928f73f9c88e8149accd6444a134bafdff93c6effa24b9926b4292f14c277",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -13085,7 +13137,7 @@
       ]
     },
     {
-      "annotationSHA256": "2c2615bfe6af86d6a6b034deeb2c3f090b4f12ba892d43b8b8a4ee29505984c5",
+      "annotationSHA256": "59ababbb260edfb76544fa1c79b32bfc8823c252ede7e8ac5f34a9abe7db4319",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -13320,7 +13372,7 @@
       ]
     },
     {
-      "annotationSHA256": "2d725eba426d1a38b0a5e46b72f0d733ee1e51cfd7356fd929660e47f8d7f9bd",
+      "annotationSHA256": "5f28363964f96f6cd8007ddd918db36671834f33d79bb19a1f458abcb35f7d04",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -13420,7 +13472,7 @@
       ]
     },
     {
-      "annotationSHA256": "265983f8dab8d9c34aac70f22f8ea355e9af84db709e693563049f642ed4fd04",
+      "annotationSHA256": "34dc43e918653ce6c638cf439bb61fdbc34ec26058cc0bcb50ef170ad4f541ee",
       "path": "types/index.d.mts",
       "anchor": "export interface FiniteSpatialFrame",
       "operations": [
@@ -13473,6 +13525,97 @@
         "comp-source-over",
         "source-capture",
         "source-mip-generation"
+      ]
+    },
+    {
+      "annotationSHA256": "517485683185eed037ee501f69fc71e6b2b3ea10b392aabbaf56c58507625896",
+      "path": "rust/backdrop_feedback.rs",
+      "anchor": "pub fn resolved_animation_stack_zero()",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "e7b9415e718af27c6e65d0c1238212f56531cd192e9d39e780af409aef3bc42c",
+      "path": "rust/lib.rs",
+      "anchor": "resolved_animation_schedule,",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "70cae58b677a28b9c5f8c8c108dab0668fde5e9b591db382fe9c9bc259c26eaa",
+      "path": "web/backdrop-feedback.mjs",
+      "anchor": "export function resolvedAnimationStackZero()",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "3261579a720e7925eabb71a07dcee28ec558d070ee5d37186fa44576301aecaf",
+      "path": "web/index.mjs",
+      "anchor": "resolvedAnimationStackZero",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "1b94cd63582bcb8a3e19b0beecdea3597179bd2009a8538bb4f228c9f23a5d0f",
+      "path": "web/api-optics-bindings.mjs",
+      "anchor": "resolvedAnimationStackZero",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "99191b89eb509e891e94a8f09817eac798689fb212ddaa35a12d3cfcfe3cfbec",
+      "path": "types/index.d.mts",
+      "anchor": "export type ResolvedAnimationStackWrapper=",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "683377dee959ae2e3df7fde1eba1e848aa9dabbf07dc383e1fe27ea6ebe84088",
+      "path": "types/api-optics-bindings.d.mts",
+      "anchor": "resolvedAnimationStackZero",
+      "operations": [
+        "time-clock",
+        "time-transaction",
+        "time-transaction-resolved-traversal",
+        "time-wrapper-clock-resolved",
+        "time-wrapper-logical-resolved",
+        "time-wrapper-repeat-resolved"
       ]
     }
   ],

@@ -725,6 +725,171 @@ pub fn resolved_repeat_advance<const N: usize>(
         velocity: None,
     })
 }
+/// An explicit wrapper stack sharing the repeat AnimationStateKey within one
+/// native context. Construction order is inner to outer. A nested repeat
+/// reads the same incoming start/cycle; on child nil its write occurs during
+/// unwind, and an outer nil transition may overwrite an inner write.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ResolvedAnimationStackWrapper {
+    Delay(f64),
+    Speed(f64),
+    Logical(f64),
+    Repeat {
+        count: Option<u64>,
+        autoreverses: bool,
+    },
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedAnimationStackState {
+    pub start: f64,
+    pub last_time: f64,
+    pub cycle: u64,
+    pub logical_complete: bool,
+    pub finished: bool,
+}
+pub fn resolved_animation_stack_zero() -> ResolvedAnimationStackState {
+    ResolvedAnimationStackState {
+        start: 0.,
+        last_time: 0.,
+        cycle: 0,
+        logical_complete: false,
+        finished: false,
+    }
+}
+const MAX_STACK_CYCLE: u64 = 9_007_199_254_740_991;
+fn animation_stack_plan(
+    wrappers: &[ResolvedAnimationStackWrapper],
+    state: ResolvedAnimationStackState,
+    elapsed: f64,
+) -> Result<(f64, Vec<f64>)> {
+    if wrappers.is_empty()
+        || wrappers.len() > 64
+        || state.finished
+        || ![state.start, state.last_time, elapsed]
+            .into_iter()
+            .all(f64::is_finite)
+        || state.last_time < 0.
+        || elapsed < state.last_time
+        || elapsed > 1e6
+        || state.cycle > MAX_STACK_CYCLE
+    {
+        return Err(Error("invalid or completed animation stack"));
+    }
+    let mut times = vec![0.; wrappers.len()];
+    let mut time = elapsed;
+    for (i, wrapper) in wrappers.iter().enumerate().rev() {
+        times[i] = time;
+        time = match *wrapper {
+            ResolvedAnimationStackWrapper::Delay(v) if v.is_finite() => (time - v).max(0.),
+            ResolvedAnimationStackWrapper::Speed(v) if v.is_finite() => time * v,
+            ResolvedAnimationStackWrapper::Logical(v) if v.is_finite() => time,
+            ResolvedAnimationStackWrapper::Repeat { count, .. }
+                if count.map_or(true, |n| n <= MAX_STACK_CYCLE) =>
+            {
+                time - state.start
+            }
+            _ => return Err(Error("invalid animation stack wrapper")),
+        };
+        if !time.is_finite() {
+            return Err(Error("animation stack clock overflow"));
+        }
+    }
+    Ok((time, times))
+}
+/// Native-derived leaf elapsed time. Negative child times are intentional;
+/// an independent solver must admit that domain before evaluation.
+pub fn resolved_animation_stack_clock(
+    wrappers: &[ResolvedAnimationStackWrapper],
+    state: ResolvedAnimationStackState,
+    elapsed: f64,
+) -> Result<ResolvedAnimationClock> {
+    let (time, times) = animation_stack_plan(wrappers, state, elapsed)?;
+    let logical_override = wrappers.iter().zip(times).rev().find_map(|(w, t)| match w {
+        ResolvedAnimationStackWrapper::Logical(v) => Some(state.logical_complete || t >= *v),
+        _ => None,
+    });
+    Ok(ResolvedAnimationClock {
+        time,
+        logical_complete: state.logical_complete,
+        logical_override,
+        delegates_velocity: false,
+        delegates_merge: false,
+    })
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedAnimationStackStep<const N: usize> {
+    pub state: ResolvedAnimationStackState,
+    pub position: Option<[f64; N]>,
+    pub reset_child: bool,
+    pub velocity: Option<[f64; N]>,
+}
+/// Unwind the actual child result through the same resolved stack. A reset
+/// clears the child solver state, not the shared repeat clock/cycle nor the
+/// outer logical flag. No physical clock or automatic scheduling is inferred.
+#[allow(clippy::too_many_arguments)]
+pub fn resolved_animation_stack_advance<const N: usize>(
+    kind: ResolvedSpringKind,
+    wrappers: &[ResolvedAnimationStackWrapper],
+    state: ResolvedAnimationStackState,
+    target: [f64; N],
+    elapsed: f64,
+    child_position: Option<[f64; N]>,
+    child_logical_complete: bool,
+) -> Result<ResolvedAnimationStackStep<N>> {
+    let (_, times) = animation_stack_plan(wrappers, state, elapsed)?;
+    let valid = |p: [f64; N]| p.into_iter().all(|x| x.is_finite() && kind.round(x) == x);
+    if N != kind.width() || !valid(target) || child_position.is_some_and(|p| !valid(p)) {
+        return Err(Error("invalid animation stack child"));
+    }
+    let mut next = state;
+    let mut position = child_position;
+    let mut logical = child_logical_complete;
+    let mut reset = false;
+    for (wrapper, time) in wrappers.iter().zip(times) {
+        match *wrapper {
+            ResolvedAnimationStackWrapper::Logical(v) => {
+                logical = state.logical_complete || time >= v
+            }
+            ResolvedAnimationStackWrapper::Repeat {
+                count,
+                autoreverses,
+            } => {
+                let reversed = autoreverses && state.cycle % 2 == 1;
+                if let Some(p) = position {
+                    if reversed {
+                        position = Some(std::array::from_fn(|i| kind.round(target[i] - p[i])));
+                    }
+                } else {
+                    if state.cycle == MAX_STACK_CYCLE {
+                        return Err(Error("animation stack cycle overflow"));
+                    }
+                    // Snapshot at entry, last write on unwind. Do not read
+                    // inner repeat's newly written state as this entry's state.
+                    next.cycle = state.cycle + 1;
+                    next.start = time;
+                    reset = true;
+                    if count.map_or(true, |n| next.cycle < n.max(1)) {
+                        position = Some(if reversed { [0.; N] } else { target });
+                    }
+                }
+            }
+            _ => {}
+        }
+        if position.is_some_and(|p| !valid(p)) {
+            return Err(Error("animation stack position overflow"));
+        }
+    }
+    next.last_time = elapsed;
+    next.finished = position.is_none();
+    next.logical_complete = logical;
+    Ok(ResolvedAnimationStackStep {
+        state: next,
+        position,
+        reset_child: reset && !next.finished,
+        velocity: None,
+    })
+}
+
 /// Resolved transaction identity and disablesAnimations flag. The host
 /// supplies animation identities and the observed modifier traversal.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -755,6 +920,141 @@ pub fn resolved_animation_transaction(
         ResolvedTransactionOperation::Disable(value) => state.disables_animations = value,
     }
     state
+}
+
+/// Public transaction visit with per-implicit-modifier value history. The
+/// observed event marker is explicit, not a private pointer or a scheduler
+/// guess. Empty previous values mean initial traversal, not a value change.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ResolvedTraversalOperation {
+    Checkpoint,
+    Implicit {
+        animation: Option<String>,
+        value: String,
+    },
+    Explicit(Option<String>),
+    Disable(bool),
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedAnimationTraversal {
+    pub event_id: u64,
+    pub values: Vec<String>,
+    pub checkpoints: Vec<ResolvedAnimationTransaction>,
+}
+pub fn resolved_animation_traversal(
+    previous: &[String],
+    root: ResolvedAnimationTransaction,
+    event_id: u64,
+    operations: &[ResolvedTraversalOperation],
+) -> Result<ResolvedAnimationTraversal> {
+    let n = operations
+        .iter()
+        .filter(|o| matches!(o, ResolvedTraversalOperation::Implicit { .. }))
+        .count();
+    if event_id > MAX_STACK_CYCLE
+        || operations.is_empty()
+        || operations.len() > 256
+        || (!previous.is_empty() && previous.len() != n)
+    {
+        return Err(Error("invalid animation traversal"));
+    }
+    let mut state = root;
+    let mut values = Vec::with_capacity(n);
+    let mut checkpoints = Vec::new();
+    for op in operations {
+        let operation = match op {
+            ResolvedTraversalOperation::Checkpoint => {
+                checkpoints.push(state.clone());
+                continue;
+            }
+            ResolvedTraversalOperation::Implicit { animation, value } => {
+                let changed = previous.get(values.len()).is_some_and(|v| v != value);
+                values.push(value.clone());
+                ResolvedTransactionOperation::Implicit {
+                    animation: animation.clone(),
+                    changed,
+                }
+            }
+            ResolvedTraversalOperation::Explicit(a) => {
+                ResolvedTransactionOperation::Explicit(a.clone())
+            }
+            ResolvedTraversalOperation::Disable(b) => ResolvedTransactionOperation::Disable(*b),
+        };
+        state = resolved_animation_transaction(state, operation);
+    }
+    Ok(ResolvedAnimationTraversal {
+        event_id,
+        values,
+        checkpoints,
+    })
+}
+
+/// A public marked owned-model input. The event marker identifies the
+/// supplied transaction scope, not a private SwiftUI transaction address.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedScheduledInput {
+    pub event_id: u64,
+    pub root: ResolvedAnimationTransaction,
+    pub payload: String,
+    pub values: Vec<String>,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ResolvedScheduleAction {
+    Write(ResolvedScheduledInput),
+    Drain,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedScheduleStep {
+    pub pending: Option<ResolvedScheduledInput>,
+    pub visits: Vec<ResolvedScheduledInput>,
+}
+/// Bounded observed same-owned-view marked write/drain protocol. Same
+/// marker writes replace the pending input, a distinct marker flushes
+/// that pending visit, and an explicit drain emits the pending visit then
+/// a default unmarked visit of the same input. The caller supplies the
+/// drain; this does not predict arbitrary SwiftUI or display scheduling.
+pub fn resolved_animation_schedule(
+    mut pending: Option<ResolvedScheduledInput>,
+    action: ResolvedScheduleAction,
+) -> Result<ResolvedScheduleStep> {
+    let valid = |x: &ResolvedScheduledInput| {
+        x.event_id > 0 && x.event_id <= MAX_STACK_CYCLE && x.values.len() <= 256
+    };
+    if pending.as_ref().is_some_and(|x| !valid(x)) {
+        return Err(Error("invalid scheduled input"));
+    }
+    let mut visits = Vec::new();
+    match action {
+        ResolvedScheduleAction::Write(input) => {
+            if !valid(&input) {
+                return Err(Error("invalid scheduled input"));
+            }
+            if let Some(old) = pending.take() {
+                if old.values.len() != input.values.len()
+                    || old.event_id == input.event_id && old.root != input.root
+                {
+                    return Err(Error("inconsistent marked transaction input"));
+                }
+                if old.event_id != input.event_id {
+                    visits.push(old);
+                }
+            }
+            pending = Some(input);
+        }
+        ResolvedScheduleAction::Drain => {
+            if let Some(old) = pending.take() {
+                let mut replay = old.clone();
+                replay.event_id = 0;
+                replay.root = ResolvedAnimationTransaction {
+                    animation: None,
+                    disables_animations: false,
+                };
+                visits.push(old);
+                visits.push(replay);
+            }
+        }
+    }
+    Ok(ResolvedScheduleStep { pending, visits })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
