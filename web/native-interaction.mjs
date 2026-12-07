@@ -92,3 +92,72 @@ export function nativeResolvedBackdropStyleFace(luminance,darkWeight,black,fill)
  const white=f(f(light.white*f(1-darkWeight))+f(dark.white*f(darkWeight)));
  return Object.freeze({white,black:f(black),saturation:1,fill:Object.freeze(fill.map(f))});
 }
+
+// Resolved enabled active/key Regular or Clear button text operands. The host
+// establishes window state and supplies the signed bias; no focus/backdrop
+// producer or disabled/activation-transition law is inferred.
+export function nativeActiveButtonOperands(bias){
+ if(!Number.isFinite(bias)||Math.abs(bias)>1)throw RangeError("Invalid active button bias");
+ const b=Math.fround(bias);
+ return Object.freeze({bias:b,textAlpha:Math.fround(1-.025*(b+1))});
+}
+
+// Explicit frame-space hit rectangle and separate local-space conversion.
+// Affines are [a,b,c,d,tx,ty] in window logical points. Bounds rotation
+// changes the delivered local coordinate, not the tested frame footprint.
+export function nativeOwnedAffineHitTest(root,point){
+ const pair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+ const rect=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[2]>0&&r[3]>0&&Number.isFinite(r[0]+r[2])&&Number.isFinite(r[1]+r[3]);
+ const affine=m=>Array.isArray(m)&&m.length===6&&m.every(Number.isFinite)&&Number.isFinite(m[0]*m[3]-m[1]*m[2])&&m[0]*m[3]-m[1]*m[2]!==0;
+ const inverse=(m,p)=>{
+  const [a,b,c,d,x,y]=m,u=p[0]-x,v=p[1]-y,det=a*d-b*c;
+  const q=[(d*u-c*v)/det,(a*v-b*u)/det];
+  if(!pair(q))throw RangeError("Nonfinite affine conversion");
+  return q;
+ };
+ if(!pair(point))throw RangeError("Invalid owned affine point");
+ const ids=new Set(),pending=[root];
+ while(pending.length){
+  const n=pending.pop();
+  if(!n||typeof n.id!=="string"||!n.id||ids.has(n.id)||!rect(n.hitRect)||!affine(n.frameToWindow)||!affine(n.localToWindow)||typeof n.flipped!=="boolean"||typeof n.hidden!=="boolean"||typeof n.contentWrapper!=="boolean"||!Array.isArray(n.children))throw RangeError("Invalid owned affine hierarchy");
+  if(n.contentWrapper&&(n.children.length!==1||!n.children[0]||n.children[0].hidden||n.children[0].flipped!==n.flipped||!rect(n.children[0].hitRect)||!affine(n.children[0].frameToWindow)||!n.children[0].hitRect.every((x,i)=>x===n.hitRect[i])||!n.children[0].frameToWindow.every((x,i)=>x===n.frameToWindow[i])))throw RangeError("Unqualified owned affine content wrapper");
+  ids.add(n.id);pending.push(...n.children);
+ }
+ const stack=[{n:root,self:false}];
+ while(stack.length){
+  const {n,self}=stack.pop();
+  if(self)return Object.freeze({id:n.id,local:Object.freeze(inverse(n.localToWindow,point))});
+  const [x,y,w,h]=n.hitRect,[u,v]=inverse(n.frameToWindow,point);
+  if(n.hidden||u<x||u>=x+w||(n.flipped?(v<y||v>=y+h):(v<=y||v>y+h)))continue;
+  if(!n.contentWrapper)stack.push({n,self:true});
+  for(const c of n.children)stack.push({n:c,self:false});
+ }
+ return null;
+}
+
+// Serial constructed NSEvent delivery to an owned NSWindow. Explicit hit
+// and first-responder identities; no OS event source, gesture arbitration,
+// concurrency, arbitrary click count, cancellation or scheduler inference.
+export function nativeOwnedDirectEvent(state,event){
+ const id=x=>x===null||(typeof x==="string"&&x.length>0);
+ const s=state===undefined?{capture:null,button:null,lastLeft:null,clickCount:0}:state;
+ if(!s||!id(s.capture)||!id(s.lastLeft)||![null,"left","right"].includes(s.button)||(s.capture===null)!==(s.button===null)||!(s.capture===null?s.clickCount===0:s.clickCount===1||s.button==="left"&&s.clickCount===2)||!event||!id(event.hit)||!id(event.firstResponder))throw RangeError("Invalid owned event state");
+ let {capture,button,lastLeft}=s,target=null,count=s.clickCount;
+ const {kind,clickCount}=event;
+ if(kind==="move"){
+  if(capture!==null||clickCount!==0)throw RangeError("Unqualified move");
+  target=event.firstResponder;
+ }else if(kind==="down"||kind==="rightDown"){
+  const left=kind==="down";
+  if(capture!==null||!(clickCount===1||(left&&clickCount===2)))throw RangeError("Unqualified down");
+  target=left&&clickCount===2?lastLeft:event.hit;
+  if(target===null)throw RangeError("Missing owned down target");
+  capture=target;button=left?"left":"right";count=clickCount;
+ }else if(["drag","up","rightDrag","rightUp"].includes(kind)){
+  const left=kind==="drag"||kind==="up";
+  if(capture===null||button!==(left?"left":"right")||clickCount!==count||kind==="drag"&&count!==1)throw RangeError("Unqualified captured event");
+  target=capture;
+  if(kind==="up"||kind==="rightUp"){if(left)lastLeft=capture;capture=null;button=null;count=0;}
+ }else throw RangeError("Unqualified event kind");
+ return Object.freeze({state:Object.freeze({capture,button,lastLeft,clickCount:count}),target});
+}

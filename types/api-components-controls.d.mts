@@ -35,3 +35,6 @@ export {nativeOwnedControlAction} from "./index.mjs";
 export type {OwnedControlActionInput,OwnedControlActionResult} from "./index.mjs";
 
 export {nativeResolvedBackdropStyleFace} from "./index.mjs";
+
+export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperands} from "./index.mjs";
+export type {OwnedAffineHitView,OwnedDirectEventState,OwnedDirectEventInput} from "./index.mjs";

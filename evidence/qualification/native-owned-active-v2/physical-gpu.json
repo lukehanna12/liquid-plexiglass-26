@@ -1,0 +1,24 @@
+{
+  "mode": "gpu",
+  "native": true,
+  "frames": 64,
+  "channels": 3328,
+  "distinctFrames": 21,
+  "changedText": 49,
+  "sourceInterventions": 6,
+  "maxCpuError": 4.79006860842901e-8,
+  "maxGpuError": 5.656239454587819e-8,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "hashes": {
+    "evidence/qualification/native-owned-active-v2/frames.tsv": "14e502c6b182c293ead75dce9728ebe906d37d9f978668a6f9a3daca265d029c",
+    "tests/native_owned_active_v2.rs": "3d392129e8a67266d314063556dc2b4ef32475bc855bfc9613cc39d9e0e22ae9",
+    "scripts/native-owned-active-v2-parity.mjs": "24c20e47eb1ea8be4027ed722d28d5d670ce50431793692e5629fd1742b0bf13",
+    "rust/native_interaction.rs": "e2b72e4d421334098d0b8406800c54b386c31767670fdf97f6632e376fdd64b8",
+    "web/native-interaction.mjs": "446b696147bec24413e6400693f18cf88fe7dfff764158f53eb20eb228b568f9"
+  },
+  "scope": "Actual direct event identities and independent button state replay; explicit active bias endpoints, prior optical template (dark face patched), authored source and glyph coverage, no native draw/physical input/private vector claim."
+}

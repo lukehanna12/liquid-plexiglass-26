@@ -69,9 +69,14 @@
         "evidence/qualification/native-control-action-v1/receipt.json",
         "native/event-v1/verify-actions.py",
         "tests/native-owned-control-action.test.mjs",
-        "tests/native_owned_control_action.rs"
+        "tests/native_owned_control_action.rs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 05: 420 inactive mounted affine observations across six explicit environment scales with backing scale 2; no active or arbitrary platform state claimed. Pass 26: confirmed 36 hidden non-key non-main inactive backing-scale-2 owned AppKit scenes, no view first responder; 52 non-key inactive programmatic control attempts in visible owned host. No positive key/active/focus state qualified.",
+      "limitation": "Confirmed inactive mounted SwiftUI environment scale 1/2 and actual AppKit backing scale 2; 256 new exact scalar/geometry contexts. No universal invariance: all 16 scale pairs change refraction endpoint, six other interventions unchanged only in this finite domain. Actual high contrast unconfirmed, positive focus/active state, arbitrary geometry, automatic material selection and GPU execution unresolved; prior active-window analysis not repeated. Repeat captures retain exact admitted public and geometry fields but different automatic face black/white, face fill alpha and shadow fill alpha; three consecutive equal samples do not establish a unique stable material state. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 05: 420 inactive mounted affine observations across six explicit environment scales with backing scale 2; no active or arbitrary platform state claimed. Pass 26: confirmed 36 hidden non-key non-main inactive backing-scale-2 owned AppKit scenes, no view first responder; 52 non-key inactive programmatic control attempts in visible owned host. No positive key/active/focus state qualified. Passes 26–27 strengthening: normally launched owned app bundle verifies actual active/frontmost/key/main/visible, backing scale 2, appearance and first responder. An intersecting external layer precludes unobstructed qualification; repeated final unfocused button activation rejected. Earlier exploratory records remain separate.",
       "qualification": "Prior 260 mounted contexts plus 192 SwiftUI and 64 AppKit new initially process-identical contexts, 2304 exact new filter fields and explicit bounds. Actual public environment scale separate from backing scale and viewport zoom. Later raw counterexamples are preserved and the exact admitted-field repeat gate rejects all other differences. Pass 26: confirmed 36 hidden non-key non-main inactive backing-scale-2 owned AppKit scenes, no view first responder; 52 non-key inactive programmatic control attempts in visible owned host. No positive key/active/focus state qualified."
     },
     {
@@ -1007,9 +1012,16 @@
         "native/interactive-v1/verify-style-face.py",
         "tests/native-interactive-style-v1.test.mjs",
         "tests/native_interactive_style_v1.rs",
-        "scripts/native-interactive-style-v1-parity.mjs"
+        "scripts/native-interactive-style-v1-parity.mjs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs",
+        "evidence/qualification/native-owned-active-v2/residual-review.json",
+        "native/interaction-v2/residuals.py"
       ],
-      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open. Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer.",
+      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open. Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer. Passes 26–27 strengthening: translated idle-alpha endpoint candidate 3/154 original residuals but 6/154 new held-out residuals versus zero with original interpolation. Six alternative coefficient order/precision variants across 118 retained joins fail exact recovery; 48 retained coefficient residuals remain. No candidate installed.",
       "qualification": " Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer."
     },
     {
@@ -1442,7 +1454,7 @@
     {
       "id": "event-dispatch",
       "family": "interaction",
-      "status": "open",
+      "status": "bounded-native",
       "dependencies": [
         "env-platform",
         "time-transaction"
@@ -1466,9 +1478,14 @@
         "evidence/qualification/native-interactive-vector-v1/receipt.json",
         "native/interactive-v1/verify-vector.py",
         "tests/native-interactive-vector-v1.test.mjs",
-        "tests/native_interactive_vector_v1.rs"
+        "tests/native_interactive_vector_v1.rs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler. Pass 27 strengthening: Additional owned direct event versus no-event trace confirms 2 versus 0 actions. Debugger-altered timing is not physical event order or scheduler evidence.",
+      "limitation": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler. Pass 27 strengthening: Additional owned direct event versus no-event trace confirms 2 versus 0 actions. Debugger-altered timing is not physical event order or scheduler evidence. Passes 26–27 strengthening: 98 constructed NSEvent direct owned NSWindow deliveries, 97 exact responder callback joins and one nil callback; serial capture, drag out/re-entry, separate left/right tracking and observed supplied double-click retention, explicit hit and first-responder identities. 140 additional direct button event identities, 20 exact action joins, independent state replay. Physical input, gesture/AX/keyboard, concurrent/cancel routing, automatic focus/transaction/animation selection remain open. Normal public active/key app activation succeeded; no claim of unobstructed physical input.",
       "qualification": " Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler. Pass 27 strengthening: Additional owned direct event versus no-event trace confirms 2 versus 0 actions. Debugger-altered timing is not physical event order or scheduler evidence."
     },
     {
@@ -1485,9 +1502,14 @@
         "evidence/qualification/native-event-v1/receipt.json",
         "native/event-v1/verify.py",
         "tests/native-owned-view-hit.test.mjs",
-        "tests/native_owned_view_hit.rs"
+        "tests/native_owned_view_hit.rs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Portable hit geometry and routing; native ownership and gesture arbitration. Native public AppKit direct hitTest: 36 inactive invisible owned scenes, 17,568 exact hit queries and 34,056 local-coordinate fields including independent repeat pairs; 180 declared geometry nodes and 540 coordinate-basis points. Axis-aligned logical frame/bounds conversions, flipped edge ownership, reverse child priority, hidden exclusion, disabled button remains geometric target, full-size Glass content passthrough. Rotation, arbitrary hit shapes, hardware dispatch, capture, gesture arbitration, focus and SwiftUI private ownership remain open.",
+      "limitation": "Portable hit geometry and routing; native ownership and gesture arbitration. Native public AppKit direct hitTest: 36 inactive invisible owned scenes, 17,568 exact hit queries and 34,056 local-coordinate fields including independent repeat pairs; 180 declared geometry nodes and 540 coordinate-basis points. Axis-aligned logical frame/bounds conversions, flipped edge ownership, reverse child priority, hidden exclusion, disabled button remains geometric target, full-size Glass content passthrough. Rotation, arbitrary hit shapes, hardware dispatch, capture, gesture arbitration, focus and SwiftUI private ownership remain open. Passes 26–27 strengthening: 3960 repeated direct native hit ownership queries, 7920 coordinate components, maximum error 2.842170943040401e-14 with 2e-12 bound. Finite frame rotation versus bounds rotation and full-content rounded glass rectangular forwarding; explicit affine maps, not arbitrary native affine producer or private contour hit geometry.",
       "qualification": " Native public AppKit direct hitTest: 36 inactive invisible owned scenes, 17,568 exact hit queries and 34,056 local-coordinate fields including independent repeat pairs; 180 declared geometry nodes and 540 coordinate-basis points. Axis-aligned logical frame/bounds conversions, flipped edge ownership, reverse child priority, hidden exclusion, disabled button remains geometric target, full-size Glass content passthrough. Rotation, arbitrary hit shapes, hardware dispatch, capture, gesture arbitration, focus and SwiftUI private ownership remain open."
     },
     {
@@ -1514,9 +1536,14 @@
         "native/interactive-v1/verify-style-face.py",
         "tests/native-interactive-style-v1.test.mjs",
         "tests/native_interactive_style_v1.rs",
-        "scripts/native-interactive-style-v1-parity.mjs"
+        "scripts/native-interactive-style-v1-parity.mjs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Actual native hover state, trajectory and effect coupling. Pass 27: 48 mouseMoved direct identities with outside/interior/re-entry trajectories, no positive private hover state/focus or event-to-optical join. Pass 27 strengthening: Matched private traces show no spring at event-only approach, enter, move, first down, re-entry, repeated down/up or exit checkpoints; both event and no-event runs have identical background observer targets. No positive native hover focus producer. Pass 27 strengthening adds paired held-out direct-event and no-event background controls; all observed private focus pairs zero. No positive hover producer.",
+      "limitation": "Actual native hover state, trajectory and effect coupling. Pass 27: 48 mouseMoved direct identities with outside/interior/re-entry trajectories, no positive private hover state/focus or event-to-optical join. Pass 27 strengthening: Matched private traces show no spring at event-only approach, enter, move, first down, re-entry, repeated down/up or exit checkpoints; both event and no-event runs have identical background observer targets. No positive native hover focus producer. Pass 27 strengthening adds paired held-out direct-event and no-event background controls; all observed private focus pairs zero. No positive hover producer. Passes 26–27 strengthening: active/key owned direct move trajectories and voluntary normal event-loop probe; zero delivered voluntary input, no positive physical hover/private focus evidence. External anonymous layer intersection prevents unobstructed optical qualification.",
       "qualification": " Pass 27: 48 mouseMoved direct identities with outside/interior/re-entry trajectories, no positive private hover state/focus or event-to-optical join. Pass 27 strengthening: Matched private traces show no spring at event-only approach, enter, move, first down, re-entry, repeated down/up or exit checkpoints; both event and no-event runs have identical background observer targets. No positive native hover focus producer. Pass 27 strengthening adds paired held-out direct-event and no-event background controls; all observed private focus pairs zero. No positive hover producer."
     },
     {
@@ -1538,9 +1565,14 @@
         "evidence/qualification/native-interactive-vector-v1/receipt.json",
         "native/interactive-v1/verify-vector.py",
         "tests/native-interactive-vector-v1.test.mjs",
-        "tests/native_interactive_vector_v1.rs"
+        "tests/native_interactive_vector_v1.rs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses. Pass 27: 552 snapshots in 12 fresh processes, 90 pressed snapshots, 12 action joins, 25,680 matrix words exact; conditional pressed alpha from explicit signed bias, overlay .08. Inactive disabled .15 is explicit; idle interpolation has 34/154 residuals. Physical force, accessibility, clock and arbitrary cancellation unqualified. Pass 27 strengthening: Two additional traced owned processes retain event versus no-event actions (2 versus 0); all 58 observed spring residual focus pairs remain zero. Background-only control reproduces sparse style transitions; no press-specific private vector proven.",
+      "limitation": "Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses. Pass 27: 552 snapshots in 12 fresh processes, 90 pressed snapshots, 12 action joins, 25,680 matrix words exact; conditional pressed alpha from explicit signed bias, overlay .08. Inactive disabled .15 is explicit; idle interpolation has 34/154 residuals. Physical force, accessibility, clock and arbitrary cancellation unqualified. Pass 27 strengthening: Two additional traced owned processes retain event versus no-event actions (2 versus 0); all 58 observed spring residual focus pairs remain zero. Background-only control reproduces sparse style transitions; no press-specific private vector proven. Passes 26–27 strengthening: 644 state snapshots, 140 direct identities, 20 action joins; all 368 active text and 90 overlay matrices exact. Enabled active/key Regular/Clear bias endpoints +1 dark and -1 light; existing pressed-alpha formula also matches active idle. No intermediate active bias observed; original inactive idle residuals retained. Physical force, automatic focus and scheduler remain open.",
       "qualification": " Pass 27: 552 snapshots in 12 fresh processes, 90 pressed snapshots, 12 action joins, 25,680 matrix words exact; conditional pressed alpha from explicit signed bias, overlay .08. Inactive disabled .15 is explicit; idle interpolation has 34/154 residuals. Physical force, accessibility, clock and arbitrary cancellation unqualified. Pass 27 strengthening: Two additional traced owned processes retain event versus no-event actions (2 versus 0); all 58 observed spring residual focus pairs remain zero. Background-only control reproduces sparse style transitions; no press-specific private vector proven."
     },
     {
@@ -1583,9 +1615,17 @@
         "native/interactive-v1/verify-style-face.py",
         "tests/native-interactive-style-v1.test.mjs",
         "tests/native_interactive_style_v1.rs",
-        "scripts/native-interactive-style-v1-parity.mjs"
+        "scripts/native-interactive-style-v1-parity.mjs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs",
+        "evidence/qualification/native-owned-active-v2/physical-gpu.json",
+        "native/interaction-v2/verify-gpu-receipt.py",
+        "scripts/native-owned-active-v2-parity.mjs"
       ],
-      "limitation": "Dynamic optical operand generation for generic interactive glass. Pass 27: measured shared text/overlay bias, exact conditional pressed alpha, explicit 6,624 derived face half words and bounded CPU template composition. No event-to-private-vector, same-draw encoder, full native output or generic glass producer; new GPU replay tool call blocked, not retried. Pass 27 strengthening: Actual residual-to-next-descriptor joins: 58, with 24 two-style mixed states; 58/58 continuous pre-settling positions exact across eight observed target contexts. An isolated zero-seed >1s candidate fails (scalar and two sparse words) as a negative control, and 67/174 light-face candidate word residuals retained. No event-exclusive private vector, full binding or native rendered state. Pass 27 strengthening: actual two-style mixed vector to white coefficient exact in 48/48 discovery and held-out samples; independent 576 derived half words and 96 projected Rust/JS frames (84 nonvacuous, 4608 channels, max 2.980221314174969e-8). Black/fill explicit. No positive event-derived private vector, same-draw native output or combined GPU join.",
+      "limitation": "Dynamic optical operand generation for generic interactive glass. Pass 27: measured shared text/overlay bias, exact conditional pressed alpha, explicit 6,624 derived face half words and bounded CPU template composition. No event-to-private-vector, same-draw encoder, full native output or generic glass producer; new GPU replay tool call blocked, not retried. Pass 27 strengthening: Actual residual-to-next-descriptor joins: 58, with 24 two-style mixed states; 58/58 continuous pre-settling positions exact across eight observed target contexts. An isolated zero-seed >1s candidate fails (scalar and two sparse words) as a negative control, and 67/174 light-face candidate word residuals retained. No event-exclusive private vector, full binding or native rendered state. Pass 27 strengthening: actual two-style mixed vector to white coefficient exact in 48/48 discovery and held-out samples; independent 576 derived half words and 96 projected Rust/JS frames (84 nonvacuous, 4608 channels, max 2.980221314174969e-8). Black/fill explicit. No positive event-derived private vector, same-draw native output or combined GPU join. Passes 26–27 strengthening: 64 independent projected frames, 3328 channel comparisons, 21 distinct outputs, six source interventions; physical Apple nonfallback WebGPU max error 5.656239454587819e-8, JS/Rust 4.79006860842901e-8. Explicit glyph/source and bias endpoints, prior optical templates and bounded dark face patch. Active light/clear extended-white faces outside constructor domain. No positive event-to-private-vector, same-draw native binding/output or generic interactive optical producer.",
       "qualification": " Pass 27: measured shared text/overlay bias, exact conditional pressed alpha, explicit 6,624 derived face half words and bounded CPU template composition. No event-to-private-vector, same-draw encoder, full native output or generic glass producer; new GPU replay tool call blocked, not retried. Pass 27 strengthening: Actual residual-to-next-descriptor joins: 58, with 24 two-style mixed states; 58/58 continuous pre-settling positions exact across eight observed target contexts. An isolated zero-seed >1s candidate fails (scalar and two sparse words) as a negative control, and 67/174 light-face candidate word residuals retained. No event-exclusive private vector, full binding or native rendered state. Pass 27 strengthening: actual two-style mixed vector to white coefficient exact in 48/48 discovery and held-out samples; independent 576 derived half words and 96 projected Rust/JS frames (84 nonvacuous, 4608 channels, max 2.980221314174969e-8). Black/fill explicit. No positive event-derived private vector, same-draw native output or combined GPU join."
     },
     {
@@ -3786,9 +3826,14 @@
         "native/interactive-v1/verify-style-face.py",
         "tests/native-interactive-style-v1.test.mjs",
         "tests/native_interactive_style_v1.rs",
-        "scripts/native-interactive-style-v1-parity.mjs"
+        "scripts/native-interactive-style-v1-parity.mjs",
+        "evidence/qualification/native-owned-active-v2/receipt.json",
+        "native/interaction-v2/verify.py",
+        "docs/PASS26_27_STRENGTHENING.md",
+        "tests/native-owned-active-v2.test.mjs",
+        "tests/native_owned_active_v2.rs"
       ],
-      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence. Pass 27: direct coordinates known only from constructed owned NSEvents; no positive private event-derived coordinate observation or vector join. Do not substitute public UnitPoint. Pass 27 strengthening: 58 actual private residual subtractions; all 348 input/output pair lanes zero. No nonzero event-derived private focus, despite explicit directed event coordinates. Pass 27 strengthening: 118 actual residual input/output vector triples with all 708 pair lanes zero. No positive event-derived focus coordinate.",
+      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence. Pass 27: direct coordinates known only from constructed owned NSEvents; no positive private event-derived coordinate observation or vector join. Do not substitute public UnitPoint. Pass 27 strengthening: 58 actual private residual subtractions; all 348 input/output pair lanes zero. No nonzero event-derived private focus, despite explicit directed event coordinates. Pass 27 strengthening: 118 actual residual input/output vector triples with all 708 pair lanes zero. No positive event-derived focus coordinate. Passes 26–27 strengthening: public normal event-loop diagnostic received zero voluntary input; active/key direct deliveries do not establish nonzero private focus or material vector.",
       "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt. Supplement: 1,024 public finite-input boundary contexts, 5,120 exact fields including subnormal/signed-zero/overflow results; explicit library rejection of overflow. Pass 27: direct coordinates known only from constructed owned NSEvents; no positive private event-derived coordinate observation or vector join. Do not substitute public UnitPoint. Pass 27 strengthening: 58 actual private residual subtractions; all 348 input/output pair lanes zero. No nonzero event-derived private focus, despite explicit directed event coordinates. Pass 27 strengthening: 118 actual residual input/output vector triples with all 708 pair lanes zero. No positive event-derived focus coordinate."
     },
     {
@@ -4298,7 +4343,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "42ca2bf714695d4aea24296fe5392e621bcc0720",
+      "gitBlob": "0a8874df20aef2a2413d73b5937ee69fbf0c2f1c",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -4461,7 +4506,7 @@
     },
     {
       "path": "rust/native_interaction.rs",
-      "gitBlob": "c8edf253348620cf338ea73f735f960fd2337186",
+      "gitBlob": "272b72d995b2588dcd56b4af76f875fa5bf88661",
       "classification": "mixed",
       "operations": [
         "env-platform",
@@ -4677,7 +4722,7 @@
     },
     {
       "path": "types/api-components-controls.d.mts",
-      "gitBlob": "1d504aa3efea27a906c51129cf3a55044dcf069b",
+      "gitBlob": "0e9ea48d87113523b265a475161ce7a1bf2cb679",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -4943,7 +4988,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "162735cba16526a6c8fc4122231ff9cfca5a117b",
+      "gitBlob": "9e1c3bb2fd44446f9afd39fd5e8b47fe47b3a7c7",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -5259,7 +5304,7 @@
     },
     {
       "path": "web/api-components-controls.mjs",
-      "gitBlob": "3ec777a0efd157bcb5df3cc927d58ebe372c0f15",
+      "gitBlob": "8ca220dbc7024e499c0af37cdbaea62cbf1aed55",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -5951,7 +5996,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "a3d27b4eb40d79821a6277bddd85931229619219",
+      "gitBlob": "ac3c877ff8562e707f836988f8ed77236a0016b3",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -6120,7 +6165,7 @@
     },
     {
       "path": "web/native-interaction.mjs",
-      "gitBlob": "9cbfacb58486d9bc4f192aa5b42fbc5174a3ad60",
+      "gitBlob": "f07e88c3d03c1751755334308dcb818903176d55",
       "classification": "mixed",
       "operations": [
         "env-platform",
@@ -6923,7 +6968,7 @@
       ]
     },
     {
-      "annotationSHA256": "eb62d05877465b34e6f070e31a59ecb10583e12e423e17b3e20d0854c3b278ee",
+      "annotationSHA256": "452a33ef98746fa846e444377198c28eaa946769ed1da4136e3f53054191ebf4",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -6975,7 +7020,7 @@
       ]
     },
     {
-      "annotationSHA256": "ee5e925ceda6da3cc970538d42ecdb7729620635f9b18ab49eaa8ed6edf2f5a7",
+      "annotationSHA256": "dbfe3405bcae8229448cb79a38a6a4edb5ffba75803c2a580929e1094142a3e8",
       "path": "web/native-interaction.mjs",
       "anchor": "Cancel is an explicit host policy",
       "operations": [
@@ -7646,7 +7691,7 @@
       ]
     },
     {
-      "annotationSHA256": "0f148534fb43ea2120862c0a41c7c1871087432fe365e9606273b71680cd11c5",
+      "annotationSHA256": "4e453c5fb84d59317332387668fedf83feacea5f92224a8a7f25626f27ccc3a5",
       "path": "web/native-interaction.mjs",
       "anchor": "backdropScalarsUnchanged:null",
       "operations": [
@@ -7660,7 +7705,7 @@
       ]
     },
     {
-      "annotationSHA256": "d3692a42e3e8797572110cc76e900ad04757c5a88804eabcb693ec9e9bb12e10",
+      "annotationSHA256": "5d69c9e04a5d8010d73ed0c155902b6d54e9db88a73d26bc2c75cc1e827b782a",
       "path": "rust/native_interaction.rs",
       "anchor": "pub backdrop_scalars_unchanged: Option<bool>",
       "operations": [
@@ -7674,7 +7719,7 @@
       ]
     },
     {
-      "annotationSHA256": "2b12413386cb1341134e547c03893fcd7e7001983ac02e1583947e85f748b1d5",
+      "annotationSHA256": "6d2bc62d29c14d7574a4b81826eb2e6a49187bff474ef41275ecc2b0c7d886cb",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -8331,7 +8376,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc326a8f85e5e5862117a9da71a09b5604a716381cc3e9bba606d570d0736e75",
+      "annotationSHA256": "b6d3afd2f20172b2da819c86166a74846dfe82895cc80d4dd7786f00cbe90e25",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8393,7 +8438,7 @@
       ]
     },
     {
-      "annotationSHA256": "1d581722d3db4b738e8395e65b7c8c91af62bf3060e323a27a853d739cf41424",
+      "annotationSHA256": "8092ab9980d65b98f859363cd7c9d676c3b8dc0a8164a1d1d1b320ee0fc9340b",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8557,7 +8602,7 @@
       ]
     },
     {
-      "annotationSHA256": "5a0aef2b5120ed4d4c98c2e332a16c4eff3668d473d392aede7d226385a695d7",
+      "annotationSHA256": "c661c511d5df58f4c022fb7492e5149764cdf546c777ee2d20af44ce2608929a",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8627,7 +8672,7 @@
       ]
     },
     {
-      "annotationSHA256": "a41cf943badb51b04791e6e776571df961135d74e6a6fa4031d8082e444715a4",
+      "annotationSHA256": "ba9e843bbc1db083378d4d9a2ee8e05f6b26e64695f8923f8fbf6f17949b38dc",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8785,7 +8830,7 @@
       ]
     },
     {
-      "annotationSHA256": "6e5bc655da174442b4917c4c2c9710f4e581966bff2f181e29901a72f37269de",
+      "annotationSHA256": "968cc955250bb7564664f377271df9c65e5465a9431a76d9c3cf69a757972444",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8886,7 +8931,7 @@
       ]
     },
     {
-      "annotationSHA256": "b814a2931af065b48ceca02afb57e1c104c72d366fdd940bd2f4585742324f4e",
+      "annotationSHA256": "ac26551425f1eddd5c22d006a2d34fe445013df86cc8a749ee8e4fc75ee2cf34",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8969,7 +9014,7 @@
       ]
     },
     {
-      "annotationSHA256": "98605abcae41b899e04dae92c5548a8483ac239b30eed06ae84351c4f5605cb8",
+      "annotationSHA256": "e7ec8f0ad952673824a373f29830a594605e156852e98f3cd8d276504ab2c6ad",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -9044,7 +9089,7 @@
       ]
     },
     {
-      "annotationSHA256": "9aaae85869ddfa855e027afe85b6d420749c28b0580790d59f9df6518983b855",
+      "annotationSHA256": "09d5b216708fa0d282b706bac7bbcf2436bc23082f4d6f9886a7fb1f2e2ef73d",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -9053,7 +9098,7 @@
       ]
     },
     {
-      "annotationSHA256": "fa37516ae2b589c6d225e2de77a4d54045bceda379ea36fc7193dfa2aca2f199",
+      "annotationSHA256": "b0947efb90bafb820bf6033b2d2b362713ac07e8aab389c5a8b6c13289e71691",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -9082,7 +9127,7 @@
       ]
     },
     {
-      "annotationSHA256": "9769ebd0bff2e13ed0e3cfcd53dedb29f30571137d9626b0bdc83d3c50527922",
+      "annotationSHA256": "f6855884885476ebaefd2359cadd6dbffc00d5e985791d68e9f6557644a3c919",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -11739,7 +11784,7 @@
       ]
     },
     {
-      "annotationSHA256": "c14c3d43f9bba7f882913785b7b10eb1c0ab72dc8e60c1f0acd95890301ef10a",
+      "annotationSHA256": "31564f40ccbe5dd7367bb360e4133936168e48ff350152fc34d824f2648fb756",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -12081,7 +12126,7 @@
       ]
     },
     {
-      "annotationSHA256": "e10fe95d079c023e8d0eefb4a3abe859e963c3f2bd63771efd0f28eb93c1d809",
+      "annotationSHA256": "8508bc052b5d4920633d2e3019b0308ab4311c9ca9aaa5dd85c62b407c9726a0",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -12659,7 +12704,7 @@
       ]
     },
     {
-      "annotationSHA256": "4ed975a7a1861d63bef61ec465157b0f711fe14ef6e90bcbd1799d4955123d62",
+      "annotationSHA256": "58a34af3c3d1d8ffca24a0fdf59a9606a8d20b73a6cb6896df7909f6e91c3ba1",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -12688,7 +12733,7 @@
       ]
     },
     {
-      "annotationSHA256": "e600d0f0c3252b1b96133dc4a09dff697a383f8fa75512883cee7a29d0a53531",
+      "annotationSHA256": "a313db4840a1eab1a3eacabca793f030116e1972115a24dee327bff21396a2e3",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -12759,7 +12804,7 @@
       ]
     },
     {
-      "annotationSHA256": "e18db1bcc4e4cdfdd8032f000513c2b12ba2ea221a96d4fd71eb246d564708d1",
+      "annotationSHA256": "c12bb7f5a28936920a93d09f354b5560d9697335c6d4b8c556b855b8e87424ae",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -12809,7 +12854,7 @@
       ]
     },
     {
-      "annotationSHA256": "850bb47c21ff154506ce1b918ebe013eb0acb7206d8885d3de2823d9f7276e3b",
+      "annotationSHA256": "51e63ec45e2ad328c89f5e2f01852a482ff4af4517f9346e6588ab1a00e34245",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -12859,7 +12904,7 @@
       ]
     },
     {
-      "annotationSHA256": "e2857f26a48c7fb021981769145a40bb3ea8351ed8e88b0f2f931edc222f91c3",
+      "annotationSHA256": "d93d47f6e9059a48abdcfc923aa7a691d27782bdd41a1df509c8bdfb9ef0375a",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -12909,7 +12954,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e4d31ef8cf1533708c9625ca883e5939d7c1f351a16b0e6994915f6af7c4c16",
+      "annotationSHA256": "ab890913a60b018281af54c0510c6686563e4538f86f739d92e85ec95b0438f9",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -12959,7 +13004,7 @@
       ]
     },
     {
-      "annotationSHA256": "c8beba5d8e6ab67924712637712b63c2e0b88cb5180e7938d7b09ed25e6f7045",
+      "annotationSHA256": "f36b93ca63144bba89cb9d4187b09ff2d77cd32e75acd070a065386d9e9acf99",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -12988,7 +13033,7 @@
       ]
     },
     {
-      "annotationSHA256": "74a6753072ee71b6683af2418eeec2f47ec934c765180be7bfa14ec6d22dc49b",
+      "annotationSHA256": "e0b5867d457d237af2ed433a5c0d84468f1baa8c0abaa8933be6f03338849d01",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -12999,7 +13044,7 @@
       ]
     },
     {
-      "annotationSHA256": "472134dbc65d74abcfeed82a42fad09c1fda321e40250b61843c5acdbe9859c7",
+      "annotationSHA256": "b059c6fb5f63315da7c29754a278a8745d392fbca2515f971409beb84ade6a80",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -13032,7 +13077,7 @@
       ]
     },
     {
-      "annotationSHA256": "06e1f65f93e85954799943865ce7f0604b5fba7b78e18b1fa95aec09aa49a15f",
+      "annotationSHA256": "e706cd87d8965ed853711046504a555d2901996e018ee938b4d7b99889c4c738",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -13045,7 +13090,7 @@
       ]
     },
     {
-      "annotationSHA256": "388ee81c16b1a9b616f05df6eba867915cc241c22a78233847d7f3c670ada27e",
+      "annotationSHA256": "10f511a337f107fbe6273f16b04c4708bbfad7758acd544c4bba4592aa457188",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -13084,7 +13129,7 @@
       ]
     },
     {
-      "annotationSHA256": "de34bbeb52fffc35ff6e2633a8fe6db7bc965aba43ec3fa44f99eab36ffdf631",
+      "annotationSHA256": "7d6cbac7a5795b3ff4cbc21958b2368d424a89eb7a4ae66e73faacf9f1b9e605",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -13095,7 +13140,7 @@
       ]
     },
     {
-      "annotationSHA256": "f1fc3546304f67a0a52eea35e3ff2725611a9feb81ef9242b370d7a4db06321e",
+      "annotationSHA256": "148aac7eec05f529d510f9a22de4271e239e8cb0cd29ebe2265e3a7af7639336",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -13128,7 +13173,7 @@
       ]
     },
     {
-      "annotationSHA256": "6df57cd416daf16f262a00aa232ebc7d824d12c560f5b93a1f46233eda118dff",
+      "annotationSHA256": "756ee9eaeb1e1fea09231161a3d927aa65ef3c4a5eab6e0edd87f0c79a29fbf8",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -13178,7 +13223,7 @@
       ]
     },
     {
-      "annotationSHA256": "f49d2445e4c20a2840f9a78d9c9b900f83489768440e7e708b721137c873b921",
+      "annotationSHA256": "5b7491dc4e0ac080c30c4773aef813e495a51d4f8f2454b22c87f176eb8a9983",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -13248,7 +13293,7 @@
       ]
     },
     {
-      "annotationSHA256": "c16f1f5ae28af90b287db23978290d1a67bee60573540fce838b46e19de792e9",
+      "annotationSHA256": "70b0caf7b464cbaedc7921f0c6ad90f1a943fa0fd6a0286b7d860e67b9c0cabc",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -13258,7 +13303,7 @@
       ]
     },
     {
-      "annotationSHA256": "caa65b001c8cf1ceb4430434c680bd79d642c4d8986c2b08d8cb20dfc8c96681",
+      "annotationSHA256": "60eeba6d0897e0bb7e6e9f496e0f8a8551d4f819e72c2881accfcd7be1e7ed60",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -13332,7 +13377,7 @@
       ]
     },
     {
-      "annotationSHA256": "bfcb7df9ae8932ea071e423f3d56e77e45b5ee652a6c6af54e4a65958ed94a73",
+      "annotationSHA256": "a7e05caf81615e92059866b3aa5f9a0e733dd2409d9245a6d013bc21c3bad696",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -13393,7 +13438,7 @@
       ]
     },
     {
-      "annotationSHA256": "7bb1eeb24e7a95f72e8e70f82fd0cd4c8726837640d2bc1db99b03ea1ed3d72d",
+      "annotationSHA256": "1be940161f968cf82e3d7351df275c28de85a3f4c930f2a674b3734933a887e1",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -13606,7 +13651,7 @@
       ]
     },
     {
-      "annotationSHA256": "66c58d944aac14dedc1d8de66297121ed1c8010c81b99c816a7c6036eecb0796",
+      "annotationSHA256": "64352b9520b74df670273dad9719ab1c2a9406e95b990f66c7c21f791dd410e0",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -13792,7 +13837,7 @@
       ]
     },
     {
-      "annotationSHA256": "92881ca765cb9295e7241b6b9709a375e63452f1268a73a7f9bfb18385906a2f",
+      "annotationSHA256": "7133820f4126499a97d1ba1229d8aae8fdd23ec290183aab949c11fa93f938de",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -13874,7 +13919,7 @@
       ]
     },
     {
-      "annotationSHA256": "c4030d162a7484979359425d5ad21e74e42ed6cb047610531898c243e2f3b1ef",
+      "annotationSHA256": "98ebda61fc80753d2a14654fd2f89a3c5406d9d6ad81579fa8af0affc4fbaa07",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -13944,7 +13989,7 @@
       ]
     },
     {
-      "annotationSHA256": "2506d0893a913dd6f62130e6ac9d9cfbd1192c7950bd48599cbe8f1bdc59b6e4",
+      "annotationSHA256": "c90c07423c4f819d63d86f1800257a0e694c2cb028b7d6bdb6d6a30a284850b4",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -14024,7 +14069,7 @@
       ]
     },
     {
-      "annotationSHA256": "8ef4a1d490b3b3f4e4de0c9a220556c14fac399ea2116f7a004812e6ba364445",
+      "annotationSHA256": "91f574cfe067e45c62c3e9ebe6c1b9b52011928c9fc9955d6a2bd72bb5003b4d",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -14259,7 +14304,7 @@
       ]
     },
     {
-      "annotationSHA256": "6cf756e8147985b322613bab6644f37b7c2f15bd5920f38ec564d8f39f59900d",
+      "annotationSHA256": "9d26164c6026b567a0333bf973ce258780354cd20abd5fd99f286ee3253217a5",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -14359,7 +14404,7 @@
       ]
     },
     {
-      "annotationSHA256": "8d35d09c9e8cd7d501605491f2a85873d955aeb78dd48fe72a08f495009642ed",
+      "annotationSHA256": "daf5be32d16bd1b935f6a43fe6e3e19f8e5f8ad60ef854adbd9bb2fd41ac3c40",
       "path": "types/index.d.mts",
       "anchor": "export interface FiniteSpatialFrame",
       "operations": [
@@ -14428,7 +14473,7 @@
       ]
     },
     {
-      "annotationSHA256": "772ea4fdaccb36578df67470959d9008791f5a8b56ebd0bc1dbb9ba9f670aa57",
+      "annotationSHA256": "677db31ad6a720e259a2bfc8ead48721b3d86a77b4f788f335b50613e21a2c45",
       "path": "rust/lib.rs",
       "anchor": "resolved_animation_schedule,",
       "operations": [
@@ -14454,7 +14499,7 @@
       ]
     },
     {
-      "annotationSHA256": "073c19377a815f5aaf0d148bbfbbdf83518b31b3a371a3206b87375710d090d7",
+      "annotationSHA256": "e2a972e689eb24b74aa5c157588ccd1e4840ad03872a7c9f0898c66a3b493b93",
       "path": "web/index.mjs",
       "anchor": "resolvedAnimationStackZero",
       "operations": [
@@ -14480,7 +14525,7 @@
       ]
     },
     {
-      "annotationSHA256": "b3641fee3aa36c3c1791dd7a5ff4a3e80acb832e8f8f1520f31732ce72472f84",
+      "annotationSHA256": "3a7ec9cd337e3eefeb7f59b3e6727e8f7f67a7fdd0ad9c54e2acb5adc0fad094",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedAnimationStackWrapper=",
       "operations": [
@@ -14525,7 +14570,7 @@
       ]
     },
     {
-      "annotationSHA256": "613400dfd47a71c75676f31b49405072953fb833a033ac616b181483be2e0a92",
+      "annotationSHA256": "4936a5a9d16e318091b548ec35a43ae633227e3179b666bebf46e75436b3d005",
       "path": "rust/lib.rs",
       "anchor": "resolved_temporal_dispatch,",
       "operations": [
@@ -14563,7 +14608,7 @@
       ]
     },
     {
-      "annotationSHA256": "5855566e4351e89db84b99e521d5e2ed69cb95a28bacfa073720a179926517bc",
+      "annotationSHA256": "6a1fecf0559317fd70d3f2f9fd6f23ec94890a2bd9452d400b343e5ce841b33a",
       "path": "web/index.mjs",
       "anchor": "resolvedTemporalZero",
       "operations": [
@@ -14582,7 +14627,7 @@
       ]
     },
     {
-      "annotationSHA256": "0c1b828700f9c779b237608c20af84f8502e704e54dd38c2a59ae5f2fbafbd47",
+      "annotationSHA256": "2a5f736233c6528673f13bf6ea5774e9e440817c9590e69acb148e397c714587",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedTemporalState",
       "operations": [
@@ -14620,7 +14665,7 @@
       ]
     },
     {
-      "annotationSHA256": "e8d12e158a5ac0eeeaed9c306d521b424ac35e29e44cab48e3ce75eb4955fa7d",
+      "annotationSHA256": "8e9dae1fbf38f6f7251f938cd0767bf9b512b8da19da92eb1dce7775f2e7f722",
       "path": "rust/lib.rs",
       "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
       "operations": [
@@ -14662,7 +14707,7 @@
       ]
     },
     {
-      "annotationSHA256": "1e81ca493ad0cb007d9cd0627965395133c76f8abaf8de94f3b50e5f9632ac9f",
+      "annotationSHA256": "fd0fb8532a3df5275106ab3bd95fcdb63631f87eaff5b8c73c84cf5fa5ccb02b",
       "path": "web/index.mjs",
       "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
@@ -14676,7 +14721,7 @@
       ]
     },
     {
-      "annotationSHA256": "f85ac78665171916f3c2140272933bfb3d33817c4262df4cd2a44620a7f6ddaf",
+      "annotationSHA256": "1c145060939537f927795424539cbeb50dc772ff6fd33a76379eb1875c93d6ab",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationPreset(",
       "operations": [
@@ -14704,7 +14749,7 @@
       ]
     },
     {
-      "annotationSHA256": "604b0842484b2958238d48b4107f1040fe011fab0c34d68f03005635ec4fff68",
+      "annotationSHA256": "ae1f8524670f06f66a26d0229ee27a4079aa4a99911a569d0668ecc917b12db3",
       "path": "rust/lib.rs",
       "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
       "operations": [
@@ -14767,7 +14812,7 @@
       ]
     },
     {
-      "annotationSHA256": "95e8155bf933b49256ef6f53207ee0975a7fa27679c6cf464658f89eb9b12574",
+      "annotationSHA256": "b9312bfc44284eaca299ddb19284bf5c64db15859687310638c6f8b8d2ec6782",
       "path": "web/index.mjs",
       "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
@@ -14788,7 +14833,7 @@
       ]
     },
     {
-      "annotationSHA256": "469ebcc6589dc012d5e5e9b7f455bfac82c59a5cf56b21cc80e1009d39165235",
+      "annotationSHA256": "f6cd4b61214e73dc35b9d94603f443fc6fe1319135b09a6f8c5f8ff33915799f",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationDescriptor(",
       "operations": [
@@ -14851,7 +14896,7 @@
       ]
     },
     {
-      "annotationSHA256": "4690d9297e5f30f3e2bcb6879da260c23215d1edf0f542ca926e233ff4f1eb38",
+      "annotationSHA256": "ca1d653ca6ee9490b76b876a8f22e1cd401087e9534c313989eb30809b8af8b8",
       "path": "rust/lib.rs",
       "anchor": "ResolvedMaterialStyleKey, ResolvedMaterialVector,",
       "operations": [
@@ -14893,7 +14938,7 @@
       ]
     },
     {
-      "annotationSHA256": "afd974c5ac5926199d72dc606ef00e39a2e177228fdfb38171661e82d3e7b781",
+      "annotationSHA256": "addc40b72160d92b1120c4e99a72be013992028c81600a3cb3bfe06bf65b7166",
       "path": "web/index.mjs",
       "anchor": "resolvedMaterialVectorFromResolved,",
       "operations": [
@@ -14935,7 +14980,7 @@
       ]
     },
     {
-      "annotationSHA256": "0c0140cdd1d3dab15dd61f471fed62527b1e97d05b14720c514d6a26c1300d60",
+      "annotationSHA256": "4ef7fed6246dbcaad28e16cecf5fa26a780be7659566ef5c9916851683044a11",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialVector {",
       "operations": [
@@ -14995,7 +15040,7 @@
       ]
     },
     {
-      "annotationSHA256": "60d54bd31394b250e9e004e318fb0b353402514d737c68192fcfb0d24d9cf7fc",
+      "annotationSHA256": "54c9f67f9efb96cd735f40aebbbe1b5fe66d43b7c7e299d7bef318c1f06ae7ab",
       "path": "rust/lib.rs",
       "anchor": "ResolvedMaterialSpringState,",
       "operations": [
@@ -15031,7 +15076,7 @@
       ]
     },
     {
-      "annotationSHA256": "5365a5415aaf8fba3d66b674025e3520b5795769bd29785a81a236a56662f2c7",
+      "annotationSHA256": "960bbc4a33c0529eeb6f56aed46f0144227bf5d1a0de910ed37bab883ec60164",
       "path": "web/index.mjs",
       "anchor": "resolvedMaterialSpringAdvance,",
       "operations": [
@@ -15067,7 +15112,7 @@
       ]
     },
     {
-      "annotationSHA256": "3fb45a7e5904944aaa94044e23f8a4f4ccc8694a4f757d1c2e87c83f9a003f76",
+      "annotationSHA256": "08b98c6923a14aa8172391eed2efb1fbd7e043f927d02b54d1197dc6f9f77ab5",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialSpringState {",
       "operations": [
@@ -15115,7 +15160,7 @@
       ]
     },
     {
-      "annotationSHA256": "37ee84e99d31f12ca07d94ac99de198c6da3d5fa6fa8c4756babaf25efddacf0",
+      "annotationSHA256": "f9a93afb481f346e3786a5a501affbcc4a35ce61607205a32bf394fd29897b74",
       "path": "rust/lib.rs",
       "anchor": "native_resolved_container_transfer,",
       "operations": [
@@ -15151,7 +15196,7 @@
       ]
     },
     {
-      "annotationSHA256": "af5d73d0490fdceaaf64dd20dd13954122d897c9d53eb50683b69f469f910b69",
+      "annotationSHA256": "bd69c7ad486a41e28da01940e9ee4ccee1a5fdb448107877fac12cc3accab290",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerTransferOwner",
       "operations": [
@@ -15187,7 +15232,7 @@
       ]
     },
     {
-      "annotationSHA256": "4b50dc9b10adeebeaac220e3e4dbe7b7b8c5ae6efc503ef93d23b2a9b9ddaa9e",
+      "annotationSHA256": "30dd0dcd4e2d19889afee7c97eb6765fb931cce3478bb6ded51ebb1eae56af3e",
       "path": "rust/lib.rs",
       "anchor": "native_resolved_container_morph,",
       "operations": [
@@ -15223,7 +15268,7 @@
       ]
     },
     {
-      "annotationSHA256": "c6b17920a05a63d1c98e8dc5e097fb234c81a6510bf049e64ca4e32c45d4b708",
+      "annotationSHA256": "087ec59f36df36b19767190f676c761ecaebdf03eab8e634cec805114ff3cfb5",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerMorphStart",
       "operations": [
@@ -15247,7 +15292,7 @@
       ]
     },
     {
-      "annotationSHA256": "f445985611f0b2cc6844c43ace7a1ee17156b11a56be429b57db2ede0cac7a4f",
+      "annotationSHA256": "e92004be44b6b195f15c13990514054a1a9b7bbfc77482c674c956fb259eddb6",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeOwnedViewHitTest",
       "operations": [
@@ -15256,7 +15301,7 @@
       ]
     },
     {
-      "annotationSHA256": "4f73aaa33c83a26163a8f5ea0d785be55c80534a400b097da6b45ae386e3dac4",
+      "annotationSHA256": "c80381f8f5c41a1be35a8feead2488b06cef3ec0b9ad21b7e55bde9f555844ed",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeOwnedControlAction",
       "operations": [
@@ -15265,7 +15310,7 @@
       ]
     },
     {
-      "annotationSHA256": "e2370168964aaaa9356af5d8870c25d7fe354c4cf03d26beaed6a10f4973e7f1",
+      "annotationSHA256": "324363391049e7703f3d0fd122b2ee65e9f6984acf7259a0c71c1651bbc18152",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn owned_view_hit_test",
       "operations": [
@@ -15274,7 +15319,7 @@
       ]
     },
     {
-      "annotationSHA256": "5a8f0202715ab7d2ef701137ee418c71721d8d784f510521e0ff5aedd953f6ae",
+      "annotationSHA256": "f7733c3102d99e90fb9be3bcfae95a2c490e7968bd2d425fe6880ebc633a5ea3",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn owned_control_action",
       "operations": [
@@ -15283,7 +15328,7 @@
       ]
     },
     {
-      "annotationSHA256": "3ab9bd73819811cb6efcabc4a8dbb19b4fbb1744441c0fbf32c5e91e82c79fed",
+      "annotationSHA256": "4c0bc28140774897e24a23c618b32ab1f992c3e35dc99f4ea5176fa840c9d036",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeButtonAppearance",
       "operations": [
@@ -15303,7 +15348,7 @@
       ]
     },
     {
-      "annotationSHA256": "09d4a69b295d78fd0e84c6e10c807d28dc5e3374ddd9de9ab0f86403f9504cb9",
+      "annotationSHA256": "0040749bb6ad3fcba26000e0926118bf2beba83ff5c59a004856cd6712935cbe",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn resolved_appearance",
       "operations": [
@@ -15323,7 +15368,7 @@
       ]
     },
     {
-      "annotationSHA256": "8df90c1bd2db3a6e2c381b3d504d2900dde3d47f2f14c44e8d42198080a57964",
+      "annotationSHA256": "14e888fb74cda561b1d5ed8c2c61614f35329c67ff29e61df274e90d8e180eb7",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeResolvedBackdropStyleFace",
       "operations": [
@@ -15332,12 +15377,64 @@
       ]
     },
     {
-      "annotationSHA256": "8cd8333f4c4a2d227cc53fc21e2e45d7f1b47a44d0f3453691b4a085271e2986",
+      "annotationSHA256": "0eaa7d1ec4329c0998196ffa89838f234406aec6999e3dc16cd92a0c318d8581",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn resolved_backdrop_style_face",
       "operations": [
         "event-optics",
         "feedback-dynamic-face"
+      ]
+    },
+    {
+      "annotationSHA256": "f741c617ffb5d6051a4097d0a7e4ff4620f4737610b714420feb2d67d17a9384",
+      "path": "rust/native_interaction.rs",
+      "anchor": "pub fn owned_affine_hit_test(",
+      "operations": [
+        "event-hit-test",
+        "event-dispatch"
+      ]
+    },
+    {
+      "annotationSHA256": "17cf5bc0f11aac4a6554155e1973955dd702f31ab2b972cab8d57e9ed736d52b",
+      "path": "rust/native_interaction.rs",
+      "anchor": "pub struct OwnedDirectEventState {",
+      "operations": [
+        "event-dispatch"
+      ]
+    },
+    {
+      "annotationSHA256": "b6fc0218a4c204f97d0f92d595e7c8ee44138cfce05f97224a230c9cbaa380da",
+      "path": "rust/native_interaction.rs",
+      "anchor": "pub fn active(bias: f32)",
+      "operations": [
+        "event-press",
+        "event-optics"
+      ]
+    },
+    {
+      "annotationSHA256": "8556279a7b855bc31cb3000c1cfe13ae80b9746f5a161f46aaf36569ab39cb0b",
+      "path": "web/native-interaction.mjs",
+      "anchor": "export function nativeOwnedAffineHitTest(",
+      "operations": [
+        "event-hit-test",
+        "event-dispatch"
+      ]
+    },
+    {
+      "annotationSHA256": "f2f3c3325a46c0b70d0a0ba7b19d6849145047f9967d7ab213b60404a43f1995",
+      "path": "web/native-interaction.mjs",
+      "anchor": "export function nativeOwnedDirectEvent(",
+      "operations": [
+        "event-dispatch"
+      ]
+    },
+    {
+      "annotationSHA256": "befeb9c94843badd325d986c67275ed484a3e323e38491fce986096c4b1daee5",
+      "path": "web/native-interaction.mjs",
+      "anchor": "export function nativeActiveButtonOperands(",
+      "operations": [
+        "event-press",
+        "event-optics"
       ]
     }
   ],
@@ -16797,6 +16894,20 @@
       "remaining": "Native public AppKit direct hitTest: 36 inactive invisible owned scenes, 17,568 exact hit queries and 34,056 local-coordinate fields including independent repeat pairs; 180 declared geometry nodes and 540 coordinate-basis points. Axis-aligned logical frame/bounds conversions, flipped edge ownership, reverse child priority, hidden exclusion, disabled button remains geometric target, full-size Glass content passthrough. Rotation, arbitrary hit shapes, hardware dispatch, capture, gesture arbitration, focus and SwiftUI private ownership remain open.",
       "qualifiedSubclaims": [
         "Finite independently repeated AppKit public direct hitTest axis-aligned hierarchy, exact geometric ownership and local coordinate conversion; not physical event dispatch."
+      ]
+    },
+    {
+      "id": "owned-active-direct-routing-pass26-27-25f80",
+      "operation": "event-dispatch",
+      "from": "open",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-owned-active-v2/receipt.json",
+      "sha256": "9ac9f7f4b8e07ee969c5fc79243a466ce28577fd75158e0feb961358d382336d",
+      "check": "native/interaction-v2/verify.py",
+      "remaining": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler. Pass 27 strengthening: Additional owned direct event versus no-event trace confirms 2 versus 0 actions. Debugger-altered timing is not physical event order or scheduler evidence. Passes 26–27 strengthening: 98 constructed NSEvent direct owned NSWindow deliveries, 97 exact responder callback joins and one nil callback; serial capture, drag out/re-entry, separate left/right tracking and observed supplied double-click retention, explicit hit and first-responder identities. 140 additional direct button event identities, 20 exact action joins, independent state replay. Physical input, gesture/AX/keyboard, concurrent/cancel routing, automatic focus/transaction/animation selection remain open. Normal public active/key app activation succeeded; no claim of unobstructed physical input.",
+      "qualifiedSubclaims": [
+        "98 direct constructed NSEvent identities in seven admitted owned NSWindow runs; 97 exact responder callback joins and one nil result; serial direct routing only, not OS physical input dispatch."
       ]
     }
   ],

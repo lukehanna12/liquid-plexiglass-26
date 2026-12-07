@@ -307,3 +307,206 @@ pub fn resolved_backdrop_style_face(
         premultiplied_fill,
     })
 }
+
+impl ResolvedButtonAppearance {
+    /// Resolved enabled active/key Regular or Clear button text operands.
+    /// The caller establishes window state and supplies the native bias.
+    pub fn active(bias: f32) -> Result<Self, crate::Error> {
+        if !bias.is_finite() || bias.abs() > 1. {
+            return Err(crate::Error("invalid active button bias"));
+        }
+        Ok(Self {
+            bias,
+            text_alpha: Some((1. - 0.025 * (f64::from(bias) + 1.)) as f32),
+        })
+    }
+}
+
+/// Explicit resolved window-point affine geometry. The frame footprint and
+/// delivered local coordinates are independent (e.g. bounds rotation).
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnedAffineHitView {
+    pub id: String,
+    pub hit_rect: [f64; 4],
+    pub frame_to_window: [f64; 6],
+    pub local_to_window: [f64; 6],
+    pub flipped: bool,
+    pub hidden: bool,
+    pub content_wrapper: bool,
+    pub children: Vec<Self>,
+}
+
+pub fn owned_affine_hit_test(
+    root: &OwnedAffineHitView,
+    point: [f64; 2],
+) -> Result<Option<OwnedViewHit<'_>>, crate::Error> {
+    use crate::Error;
+    use std::collections::HashSet;
+    fn valid_rect(r: [f64; 4]) -> bool {
+        r.iter().all(|x| x.is_finite())
+            && r[2] > 0.
+            && r[3] > 0.
+            && (r[0] + r[2]).is_finite()
+            && (r[1] + r[3]).is_finite()
+    }
+    fn valid_affine(m: [f64; 6]) -> bool {
+        let det = m[0] * m[3] - m[1] * m[2];
+        m.iter().all(|x| x.is_finite()) && det.is_finite() && det != 0.
+    }
+    fn inverse(m: [f64; 6], p: [f64; 2]) -> Result<[f64; 2], Error> {
+        let [a, b, c, d, x, y] = m;
+        let (u, v) = (p[0] - x, p[1] - y);
+        let det = a * d - b * c;
+        let q = [(d * u - c * v) / det, (a * v - b * u) / det];
+        if !q.iter().all(|x| x.is_finite()) {
+            return Err(Error("nonfinite affine conversion"));
+        }
+        Ok(q)
+    }
+    if !point.iter().all(|x| x.is_finite()) {
+        return Err(Error("invalid owned affine point"));
+    }
+    let mut seen = HashSet::new();
+    let mut pending = vec![root];
+    while let Some(n) = pending.pop() {
+        if n.id.is_empty()
+            || !seen.insert(n.id.as_str())
+            || !valid_rect(n.hit_rect)
+            || !valid_affine(n.frame_to_window)
+            || !valid_affine(n.local_to_window)
+        {
+            return Err(Error("invalid owned affine hierarchy"));
+        }
+        if n.content_wrapper
+            && (n.children.len() != 1
+                || n.children[0].hidden
+                || n.children[0].flipped != n.flipped
+                || n.children[0].hit_rect != n.hit_rect
+                || n.children[0].frame_to_window != n.frame_to_window)
+        {
+            return Err(Error("unqualified owned affine content wrapper"));
+        }
+        pending.extend(n.children.iter());
+    }
+    let mut stack = vec![(root, false)];
+    while let Some((n, own)) = stack.pop() {
+        if own {
+            return Ok(Some(OwnedViewHit {
+                id: &n.id,
+                local: inverse(n.local_to_window, point)?,
+            }));
+        }
+        let [x, y, w, h] = n.hit_rect;
+        let [u, v] = inverse(n.frame_to_window, point)?;
+        if n.hidden
+            || u < x
+            || u >= x + w
+            || if n.flipped {
+                v < y || v >= y + h
+            } else {
+                v <= y || v > y + h
+            }
+        {
+            continue;
+        }
+        if !n.content_wrapper {
+            stack.push((n, true));
+        }
+        stack.extend(n.children.iter().map(|c| (c, false)));
+    }
+    Ok(None)
+}
+
+/// Serial direct constructed owned-window events only.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OwnedDirectEventKind {
+    Move,
+    Down,
+    Drag,
+    Up,
+    RightDown,
+    RightDrag,
+    RightUp,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum DirectButton {
+    Left,
+    Right,
+}
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OwnedDirectEventState {
+    capture: Option<String>,
+    button: Option<DirectButton>,
+    last_left: Option<String>,
+    click_count: u8,
+}
+impl OwnedDirectEventState {
+    /// Returns the routed responder, if any. Host supplies geometric hit and
+    /// observed first responder. Invalid transitions leave state unchanged.
+    pub fn advance(
+        &mut self,
+        kind: OwnedDirectEventKind,
+        click_count: u8,
+        hit: Option<&str>,
+        first_responder: Option<&str>,
+    ) -> Result<Option<String>, crate::Error> {
+        use crate::Error;
+        use OwnedDirectEventKind::*;
+        if hit == Some("") || first_responder == Some("") {
+            return Err(Error("invalid owned identity"));
+        }
+        match kind {
+            Move => {
+                if self.capture.is_some() || click_count != 0 {
+                    return Err(Error("unqualified move"));
+                }
+                Ok(first_responder.map(str::to_owned))
+            }
+            Down | RightDown => {
+                let left = kind == Down;
+                if self.capture.is_some() || !(click_count == 1 || left && click_count == 2) {
+                    return Err(Error("unqualified down"));
+                }
+                let target = if left && click_count == 2 {
+                    self.last_left.as_deref()
+                } else {
+                    hit
+                }
+                .ok_or(Error("missing owned down target"))?
+                .to_owned();
+                self.capture = Some(target.clone());
+                self.click_count = click_count;
+                self.button = Some(if left {
+                    DirectButton::Left
+                } else {
+                    DirectButton::Right
+                });
+                Ok(Some(target))
+            }
+            Drag | Up | RightDrag | RightUp => {
+                let left = kind == Drag || kind == Up;
+                if self.button
+                    != Some(if left {
+                        DirectButton::Left
+                    } else {
+                        DirectButton::Right
+                    })
+                    || click_count != self.click_count
+                    || kind == Drag && click_count != 1
+                {
+                    return Err(Error("unqualified captured event"));
+                }
+                let target = self.capture.clone().ok_or(Error("missing capture"))?;
+                if kind == Up || kind == RightUp {
+                    if left {
+                        self.last_left = Some(target.clone());
+                    }
+                    self.capture = None;
+                    self.button = None;
+                    self.click_count = 0;
+                }
+                Ok(Some(target))
+            }
+        }
+    }
+}

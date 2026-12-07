@@ -688,3 +688,17 @@ export type OwnedControlActionInput =
    {readonly kind:"slider"|"picker";readonly previous:number;readonly requested:number});
 export interface OwnedControlActionResult { readonly eventID:number; readonly kind:OwnedControlActionInput["kind"];readonly value:boolean|number;readonly bindingTransaction:ResolvedAnimationTransaction|null; }
 export function nativeOwnedControlAction(input:OwnedControlActionInput):Readonly<OwnedControlActionResult>;
+
+/** Caller-confirmed enabled active/key Regular or Clear button; explicit signed bias. */
+export function nativeActiveButtonOperands(bias:number):Readonly<{bias:number;textAlpha:number}>;
+export interface OwnedAffineHitView {
+ readonly id:string; readonly hitRect:Vec4;
+ readonly frameToWindow:readonly [number,number,number,number,number,number];
+ readonly localToWindow:readonly [number,number,number,number,number,number];
+ readonly flipped:boolean; readonly hidden:boolean; readonly contentWrapper:boolean;
+ readonly children:readonly OwnedAffineHitView[];
+}
+export function nativeOwnedAffineHitTest(root:OwnedAffineHitView,point:Vec2):Readonly<OwnedViewHit>|null;
+export interface OwnedDirectEventState {readonly capture:string|null;readonly button:"left"|"right"|null;readonly lastLeft:string|null;readonly clickCount:0|1|2}
+export interface OwnedDirectEventInput {readonly kind:"move"|"down"|"drag"|"up"|"rightDown"|"rightDrag"|"rightUp";readonly clickCount:number;readonly hit:string|null;readonly firstResponder:string|null}
+export function nativeOwnedDirectEvent(state:OwnedDirectEventState|undefined,event:OwnedDirectEventInput):Readonly<{state:Readonly<OwnedDirectEventState>;target:string|null}>;

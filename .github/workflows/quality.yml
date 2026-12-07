@@ -67,6 +67,9 @@ jobs:
       - run: python3 native/interactive-v1/verify.py
       - run: python3 native/interactive-v1/verify-vector.py
       - run: python3 native/interactive-v1/verify-style-face.py
+      - run: python3 native/interaction-v2/verify.py
+      - run: python3 native/interaction-v2/residuals.py
+      - run: python3 native/interaction-v2/verify-gpu-receipt.py
       - run: python3 native/container-v1/verify.py
       - run: python3 native/material-v1/verify.py
       - run: python3 native/tint-v1/verify.py
@@ -118,6 +121,7 @@ jobs:
       - run: node scripts/native-controls-parity.mjs
       - run: node scripts/native-interactive-v1-parity.mjs
       - run: node scripts/native-interactive-style-v1-parity.mjs
+      - run: node scripts/native-owned-active-v2-parity.mjs
       - run: node scripts/half-sampler-parity.mjs
       - run: node scripts/bgra8-native-parity.mjs
       - run: node scripts/blur-helper-parity.mjs
@@ -214,6 +218,10 @@ jobs:
       - run: node scripts/native-appearance-gpu-check.mjs
         if: matrix.group == 'shell'
       - run: node scripts/adaptive-button-gpu-check.mjs
+        if: matrix.group == 'adaptive-feedback'
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.group == 'adaptive-feedback'
+      - run: node scripts/native-owned-active-v2-parity.mjs --gpu
         if: matrix.group == 'adaptive-feedback'
       - run: node scripts/backdrop-feedback-gpu-check.mjs
         if: matrix.group == 'adaptive-feedback'

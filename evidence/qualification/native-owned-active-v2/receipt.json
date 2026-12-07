@@ -1,0 +1,113 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "Direct constructed owned-window delivery only; no physical pointer, unobstructed coverage, gesture/AX, private focus, native draw or clock claim.",
+  "sourceSHA256": {
+    "OwnedActiveEventProbe.Info.plist": "bf52367b0ac25f9b34d39238dc140c1f33a6b509168d887cab1ccd951865798f",
+    "OwnedActiveEventProbe.swift": "0441b6d6454ad02915df9dbf33f0f2ce5ebae8b8f0872392ac1ccfeb2cbf6811",
+    "OwnedActiveInteractiveProbe.Info.plist": "7c57df41ec00fad39375efa9816a9dc51f3203a3000e8698746903686f3f9dbe",
+    "OwnedActiveInteractiveProbe.swift": "045de1b1172719f29f65868452862eaf7965a61051501bae09a2e9546718834a",
+    "OwnedManualInteractionProbe.Info.plist": "8793857758ae3ac2134b672cf9abbe52cccb49716042dc91ccc1151ce5a36295",
+    "OwnedManualInteractionProbe.swift": "8104b3dc29a59447c9398f03eb188e7a2cd851a8b6613bb658fb16a17d542c7e",
+    "event-active-discovery-1.jsonl.gz": "2c30fedcd873835fb15c37d69a3b1115534c2d7096f1d9ea53fd0c2002d3593b",
+    "event-active-discovery-2.jsonl.gz": "33340a7b2473e14b68b9cdd123a03b558f9f266e8a33e804fc7e27d4df3a74d8",
+    "event-active-held-1.jsonl.gz": "02e09d5df5df8bffe81bf680643b221d61b1bf16880239a1889ffe510681b044",
+    "event-active-held-2.jsonl.gz": "2f10a55da8400a15a15719cf3a215cec46c6612a8b4f736a926c9a9a8fb56591",
+    "event-active-unfocused-1.jsonl.gz": "d084653f56c78c2216dbecc667b5dece0ceca5c745449ffdd7c1c3ae898c0d77",
+    "event-active-unfocused-2.jsonl.gz": "c697f85c1fc9ad8fc723a0426402cf10f5c2604033b147ccfd90947ff1bcf9be",
+    "event-inactive-discovery-1.jsonl.gz": "e57b0e8802e8345089caf8b36d2a7289a191f2fc2ee37a6310d9df2db597addd",
+    "event-inactive-discovery-2.jsonl.gz": "de6b657941df73f7492f7bb9f52ec52b4297741a07a29d03f0d99227dfe26945",
+    "interactive-active-discovery-1.jsonl.gz": "a310a4574c0990b4935162aa96988b350d0bf7f05ff3dbd56cb4060c0d08cea8",
+    "interactive-active-discovery-2.jsonl.gz": "3be853599a3d0c3d7d316bff098a5b849f83759ce8c6485e9a1e68be58c30e38",
+    "interactive-active-held-1.jsonl.gz": "d680ca640a642d1883afb6005643d79d48a7e3f01d172628d2ce0a38b4570ec7",
+    "interactive-active-held-2.jsonl.gz": "0b7cb208d66049a96c558ea3df5f9b58253e5742e4252fe3875d264c53d408b4",
+    "interactive-active-unfocused-1.jsonl.gz": "e16f068570bb464b134c4c7f5d2af169509c115208b25ff4f7adfde743063384",
+    "interactive-active-unfocused-2.jsonl.gz": "e16f068570bb464b134c4c7f5d2af169509c115208b25ff4f7adfde743063384",
+    "interactive-active-vary-1.jsonl.gz": "bc589d022f06ebe46b21733367645d5c1449ee06ff50103c6df81efc0e959645",
+    "interactive-active-vary-2.jsonl.gz": "5f058e50749288c2ea31957e69d26a360c25d4b90cdefc481a21a3ad7f870074",
+    "interactive-active-vary-control-1.jsonl.gz": "093e435923555de372f877cef86b2b154551aad9e4c2501ea4ab8285213abbf4",
+    "interactive-active-vary-control-2.jsonl.gz": "fa9be58f765c8ca4be04bab71f2b8255a0279953b1a0f576bce9b5e82266dacf",
+    "interactive-inactive-discovery-1.jsonl.gz": "e17f06e0b6f4ea2c851d11e45783bff43adcaa12d0dfe1e1943c7234f8b7bbcc",
+    "interactive-inactive-discovery-2.jsonl.gz": "2bfe5911a62f91ab90fc47bb6ce627b3bd409598f305706bedef2f53f77596e0",
+    "interactive-inactive-vary-1.jsonl.gz": "5882d88fdde984606fb628f4524b4fac4934f7ed9f054026bc7084e418168730",
+    "interactive-inactive-vary-2.jsonl.gz": "f29ddfc0f814b10aedc1dbd6103c4a5e0f03d4e26b4035fe751fbf22f43ec866",
+    "interactive-inactive-vary-control-1.jsonl.gz": "45c46baaa189632a2ab2a37a3d927d95a782dc1c0073d92080d06c86ee3dc503",
+    "interactive-inactive-vary-control-2.jsonl.gz": "9c35985989827e103bcaf5dd42957430f60c9004de721c3645037fe1bb4b03c7",
+    "manual-active-1.jsonl.gz": "16965f9caa5a60bda716e9d9c45273c12cf45209455c7b15c4010ab399119cf9"
+  },
+  "counts": {
+    "eventRuns": 7,
+    "callbackJoins": 97,
+    "directEvents": 98,
+    "hitQueries": 3960,
+    "eventRejected": 1,
+    "interactiveRuns": 14,
+    "buttonStateChecks": 644,
+    "activeMatrices": 368,
+    "activeOverlayMatrices": 90,
+    "buttonDirectEvents": 140,
+    "buttonActions": 20,
+    "interactiveRejected": 2,
+    "inactiveHeldIdle": 154,
+    "inactiveOriginalResiduals": 0,
+    "inactiveCandidateResiduals": 6,
+    "manualDeliveredEvents": 0
+  },
+  "maximumCoordinateError": 2.842170943040401e-14,
+  "coordinateTolerance": 2e-12,
+  "inactiveHeldCandidateResiduals": [
+    [
+      "interactive-inactive-vary-1",
+      16,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ],
+    [
+      "interactive-inactive-vary-1",
+      17,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ],
+    [
+      "interactive-inactive-vary-1",
+      18,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ],
+    [
+      "interactive-inactive-vary-2",
+      16,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ],
+    [
+      "interactive-inactive-vary-2",
+      17,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ],
+    [
+      "interactive-inactive-vary-2",
+      18,
+      0.1875,
+      -1.0,
+      0.30000001192092896,
+      0.33000001311302185
+    ]
+  ],
+  "replaySHA256": {
+    "hits.tsv": "43f083a2899aaa7062a47a79431cd0687ea4af0bd2dc89da4bc116a6ad7c02b8",
+    "events.tsv": "d06d2f920daed189b583a2bec2f0e60fb95eda1c0150ca4eb803f612b4dc29c8",
+    "appearance.tsv": "db348dd30ab933a1e2b3186701c899f12a2a91ba82f6012e5c5bab3d8f60ca8d",
+    "frames.tsv": "14e502c6b182c293ead75dce9728ebe906d37d9f978668a6f9a3daca265d029c"
+  }
+}

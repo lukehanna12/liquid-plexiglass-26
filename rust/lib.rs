@@ -2002,9 +2002,12 @@ pub mod components {
             appearance, resolved_appearance, resolved_backdrop_style_face, ResolvedButtonAppearance,
         };
         pub use crate::native_interaction::{
+            owned_affine_hit_test, owned_view_hit_test, OwnedAffineHitView, OwnedDirectEventKind,
+            OwnedDirectEventState, OwnedHitView, OwnedViewHit,
+        };
+        pub use crate::native_interaction::{
             owned_control_action, OwnedControlAction, OwnedControlValue,
         };
-        pub use crate::native_interaction::{owned_view_hit_test, OwnedHitView, OwnedViewHit};
         pub use crate::public::glass_button_style;
         pub use crate::public::glass_button_style_for;
         pub use crate::public::glass_prominent_button_style;

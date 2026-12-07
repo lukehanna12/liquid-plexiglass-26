@@ -1,0 +1,743 @@
+{
+  "schema": 1,
+  "scope": "Candidate diagnostics only; no runtime admission. Exact word comparisons; all prior evidence preserved.",
+  "retained": {
+    "evidence/qualification/native-interactive-v1/receipt.json": "069cf2d98270e153ca28e00f12a4abd549fd4e122428fefcf4b036edba52bd9e",
+    "evidence/qualification/native-interactive-style-v1/receipt.json": "4186f8e1b357757a37753e412d4f1609c5c7c4caedbab91d27911b92166f778b",
+    "evidence/qualification/native-interactive-vector-v1/receipt.json": "d1a5b58756269cde53dced150caee7500a6a426c499dcfd0adb48bdf9601c00f",
+    "native/interactive-v1/verify-style-face.py": "4986939b4c3c060720528f575c6a49f2c39f5c4968e2d2a6b406140199e7d555"
+  },
+  "idleDiscovery": {
+    "vary-a": {
+      "counts": {
+        "rows": 31,
+        "original": 15,
+        "translated": 0
+      },
+      "residuals": []
+    },
+    "vary-b": {
+      "counts": {
+        "rows": 31,
+        "original": 17,
+        "translated": 1
+      },
+      "residuals": [
+        {
+          "sample": 27,
+          "gray": 0.875,
+          "bias": "ffd150bf",
+          "actual": "b33d973e",
+          "candidate": "b43d973e"
+        }
+      ]
+    },
+    "vary-control-a": {
+      "counts": {
+        "rows": 46,
+        "original": 0,
+        "translated": 0
+      },
+      "residuals": []
+    },
+    "vary-control-b": {
+      "counts": {
+        "rows": 46,
+        "original": 2,
+        "translated": 2
+      },
+      "residuals": [
+        {
+          "sample": 39,
+          "gray": 0.25,
+          "bias": "f9e37fbf",
+          "actual": "0b99993e",
+          "candidate": "0a99993e"
+        },
+        {
+          "sample": 40,
+          "gray": 0.25,
+          "bias": "f9e37fbf",
+          "actual": "0b99993e",
+          "candidate": "0a99993e"
+        }
+      ]
+    }
+  },
+  "idleHeldOut": {
+    "interactive-inactive-vary-1": {
+      "counts": {
+        "rows": 31,
+        "original": 0,
+        "translated": 3
+      },
+      "residuals": [
+        {
+          "sample": 16,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        },
+        {
+          "sample": 17,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        },
+        {
+          "sample": 18,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        }
+      ]
+    },
+    "interactive-inactive-vary-2": {
+      "counts": {
+        "rows": 31,
+        "original": 0,
+        "translated": 3
+      },
+      "residuals": [
+        {
+          "sample": 16,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        },
+        {
+          "sample": 17,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        },
+        {
+          "sample": 18,
+          "gray": 0.1875,
+          "bias": "000080bf",
+          "actual": "9a99993e",
+          "candidate": "c3f5a83e"
+        }
+      ]
+    },
+    "interactive-inactive-vary-control-1": {
+      "counts": {
+        "rows": 46,
+        "original": 0,
+        "translated": 0
+      },
+      "residuals": []
+    },
+    "interactive-inactive-vary-control-2": {
+      "counts": {
+        "rows": 46,
+        "original": 0,
+        "translated": 0
+      },
+      "residuals": []
+    }
+  },
+  "idleTotals": {
+    "discovery": {
+      "rows": 154,
+      "original": 34,
+      "translated": 3
+    },
+    "heldOut": {
+      "rows": 154,
+      "original": 0,
+      "translated": 6
+    }
+  },
+  "faces": {
+    "trace": {
+      "counts": {
+        "rows": 32,
+        "wide-luminance:black": 8,
+        "reviewed:alpha": 8,
+        "wide-sum:alpha": 11,
+        "wide-products:alpha": 11,
+        "difference:alpha": 11,
+        "wide-luminance:alpha": 8,
+        "double-constants:alpha": 8,
+        "float-alpha:alpha": 8,
+        "wide-luminance:white": 1,
+        "wide-sum:white": 3,
+        "difference:white": 3,
+        "wide-products:white": 2,
+        "wide-sum:black": 4,
+        "wide-products:black": 4,
+        "difference:black": 4,
+        "reviewed:black": 3,
+        "double-constants:black": 3,
+        "float-alpha:black": 3
+      },
+      "reviewedResiduals": [
+        {
+          "stage": 0,
+          "time": "3fc8f7e4de200000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "d027da3e",
+          "predicted": "cf27da3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fd1c7b000900000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "1d68ee3e",
+          "predicted": "1c68ee3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fdbf80187700000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "dc59fc3e",
+          "predicted": "db59fc3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fe0cc35e4700000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "2c7cfe3e",
+          "predicted": "2b7cfe3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fe5e1ba96200000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "20b5ff3e",
+          "predicted": "1fb5ff3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1006,
+          "time": "3fbeeb313c000000",
+          "mixed": true,
+          "field": "black",
+          "actual": "22e9a43e",
+          "predicted": "26e9a43e",
+          "absolute": 1.1920928955078125e-07
+        },
+        {
+          "stage": 1007,
+          "time": "3fdd4e410b600000",
+          "mixed": true,
+          "field": "black",
+          "actual": "46ec283f",
+          "predicted": "47ec283f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fdd4e410b600000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "259ba63e",
+          "predicted": "249ba63e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe9a785f8d00000",
+          "mixed": true,
+          "field": "black",
+          "actual": "beaf2c3f",
+          "predicted": "bdaf2c3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe9a785f8d00000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "4832a03e",
+          "predicted": "4932a03e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1011,
+          "time": "3fc832969ce00000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "21ec063f",
+          "predicted": "20ec063f",
+          "absolute": 5.960464477539063e-08
+        }
+      ]
+    },
+    "trace-control": {
+      "counts": {
+        "rows": 26,
+        "wide-luminance:black": 7,
+        "reviewed:alpha": 5,
+        "wide-sum:alpha": 6,
+        "wide-products:alpha": 5,
+        "difference:alpha": 6,
+        "wide-luminance:alpha": 5,
+        "double-constants:alpha": 5,
+        "float-alpha:alpha": 6,
+        "reviewed:black": 4,
+        "wide-sum:black": 5,
+        "wide-sum:white": 2,
+        "wide-products:black": 5,
+        "wide-products:white": 2,
+        "difference:black": 5,
+        "difference:white": 2,
+        "double-constants:black": 4,
+        "float-alpha:black": 4
+      },
+      "reviewedResiduals": [
+        {
+          "stage": 0,
+          "time": "3fdc1089cce00000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "dc59fc3e",
+          "predicted": "db59fc3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fe215178e000000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "66fefe3e",
+          "predicted": "65fefe3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1004,
+          "time": "3fbb2b7830000000",
+          "mixed": true,
+          "field": "black",
+          "actual": "ec9d463e",
+          "predicted": "ed9d463e",
+          "absolute": 1.4901161193847656e-08
+        },
+        {
+          "stage": 1006,
+          "time": "3fbf04d286000000",
+          "mixed": true,
+          "field": "black",
+          "actual": "22e9a43e",
+          "predicted": "26e9a43e",
+          "absolute": 1.1920928955078125e-07
+        },
+        {
+          "stage": 1007,
+          "time": "3fe3d767e9a80000",
+          "mixed": true,
+          "field": "black",
+          "actual": "b5112c3f",
+          "predicted": "b6112c3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe3d767e9a80000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "dd42a13e",
+          "predicted": "dc42a13e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe8fe4121c00000",
+          "mixed": true,
+          "field": "black",
+          "actual": "0aa92c3f",
+          "predicted": "09a92c3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe8fe4121c00000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "df3da03e",
+          "predicted": "e03da03e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fd12c498da00000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "93e9133f",
+          "predicted": "92e9133f",
+          "absolute": 5.960464477539063e-08
+        }
+      ]
+    },
+    "held-event": {
+      "counts": {
+        "rows": 28,
+        "wide-luminance:white": 4,
+        "reviewed:alpha": 8,
+        "wide-sum:alpha": 10,
+        "wide-products:alpha": 9,
+        "difference:alpha": 10,
+        "wide-luminance:alpha": 8,
+        "double-constants:alpha": 8,
+        "float-alpha:alpha": 6,
+        "wide-sum:white": 4,
+        "difference:white": 4,
+        "wide-luminance:black": 5,
+        "reviewed:black": 3,
+        "wide-sum:black": 3,
+        "wide-products:black": 3,
+        "difference:black": 3,
+        "double-constants:black": 3,
+        "float-alpha:black": 3,
+        "wide-products:white": 2,
+        "reviewed:white": 1,
+        "double-constants:white": 1,
+        "float-alpha:white": 1
+      },
+      "reviewedResiduals": [
+        {
+          "stage": 0,
+          "time": "3fda3e79ee100000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "1a3bfb3e",
+          "predicted": "193bfb3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1005,
+          "time": "3fd73ba696400000",
+          "mixed": true,
+          "field": "black",
+          "actual": "4b91d93d",
+          "predicted": "4c91d93d",
+          "absolute": 7.450580596923828e-09
+        },
+        {
+          "stage": 1005,
+          "time": "3fe1a5b7cfe00000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "1d1aa43e",
+          "predicted": "1e1aa43e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1005,
+          "time": "3feef3a647f80000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "2449a23e",
+          "predicted": "2549a23e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1006,
+          "time": "3fc1b7d57d400000",
+          "mixed": true,
+          "field": "black",
+          "actual": "4775b93e",
+          "predicted": "4875b93e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe16c070e580000",
+          "mixed": true,
+          "field": "black",
+          "actual": "d4801b3f",
+          "predicted": "d5801b3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fe16c070e580000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "fc4cb23e",
+          "predicted": "fb4cb23e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fdb43872c700000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "ede9153f",
+          "predicted": "ece9153f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe1167620f00000",
+          "mixed": false,
+          "field": "white",
+          "actual": "94c4373f",
+          "predicted": "95c4373f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe1167620f00000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "ea50173f",
+          "predicted": "e950173f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe3ef7164c80000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "0cb8173f",
+          "predicted": "0bb8173f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe6d316cd180000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "96e3173f",
+          "predicted": "95e3173f",
+          "absolute": 5.960464477539063e-08
+        }
+      ]
+    },
+    "held-control": {
+      "counts": {
+        "rows": 32,
+        "wide-luminance:black": 9,
+        "reviewed:alpha": 10,
+        "wide-sum:alpha": 11,
+        "wide-products:alpha": 10,
+        "difference:alpha": 11,
+        "wide-luminance:alpha": 10,
+        "double-constants:alpha": 10,
+        "float-alpha:alpha": 9,
+        "wide-sum:white": 6,
+        "wide-products:white": 4,
+        "difference:white": 6,
+        "reviewed:black": 4,
+        "wide-sum:black": 6,
+        "wide-products:black": 6,
+        "difference:black": 6,
+        "double-constants:black": 5,
+        "float-alpha:black": 5,
+        "reviewed:white": 2,
+        "wide-luminance:white": 2,
+        "double-constants:white": 2,
+        "float-alpha:white": 2
+      },
+      "reviewedResiduals": [
+        {
+          "stage": 0,
+          "time": "3fe05c7b72a80000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "af43fe3e",
+          "predicted": "ae43fe3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fe32557b1500000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "0b49ff3e",
+          "predicted": "0a49ff3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 0,
+          "time": "3fe5fbc973c00000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "a9b7ff3e",
+          "predicted": "a8b7ff3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1004,
+          "time": "3fb851cedc000000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "08e1fe3e",
+          "predicted": "07e1fe3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1005,
+          "time": "3fd7f840cb100000",
+          "mixed": true,
+          "field": "black",
+          "actual": "9316d53d",
+          "predicted": "9416d53d",
+          "absolute": 7.450580596923828e-09
+        },
+        {
+          "stage": 1005,
+          "time": "3feffaeebc980000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "2449a23e",
+          "predicted": "2549a23e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1006,
+          "time": "3fb7e5a78f000000",
+          "mixed": true,
+          "field": "black",
+          "actual": "9d5e883e",
+          "predicted": "9c5e883e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fd8470c99600000",
+          "mixed": true,
+          "field": "black",
+          "actual": "bdd1153f",
+          "predicted": "bcd1153f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1007,
+          "time": "3fd8470c99600000",
+          "mixed": true,
+          "field": "alpha",
+          "actual": "ad08bc3e",
+          "predicted": "ae08bc3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1011,
+          "time": "3f73cdd240000000",
+          "mixed": false,
+          "field": "black",
+          "actual": "4f931c3f",
+          "predicted": "4e931c3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1011,
+          "time": "3f73cdd240000000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "7e39b03e",
+          "predicted": "7f39b03e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1011,
+          "time": "3fb815336e000000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "c69adb3e",
+          "predicted": "c59adb3e",
+          "absolute": 2.9802322387695312e-08
+        },
+        {
+          "stage": 1011,
+          "time": "3fc853d5e7800000",
+          "mixed": false,
+          "field": "white",
+          "actual": "c45e5d3f",
+          "predicted": "c55e5d3f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fde4c8c23500000",
+          "mixed": false,
+          "field": "white",
+          "actual": "5ceb383f",
+          "predicted": "5deb383f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe242d08be80000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "b687173f",
+          "predicted": "b587173f",
+          "absolute": 5.960464477539063e-08
+        },
+        {
+          "stage": 1012,
+          "time": "3fe4faf842e80000",
+          "mixed": false,
+          "field": "alpha",
+          "actual": "f8cc173f",
+          "predicted": "f7cc173f",
+          "absolute": 5.960464477539063e-08
+        }
+      ]
+    }
+  },
+  "faceTotals": {
+    "discovery": {
+      "rows": 58,
+      "wide-luminance:black": 15,
+      "reviewed:alpha": 13,
+      "wide-sum:alpha": 17,
+      "wide-products:alpha": 16,
+      "difference:alpha": 17,
+      "wide-luminance:alpha": 13,
+      "double-constants:alpha": 13,
+      "float-alpha:alpha": 14,
+      "wide-luminance:white": 1,
+      "wide-sum:white": 5,
+      "difference:white": 5,
+      "wide-products:white": 4,
+      "wide-sum:black": 9,
+      "wide-products:black": 9,
+      "difference:black": 9,
+      "reviewed:black": 7,
+      "double-constants:black": 7,
+      "float-alpha:black": 7
+    },
+    "heldOut": {
+      "rows": 60,
+      "wide-luminance:white": 6,
+      "reviewed:alpha": 18,
+      "wide-sum:alpha": 21,
+      "wide-products:alpha": 19,
+      "difference:alpha": 21,
+      "wide-luminance:alpha": 18,
+      "double-constants:alpha": 18,
+      "float-alpha:alpha": 15,
+      "wide-sum:white": 10,
+      "difference:white": 10,
+      "wide-luminance:black": 14,
+      "reviewed:black": 7,
+      "wide-sum:black": 9,
+      "wide-products:black": 9,
+      "difference:black": 9,
+      "double-constants:black": 8,
+      "float-alpha:black": 8,
+      "wide-products:white": 6,
+      "reviewed:white": 3,
+      "double-constants:white": 3,
+      "float-alpha:white": 3
+    }
+  }
+}
