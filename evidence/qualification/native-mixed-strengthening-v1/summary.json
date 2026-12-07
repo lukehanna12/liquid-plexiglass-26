@@ -1,0 +1,485 @@
+{
+  "totals": {
+    "runs": 32,
+    "frames": 50,
+    "emptyRuns": 8,
+    "excludedLayoutRuns": 2,
+    "norms": 102,
+    "fourTintNorms": 90,
+    "mixedFourTintNorms": 32,
+    "nonzeroPairNorms": 0,
+    "completeMotionGates": 49,
+    "motionContinue": 48,
+    "completeTerminalGates": 1,
+    "residualComparisons": 2,
+    "normalFinish": 1,
+    "residualContinue": 1,
+    "partialMotionGates": 1,
+    "sub": 42,
+    "fourTintArithmetic": 261,
+    "nonzeroPairArithmetic": 0,
+    "postTickProjections": 17,
+    "fullTicks": 25,
+    "interTickJoins": 21,
+    "completeTickAndGateFrames": 4,
+    "mergeBoundaryEvents": 60,
+    "scale": 125,
+    "add": 100
+  },
+  "groups": {
+    "discovery": {
+      "runs": 16,
+      "frames": 25,
+      "emptyRuns": 4,
+      "excludedLayoutRuns": 1,
+      "norms": 52,
+      "fourTintNorms": 46,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 24,
+      "motionContinue": 23,
+      "completeTerminalGates": 1,
+      "residualComparisons": 2,
+      "normalFinish": 1,
+      "residualContinue": 1,
+      "partialMotionGates": 1,
+      "sub": 21,
+      "fourTintArithmetic": 135,
+      "nonzeroPairArithmetic": 0,
+      "postTickProjections": 8,
+      "fullTicks": 13,
+      "interTickJoins": 11,
+      "completeTickAndGateFrames": 2,
+      "mergeBoundaryEvents": 30,
+      "scale": 65,
+      "add": 52
+    },
+    "held": {
+      "runs": 16,
+      "frames": 25,
+      "emptyRuns": 4,
+      "excludedLayoutRuns": 1,
+      "norms": 50,
+      "fourTintNorms": 44,
+      "mixedFourTintNorms": 30,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 25,
+      "motionContinue": 25,
+      "sub": 21,
+      "fourTintArithmetic": 126,
+      "nonzeroPairArithmetic": 0,
+      "postTickProjections": 9,
+      "fullTicks": 12,
+      "interTickJoins": 10,
+      "completeTickAndGateFrames": 2,
+      "mergeBoundaryEvents": 30,
+      "scale": 60,
+      "add": 48
+    }
+  },
+  "fourTintOrders": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      1,
+      4,
+      2,
+      8
+    ],
+    [
+      1,
+      8,
+      2,
+      4
+    ],
+    [
+      1,
+      8,
+      4,
+      2
+    ],
+    [
+      2,
+      1,
+      4,
+      8
+    ],
+    [
+      2,
+      1,
+      8,
+      4
+    ],
+    [
+      2,
+      4,
+      8,
+      1
+    ],
+    [
+      4,
+      1,
+      2,
+      8
+    ],
+    [
+      4,
+      2,
+      8,
+      1
+    ],
+    [
+      4,
+      8,
+      1,
+      2
+    ],
+    [
+      8,
+      1,
+      2,
+      4
+    ],
+    [
+      8,
+      2,
+      1,
+      4
+    ]
+  ],
+  "runs": {
+    "branch-discovery": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "branch-held": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "confirmed-discovery": {
+      "runs": 1,
+      "excludedLayoutRuns": 1
+    },
+    "confirmed-held": {
+      "runs": 1,
+      "excludedLayoutRuns": 1
+    },
+    "finish-discovery": {
+      "runs": 1,
+      "frames": 12,
+      "norms": 24,
+      "fourTintNorms": 24,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 12,
+      "motionContinue": 12
+    },
+    "finish-held": {
+      "runs": 1,
+      "frames": 12,
+      "norms": 24,
+      "fourTintNorms": 24,
+      "mixedFourTintNorms": 12,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 12,
+      "motionContinue": 12
+    },
+    "late-discovery-0.8": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-discovery-1.1": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-discovery-1.18": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-discovery-1.23": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 4,
+      "fourTintNorms": 4,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "completeTerminalGates": 1,
+      "residualComparisons": 1,
+      "normalFinish": 1,
+      "residualContinue": 0
+    },
+    "late-discovery-1.28": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "partialMotionGates": 1,
+      "residualComparisons": 1,
+      "normalFinish": 0,
+      "residualContinue": 1
+    },
+    "late-discovery-1.4": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "late-held-0.8": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-held-1.1": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-held-1.18": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-held-1.23": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1
+    },
+    "late-held-1.28": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "late-held-1.4": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "terminal-discovery-1.22": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 1,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "terminal-discovery-1.25": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "terminal-discovery-1.27": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "terminal-held-1.22": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 1,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "terminal-held-1.25": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 2,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 1,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "terminal-held-1.27": {
+      "runs": 1,
+      "frames": 0,
+      "emptyRuns": 1
+    },
+    "ticks-discovery": {
+      "runs": 1,
+      "frames": 4,
+      "fullTicks": 13,
+      "interTickJoins": 11,
+      "completeTickAndGateFrames": 2,
+      "mergeBoundaryEvents": 30,
+      "sub": 17,
+      "fourTintArithmetic": 134,
+      "nonzeroPairArithmetic": 0,
+      "norms": 8,
+      "fourTintNorms": 8,
+      "mixedFourTintNorms": 2,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 4,
+      "motionContinue": 4,
+      "postTickProjections": 4,
+      "scale": 65,
+      "add": 52
+    },
+    "ticks-held": {
+      "runs": 1,
+      "frames": 4,
+      "fullTicks": 12,
+      "interTickJoins": 10,
+      "completeTickAndGateFrames": 2,
+      "mergeBoundaryEvents": 30,
+      "sub": 16,
+      "fourTintArithmetic": 124,
+      "nonzeroPairArithmetic": 0,
+      "norms": 8,
+      "fourTintNorms": 8,
+      "mixedFourTintNorms": 6,
+      "nonzeroPairNorms": 0,
+      "completeMotionGates": 4,
+      "motionContinue": 4,
+      "postTickProjections": 4,
+      "scale": 60,
+      "add": 48
+    },
+    "tiny-discovery-0.04": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "tiny-discovery-0.2": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "tiny-discovery-0.35": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "tiny-held-0.04": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "tiny-held-0.2": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    },
+    "tiny-held-0.35": {
+      "runs": 1,
+      "frames": 1,
+      "norms": 2,
+      "fourTintNorms": 0,
+      "mixedFourTintNorms": 0,
+      "nonzeroPairNorms": 0,
+      "sub": 1,
+      "fourTintArithmetic": 0,
+      "nonzeroPairArithmetic": 0,
+      "completeMotionGates": 1,
+      "motionContinue": 1,
+      "postTickProjections": 1
+    }
+  }
+}

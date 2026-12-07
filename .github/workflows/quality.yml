@@ -520,6 +520,7 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-cross.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-face.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-physical.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-strengthening.py
 
   temporal-integration-evidence:
     runs-on: ubuntu-24.04

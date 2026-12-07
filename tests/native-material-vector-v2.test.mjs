@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {resolvedMaterialVectorCombine as combine,resolvedMaterialVectorScale as scale,resolvedMaterialVectorNorm as norm,resolvedMaterialVectorFromResolved as construct,resolvedMaterialVectorDecodeTints as decode,resolvedMaterialVectorToResolved as toResolved, resolvedMaterialColor,resolvedMaterialHDREncode,resolvedMaterialHDRDecode,resolvedMaterialFocusDecode,resolvedMaterialStyleKey} from "../web/index.mjs";
+import {resolvedMaterialVectorCombine as combine,resolvedMaterialVectorScale as scale,resolvedMaterialVectorNorm as norm,resolvedMaterialVectorFromResolved as construct,resolvedMaterialVectorDecodeTints as decode,resolvedMaterialVectorToResolved as toResolved, resolvedMaterialColor,resolvedMaterialHDREncode,resolvedMaterialHDRDecode,resolvedMaterialFocusDecode,resolvedMaterialStyleKey,resolvedMaterialHDRNorm,resolvedMaterialSpringZero,resolvedMaterialSpringAdvance} from "../web/index.mjs";
 const D=x=>Buffer.from(x,"hex").readDoubleBE();
 const W=x=>{const b=Buffer.alloc(8);b.writeDoubleBE(x);return b.toString("hex")};
 const list=s=>s==="-"?[]:s.split(",");
@@ -68,4 +68,35 @@ test("new prospectively chosen color and LMS cancellation contexts use directed 
   assert.equal(fw(v.slice(3)),nativeHDR.split(",").slice(3).join(","));
  }
  assert.equal(lines.length,1080);
+});
+
+test("four-tint native strengthening: exact slot-ordered arithmetic and post-tick projections",()=>{
+ const rows=readFileSync(new URL("../evidence/qualification/native-mixed-strengthening-v1/replay.tsv",import.meta.url),"utf8").trim().split("\n");
+ const counts={A:0,S:0,N:0,G:0,P:0};let normalFinish=0;
+ for(const line of rows){
+  const [op,...a]=line.split(" ");counts[op]++;
+  if(op==="A")assert.equal(words(combine(vector(a[1]),vector(a[2]),a[0]==="1")),a[3]);
+  else if(op==="S")assert.equal(words(scale(vector(a[1]),D(a[0]))),a[2]);
+  else if(op==="N"){
+   const v=vector(a[0]),order=list(a[2]).map(Number),n=norm(v,list(a[1]),order),colors=new Map(v.tints);
+   assert.equal(W(resolvedMaterialHDRNorm(order.map(k=>colors.get(k)))),a[5]);
+   assert.equal(W(n.partial),a[3]);assert.equal(W(n.total),a[4]);
+  }else if(op==="G"){
+   // Compare observed native gate registers, not a reconstructed target.
+   const max=D(a[0]),threshold=D(a[1]);
+   assert.equal(threshold,.0036);
+   const done=max<=threshold&&(D(a[2])<=0||D(a[3])<=D(a[2]));
+   assert.equal(done,a[4]==="1");normalFinish+=+done;
+  }else if(op==="P"){
+   // Zero integration ticks: replay actual captured post-tick vectors.
+   const [target,position,velocity,acceleration]=a.slice(0,4).map(vector);
+   const order=(s,t)=>({styles:list(s),tints:list(t).map(Number)});
+   const unused={styles:[],tints:[]};
+   const state={...resolvedMaterialSpringZero(),position,velocity,acceleration};
+   const q=resolvedMaterialSpringAdvance(state,{response:D(a[8]),dampingFraction:D(a[9]),blendDuration:D(a[10])},target,0,{velocity:order(a[4],a[5]),acceleration:order(a[6],a[7]),tolerance:unused,residual:unused});
+   assert.equal(q.finished,false);assert.equal(words(q.position),words(position));assert.equal(words(q.velocity),words(velocity));assert.equal(words(q.acceleration),words(acceleration));
+  }
+ }
+ assert.deepEqual(counts,{A:142,S:125,N:102,G:50,P:17});
+ assert.equal(normalFinish,1);
 });

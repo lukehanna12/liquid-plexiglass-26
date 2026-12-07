@@ -1,0 +1,31 @@
+# Passes 23 and 24 | Four-tint private material spring strengthening
+
+Starting main: e1bdcb52bcd6b4d099935e4001362e37bf77c5ae. Pinned target macOS 26.5.1 / 25F80 / Apple M2 / G14G. Bounded additional qualification, not unrestricted native equivalence. The existing runtime already implements the exact admitted arithmetic and post-tick normal gate; no runtime formula, API, guard, baseline, closure status, or authored extension is changed. New exact native fixtures exercise the production Rust and JavaScript vector APIs and spring advance, and the retained WGSL optical consumers are independently regression-tested.
+
+## Direct native observations
+
+The owned SwiftUI compound control now uses four children with distinct tinted glass. Discovery and held-out style/color/geometry changes use the same public APIs as the prior probe, with separate parameter grids. The observed numeric tint keys are 1, 2, 4 and 8. Their native meaning is not inferred. The trace witnesses twelve distinct four-key traversal permutations across independent processes; key order is not canonical serialization order. All complete snapshots are independently checked using the observed active slots and the retained 20-byte HDR layout. No private hash/allocator, arbitrary key semantics, or automatic producer is claimed.
+
+- 32 owned-process runs: 50 material solver frames with complete/partially observed typed norm callbacks, eight runs with no admitted material frame, two excluded layout experiments (unqualified extent, no retry). No system-process attachment, private helper invocation, or inspection of blocked helper bodies. Window-list/activation observations are retained separately; no active-window optical proof or visual-shadow inference.
+- 267 exact add/subtract/scale operations (142 add/subtract, 125 scale), of which 261 involve a four-tint operand or result; 102 exact norms, including 90 four-tint norms, 32 with nonzero scalar and sparse components as well. Discovery/held counts: 135/126 four-tint arithmetic, 46/44 four-tint norms; observed four-key traversal permutations: twelve.
+- 25 complete recurrence ticks (13 discovery, 12 held), 21 exact inter-tick joins (11/10), four complete tick-to-gate frames (2/2). The actual native operand order, coefficient words, and preceding result-to-next-input values are joined, not inferred from captured output images. Sixty additional merge boundary events are retained, not counted as complete state merges.
+- 49 exact complete two-motion-norm comparisons (24 discovery, 25 held), including 48 high-motion continuations and one full four-norm normal finish. The latter records the actual tolerance norm, residual norm, compared registers and taken finish branch, with 0.002791035856878218 maximum motion norm, 0.0036 threshold, 31.047353925755992 scaled-target tolerance norm and 3.577648363268409e-7 residual norm. A second discovery frame records a low-motion residual continuation with exact tolerance and residual norms but lacks typed motion-norm inputs; its max register is recorded, not substituted for those inputs. The full terminal path is discovery only; held-out terminal path remains unobserved. No true early-finish flag, nonzero private focus pair, or automatic target-to-descriptor lineage was recovered.
+- 17 actual post-tick target/position/velocity/acceleration projections (8 discovery, 9 held) test the production advance with no integration ticks and explicitly supplied observed norm orders. All high-motion decisions continue, and state words are unchanged. This tests the actual resolved material-state consumer, not the native clock/start/logical state or replay of an entire private trajectory. The terminal branch is independently verified from actual norm operands/registers; complete target-to-scaled-tolerance and terminal state handoff are not claimed.
+
+All successful typed arithmetic is admitted; no failed extent read is treated as a valid vector. No unsupported operand was fabricated. A narrow terminal-pointer experiment first failed to see its expected direct dispatch and then, when typed norm dispatch confirmed the material, returned an unqualified extent. Both negative results are preserved; no further layout reads or retries of that experiment were performed. Empty captures do not prove absence of a native behavior.
+
+## Reproduction
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-strengthening.py
+node --test tests/native-material-vector-v2.test.mjs
+cargo test --locked --test native_material_vector_v2
+```
+
+The source-bound receipt is at `evidence/qualification/native-mixed-strengthening-v1/receipt.json`; the gzip raw captures, summary and independently generated replay are retained. Rust/JS tests independently exercise 142 add/subtract, 125 scale, 102 complete norm reductions, 50 observed gate decisions and 17 explicit post-tick projections. The gate decisions are separately checked on the observed registers; the runtime normal gate is exercised by the actual post-tick projections and the existing mixed generic held-out terminal tests. No runtime API was added merely to count a new operation.
+
+## Closure and remaining uncertainty
+
+Pass 23's bounded vector transport, sparse arithmetic, HDR arithmetic, extra reductions and mixed norms now include four-key concrete dictionaries rather than only two-key dictionaries. Native slot allocation, nonzero focus producer, private unequal same-key headroom, unrestricted semantic color selection and automatic getter/setter/optical lineage remain open. Pass 24's bounded recurrence and finish now include actual four-key recurrence-to-motion and normal finish observations. Private initialization, full retarget/merge state, native scheduling, true early finish, full held-out terminal producer chain and unrestricted family dispatch remain open. The 45 old and 28 new descriptor residuals are unchanged.
+
+No new ledger operations or status promotions. Pass 23 has 5/15 native-proof scopes and 10/15 bounded-native scopes; Pass 24 has 3/11 native-proof scopes and 8/11 bounded-native scopes. These are counts of admitted operation classifications, not estimates of unrestricted overall completion. The immutable 116-operation baseline and the three open Oracle obligations are unchanged. Both passes retain their prior full-equivalence blockers.

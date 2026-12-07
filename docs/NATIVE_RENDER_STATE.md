@@ -449,3 +449,7 @@ See [Pass 23 handoff](PASS23_HANDOFF.md) for the concrete mixed material vector,
 ## Pass 24 — bounded mixed spring state
 
 See [PASS24_HANDOFF.md](PASS24_HANDOFF.md). Explicit mixed spring state integrates the recovered typed material vector with separate whole-vector norm orders, exact public merge and non-fluid handoff contexts, and actual private two-tint recurrence-to-gate joins. The original dynamic descriptor residual count decreases from 52 to 45; 53 new scalar positions and all corresponding white fields match exactly. No baseline status promotion, true private early-finish, automatic private initialization, or physical clock claim.
+
+## Passes 23/24 strengthening
+
+See [PASS23_24_STRENGTHENING.md](PASS23_24_STRENGTHENING.md). Four-key actual native material vectors, multiple slot traversal orders, exact recurrence and full normal finish branch evidence extend the bounded domains of the existing vector and spring APIs. The ledger classifications and immutable baseline remain unchanged; no claim of unrestricted private producer or physical-clock equivalence.

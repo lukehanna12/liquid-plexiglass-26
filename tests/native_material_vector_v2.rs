@@ -281,3 +281,82 @@ fn explicit_multiple_keys_and_distinct_metadata() {
         q.norm(&[], &[2, 3, 1]).unwrap().total
     );
 }
+
+#[test]
+fn four_tint_native_strengthening() {
+    use liquid_plexiglass_26::optics::bindings::{
+        resolved_material_hdr_norm, ResolvedMaterialSpringNormOrders, ResolvedMaterialSpringOrder,
+        ResolvedMaterialSpringState, ResolvedSpringParameters,
+    };
+    let order = |s: &str, t: &str| ResolvedMaterialSpringOrder {
+        styles: list(s).into_iter().map(key).collect(),
+        tints: list(t).into_iter().map(|k| k.parse().unwrap()).collect(),
+    };
+    let mut counts = [0; 5];
+    let mut normal_finish = 0;
+    for row in
+        include_str!("../evidence/qualification/native-mixed-strengthening-v1/replay.tsv").lines()
+    {
+        let a: Vec<_> = row.split_whitespace().collect();
+        match a[0] {
+            "A" => {
+                counts[0] += 1;
+                assert_eq!(
+                    words(vector(a[2]).combine(&vector(a[3]), a[1] == "1").unwrap()),
+                    a[4]
+                );
+            }
+            "S" => {
+                counts[1] += 1;
+                assert_eq!(words(vector(a[2]).scale(d(a[1])).unwrap()), a[3]);
+            }
+            "N" => {
+                counts[2] += 1;
+                let v = vector(a[1]);
+                let o = order(a[2], a[3]);
+                let n = v.norm(&o.styles, &o.tints).unwrap();
+                let colors: Vec<_> = o
+                    .tints
+                    .iter()
+                    .map(|k| v.tints.iter().find(|e| e.0 == *k).unwrap().1)
+                    .collect();
+                assert_eq!(w(resolved_material_hdr_norm(&colors).unwrap()), a[6]);
+                assert_eq!(w(n.partial), a[4]);
+                assert_eq!(w(n.total), a[5]);
+            }
+            "G" => {
+                counts[3] += 1;
+                assert_eq!(d(a[2]), 0.0036);
+                let done = d(a[1]) <= d(a[2]) && (d(a[3]) <= 0. || d(a[4]) <= d(a[3]));
+                assert_eq!(done, a[5] == "1");
+                normal_finish += usize::from(done);
+            }
+            "P" => {
+                counts[4] += 1;
+                let mut s = ResolvedMaterialSpringState::zero();
+                s.position = vector(a[2]);
+                s.velocity = vector(a[3]);
+                s.acceleration = vector(a[4]);
+                let o = ResolvedMaterialSpringNormOrders {
+                    velocity: order(a[5], a[6]),
+                    acceleration: order(a[7], a[8]),
+                    tolerance: order("-", "-"),
+                    residual: order("-", "-"),
+                };
+                let p = ResolvedSpringParameters {
+                    response: d(a[9]),
+                    damping_fraction: d(a[10]),
+                    blend_duration: d(a[11]),
+                };
+                let q = s.advance(p, &vector(a[1]), 0., &o).unwrap();
+                assert!(!q.finished);
+                assert_eq!(words(q.position), words(s.position));
+                assert_eq!(words(q.velocity), words(s.velocity));
+                assert_eq!(words(q.acceleration), words(s.acceleration));
+            }
+            _ => panic!("unexpected fixture"),
+        }
+    }
+    assert_eq!(counts, [142, 125, 102, 50, 17]);
+    assert_eq!(normal_finish, 1);
+}

@@ -1102,10 +1102,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open.",
-      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open."
+      "limitation": "Exact direct native recurrence samples in three vector domains, including irregular sampling and gap controls. Unrestricted private vector, early finish and automatic scheduling remain open. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open. Passes 23/24 strengthening: 25 new actual private four-tint complete integration ticks, 21 exact inter-tick joins, four complete tick/gate frames; no full private clock or initialization proof.",
+      "qualification": "Direct native deterministic solver contexts and independent bit-exact replay; scoped to admitted finite operands. Pass 24: 150 owned public mixed contexts, 1651 exact states, 150974 actual callbacks, 27 concrete private ticks and 23 inter-tick joins. The four complete private tick/gate frames have two tints and no nonzero pair. Unrestricted allocator and coefficient/context producers remain open. Passes 23/24 strengthening: 25 new actual private four-tint complete integration ticks, 21 exact inter-tick joins, four complete tick/gate frames; no full private clock or initialization proof."
     },
     {
       "id": "time-vector-transport",
@@ -1152,10 +1157,13 @@
         "evidence/qualification/native-material-vector-v2/color-summary.json",
         "native/verify-native-material-color-cancellation.py",
         "evidence/qualification/native-material-vector-v2/physical-baseline.json",
-        "evidence/qualification/native-material-vector-v2/physical-strengthening.json"
+        "evidence/qualification/native-material-vector-v2/physical-strengthening.json",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual. Pass 23: 970 complete actual mixed add/sub/scale/norm joins, including two-key HDR dictionaries and 547 uniquely nested typed HDR operand/result joins. Explicit resolved constructor/decoder and ordered mixed arithmetic in Rust/JS; 231 getter and 211 setter calls independently reproduce fields. Same-phase value identity is not full object lineage. Automatic private material construction, native allocator, nonzero focus, stateful finish/merge and optical writer remain open.",
-      "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations."
+      "limitation": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual. Pass 23: 970 complete actual mixed add/sub/scale/norm joins, including two-key HDR dictionaries and 547 uniquely nested typed HDR operand/result joins. Explicit resolved constructor/decoder and ordered mixed arithmetic in Rust/JS; 231 getter and 211 setter calls independently reproduce fields. Same-phase value identity is not full object lineage. Automatic private material construction, native allocator, nonzero focus, stateful finish/merge and optical writer remain open. Passes 23/24 strengthening: New 261 four-tint typed arithmetic joins, keys 1,2,4,8 and observed twelve traversal permutations; automatic producer and nonzero focus remain open.",
+      "qualification": "Pinned native dispatch and exact causal operand replay; independent resolved runtime implementations. Passes 23/24 strengthening: New 261 four-tint typed arithmetic joins, keys 1,2,4,8 and observed twelve traversal permutations; automatic producer and nonzero focus remain open."
     },
     {
       "id": "time-initialization",
@@ -1221,10 +1229,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open.",
-      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open."
+      "limitation": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open. Passes 23/24 strengthening: 49 complete motion gate observations, one discovery full four-norm normal finish and one partial-motion residual continuation; no true early flag or held-out full terminal. Seventeen actual post-tick projections verify runtime high-motion continuation.",
+      "qualification": "Direct native causal observations with independent deterministic production replay, bounded to retained scope. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 24: whole mixed vector normal gate verified in public sequences, 129 spring-merge terminal and 360 cross-family terminal samples; four private tick-to-gate observations, 24 false early flags, no true flag. 53 exact actual scalar residual-position joins and seven old light-white descriptor differences eliminated; 45 prior black/alpha words and 28 new black/alpha words remain. Physical early-finish and private output producer open. Passes 23/24 strengthening: 49 complete motion gate observations, one discovery full four-norm normal finish and one partial-motion residual continuation; no true early flag or held-out full terminal. Seventeen actual post-tick projections verify runtime high-motion continuation."
     },
     {
       "id": "time-retarget",
@@ -1263,10 +1276,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins.",
-      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins."
+      "limitation": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins. Passes 23/24 strengthening: 60 additional merge boundary events retained, not complete private state transport.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations. Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md. Pass 24: 180 exact mixed public retargets with same-time, rapid reversal, interrupted blend and gap controls. 46 retained private merge boundary events are not full merge state joins. Passes 23/24 strengthening: 60 additional merge boundary events retained, not complete private state transport."
     },
     {
       "id": "time-nonspring",
@@ -2736,10 +2754,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof.",
-      "qualification": "Retained exact native specialized and generic instruction ranges; direct native SwiftUI animate/velocity batch plus independent Python, Rust and JavaScript bit-exact replays. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof."
+      "limitation": "Exact finite resolved fixed-step integration for Float32 and Float64 scalar and nested four-lane Float64 pair arithmetic with explicit coefficients; excludes nonfinite states, arbitrary private vectors, producer and early finish. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof. Passes 23/24 strengthening: Preserves previous finite proof scope; 25 concrete private four-tint ticks extend bounded mixed evidence.",
+      "qualification": "Retained exact native specialized and generic instruction ranges; direct native SwiftUI animate/velocity batch plus independent Python, Rust and JavaScript bit-exact replays. Pass 24: existing finite scalar/pair native proof scope unchanged. Actual mixed public arithmetic callbacks and 27 private two-tint ticks independently replay in bounded additional domain, no arbitrary private vector proof. Passes 23/24 strengthening: Preserves previous finite proof scope; 25 concrete private four-tint ticks extend bounded mixed evidence."
     },
     {
       "id": "time-spring-resolved-clock",
@@ -2761,10 +2784,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference.",
-      "qualification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference."
+      "limitation": "Resolved internal fixed-step clock, tick overshoot and gap greater than one second reset to elapsed minus 1/60; finite admitted caller times only, no physical display/transaction clock claim. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference. Passes 23/24 strengthening: Preserves existing resolved-clock proof; new late frame observations deliberately do not infer native clock from debugger timing.",
+      "qualification": "Native instruction-derived clock branch and increments, verified across explicit irregular time samples and gap controls in three independent replays. Pass 24: existing finite caller-clock proof scope unchanged. New mixed public irregular, same-time and greater-than-one-second gap sequences; no native presentation clock inference. Passes 23/24 strengthening: Preserves existing resolved-clock proof; new late frame observations deliberately do not infer native clock from debugger timing."
     },
     {
       "id": "time-spring-resolved-merge",
@@ -2790,10 +2818,15 @@
         "native/verify-native-mixed-spring-face.py",
         "native/verify-native-mixed-spring-physical.py",
         "tests/native_mixed_spring.rs",
-        "tests/native-mixed-spring.test.mjs"
+        "tests/native-mixed-spring.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
-      "limitation": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed.",
-      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed."
+      "limitation": "Resolved finite Float32 scalar, Float64 scalar and nested four-lane Float64 spring-to-spring merges, with off-frame and repeated interruption; private material vectors and other automatic producer behavior remain open. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed. Passes 23/24 strengthening: 60 new boundary events, no unrestricted private merge state proof.",
+      "qualification": "Direct native deterministic animation contexts and independent bit-exact replay, bounded to retained configurations. Pass 24: 180 exact mixed public merges preserve pre-merge momentum/acceleration and sample old position; private full merge state not observed. Passes 23/24 strengthening: 60 new boundary events, no unrestricted private merge state proof."
     },
     {
       "id": "time-spring-cross-family-handoff",
@@ -3283,10 +3316,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified. Pass 23: 401 exact complete mixed additions/subtractions, 41 sparse cancellations, six observed semantic style keys per run; private slot/hash allocation and arbitrary key equality remain open.",
-      "qualification": "178 direct causal private add/subtract joins (89 held-out Clear), 172 multi-key and ten cancellations, pinned dispatch target and independent exact Python/Rust/JS numerical replay."
+      "limitation": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified. Pass 23: 401 exact complete mixed additions/subtractions, 41 sparse cancellations, six observed semantic style keys per run; private slot/hash allocation and arbitrary key equality remain open. Passes 23/24 strengthening: Additional 142 exact whole-vector add/subtracts in expanded native dictionary contexts; allocation and arbitrary equality remain open.",
+      "qualification": "178 direct causal private add/subtract joins (89 held-out Clear), 172 multi-key and ten cancellations, pinned dispatch target and independent exact Python/Rust/JS numerical replay. Passes 23/24 strengthening: Additional 142 exact whole-vector add/subtracts in expanded native dictionary contexts; allocation and arbitrary equality remain open."
     },
     {
       "id": "time-material-sparse-scale-resolved",
@@ -3306,10 +3342,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope.",
-      "qualification": "Retained native typed scaling instruction body, 80 causal nonzero multikey scale calls at all five native spring integration call sites and exact independent Python/Rust/JS replay."
+      "limitation": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope. Passes 23/24 strengthening: 125 exact additional mixed scale operations preserve previously proved finite nonzero multiplication scope.",
+      "qualification": "Retained native typed scaling instruction body, 80 causal nonzero multikey scale calls at all five native spring integration call sites and exact independent Python/Rust/JS replay. Passes 23/24 strengthening: 125 exact additional mixed scale operations preserve previously proved finite nonzero multiplication scope."
     },
     {
       "id": "time-material-mixed-norm-join",
@@ -3329,10 +3368,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join. Pass 23: 200 exact complete norms, 197 matching actual extra table identity/slot/payload/result joins, 58 with simultaneous nonzero scalar, sparse and extra components. Actual two-key extra order observed; runtime takes explicit permutations. All private pairs numerically zero, including negative zero. Nonzero private pair, arbitrary allocator and finish policy remain open.",
-      "qualification": "30 actual mixed norm input/partial/extra/return joins, 26 with nonempty sparse entries and all 30 with nonzero observed extra norm; exact independent Python/Rust/JS replay."
+      "limitation": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join. Pass 23: 200 exact complete norms, 197 matching actual extra table identity/slot/payload/result joins, 58 with simultaneous nonzero scalar, sparse and extra components. Actual two-key extra order observed; runtime takes explicit permutations. All private pairs numerically zero, including negative zero. Nonzero private pair, arbitrary allocator and finish policy remain open. Passes 23/24 strengthening: 102 exact additional norms, 90 four-tint and 32 four-tint plus nonzero scalar/sparse; twelve native traversal permutations. Nonzero private pair remains unobserved.",
+      "qualification": "30 actual mixed norm input/partial/extra/return joins, 26 with nonempty sparse entries and all 30 with nonzero observed extra norm; exact independent Python/Rust/JS replay. Passes 23/24 strengthening: 102 exact additional norms, 90 four-tint and 32 four-tint plus nonzero scalar/sparse; twelve native traversal permutations. Nonzero private pair remains unobserved."
     },
     {
       "id": "time-material-hdr-arithmetic-resolved",
@@ -3354,10 +3396,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open. Pass 23: 261 uniquely nested add/sub and 286 uniquely nested scale triples, actual numeric two-key dictionary witnesses. Exact concrete typed mixed arithmetic. Private same-key differing metadata not observed; retained public distinct-metadata evidence and private producer blocker preserved.",
-      "qualification": "360 causal native concrete HDR arithmetic calls including 180 held-out, exact Float32 operands/results; nine pinned arithmetic instruction bodies; independent Python/Rust/JS replay. Public HDR batch expands coverage by 15360 exact arithmetic calls and differing metadata operands."
+      "limitation": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open. Pass 23: 261 uniquely nested add/sub and 286 uniquely nested scale triples, actual numeric two-key dictionary witnesses. Exact concrete typed mixed arithmetic. Private same-key differing metadata not observed; retained public distinct-metadata evidence and private producer blocker preserved. Passes 23/24 strengthening: Expanded native keyed arithmetic to four simultaneous tints, 261 four-tint whole-vector operations independently replayed; not new nested HDR dispatch or unequal same-key metadata proof.",
+      "qualification": "360 causal native concrete HDR arithmetic calls including 180 held-out, exact Float32 operands/results; nine pinned arithmetic instruction bodies; independent Python/Rust/JS replay. Public HDR batch expands coverage by 15360 exact arithmetic calls and differing metadata operands. Passes 23/24 strengthening: Expanded native keyed arithmetic to four simultaneous tints, 261 four-tint whole-vector operations independently replayed; not new nested HDR dispatch or unequal same-key metadata proof."
     },
     {
       "id": "time-material-hdr-norm-resolved",
@@ -3376,10 +3421,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion.",
-      "qualification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded."
+      "limitation": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion. Passes 23/24 strengthening: 102 actual whole-vector/extra reduction results preserve existing four-Float32-square proof; no change to primitive proof domain.",
+      "qualification": "Actual native dispatch from DesignLibrary extra norm to SwiftUICore Color.ResolvedHDR._Animatable.magnitudeSquared; pinned 48-byte body and 72 complete causal live four-lane joins, independent exact Python/Rust/JS. Four incomplete joins excluded. Passes 23/24 strengthening: 102 actual whole-vector/extra reduction results preserve existing four-Float32-square proof; no change to primitive proof domain."
     },
     {
       "id": "time-material-extra-norm-reduction",
@@ -3398,10 +3446,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified. Pass 23: 234 complete extra reductions, including 135 two-key reductions and 369 components, actual observed slot traversal joined to 20-byte storage and HDR magnitude operands. Slot order changes for equal key words; arbitrary key meanings, allocation and larger dictionaries remain open.",
-      "qualification": "Pinned native extra norm reduction body, direct observed component/partial/return joins; independent native resolved HDR and mixed norm composition."
+      "limitation": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified. Pass 23: 234 complete extra reductions, including 135 two-key reductions and 369 components, actual observed slot traversal joined to 20-byte storage and HDR magnitude operands. Slot order changes for equal key words; arbitrary key meanings, allocation and larger dictionaries remain open. Passes 23/24 strengthening: 90 actual four-tint norm reductions, twelve observed orders; actual semantic key allocation remains open.",
+      "qualification": "Pinned native extra norm reduction body, direct observed component/partial/return joins; independent native resolved HDR and mixed norm composition. Passes 23/24 strengthening: 90 actual four-tint norm reductions, twelve observed orders; actual semantic key allocation remains open."
     },
     {
       "id": "time-material-hdr-encode-resolved",
@@ -3515,10 +3566,13 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS23_24_STRENGTHENING.md",
+        "evidence/qualification/native-mixed-strengthening-v1/receipt.json",
+        "native/verify-native-mixed-strengthening.py"
       ],
-      "limitation": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open. Pass 23: six actual semantic keys per run and all six occupy different slot/extent pairs within each run. 401 exact mixed add/sub joins use semantic field identity; arbitrary payload-bearing Base, private key construction and hash allocation open.",
-      "qualification": "Two independent mounted style/tint/scheme transition batches, 1168 sparse coefficient entries, 11 exact cancellations, bit-exact independent Python/Rust/JS replay of all 200 joins."
+      "limitation": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open. Pass 23: six actual semantic keys per run and all six occupy different slot/extent pairs within each run. 401 exact mixed add/sub joins use semantic field identity; arbitrary payload-bearing Base, private key construction and hash allocation open. Passes 23/24 strengthening: Observed larger concrete material dictionaries with exact sparse coefficients; automatic semantic allocation remains open.",
+      "qualification": "Two independent mounted style/tint/scheme transition batches, 1168 sparse coefficient entries, 11 exact cancellations, bit-exact independent Python/Rust/JS replay of all 200 joins. Passes 23/24 strengthening: Observed larger concrete material dictionaries with exact sparse coefficients; automatic semantic allocation remains open."
     },
     {
       "id": "time-material-focus-coordinate",
