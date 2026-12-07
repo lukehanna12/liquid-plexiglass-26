@@ -516,6 +516,10 @@ jobs:
   temporal-integration-webgpu:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -524,10 +528,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: mkdir -p temporal-qualification
-      - run: LP_TEMPORAL_EVIDENCE=temporal-qualification/attachment.json node scripts/native-temporal-frame-gpu-check.mjs
+      - run: LP_TEMPORAL_SHARD=${{ matrix.shard }} LP_TEMPORAL_SHARDS=8 LP_TEMPORAL_EVIDENCE=temporal-qualification/attachment.json node scripts/native-temporal-frame-gpu-check.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: temporal-integration-webgpu
+          name: temporal-integration-webgpu-${{ matrix.shard }}
           path: temporal-qualification/attachment.json
           retention-days: 7
 
@@ -578,9 +582,9 @@ jobs:
           path: time-qualification
       - uses: actions/download-artifact@v4
         with:
-          name: temporal-integration-webgpu
+          pattern: temporal-integration-webgpu-*
           path: temporal-qualification
-      - run: node scripts/verify-temporal-integration.mjs temporal-qualification/attachment.json
+      - run: node scripts/verify-temporal-integration.mjs temporal-qualification
       - run: node scripts/verify-time-scheduling.mjs time-qualification/attachment.json
       - run: node scripts/verify-spatial-strengthening.mjs spatial-qualification
       - run: node scripts/verify-compositor-lineage.mjs compositor-qualification
