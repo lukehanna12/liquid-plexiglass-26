@@ -675,10 +675,84 @@ export function nativeResolvedContainerOwnership(previous,current){
  const changes=(a,b)=>[...b.keys(),...Array.from(a.keys()).filter(k=>!b.has(k))].map(id=>({id,previous:a.get(id)??null,current:b.get(id)??null}));
  return freezeData({groups:changes(pg,cg),elements:changes(pe,ce)});
 }
+// The inactive material's low short side and the short side of the
+// greatest-area ordered member are distinct selectors. First wins exact
+// area ties in the admitted ordered rounded-rectangle domain.
+export function nativeInactiveContainerMaterialDimensions(rects){
+ if(!Array.isArray(rects)||!rects.length)throw RangeError("Invalid inactive material rectangles");
+ let lo=Infinity,hi=0,area=-1;
+ for(const r of rects){
+  if(!Array.isArray(r)||r.length!==4||!finite(r)||r[2]<1||r[3]<1||!Number.isFinite(r[2]*r[3]))throw RangeError("Invalid inactive material rectangle");
+  const d=Math.min(r[2],r[3]),a=r[2]*r[3];lo=Math.min(lo,d);
+  if(a>area){area=a;hi=d;}
+ }
+ return Object.freeze([lo,hi]);
+}
+// Independent Float32 narrowing of the full-precision phase and complement.
+export function nativeInactiveContainerBlurAlphas(phase){
+ if(!unit(phase))throw RangeError("Invalid inactive blur phase");
+ const f=Math.fround,p=f(phase),c=f(1-phase);
+ const a=x=>f(p*f(p+f(f(x)*c)));
+ return Object.freeze([p,a(.2),a(.2),a(.4)]);
+}
+// Bounded per-style/per-parent logical registration, not physical layer IDs.
+// Retain view+effect+namespace identity; append fresh registrations in
+// declarative order. Same effect under a replacement view is still new.
+export function nativeResolvedContainerRegistrations(previous,current){
+ const validate=xs=>{
+  if(!Array.isArray(xs))throw RangeError("Invalid container registrations");
+  const views=new Set(),effects=new Map();
+  for(const x of xs){
+   if(!x||![x.viewId,x.effectId,x.namespace].every(key)||views.has(x.viewId))throw RangeError("Invalid or duplicate view registration");
+   views.add(x.viewId);
+   if(!effects.has(x.namespace))effects.set(x.namespace,new Set());
+   const e=effects.get(x.namespace);if(e.has(x.effectId))throw RangeError("Ambiguous effect registration");e.add(x.effectId);
+  }
+ };
+ validate(previous);validate(current);
+ const same=(a,b)=>a.viewId===b.viewId&&a.effectId===b.effectId&&a.namespace===b.namespace;
+ const currByView=new Map(current.map((x,i)=>[x.viewId,i])),prevByView=new Map(previous.map((x,i)=>[x.viewId,i]));
+ const oldByEffect=new Map();previous.forEach((x,i)=>{if(!oldByEffect.has(x.namespace))oldByEffect.set(x.namespace,new Map());oldByEffect.get(x.namespace).set(x.effectId,i);});
+ const retained=[],added=[],removed=[];
+ previous.forEach((x,i)=>{const j=currByView.get(x.viewId);if(j!==undefined&&same(x,current[j]))retained.push({currentIndex:j,priorIndex:i,kind:"retained"});else removed.push(i);});
+ current.forEach((x,i)=>{const j=prevByView.get(x.viewId);if(j!==undefined&&same(previous[j],x))return;
+  const k=oldByEffect.get(x.namespace)?.get(x.effectId);
+  added.push({currentIndex:i,priorIndex:k??null,kind:k===undefined?"new":"replacement"});
+ });
+ return freezeData({ordered:[...retained,...added],removed});
+}
+// Stable non-key Regular rounded rectangles; explicit native half-point
+// geometry grid. No wall-clock inference, no captured geometry input.
+// For interrupted animations the older solver continues to advance while
+// the newer animation interpolates from its current unrounded position.
+export function nativeResolvedContainerMorph({owner,previous,target,scheme,spacing,edgeScale}){
+ if(!owner||![owner.parentId,owner.groupId,owner.sourceId].every(key)||!Number.isSafeInteger(owner.index)||owner.index<0||
+    !["light","dark"].includes(scheme)||!Number.isFinite(spacing)||spacing<0||edgeScale!==2)
+  throw RangeError("Invalid stable container morph");
+ const reg=nativeResolvedContainerRegistrations(previous,target);
+ if(!reg.ordered.length||reg.removed.length||reg.ordered.some(x=>x.kind!=="retained"))throw RangeError("Unresolved changing morph registrations");
+ const valid=r=>Array.isArray(r)&&r.length===4&&finite(r)&&r[0]>=0&&r[1]>=0&&r[2]>=14&&r[3]>=14;
+ const lerp=(a,b,p)=>a.map((x,i)=>x+(b[i]-x)*p);
+ const q=x=>Math.floor(2*x+.5)/2;
+ const ids=new Set();
+ const members=reg.ordered.map(x=>{
+  const a=previous[x.priorIndex],b=target[x.currentIndex];
+  if(!valid(a.rect)||!valid(b.rect)||!key(b.elementId)||ids.has(b.elementId)||!unit(b.phase)||
+     !valid(b.priorTarget)||!unit(b.priorPhase)||a.cornerRadius!==7||b.cornerRadius!==7)throw RangeError("Invalid stable morph member");
+  ids.add(b.elementId);
+  const [l,t,w,h]=lerp(lerp(a.rect,b.priorTarget,b.priorPhase),b.rect,b.phase);
+  if(!finite([l,t,w,h,l+w,t+h])||![l,t,l+w,t+h].every(x=>Number.isSafeInteger(Math.floor(2*x+.5))))throw RangeError("Unqualified native edge grid extent");
+  const rect=[q(l),q(t),q(l+w)-q(l),q(t+h)-q(t)];
+  return {id:b.elementId,logicalId:b.viewId,rect,cornerRadius:7};
+ });
+ const [lo,hi]=nativeInactiveContainerMaterialDimensions(members.map(x=>x.rect));
+ const group=nativeResolvedContainerGroup({groupId:owner.groupId,sourceId:owner.sourceId,spacing,elements:members,material:{style:"regular",scheme,profile:"inactive",minDimension:lo,maxDimension:hi,progress:1}});
+ return freezeData({parentId:owner.parentId,index:owner.index,role:"stable",phase:1,faceOpacity:1,refractionDistances:[-1,-.5],bleedDistances:[1,0],group,members});
+}
 // Bounded full-group transfer between separate mounted containers. Phase is
 // a resolved solver output, not wall time or the narrowed face-opacity word.
 // Owner identities are explicitly supplied by the host at this frame.
-export function nativeResolvedContainerTransfer({from,to,members,style,scheme,spacing,phase}){
+export function nativeResolvedContainerTransfer({from,to,members,style,scheme,spacing,phase,targetOrder=null}){
  if(!from||!to||![from.parentId,from.groupId,from.sourceId,to.parentId,to.groupId,to.sourceId].every(key)||
     from.parentId===to.parentId||from.groupId===to.groupId||from.sourceId===to.sourceId||
     ![from.index,to.index].every(i=>Number.isSafeInteger(i)&&i>=0)||from.index===to.index||
@@ -691,13 +765,15 @@ export function nativeResolvedContainerTransfer({from,to,members,style,scheme,sp
      !Number.isFinite(m.cornerRadius)||m.cornerRadius<0||m.cornerRadius>Math.min(...m.rect.slice(2))/2)throw RangeError("Invalid resolved transfer member");
   logical.add(m.id);generations.add(m.fromId);generations.add(m.toId);
  }
+ const byId=new Map(members.map(m=>[m.id,m]));
+ if(targetOrder!==null&&(!Array.isArray(targetOrder)||targetOrder.length!==members.length||new Set(targetOrder).size!==members.length||targetOrder.some(id=>!byId.has(id))))throw RangeError("Invalid target transfer order");
+ const targetMembers=targetOrder===null?members:targetOrder.map(id=>byId.get(id));
  const branch=(owner,progress,role)=>{
-  const expanded=members.map(m=>{
+  const expanded=(role==="incoming"?targetMembers:members).map(m=>{
    const [x,y,w,h]=m.rect,dx=(1-progress)*Math.min(8,.1*w),dy=(1-progress)*Math.min(8,.1*h);
    return {id:role==="outgoing"?m.fromId:m.toId,logicalId:m.id,rect:[x-dx,y-dy,w+2*dx,h+2*dy],cornerRadius:m.cornerRadius};
   });
-  const ds=expanded.map(m=>Math.min(m.rect[2],m.rect[3]));
-  const extrema=ds.reduce(([lo,hi],d)=>[Math.min(lo,d),Math.max(hi,d)],[Infinity,0]);
+  const extrema=nativeInactiveContainerMaterialDimensions(expanded.map(m=>m.rect));
   const group=nativeResolvedContainerGroup({groupId:owner.groupId,sourceId:owner.sourceId,spacing,elements:expanded,
    material:{style,scheme,profile:"inactive",minDimension:extrema[0],maxDimension:extrema[1],progress}});
   return {parentId:owner.parentId,index:owner.index,role,phase:progress,faceOpacity:Math.fround(progress),
@@ -711,7 +787,7 @@ export function nativeResolvedContainerTransfer({from,to,members,style,scheme,sp
 // Bind the admitted inactive transfer scalars to the existing LPH layout.
  // Exact blur alpha producer, current color matrices, Context, and capture
  // remain explicit inputs. This is not an observed native raw binding join.
-export function resolveNativeContainerTransferBinding(branch,binding,inputs,blurAlphas){
+export function resolveNativeContainerTransferBinding(branch,binding,inputs,blurAlphas=nativeInactiveContainerBlurAlphas(branch?.phase)){
  const p=branch?.group?.filter,m=branch?.group?.material;
  if(!p||m?.profile!=="inactive"||branch.phase!==m.progress||!(branch.phase>0&&branch.phase<=1)||
     !Array.isArray(blurAlphas)||blurAlphas.length!==4||!blurAlphas.every(unit)||

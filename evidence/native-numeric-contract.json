@@ -42,6 +42,7 @@
         "docs/PASS20_HANDOFF.md",
         "docs/PASS21_STRENGTHENING.md",
         "docs/PASS25_HANDOFF.md",
+        "docs/PASS25_STRENGTHENING.md",
         "evidence/qualification/native-animation-strengthening-v1/frames-receipt.json",
         "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
@@ -49,6 +50,8 @@
         "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
         "evidence/qualification/native-container-transfer-v1/optical-receipt.json",
         "evidence/qualification/native-container-transfer-v1/receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
@@ -61,14 +64,20 @@
         "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "native/container-v1/verify-transfer-optics.py",
         "native/container-v1/verify-transfer.py",
+        "native/container-v1/verify-transition-optics.py",
+        "native/container-v1/verify-transition-physical.py",
+        "native/container-v1/verify-transition-strengthening.py",
         "native/temporal-frame-v1/mounted.py",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/strengthening.py",
         "native/temporal-frame-v1/unmarked.py",
         "scripts/native-container-transfer-gpu-check.mjs",
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
         "tests/native-container-transfer.test.mjs",
+        "tests/native-container-transition-strengthening.test.mjs",
         "tests/native-temporal-frame.test.mjs",
         "tests/native_container_transfer.rs",
+        "tests/native_container_transition_strengthening.rs",
         "tests/native_temporal_frame.rs",
         "web/precision.mjs"
       ],
@@ -87,7 +96,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference. Pass 25: actual callback phase to explicit resolved transfer geometry/optical consumer, 20480 independent native owned direct shader words, 2048 separate owned CPU/Apple GPU transfer channels max 1.1920928955078125e-7. User reported partial diagnostic-window occlusion/shadow; mounted graph only, no actual native screen, frame/resource or unobstructed active-window proof."
+      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference. Pass 25: actual callback phase to explicit resolved transfer geometry/optical consumer, 20480 independent native owned direct shader words, 2048 separate owned CPU/Apple GPU transfer channels max 1.1920928955078125e-7. User reported partial diagnostic-window occlusion/shadow; mounted graph only, no actual native screen, frame/resource or unobstructed active-window proof. Pass 25 strengthening: 55296 native raw output words independently reproduced by Python, Rust, JS, physical Apple WGSL; automatic morph and transfer owned CPU/GPU 16 branches/2048 channels max 5.960464477539063e-8. Prior user-reported diagnostic window obstruction/shadow retained; no original mounted output, active-window or native compositor source/presentation equivalence."
     },
     {
       "id": "comp-source-over",
@@ -765,16 +774,25 @@
       "evidence": [
         "docs/NATIVE_CONTAINER_V1.md",
         "docs/PASS25_HANDOFF.md",
+        "docs/PASS25_STRENGTHENING.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-container-transfer-v1/optical-receipt.json",
         "evidence/qualification/native-container-transfer-v1/receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
         "evidence/qualification/native-container-v1/receipt.json",
         "native/container-v1/verify-transfer-optics.py",
         "native/container-v1/verify-transfer.py",
+        "native/container-v1/verify-transition-optics.py",
+        "native/container-v1/verify-transition-physical.py",
+        "native/container-v1/verify-transition-strengthening.py",
         "native/container-v1/verify.py",
         "scripts/native-container-transfer-gpu-check.mjs",
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
         "tests/native-container-transfer.test.mjs",
-        "tests/native_container_transfer.rs"
+        "tests/native-container-transition-strengthening.test.mjs",
+        "tests/native_container_transfer.rs",
+        "tests/native_container_transition_strengthening.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -784,7 +802,7 @@
         "web/api-core.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "728 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, current traversal group order, retained registration order for named members, explicitly resolved nonanimated remove/append replacement; arbitrary private registration, animated replacement, active/interacting scenes and generation allocation open. Pass 25: 420 new mounted frames, 945 named SDF source and separate model/presentation envelope joins, 1644 elements; 568 group creations, 556 removals, 377 retained, ten group order changes, 989/967/655 element creations/removals/retained. No surviving element owner or order change. Explicit dual-source transfer; no native allocation or automatic matching."
+      "residual": "728 owned mounted frames; eligible style/scheme shared group, namespace isolation, spacing as smoothness, current traversal group order, retained registration order for named members, explicitly resolved nonanimated remove/append replacement; arbitrary private registration, animated replacement, active/interacting scenes and generation allocation open. Pass 25: 420 new mounted frames, 945 named SDF source and separate model/presentation envelope joins, 1644 elements; 568 group creations, 556 removals, 377 retained, ten group order changes, 989/967/655 element creations/removals/retained. No surviving element owner or order change. Explicit dual-source transfer; no native allocation or automatic matching. Pass 25 strengthening: 345 additional mounted frames, 475 named SDF and model/presentation envelope joins; 82 registration group-frames, 172 elements; logical view/effect/namespace separate from actual generation and per-branch traversal. 60 ordered transfer frames have different source/target member order. No native allocation or general implicit matching claim."
     },
     {
       "id": "geometry-container-material",
@@ -795,17 +813,26 @@
         "docs/NATIVE_CONTAINER_V1.md",
         "docs/NATIVE_MATERIAL_V1.md",
         "docs/PASS25_HANDOFF.md",
+        "docs/PASS25_STRENGTHENING.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-container-transfer-v1/optical-receipt.json",
         "evidence/qualification/native-container-transfer-v1/receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
         "evidence/qualification/native-container-v1/receipt.json",
         "evidence/qualification/native-material-v1/receipt.json",
         "native/container-v1/verify-transfer-optics.py",
         "native/container-v1/verify-transfer.py",
+        "native/container-v1/verify-transition-optics.py",
+        "native/container-v1/verify-transition-physical.py",
+        "native/container-v1/verify-transition-strengthening.py",
         "native/container-v1/verify.py",
         "scripts/native-container-transfer-gpu-check.mjs",
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
         "tests/native-container-transfer.test.mjs",
-        "tests/native_container_transfer.rs"
+        "tests/native-container-transition-strengthening.test.mjs",
+        "tests/native_container_transfer.rs",
+        "tests/native_container_transition_strengthening.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -813,7 +840,7 @@
         "types/index.d.mts",
         "web/api-core.mjs"
       ],
-      "residual": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open. Pass 15: finite static resolved profile scalar precision verified; prior 90 residuals isolated as 80 temporal extrema and 10 insertion min/phase fields, 48 unresolved groups. No historical selector inferred. Pass 25: expanded inactive dimensions and phase reconstruct 1728 fields within 1e-6, 864 at full-clock binary64 roundoff; 12/96 blur candidate residuals, explicit actual blur alphas. Prior 90 temporal fields/48 unresolved groups remain. No automatic tint/mixed material or active-window qualification."
+      "residual": "874/900 candidate inactive group scalar matches (16,110/16,200 fields), 90 residual fields in 26 groups, 48 nonempty groups unresolved. Explicit phase/material dimensions separate from geometry; automatic private selector, raw offscreen material handoff, active/interacting scenes and actual resource lineage open. Pass 15: finite static resolved profile scalar precision verified; prior 90 residuals isolated as 80 temporal extrema and 10 insertion min/phase fields, 48 unresolved groups. No historical selector inferred. Pass 25: expanded inactive dimensions and phase reconstruct 1728 fields within 1e-6, 864 at full-clock binary64 roundoff; 12/96 blur candidate residuals, explicit actual blur alphas. Prior 90 temporal fields/48 unresolved groups remain. No automatic tint/mixed material or active-window qualification. Pass 25 strengthening: area-selected high short dimension and smallest short-side low, first exact area tie in observed order. Pass14 900 admitted groups: 90 residual fields become 10 in six groups, no regression, 48 unadmitted groups remain. 5346 exact-within-existing-tolerance new scalar fields from 297 groups. Exact alpha producer 824 Float32 words; prior 12/96 varying residuals eliminated. Private mixed vector/tint/descriptor lineage remains open."
     },
     {
       "id": "geometry-container-union",
@@ -1044,6 +1071,7 @@
         "docs/NATIVE_BINDING_V1.md",
         "docs/NATIVE_BINDING_V2.md",
         "docs/PASS25_HANDOFF.md",
+        "docs/PASS25_STRENGTHENING.md",
         "docs/RESOLVED_FILTER.md",
         "evidence/qualification/native-binding-v1/receipt.json",
         "evidence/qualification/native-binding-v1/webgpu-apple.json",
@@ -1052,13 +1080,21 @@
         "evidence/qualification/native-binding-v2/webgpu-apple.json",
         "evidence/qualification/native-container-transfer-v1/optical-receipt.json",
         "evidence/qualification/native-container-transfer-v1/receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
         "native/binding-v1/verify.py",
         "native/binding-v2/verify.py",
         "native/container-v1/verify-transfer-optics.py",
         "native/container-v1/verify-transfer.py",
+        "native/container-v1/verify-transition-optics.py",
+        "native/container-v1/verify-transition-physical.py",
+        "native/container-v1/verify-transition-strengthening.py",
         "scripts/native-container-transfer-gpu-check.mjs",
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
         "tests/native-container-transfer.test.mjs",
-        "tests/native_container_transfer.rs"
+        "tests/native-container-transition-strengthening.test.mjs",
+        "tests/native_container_transfer.rs",
+        "tests/native_container_transition_strengthening.rs"
       ],
       "registeredSourcePaths": [
         "rust/air_foreground.rs",
@@ -1079,7 +1115,7 @@
         "web/api-core.mjs",
         "web/native-filter.mjs"
       ],
-      "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2: template-free bounded static inactive AppKit analytic producer composes existing geometry/material/face/blur producers in Rust and JS. 72 exact live copy/bind/draw joins (48 distinct payloads, 12,672 bytes); independent same-draw cache scale, transformed CPU blur and analytic shadow offsets/alpha. Explicit resolved appearance, actual capture dimensions and selected scale, Clear/light shadow alpha and unit EDR/clamp required. Source texture slot identity joined at encoder but private source texels/lineage, automatic ordinary bleed/foreground producers and arbitrary Context remain unresolved. Pass 25: 48 explicit transfer scalar-to-binding projections, actual observed alpha inputs preserve raw coincident distance lanes; separate constant-first normalized owned binding, 20 direct cases and positive dead inverse controls 20480 exact words, constant-last 7695 residuals. No actual native mounted argument/source-resource join."
+      "residual": "Retained 224/264/272 byte layout and preserved unknown words; full runtime program/packing policy. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2: template-free bounded static inactive AppKit analytic producer composes existing geometry/material/face/blur producers in Rust and JS. 72 exact live copy/bind/draw joins (48 distinct payloads, 12,672 bytes); independent same-draw cache scale, transformed CPU blur and analytic shadow offsets/alpha. Explicit resolved appearance, actual capture dimensions and selected scale, Clear/light shadow alpha and unit EDR/clamp required. Source texture slot identity joined at encoder but private source texels/lineage, automatic ordinary bleed/foreground producers and arbitrary Context remain unresolved. Pass 25: 48 explicit transfer scalar-to-binding projections, actual observed alpha inputs preserve raw coincident distance lanes; separate constant-first normalized owned binding, 20 direct cases and positive dead inverse controls 20480 exact words, constant-last 7695 residuals. No actual native mounted argument/source-resource join. Pass 25 strengthening: independently derived full-precision phase/complement Float32 alphas and area scalars feed existing raw/normalized writer; 123 stable and 158 transfer branch projections. 54 offscreen owned raw/normalized controls 55296 exact words; actual mounted raw argument, Context/matrix/resource lineage still explicit."
     },
     {
       "id": "material-blur-helper",
@@ -4440,14 +4476,23 @@
       "rule": "Finite transition identity/materialize controls; arbitrary state, clock and optics unestablished.",
       "evidence": [
         "docs/PASS25_HANDOFF.md",
+        "docs/PASS25_STRENGTHENING.md",
         "docs/PUBLIC_INTERFACE.md",
         "evidence/qualification/native-container-transfer-v1/optical-receipt.json",
         "evidence/qualification/native-container-transfer-v1/receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
+        "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
         "native/container-v1/verify-transfer-optics.py",
         "native/container-v1/verify-transfer.py",
+        "native/container-v1/verify-transition-optics.py",
+        "native/container-v1/verify-transition-physical.py",
+        "native/container-v1/verify-transition-strengthening.py",
         "scripts/native-container-transfer-gpu-check.mjs",
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
         "tests/native-container-transfer.test.mjs",
-        "tests/native_container_transfer.rs"
+        "tests/native-container-transition-strengthening.test.mjs",
+        "tests/native_container_transfer.rs",
+        "tests/native_container_transition_strengthening.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -4462,7 +4507,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Finite matched/materialize/identity observations; continuous topology and optical transitions. Pass 25: 48 observed complementary full-group transfer frames, 24 with actual custom scalar callback time causally joined to both faces, 120 full-clock geometry elements and 864 scalar fields. Broad mixed/union/interruptions retained; private matching, topology, general solver/clock and automatic producer open."
+      "residual": "Finite matched/materialize/identity observations; continuous topology and optical transitions. Pass 25: 48 observed complementary full-group transfer frames, 24 with actual custom scalar callback time causally joined to both faces, 120 full-clock geometry elements and 864 scalar fields. Broad mixed/union/interruptions retained; private matching, topology, general solver/clock and automatic producer open. Pass 25 strengthening: actual old/new public callback phases reproduce 246 independently snapped stable geometry elements, 36 interrupted with 28 actual new delta joins; 90 grid controls, 42 midpoint elements. 79 plateau transfer frames and 36 immediate replacement group observations. Five off-plateau incoming frames retained, no general private clock/topology or arbitrary family dispatch."
     },
     {
       "id": "time-vector-transport",

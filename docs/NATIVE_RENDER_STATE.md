@@ -457,3 +457,7 @@ See [PASS23_24_STRENGTHENING.md](PASS23_24_STRENGTHENING.md). Four-key actual na
 ## Pass 25 bounded advance
 
 See [PASS25_HANDOFF.md](PASS25_HANDOFF.md). 420 mounted non-key layer frames, explicit complementary full-group transfer with actual callback time, expanded geometry and inactive material extrema, separate raw coincident and normalized binding, and 20,480 exact independent owned native optical words. Window occlusion/shadow was reported; no unobstructed mounted output claim. General identity/transition producer, original GPU resources, mixed material/interruptions and presentation remain open. Baseline and closure statuses unchanged.
+
+## Pass 25 subsequent strengthening
+
+See [PASS25_STRENGTHENING.md](PASS25_STRENGTHENING.md). Separate logical registration and native generation identity, explicit scale-2 edge snap from actual prior/new solver phases, independent incoming/outgoing member orders, area-selected material dimensions and exact independently narrowed phase/complement blur alpha transport. The 90 earlier material residuals are reduced to ten without new regressions, and the 12 earlier blur alpha residuals are eliminated within the observed domain. Native mounted optical output remains unqualified; owned direct shader and CPU/GPU replay separately match. No baseline or ledger status promotion.

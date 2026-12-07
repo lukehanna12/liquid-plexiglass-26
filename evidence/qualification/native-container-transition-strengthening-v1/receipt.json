@@ -1,0 +1,103 @@
+{
+  "startingCommit": "5dcdfe56625d775982baa20a90f5ed3c3e73ff10",
+  "target": "25F80 / Apple M2 / G14G",
+  "scope": "Owned non-key layer descriptor and public animation callbacks; prior user-reported occlusion/shadow retained. No unobstructed native optical, active-window or original GPU resource claim.",
+  "sources": {
+    "discovery.json": "b174753a3ab67ec3d39f7f41aee2f48442f1150b07404c5e6672311ef622a006",
+    "grid.json": "96d2fbb1864309c841647d1a6da8424a39607b5fb7f4218df8cbdfc8d3d34ccf",
+    "Strengthen.swift": "656716dbe2bcadb94003088b8d1c23ec9017858e04c7d69505e2dc302c5647f3",
+    "confirmation.json": "ab8d26465100ed77ca448e494bd25b45eff60fff24e47bd24398cea783c86c88",
+    "held.json": "769e8f8432be8a3bdbcabbcb9c940669986b58fb2b9f476bb1240c1d2525b990"
+  },
+  "prior": {
+    "evidence/qualification/native-container-v1/receipt.json": "99e4fa26dbce96b076b76433500bb0349565a384fb3201a2495b04f77944b81e",
+    "evidence/qualification/native-container-v1/groups.tsv": "622afa00fa88bab8d2e6eee12f138c07382108517b843f03a070c6a9dd131d46",
+    "evidence/qualification/native-container-transfer-v1/receipt.json": "4db3bdf65bb254e998ec53751e76200790d549ea21072eae964064cff26d7a55",
+    "evidence/qualification/native-container-transfer-v1/transfer.tsv": "ff1513a29f1153192997d18bf6a5bd153955705b6a73ca8dd88759ff1805b337",
+    "evidence/qualification/native-container-transfer-v1/discovery-dark.jsonl.gz": "41950aab9fbf65b404d593af5af2f5e9ea80857b070a2ace75d352648489659a",
+    "evidence/qualification/native-container-transfer-v1/discovery-light.jsonl.gz": "7357fc676874f6aef6aeff51273648a4576fd4093b5de500f1f64c39b2191f11",
+    "evidence/qualification/native-container-transfer-v1/held-dark.jsonl.gz": "79e5aded8db6dbeb3869d484ab71b55067dd69afffe70d23757bc8ac169de957",
+    "evidence/qualification/native-container-transfer-v1/held-light.jsonl.gz": "6110fea01454cd8dedca0fea52df9325df5385d57de9c5af69513c9edde1e0fa",
+    "evidence/qualification/native-container-transfer-v1/transfer-discovery-0-dark.jsonl.gz": "b4cb831f1a15fe8336c5320749a2313e196fe68f0ca0f9bfaf4d1776c4de3b7f",
+    "evidence/qualification/native-container-transfer-v1/transfer-discovery-1-dark.jsonl.gz": "151c29412849f0a47137ecf2367638db33d60803300179eadaa47718845e372d",
+    "evidence/qualification/native-container-transfer-v1/transfer-held-0-light.jsonl.gz": "4adb2ad7c0c82186f5466dde06b7f7f8ecb6fd5301dda906f5f54ae98b846f41",
+    "evidence/qualification/native-container-transfer-v1/transfer-held-1-light.jsonl.gz": "d2eb8a325ef428c0d383ce0d31c383f4a33337c74c9ca317549d39790ec47d61"
+  },
+  "runs": {
+    "confirmation-dark": {
+      "path": "confirmation-dark.jsonl.gz",
+      "sha256": "d0e2bcdcf66043c22c7484da738187ce08b362fcff68c8da8b51c42f2341612c",
+      "rawSHA256": "3bbacb693b2c9ea307ebbde402312ef237684ae11be6f007ddffcc5c5c133e32",
+      "stimuli": "confirmation.json"
+    },
+    "discovery-dark": {
+      "path": "discovery-dark.jsonl.gz",
+      "sha256": "d93cf736521a663ef91dc51a2b0de06cdf30cc58d945e1f76bb81b0f8e8b386a",
+      "rawSHA256": "83f7b11c16bfbdecf6aa5832050fd6d8adcc1f36baaf7bdea709b1f4440a4824",
+      "stimuli": "discovery.json"
+    },
+    "grid-light": {
+      "path": "grid-light.jsonl.gz",
+      "sha256": "477e98ad4b3a60719baa486a2b83fc2abc1cad2ac311d77574d9e434b8421a94",
+      "rawSHA256": "d3f996432c5be44d5b5785ae3d95b2b736b2e630db9f70b7cd8665aeccc03cf7",
+      "stimuli": "grid.json"
+    },
+    "held-light": {
+      "path": "held-light.jsonl.gz",
+      "sha256": "18c46a43a8e128fe48e9e9e298e9f479327cb8e06edece58b0ac914a89a2a7da",
+      "rawSHA256": "347a66b0d8b21ce5d647c58c46eb4e2a24c97c00ad61b7f886fea090872a9071",
+      "stimuli": "held.json"
+    }
+  },
+  "physical": {
+    "transition": {
+      "path": "physical-transition.json",
+      "sha256": "3f236956489e33612cc990a817b6efd1b751eb7f928e6eee93f1b6fd9b0e9374"
+    },
+    "transfer": {
+      "path": "physical-transfer.json",
+      "sha256": "da70c67778f8f656080d60a2306f23674b7c64623ad467e5171bc0a73b844184"
+    },
+    "baseline": {
+      "path": "physical-baseline.json",
+      "sha256": "880aaab99e5a12cf56b54537b0a463cc944ce7a238670838625df7fedf9719ae"
+    },
+    "strengthening": {
+      "path": "physical-strengthening.json",
+      "sha256": "944ffaf79e8f835405e8add837cadadd2e0fba9ceef507c09be6e1d11e1b8732"
+    },
+    "time-scheduling": {
+      "path": "physical-time-scheduling.json",
+      "sha256": "90a6032edf3514e7fed80acedc4456f289fc142daacaf16fd269410f844f72e7"
+    },
+    "spatial": {
+      "path": "physical-spatial.json",
+      "sha256": "adda2209280c7030b8a818e2fdb5e789e55a0853c5754debaf76781eb841c3ec"
+    },
+    "feedback-reducer": {
+      "path": "physical-feedback-reducer.json",
+      "sha256": "9bde48252c5e0b6c8dda85f45580eefe0891452a72d91f8df271815e58654ca1"
+    },
+    "feedback-optics": {
+      "path": "physical-feedback-optics.json",
+      "sha256": "63f5988aa69c309d6cf95012d02df46888de01e30c610b915e8777ce9dd2fc9d"
+    },
+    "feedback-backdrop": {
+      "path": "physical-feedback-backdrop.json",
+      "sha256": "f2056d88710fceab075b25aa7af31165337a2aa2c48fdbd369c84527dd5a0401"
+    },
+    "container": {
+      "path": "physical-container.json",
+      "sha256": "aabb0e025e9f0121ff7a6656e1cc15c01487dbeb3f408215323e06e7f02d1da2"
+    }
+  },
+  "opticalReceiptSHA256": "f37e61932bab9eebc72e509a70f0d1e3173f491ce58032fbfb91304e733ea42f",
+  "replaySources": {
+    "native/container-v1/verify-transition-strengthening.py": "aebccaeb6108c63ddca6006712f6941c856d298605581122ad2f2dde5ab16f7d",
+    "native/container-v1/verify-transition-optics.py": "dc5d4a55f1d4cbb14f96aac881ac400360f40024d5f3afecbee4e35df5965c03",
+    "scripts/container-transition-strengthening-fixtures.mjs": "90a6c300b66109de4fbcd75be90609469477237d792cc9eb6d96b2b79a16bcf8",
+    "scripts/native-container-transition-strengthening-gpu-check.mjs": "58a9d25aaaed95a7f7bf6c47cbe412f43219ffe7fc17d897e1bc3e8c4ca91c17",
+    "tests/native-container-transition-strengthening.test.mjs": "2afa5cb5d73861fa607d7b1643959369e9844d5bf779482ec06990967ee770f1",
+    "tests/native_container_transition_strengthening.rs": "922aa89612a9a954b74168af2d3631cd16823507f58f28c2a3154975720f06ca"
+  }
+}

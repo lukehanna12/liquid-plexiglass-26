@@ -1883,16 +1883,22 @@ pub mod glass {
     }
     pub mod container {
         pub use crate::public::{
-            native_inactive_container_filter_scalars, native_resolved_container_group,
-            native_resolved_container_ownership, native_resolved_container_transfer,
-            resolve_native_container_transfer_binding, ContainerElementDescriptor,
+            native_inactive_container_blur_alphas, native_inactive_container_filter_scalars,
+            native_inactive_container_material_dimensions, native_resolved_container_group,
+            native_resolved_container_morph, native_resolved_container_ownership,
+            native_resolved_container_registrations, native_resolved_container_transfer,
+            native_resolved_container_transfer_ordered, resolve_native_container_morph_binding,
+            resolve_native_container_transfer_binding,
+            resolve_native_container_transfer_binding_auto, ContainerElementDescriptor,
             ContainerElementOwner, ContainerGroupDescriptor, ContainerGroupOwner,
-            ContainerMaterialProfile, ContainerMemberIdentity, ContainerOwnershipChange,
-            ContainerReplacementOrder, ContainerTransferElement, ContainerTransferMember,
-            ContainerTransferOwner, ContainerTransferRole, EffectContainer,
-            ResolvedContainerElement, ResolvedContainerGroup, ResolvedContainerMaterial,
-            ResolvedContainerOwnership, ResolvedContainerTransferBinding,
-            ResolvedContainerTransferBranch,
+            ContainerMaterialProfile, ContainerMemberIdentity, ContainerMorphStart,
+            ContainerMorphTarget, ContainerOwnershipChange, ContainerRegistration,
+            ContainerRegistrationKind, ContainerRegistrationMatch, ContainerReplacementOrder,
+            ContainerTransferElement, ContainerTransferMember, ContainerTransferOwner,
+            ContainerTransferRole, EffectContainer, ResolvedContainerElement,
+            ResolvedContainerGroup, ResolvedContainerMaterial, ResolvedContainerMorph,
+            ResolvedContainerOwnership, ResolvedContainerRegistrations,
+            ResolvedContainerTransferBinding, ResolvedContainerTransferBranch,
         };
         pub use crate::public_sdk::swiftui_glass_container;
         pub use crate::public_sdk::AppKitGlassContainerView;

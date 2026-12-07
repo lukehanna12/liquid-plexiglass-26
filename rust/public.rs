@@ -2400,6 +2400,251 @@ pub fn native_resolved_container_group(
     })
 }
 
+/// Bounded inactive material dimensions: smallest short side and the
+/// short side of the largest-area ordered rectangle. First wins equal area.
+pub fn native_inactive_container_material_dimensions(rects: &[[f64; 4]]) -> Result<[f64; 2]> {
+    if rects.is_empty() {
+        return Err(Error("invalid inactive material rectangles"));
+    }
+    let (mut lo, mut hi, mut area) = (f64::INFINITY, 0., -1.);
+    for r in rects {
+        let a = r[2] * r[3];
+        if !finite(r) || r[2] < 1. || r[3] < 1. || !a.is_finite() {
+            return Err(Error("invalid inactive material rectangle"));
+        }
+        let d = r[2].min(r[3]);
+        lo = lo.min(d);
+        if a > area {
+            area = a;
+            hi = d;
+        }
+    }
+    Ok([lo, hi])
+}
+/// Independent Float32 phase and complement narrowing.
+pub fn native_inactive_container_blur_alphas(phase: f64) -> Result<[f64; 4]> {
+    if !phase.is_finite() || !(0. ..=1.).contains(&phase) {
+        return Err(Error("invalid inactive blur phase"));
+    }
+    let p = phase as f32;
+    let c = (1. - phase) as f32;
+    let alpha = |a: f32| f64::from(p * (p + a * c));
+    Ok([f64::from(p), alpha(0.2), alpha(0.2), alpha(0.4)])
+}
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct ContainerRegistration {
+    pub view_id: String,
+    pub effect_id: String,
+    pub namespace: String,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContainerRegistrationKind {
+    Retained,
+    Replacement,
+    New,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ContainerRegistrationMatch {
+    pub current_index: usize,
+    pub prior_index: Option<usize>,
+    pub kind: ContainerRegistrationKind,
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResolvedContainerRegistrations {
+    pub ordered: Vec<ContainerRegistrationMatch>,
+    pub removed: Vec<usize>,
+}
+/// Logical registrations scoped to one parent/style, not native layer slots.
+pub fn native_resolved_container_registrations(
+    previous: &[ContainerRegistration],
+    current: &[ContainerRegistration],
+) -> Result<ResolvedContainerRegistrations> {
+    use std::collections::{HashMap, HashSet};
+    let validate = |xs: &[ContainerRegistration]| {
+        let (mut vs, mut es) = (HashSet::new(), HashSet::new());
+        for x in xs {
+            if x.view_id.is_empty()
+                || x.effect_id.is_empty()
+                || x.namespace.is_empty()
+                || !vs.insert(x.view_id.clone())
+                || !es.insert((x.namespace.clone(), x.effect_id.clone()))
+            {
+                return Err(Error("invalid or ambiguous registration"));
+            }
+        }
+        Ok(())
+    };
+    validate(previous)?;
+    validate(current)?;
+    let curr_by_view: HashMap<_, _> = current
+        .iter()
+        .enumerate()
+        .map(|(i, x)| (&x.view_id, i))
+        .collect();
+    let prev_by_view: HashMap<_, _> = previous
+        .iter()
+        .enumerate()
+        .map(|(i, x)| (&x.view_id, i))
+        .collect();
+    let prev_by_effect: HashMap<_, _> = previous
+        .iter()
+        .enumerate()
+        .map(|(i, x)| ((&x.namespace, &x.effect_id), i))
+        .collect();
+    let (mut ordered, mut removed) = (Vec::new(), Vec::new());
+    for (i, x) in previous.iter().enumerate() {
+        if let Some(&j) = curr_by_view.get(&x.view_id).filter(|&&j| current[j] == *x) {
+            ordered.push(ContainerRegistrationMatch {
+                current_index: j,
+                prior_index: Some(i),
+                kind: ContainerRegistrationKind::Retained,
+            });
+        } else {
+            removed.push(i);
+        }
+    }
+    for (i, x) in current.iter().enumerate() {
+        if prev_by_view
+            .get(&x.view_id)
+            .is_some_and(|&j| previous[j] == *x)
+        {
+            continue;
+        }
+        let prior_index = prev_by_effect.get(&(&x.namespace, &x.effect_id)).copied();
+        ordered.push(ContainerRegistrationMatch {
+            current_index: i,
+            prior_index,
+            kind: if prior_index.is_some() {
+                ContainerRegistrationKind::Replacement
+            } else {
+                ContainerRegistrationKind::New
+            },
+        });
+    }
+    Ok(ResolvedContainerRegistrations { ordered, removed })
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContainerMorphStart {
+    pub registration: ContainerRegistration,
+    pub rect: [f64; 4],
+    pub corner_radius: f64,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContainerMorphTarget {
+    pub registration: ContainerRegistration,
+    pub element_id: String,
+    pub rect: [f64; 4],
+    pub corner_radius: f64,
+    pub prior_target: [f64; 4],
+    pub prior_phase: f64,
+    pub phase: f64,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedContainerMorph {
+    pub owner: ContainerTransferOwner,
+    pub group: ResolvedContainerGroup,
+    pub members: Vec<ContainerTransferElement>,
+}
+/// Bounded Regular stable registered geometry on explicit native scale 2.
+/// When interrupted, the prior unrounded solver position advances under
+/// the actual prior phase and is the origin of the new interpolation.
+pub fn native_resolved_container_morph(
+    owner: &ContainerTransferOwner,
+    previous: &[ContainerMorphStart],
+    target: &[ContainerMorphTarget],
+    scheme: Scheme,
+    spacing: f64,
+    edge_scale: f64,
+) -> Result<ResolvedContainerMorph> {
+    if owner.parent_id.is_empty()
+        || owner.group_id.is_empty()
+        || owner.source_id.is_empty()
+        || !spacing.is_finite()
+        || spacing < 0.
+        || edge_scale != 2.
+    {
+        return Err(Error("invalid stable container morph"));
+    }
+    let pr: Vec<_> = previous.iter().map(|x| x.registration.clone()).collect();
+    let tr: Vec<_> = target.iter().map(|x| x.registration.clone()).collect();
+    let reg = native_resolved_container_registrations(&pr, &tr)?;
+    if reg.ordered.is_empty()
+        || !reg.removed.is_empty()
+        || reg
+            .ordered
+            .iter()
+            .any(|x| x.kind != ContainerRegistrationKind::Retained)
+    {
+        return Err(Error("unresolved changing morph registrations"));
+    }
+    let valid = |r: &[f64; 4]| finite(r) && r[0] >= 0. && r[1] >= 0. && r[2] >= 14. && r[3] >= 14.;
+    let lerp = |a: [f64; 4], b: [f64; 4], p: f64| std::array::from_fn(|i| a[i] + (b[i] - a[i]) * p);
+    let q = |x: f64| (2. * x + 0.5).floor() / 2.;
+    let mut ids = std::collections::HashSet::new();
+    let mut members = Vec::new();
+    for x in reg.ordered {
+        let a = &previous[x.prior_index.unwrap()];
+        let b = &target[x.current_index];
+        if !valid(&a.rect)
+            || !valid(&b.rect)
+            || !valid(&b.prior_target)
+            || b.element_id.is_empty()
+            || !ids.insert(b.element_id.clone())
+            || !b.phase.is_finite()
+            || !(0. ..=1.).contains(&b.phase)
+            || !b.prior_phase.is_finite()
+            || !(0. ..=1.).contains(&b.prior_phase)
+            || a.corner_radius != 7.
+            || b.corner_radius != 7.
+        {
+            return Err(Error("invalid stable morph member"));
+        }
+        let [l, t, w, h] = lerp(lerp(a.rect, b.prior_target, b.prior_phase), b.rect, b.phase);
+        if !finite(&[l, t, w, h, l + w, t + h])
+            || [l, t, l + w, t + h]
+                .iter()
+                .any(|x| (2. * x + 0.5).floor() > 9_007_199_254_740_991.)
+        {
+            return Err(Error("unqualified native edge grid extent"));
+        }
+        members.push(ContainerTransferElement {
+            id: b.element_id.clone(),
+            logical_id: b.registration.view_id.clone(),
+            rect: [q(l), q(t), q(l + w) - q(l), q(t + h) - q(t)],
+            corner_radius: 7.,
+        });
+    }
+    let [lo, hi] = native_inactive_container_material_dimensions(
+        &members.iter().map(|m| m.rect).collect::<Vec<_>>(),
+    )?;
+    let rs: Vec<_> = members
+        .iter()
+        .map(|m| ResolvedContainerElement {
+            id: m.id.clone(),
+            rect: m.rect,
+        })
+        .collect();
+    let group = native_resolved_container_group(
+        &owner.group_id,
+        &owner.source_id,
+        spacing,
+        &rs,
+        Some(ResolvedContainerMaterial {
+            style: Style::Regular,
+            scheme,
+            profile: ContainerMaterialProfile::Inactive,
+            min_dimension: lo,
+            max_dimension: hi,
+            progress: 1.,
+        }),
+    )?;
+    Ok(ResolvedContainerMorph {
+        owner: owner.clone(),
+        group,
+        members,
+    })
+}
+
 /// Host-resolved owner identities and traversal order; not GPU resources.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ContainerTransferOwner {
@@ -2451,6 +2696,40 @@ pub fn native_resolved_container_transfer(
     spacing: f64,
     phase: f64,
 ) -> Result<Vec<ResolvedContainerTransferBranch>> {
+    native_resolved_container_transfer_impl(from, to, members, style, scheme, spacing, phase, None)
+}
+/// Explicit independent incoming member traversal, not inferred allocation.
+pub fn native_resolved_container_transfer_ordered(
+    from: &ContainerTransferOwner,
+    to: &ContainerTransferOwner,
+    members: &[ContainerTransferMember],
+    style: Style,
+    scheme: Scheme,
+    spacing: f64,
+    phase: f64,
+    target_order: &[String],
+) -> Result<Vec<ResolvedContainerTransferBranch>> {
+    native_resolved_container_transfer_impl(
+        from,
+        to,
+        members,
+        style,
+        scheme,
+        spacing,
+        phase,
+        Some(target_order),
+    )
+}
+fn native_resolved_container_transfer_impl(
+    from: &ContainerTransferOwner,
+    to: &ContainerTransferOwner,
+    members: &[ContainerTransferMember],
+    style: Style,
+    scheme: Scheme,
+    spacing: f64,
+    phase: f64,
+    target_order: Option<&[String]>,
+) -> Result<Vec<ResolvedContainerTransferBranch>> {
     if [
         &from.parent_id,
         &from.group_id,
@@ -2495,34 +2774,49 @@ pub fn native_resolved_container_transfer(
             return Err(Error("invalid resolved transfer member"));
         }
     }
+    let from_members: Vec<_> = members.iter().collect();
+    let to_members = if let Some(order) = target_order {
+        let by_id: std::collections::HashMap<_, _> = members.iter().map(|m| (&m.id, m)).collect();
+        let mut seen = std::collections::HashSet::new();
+        if order.len() != members.len()
+            || order
+                .iter()
+                .any(|id| !seen.insert(id) || !by_id.contains_key(id))
+        {
+            return Err(Error("invalid target transfer order"));
+        }
+        order.iter().map(|id| by_id[id]).collect::<Vec<_>>()
+    } else {
+        from_members.clone()
+    };
     let branch = |owner: &ContainerTransferOwner,
                   p: f64,
                   role: ContainerTransferRole|
      -> Result<ResolvedContainerTransferBranch> {
-        let elements: Vec<_> = members
-            .iter()
-            .map(|m| {
-                let [x, y, w, h] = m.rect;
-                let (dx, dy) = ((1. - p) * 8f64.min(0.1 * w), (1. - p) * 8f64.min(0.1 * h));
-                ContainerTransferElement {
-                    id: if role == ContainerTransferRole::Outgoing {
-                        m.from_id.clone()
-                    } else {
-                        m.to_id.clone()
-                    },
-                    logical_id: m.id.clone(),
-                    rect: [x - dx, y - dy, w + 2. * dx, h + 2. * dy],
-                    corner_radius: m.corner_radius,
-                }
-            })
-            .collect();
-        let mut lo = f64::INFINITY;
-        let mut hi = 0f64;
-        for m in &elements {
-            let d = m.rect[2].min(m.rect[3]);
-            lo = lo.min(d);
-            hi = hi.max(d);
-        }
+        let elements: Vec<_> = (if role == ContainerTransferRole::Incoming {
+            &to_members
+        } else {
+            &from_members
+        })
+        .iter()
+        .map(|m| {
+            let [x, y, w, h] = m.rect;
+            let (dx, dy) = ((1. - p) * 8f64.min(0.1 * w), (1. - p) * 8f64.min(0.1 * h));
+            ContainerTransferElement {
+                id: if role == ContainerTransferRole::Outgoing {
+                    m.from_id.clone()
+                } else {
+                    m.to_id.clone()
+                },
+                logical_id: m.id.clone(),
+                rect: [x - dx, y - dy, w + 2. * dx, h + 2. * dy],
+                corner_radius: m.corner_radius,
+            }
+        })
+        .collect();
+        let [lo, hi] = native_inactive_container_material_dimensions(
+            &elements.iter().map(|m| m.rect).collect::<Vec<_>>(),
+        )?;
         let rects: Vec<_> = elements
             .iter()
             .map(|m| ResolvedContainerElement {
@@ -2655,6 +2949,43 @@ pub fn resolve_native_container_transfer_binding(
         raw_bytes,
         normalized,
     })
+}
+
+/// Opt-in automatic resolved blur alpha producer; the explicit prior
+/// binding entry point is preserved unchanged for observed overrides.
+pub fn resolve_native_container_transfer_binding_auto(
+    branch: &ResolvedContainerTransferBranch,
+    words: &crate::native_filter::BindingWordsV1,
+    edr: f64,
+    q: crate::native_filter::Inputs,
+) -> Result<ResolvedContainerTransferBinding> {
+    resolve_native_container_transfer_binding(
+        branch,
+        words,
+        edr,
+        q,
+        native_inactive_container_blur_alphas(branch.phase)?,
+    )
+}
+/// Use the shared inactive transfer writer for the fully present morph.
+pub fn resolve_native_container_morph_binding(
+    morph: &ResolvedContainerMorph,
+    words: &crate::native_filter::BindingWordsV1,
+    edr: f64,
+    q: crate::native_filter::Inputs,
+) -> Result<ResolvedContainerTransferBinding> {
+    let branch = ResolvedContainerTransferBranch {
+        parent_id: morph.owner.parent_id.clone(),
+        index: morph.owner.index,
+        role: ContainerTransferRole::Incoming,
+        phase: 1.,
+        face_opacity: 1.,
+        refraction_distances: [-1., -0.5],
+        bleed_distances: [1., 0.],
+        group: morph.group.clone(),
+        members: morph.members.clone(),
+    };
+    resolve_native_container_transfer_binding_auto(&branch, words, edr, q)
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

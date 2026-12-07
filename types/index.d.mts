@@ -141,12 +141,22 @@ export interface ContainerElementOwner {readonly groupId:Key;readonly sourceId:K
 export interface ContainerOwnershipChange<T> {readonly id:Key;readonly previous:T|null;readonly current:T|null}
 export interface ResolvedContainerOwnership {readonly groups:readonly ContainerOwnershipChange<ContainerGroupOwner>[];readonly elements:readonly ContainerOwnershipChange<ContainerElementOwner>[]}
 export function nativeResolvedContainerOwnership(previous:readonly ResolvedContainerGroup[],current:readonly ResolvedContainerGroup[]):ResolvedContainerOwnership;
+export function nativeInactiveContainerMaterialDimensions(rects:readonly Rect[]):Vec2;
+export function nativeInactiveContainerBlurAlphas(phase:number):readonly [number,number,number,number];
+export interface ContainerRegistration {readonly viewId:Key;readonly effectId:Key;readonly namespace:Key}
+export interface ContainerRegistrationMatch {readonly currentIndex:number;readonly priorIndex:number|null;readonly kind:"retained"|"replacement"|"new"}
+export interface ResolvedContainerRegistrations {readonly ordered:readonly ContainerRegistrationMatch[];readonly removed:readonly number[]}
+export function nativeResolvedContainerRegistrations(previous:readonly ContainerRegistration[],current:readonly ContainerRegistration[]):ResolvedContainerRegistrations;
+export interface ContainerMorphStart extends ContainerRegistration {readonly rect:Rect;readonly cornerRadius:7}
+export interface ContainerMorphTarget extends ContainerMorphStart {readonly elementId:Key;readonly priorTarget:Rect;readonly priorPhase:number;readonly phase:number}
+export interface ResolvedContainerMorph {readonly parentId:Key;readonly index:number;readonly role:"stable";readonly phase:1;readonly faceOpacity:1;readonly refractionDistances:Vec2;readonly bleedDistances:Vec2;readonly group:ResolvedContainerGroup;readonly members:readonly ContainerTransferElement[]}
+export function nativeResolvedContainerMorph(input:{owner:ContainerTransferOwner;previous:readonly ContainerMorphStart[];target:readonly ContainerMorphTarget[];scheme:"dark"|"light";spacing:number;edgeScale:2}):ResolvedContainerMorph;
 export interface ContainerTransferOwner {readonly parentId:Key;readonly groupId:Key;readonly sourceId:Key;readonly index:number}
 export interface ContainerTransferMember {readonly id:Key;readonly fromId:Key;readonly toId:Key;readonly rect:Rect;readonly cornerRadius:number}
 export interface ContainerTransferElement {readonly id:Key;readonly logicalId:Key;readonly rect:Rect;readonly cornerRadius:number}
 export interface ResolvedContainerTransferBranch {readonly parentId:Key;readonly index:number;readonly role:"outgoing"|"incoming";readonly phase:number;readonly faceOpacity:number;readonly refractionDistances:Vec2;readonly bleedDistances:Vec2;readonly group:ResolvedContainerGroup;readonly members:readonly ContainerTransferElement[]}
-export function nativeResolvedContainerTransfer(input:{from:ContainerTransferOwner;to:ContainerTransferOwner;members:readonly ContainerTransferMember[];style:"regular"|"clear";scheme:"dark"|"light";spacing:number;phase:number}):readonly ResolvedContainerTransferBranch[];
-export function resolveNativeContainerTransferBinding(branch:ResolvedContainerTransferBranch,binding:NativeBindingWordsV1,inputs:ResolvedFilterInputs,blurAlphas:readonly [number,number,number,number]):Readonly<{rawBytes:Uint8Array;normalized:ReturnType<typeof resolveNativeFilter>}>;
+export function nativeResolvedContainerTransfer(input:{from:ContainerTransferOwner;to:ContainerTransferOwner;members:readonly ContainerTransferMember[];style:"regular"|"clear";scheme:"dark"|"light";spacing:number;phase:number;targetOrder?:readonly Key[]|null}):readonly ResolvedContainerTransferBranch[];
+export function resolveNativeContainerTransferBinding(branch:ResolvedContainerTransferBranch|ResolvedContainerMorph,binding:NativeBindingWordsV1,inputs:ResolvedFilterInputs,blurAlphas?:readonly [number,number,number,number]):Readonly<{rawBytes:Uint8Array;normalized:ReturnType<typeof resolveNativeFilter>}>;
 export class GlassEffectContainer {
   constructor(options?:{spacing?:number|null});
   spacing:number; surfaces:Surface[];

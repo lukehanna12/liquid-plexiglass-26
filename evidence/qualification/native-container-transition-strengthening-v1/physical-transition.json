@@ -1,0 +1,33 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "cases": 54,
+  "words": 55296,
+  "exact": 55296,
+  "residuals": [],
+  "transfer": {
+    "channels": 2048,
+    "maxAbsoluteError": 5.960464477539063e-8,
+    "branches": 16,
+    "nonzero": 16,
+    "distinct": 16,
+    "changed": 4,
+    "frames": 4,
+    "morphFrames": 8
+  },
+  "sourceSHA256": {
+    "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+    "web/native-filter.mjs": "499036324c8269d49b6022ab2a1f150fef3b08c23f4b08b5e50dc68416a69b6b",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/air-optics.mjs": "91c9a18e5ff69e6fa1f45d5678f39101fabd264121b28213477df87379b4fa21",
+    "rust/public.rs": "3163c7b3ae4fd192ddcedd008c1f721d9cb1ec94818d565d70301e73c7eb55e5",
+    "evidence/qualification/native-container-transition-strengthening-v1/transfer.tsv": "7acc74ea8075794f81f5a04c1de9204985d42492bec640636b252881668796a4",
+    "evidence/qualification/native-container-transition-strengthening-v1/morph.tsv": "247425b5a37be5828edf2e997f2f2c73af1624321ab715c9276ceb3171bec889",
+    "evidence/qualification/native-container-transition-strengthening-v1/optical-replay.tsv": "a5b91e576ea774dc835d293b28a87a97e4fb8f84db9383314df3f411e9fdc0cd"
+  },
+  "scope": "Owned normalized dead-ramp finite raw/normalized WGSL comparison to native raw direct readback from automatically derived geometry and blur operands; separately rendered actual morph and ordered transfer geometry, explicit owned source and matrix inputs, no original compositor output claim."
+}

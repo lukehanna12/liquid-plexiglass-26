@@ -1,0 +1,137 @@
+[
+  {
+    "case": "history-dark.jsonl.gz:1:4:71",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -42.52038692674975,
+        "predicted": -42.52038558339955
+      },
+      {
+        "field": "ShadowAmount",
+        "expected": 33.219052286523244,
+        "predicted": 33.2190512370309
+      }
+    ]
+  },
+  {
+    "case": "history-dark.jsonl.gz:1:5:82",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -46.881627446544606,
+        "predicted": -46.88162612915039
+      },
+      {
+        "field": "ShadowAmount",
+        "expected": 36.626271442612975,
+        "predicted": 36.62627041339874
+      }
+    ]
+  },
+  {
+    "case": "history-light.jsonl.gz:1:2:49",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -30.371229125132764,
+        "predicted": -30.371230554296563
+      },
+      {
+        "field": "ShadowAmount",
+        "expected": 23.72752275400997,
+        "predicted": 23.72752387054419
+      }
+    ]
+  },
+  {
+    "case": "history-light.jsonl.gz:1:4:71",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -43.77004078654179,
+        "predicted": -43.77003951874104
+      }
+    ]
+  },
+  {
+    "case": "history-light.jsonl.gz:1:5:82",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -46.80372753263746,
+        "predicted": -46.80372619628906
+      },
+      {
+        "field": "ShadowAmount",
+        "expected": 36.565412134873014,
+        "predicted": 36.56541109085083
+      }
+    ]
+  },
+  {
+    "case": "history-light.jsonl.gz:1:6:93",
+    "errors": [
+      {
+        "field": "InnerRefractionAmount",
+        "expected": -47.96105470800293,
+        "predicted": -47.961055755615234
+      }
+    ]
+  },
+  {
+    "case": "confirmation-dark",
+    "stage": 9,
+    "frame": 1,
+    "declared": 0.4651019493196187,
+    "faces": [
+      0.534898042678833,
+      0.4704172611236572
+    ],
+    "reason": "Actual incoming branch did not follow plateau; do not substitute declared phase for resolved phase"
+  },
+  {
+    "case": "confirmation-dark",
+    "stage": 9,
+    "frame": 2,
+    "declared": 0.4651019493196187,
+    "faces": [
+      0.534898042678833,
+      0.5895380973815918
+    ],
+    "reason": "Actual incoming branch did not follow plateau; do not substitute declared phase for resolved phase"
+  },
+  {
+    "case": "confirmation-dark",
+    "stage": 13,
+    "frame": 0,
+    "declared": 0.5141194964907945,
+    "faces": [
+      0.4858804941177368,
+      0.05171949788928032
+    ],
+    "reason": "Actual incoming branch did not follow plateau; do not substitute declared phase for resolved phase"
+  },
+  {
+    "case": "confirmation-dark",
+    "stage": 13,
+    "frame": 1,
+    "declared": 0.5141194964907945,
+    "faces": [
+      0.4858804941177368,
+      0.2171829640865326
+    ],
+    "reason": "Actual incoming branch did not follow plateau; do not substitute declared phase for resolved phase"
+  },
+  {
+    "case": "confirmation-dark",
+    "stage": 13,
+    "frame": 2,
+    "declared": 0.5141194964907945,
+    "faces": [
+      0.4858804941177368,
+      0.4842252731323242
+    ],
+    "reason": "Actual incoming branch did not follow plateau; do not substitute declared phase for resolved phase"
+  }
+]

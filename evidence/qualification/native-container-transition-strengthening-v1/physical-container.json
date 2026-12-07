@@ -1,0 +1,23 @@
+{
+  "max": 1.7881393432617188e-07,
+  "count": 1888,
+  "phaseMax": 5.960464477539063e-08,
+  "phaseChannels": 768,
+  "airMax": 5.960464477539063e-08,
+  "airChannels": 512,
+  "tintMax": 5.960464477539063e-08,
+  "tintChannels": 512,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "deepZoom": 1000000,
+  "scope": "portable container composition at final subsamples; not native compositor",
+  "sourceSHA256": {
+    "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "rust/public.rs": "3163c7b3ae4fd192ddcedd008c1f721d9cb1ec94818d565d70301e73c7eb55e5",
+    "scripts/container-gpu-check.mjs": "bb131b0f559de069be0a213a052a2f2402baa9f0b9dce28c319a61c799e1edb8"
+  }
+}
