@@ -1,0 +1,73 @@
+{
+  "target": "25F80 / Apple M2 / G14G",
+  "startingCommit": "73329e952de5bb9c7969b449e9323e5f727fb62b",
+  "scope": "Owned mounted material arithmetic and explicit observed table slot order; OS key/visibility not established. User visually confirmed the test window was unobstructed and no covering-window shadow, but could not confirm activation. Opaque labels are within-run only. No automatic optical or private focus producer.",
+  "sources": {
+    "Material.swift": "512ad199716d2b150a090a89f9ce380112d483fa41bce2b924bcf99ff0d1b378",
+    "trace.py": "92d32ed954e6f610a96e2e59bd0a7cd8443b98700dcba91eb6e3b35978c5eb70",
+    "color_controls.py": "701e019f3e9e4cfba6c607c9d2268beb1db27ba881fc4cb23ddba310b49f3226",
+    "Compound.swift": "b3fc0ade3fd9bd9ed98b3e8e8a13ce7fdc9497e89c5a2402a71eb9b44f96dc39",
+    "compound_trace.py": "e36d33b030ab0d2e5e448f833a8acf6bd5872ed4a55b89b09359b7138660b46f",
+    "compound_held_trace.py": "32b394166b760d30326a3fbc9ee9f1ec21bc9530aa6063d658865e6664e2582e"
+  },
+  "batches": {
+    "discovery": {
+      "path": "discovery.json.gz",
+      "sha256": "1312e621a579b7ebe018a080ad2b51ebd66bec9271b36f627a32e4e0215e68df",
+      "rawSHA256": "e64c07800ecba9b703f6d9ddec7596b491050485a4f041af2e5276e6b9344aa7"
+    },
+    "held": {
+      "path": "held.json.gz",
+      "sha256": "b182ca7b1cc37096765e1f1b9b70b9d8f964b1199262c0679d6451bec296f24b",
+      "rawSHA256": "6f28d7f9c4440341499c20623dddfa70000d4da682af2d90a5f832e359a61036"
+    },
+    "compound-discovery": {
+      "path": "compound-discovery.json.gz",
+      "sha256": "163dfeaec3c92a5e83efe6986f350a76e241c1e8302f3c6fca47e6577d08e3b6",
+      "rawSHA256": "0ede2bd0058f54d3466a3f7cd28169c2202163021c29f5b291c1cbda8a76da54",
+      "complete": false
+    },
+    "compound-held": {
+      "path": "compound-held.json.gz",
+      "sha256": "75326e3f6181e33b29b0d26098e0f547e30b283cddbeffa4900eed3efb0521a6",
+      "rawSHA256": "c240f980f5b862f9437d45633b46479563aaaf1e34af7922e9ec3e5e11176657",
+      "complete": true
+    }
+  },
+  "retained": {
+    "evidence/qualification/native-material-vector/receipt.json": "f84fde83c0d5b3ec0a3eeda507dbd538ce0e99d201e56a5c5a244dd7be9bc8a7",
+    "evidence/qualification/native-style-keys/receipt.json": "2fba7b83c1c9a76938e8eca99b8c8acc78fb6bd69ba98581e6b807ade7fe6b07",
+    "evidence/qualification/native-hdr-producer/receipt.json": "ce07ca6de79c32f95e8cefaf09ccd69a79c1391065453d05a2824970d06baf6e",
+    "evidence/qualification/native-focus-coordinate/receipt.json": "6e2682e3ba8643195fda2c33d7ef43f1b319593cb87489cf1744a4361921cc60",
+    "evidence/qualification/native-color-resolution/receipt.json": "1eebe08b47c4c78104a339b6a184737fb8bf4c384151b909eb2d314b4b8505ab",
+    "evidence/qualification/native-environment/receipt.json": "4ee0ffb3025e6e6d5e6555732d2b33c8475eec89bfdb7feab0850ce010ba4200",
+    "evidence/qualification/native-animation-strengthening-v1/receipt.json": "484f482fce10791f2ac1095cec76e616f18ffae3aca8d71b7648e2d0af37708b"
+  },
+  "colorCancellation": {
+    "path": "color-cancellation.txt.gz",
+    "sha256": "f11a2d45113d40fb33abba8f3c3dc5a212f71ec999ca09f370d64949208e4f7f",
+    "rawSHA256": "a673a6e5dcc3185ebdb675bf0aba7add09edce618921664213d4ac973472ddef",
+    "inputSHA256": "c5e222ae4ae2e78f668f84a42f577d51b9eaa49692c53da1baa45d1377449ad2",
+    "replicates": 2,
+    "source": "native/environment/ColorBoundary.swift",
+    "sourceSHA256": "bc2c469deafa380e3e59259249d9061133753597c2a0a24df474db3632ad5747"
+  },
+  "powControls": {
+    "path": "pow-controls.tsv.gz",
+    "sha256": "b018ecf725cbe59ba89988b63806c66f62235eb38588fb6c6fcb002a29f0b7ff",
+    "rawSHA256": "58d59db455b102a11242502468970fd016032cfb50051ad9765c75eaa92eb66e",
+    "replicates": 2,
+    "source": "native/environment/OwnedPow.c",
+    "sourceSHA256": "1c63b84b72fce9c9b43d5fcd4b78bed1b9d67637749b71e16695c8ff1130d29e"
+  },
+  "physical": {
+    "physical-baseline": {
+      "path": "physical-baseline.json",
+      "sha256": "ffa0f18ad70bce3da91527fb7d671caef0442dabf449558309d097699d4a3e9f"
+    },
+    "physical-strengthening": {
+      "path": "physical-strengthening.json",
+      "sha256": "98fb62981c108276933f6bc8a8ee5c95ab99789fab12dcb9aafd23a954c51ccd"
+    }
+  }
+}

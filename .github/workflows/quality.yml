@@ -508,6 +508,14 @@ jobs:
           path: time-qualification/attachment.json
           retention-days: 7
 
+  material-vector-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-vector-v2.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-color-cancellation.py
+
   temporal-integration-evidence:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -547,7 +555,7 @@ jobs:
           retention-days: 7
 
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -441,3 +441,7 @@ Pass 21 strengthening connects the explicit resolved temporal reducer to the qua
 ## Pass 22 bounded advance
 
 See [Pass 22 handoff](PASS22_HANDOFF.md) for the public named animation selection and analytic solver boundary evidence. The 116-operation baseline and all closure criteria are unchanged. Private automatic control selection and exact unrestricted settling remain unresolved.
+
+## Pass 23 bounded advance
+
+See [Pass 23 handoff](PASS23_HANDOFF.md) for the concrete mixed material vector, actual nested HDR operation and multi-tint slot-order witnesses, finite target nonlinear residual discrimination, and explicit disposition of all 15 assigned operations. No native status is promoted; arbitrary automatic construction, nonzero private focus production, full getter/setter lineage and native allocation remain open. Prior animation terminal guards and the immutable baseline are unchanged.

@@ -217,6 +217,52 @@ export function resolvedMaterialFocusDecode(payload){
  if(!finiteVector(payload,2))throw RangeError("Invalid resolved focus payload");
  return Object.freeze(payload.map(x=>x/128));
 }
+// Resolved material vector composition. Equality labels for tints are
+// supplied by the caller; interchange order is not native slot order.
+// Nonzero private focus generation and arbitrary tint allocation are open.
+function materialVector(input){
+ if(!input||!Number.isFinite(input.scalar)||f(input.scalar)!==input.scalar||!finiteVector(input.pair,2)||!Array.isArray(input.tints)||input.tints.length>4096)throw RangeError("Invalid resolved material vector");
+ const styles=resolvedMaterialStyleCombine(input.styles,[]);
+ const keys=new Set();
+ const tints=Array.from(input.tints,e=>{
+  if(!Array.isArray(e)||e.length!==2||!Number.isSafeInteger(e[0])||e[0]<0||keys.has(e[0]))throw RangeError("Invalid resolved tint entry");
+  keys.add(e[0]);materialHDR(e[1]);
+  return Object.freeze([e[0],Object.freeze([...e[1]])]);
+ }).sort((a,b)=>a[0]-b[0]);
+ return Object.freeze({scalar:input.scalar,pair:Object.freeze([...input.pair]),styles,tints:Object.freeze(tints)});
+}
+export function resolvedMaterialVectorFromResolved(scalar,focus,styles,tints){
+ if(!Array.isArray(tints)||tints.length>4096)throw RangeError("Invalid resolved tint extent");
+ return materialVector({scalar,pair:resolvedMaterialFocusEncode(focus),styles,tints:tints.map(([k,c])=>[k,resolvedMaterialHDREncode(c.linearRGBA,c.headroom)])});
+}
+export function resolvedMaterialVectorDecodeTints(input){
+ const a=materialVector(input);
+ return Object.freeze(a.tints.map(([k,v])=>Object.freeze([k,resolvedMaterialHDRDecode(v)])));
+}
+export function resolvedMaterialVectorToResolved(input){
+ const a=materialVector(input);
+ return Object.freeze({scalar:a.scalar,focus:resolvedMaterialFocusDecode(a.pair),styles:a.styles,tints:resolvedMaterialVectorDecodeTints(a)});
+}
+export function resolvedMaterialVectorCombine(lhs,rhs,subtract=false){
+ if(typeof subtract!=="boolean")throw RangeError("Invalid material vector operation");
+ const a=materialVector(lhs),b=materialVector(rhs),combine=(x,y)=>subtract?x-y:x+y,tints=new Map(a.tints);
+ for(const [k,v] of b.tints)tints.set(k,resolvedMaterialHDRCombine(tints.get(k)??[0,0,0,0,0],v,subtract));
+ return materialVector({scalar:f(combine(a.scalar,b.scalar)),pair:a.pair.map((x,i)=>combine(x,b.pair[i])),styles:resolvedMaterialStyleCombine(a.styles,b.styles,subtract),tints:[...tints].sort((x,y)=>x[0]-y[0])});
+}
+export function resolvedMaterialVectorScale(input,factor){
+ const a=materialVector(input);
+ if(!Number.isFinite(factor)||factor===0||!Number.isFinite(f(factor)))throw RangeError("Unqualified material vector scale");
+ return materialVector({scalar:f(a.scalar*f(factor)),pair:a.pair.map(x=>x*factor),styles:a.styles.map(([k,v])=>[k,v*factor]),tints:a.tints.map(([k,v])=>[k,resolvedMaterialHDRScale(v,factor)])});
+}
+export function resolvedMaterialVectorNorm(input,styleOrder,tintOrder){
+ const a=materialVector(input);
+ function ordered(entries,order){
+  if(!Array.isArray(order)||entries.length!==order.length)throw RangeError("Invalid material slot order");
+  const m=new Map(entries);
+  return order.map(k=>{if(!m.has(k))throw RangeError("Invalid material slot order");const v=m.get(k);m.delete(k);return v;});
+ }
+ return resolvedMaterialNorm(a.scalar,a.pair,ordered(a.styles,styleOrder),resolvedMaterialHDRNorm(ordered(a.tints,tintOrder)));
+}
 // Native delay/speed/logical wrapper clock. The caller supplies the
 // explicit wrapper stack in construction order (inner to outer).
 // Logical completion is resolved AFTER child execution; the outermost

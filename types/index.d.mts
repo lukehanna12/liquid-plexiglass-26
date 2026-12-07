@@ -266,6 +266,17 @@ export function resolvedMaterialFocusDecode(payload:readonly [number,number]):re
 export type ResolvedMaterialColorSpace="srgb"|"linear"|"p3";
 export function resolvedMaterialLinearP3(rgb:readonly [number,number,number]):readonly [number,number,number];
 export function resolvedMaterialColor(space:ResolvedMaterialColorSpace,rgba:readonly [number,number,number,number],opacityFactors?:readonly number[],headroom?:number|null):ResolvedMaterialHDRColor;
+/** Explicit material-vector equality labels and slot-order inputs, not native allocation. */
+export type ResolvedMaterialTintEntry=readonly [number,ResolvedMaterialHDR];
+export type ResolvedMaterialResolvedTintEntry=readonly [number,ResolvedMaterialHDRColor];
+export interface ResolvedMaterialVector {readonly scalar:number;readonly pair:readonly [number,number];readonly styles:readonly ResolvedMaterialStyleEntry[];readonly tints:readonly ResolvedMaterialTintEntry[];}
+export function resolvedMaterialVectorFromResolved(scalar:number,focus:readonly [number,number],styles:readonly ResolvedMaterialStyleEntry[],tints:readonly ResolvedMaterialResolvedTintEntry[]):ResolvedMaterialVector;
+export interface ResolvedMaterialVectorFields {readonly scalar:number;readonly focus:readonly [number,number];readonly styles:readonly ResolvedMaterialStyleEntry[];readonly tints:readonly ResolvedMaterialResolvedTintEntry[];}
+export function resolvedMaterialVectorToResolved(vector:ResolvedMaterialVector):ResolvedMaterialVectorFields;
+export function resolvedMaterialVectorDecodeTints(vector:ResolvedMaterialVector):readonly ResolvedMaterialResolvedTintEntry[];
+export function resolvedMaterialVectorCombine(lhs:ResolvedMaterialVector,rhs:ResolvedMaterialVector,subtract?:boolean):ResolvedMaterialVector;
+export function resolvedMaterialVectorScale(vector:ResolvedMaterialVector,factor:number):ResolvedMaterialVector;
+export function resolvedMaterialVectorNorm(vector:ResolvedMaterialVector,styleOrder:readonly ResolvedMaterialStyleKey[],tintOrder:readonly number[]):ResolvedMaterialNorm;
 export type ResolvedAnimationWrapper={readonly kind:"delay"|"speed"|"logical";readonly value:number};
 export interface ResolvedAnimationClock {readonly time:number;readonly logicalComplete:boolean;readonly logicalOverride:boolean|null;readonly delegatesVelocity:false;readonly delegatesMerge:false;}
 export function resolvedAnimationClock(wrappers:readonly ResolvedAnimationWrapper[],elapsed:number,logicalComplete?:boolean):ResolvedAnimationClock;

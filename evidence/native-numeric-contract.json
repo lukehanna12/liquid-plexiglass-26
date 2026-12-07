@@ -432,7 +432,7 @@
       "id": "env-color-rgb-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Pass 23 independent repeated target powf matches all retained chain and HDR getter fields and 1080 prospective cancellation contexts; 316 one-word mathematical primitive discrepancies retained. No universal host-power contract. Preserve signed zero, reject nonfinite results.",
       "evidence": [
         "docs/NATIVE_ENVIRONMENT.md",
         "evidence/native-environment-contract.json",
@@ -3182,23 +3182,33 @@
       "id": "time-color-hdr-chain",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Pass 23 independent repeated target powf matches all retained chain and HDR getter fields and 1080 prospective cancellation contexts; 316 one-word mathematical primitive discrepancies retained. No universal host-power contract. Preserve signed zero, reject nonfinite results.",
       "evidence": [
         "docs/NATIVE_ENVIRONMENT.md",
+        "docs/PASS23_HANDOFF.md",
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-color-cancellation.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-color-resolution.test.mjs",
-        "tests/native_color_resolution.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_color_resolution.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection."
+      "residual": "Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection. Pass 23: 12288 retained color fields, 15360 retained composed-chain fields and 51405 retained HDR getter fields reproduce exactly using independent target powf. 1080 prospective cancellation contexts and 96 exact cancellations, all 10800 target fields exact. Portable mathematical residuals (66 old chain, 182 old HDR, 4 new RGB, 21 new HDR) retained as exact words; no unrestricted host-power or automatic semantic color producer claim."
     },
     {
       "id": "time-cubic-animation-resolved",
@@ -3479,76 +3489,106 @@
       "id": "time-material-extra-norm-reduction",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
+      "residual": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified. Pass 23: 234 complete extra reductions, including 135 two-key reductions and 369 components, actual observed slot traversal joined to 20-byte storage and HDR magnitude operands. Slot order changes for equal key words; arbitrary key meanings, allocation and larger dictionaries remain open."
     },
     {
       "id": "time-material-focus-coordinate",
       "ledgerStatus": "bounded-native",
       "contract": "focus",
-      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred.",
+      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred. Pass 23 private focus lanes remain numerically zero, including observed signed zero; explicit public UnitPoint transport is not a private focus producer.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-focus-coordinate/receipt.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
         "native/verify-native-focus-coordinate.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-focus-coordinate.test.mjs",
-        "tests/native_focus_coordinate.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_focus_coordinate.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport."
+      "residual": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence."
     },
     {
       "id": "time-material-focus-spring",
       "ledgerStatus": "bounded-native",
       "contract": "focus",
-      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred.",
+      "rule": "Resolved UnitPoint f64 coordinates multiplied by 128 and decoded by division by 128; signed zero preserved and finite result required. Pure pair norm has separate f64 squares then add; event-derived private focus and mixed-vector evaluation not inferred. Pass 23 private focus lanes remain numerically zero, including observed signed zero; explicit public UnitPoint transport is not a private focus producer.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-focus-coordinate/receipt.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
         "native/verify-native-focus-coordinate.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-focus-coordinate.test.mjs",
-        "tests/native_focus_coordinate.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_focus_coordinate.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
+      "residual": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved. Pass 23: retained public UnitPoint spring and explicit pair transport unchanged; no nonzero private pair observed. Private mixed stateful spring/merge, early finish and focus source remain open for downstream evidence."
     },
     {
       "id": "time-material-hdr-arithmetic-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open."
+      "residual": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open. Pass 23: 261 uniquely nested add/sub and 286 uniquely nested scale triples, actual numeric two-key dictionary witnesses. Exact concrete typed mixed arithmetic. Private same-key differing metadata not observed; retained public distinct-metadata evidence and private producer blocker preserved."
     },
     {
       "id": "time-material-hdr-decode-resolved",
@@ -3556,41 +3596,59 @@
       "contract": "rgb-exact",
       "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-hdr-producer.test.mjs",
-        "tests/native_hdr_producer.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_hdr_producer.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted."
+      "residual": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted. Pass 23: 211 actual mounted setters, 1055 exact fields including optional metadata; finite inverse proof scope preserved. Private default selector and nonfinite behavior outside scope."
     },
     {
       "id": "time-material-hdr-encode-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "rgb",
-      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Preserve signed zero, reject nonfinite results.",
+      "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Pass 23 independent repeated target powf matches all retained chain and HDR getter fields and 1080 prospective cancellation contexts; 316 one-word mathematical primitive discrepancies retained. No universal host-power contract. Preserve signed zero, reject nonfinite results.",
       "evidence": [
         "docs/NATIVE_ENVIRONMENT.md",
+        "docs/PASS23_HANDOFF.md",
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-color-cancellation.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-hdr-producer.test.mjs",
-        "tests/native_hdr_producer.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_hdr_producer.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved."
+      "residual": "Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved. Pass 23: independently repeated owned Apple powf controls explain all 182 retained HDR mathematical field differences and all 66 prior composed-chain differences. All 51405 retained getter fields and 1080 new public cancellation contexts exact on target; 231 additional mounted getter calls. 316 of 45510 target primitive results differ by one word from nearest-even. Conditional portable interval retained; private selector and unrestricted host power remain open."
     },
     {
       "id": "time-material-hdr-metadata-resolved",
@@ -3598,137 +3656,193 @@
       "contract": "rgb-exact",
       "rule": "Separate rounded f32 multiplies/adds in native sparse order, omit zero blue terms in first two P3 rows; opacity products sequential, headroom last modifier; HDR inverse uses f32 reciprocal, ordered cubes and matrix, zero-opacity branch; metadata not a color lane. Exact within existing resolved scopes, not automatic color selection.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-environment/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "tests/native-hdr-producer.test.mjs",
-        "tests/native_hdr_producer.rs"
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_hdr_producer.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded."
+      "residual": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded. Pass 23: 135 observed outputs retain positive headroom with zero HDR arithmetic lanes; actual private values 0 through 5, no same-key unequal metadata in these captures. Existing finite public max, scale and sentinel proof unchanged; automatic private headroom production unresolved."
     },
     {
       "id": "time-material-hdr-norm-resolved",
       "ledgerStatus": "native-proof",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope."
+      "residual": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion."
     },
     {
       "id": "time-material-mixed-norm-join",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "evidence/qualification/native-spring-state/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join."
+      "residual": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join. Pass 23: 200 exact complete norms, 197 matching actual extra table identity/slot/payload/result joins, 58 with simultaneous nonzero scalar, sparse and extra components. Actual two-key extra order observed; runtime takes explicit permutations. All private pairs numerically zero, including negative zero. Nonzero private pair, arbitrary allocator and finish policy remain open."
     },
     {
       "id": "time-material-sparse-add-resolved",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified."
+      "residual": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified. Pass 23: 401 exact complete mixed additions/subtractions, 41 sparse cancellations, six observed semantic style keys per run; private slot/hash allocation and arbitrary key equality remain open."
     },
     {
       "id": "time-material-sparse-scale-resolved",
       "ledgerStatus": "native-proof",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "evidence/qualification/native-vector-dispatch/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation."
+      "residual": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope."
     },
     {
       "id": "time-material-style-key-layout",
       "ledgerStatus": "native-proof",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-style-keys.test.mjs",
+        "tests/native_material_vector_v2.rs",
         "tests/native_style_keys.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred."
+      "residual": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred. Pass 23: 49-byte semantic projection and 56-byte stride retained in actual sparse operands; no inference from padding, native dictionary hashing or automatic descriptor construction. Existing layout proof unchanged."
     },
     {
       "id": "time-material-style-key-mix",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
         "tests/native-style-keys.test.mjs",
+        "tests/native_material_vector_v2.rs",
         "tests/native_style_keys.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
+      "residual": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open. Pass 23: six actual semantic keys per run and all six occupy different slot/extent pairs within each run. 401 exact mixed add/sub joins use semantic field identity; arbitrary payload-bearing Base, private key construction and hash allocation open."
     },
     {
       "id": "time-nonspring",
@@ -4139,12 +4253,18 @@
       "id": "time-vector-transport",
       "ledgerStatus": "bounded-native",
       "contract": "sparse",
-      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Reject nonfinite results and unqualified allocation/order.",
+      "rule": "Sparse coefficients and ordered extra sums f64; scalar/HDR arithmetic lanes f32, separately squared then widened and added in retained grouping; key identity uses resolved 49-byte fields, 56-byte stride padding excluded, not native hash-table iteration. Pass 23 actual 20-byte HDR storage, two active tint keys and nested typed arithmetic/ordered norms; explicit typed vector composition requires exact key permutations, retains zero HDR lanes with metadata and cancels zero sparse coefficients. No arbitrary private key allocation, nonzero focus or merge proof. Reject nonfinite results and unqualified allocation/order.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/PASS23_HANDOFF.md",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "evidence/qualification/native-hdr-producer/receipt.json",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "evidence/qualification/native-material-vector-v2/physical-baseline.json",
+        "evidence/qualification/native-material-vector-v2/physical-strengthening.json",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
         "evidence/qualification/native-material-vector/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-style-keys/receipt.json",
@@ -4152,15 +4272,21 @@
         "native/verify-native-color-resolution.py",
         "native/verify-native-focus-coordinate.py",
         "native/verify-native-hdr-producer.py",
+        "native/verify-native-material-color-cancellation.py",
+        "native/verify-native-material-vector-v2.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-spring-batch.py",
-        "native/verify-native-style-keys.py"
+        "native/verify-native-style-keys.py",
+        "tests/native-material-vector-v2.test.mjs",
+        "tests/native_material_vector_v2.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "types/index.d.mts",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual."
+      "residual": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual. Pass 23: 970 complete actual mixed add/sub/scale/norm joins, including two-key HDR dictionaries and 547 uniquely nested typed HDR operand/result joins. Explicit resolved constructor/decoder and ordered mixed arithmetic in Rust/JS; 231 getter and 211 setter calls independently reproduce fields. Same-phase value identity is not full object lineage. Automatic private material construction, native allocator, nonzero focus, stateful finish/merge and optical writer remain open."
     },
     {
       "id": "time-wrapper-clock-resolved",

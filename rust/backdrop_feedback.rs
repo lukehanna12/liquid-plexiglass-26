@@ -563,6 +563,182 @@ pub fn resolved_material_focus_decode(payload: [f64; 2]) -> Result<[f64; 2]> {
     Ok(payload.map(|x| x / 128.))
 }
 
+/// Concrete resolved material vector. Canonical sorted interchange entries
+/// are not native dictionary traversal order. Tint labels
+/// are caller-resolved equality identities, never native pointer values.
+/// Pair arithmetic is composed from the public UnitPoint contract; the
+/// nonzero private focus producer and arbitrary extra dictionaries are open.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedMaterialVector {
+    pub scalar: f32,
+    pub pair: [f64; 2],
+    pub styles: Vec<(ResolvedMaterialStyleKey, f64)>,
+    pub tints: Vec<(u64, [f32; 5])>,
+}
+
+/// Explicit field-level transport to resolved colors and UnitPoint.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedMaterialVectorFields {
+    pub scalar: f32,
+    pub focus: [f64; 2],
+    pub styles: Vec<(ResolvedMaterialStyleKey, f64)>,
+    pub tints: Vec<(u64, ResolvedMaterialHDRColor)>,
+}
+
+impl ResolvedMaterialVector {
+    fn validate(&self) -> Result<()> {
+        if !self.scalar.is_finite()
+            || !self.pair.into_iter().all(f64::is_finite)
+            || self.styles.len() > 4096
+            || self.tints.len() > 4096
+        {
+            return Err(Error("invalid resolved material vector"));
+        }
+        resolved_material_style_combine(&self.styles, &[], false)?;
+        let mut keys = std::collections::BTreeSet::new();
+        for (key, payload) in &self.tints {
+            if *key > 9_007_199_254_740_991
+                || !payload.iter().all(|v| v.is_finite())
+                || !keys.insert(*key)
+            {
+                return Err(Error("invalid resolved tint entry"));
+            }
+        }
+        Ok(())
+    }
+
+    /// Construct the resolved vector from explicit semantic style entries,
+    /// UnitPoint and resolved linear HDR colors. No automatic key creation.
+    pub fn from_resolved(
+        scalar: f32,
+        focus: [f64; 2],
+        styles: Vec<(ResolvedMaterialStyleKey, f64)>,
+        tints: &[(u64, ResolvedMaterialHDRColor)],
+    ) -> Result<Self> {
+        if tints.len() > 4096 {
+            return Err(Error("invalid resolved tint extent"));
+        }
+        let mut result = Self {
+            scalar,
+            pair: resolved_material_focus_encode(focus)?,
+            styles: resolved_material_style_combine(&styles, &[], false)?,
+            tints: tints
+                .iter()
+                .map(|(key, color)| {
+                    Ok((
+                        *key,
+                        resolved_material_hdr_encode(color.linear_rgba, color.headroom)?,
+                    ))
+                })
+                .collect::<Result<Vec<_>>>()?,
+        };
+        result.validate()?;
+        result.tints.sort_unstable_by_key(|e| e.0);
+        Ok(result)
+    }
+
+    pub fn decoded_tints(&self) -> Result<Vec<(u64, ResolvedMaterialHDRColor)>> {
+        self.validate()?;
+        let mut colors = self
+            .tints
+            .iter()
+            .map(|(key, value)| Ok((*key, resolved_material_hdr_decode(*value)?)))
+            .collect::<Result<Vec<_>>>()?;
+        colors.sort_unstable_by_key(|e| e.0);
+        Ok(colors)
+    }
+
+    /// Decode the explicit typed lanes; this does not select a private
+    /// style, key, focus event or optical binding.
+    pub fn to_resolved(&self) -> Result<ResolvedMaterialVectorFields> {
+        Ok(ResolvedMaterialVectorFields {
+            scalar: self.scalar,
+            focus: resolved_material_focus_decode(self.pair)?,
+            styles: resolved_material_style_combine(&self.styles, &[], false)?,
+            tints: self.decoded_tints()?,
+        })
+    }
+
+    /// Exact finite sparse/scalar and observed keyed HDR arithmetic.
+    /// Keep zero HDR lanes: metadata and dictionary presence are not zero.
+    pub fn combine(&self, rhs: &Self, subtract: bool) -> Result<Self> {
+        self.validate()?;
+        rhs.validate()?;
+        let combine = |a: f64, b: f64| if subtract { a - b } else { a + b };
+        let mut tints: std::collections::BTreeMap<_, _> = self.tints.iter().copied().collect();
+        for &(key, value) in &rhs.tints {
+            let old = tints.get(&key).copied().unwrap_or([0.; 5]);
+            tints.insert(key, resolved_material_hdr_combine(old, value, subtract)?);
+        }
+        let out = Self {
+            scalar: if subtract {
+                self.scalar - rhs.scalar
+            } else {
+                self.scalar + rhs.scalar
+            },
+            pair: std::array::from_fn(|i| combine(self.pair[i], rhs.pair[i])),
+            styles: resolved_material_style_combine(&self.styles, &rhs.styles, subtract)?,
+            tints: tints.into_iter().collect(),
+        };
+        out.validate()?;
+        Ok(out)
+    }
+
+    /// Finite nonzero scale; reject sparse zero/underflow as before.
+    pub fn scale(&self, factor: f64) -> Result<Self> {
+        self.validate()?;
+        if !factor.is_finite() || factor == 0. || !(factor as f32).is_finite() {
+            return Err(Error("unqualified material vector scale"));
+        }
+        let mut out = Self {
+            scalar: self.scalar * factor as f32,
+            pair: self.pair.map(|v| v * factor),
+            styles: self
+                .styles
+                .iter()
+                .map(|&(key, value)| (key, value * factor))
+                .collect(),
+            tints: self
+                .tints
+                .iter()
+                .map(|(key, value)| Ok((*key, resolved_material_hdr_scale(*value, factor)?)))
+                .collect::<Result<Vec<_>>>()?,
+        };
+        out.validate()?;
+        out.styles.sort_unstable_by_key(|e| e.0);
+        out.tints.sort_unstable_by_key(|e| e.0);
+        Ok(out)
+    }
+
+    /// Caller supplies actual observed order as exact key permutations.
+    /// No hash-table slot allocation or traversal order is inferred.
+    pub fn norm(
+        &self,
+        style_order: &[ResolvedMaterialStyleKey],
+        tint_order: &[u64],
+    ) -> Result<ResolvedMaterialNorm> {
+        self.validate()?;
+        fn ordered<K: Ord + Copy, V: Copy>(entries: &[(K, V)], order: &[K]) -> Result<Vec<V>> {
+            if entries.len() != order.len() {
+                return Err(Error("invalid material slot order"));
+            }
+            let mut map: std::collections::BTreeMap<K, V> = entries.iter().copied().collect();
+            order
+                .iter()
+                .map(|k| map.remove(k).ok_or(Error("invalid material slot order")))
+                .collect()
+        }
+        let sparse = ordered(&self.styles, style_order)?;
+        let colors = ordered(&self.tints, tint_order)?;
+        resolved_material_norm(
+            self.scalar,
+            self.pair,
+            &sparse,
+            resolved_material_hdr_norm(&colors)?,
+        )
+    }
+}
+
 /// Native resolved wrapper clock, in construction order (inner to outer).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ResolvedAnimationWrapper {

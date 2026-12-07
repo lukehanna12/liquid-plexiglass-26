@@ -1,0 +1,29 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "stats": {
+    "sequences": 8,
+    "frames": 56,
+    "words": 229376,
+    "sourceChanges": 24,
+    "currentCaptures": 56,
+    "positionChanges": 38,
+    "finished": 8,
+    "logical": 24
+  },
+  "residuals": [],
+  "sourceSHA256": {
+    "web/api-rendering-frame.mjs": "b8163c8a169f61e268650735959ed95d74e289c5c4d7de21e61dd75ab4d572c0",
+    "web/api-core.mjs": "52c0c96e1c7a814242a4b226f2a55addaab76cf3dda904d340cb4b7aba6199cf",
+    "web/backdrop-feedback.mjs": "97201c22e8328fe88fc975905e2a9aacb93525fad2bf36790ec9bca5cac8f5ac",
+    "web/native-compositor-gpu.mjs": "f3c1ef3e676a71935d7ab6da500c98466a12dc34cfb35e6dab6e37a37fe17c91",
+    "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+    "evidence/qualification/native-temporal-frame-v1/fixture.json": "0e3e480123289ec581889c20be55d1398a779210f3131611d275ec38b657181e"
+  }
+}

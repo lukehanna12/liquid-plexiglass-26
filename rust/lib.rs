@@ -1769,10 +1769,10 @@ pub mod optics {
             ResolvedCircularKind, ResolvedCubicAnimation, ResolvedCubicCurve,
             ResolvedInterpolatingSpring, ResolvedInterpolatingSpringParameters,
             ResolvedMaterialColorSpace, ResolvedMaterialHDRColor, ResolvedMaterialNorm,
-            ResolvedMaterialStyleKey, ResolvedRepeatState, ResolvedRepeatStep,
-            ResolvedScheduleAction, ResolvedScheduleStep, ResolvedScheduledInput,
-            ResolvedSpringKind, ResolvedSpringParameters, ResolvedSpringState,
-            ResolvedTransactionOperation, ResolvedTraversalOperation,
+            ResolvedMaterialStyleKey, ResolvedMaterialVector, ResolvedMaterialVectorFields,
+            ResolvedRepeatState, ResolvedRepeatStep, ResolvedScheduleAction, ResolvedScheduleStep,
+            ResolvedScheduledInput, ResolvedSpringKind, ResolvedSpringParameters,
+            ResolvedSpringState, ResolvedTransactionOperation, ResolvedTraversalOperation,
         };
         pub use crate::native_filter::decode;
         pub use crate::native_filter::resolve;

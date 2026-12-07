@@ -2427,7 +2427,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved.",
+      "remainingOrProofScope": "Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved. Pass 23: independently repeated owned Apple powf controls explain all 182 retained HDR mathematical field differences and all 66 prior composed-chain differences. All 51405 retained getter fields and 1080 new public cancellation contexts exact on target; 231 additional mounted getter calls. 316 of 45510 target primitive results differ by one word from nearest-even. Conditional portable interval retained; private selector and unrestricted host power remain open.",
       "evidence": [
         "evidence/qualification/native-hdr-producer/receipt.json",
         "native/verify-native-hdr-producer.py",
@@ -2436,13 +2436,21 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "native/verify-native-material-color-cancellation.py"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved signed LMS forward and target powf match 59640 new native payload fields on supplied resolved inputs, including 1920 targeted cancellation contexts. Host power function still bounded rather than universally exact; one-word mathematical envelope verified for recorded arguments. Private default color-space selection unresolved. Pass 23: independently repeated owned Apple powf controls explain all 182 retained HDR mathematical field differences and all 66 prior composed-chain differences. All 51405 retained getter fields and 1080 new public cancellation contexts exact on target; 231 additional mounted getter calls. 316 of 45510 target primitive results differ by one word from nearest-even. Conditional portable interval retained; private selector and unrestricted host power remain open."
     },
     {
       "id": "time-color-hdr-chain",
@@ -2457,7 +2465,7 @@
         "env-color-modifiers-resolved",
         "time-material-hdr-encode-resolved"
       ],
-      "remainingOrProofScope": "Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection.",
+      "remainingOrProofScope": "Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection. Pass 23: 12288 retained color fields, 15360 retained composed-chain fields and 51405 retained HDR getter fields reproduce exactly using independent target powf. 1080 prospective cancellation contexts and 96 exact cancellations, all 10800 target fields exact. Portable mathematical residuals (66 old chain, 182 old HDR, 4 new RGB, 21 new HDR) retained as exact words; no unrestricted host-power or automatic semantic color producer claim.",
       "evidence": [
         "evidence/qualification/native-color-resolution/receipt.json",
         "native/verify-native-color-resolution.py",
@@ -2466,13 +2474,21 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "native/verify-native-material-color-cancellation.py"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Corrected explicit signed sRGB/P3 transfer and sparse matrix reduce retained composed normalized residual to 1.3133683827575745e-7 in independent Python replay. Native full chain exact on new target corpus; conditional per-case interval accounts for cancellation, not unrestricted host-power or automatic semantic color selection. Pass 23: 12288 retained color fields, 15360 retained composed-chain fields and 51405 retained HDR getter fields reproduce exactly using independent target powf. 1080 prospective cancellation contexts and 96 exact cancellations, all 10800 target fields exact. Portable mathematical residuals (66 old chain, 182 old HDR, 4 new RGB, 21 new HDR) retained as exact words; no unrestricted host-power or automatic semantic color producer claim."
     },
     {
       "id": "time-material-hdr-norm-resolved",
@@ -2484,17 +2500,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope.",
+      "remainingOrProofScope": "Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved finite concrete HDR magnitude squared: four binary32 squares individually rounded and promoted, grouped ((lane2+lane3)+lane1)+lane0 in binary64; metadata excluded. Only finite operands and results; producer outside scope. Pass 23: 369 concrete HDR components in 234 complete actual extra reductions reproduce the existing scoped four-square norm. Metadata excluded; no scope promotion."
     },
     {
       "id": "time-material-extra-norm-reduction",
@@ -2506,17 +2528,23 @@
       "prerequisites": [
         "time-material-hdr-norm-resolved"
       ],
-      "remainingOrProofScope": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified.",
+      "remainingOrProofScope": "Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified. Pass 23: 234 complete extra reductions, including 135 two-key reductions and 369 components, actual observed slot traversal joined to 20-byte storage and HDR magnitude operands. Slot order changes for equal key words; arbitrary key meanings, allocation and larger dictionaries remain open.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
-        "tests/native_material_vector.rs"
+        "tests/native_material_vector.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered extra payload norm reduction over caller-resolved active HDR components. Native iteration and sum recovered; 44 direct aggregation calls and 72 complete concrete norm joins have one active slot. Arbitrary multi-entry allocation/order, key identity and native component production remain unqualified. Pass 23: 234 complete extra reductions, including 135 two-key reductions and 369 components, actual observed slot traversal joined to 20-byte storage and HDR magnitude operands. Slot order changes for equal key words; arbitrary key meanings, allocation and larger dictionaries remain open."
     },
     {
       "id": "time-material-style-key-layout",
@@ -2528,17 +2556,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred.",
+      "remainingOrProofScope": "Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred. Pass 23: 49-byte semantic projection and 56-byte stride retained in actual sparse operands; no inference from padding, native dictionary hashing or automatic descriptor construction. Existing layout proof unchanged.",
       "evidence": [
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-style-keys.py",
         "tests/native-style-keys.test.mjs",
-        "tests/native_style_keys.rs"
+        "tests/native_style_keys.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Pinned target native sparse dictionary key type ResolvedStyleProvider.Key, size 49 stride 56, resolved configuration at offset 0 and colorScheme at 48; nine configuration fields and their concrete offsets, payloadless base enum representation and native Resolved.AnimatableData field layout. No automatic construction, semantic equality for arbitrary values, other platform layout or native dictionary hashing inferred. Pass 23: 49-byte semantic projection and 56-byte stride retained in actual sparse operands; no inference from padding, native dictionary hashing or automatic descriptor construction. Existing layout proof unchanged."
     },
     {
       "id": "time-material-focus-coordinate",
@@ -2553,18 +2587,24 @@
         "numeric-cpu",
         "time-material-style-key-layout"
       ],
-      "remainingOrProofScope": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport.",
+      "remainingOrProofScope": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence.",
       "evidence": [
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "native/verify-native-focus-coordinate.py",
         "tests/native-focus-coordinate.test.mjs",
         "tests/native_focus_coordinate.rs",
-        "evidence/qualification/native-numeric-contract/unit-point-receipt.json"
+        "evidence/qualification/native-numeric-contract/unit-point-receipt.json",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence."
     },
     {
       "id": "time-material-focus-spring",
@@ -2577,17 +2617,23 @@
         "time-material-focus-coordinate",
         "time-spring-recurrence"
       ],
-      "remainingOrProofScope": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved.",
+      "remainingOrProofScope": "Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved. Pass 23: retained public UnitPoint spring and explicit pair transport unchanged; no nonzero private pair observed. Private mixed stateful spring/merge, early finish and focus source remain open for downstream evidence.",
       "evidence": [
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "native/verify-native-focus-coordinate.py",
         "tests/native-focus-coordinate.test.mjs",
-        "tests/native_focus_coordinate.rs"
+        "tests/native_focus_coordinate.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Public native UnitPoint spring composed with explicit target coordinates, pair64 state padded with zero lanes, and decoded result. Native private mixed material vector finish, arbitrary merge, event-derived focus and frame timing remain unresolved. Pass 23: retained public UnitPoint spring and explicit pair transport unchanged; no nonzero private pair observed. Private mixed stateful spring/merge, early finish and focus source remain open for downstream evidence."
     },
     {
       "id": "time-material-hdr-metadata-resolved",
@@ -2599,17 +2645,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded.",
+      "remainingOrProofScope": "Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded. Pass 23: 135 observed outputs retain positive headroom with zero HDR arithmetic lanes; actual private values 0 through 5, no same-key unequal metadata in these captures. Existing finite public max, scale and sentinel proof unchanged; automatic private headroom production unresolved.",
       "evidence": [
         "evidence/qualification/native-hdr-producer/receipt.json",
         "native/verify-native-hdr-producer.py",
         "tests/native-hdr-producer.test.mjs",
-        "tests/native_hdr_producer.rs"
+        "tests/native_hdr_producer.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Finite resolved HDR metadata transport: nil input maps to zero; scaling preserves metadata, add/sub select larger finite metadata, decoder emits headroom only when greater than zero. Unrestricted NaN/nonfinite operands and automatic native tint headroom selection excluded. Pass 23: 135 observed outputs retain positive headroom with zero HDR arithmetic lanes; actual private values 0 through 5, no same-key unequal metadata in these captures. Existing finite public max, scale and sentinel proof unchanged; automatic private headroom production unresolved."
     },
     {
       "id": "time-material-hdr-arithmetic-resolved",
@@ -2622,19 +2674,25 @@
         "numeric-cpu",
         "time-material-hdr-metadata-resolved"
       ],
-      "remainingOrProofScope": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open.",
+      "remainingOrProofScope": "Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open. Pass 23: 261 uniquely nested add/sub and 286 uniquely nested scale triples, actual numeric two-key dictionary witnesses. Exact concrete typed mixed arithmetic. Private same-key differing metadata not observed; retained public distinct-metadata evidence and private producer blocker preserved.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
         "tests/native_material_vector.rs",
         "evidence/qualification/native-hdr-producer/receipt.json",
-        "native/verify-native-hdr-producer.py"
+        "native/verify-native-hdr-producer.py",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved four Float32 HDR arithmetic lanes: exact add/subtract and scale in admitted finite domains; fifth metadata selection now independently qualified across 4392 differing public native pairs. Automatic private material headroom selection and arbitrary payload production remain open. Pass 23: 261 uniquely nested add/sub and 286 uniquely nested scale triples, actual numeric two-key dictionary witnesses. Exact concrete typed mixed arithmetic. Private same-key differing metadata not observed; retained public distinct-metadata evidence and private producer blocker preserved."
     },
     {
       "id": "time-material-hdr-decode-resolved",
@@ -2646,17 +2704,23 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted.",
+      "remainingOrProofScope": "Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted. Pass 23: 211 actual mounted setters, 1055 exact fields including optional metadata; finite inverse proof scope preserved. Private default selector and nonfinite behavior outside scope.",
       "evidence": [
         "evidence/qualification/native-hdr-producer/receipt.json",
         "native/verify-native-hdr-producer.py",
         "tests/native-hdr-producer.test.mjs",
-        "tests/native_hdr_producer.rs"
+        "tests/native_hdr_producer.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Explicit default inverse signed cube-root LMS branch with finite intermediate/result, reciprocal opacity when nonzero, zero-opacity branch without division, Float32 cubes and ordered matrix arithmetic. No arbitrary native color-space selector or nonfinite state admitted. Pass 23: 211 actual mounted setters, 1055 exact fields including optional metadata; finite inverse proof scope preserved. Private default selector and nonfinite behavior outside scope."
     },
     {
       "id": "time-material-mixed-norm-join",
@@ -2668,18 +2732,24 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join.",
+      "remainingOrProofScope": "Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join. Pass 23: 200 exact complete norms, 197 matching actual extra table identity/slot/payload/result joins, 58 with simultaneous nonzero scalar, sparse and extra components. Actual two-key extra order observed; runtime takes explicit permutations. All private pairs numerically zero, including negative zero. Nonzero private pair, arbitrary allocator and finish policy remain open.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
         "tests/native_material_vector.rs",
-        "evidence/qualification/native-spring-state/receipt.json"
+        "evidence/qualification/native-spring-state/receipt.json",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Ordered active sparse squares accumulated in binary64 after binary32 scalar square, then grouped pair norm and explicitly provided extra norm. Nonzero pair lane and extra object arithmetic, native slot order producer, and arbitrary private vector finish policy remain unresolved. Actual observed extra object dispatch is concrete HDR color norm; separate resolved HDR norm and ordered reduction are now available, but native slot selection remains outside the join. Pass 23: 200 exact complete norms, 197 matching actual extra table identity/slot/payload/result joins, 58 with simultaneous nonzero scalar, sparse and extra components. Actual two-key extra order observed; runtime takes explicit permutations. All private pairs numerically zero, including negative zero. Nonzero private pair, arbitrary allocator and finish policy remain open."
     },
     {
       "id": "time-material-sparse-add-resolved",
@@ -2691,7 +2761,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified.",
+      "remainingOrProofScope": "Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified. Pass 23: 401 exact complete mixed additions/subtractions, 41 sparse cancellations, six observed semantic style keys per run; private slot/hash allocation and arbitrary key equality remain open.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
@@ -2699,12 +2769,18 @@
         "tests/native_material_vector.rs",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-style-keys/receipt.json",
-        "native/verify-native-style-keys.py"
+        "native/verify-native-style-keys.py",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved sparse coefficient arithmetic with within-run opaque key equality; exact zero cancellation removes a coefficient. Semantic key equality, native hash-table insertion order and arbitrary sparse layouts remain unqualified. Observed Regular/Clear style-key mixtures now use canonical resolved field identity; arbitrary key equality remains unqualified. Pass 23: 401 exact complete mixed additions/subtractions, 41 sparse cancellations, six observed semantic style keys per run; private slot/hash allocation and arbitrary key equality remain open."
     },
     {
       "id": "time-material-sparse-scale-resolved",
@@ -2716,18 +2792,24 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation.",
+      "remainingOrProofScope": "Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope.",
       "evidence": [
         "evidence/qualification/native-material-vector/receipt.json",
         "native/verify-native-material-vector.py",
         "tests/native-material-vector.test.mjs",
         "tests/native_material_vector.rs",
-        "evidence/qualification/native-vector-dispatch/receipt.json"
+        "evidence/qualification/native-vector-dispatch/receipt.json",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Resolved individual active binary64 sparse coefficient multiplication with explicit finite nonzero factor and finite nonzero result, excluding native zero-scale clearing, underflow-to-zero and native dictionary allocation. Pass 23: 369 actual exact complete outer scaling joins strengthen the existing scoped nonzero finite multiplication proof. Zero clearing, underflow and native allocation remain outside scope."
     },
     {
       "id": "time-material-style-key-mix",
@@ -2740,17 +2822,23 @@
         "time-material-style-key-layout",
         "time-material-sparse-add-resolved"
       ],
-      "remainingOrProofScope": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open.",
+      "remainingOrProofScope": "Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open. Pass 23: six actual semantic keys per run and all six occupy different slot/extent pairs within each run. 401 exact mixed add/sub joins use semantic field identity; arbitrary payload-bearing Base, private key construction and hash allocation open.",
       "evidence": [
         "evidence/qualification/native-style-keys/receipt.json",
         "native/verify-native-style-keys.py",
         "tests/native-style-keys.test.mjs",
-        "tests/native_style_keys.rs"
+        "tests/native_style_keys.rs",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Observed Regular/Clear payloadless base cases (native codes 1 and 3) and light/dark scheme codes, canonical resolved field identity ignoring padding. 200 multikey add/subtract joins across four distinct observed style keys. Other valid resolved combinations are structural projections, not qualified native equality; payload-bearing bases, nonzero subvariant, table hashing/allocation, interaction-state changes and actual producer remain open. Pass 23: six actual semantic keys per run and all six occupy different slot/extent pairs within each run. 401 exact mixed add/sub joins use semantic field identity; arbitrary payload-bearing Base, private key construction and hash allocation open."
     },
     {
       "id": "time-vector-transport",
@@ -2776,7 +2864,7 @@
         "time-material-focus-spring",
         "time-color-hdr-chain"
       ],
-      "remainingOrProofScope": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual.",
+      "remainingOrProofScope": "Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual. Pass 23: 970 complete actual mixed add/sub/scale/norm joins, including two-key HDR dictionaries and 547 uniquely nested typed HDR operand/result joins. Explicit resolved constructor/decoder and ordered mixed arithmetic in Rust/JS; 231 getter and 211 setter calls independently reproduce fields. Same-phase value identity is not full object lineage. Automatic private material construction, native allocator, nonzero focus, stateful finish/merge and optical writer remain open.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
         "evidence/qualification/native-vector-dispatch/receipt.json",
@@ -2791,12 +2879,22 @@
         "evidence/qualification/native-focus-coordinate/receipt.json",
         "native/verify-native-focus-coordinate.py",
         "evidence/qualification/native-color-resolution/receipt.json",
-        "native/verify-native-color-resolution.py"
+        "native/verify-native-color-resolution.py",
+        "docs/PASS23_HANDOFF.md",
+        "evidence/qualification/native-material-vector-v2/receipt.json",
+        "evidence/qualification/native-material-vector-v2/summary.json",
+        "native/verify-native-material-vector-v2.py",
+        "tests/native_material_vector_v2.rs",
+        "tests/native-material-vector-v2.test.mjs",
+        "evidence/qualification/native-material-vector-v2/color-summary.json",
+        "native/verify-native-material-color-cancellation.py",
+        "evidence/qualification/native-material-vector-v2/physical-baseline.json",
+        "evidence/qualification/native-material-vector-v2/physical-strengthening.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/22",
-      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual."
+      "falsifier": "An actual timestamp, typed state, recurrence word or terminal/retarget branch differs. Evaluate specifically against: Private scalar, HDR and sparse arithmetic plus default resolved HDR producer/inverse and observed style-key mixtures. Native focusOffset UnitPoint getter/setter conversion and isolated public focus spring composed replay recovered. Nonzero private focus source, full mixed vector animation and automatic key/optical layer production remain open. Explicit public RGB to HDR coordinate chain independently bounded, including near-cancellation residual. Pass 23: 970 complete actual mixed add/sub/scale/norm joins, including two-key HDR dictionaries and 547 uniquely nested typed HDR operand/result joins. Explicit resolved constructor/decoder and ordered mixed arithmetic in Rust/JS; 231 getter and 211 setter calls independently reproduce fields. Same-phase value identity is not full object lineage. Automatic private material construction, native allocator, nonzero focus, stateful finish/merge and optical writer remain open."
     },
     {
       "id": "time-retarget",
