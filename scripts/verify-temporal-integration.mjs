@@ -15,7 +15,6 @@ const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-
 const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
 const priorCore="benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior";
 const pass25Core="benchmarks/baselines/native-container-transition-strengthening-v1/web-api-core.mjs.prior";
-const pass25Core="benchmarks/baselines/native-container-transition-strengthening-v1/web-api-core.mjs.prior";
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
