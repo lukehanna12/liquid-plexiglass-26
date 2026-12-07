@@ -1,0 +1,1757 @@
+{
+  "scope": "Owned public transaction, custom-animation child, offscreen renderer and descriptor-only logical texture writer joins; no physical graph clock, native allocation generation or pixel equivalence inferred. Hashes are observations, not predicted outputs.",
+  "sourceSHA256": "fe13fddff2bb5dad67b770b0fdb61d4774b9aedae78c1501bea0c0ed2115a74c",
+  "priorTimingSHA256": "2df32b95221dba86776345be7d0d5e6711a542e17cc27a8fc93249e0511ba380",
+  "archives": {
+    "base-a": "7c6651b117a640c9745244d3c433da5a067f2b65571c002d562d0206eda0f35a",
+    "base-b": "5f4e9d9e2f90955a5c72f14e8a05f2bc65857d04a341701ed546b83c4855f3d8",
+    "trace-a": "0ae06b4b4b24d9c1269083654257637563facd5a936678fb41cb1ba141abbac1",
+    "trace-b": "380a043f09c42a48fbcf81b06befb2b2f4f0d73404bf162bad2cae0c37f16a57"
+  },
+  "totals": {
+    "frames": 224,
+    "sentinels": 44,
+    "traversal": 124,
+    "traversalMarked": 64,
+    "completion": 128,
+    "completionMarked": 128,
+    "sameRequestedDifferentHash": 19,
+    "sourceChanges": 48,
+    "merge": 88,
+    "mergeMarked": 88,
+    "mergeAccepted": 72,
+    "animate": 30306,
+    "animateMarked": 30306,
+    "callbacksWithinRender": 0,
+    "scalarExact": 32,
+    "glass-same": 156,
+    "glass-prior": 78,
+    "sourceChangeSameWrites": 60,
+    "unchangedSourceSameWrites": 96,
+    "unchangedSourcePriorWrites": 78
+  },
+  "runs": {
+    "base-a": {
+      "counts": {
+        "frames": 56,
+        "sentinels": 11,
+        "traversal": 31,
+        "traversalMarked": 16,
+        "completion": 32,
+        "completionMarked": 32,
+        "sameRequestedDifferentHash": 4,
+        "sourceChanges": 12,
+        "merge": 22,
+        "mergeMarked": 22,
+        "mergeAccepted": 18,
+        "animate": 7934,
+        "animateMarked": 7934,
+        "callbacksWithinRender": 0,
+        "scalarExact": 8
+      },
+      "scenes": [
+        {
+          "scene": 0,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 1,
+          "style": 1,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 2,
+          "style": 0,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "3415cdcc7e423ddd18f4ee2edb9ccf001a5b53c27afe802e5ed9673bd43de518",
+            "877bbd832a992fd88b0da01a2fc02edc33a06d38ec71aabeed58af0d685d81f6",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 3,
+          "style": 1,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 4,
+          "style": 0,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "2f2507a32bab3432ea8596d1a0d59f218b74161fec136565a5249b5dc418ac28",
+            "08a3de31d2e3dc2b2ec18769db7ad3316cf7eb9e9b4b5f9e03ef8b6b783f12cf",
+            "ad4f462ecc7123ccb2034dec24b98f8d9b013f56027b78e70f1a001bf1cfee03",
+            "93b68601e716d2998db730b3c88b59dd0812cfd665efe7b12d61d15ab95fde7c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 5,
+          "style": 1,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "664d012ac6fba8bab4ed9fc6e8c5dc15baa17a76d845b4b12bd49026a1ff77dc",
+            "805f389b14429fcadbe4004192b3ef5c4d8a7fd3c8083e2ab3fb86ab0e149d9d",
+            "5c5b380f462658ea7683c33a1ac12454ad13ae6c14fc5ec33f1772867f053633",
+            "553382d27bb98300388f77e6ea5f789710099d0703cad296ec0353e0d58b600e"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 6,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 7,
+          "style": 2,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        }
+      ]
+    },
+    "base-b": {
+      "counts": {
+        "frames": 56,
+        "sentinels": 11,
+        "traversal": 31,
+        "traversalMarked": 16,
+        "completion": 32,
+        "completionMarked": 32,
+        "sameRequestedDifferentHash": 5,
+        "sourceChanges": 12,
+        "merge": 22,
+        "mergeMarked": 22,
+        "mergeAccepted": 18,
+        "animate": 6839,
+        "animateMarked": 6839,
+        "callbacksWithinRender": 0,
+        "scalarExact": 8
+      },
+      "scenes": [
+        {
+          "scene": 0,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 1,
+          "style": 1,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 2,
+          "style": 0,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "35a3eb78725abb14b17d956cb1253629443d121a4e678cd55e7e29c728865b19",
+            "c816b70b299f54ac13bd8c26cde3417ccdf73d49ac5abda427aeb162342bb0db",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 3,
+          "style": 1,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 4,
+          "style": 0,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "fe39056ae99ea9e6f1ccff829c0df0c774bcec7fc1bb19fd7bcc6ae75b069f05",
+            "b1640f910a94d151492919a7783f13531fec86b87917c4f2f02b4e4ff11f72f3",
+            "5439378c5066f5a5889e3006e2e324a2104d090a605354ee7479b520405cc835",
+            "3981ea0e88266c271b216aecc77df1ef1ab295b0edef0e4c2e0ce24ce69dfaed"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 5,
+          "style": 1,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "a0f5a42840afb31745a5e324fac996eabceea28018208cbf29e07d1516c88e43",
+            "818cba0cc862f1c7ba803df2212380fd2421277ef8925289c0ce9e6043ae933a",
+            "ad21be3736f6a6ab27d292ab8e1ffc23714859b05ab96cd15f77603aa51e9f59",
+            "6ed357a70f861da544c828897752624e05143d3ddfe5a995bfb99bac093a7180"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 6,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {}
+        },
+        {
+          "scene": 7,
+          "style": 2,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {}
+        }
+      ]
+    },
+    "trace-a": {
+      "counts": {
+        "glass-same": 78,
+        "glass-prior": 39,
+        "frames": 56,
+        "sentinels": 11,
+        "traversal": 31,
+        "traversalMarked": 16,
+        "completion": 32,
+        "completionMarked": 32,
+        "sourceChangeSameWrites": 30,
+        "unchangedSourceSameWrites": 48,
+        "unchangedSourcePriorWrites": 39,
+        "sameRequestedDifferentHash": 5,
+        "sourceChanges": 12,
+        "merge": 22,
+        "mergeMarked": 22,
+        "mergeAccepted": 18,
+        "animate": 7510,
+        "animateMarked": 7510,
+        "callbacksWithinRender": 0,
+        "scalarExact": 8
+      },
+      "scenes": [
+        {
+          "scene": 0,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "style": 1,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "style": 0,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5d5b3647fe6cd21f18803682298705886026f17d3d0c951496060390bb32c814",
+            "3056acb86a5de6e85f69d3ed5f14ed1853892f0a2229a7a27309e71611d562fe",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "style": 1,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 4,
+          "style": 0,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "bb852cc5cfd662b6c97189ddb7610ea0ab5d0d914c65af4feee03667b4366592",
+            "5eeacfd5ade097dc7f7c8998b2e8e81b8a860d45f427c024f555192eaa6cb33b",
+            "b3c1297432181a14f9d991034ca6b6b0aebef88a3a2d037f9437e6a7f40771f5",
+            "fd4792a41eaba6f424cd36224f618df8a2ac913852baeebbad961bbd52ff2446"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-same": 3
+            }
+          }
+        },
+        {
+          "scene": 5,
+          "style": 1,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "c1284b97c854d6364f5d839224f7135b5d0335e274f1995814ffc00c0337df38",
+            "2d998e39ff9902b08af1f85859aa6891440897796f20b42710d7f7ebee4a47b5",
+            "1233ab16a81a5c69084e60d4e1f0bec255188d18585b611a021ac879064ad22d",
+            "782a16351fbee21d419ebcfab826e0ad20689b7f2aff7564d7e299e23a6272c4"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-same": 3
+            }
+          }
+        },
+        {
+          "scene": 6,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 7,
+          "style": 2,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {},
+            "3": {},
+            "4": {},
+            "5": {},
+            "6": {}
+          }
+        }
+      ]
+    },
+    "trace-b": {
+      "counts": {
+        "glass-same": 78,
+        "glass-prior": 39,
+        "frames": 56,
+        "sentinels": 11,
+        "traversal": 31,
+        "traversalMarked": 16,
+        "completion": 32,
+        "completionMarked": 32,
+        "sourceChangeSameWrites": 30,
+        "unchangedSourceSameWrites": 48,
+        "unchangedSourcePriorWrites": 39,
+        "sameRequestedDifferentHash": 5,
+        "sourceChanges": 12,
+        "merge": 22,
+        "mergeMarked": 22,
+        "mergeAccepted": 18,
+        "animate": 8023,
+        "animateMarked": 8023,
+        "callbacksWithinRender": 0,
+        "scalarExact": 8
+      },
+      "scenes": [
+        {
+          "scene": 0,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "style": 1,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "9e1a85f0cc43ad394d098b4080a545abbf7f1e550143b30f8cf5f8c6569a67a0",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "style": 0,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "79b9be9f991ac82535bbdde27711c203ce0f7524d358aa29aae259405dd81c4a",
+            "3344d44b83a6c89a67342e0735398cbe5db4c975d2bcbfe67201ea4b3ad58ea6",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0",
+            "d42d9a9953e9de8cf31eb84d90b0fffb6393f26c44af0d89c4e52ad33c1d8bb0"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "style": 1,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c"
+          ],
+          "source": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 4,
+          "style": 0,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "773cf54542322fb312089952bc74a440a7b2e4c2ebfe4a08787c4f03123a579b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "049a0f351aef0e9a386d8b2fe40ebeefa7ddd4a4a19bca6901b38d29f7eb7314",
+            "dd8adc3dcd9adc98b684012219c3c6bbfceb5bcdfe207f3450170fd639c68cd3",
+            "5de3eea89b71b69b182de3e5cd1b962bcbe59b93bd94b54458214de0c0da574b",
+            "9ee5b6f9f1b1b3dc0b4c434297201f85274b1dd528d17f38445c316c9d4e2348"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-same": 3
+            }
+          }
+        },
+        {
+          "scene": 5,
+          "style": 1,
+          "mode": 2,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "646b8e548fd39e5a0a4dd7210a7914e07c6da97a9c841138a643e627eca011a4",
+            "5bf6d1d31d0fedf7d915860077fd7b83c94b4e27b591d3560974c4f9f97e153c",
+            "42288567911f4d287c9f181b8aadf26f6054595fa75070f71f0d94ebdeb7ede6",
+            "9440ddefdb28220ca99d85e564474ec42b294fd9065c84896eda9b0239b6f91f",
+            "89d91f1c1489ac231f9d2a756b6c426309be11fafd571c44fe5c78bdc96f8c42",
+            "5a65d90e3fd162d24d2e1e4f672c6da0326cce909cf20c5f79d8c66799ec2563"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3fc0000000000000",
+            "3fd0000000000000",
+            "3fd8000000000000",
+            "3fe0000000000000",
+            "3fe4000000000000",
+            "3fe8000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {
+              "glass-same": 3
+            },
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-same": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-same": 3
+            },
+            "6": {
+              "glass-same": 3
+            }
+          }
+        },
+        {
+          "scene": 6,
+          "style": 0,
+          "mode": 0,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "a51e1a2bbd3f098f46f6824cdf4d2ecc5cb74b8fd380cc3c6298a67af5c52393",
+            "ba73fd9d9f69d769db154799e05009f1c93e14a23c2b1edd969a59f7f187c6b5",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b",
+            "5520bee61bb8300b302fc3f4fc893b1b1c1b7033ec7ce876b3edc43a6e481e9b"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {
+              "glass-same": 3
+            },
+            "3": {
+              "glass-prior": 3
+            },
+            "4": {
+              "glass-same": 3
+            },
+            "5": {
+              "glass-prior": 3
+            },
+            "6": {
+              "glass-prior": 3
+            }
+          }
+        },
+        {
+          "scene": 7,
+          "style": 2,
+          "mode": 1,
+          "frameHashes": [
+            "775c9f6c568c09c58d4805311422df082f6314d4967ff0e89f8fad954340ee8c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "63c10cb8b054e46bd1a69d3516144cf0de646498bfdd7b1e239b1276acfc5ced",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c",
+            "3c48dc5b6548fe0710ddb6503043cdb3fe81c813cfafefbfaed6736e8edf192c"
+          ],
+          "source": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "payload": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "requested": [
+            "0000000000000000",
+            "3f91111111000000",
+            "3fa1111111000000",
+            "3fa9999999800000",
+            "3fb1111111000000",
+            "3fb5555555400000",
+            "3fb9999999800000"
+          ],
+          "lineage": {
+            "0": {},
+            "1": {},
+            "2": {},
+            "3": {},
+            "4": {},
+            "5": {},
+            "6": {}
+          }
+        }
+      ]
+    }
+  }
+}

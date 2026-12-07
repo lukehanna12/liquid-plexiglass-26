@@ -1,0 +1,46 @@
+{
+  "runs": {
+    "a": {
+      "scenes": 48,
+      "markedScenes": 16,
+      "visits": 687,
+      "checkpoints": 3435,
+      "scopes": 432,
+      "registeredLogical": 96,
+      "registeredRemoved": 96,
+      "mutations": 576,
+      "coalesced": 129,
+      "defaultReplays": 192,
+      "separated": 255,
+      "emptyDrains": 48,
+      "unmarkedVisits": 447,
+      "callbacks": 189,
+      "unobservedRegistrations": 3
+    },
+    "b": {
+      "scenes": 48,
+      "markedScenes": 16,
+      "visits": 687,
+      "checkpoints": 3435,
+      "scopes": 432,
+      "registeredLogical": 96,
+      "registeredRemoved": 96,
+      "mutations": 576,
+      "coalesced": 129,
+      "defaultReplays": 192,
+      "separated": 255,
+      "emptyDrains": 48,
+      "unmarkedVisits": 447,
+      "callbacks": 189,
+      "unobservedRegistrations": 3
+    }
+  },
+  "identicalRootOrder": true,
+  "sourceSHA256": "ffc183899f636eeb42720525651f110a84b9f618f59adb3e57940c4c2e1e3e8b",
+  "archives": {
+    "a": "914e651f9fa31e9689dc2db30dc6c5fbcb48ec78d7be0f8487506859ab89c151",
+    "b": "69ff8eec5a85da709640a55c0277813676a4dddef2519d126b19c70a0c08ed3f"
+  },
+  "fixtureSHA256": "bc6e20b580487f27e2df8844006b7dd95dd39469cc7f03309ef4b50b969188e7",
+  "scope": "Controlled public same-owned-view marked and unmarked mutation scopes, registration/flag/depth-sensitive coalescing, exact actual traversal checkpoints; callback delivery observed only. No inferred private equality, arbitrary scheduler or physical time."
+}

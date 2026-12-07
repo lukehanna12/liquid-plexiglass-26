@@ -504,8 +504,35 @@ jobs:
           path: time-qualification/attachment.json
           retention-days: 7
 
+  temporal-integration-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/replay.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/unmarked.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/mounted.py
+
+  temporal-integration-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p temporal-qualification
+      - run: LP_TEMPORAL_EVIDENCE=temporal-qualification/attachment.json node scripts/native-temporal-frame-gpu-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-integration-webgpu
+          path: temporal-qualification/attachment.json
+          retention-days: 7
+
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -549,6 +576,11 @@ jobs:
         with:
           name: time-scheduling-webgpu
           path: time-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-integration-webgpu
+          path: temporal-qualification
+      - run: node scripts/verify-temporal-integration.mjs temporal-qualification/attachment.json
       - run: node scripts/verify-time-scheduling.mjs time-qualification/attachment.json
       - run: node scripts/verify-spatial-strengthening.mjs spatial-qualification
       - run: node scripts/verify-compositor-lineage.mjs compositor-qualification

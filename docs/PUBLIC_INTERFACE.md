@@ -449,3 +449,7 @@ per-effect animated operands, not an animation endpoint or a clock.
 ## Versioned LPH binding transport
 
 See [NATIVE_BINDING_V1.md](NATIVE_BINDING_V1.md). The explicit binding API provides lossless typed raw words and opaque padding, a target-locked program table, separately supplied EDR and resolved scalar/affine constructors. It does not automatically infer private render state or replace ordinary rendering. Rust and JavaScript pack/unpack and independent WGSL transport share the same qualified declarations; the half envelope function is a noncontracted instruction reference.
+
+### Resolved temporal spatial frames
+
+The rendering/frame interface exposes `resolvedTemporalZero`, `resolvedTemporalStep`, `resolvedTemporalDispatch`, `resolvedTemporalSpatialStages` and `renderResolvedTemporalFrame` (Rust snake-case equivalents and Effect method). Supply observed elapsed time, explicit animation specs and marked transaction/drain or observed visits, source generations and an explicit finite spatial plan. The returned immutable state carries solver, wrapper, transaction-history and source-generation state. It conservatively recomputes current attachments; it does not infer native automatic selection or reuse. See [Pass 21 strengthening](PASS21_STRENGTHENING.md).

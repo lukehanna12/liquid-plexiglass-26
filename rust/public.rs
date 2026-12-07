@@ -3996,3 +3996,529 @@ pub fn native_bind_material_blur_word(template: &[u8], blur_word_bits: u32) -> R
     out[offset..offset + 4].copy_from_slice(&blur_word_bits.to_le_bytes());
     Ok(out)
 }
+
+// Resolved temporal orchestration for the existing finite spatial renderer.
+// The host supplies monotonic elapsed time and observed transaction visits;
+// no private animation selection, physical clock or presentation inference.
+use crate::backdrop_feedback as temporal;
+#[derive(Clone, Debug, PartialEq)]
+pub enum ResolvedTemporalFamily {
+    Cubic {
+        controls: [f64; 4],
+        duration: f64,
+    },
+    Circular {
+        curve: temporal::ResolvedCircularKind,
+        duration: f64,
+    },
+    Spring(temporal::ResolvedSpringParameters),
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedTemporalAnimation {
+    pub family: ResolvedTemporalFamily,
+    pub wrappers: Vec<temporal::ResolvedAnimationStackWrapper>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResolvedTemporalState {
+    pub time: f64,
+    pub dispatch_time: f64,
+    pub position: f64,
+    pub target: f64,
+    pub origin: f64,
+    pub start: f64,
+    pub logical_complete: bool,
+    pub finished: bool,
+    pub animation: Option<ResolvedTemporalAnimation>,
+    pub event_id: u64,
+    pub source_generation: Option<u64>,
+    pub pending: Option<temporal::ResolvedScheduledInput>,
+    pub values: Vec<String>,
+    pub stack: temporal::ResolvedAnimationStackState,
+    pub spring: temporal::ResolvedSpringState<1>,
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedTemporalVisit {
+    pub event_id: u64,
+    pub root: temporal::ResolvedAnimationTransaction,
+    pub operations: Vec<temporal::ResolvedTraversalOperation>,
+    pub target: f64,
+    pub animations: Vec<(String, ResolvedTemporalAnimation)>,
+    pub merge: bool,
+}
+fn temporal_scalar(x: f64) -> bool {
+    x.is_finite() && x.abs() <= 1e6
+}
+pub fn resolved_temporal_zero(value: f64) -> Result<ResolvedTemporalState> {
+    if !temporal_scalar(value) {
+        return Err(Error("invalid temporal scalar"));
+    }
+    Ok(ResolvedTemporalState {
+        time: 0.,
+        dispatch_time: 0.,
+        position: value,
+        target: value,
+        origin: value,
+        start: 0.,
+        logical_complete: false,
+        finished: true,
+        animation: None,
+        event_id: 0,
+        source_generation: None,
+        pending: None,
+        values: vec![],
+        stack: temporal::resolved_animation_stack_zero(),
+        spring: temporal::resolved_spring_zero(temporal::ResolvedSpringKind::Scalar64)?,
+    })
+}
+fn temporal_validate(a: &ResolvedTemporalAnimation) -> Result<()> {
+    let ok = match a.family {
+        ResolvedTemporalFamily::Cubic { controls, duration } => {
+            duration.is_finite() && duration > 0. && controls.into_iter().all(f64::is_finite)
+        }
+        ResolvedTemporalFamily::Circular { duration, .. } => duration.is_finite() && duration > 0.,
+        ResolvedTemporalFamily::Spring(p) => [p.response, p.damping_fraction, p.blend_duration]
+            .into_iter()
+            .all(|v| v.is_finite() && v >= 0.),
+    };
+    if !ok || a.wrappers.len() > 64 {
+        return Err(Error("invalid temporal animation"));
+    }
+    Ok(())
+}
+fn temporal_sample(mut s: ResolvedTemporalState, t: f64) -> Result<ResolvedTemporalState> {
+    s.time = t;
+    if s.finished {
+        return Ok(s);
+    }
+    let a = s
+        .animation
+        .as_ref()
+        .ok_or(Error("missing temporal animation"))?;
+    let elapsed = t - s.start;
+    let wrapped = !a.wrappers.is_empty();
+    let (ct, mut logical) = if wrapped {
+        let c = temporal::resolved_animation_stack_clock(&a.wrappers, s.stack, elapsed)?;
+        (c.time, c.logical_complete)
+    } else {
+        (elapsed, s.logical_complete)
+    };
+    let kind = temporal::ResolvedSpringKind::Scalar64;
+    let absolute = matches!(a.family, ResolvedTemporalFamily::Spring(_)) && !wrapped;
+    let goal = [if absolute {
+        s.target
+    } else {
+        s.target - s.origin
+    }];
+    let mut child = match a.family {
+        ResolvedTemporalFamily::Spring(p) => {
+            s.spring.logical_complete = logical;
+            s.spring = temporal::resolved_spring_advance(s.spring, p, goal, ct)?;
+            logical = s.spring.logical_complete;
+            (!s.spring.finished).then_some(s.spring.position)
+        }
+        ResolvedTemporalFamily::Cubic { controls, duration } => {
+            temporal::resolved_cubic_animation(kind, controls, duration, goal, ct)?.position
+        }
+        ResolvedTemporalFamily::Circular { curve, duration } => {
+            temporal::resolved_circular_animation(kind, curve, duration, goal, ct)?.position
+        }
+    };
+    if wrapped {
+        let r = temporal::resolved_animation_stack_advance(
+            kind,
+            &a.wrappers,
+            s.stack,
+            goal,
+            elapsed,
+            child,
+            logical,
+        )?;
+        s.stack = r.state;
+        child = r.position;
+        logical = r.state.logical_complete;
+        if r.reset_child {
+            s.spring = temporal::resolved_spring_zero(kind)?;
+        }
+    }
+    s.finished = child.is_none();
+    s.logical_complete = logical;
+    s.position = child.map_or(s.target, |p| if absolute { p[0] } else { s.origin + p[0] });
+    if !temporal_scalar(s.position) {
+        return Err(Error("temporal position overflow"));
+    }
+    Ok(s)
+}
+pub fn resolved_temporal_step(
+    state: &ResolvedTemporalState,
+    time: f64,
+    visit: Option<&ResolvedTemporalVisit>,
+) -> Result<ResolvedTemporalState> {
+    if ![time, state.time, state.dispatch_time, state.start]
+        .into_iter()
+        .all(f64::is_finite)
+        || state.start < 0.
+        || state.start > state.time
+        || state.dispatch_time < 0.
+        || !temporal_scalar(state.origin)
+        || time < state.time.max(state.dispatch_time)
+        || time > 1e6
+        || !temporal_scalar(state.position)
+        || !temporal_scalar(state.target)
+    {
+        return Err(Error("invalid resolved temporal clock/state"));
+    }
+    let Some(v) = visit else {
+        return temporal_sample(state.clone(), time);
+    };
+    if !temporal_scalar(v.target)
+        || !matches!(
+            v.operations.last(),
+            Some(temporal::ResolvedTraversalOperation::Checkpoint)
+        )
+    {
+        return Err(Error("temporal visit requires terminal checkpoint"));
+    }
+    let path = temporal::resolved_animation_traversal(
+        &state.values,
+        v.root.clone(),
+        v.event_id,
+        &v.operations,
+    )?;
+    let selected = &path
+        .checkpoints
+        .last()
+        .ok_or(Error("missing temporal checkpoint"))?
+        .animation;
+    if v.target == state.target {
+        let mut next = if time == state.time {
+            state.clone()
+        } else {
+            temporal_sample(state.clone(), time)?
+        };
+        next.values = path.values;
+        next.event_id = v.event_id;
+        return Ok(next);
+    }
+    let a = if let Some(id) = selected {
+        let mut matches = v.animations.iter().filter(|x| &x.0 == id);
+        let a = matches
+            .next()
+            .ok_or(Error("unresolved animation identity"))?
+            .1
+            .clone();
+        if matches.next().is_some() {
+            return Err(Error("duplicate animation identity"));
+        }
+        temporal_validate(&a)?;
+        Some(a)
+    } else {
+        None
+    };
+    if v.merge {
+        if state.finished {
+            return Err(Error("merge requires active spring"));
+        }
+        let (Some(old), Some(new)) = (&state.animation, &a) else {
+            return Err(Error("merge requires two springs"));
+        };
+        let (ResolvedTemporalFamily::Spring(p), ResolvedTemporalFamily::Spring(q)) =
+            (&old.family, &new.family)
+        else {
+            return Err(Error("merge requires two springs"));
+        };
+        if !old.wrappers.is_empty() || !new.wrappers.is_empty() {
+            return Err(Error("wrapped spring merge unqualified"));
+        }
+        let spring = temporal::resolved_spring_retarget(
+            state.spring,
+            *p,
+            [state.target],
+            *q,
+            time - state.start,
+        )?;
+        let mut s = state.clone();
+        s.time = time;
+        s.position = spring.position[0];
+        s.target = v.target;
+        s.animation = a;
+        s.spring = spring;
+        s.logical_complete = spring.logical_complete;
+        s.finished = false;
+        s.values = path.values;
+        s.event_id = v.event_id;
+        return Ok(s);
+    }
+    let old = if time == state.time {
+        state.clone()
+    } else {
+        temporal_sample(state.clone(), time)?
+    };
+    let Some(a) = a else {
+        let mut s = resolved_temporal_zero(v.target)?;
+        s.time = time;
+        s.start = time;
+        s.source_generation = state.source_generation;
+        s.pending = state.pending.clone();
+        s.dispatch_time = state.dispatch_time;
+        s.values = path.values;
+        s.event_id = v.event_id;
+        return Ok(s);
+    };
+    let kind = temporal::ResolvedSpringKind::Scalar64;
+    let spring = if matches!(a.family, ResolvedTemporalFamily::Spring(_)) && a.wrappers.is_empty() {
+        temporal::resolved_spring_from_sample(kind, [old.position], 0., false)?
+    } else {
+        temporal::resolved_spring_zero(kind)?
+    };
+    let mut s = old;
+    s.time = time;
+    s.start = time;
+    s.target = v.target;
+    s.origin = s.position;
+    s.animation = Some(a);
+    s.finished = false;
+    s.logical_complete = false;
+    s.stack = temporal::resolved_animation_stack_zero();
+    s.spring = spring;
+    s.values = path.values;
+    s.event_id = v.event_id;
+    temporal_sample(s, time)
+}
+#[derive(Clone, Debug)]
+pub enum ResolvedTemporalDispatchAction {
+    Write {
+        event_id: u64,
+        root: temporal::ResolvedAnimationTransaction,
+        target: f64,
+        values: Vec<String>,
+    },
+    Drain,
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedTemporalDispatchPlan {
+    pub operations: Vec<temporal::ResolvedTraversalOperation>,
+    pub animations: Vec<(String, ResolvedTemporalAnimation)>,
+}
+/// Explicit marked protocol and flush clock, not inferred unmarked identity.
+pub fn resolved_temporal_dispatch(
+    state: &ResolvedTemporalState,
+    time: f64,
+    action: ResolvedTemporalDispatchAction,
+    plan: &ResolvedTemporalDispatchPlan,
+) -> Result<ResolvedTemporalState> {
+    use temporal::ResolvedTraversalOperation as Op;
+    if ![time, state.time, state.dispatch_time]
+        .into_iter()
+        .all(f64::is_finite)
+        || state.time < 0.
+        || state.dispatch_time < 0.
+        || time < state.time.max(state.dispatch_time)
+        || time > 1e6
+        || !matches!(plan.operations.last(), Some(Op::Checkpoint))
+    {
+        return Err(Error("invalid temporal dispatch"));
+    }
+    let count = plan
+        .operations
+        .iter()
+        .filter(|x| matches!(x, Op::Implicit { .. }))
+        .count();
+    let action = match action {
+        ResolvedTemporalDispatchAction::Write {
+            event_id,
+            root,
+            target,
+            values,
+        } => {
+            if !temporal_scalar(target) || values.len() != count {
+                return Err(Error("invalid temporal scheduled target"));
+            }
+            temporal::ResolvedScheduleAction::Write(temporal::ResolvedScheduledInput {
+                event_id,
+                root,
+                values,
+                payload: format!("{:016x}", target.to_bits()),
+            })
+        }
+        ResolvedTemporalDispatchAction::Drain => temporal::ResolvedScheduleAction::Drain,
+    };
+    let r = temporal::resolved_animation_schedule(state.pending.clone(), action)?;
+    let mut next = state.clone();
+    for v in r.visits {
+        if v.values.len() != count
+            || v.payload.len() != 16
+            || !v
+                .payload
+                .bytes()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+        {
+            return Err(Error("invalid scheduled temporal visit"));
+        }
+        let target = f64::from_bits(
+            u64::from_str_radix(&v.payload, 16).map_err(|_| Error("invalid scheduled target"))?,
+        );
+        let mut values = v.values.iter();
+        let operations = plan
+            .operations
+            .iter()
+            .map(|o| match o {
+                Op::Implicit { animation, .. } => Op::Implicit {
+                    animation: animation.clone(),
+                    value: values.next().unwrap().clone(),
+                },
+                _ => o.clone(),
+            })
+            .collect();
+        next = resolved_temporal_step(
+            &next,
+            time,
+            Some(&ResolvedTemporalVisit {
+                event_id: v.event_id,
+                root: v.root,
+                operations,
+                target,
+                animations: plan.animations.clone(),
+                merge: false,
+            }),
+        )?;
+    }
+    next.pending = r.pending;
+    next.dispatch_time = time;
+    Ok(next)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedTemporalTrackKind {
+    Coverage,
+    Edr,
+    SdfX,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedTemporalTrack {
+    pub stage: usize,
+    pub kind: ResolvedTemporalTrackKind,
+    pub from: f64,
+    pub to: f64,
+}
+pub fn resolved_temporal_spatial_stages(
+    stages: &[crate::compositor::FiniteSpatialStage],
+    tracks: &[ResolvedTemporalTrack],
+    position: f64,
+) -> Result<Vec<crate::compositor::FiniteSpatialStage>> {
+    use crate::compositor::FiniteSpatialOperator::*;
+    if stages.is_empty() || stages.len() > 32 || tracks.len() > 96 || !position.is_finite() {
+        return Err(Error("invalid temporal spatial plan"));
+    }
+    let mut out = stages.to_vec();
+    let p = position.clamp(0., 1.);
+    let mut used = Vec::new();
+    for t in tracks {
+        if !t.from.is_finite() || !t.to.is_finite() || used.contains(&(t.stage, t.kind)) {
+            return Err(Error("invalid or duplicate temporal track"));
+        }
+        let s = out
+            .get_mut(t.stage)
+            .ok_or(Error("invalid temporal stage"))?;
+        used.push((t.stage, t.kind));
+        let v = t.from + (t.to - t.from) * p;
+        match t.kind {
+            ResolvedTemporalTrackKind::Coverage => {
+                if ![t.from, t.to].into_iter().all(|v| (0. ..=1.).contains(&v)) {
+                    return Err(Error("invalid temporal coverage"));
+                }
+                let w = crate::output_color::half_bits(v);
+                let e = (w >> 10) & 31;
+                let m = (w & 1023) as f64;
+                let c = if e == 0 {
+                    m * 2f64.powi(-24)
+                } else {
+                    (1024. + m) * 2f64.powi(e as i32 - 25)
+                };
+                match &mut s.operator {
+                    Mask { coverage } | Vibrancy { coverage, .. } => *coverage = c,
+                    _ => return Err(Error("invalid temporal coverage stage")),
+                }
+            }
+            ResolvedTemporalTrackKind::Edr => {
+                if ![t.from, t.to].into_iter().all(|v| (1. ..=4.).contains(&v)) {
+                    return Err(Error("invalid temporal EDR"));
+                }
+                match &mut s.operator {
+                    Optical { edr_word, .. } => *edr_word = crate::output_color::half_bits(v),
+                    _ => return Err(Error("invalid temporal EDR stage")),
+                }
+            }
+            ResolvedTemporalTrackKind::SdfX => {
+                if t.from.abs().max(t.to.abs()) > 8. || matches!(s.operator, Vibrancy { .. }) {
+                    return Err(Error("invalid temporal geometry"));
+                }
+                s.sdf_rect[0] += v;
+                s.sdf_rect[2] += v;
+            }
+        }
+    }
+    Ok(out)
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedTemporalFrame {
+    pub rgba: Vec<Color>,
+    pub state: ResolvedTemporalState,
+    pub source_generation: u64,
+    pub source_changed: bool,
+    pub position_changed: bool,
+    pub current_captures: usize,
+    pub reused_prior_frame: bool,
+}
+impl Effect {
+    /// Explicit resolved time -> transaction -> animation -> spatial operands.
+    /// Conservative invalidation: no native cross-frame cache identity is assumed.
+    #[allow(clippy::too_many_arguments)]
+    pub fn render_resolved_temporal_frame(
+        &self,
+        sources: &[&[u16]],
+        stages: &[crate::compositor::FiniteSpatialStage],
+        tracks: &[ResolvedTemporalTrack],
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        initial: &[u16],
+        state: &ResolvedTemporalState,
+        time: f64,
+        visit: Option<&ResolvedTemporalVisit>,
+        source_generation: u64,
+    ) -> Result<ResolvedTemporalFrame> {
+        if state.pending.is_some()
+            || source_generation > 9_007_199_254_740_991
+            || state
+                .source_generation
+                .is_some_and(|v| v > source_generation)
+        {
+            return Err(Error("invalid temporal source generation"));
+        }
+        let mut next = resolved_temporal_step(state, time, visit)?;
+        next.source_generation = Some(source_generation);
+        let stages = resolved_temporal_spatial_stages(stages, tracks, next.position)?;
+        let current_captures = stages
+            .iter()
+            .filter(|s| {
+                matches!(
+                    s.operator,
+                    crate::compositor::FiniteSpatialOperator::Optical {
+                        source: crate::compositor::FiniteSpatialSource::Current(_),
+                        ..
+                    }
+                )
+            })
+            .count();
+        let rgba =
+            self.render_air_finite_spatial_frame(sources, &stages, viewport, source_rect, initial)?;
+        Ok(ResolvedTemporalFrame {
+            rgba,
+            source_generation,
+            source_changed: state.source_generation != Some(source_generation),
+            position_changed: next.position != state.position,
+            state: next,
+            current_captures,
+            reused_prior_frame: false,
+        })
+    }
+}
