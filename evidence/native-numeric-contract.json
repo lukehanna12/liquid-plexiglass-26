@@ -40,6 +40,7 @@
         "docs/COMPOSITOR.md",
         "docs/EVIDENCE_POLICY.md",
         "docs/PASS20_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
@@ -49,13 +50,22 @@
         "evidence/qualification/native-spatial-frame-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
         "evidence/qualification/native-spatial-timing-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "web/precision.mjs"
       ],
       "registeredSourcePaths": [
         "rust/compositor.rs",
+        "rust/lib.rs",
         "rust/public.rs",
         "types/index.d.mts",
         "web/api-core.mjs",
+        "web/api-rendering-frame.mjs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
         "web/gpu-batch.mjs",
@@ -64,7 +74,7 @@
         "web/presentation.mjs",
         "rust/presentation.rs"
       ],
-      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
+      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "comp-source-over",
@@ -103,11 +113,19 @@
       "evidence": [
         "docs/COMPOSITOR.md",
         "docs/PASS20_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
         "evidence/qualification/native-mounted-shape/receipt.json",
         "evidence/qualification/native-spatial-timing-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/verify-native-mounted-shape.py",
         "tests/native-mounted-shape.test.mjs",
         "tests/native_mounted_shape.rs"
@@ -118,12 +136,13 @@
         "rust/public.rs",
         "types/index.d.mts",
         "web/api-core.mjs",
+        "web/api-rendering-frame.mjs",
         "web/compositor.mjs",
         "web/native-compositor-gpu.mjs",
         "web/native-compositor.wgsl",
         "web/public-scalars.mjs"
       ],
-      "residual": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
+      "residual": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "control-button",
@@ -2738,6 +2757,7 @@
         "docs/NATIVE_CAPTURE_DESCRIPTOR.md",
         "docs/NATIVE_CAPTURE_GRID.md",
         "docs/PASS20_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-capture-descriptor/receipt.json",
         "evidence/qualification/native-capture-grid/gpu-receipt.json",
@@ -2754,10 +2774,17 @@
         "evidence/qualification/native-spatial-frame-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
         "evidence/qualification/native-spatial-timing-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "native/observation/verify_capture_descriptor.py",
         "native/observation/verify_capture_grid.py",
         "native/observation/verify_capture_grid_scenes.py",
         "native/observation/verify_capture_surface.py",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/verify-native-mounted-scale.py",
         "native/verify-native-mounted-shape.py"
       ],
@@ -2769,11 +2796,12 @@
         "rust/public.rs",
         "types/index.d.mts",
         "web/api-core.mjs",
+        "web/api-rendering-frame.mjs",
         "web/native-compositor-gpu.mjs",
         "web/native-compositor.wgsl",
         "web/public-scalars.mjs"
       ],
-      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
+      "residual": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "source-continuous",
@@ -2908,6 +2936,7 @@
         "docs/HALF_SAMPLER.md",
         "docs/NATIVE_SOURCE_V1.md",
         "docs/PASS20_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/qualification/native-compositor-lineage-v1/mip-stage-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
@@ -2919,6 +2948,13 @@
         "evidence/qualification/native-spatial-frame-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
         "evidence/qualification/native-spatial-timing-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "scripts/bgra8-native-parity.mjs",
         "scripts/half-sampler-parity.mjs"
       ],
@@ -2926,10 +2962,12 @@
         "rust/air_optics.rs",
         "rust/compositor.rs",
         "rust/half_sampler.rs",
+        "rust/lib.rs",
         "rust/public.rs",
         "types/index.d.mts",
         "web/air-mip-source.mjs",
         "web/api-core.mjs",
+        "web/api-rendering-frame.mjs",
         "web/bgra8-sampler.mjs",
         "web/bgra8-trilinear.wgsl",
         "web/binary16.mjs",
@@ -2942,7 +2980,7 @@
         "web/native-mip-scenes.mjs",
         "web/sampling.mjs"
       ],
-      "residual": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
+      "residual": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "source-scale",
@@ -3062,10 +3100,18 @@
       "evidence": [
         "docs/NATIVE_INTERACTION.md",
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/qualification/native-spring-batch/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-spring-batch.py",
@@ -3076,10 +3122,12 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved."
+      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-color-hdr-chain",
@@ -3161,10 +3209,18 @@
       "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/qualification/native-material-vector/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-material-vector.py",
         "native/verify-native-spring-batch.py",
@@ -3175,9 +3231,13 @@
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open."
+      "residual": "Resolved normal and logical completion gates plus explicit wrapper post-child completion precedence; native private early-finish delegation and arbitrary private vector norm remain open. Mixed private norm join now verified with separately observed nonzero extra contribution; its upstream extra-object norm is not inferred. Extra norm dispatch, concrete HDR norm and ordered sum now recovered in sampled contexts, while actual full native payload production and early-finish delegation remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-finish-resolved-scalar",
@@ -3574,9 +3634,17 @@
       "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/PASS21_STRENGTHENING.md",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-spring-state/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-vector-merge/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-spring-batch.py",
         "native/verify-native-spring-parameters.py",
@@ -3586,9 +3654,13 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/control_evidence.rs",
+        "rust/lib.rs",
         "rust/native_controls.rs",
         "rust/native_interaction.rs",
+        "rust/public.rs",
         "rust/window_appearance.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs",
         "web/control-captures.mjs",
         "web/control-evidence.mjs",
@@ -3599,7 +3671,7 @@
         "web/shell-notifications.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open."
+      "residual": "1062 resolved spring-to-spring retarget operations across three vector domains; private material vector handoff, automatic transaction and arbitrary wrapper/custom animation selection remain open. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-spring-cross-family-handoff",
@@ -3763,9 +3835,17 @@
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
@@ -3775,12 +3855,14 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "rust/window_appearance.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved."
+      "residual": "Observed explicit and value-driven animation identity/disable propagation recovered for ordered hosted-view transaction paths, including nil implicit assignment. Actual event batching, coalescing, native commit/frame scheduling and private material animation selection remain open. Pass 21: Marked same-owned-view write/drain coalescing protocol recovered; registration-sensitive unmarked controls distinguish identical animation/flags. Private transaction identity, arbitrary event batching, completion dispatch and native commit/frame scheduling remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-transaction-resolved-traversal",
@@ -3789,9 +3871,17 @@
       "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Pass 21 strengthening connects explicit resolved scalar time and transaction history to finite spatial attachments; independent unmarked registration/depth controls do not authorize automatic scheduling. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
@@ -3803,10 +3893,12 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved."
+      "residual": "Observed ordered public transaction traversal with animation identity and disablesAnimations, explicit assignment/clear, implicit value-change replacement including nil, and flag set/clear. Host supplies traversal, change detection and identity. Native event coalescing, private routing and traversal scheduling remain open. Pass 21: Per-modifier value history advances through disabled state; exact marked and unmarked checkpoint arithmetic. Seven old extra visits are default-root compatible but their original causal identity remains unobserved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-transition",
@@ -3863,9 +3955,17 @@
       "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Pass 21 strengthening connects explicit resolved scalar time and transaction history to finite spatial attachments; independent unmarked registration/depth controls do not authorize automatic scheduling. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
@@ -3877,10 +3977,12 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified."
+      "residual": "Explicit finite delay and speed wrapper clock mapping, inner-to-outer construction, outer-to-inner delegation; tested wrapper successors do not delegate velocity or merge. Negative and zero speed passed through; child domain remains responsible. No arbitrary wrapper or automatic selection claim. Pass 21: Nested repeat reads shared incoming start, cycle and logical state; outer-to-inner transformed elapsed. Negative/zero child clock is explicit; child domain and physical source remain unqualified. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-wrapper-logical-resolved",
@@ -3889,9 +3991,17 @@
       "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Pass 21 strengthening connects explicit resolved scalar time and transaction history to finite spatial attachments; independent unmarked registration/depth controls do not authorize automatic scheduling. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
@@ -3903,10 +4013,12 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference."
+      "residual": "Explicit logical-completion wrapper post-child overwrite, outermost logical wrapper wins at its own transformed time and preserves previously latched completion. The child sees the preceding context flag. Unrestricted early-finish policy and arbitrary context mutation remain open. Pass 21: Shared-context logical propagation through nested delays, speeds, repeats and logical overrides recovered in observed contexts. No universal early-finish, copied context identity or callback dispatch inference. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "time-wrapper-repeat-resolved",
@@ -3915,9 +4027,17 @@
       "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Pass 21 strengthening connects explicit resolved scalar time and transaction history to finite spatial attachments; independent unmarked registration/depth controls do not authorize automatic scheduling. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/PASS21_HANDOFF.md",
+        "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
+        "evidence/qualification/native-temporal-frame-v1/receipt.json",
+        "evidence/qualification/native-temporal-frame-v1/unmarked-receipt.json",
         "evidence/qualification/native-time-scheduling-v1/physical-gpu.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/temporal-frame-v1/mounted.py",
+        "native/temporal-frame-v1/replay.py",
+        "native/temporal-frame-v1/unmarked.py",
         "native/time-scheduling-v1/replay.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-wrapper-transaction.py",
@@ -3929,10 +4049,12 @@
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "rust/lib.rs",
+        "rust/public.rs",
         "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse."
+      "residual": "Resolved repeat over monotonically sampled elapsed time. On child nil, count completed cycle, reset cycle start to current sample, request fresh child state for nonterminal next cycle; preserve child logical flag; reverse output is target minus child; finite repeat count zero behaves as one cycle. No post-terminal reuse, arbitrary nested repeats, native scheduling or untested private vectors claimed. Pass 21: Shared repeat start/cycle snapshot, inner-to-outer overwrite and nonterminal child reset recovered across admitted nested routes. No unrestricted stateful negative clock, private vector, automatic scheduling or post-terminal reuse. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
     },
     {
       "id": "window-material",
