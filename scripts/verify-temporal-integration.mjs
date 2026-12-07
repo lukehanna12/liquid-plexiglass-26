@@ -19,7 +19,7 @@ function check(r){
 check(physical);assert.deepEqual(physical.stats,stats);
 const fixture=temporalFrameFixture(strengthening),combined=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
 for(let i=0;i<8;i++){
- const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+i,strengthening?"strengthening.json":"attachment.json")));
+ const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+(strengthening?"strengthening":"baseline")+"-"+i,"attachment.json")));
  const seq=fixture.sequences[i];
  assert.equal(r.native,false);assert.equal(r.shard,i);assert.equal(r.shards,8);assert.deepEqual(r.sequences,[seq.name]);check(r);
  assert.equal(r.stats.sequences,1);assert.equal(r.stats.frames,seq.frames.length);assert.equal(r.stats.words,seq.frames.length*4096);
