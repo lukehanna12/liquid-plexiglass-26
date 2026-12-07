@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "scope": "Owned inactive regular light background changes; matched direct events and no-event control; private residual subtraction and subsequent descriptor readback; debugger-perturbed times; no event-exclusive vector producer or native draw proof.",
+  "sources": {
+    "OwnedInteractiveTrace.swift": "8b29b09ba37056b3343000eb4c683283e41179172dee36b4c7a2b09ce4f01773",
+    "interactive_trace.py": "03982172306177e5089da2290e06561fe276f8ae8801685c708dab7327486106",
+    "trace.json.gz": "b579385b5b0093504c411a8812b7dc89daa2c147bf59a4560d4b4f47b27fe925",
+    "trace-control.json.gz": "986c1e73f97fe4ad0cd428b192a6dbd29f8e01f0cdc5c5b3cc580dc0a83d4aac",
+    "trace-snapshots.jsonl.gz": "1a478d85266cc44af59837ca01bb3edf61abef57af954ee1d56dd595c3d9f709",
+    "trace-control-snapshots.jsonl.gz": "84d278b28568276e43d777fefdb58ad0b049b7d5ec01ef0345f7af02ab818b0a"
+  },
+  "retained": {
+    "native/verify-native-material-vector-v2.py": "34c3ce1b4b810de1f7b0b7968eab837b9e3981a02286df92530aebfac4e044bf",
+    "native/verify-native-mixed-spring.py": "c582edb00341361817449530f4dcc82a3c6a213b4f856b2a37c5255d2c3a6f68",
+    "native/verify-native-mixed-spring-face.py": "af02247f65733a8d78bc6f536621f35673e0e31efd2c93da086782804563077d",
+    "native/interactive-v1/verify.py": "052440ba4becac2df5ae913aee079610520fd60bd28d2f4d8bf3a14e6de3f4d6"
+  },
+  "runs": {
+    "trace": {
+      "counts": {
+        "initialDescriptor": 1,
+        "observers": 4,
+        "spring": 32,
+        "mixed": 12,
+        "exactSubtract": 32,
+        "zeroPairLanes": 192,
+        "scalarMatch": 31,
+        "styleWords": 24,
+        "styleMatch": 22,
+        "allPositionMatch": 31,
+        "terminalCandidate": 3,
+        "branch:white": 21,
+        "face:black:match": 25,
+        "face:white:match": 21,
+        "face:alpha:match": 15,
+        "face:alpha:residual": 17,
+        "branch:mixed": 10,
+        "face:black:residual": 7,
+        "face:white:residual": 11,
+        "branch:black": 1
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.125
+        ],
+        [
+          1006,
+          0.875
+        ],
+        [
+          1011,
+          0.25
+        ]
+      ],
+      "positionResiduals": [
+        {
+          "stage": 1005,
+          "elapsed": "3ff013b63a740000",
+          "candidate": "bf78b83540000000,0000000000000000,0000000000000000,3f907ace18f35f31,bf907ace18f35f31",
+          "observed": "bfd7ff7e80000000,0000000000000000,0000000000000000,3fefff5314e717a8,bfefff5314e717a8"
+        }
+      ]
+    },
+    "trace-control": {
+      "counts": {
+        "initialDescriptor": 1,
+        "observers": 4,
+        "spring": 26,
+        "mixed": 12,
+        "exactSubtract": 26,
+        "zeroPairLanes": 156,
+        "scalarMatch": 26,
+        "styleWords": 24,
+        "styleMatch": 24,
+        "allPositionMatch": 26,
+        "terminalCandidate": 4,
+        "branch:white": 15,
+        "face:black:match": 19,
+        "face:white:match": 15,
+        "face:alpha:match": 12,
+        "face:alpha:residual": 14,
+        "branch:mixed": 10,
+        "face:black:residual": 7,
+        "face:white:residual": 11,
+        "branch:black": 1
+      },
+      "observers": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1004,
+          0.125
+        ],
+        [
+          1006,
+          0.875
+        ],
+        [
+          1011,
+          0.25
+        ]
+      ],
+      "positionResiduals": []
+    }
+  },
+  "replaySHA256": "b5d74074060a752ffa51bcaa4eebccfa1720afbc55ff7cb571b7c61be0e917c4"
+}

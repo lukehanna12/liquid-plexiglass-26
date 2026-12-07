@@ -127,3 +127,5 @@ See [PASS26_HANDOFF.md](PASS26_HANDOFF.md) for the native receipts, exact domain
 ## Pass 27 resolved interactive appearance
 
 See [Pass 27 handoff](PASS27_HANDOFF.md). The visible inactive owned SwiftUI button direct-delivery domain supplies actual discrete action identities, pressed matrix endpoints and changing-backdrop controls. Optional resolved signed RGB bias and explicit idle alpha are accepted by the existing button appearance/layout path; independent Rust exposes the matching appearance and resolved overlay renderer. The pressed conditional alpha law matches 90 observations. No automatic bias/focus producer, unrestricted idle interpolation, native GPU draw join, or physical hover/force/keyboard/accessibility routing is established. Existing defaults remain unchanged.
+
+The matched private-vector traces retain 58 exact residual-subtraction/descriptor joins, including 24 mixed sparse vectors, and zero nonzero focus pairs. Both event and no-event background interventions produce the same observer targets. One reconstructed position vector and 67 fixed-light descriptor candidate fields remain discrepant; do not promote event-exclusive optical causality.

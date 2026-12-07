@@ -65,6 +65,7 @@ jobs:
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py
+      - run: python3 native/interactive-v1/verify-vector.py
       - run: python3 native/container-v1/verify.py
       - run: python3 native/material-v1/verify.py
       - run: python3 native/tint-v1/verify.py
