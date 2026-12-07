@@ -9,5 +9,5 @@ export type {OpticalQuery} from "./index.mjs";
 export type {UnionOptions} from "./index.mjs";
 export {planPresentation,presentationRGBA8,createFramePresenter} from "./index.mjs";
 export type {PresentationPlanOptions,PresentationTile,PresentationPlan,PresentationFrame,FramePresenter} from "./index.mjs";
-export {resolvedTemporalZero,resolvedTemporalStep,resolvedTemporalDispatch,resolvedTemporalSpatialStages,renderResolvedTemporalFrame} from "./index.mjs";
-export type {ResolvedTemporalAnimation,ResolvedTemporalState,ResolvedTemporalVisit,ResolvedTemporalTrack,ResolvedTemporalFrameOptions,ResolvedTemporalDispatchAction,ResolvedTemporalDispatchPlan} from "./index.mjs";
+export {resolvedNativeAnimationPreset,resolvedTemporalZero,resolvedTemporalStep,resolvedTemporalDispatch,resolvedTemporalSpatialStages,renderResolvedTemporalFrame} from "./index.mjs";
+export type {ResolvedNativeAnimationPreset,ResolvedTemporalAnimation,ResolvedTemporalState,ResolvedTemporalVisit,ResolvedTemporalTrack,ResolvedTemporalFrameOptions,ResolvedTemporalDispatchAction,ResolvedTemporalDispatchPlan} from "./index.mjs";

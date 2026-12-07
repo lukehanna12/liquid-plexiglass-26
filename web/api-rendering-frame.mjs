@@ -10,7 +10,7 @@ export {planPresentation,presentationRGBA8,createFramePresenter} from "./present
 // This is not an automatic SwiftUI animation-family or graph-clock selector.
 import {renderAirFrame} from "./api-core.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
-import {resolvedAnimationSchedule,resolvedAnimationTraversal,resolvedAnimationStackZero,resolvedAnimationStackClock,resolvedAnimationStackAdvance,resolvedSpringZero,resolvedSpringAdvance,resolvedSpringFromSample,resolvedSpringRetarget,resolvedCubicAnimation,resolvedCircularAnimation} from "./backdrop-feedback.mjs";
+import {resolvedAnimationSchedule,resolvedAnimationTraversal,resolvedAnimationStackZero,resolvedAnimationStackClock,resolvedAnimationStackAdvance,resolvedSpringZero,resolvedSpringAdvance,resolvedSpringFromSample,resolvedSpringRetarget,resolvedCubicAnimation,resolvedCircularAnimation,resolvedInterpolatingSpring} from "./backdrop-feedback.mjs";
 const valid=x=>typeof x==="number"&&Number.isFinite(x);
 const half=x=>decodeBinary16(binary16Bits(x));
 const scalar="scalar64";
@@ -18,6 +18,22 @@ const freeze=s=>Object.freeze({...s,values:Object.freeze(s.values.slice())});
 export function resolvedTemporalZero(value=0){
  if(!valid(value)||Math.abs(value)>1e6)throw RangeError("Invalid temporal scalar");
  return freeze({time:0,dispatchTime:0,position:value,target:value,origin:value,start:0,logicalComplete:false,finished:true,animation:null,eventID:0,sourceGeneration:null,pending:null,values:[],stack:resolvedAnimationStackZero(),spring:resolvedSpringZero(scalar)});
+}
+// Named, public SwiftUI presets observed on 25F80; private control and
+// context-specific selections are deliberately not inferred from opaque IDs.
+export function resolvedNativeAnimationPreset(name){
+ const springs={
+  default:[.5,1,0],spring:[.5,1,0],smooth:[.5,1,0],
+  snappy:[.5,.85,0],bouncy:[.5,.7,0],interactiveSpring:[.15,.85,.25]
+ };
+ const curves={linear:[0,0,1,1],easeIn:[.42,0,1,1],easeOut:[0,0,.58,1],easeInOut:[.42,0,.58,1]};
+ if(typeof name!=="string")throw RangeError("Invalid public animation preset");
+ if(Object.hasOwn(springs,name)){
+  const [response,dampingFraction,blendDuration]=springs[name];
+  return animationSpec({kind:"spring",parameters:{response,dampingFraction,blendDuration}});
+ }
+ if(Object.hasOwn(curves,name))return animationSpec({kind:"cubic",controls:curves[name],duration:.35});
+ throw RangeError("Unknown native public animation preset");
 }
 function animationSpec(a){
  if(!a||!Array.isArray(a.wrappers??[])||(a.wrappers??[]).length>64)throw RangeError("Invalid resolved temporal animation");
@@ -32,6 +48,12 @@ function animationSpec(a){
  }else if(a.kind==="spring"){
   const p=a.parameters;if(!p||![p.response,p.dampingFraction,p.blendDuration].every(x=>valid(x)&&x>=0))throw RangeError("Invalid temporal spring");
   spec={kind:a.kind,parameters:Object.freeze({response:p.response,dampingFraction:p.dampingFraction,blendDuration:p.blendDuration})};
+ }else if(a.kind==="interpolating"){
+  const p=a.parameters;
+  if(!p||![p.mass,p.stiffness,p.damping,p.initialVelocity].every(valid)||p.mass<.125||p.mass>4||p.stiffness<1||p.stiffness>500||p.damping<0||Math.abs(p.initialVelocity)>6)throw RangeError("Invalid temporal interpolating spring");
+  // Pass 22 qualifies only the unwrapped nonnegative resolved-time route.
+  if(wrappers.length)throw RangeError("Wrapped temporal interpolating spring unqualified");
+  spec={kind:a.kind,parameters:Object.freeze({mass:p.mass,stiffness:p.stiffness,damping:p.damping,initialVelocity:p.initialVelocity})};
  }else throw RangeError("Unselected temporal animation family");
  return Object.freeze({...spec,wrappers:Object.freeze(wrappers)});
 }
@@ -44,6 +66,9 @@ function sample(s,t){
  if(a.kind==="spring"){
   spring=resolvedSpringAdvance({...spring,logicalComplete:logical},a.parameters,[goal],clock.time);
   child=spring.finished?null:spring.position;logical=spring.logicalComplete;
+ }else if(a.kind==="interpolating"){
+  const r=resolvedInterpolatingSpring(scalar,a.parameters,[goal],clock.time,logical);
+  child=r.position;logical=r.logicalComplete;
  }else{
   const r=a.kind==="cubic"?resolvedCubicAnimation(scalar,a.controls,a.duration,[goal],clock.time):resolvedCircularAnimation(scalar,a.curve,a.duration,[goal],clock.time);
   child=r.position;

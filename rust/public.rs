@@ -4012,11 +4012,58 @@ pub enum ResolvedTemporalFamily {
         duration: f64,
     },
     Spring(temporal::ResolvedSpringParameters),
+    /// Explicit, unwrapped analytic interpolating spring.
+    Interpolating(temporal::ResolvedInterpolatingSpringParameters),
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct ResolvedTemporalAnimation {
     pub family: ResolvedTemporalFamily,
     pub wrappers: Vec<temporal::ResolvedAnimationStackWrapper>,
+}
+/// The named public presets observed on the pinned native target. This
+/// does not infer private control/context-specific selection.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedNativeAnimationPreset {
+    Default,
+    Spring,
+    Smooth,
+    Snappy,
+    Bouncy,
+    InteractiveSpring,
+    Linear,
+    EaseIn,
+    EaseOut,
+    EaseInOut,
+}
+pub fn resolved_native_animation_preset(
+    preset: ResolvedNativeAnimationPreset,
+) -> ResolvedTemporalAnimation {
+    use ResolvedNativeAnimationPreset::*;
+    let spring = |response, damping_fraction, blend_duration| {
+        ResolvedTemporalFamily::Spring(temporal::ResolvedSpringParameters {
+            response,
+            damping_fraction,
+            blend_duration,
+        })
+    };
+    let cubic = |controls| ResolvedTemporalFamily::Cubic {
+        controls,
+        duration: 0.35,
+    };
+    let family = match preset {
+        Default | Spring | Smooth => spring(0.5, 1., 0.),
+        Snappy => spring(0.5, 0.85, 0.),
+        Bouncy => spring(0.5, 0.7, 0.),
+        InteractiveSpring => spring(0.15, 0.85, 0.25),
+        Linear => cubic([0., 0., 1., 1.]),
+        EaseIn => cubic([0.42, 0., 1., 1.]),
+        EaseOut => cubic([0., 0., 0.58, 1.]),
+        EaseInOut => cubic([0.42, 0., 0.58, 1.]),
+    };
+    ResolvedTemporalAnimation {
+        family,
+        wrappers: vec![],
+    }
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct ResolvedTemporalState {
@@ -4079,6 +4126,16 @@ fn temporal_validate(a: &ResolvedTemporalAnimation) -> Result<()> {
         ResolvedTemporalFamily::Spring(p) => [p.response, p.damping_fraction, p.blend_duration]
             .into_iter()
             .all(|v| v.is_finite() && v >= 0.),
+        ResolvedTemporalFamily::Interpolating(p) => {
+            a.wrappers.is_empty()
+                && [p.mass, p.stiffness, p.damping, p.initial_velocity]
+                    .into_iter()
+                    .all(f64::is_finite)
+                && (0.125..=4.).contains(&p.mass)
+                && (1. ..=500.).contains(&p.stiffness)
+                && p.damping >= 0.
+                && p.initial_velocity.abs() <= 6.
+        }
     };
     if !ok || a.wrappers.len() > 64 {
         return Err(Error("invalid temporal animation"));
@@ -4115,6 +4172,11 @@ fn temporal_sample(mut s: ResolvedTemporalState, t: f64) -> Result<ResolvedTempo
             s.spring = temporal::resolved_spring_advance(s.spring, p, goal, ct)?;
             logical = s.spring.logical_complete;
             (!s.spring.finished).then_some(s.spring.position)
+        }
+        ResolvedTemporalFamily::Interpolating(p) => {
+            let r = temporal::resolved_interpolating_spring(kind, p, goal, ct, logical)?;
+            logical = r.logical_complete;
+            r.position
         }
         ResolvedTemporalFamily::Cubic { controls, duration } => {
             temporal::resolved_cubic_animation(kind, controls, duration, goal, ct)?.position

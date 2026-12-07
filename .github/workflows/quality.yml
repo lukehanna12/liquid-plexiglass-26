@@ -34,6 +34,7 @@ jobs:
       - run: python3 native/verify-native-spring-parameters.py
       - run: python3 native/verify-native-cubic-timing.py
       - run: python3 native/verify-native-circular-analytic.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-selection.py
       - run: python3 native/verify-native-wrapper-transaction.py
       - run: python3 native/verify-native-material-vector.py
       - run: python3 native/verify-native-hdr-producer.py

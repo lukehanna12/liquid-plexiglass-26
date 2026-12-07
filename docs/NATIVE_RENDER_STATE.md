@@ -437,3 +437,7 @@ The named explicit owned spatial-frame operation advances from portable to bound
 Pass 21 strengthens the six existing timing/transaction entries without promoting any to native-proof or changing the immutable baseline. See [Pass 21 handoff](PASS21_HANDOFF.md) for exact nested wrapper and marked transaction replay, physical timing counterexamples and remaining clock-origin/presentation blockers.
 
 Pass 21 strengthening connects the explicit resolved temporal reducer to the qualified finite spatial renderer; see [scope, exact counts and blockers](PASS21_STRENGTHENING.md). Existing proof classifications remain unchanged.
+
+## Pass 22 bounded advance
+
+See [Pass 22 handoff](PASS22_HANDOFF.md) for the public named animation selection and analytic solver boundary evidence. The 116-operation baseline and all closure criteria are unchanged. Private automatic control selection and exact unrestricted settling remain unresolved.

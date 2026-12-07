@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "activeBoundarySamples": 9255,
+    "admittedBoundarySamples": 11340,
+    "analytic": 405,
+    "analyticSamples": 12960,
+    "boundedNamedAnalyticSamples": 120,
+    "circular": 39,
+    "circularZero": 60,
+    "circularZeroSingular": 9,
+    "circularZeroTerminal": 24,
+    "criticalOrClamped": 180,
+    "cubic": 143,
+    "defaultReplayVisits": 42,
+    "descriptors": 26,
+    "exactNamedSamples": 1440,
+    "guardedSamples": 1620,
+    "namedContexts": 78,
+    "namedSamples": 1560,
+    "singularCurveVelocities": 9,
+    "terminalTargetJoins": 1215,
+    "transactionCheckpoints": 180,
+    "transactions": 48,
+    "undamped": 45,
+    "underdamped": 180
+  },
+  "retainedReceiptSHA256": {
+    "evidence/qualification/native-circular-analytic/receipt.json": "e012d01f74015ba32c6d94c6ba7bb8eeafdb5928e64461011d6adfa200cd21a9",
+    "evidence/qualification/native-cross-merge/receipt.json": "37c2a8d0e7300f2f6494e289e807280a05631087ba5215c45e866a4e59d39887",
+    "evidence/qualification/native-cubic-timing/receipt.json": "87d678fb4cf37e40d9ffe2d656074495ba168f9a95019d76983cfce87c99b1e6",
+    "evidence/qualification/native-spring-batch/receipt.json": "b9ceb4abb4a8731ef3675c9490225cc0037574381c2b3a485a39f6933f06a9ad",
+    "evidence/qualification/native-spring-parameters/receipt.json": "ba89f24a369f0d561c91fa86e9b1ee11bef4726df8ef9ab7d197d474274eaf4c",
+    "evidence/qualification/native-wrapper-transaction/receipt.json": "d4db7e2b5205332d0f0c1d410bed1e5bf26f0693b59e7b3fc21c17d334d2fc38"
+  },
+  "sourceSHA256": {
+    "Boundary.swift": "56ac33ad7fa3d382610b4bb1762a302c25c7a8a27498421af164b51ab4fbea9d",
+    "Selection.swift": "9472cdf8f505698c254b728786b1fc373d71f62b65dcf52db012545b45f5a342",
+    "boundary1.jsonl": "35c44f4d36a027aff7aa7e9e37a747ffac515ad0b40f182e7faa247e0cc5c909",
+    "boundary2.jsonl": "35c44f4d36a027aff7aa7e9e37a747ffac515ad0b40f182e7faa247e0cc5c909",
+    "held1.jsonl": "fe9f2be2acfcc8dcae7c27e970bb1647e47a26fe768a0a57173c3a54cd1afa05",
+    "held2.jsonl": "fe9f2be2acfcc8dcae7c27e970bb1647e47a26fe768a0a57173c3a54cd1afa05",
+    "pass21-physical-gpu.json": "234ccb0d45e702814db845cc3abbb9e8adab043b633c68b828b1aad1fd10ea2c",
+    "run1.jsonl": "4d38107969f0ddf9dcb30535edc60b5e524a35614e678c2c3a3be41c4d9766ed",
+    "run2.jsonl": "4d38107969f0ddf9dcb30535edc60b5e524a35614e678c2c3a3be41c4d9766ed"
+  },
+  "target": "25F80 / Apple M2"
+}
