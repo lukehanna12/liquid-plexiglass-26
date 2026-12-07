@@ -1,16 +1,21 @@
-import {halfDiamond} from "./native-diamond.mjs";
+import {halfDiamond,nativeFixedMipChain} from "./native-diamond.mjs";
 import {unormByte} from "./bgra8-sampler.mjs";
 import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
 export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
-import {resolveNativeFilter,resolveNativeAppKitBindingV2} from "./native-filter.mjs";
+import {resolveNativeFilter,resolveNativeAppKitBindingV2,decodeNativeBindingV1,unpackNativeBindingV1} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
 export {resolveNativeFilter,resolveNativeAppKitBindingV2};
 export {nativeBindingLayoutV1,unpackNativeBindingV1,packNativeBindingV1,nativeBindingProgramV1,decodeNativeBindingV1,resolveNativeBackgroundBindingV1,resolveNativeMaterialBackgroundBindingV1,nativeBindingDisplacementV1,nativeEnvelopeHalfV1} from "./native-filter.mjs";
 export {decodeAirNoBleedUniforms} from "./air-uniforms.mjs";
-import {AirMipSource} from "./air-mip-source.mjs";
+import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
+import {evaluateAirForeground} from "./air-foreground.mjs";
+import {nativeFiniteBlend} from "./compositor.mjs";
+import {vibrantColorMatrix,keyFillHighlight} from "./native-appearance.mjs";
+import {createNativeAppearanceEvaluator} from "./native-appearance-gpu.mjs";
+import {createNativeCompositorEvaluator,finiteCaptureMipSource} from "./native-compositor-gpu.mjs";
 import {evaluateAirBackground,validateAirBleed} from "./air-optics.mjs";
 export {evaluateAirBackground,validateAirBleed};
 export {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
@@ -34,7 +39,7 @@ import {ContinuousScene} from "./sampling.mjs";
 import {resolveGlassSurface,projectFiniteNativeClearGlass,glassSpring} from "./dashboard-glass-model.js";
 import {resolveRegularMaterial,resolveClearFace,decodeFaceHalfRows} from "./dashboard-glass-material.js";
 import {nativePublicBlurRadius,observedBlurWord,airTextureMipLOD,publicFilterScalars,nativeMipSelection,nativeBlurContext,nativeBlurAlpha,nativeComplexRefraction,nativeResolvedBlur} from "./public-scalars.mjs";
-import {mode4Field,mode5Field,decodeNativeSdfPrefix,nativeSdfAirPoint} from "./native-field.mjs";
+import {mode4Field,mode5Field,decodeNativeSdfPrefix,nativeSdfAirPoint,half} from "./native-field.mjs";
 import {roundedBoxField} from "./reference.mjs";
 import {prepareVectorPath,contourField} from "./vector-field.mjs";
 export {airLPHFace,airLPHComposite,airLPHBackground,AIR_LPH_EPSILON} from "./air-material.mjs";
@@ -926,7 +931,152 @@ export function nativeContainerAppearancePlan(group){
 }
 // Explicit host mapping. No inference of native capture coordinates or uniforms.
 // Coverage is final-pixel quadrature, not an emulation of native fwidth.
+// Native finite straight-mode4 field for the independently qualified owned
+// strip. Only the final raster sample/quad state is finite; the supplied
+// mapping is in logical coordinates and is not a cached field texture.
+function finiteStripDistance(d){
+ const f=Math.fround,k=f(4*1.5286649465560913);
+ const n=Math.max(0,f(f(d+k)/k)),q=Math.max(0,f(f(n*1.5286649465560913)-.5286650061607361));
+ const z=half(f(f(f(q*.6541655659675598)+.3458344340324402)-1));
+ return half(half(Math.min(0,f(d+4)))+half(f(k*z)));
+}
+function finiteSpatialScissor(scissor,view){
+ const a=scissor??[0,0,view.width,view.height];
+ if(!Array.isArray(a)||a.length!==4||!a.every(Number.isSafeInteger)||a[0]<0||a[1]<0||a[2]<=0||a[3]<=0||a[0]+a[2]>view.width||a[1]+a[3]>view.height)throw RangeError("Invalid finite spatial scissor");
+ return [...a];
+}
+function finiteStripMapping(mapping,view,shadow=[0,0]){
+ if(!mapping||!finite(mapping.rect)||mapping.rect.length!==4||mapping.rect.slice(2).some(v=>v<=0)||!finite(mapping.sdfRect)||mapping.sdfRect.length!==4)throw RangeError("Invalid finite spatial mapping");
+ const [lx,ly,lw,lh]=mapping.rect,[x0,y0,x1,y1]=mapping.sdfRect,f=Math.fround;
+ const position=(x,y)=>[x0+(x1-x0)*(x-lx)/lw,y0+(y1-y0)*(y-ly)/lh];
+ const corners=[position(...view.origin),position(view.origin[0]+view.span[0],view.origin[1]+view.span[1])];
+ if(x1<=x0||y1<=y0||corners.some(([x,y])=>x<8||x>28||y<4||y>12||x+shadow[0]<4||x+shadow[0]>32||y+shadow[1]<0||y+shadow[1]>16))throw RangeError("Outside qualified positive straight strip");
+ const raw=x=>{
+  const v=position(view.origin[0]+(x+.5)/view.rate,view.origin[1])[0]-24;
+  if(f(v)!==v)throw RangeError("Finite strip vertex interpolation not exact");
+  return v;
+ };
+ const distance=x=>finiteStripDistance(raw(x));
+ return {distance,shadowDistance:x=>finiteStripDistance(f(raw(x)+shadow[0])),fwidth:x=>f(Math.abs(distance(x^1)-distance(x)))};
+}
+const finiteStripCoverage=(distance,fw)=>half(Math.max(0,Math.min(1,Math.fround(.5+half(-distance/Math.max(half(fw),decodeBinary16(0x068e)))))));
+function prepareFiniteStrip(stage,view,sourceRect,resources){
+ const {bytes,edrWord,bleedPositive,sourceIndex=0,mapping,captureCurrent}=stage;
+ const layout=bytes?.length===272?"sdf272":bytes?.length===128?"sdf128":null;
+ if(!layout||!(bytes instanceof Uint8Array)||!Number.isInteger(sourceIndex)||!resources[sourceIndex]||
+    (captureCurrent!==undefined&&(stage.sourceIndex!==undefined||!captureCurrent||!Array.isArray(captureCurrent.base)||captureCurrent.base.length!==2||!captureCurrent.base.every(v=>Number.isSafeInteger(v)&&v>=-32768&&v<=32767))))throw RangeError("Invalid finite spatial stage");
+ const route={layout,edrWord,bleedPositive,...(layout==="sdf128"?{nativeFiniteForeground:true}:{nativeFiniteBackground:true})};
+ const bound=decodeNativeBindingV1(unpackNativeBindingV1(bytes,layout),route),d=new DataView(bound.bytes.buffer,bound.bytes.byteOffset,bound.bytes.byteLength);
+ const a=Array.from({length:12},(_,i)=>d.getFloat32(i*4,true)),f=Math.fround;
+ if(a[0]!==24||a[1]!==32||Math.abs(a[2])!==4||a[3]!==0||a[5]!==0||a[7]!==1||a[8]!==1||a[9]!==1||a[10]!==4||a[11]!==0||![a[4],a[6]].every(v=>Number.isFinite(v)&&half(v)===v&&Math.abs(v)<=1))throw RangeError("Outside qualified finite straight SDF prefix");
+ const shadow=layout==="sdf272"?[d.getFloat32(112,true),d.getFloat32(116,true)]:[0,0],field=finiteStripMapping(mapping,view,shadow);
+ const [sl,st,sw,sh]=sourceRect;
+ const point=(x,y)=>{
+  const distance=field.distance(x),fw=field.fwidth(x);
+  const uv=[(view.origin[0]+(x+.5)/view.rate-sl)/sw,(view.origin[1]+(y+.5)/view.rate-st)/sh];
+  if(!uv.every(v=>Number.isFinite(v)&&f(v)===v))throw RangeError("Finite strip UV not exact");
+  const normal=[a[4],a[6]];
+  if(layout==="sdf128")return {uv,normal,distance,fwidth:fw,fieldOpacity:1};
+  return {uv,normal:a[2]<0?[0,0]:normal,distance:a[2]<0?0:distance,coverage:a[2]<0?0:finiteStripCoverage(distance,fw),shadowDistance:field.shadowDistance(x),shadowShapeOpacity:1};
+ };
+ return {kind:"optical",bound,route,sourceIndex,base:captureCurrent?[...captureCurrent.base]:null,scissor:finiteSpatialScissor(stage.scissor,view),point,foreground:layout==="sdf128"};
+}
+function prepareFiniteAppearance(stage,view){
+ const kind=stage.kind,scissor=finiteSpatialScissor(stage.scissor,view),f=Math.fround;
+ const cov=stage.coverage??1;
+ if(!unit(cov)||half(cov)!==cov)throw RangeError("Finite spatial appearance coverage");
+ if(kind==="mask"){
+  const field=finiteStripMapping(stage.mapping,view);
+  return {kind,scissor,mask:x=>binary16Bits(half(finiteStripCoverage(field.distance(x),field.fwidth(x))*cov))};
+ }
+ if(!["vibrant","backdrop","highlight"].includes(kind)||!(stage.uniform instanceof Uint16Array)||stage.uniform.length!==128||!stage.uniform.every(v=>(v&0x7c00)!==0x7c00))throw RangeError("Invalid finite spatial appearance binding");
+ const u=Array.from(stage.uniform,decodeBinary16);
+ if(kind!=="highlight"){
+  const matrix=Array.from({length:20},(_,i)=>u[48+4*(i%5)+Math.floor(i/5)]);
+  return {kind,scissor,query:(dst,original)=>({kind:"vibrant",sourceAlpha:cov,sampled:kind==="backdrop"?original:dst,destination:dst,matrix,clampLimit:u[68],preserveHue:u[69]>0,nativeFiniteAppearance:true})};
+ }
+ if(!finite(stage.normal)||stage.normal.length!==2||stage.normal.some(v=>half(v)!==v||Math.abs(v)>1)||stage.normal.every(v=>v===0))throw RangeError("Invalid finite spatial highlight normal");
+ const normal=[...stage.normal],field=finiteStripMapping(stage.mapping,view),key=u.slice(104,108),fill=u.slice(108,112),shaping=u.slice(112,116),keyColor=u.slice(116,120),fillColor=u.slice(120,124);
+ const inv=half(1/Math.sqrt(half(half(normal[0]*normal[0])+half(normal[1]*normal[1]))));
+ const nd=x=>f(-half(field.distance(x)+shaping[3])*inv);
+ return {kind,scissor,query:x=>({kind:"highlight",field:[field.distance(x),...normal,0],key,fill,shaping,keyColor,fillColor,fwidth:f(Math.abs(nd(x^1)-nd(x))),nativeFiniteAppearance:true,quadNormalConstant:true})};
+}
+async function renderFiniteSpatialFrame(surface,source,viewport,options){
+ const {sourceRect,backend="auto",finiteSpatial}=options;
+ if(!(surface?.glass instanceof Glass)||surface.glass.style==="identity"||surface.glass.isInteractive||surface.path||surface.union!==null||
+    !finite(sourceRect)||sourceRect.length!==4||sourceRect[2]<=0||sourceRect[3]<=0||!["auto","cpu","gpu"].includes(backend))throw RangeError("Invalid finite spatial frame");
+ const view=validateViewport(viewport);
+ if(view.samples!==1||view.width%2||view.height%2||view.width>4096||view.height>4096||view.width*view.height>65536)throw RangeError("Finite spatial route requires explicit even final-pixel quads");
+ if(!finiteSpatial||!Array.isArray(finiteSpatial.sources??[]))throw RangeError("Invalid finite spatial sources");
+ const resources=[source,...(finiteSpatial.sources??[])];
+ const validOriginal=words=>words.every((v,i)=>v<=words[i-i%4+3]&&words[i-i%4+3]<=0x3c00);
+ if(resources.length>16||!resources.every(s=>s instanceof AirMipSource&&s.sampling==="native-half"&&s.count===1&&s.width===32&&s.height===32&&validOriginal(s[gpuTransport]().words)))throw RangeError("Finite spatial original premultiplied source required");
+ const initial=finiteSpatial.initial;
+ if(!(initial instanceof Uint16Array)||initial.length!==view.width*view.height*4||!validOriginal(initial))throw RangeError("Invalid initial half attachment");
+ if(!Array.isArray(finiteSpatial.stages)||!finiteSpatial.stages.length||finiteSpatial.stages.length>32||typeof(finiteSpatial.retainStages??false)!=="boolean")throw RangeError("Invalid spatial pass count");
+ const extent={origin:sourceRect.slice(0,2),step:sourceRect.slice(2)},plan=precisionPlan(surface,extent,view);
+ if(plan.route==="unsupported"||backend==="gpu"&&plan.route!=="gpu")throw RangeError("Finite spatial precision exhausted");
+ const stages=finiteSpatial.stages.map(s=>s?.kind&&s.kind!=="optical"?prepareFiniteAppearance(s,view):prepareFiniteStrip(s,view,sourceRect,resources));
+ // Snapshot raw operands/initial attachment before asynchronous dispatch.
+ const original=new Uint16Array(initial),output=new Uint16Array(original),mips=new Map(),evaluators=new Map(),stageWords=finiteSpatial.retainStages?[]:null;
+ let gpu=null,appearanceGPU=null;
+ try{
+  if(backend!=="cpu"&&plan.route==="gpu"&&globalThis.navigator?.gpu)try{gpu=await createNativeCompositorEvaluator();}catch(e){if(backend!=="auto"||!(e instanceof WebGPUUnavailableError))throw e;}
+  if(backend==="gpu"&&!gpu)throw new WebGPUUnavailableError();
+  async function capture(resource,base){
+   if(gpu)return gpu[finiteCaptureMipSource](resource,base);
+   const {words}=resource[gpuTransport](),w=resource.width,h=resource.height;
+   if(!words.every(v=>(v&0x7fff)<=0x4400))throw RangeError("Finite capture source magnitude");
+   const levels=nativeFixedMipChain(Array.from(words,decodeBinary16),w,h,{base,limits:[0,0,w-1,h-1],baseSize:[32,32],mipSize:[16,16],noBaseMip:false,unorm:false,levelCount:3});
+   return AirMipSource.fromHalfWords(levels.map(l=>({width:l.width,height:l.height,words:Array.from(l.values,binary16Bits)})));
+  }
+  for(const s of stages){
+   const [sx,sy,w,h]=s.scissor,indices=[],points=[];
+   for(let y=sy;y<sy+h;y++)for(let x=sx;x<sx+w;x++){indices.push(4*(y*view.width+x));points.push(s.kind==="optical"?s.point(x,y):x);}
+   if(s.kind!=="optical"){
+    if(gpu&&s.kind!=="mask"&&!appearanceGPU)appearanceGPU=await createNativeAppearanceEvaluator();
+    for(let i=0;i<indices.length;i+=4096){
+     const idx=indices.slice(i,i+4096),pts=points.slice(i,i+4096),dest=idx.map(k=>Array.from(output.subarray(k,k+4)));
+     let queries;
+     if(s.kind==="mask"){
+      queries=pts.map((x,j)=>({kind:"blendIn",source:[0,0,0,s.mask(x)],destination:dest[j],destination1:[0,0,0,0],covered:true}));
+     }else{
+      const q=pts.map((x,j)=>s.kind==="highlight"?s.query(x):s.query(dest[j].map(decodeBinary16),Array.from(original.subarray(idx[j],idx[j]+4),decodeBinary16)));
+      const v=appearanceGPU?await appearanceGPU.evaluate(q):q.map(t=>t.kind==="highlight"?keyFillHighlight(t):{rgba:vibrantColorMatrix(t),discarded:false});
+      if(s.kind!=="highlight"){
+       v.forEach((r,j)=>output.set(r.rgba.map(binary16Bits),idx[j]));continue;
+      }
+      queries=v.map((r,j)=>({kind:"blendOver",source:r.rgba.map(binary16Bits),destination:dest[j],destination1:[0,0,0,0],covered:!r.discarded}));
+     }
+     const result=gpu?await gpu.evaluate(queries):queries.map(q=>nativeFiniteBlend(q.kind==="blendIn"?"in":"over",q.source,q.destination,q.destination1,q.covered));
+     result.forEach((r,j)=>output.set(r.color0,idx[j]));
+    }
+   }else{
+    const resource=resources[s.sourceIndex];
+    let mip=s.base?await capture(AirMipSource.fromHalfWords([{width:view.width,height:view.height,words:output}]),s.base):mips.get(resource);
+    if(!mip){mip=await capture(resource,[0,0]);mips.set(resource,mip);}
+    let optics=s.base?null:evaluators.get(resource);
+    if(gpu&&!optics){optics=await createAirOpticsEvaluator(mip);if(!s.base)evaluators.set(resource,optics);}
+    try{
+     for(let i=0;i<points.length;i+=4096){
+      const pts=points.slice(i,i+4096);
+      const colors=optics?(await optics.evaluateBinding(pts,s.bound.bytes,s.route)).map(r=>r.rgba):pts.map(p=>s.foreground?evaluateAirForeground(p,s.bound.foreground,(uv,lod)=>mip.sample(uv,lod)):evaluateAirBackground(p,s.bound.uniforms,(uv,lod)=>mip.sample(uv,lod),s.bound.bleed,s.bound.finiteRefraction).rgba);
+      const queries=colors.map((c,j)=>({kind:"blendOver",source:c.map(binary16Bits),destination:Array.from(output.subarray(indices[i+j],indices[i+j]+4)),destination1:[0,0,0,0],covered:true}));
+      const result=gpu?await gpu.evaluate(queries):queries.map(q=>nativeFiniteBlend("over",q.source,q.destination,q.destination1));
+      result.forEach((r,j)=>output.set(r.color0,indices[i+j]));
+     }
+    }finally{if(s.base)optics?.dispose();}
+   }
+   if(stageWords)stageWords.push(new Uint16Array(output));
+  }
+  return {rgba:Float32Array.from(output,decodeBinary16),backend:gpu?"gpu":"cpu",precision:plan,...(stageWords?{stageWords}:{})};
+ }finally{for(const e of evaluators.values())e.dispose();appearanceGPU?.dispose();gpu?.dispose();}
+}
 export function renderAirFrame(surface,source,uniforms,viewport,options){
+ if(options?.finiteSpatial!==undefined){
+  if(uniforms!==null||options.capturedSdf!==undefined||options.tintProjection||options.bleed!==undefined||options.shadowOffset!==undefined)throw RangeError("Finite spatial stages own their explicit binding and mapping");
+  return renderFiniteSpatialFrame(surface,source,viewport,options);
+ }
  return renderAirUnionFrame([surface],0,source,uniforms,viewport,options);
 }
 export async function renderAirUnionFrame(group,spacing,source,uniforms,viewport,{sourceRect,backend="auto",shadowOffset=uniforms?.shadowOffset??[0,0],bleed=null,tintProjection=false,capturedSdf=undefined,[rawFrameBinding]:rawBinding=null}={}){

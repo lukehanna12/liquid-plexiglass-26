@@ -16,3 +16,7 @@ The independently recovered fixed_frag_lph_cph vibrant and backdrop-aware source
 ## Pass 20 bounded executed resource lineage
 
 See [Pass 20 handoff](PASS20_HANDOFF.md) for the 21-scene descriptor and stored-texture corpus, 108 capture-to-mip joins, same/prior-frame sampling dependencies and independently qualified ordered blend and capture-mip arithmetic. The explicit `nativeFiniteBlend` / Rust `finite_blend` operators require resolved fragment words and coverage. They do not infer native raster coverage, tile-local attachments or automatic presentation.
+
+## Pass 20 strengthening
+
+See [PASS20_HANDOFF.md](PASS20_HANDOFF.md#strengthening-original-source-integrated-spatial-frames) for the independently qualified owned original-source finite spatial frame route, actual ordered native attachment captures and blend controls, explicit resource-generation contract, density interventions and mounted timing frontier. The default continuous renderer is not automatically upgraded to native equivalence. Explicit public finite frame bindings remain separate from automatic mounted selection and tile-local state.

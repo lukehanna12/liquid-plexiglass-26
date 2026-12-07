@@ -2,6 +2,7 @@
 // Explicit operands; shader selection, native half packing and fast-math execution are unproved.
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {AIR_LPH_EPSILON as EPS} from "./air-material.mjs";
+import {nativeFma32} from "./native-field.mjs";
 import {nativeStaticTintGraph} from "./native-tint.mjs";
 import {nativeButtonAppearance} from "./native-interaction.mjs";
 const sat=x=>Math.max(0,Math.min(1,x));
@@ -48,8 +49,8 @@ export function tintVibrantLayer({style,scheme,opacity=null,interactive=false,la
 // field=[distance,normalX,normalY,unused]; key=[width,threshold,gain,dirX];
 // fill=[dirY,width,threshold,gain]; shaping=[fillDirX,fillDirY,falloff,offset].
 // fwidth is a supplied final-sample derivative, not an optical resolution.
-export function keyFillHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,nativeFiniteAppearance=false,quadNormalConstant=false}){
- if(nativeFiniteAppearance===true)return finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant});
+export function keyFillHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,nativeFiniteAppearance=false,quadNormalConstant=false,quadDerivativeResolved=false}){
+ if(nativeFiniteAppearance===true)return finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved});
  if(nativeFiniteAppearance!==false)throw RangeError("Unknown appearance execution");
  if(![field,key,fill,shaping,keyColor,fillColor].every(a=>finite(a,4))||!Number.isFinite(fwidth)||fwidth<0||fwidth>65504||key[0]<=0||fill[1]<=0)throw RangeError("Invalid key/fill operands");
  const n=Math.hypot(field[1],field[2]);if(n===0)throw RangeError("Unresolved highlight normal");
@@ -98,15 +99,15 @@ function finiteVibrant({sourceAlpha,sampled,destination,matrix,clampLimit,preser
  const out=[...color,alpha].map((x,i)=>h(x+h(1-alpha)*destination[i]));
  out[3]=sat(out[3]);return checked(out);
 }
-function finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant}){
- if(quadNormalConstant!==true||![field,key,fill,shaping,keyColor,fillColor].every(a=>exactHalf(a,4))||!Number.isFinite(fwidth)||fwidth<0||f(fwidth)!==fwidth||key[0]<=0||fill[1]<=0||!unit(shaping[2])||field.some(v=>Math.abs(v)>1024)||field.slice(1,3).some(v=>Math.abs(v)>4)||[key,fill,shaping].some(a=>a.some(v=>Math.abs(v)>64))||key[2]<0||key[2]>16||fill[3]<0||fill[3]>16||[keyColor,fillColor].some(a=>a.some(v=>Math.abs(v)>4))||fwidth>65504)throw RangeError("Invalid finite key/fill operands");
+function finiteHighlight({field,key,fill,shaping,keyColor,fillColor,fwidth,quadNormalConstant,quadDerivativeResolved}){
+ if((quadNormalConstant!==true&&quadDerivativeResolved!==true)||![field,key,fill,shaping,keyColor,fillColor].every(a=>exactHalf(a,4))||!Number.isFinite(fwidth)||fwidth<0||f(fwidth)!==fwidth||key[0]<=0||fill[1]<=0||!unit(shaping[2])||field.some(v=>Math.abs(v)>1024)||field.slice(1,3).some(v=>Math.abs(v)>4)||[key,fill,shaping].some(a=>a.some(v=>Math.abs(v)>64))||key[2]<0||key[2]>16||fill[3]<0||fill[3]>16||[keyColor,fillColor].some(a=>a.some(v=>Math.abs(v)>4))||fwidth>65504)throw RangeError("Invalid finite key/fill operands");
  const nx=field[1],ny=field[2],dot=h(h(nx*nx)+h(ny*ny));
  if(!(dot>0)||!Number.isFinite(dot))throw RangeError("Unresolved finite highlight normal");
  const inv=h(1/Math.sqrt(dot)),d=f(-h(field[0]+shaping[3])*inv),n=[h(nx*inv),h(ny*inv)],w=Math.max(fwidth,f(.0001));
  const weight=(width,threshold,x,y)=>{
   const t=sat(f(d/width)),gate=f((t<1?1:0)*(1-shaping[2])+f(1-t)*shaping[2]);
-  const lo=sat(f(f(d/w)+.5)),hi=sat(f(f(f(width-d)/w)+.5));
-  const dir=sat(f(f(h(h(x*n[0])+h(y*n[1]))-threshold)/Math.max(h(1-threshold),EPS)));
+  const recip=f(1/w),lo=sat(nativeFma32(d,recip,.5)),hi=sat(nativeFma32(f(width-d),recip,.5));
+  const dir=sat(f(f(h(h(x*n[0])+y*n[1])-threshold)/Math.max(h(1-threshold),EPS)));
   return d< -5?0:h(f(f(f(lo*gate)*hi)*dir));
  };
  const a=weight(key[0],key[1],key[3],fill[0]),b=weight(fill[1],fill[2],shaping[0],shaping[1]);

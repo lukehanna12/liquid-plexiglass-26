@@ -421,8 +421,66 @@ jobs:
           path: compositor-qualification/
           retention-days: 7
 
+  spatial-strengthening-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in spatial_replay fixture feedback density timing highlight_refinement highlight_gate; do
+            python3 "native/spatial-frame-v1/$name.py" || exit $?
+          done
+
+  spatial-frame-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p spatial-qualification
+      - run: node scripts/native-spatial-frame-gpu-check.mjs
+        env:
+          LP_SPATIAL_SHARD: ${{ matrix.shard }}
+          LP_SPATIAL_SHARDS: 8
+          LP_SPATIAL_EVIDENCE: spatial-qualification/spatial.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-frame-webgpu-${{ matrix.shard }}
+          path: spatial-qualification/spatial.json
+          retention-days: 7
+
+  spatial-highlight-webgpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p spatial-qualification
+      - run: node scripts/native-appearance-finite-v1-gpu-check.mjs
+        env:
+          LP_HIGHLIGHT_REFINEMENT: 1
+          LP_APPEARANCE_FINITE_EVIDENCE: spatial-qualification/highlight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-highlight-webgpu
+          path: spatial-qualification/highlight.json
+          retention-days: 7
+
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu]
+    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -454,6 +512,15 @@ jobs:
         with:
           name: compositor-lineage-webgpu
           path: compositor-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spatial-frame-webgpu-*
+          path: spatial-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: spatial-highlight-webgpu
+          path: spatial-qualification/spatial-highlight-webgpu
+      - run: node scripts/verify-spatial-strengthening.mjs spatial-qualification
       - run: node scripts/verify-compositor-lineage.mjs compositor-qualification
       - run: node scripts/verify-optical-strengthening.mjs optical-strengthening-qualification
       - run: node scripts/verify-background-shards.mjs background-qualification

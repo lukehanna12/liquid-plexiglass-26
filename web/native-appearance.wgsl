@@ -151,23 +151,76 @@ fn finiteVibrant(q:Query)->Output{
  for(var i=0u;i<4u;i++){color[i]=nrHalfFma(dest[i],t,color[i]);}
  color.a=sat(color.a);return Output(color,vec4<f32>(0.0));
 }
+// Correctly rounded division of finite normal f32 operands in the admitted
+// highlight domain. Integer quotient avoids backend reciprocal approximation.
+fn spatialDiv(a:f32,b:f32)->f32{
+ let aw=bitcast<u32>(a);let bw=bitcast<u32>(b);
+ let sign=(aw^bw)&0x80000000u;
+ if(a==0.0){return bitcast<f32>(sign);}
+ let ma=(aw&0x7fffffu)|0x800000u;let mb=(bw&0x7fffffu)|0x800000u;
+ var e=i32((aw>>23u)&255u)-i32((bw>>23u)&255u);
+ var rem=ma;
+ if(ma<mb){rem=ma*2u;e-=1;}
+ rem-=mb;var q=1u;
+ for(var i=0u;i<23u;i++){rem*=2u;q*=2u;if(rem>=mb){rem-=mb;q+=1u;}}
+ let twice=rem*2u;
+ if(twice>mb||(twice==mb&&(q&1u)!=0u)){q+=1u;}
+ if(q==0x1000000u){q>>=1u;e+=1;}
+ return bitcast<f32>(sign|(u32(e+127)<<23u)|(q&0x7fffffu));
+}
+// Exact saturating f32 product plus 1/2, with one rounding. Only products
+// in (-1/2,1/2) need integer accumulation; smaller than 2^-26 rounds to 1/2.
+fn spatialRamp(a:f32,b:f32)->f32{
+ let aw=bitcast<u32>(a);let bw=bitcast<u32>(b);
+ if(a==0.0){return 0.5;}
+ let ea=i32((aw>>23u)&255u)-127;let eb=i32((bw>>23u)&255u)-127;
+ let es=ea+eb;
+ if(es>=0){return select(1.0,0.0,a<0.0);}
+ if(es< -27){return 0.5;}
+ let ma=(aw&0x7fffffu)|0x800000u;let mb=(bw&0x7fffffu)|0x800000u;
+ let al=ma&4095u;let ah=ma>>12u;let bl=mb&4095u;let bh=mb>>12u;
+ let prod=nrAdd(nrAdd(nrShifted(al*bl,0u),nrShifted(al*bh+ah*bl,12u)),nrShifted(ah*bh,24u));
+ let half=nrShifted(1u,u32(45-es));
+ if(!nrLess(prod,half)){return select(1.0,0.0,a<0.0);}
+ let v=select(nrAdd(half,prod),nrSub(half,prod),a<0.0);
+ var lead=firstLeadingBit(v.x);
+ if(v.z!=0u){lead=64u+firstLeadingBit(v.z);}else if(v.y!=0u){lead=32u+firstLeadingBit(v.y);}
+ var e=i32(lead)+es-46;
+ var m=0u;
+ if(lead>23u){m=nrNearest(v,lead-23u);}else{m=v.x<<(23u-lead);}
+ if(m==0x1000000u){m>>=1u;e+=1;}
+ return bitcast<f32>((u32(e+127)<<23u)|(m&0x7fffffu));
+}
+fn spatialMul(a:f32,b:f32)->f32{
+ let aw=bitcast<u32>(a);let bw=bitcast<u32>(b);
+ if(a==0.0||b==0.0){return bitcast<f32>((aw^bw)&0x80000000u);}
+ let ea=i32((aw>>23u)&255u)-127;let eb=i32((bw>>23u)&255u)-127;
+ let ma=(aw&0x7fffffu)|0x800000u;let mb=(bw&0x7fffffu)|0x800000u;
+ let al=ma&4095u;let ah=ma>>12u;let bl=mb&4095u;let bh=mb>>12u;
+ let v=nrAdd(nrAdd(nrShifted(al*bl,0u),nrShifted(al*bh+ah*bl,12u)),nrShifted(ah*bh,24u));
+ let lead=32u+firstLeadingBit(v.y);var e=i32(lead)+ea+eb-46;
+ var m=nrNearest(v,lead-23u);
+ if(m==0x1000000u){m>>=1u;e+=1;}
+ if(e< -126){return a*b;}
+ return bitcast<f32>(((aw^bw)&0x80000000u)|(u32(e+127)<<23u)|(m&0x7fffffu));
+}
 fn finiteWeight(d:f32,w:f32,n:vec2<f32>,width:f32,threshold:f32,dir:vec2<f32>,falloff:f32)->f32{
  if(d< -5.0){return 0.0;}
- let t=sat(d/width);
- let gate=select(0.0,1.0,t<1.0)*(1.0-falloff)+(1.0-t)*falloff;
- let lo=sat(d/w+.5);let hi=sat((width-d)/w+.5);
- let dot=nrh(nrh(dir.x*n.x)+nrh(dir.y*n.y));
- return nrh(((lo*gate)*hi)*sat((dot-threshold)/max(nrh(1.0-threshold),EPS)));
+ let t=sat(spatialDiv(d,width));
+ let gate=spatialMul(select(0.0,1.0,t<1.0),1.0-falloff)+spatialMul(1.0-t,falloff);
+ let recip=spatialDiv(1.0,w);let lo=spatialRamp(d,recip);let hi=spatialRamp(width-d,recip);
+ let dot=nrHalfFma(dir.y,n.y,nrh(dir.x*n.x));
+ return nrh(spatialMul(spatialMul(spatialMul(lo,gate),hi),sat(spatialDiv(dot-threshold,max(nrh(1.0-threshold),EPS)))));
 }
 fn finiteHighlight(q:Query)->Output{
  let f=q.lanes[1];let k=q.lanes[2];let t=q.lanes[3];let s=q.lanes[4];
  let dot=nrh(nrh(f.y*f.y)+nrh(f.z*f.z));
  if(dot<=0.0){return Output(vec4<f32>(0.0),vec4<f32>(-1.0));}
- let inv=nrh(1.0/sqrt(dot));let d=-nrh(f.x+s.w)*inv;let n=vec2<f32>(nrh(f.y*inv),nrh(f.z*inv));let w=max(q.lanes[0].y,.0001);
+ let inv=nrh(spatialDiv(1.0,sqrt(dot)));let d=-nrh(f.x+s.w)*inv;let n=vec2<f32>(nrh(f.y*inv),nrh(f.z*inv));let w=max(q.lanes[0].y,.0001);
  let a=finiteWeight(d,w,n,k.x,k.y,vec2<f32>(k.w,t.x),s.z);
  let b=finiteWeight(d,w,n,t.y,t.z,s.xy,s.z);
  if(nrh(a+b)<EPS){return Output(vec4<f32>(0.0),vec4<f32>(1.0,0.0,0.0,0.0));}
- let u=nrh(a/max(nrh(1.0+(1.0-a)*k.z),EPS));let v=nrh(b/max(nrh(1.0+(1.0-b)*t.w),EPS));
+ let u=nrh(spatialDiv(a,max(nrh(1.0+(1.0-a)*k.z),EPS)));let v=nrh(spatialDiv(b,max(nrh(1.0+(1.0-b)*t.w),EPS)));
  var out=vec4<f32>(0.0);for(var i=0u;i<4u;i++){out[i]=nrHalfFma(v,q.lanes[6][i],nrh(u*q.lanes[5][i]));}
  return Output(out,vec4<f32>(0.0));
 }

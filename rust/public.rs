@@ -1916,6 +1916,41 @@ impl Effect {
             bleed,
         )
     }
+    /// Ordered owned native finite spatial path. Unlike the default
+    /// continuous renderer, this requires the explicit qualified straight
+    /// SDF mapping, original source generation and raw optical bindings.
+    pub fn render_air_finite_spatial_frame(
+        &self,
+        sources: &[&[u16]],
+        stages: &[crate::compositor::FiniteSpatialStage],
+        viewport: &Viewport,
+        source_rect: [f64; 4],
+        initial: &[u16],
+    ) -> Result<Vec<Color>> {
+        if self.glass.style == Style::Identity
+            || self.glass.interactive
+            || self.path.is_some()
+            || self.union.is_some()
+        {
+            return Err(Error("invalid finite spatial frame surface"));
+        }
+        let surface = self.resolve(Interaction::default())?;
+        let extent = Scene::new(
+            1,
+            1,
+            vec![[0.; 4]],
+            [source_rect[0], source_rect[1]],
+            [source_rect[2], source_rect[3]],
+        )?;
+        viewport.validate_precision(&surface, &extent)?;
+        crate::compositor::render_finite_spatial_frame(
+            sources,
+            stages,
+            viewport,
+            source_rect,
+            initial,
+        )
+    }
     fn compatible(&self, other: &Self) -> bool {
         self.glass == other.glass
             && self.context == other.context

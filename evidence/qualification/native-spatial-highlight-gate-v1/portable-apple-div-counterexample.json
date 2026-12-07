@@ -1,0 +1,50 @@
+{
+  "native": true,
+  "points": 31744,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "words": 126976,
+  "discarded": 20208,
+  "residuals": [
+    [
+      "new-holdout/gateA-varying-47",
+      69,
+      false,
+      [
+        11890,
+        10714,
+        11619,
+        12523
+      ],
+      false,
+      [
+        11892,
+        10715,
+        11620,
+        12524
+      ]
+    ],
+    [
+      "new-holdout/gateB-varying-42",
+      113,
+      false,
+      [
+        14181,
+        14181,
+        14181,
+        14181
+      ],
+      false,
+      [
+        14182,
+        14182,
+        14182,
+        14182
+      ]
+    ]
+  ],
+  "shaderSHA256": "ab1cd2846f20968721209020d9d6f6f80d2e3edf5d27f92a7f46523a378ef329"
+}

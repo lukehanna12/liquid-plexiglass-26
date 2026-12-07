@@ -251,13 +251,21 @@ impl Highlight {
     /// Explicit selector 66 with resolved Float32 derivative and normal constant
     /// across the derivative quad. Caller must establish that quad state.
     pub fn evaluate_finite(self, quad_normal_constant: bool) -> Result<HighlightResult> {
+        if !quad_normal_constant {
+            return Err(Error("unresolved highlight derivative"));
+        }
+        self.evaluate_finite_resolved_derivative()
+    }
+
+    /// Explicit fine-quad derivative, including qualified varying-normal controls.
+    /// The caller supplies the derivative of the normalized, offset distance.
+    pub fn evaluate_finite_resolved_derivative(self) -> Result<HighlightResult> {
         let q = self;
         let h = crate::air_optics::nrh;
         let f = |x: f64| x as f32 as f64;
-        if !quad_normal_constant
-            || ![q.field, q.key, q.fill, q.shaping, q.key_color, q.fill_color]
-                .iter()
-                .all(|v| exact_half(v))
+        if ![q.field, q.key, q.fill, q.shaping, q.key_color, q.fill_color]
+            .iter()
+            .all(|v| exact_half(v))
             || !q.fwidth.is_finite()
             || q.fwidth < 0.
             || f(q.fwidth) != q.fwidth
@@ -293,10 +301,11 @@ impl Highlight {
             let t = sat(f(d / width));
             let gate =
                 f((if t < 1. { 1. } else { 0. }) * (1. - q.shaping[2]) + f(1. - t) * q.shaping[2]);
-            let lo = sat(f(f(d / w) + 0.5));
-            let hi = sat(f(f(f(width - d) / w) + 0.5));
+            let recip = 1.0f32 / w as f32;
+            let lo = sat((d as f32).mul_add(recip, 0.5) as f64);
+            let hi = sat(((width - d) as f32).mul_add(recip, 0.5) as f64);
             let dir = sat(f(
-                f(h(h(x * n[0]) + h(y * n[1])) - threshold) / h(1. - threshold).max(EPSILON)
+                f(h(h(x * n[0]) + y * n[1]) - threshold) / h(1. - threshold).max(EPSILON)
             ));
             if d < -5. {
                 0.

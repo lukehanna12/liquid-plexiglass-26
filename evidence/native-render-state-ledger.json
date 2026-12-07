@@ -94,9 +94,14 @@
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/mip-stage-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "evidence/qualification/native-spatial-timing-v1/receipt.json"
       ],
-      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open."
+      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
     },
     {
       "id": "source-scale",
@@ -161,9 +166,14 @@
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/mip-stage-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json"
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "evidence/qualification/native-spatial-timing-v1/receipt.json"
       ],
-      "limitation": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved."
+      "limitation": "Retained half and odd mip witnesses; general mip production and format dispatch. Pass 12: 105296 exact owned public isolated-stage components across five formats; 4259 full-chain versus isolated-stage differences retained. 407448 exact partial-chain prefix and 90620 same-parent view components narrow allocation/count alternatives. Full-chain and private diamond remain unqualified. Pass 20: direct actual target copy/downsample kernels with owned captured source words and explicit independently chosen crop. 36 cases, 142848 exact half words, including copy base, copy mip, downsample; independent Python/Rust/JS/WGSL. Mounted crop and dispatch producer unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved."
     },
     {
       "id": "source-linear",
@@ -200,9 +210,13 @@
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/sample-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json"
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-source-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json"
       ],
-      "limitation": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof. Pass 20: 108 actual captured finite mip chains reuploaded to owned Metal textures, 41472 exact sampled half-return words at independent normalized UV/LOD; Python/Rust/JS/WGSL. Observed sampler descriptors do not establish actual original sample coordinates."
+      "limitation": "Finite half interpolation, truncation, weight and mip controls; unrestricted target sampler semantics. Pass 12: Measured finite half sampling and single-stage store corrected with positive-zero texture return; original raw blend APIs unchanged. No unrestricted private instruction/format/operand proof. Pass 20: 108 actual captured finite mip chains reuploaded to owned Metal textures, 41472 exact sampled half-return words at independent normalized UV/LOD; Python/Rust/JS/WGSL. Observed sampler descriptors do not establish actual original sample coordinates. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "source-bgra-lod",
@@ -291,9 +305,12 @@
         "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
         "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
-        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json"
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-spatial-highlight-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json"
       ],
-      "limitation": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
+      "limitation": "Pass 09: target-pinned owned Metal precise/fast primitive corpus (24 runs; 5,323,408 readback words including repeats), exact rational and converged Decimal reference, independent Rust/JS replay, separate physical Apple Metal and portable SwiftShader WGSL evidence, 36 nonvacuous foreground native-only recaptures, and 11-class candidate/retained execution inventory. Exhaustive owned half unary sweep has two log2 one-ULP exceptions and exact positive finite nonzero sqrt/rsqrt/reciprocal; all 4,096 vector cases match candidate arithmetic-order sets, not a unique lowering. Native G14G authoritative executed instruction/descriptor and FP-mode semantics, all actual producer/branch/operand joins, vector/half transcendental lowering, exceptional behavior, sample/derivative/interpolation and independent nonvacuous foreground AIR pairing remain hard blockers; zero of eleven full body relations proved. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim."
     },
     {
       "id": "numeric-transport",
@@ -332,9 +349,12 @@
         "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/mesh/raster_verify.py",
-        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-spatial-highlight-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json"
       ],
-      "limitation": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open."
+      "limitation": "Actual owned physical interpolation and affine/nonlinear derivative diagnostic; fine/coarse discriminating half product candidates and independent native SDF fragment differentials retained. Neither candidate is universally exact. Native helper lanes, quad selection, interpolation arithmetic, sample footprint, half mode and executed native instruction semantics remain open. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim."
     },
     {
       "id": "geometry-public",
@@ -410,9 +430,14 @@
         "evidence/qualification/native-public-geometry/vector-receipt.json",
         "docs/NATIVE_PUBLIC_GEOMETRY_REFINEMENT.md",
         "evidence/qualification/native-public-geometry-refinement/receipt.json",
-        "native/geometry/refinement/verify.py"
+        "native/geometry/refinement/verify.py",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure."
+      "limitation": "Mode 4/5 analytic distance and optical normal from retained AIR; full finite shader arithmetic and other modes. Public polynomial geometry is separately modeled and cannot replace the private rational AIR field or optical normal. Existing explicit prefix contracts and retained AIR evidence remain in force. Pass 04B refines public path/storage and mounted triangle inputs only; no private producer, optical normal, GPU coverage, or additional execution closure. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "geometry-sdf-shadow",
@@ -453,9 +478,14 @@
         "docs/NATIVE_SDF_MESH_V1.md",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "native/mesh/raster_verify.py",
-        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json"
+        "evidence/qualification/native-sdf-mesh-v1/backend-receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open."
+      "limitation": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "geometry-container-group",
@@ -1569,9 +1599,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Recovered inner refraction and sample mapping; native execution and operand producer open. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Recovered inner refraction and sample mapping; native execution and operand producer open. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-outer-refraction",
@@ -1611,9 +1646,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-shadow",
@@ -1641,9 +1681,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Shifted shadow, polynomial and matrix; native raster and pass order unresolved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-bleed",
@@ -1670,9 +1715,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Retained bleed matrix, distance ramp and darken terms; dynamic producer and target arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-foreground",
@@ -1695,9 +1745,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Recovered seven-sample chromatic path; nonvacuous native foreground evidence and general equivalence missing. Pass 19: independent finite AIR arithmetic replay of 103,136 owned half-target foreground words (794 paired cases); 100,408 words on each of raw-bound and normalized physical Apple WGSL routes. This is a new RGBA16F unblended pipeline key, not a proof of Pass 09 blended BGRA10_XR pairing, authoritative ISA/dispatch, automatic producers, or other source formats/modes. Portable correction: isolated SwiftShader nonfused accumulation counterexample; explicit integer Float32 fused-then-half helper for the known coefficient sequence. Physical Apple full foreground replay plus 8,193 independent mathematical controls exact; no new native ISA or producer inference. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-face-mix",
@@ -1726,9 +1781,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Recovered premultiplied face/outer mix and rows; native finite arithmetic remains. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Recovered premultiplied face/outer mix and rows; native finite arithmetic remains. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-holding-clamp",
@@ -1754,9 +1814,14 @@
         "evidence/qualification/native-optical-bgra-v1/background/runtime-receipt.json",
         "evidence/qualification/native-optical-bgra-v1/background/webgpu-apple.json",
         "evidence/qualification/native-optical-bgra-v1/foreground/runtime-receipt.json",
-        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json"
+        "evidence/qualification/native-optical-bgra-v1/foreground/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "docs/PASS20_HANDOFF.md"
       ],
-      "limitation": "Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim."
+      "limitation": "Retained holding tone, clamp, gamma and EDR inputs; actual runtime parameters and arithmetic. Pass 19: 320 repeated constant half-source straight-field draws across isolated and combined branches; independent fused-half candidate matches 81,920 representative words across discovery/held-out partitions. Varying source displacement, mip selection, nontrivial source/refraction composition, arbitrary coverage and automatic native producer joins remain unqualified. No runtime route enabled at that initial constant-source stage. Pass 19 continuation: 1,206 independently repeated owned half-target straight-field cases, 1,234,944 exact independent Python/Rust/JS background output words; physical Apple WGSL raw and normalized routes each match all 1,234,944 words across 886 spatial/isolated/holding/wide and 320 constant cases on the identical final shader. Actual wide selector independently rebound after original labels were found to be narrow. Explicit finite consumers use raw bindings, independent field state and owned source texels, not automatic producers, compositor lineage, arbitrary geometry, other formats or authoritative ISA. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "optics-vibrancy",
@@ -1771,9 +1836,12 @@
         "docs/NATIVE_APPEARANCE.md",
         "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
-        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json"
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-spatial-highlight-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json"
       ],
-      "limitation": "Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
+      "limitation": "Recovered ordinary/backdrop-aware vibrant matrices; native runtime selection and composition. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim."
     },
     {
       "id": "optics-key-fill",
@@ -1788,9 +1856,12 @@
         "docs/NATIVE_APPEARANCE.md",
         "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-appearance-finite-v1/webgpu-apple.json",
-        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json"
+        "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
+        "evidence/qualification/native-spatial-highlight-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/receipt.json",
+        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json"
       ],
-      "limitation": "Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim."
+      "limitation": "Recovered directional key/fill highlight using supplied field and derivative; unrestricted runtime producer. Strengthening: 450 independently repeated owned QuartzCore fixed_frag_lph_cph cases; 122,880 exact ordinary/backdrop vibrancy words and 77,824 qualified key/fill words. 5,120 field identity control words; 497 residual words in 24,576 varying-normal candidate words are retained outside the quad-constant-normal domain. Physical Apple WGSL and independent CPU replay exact for 200,704 qualified words with discard flag and signed zero. No authoritative G14G instructions, automatic native layer/uniform producer or framebuffer blend claim. Explicit resolved varying-normal highlight derivative: all 497 historical residuals resolved; 204,800 total Python highlight words match selected half-dot/reciprocal-FMA candidate; 126,976 qualifying new varying-normal words with exact independent CPU and Apple/SwiftShader replay. High-ramp alternatives not uniquely distinguished; no original derivative producer or ISA claim."
     },
     {
       "id": "optics-presentation",
@@ -1806,9 +1877,13 @@
         "docs/ARCHITECTURE.md",
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json"
       ],
-      "limitation": "Default authored rim, illumination, tint and interaction projection not native equivalent. Pass 20: same-frame owned offscreen presentation target/readback joins only; not active display or an independent native-equivalent final frame. Default authored presentation remains portable."
+      "limitation": "Default authored rim, illumination, tint and interaction projection not native equivalent. Pass 20: same-frame owned offscreen presentation target/readback joins only; not active display or an independent native-equivalent final frame. Default authored presentation remains portable. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "comp-topology",
@@ -1829,9 +1904,10 @@
         "evidence/native-input-provider-scope.json",
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json"
+        "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
+        "evidence/qualification/native-spatial-timing-v1/receipt.json"
       ],
-      "limitation": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim.",
+      "limitation": "Static native owned inactive single-glass layer tree and named model-layer source dependency, observed across seven shape families and transformed/untransformed controls. The glassBackground CAFilter references @0; the CABackdropLayer and child CASDFOutputEffect layer use @0; portal @1 and CASDFKeyFillHighlightEffect @2 follow. Model layer tree is not a recorded GPU draw sequence; arbitrary scene ordering, actual attachment/resource lineage, pass execution, dynamic merging and active display remain open. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 20: 21 fresh owned scenes, 84 runs, 732 render and 108 compute encoders in the 42 snapshot runs. 108 capture-to-mip, 300 same-frame and 108 prior-frame mip-to-glass, 97 offscreen-to-target joins; 408 glass sampler descriptors. Public descriptor/resource lineage only; no arbitrary original layer-to-draw or uniform identity proof. 12/21 final hashes vary across observation modes, so no nondisturbance claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved.",
       "qualification": "663 native full graph observations with identical 13-node path/class/filter topology, source-name and output/highlight effect checks, independent retained receipt verification. 20 content-image metadata and 30 nil-content checks."
     },
     {
@@ -1848,9 +1924,13 @@
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/blend-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json"
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json"
       ],
-      "limitation": "Retained exact first successor and finite source-over arithmetic; general raster input and lineage. Pass 20: actual RGBA16Float source-over descriptor one/one-minus-source-alpha, destination-in zero/source-alpha; independent 72 ordered explicit-source cases, 287744 exact primary and secondary words, including signed-zero destination-in and explicit scissor, 16 cases joined to retained Pass 19 optical words. Not original mounted fragment output."
+      "limitation": "Retained exact first successor and finite source-over arithmetic; general raster input and lineage. Pass 20: actual RGBA16Float source-over descriptor one/one-minus-source-alpha, destination-in zero/source-alpha; independent 72 ordered explicit-source cases, 287744 exact primary and secondary words, including signed-zero destination-in and explicit scissor, 16 cases joined to retained Pass 19 optical words. Not original mounted fragment output. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "comp-c-stage",
@@ -1866,14 +1946,18 @@
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/blend-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json"
+        "evidence/qualification/native-compositor-lineage-v1/webgpu-apple.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json"
       ],
-      "limitation": "Exact retained second successor C-stage configuration; other programs and runtime dispatch. Pass 20: 505 source-over and 196 destination-in observed descriptors; 732 memoryless attachment observations excluded from readback. Explicit owned second attachment write-mask-zero preserved. No general native tile-memory or actual per-draw fragment state replay."
+      "limitation": "Exact retained second successor C-stage configuration; other programs and runtime dispatch. Pass 20: 505 source-over and 196 destination-in observed descriptors; 732 memoryless attachment observations excluded from readback. Explicit owned second attachment write-mask-zero preserved. No general native tile-memory or actual per-draw fragment state replay. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
     {
       "id": "comp-frame",
       "family": "compositing",
-      "status": "portable",
+      "status": "bounded-native",
       "dependencies": [
         "comp-c-stage",
         "optics-holding-clamp",
@@ -1887,9 +1971,15 @@
         "docs/PASS20_HANDOFF.md",
         "evidence/qualification/native-compositor-lineage-v1/descriptor-receipt.json",
         "evidence/qualification/native-compositor-lineage-v1/texture-word-receipt.json",
-        "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json"
+        "evidence/qualification/native-compositor-lineage-v1/optical-receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/receipt.json",
+        "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+        "evidence/qualification/native-spatial-density-v1/receipt.json",
+        "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "evidence/qualification/native-spatial-timing-v1/receipt.json"
       ],
-      "limitation": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved."
+      "limitation": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved.",
+      "qualification": "Named owned explicit straight-strip spatial frame domain; 53 independently reproduced complete scenes and 334,848 ordered attachment words, including live current-attachment capture; explicit inputs and three density counterexample cases excluded from exact qualification."
     },
     {
       "id": "display-working-space",
@@ -3352,16 +3442,17 @@
     },
     {
       "path": "rust/compositor.rs",
-      "gitBlob": "3622ee35eec128a5ad50344c7aecddd3e44ad42e",
+      "gitBlob": "37ce5946b5fb84b0f3ad5b979411bb39b5def897",
       "classification": "bounded-native",
       "operations": [
         "comp-c-stage",
+        "comp-frame",
         "comp-source-over",
         "comp-topology",
         "numeric-gpu",
         "source-capture",
-        "source-mip-generation",
-        "source-half"
+        "source-half",
+        "source-mip-generation"
       ],
       "exclusion": null
     },
@@ -3473,10 +3564,11 @@
     },
     {
       "path": "rust/native_appearance.rs",
-      "gitBlob": "39ca1a62d3eae59f84e4cbc17155051c6ec78d16",
+      "gitBlob": "95783afdcadac1aabc47957ca417b42c902ee4f8",
       "classification": "bounded-native",
       "operations": [
         "material-tint-graph",
+        "numeric-derivatives",
         "numeric-gpu",
         "optics-key-fill",
         "optics-vibrancy"
@@ -3570,10 +3662,12 @@
     },
     {
       "path": "rust/public.rs",
-      "gitBlob": "1142164fc887200a59feef786474713bf572c2a5",
+      "gitBlob": "8e676ac8fe14e5ceee451b6f1f3d0c665a8b6b2a",
       "classification": "mixed",
       "operations": [
         "comp-frame",
+        "comp-source-over",
+        "comp-topology",
         "env-public",
         "geometry-container-bounds",
         "geometry-container-group",
@@ -3582,6 +3676,7 @@
         "geometry-public",
         "material-blur-helper",
         "material-blur-radius",
+        "material-blur-word",
         "material-clear-face",
         "material-face-matrix",
         "material-face-selector",
@@ -3590,9 +3685,9 @@
         "material-tint-graph",
         "optics-presentation",
         "source-capture",
+        "source-mip-generation",
         "source-scale",
-        "time-transition",
-        "material-blur-word"
+        "time-transition"
       ],
       "exclusion": null
     },
@@ -3987,9 +4082,12 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "99fc40d6d925f2c6d464db1f4809d6666dc782ca",
+      "gitBlob": "3b1ce5edc88d92979f522aa7d7a178312eee479c",
       "classification": "host",
       "operations": [
+        "comp-frame",
+        "comp-source-over",
+        "comp-topology",
         "env-public",
         "geometry-container-bounds",
         "geometry-container-group",
@@ -4027,6 +4125,7 @@
         "sdf.shape-materialization",
         "sdf.shape-word-and-cache-dispatch",
         "source-capture",
+        "source-mip-generation",
         "source-scale"
       ],
       "exclusion": null
@@ -4322,34 +4421,37 @@
     },
     {
       "path": "web/api-core.mjs",
-      "gitBlob": "b76d538765081125ece7a422ccf0042afa45a8e0",
+      "gitBlob": "d2bb06e61e7ec7e4787af7829cfa1079681b2987",
       "classification": "mixed",
       "operations": [
         "comp-frame",
+        "comp-source-over",
+        "comp-topology",
         "env-public",
         "geometry-container-bounds",
         "geometry-container-group",
         "geometry-container-material",
         "geometry-container-union",
         "geometry-public",
+        "material-bind-layout",
         "material-blur-helper",
         "material-blur-radius",
+        "material-blur-word",
         "material-clear-face",
         "material-face-matrix",
         "material-face-selector",
         "material-filter-scalar",
         "material-public",
         "material-tint-graph",
-        "optics-presentation",
-        "source-capture",
-        "source-scale",
-        "time-transition",
-        "material-blur-word",
         "material-tint-hue",
-        "material-bind-layout",
         "optics-envelope",
         "optics-inner-refraction",
-        "optics-outer-refraction"
+        "optics-outer-refraction",
+        "optics-presentation",
+        "source-capture",
+        "source-mip-generation",
+        "source-scale",
+        "time-transition"
       ],
       "exclusion": null
     },
@@ -4945,10 +5047,11 @@
     },
     {
       "path": "web/native-appearance.mjs",
-      "gitBlob": "3715aa44980cd11b57725fb2da2e56b25ce8d79a",
+      "gitBlob": "7b1d32ec274e91b8a0f382d5458fce60135fe662",
       "classification": "bounded-native",
       "operations": [
         "material-tint-graph",
+        "numeric-derivatives",
         "numeric-gpu",
         "optics-key-fill",
         "optics-vibrancy"
@@ -4957,10 +5060,11 @@
     },
     {
       "path": "web/native-appearance.wgsl",
-      "gitBlob": "3788220700c1544fb554aff8b3af1401ec75ada9",
+      "gitBlob": "ac93354069ec4622ab0b1293e367b696a1bd54da",
       "classification": "bounded-native",
       "operations": [
         "material-tint-graph",
+        "numeric-derivatives",
         "numeric-gpu",
         "optics-key-fill",
         "optics-vibrancy"
@@ -4969,15 +5073,18 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "gitBlob": "f8db9c4a662a9adb689724ad06e14628f302aac0",
+      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
       "classification": "host",
       "operations": [
         "comp-c-stage",
+        "comp-frame",
         "comp-source-over",
         "comp-topology",
-        "numeric-gpu",
         "material-tint-graph",
-        "material-tint-hue"
+        "material-tint-hue",
+        "numeric-gpu",
+        "source-capture",
+        "source-mip-generation"
       ],
       "exclusion": null
     },
@@ -5380,7 +5487,7 @@
       ]
     },
     {
-      "annotationSHA256": "0a9555c3da2615481aa5d24cca9500d2694b6dde322254e3413026fbb9a63cb2",
+      "annotationSHA256": "d21d5775e7b8a3ca41f9ca2648871b41d4bfa14ce6cb0ee4c881ebeddb9ea0ab",
       "path": "web/api-core.mjs",
       "anchor": "export function glassEffect",
       "operations": [
@@ -5436,7 +5543,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc41664b13a4f272afc74a49f2480ebbf8e3b5fdb8a948abb58f9508032d56ad",
+      "annotationSHA256": "0e28db39023cb6c9b541ce835b8a9a5b1761740963bd2b354b5ff1f5c9e12afb",
       "path": "web/api-core.mjs",
       "anchor": "export function material",
       "operations": [
@@ -5573,7 +5680,7 @@
       ]
     },
     {
-      "annotationSHA256": "8045a26010c4b717738785bfbba6db7be051dffa25192b5f4bb4e04e31388867",
+      "annotationSHA256": "83b79dcd0da768166dff15f32003558eb47739bdf916235ef09c9f15c39e5e83",
       "path": "web/api-core.mjs",
       "anchor": "Explicit host mapping",
       "operations": [
@@ -5597,7 +5704,7 @@
       ]
     },
     {
-      "annotationSHA256": "d1e6b03e47420eed7c1842df08df94b57c4975c4bbd16213e8539c02a175580d",
+      "annotationSHA256": "fd80ed88546677a6dfd9d4c9ea928c03a34c92bb7f5904c23fef5c7cd953aa16",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectID",
       "operations": [
@@ -5621,7 +5728,7 @@
       ]
     },
     {
-      "annotationSHA256": "348eaa52719ed785d5763132144b34ae83311859e79a748271715f0295f1c897",
+      "annotationSHA256": "7afc658f8636718af3b76fa6dd5c9c2c7f6f6cd26282e9ecf0e2bbc946668c96",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectTransition",
       "operations": [
@@ -5645,7 +5752,7 @@
       ]
     },
     {
-      "annotationSHA256": "f31bd0883cdb2d6827e05329188a59dac7898fd5479563b909ed17bc71d62b84",
+      "annotationSHA256": "2e3f9eb7431316f500d54dd289a8b8b4eaffc17ea39073e30f7222d6168a08e7",
       "path": "web/api-core.mjs",
       "anchor": "glassButtonStyle",
       "operations": [
@@ -5685,7 +5792,7 @@
       ]
     },
     {
-      "annotationSHA256": "d921ae9775afed5a72c985a6d373d1b1241e51679eb9fa269cd34198b5521937",
+      "annotationSHA256": "42a7bd4be87cfe85746ca9e1b9d9f9635650ed301cfcf80e2d8e56b7be0ba972",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeSDFUnionPair",
       "operations": [
@@ -5709,7 +5816,7 @@
       ]
     },
     {
-      "annotationSHA256": "9d43d881687ab9d7b31f9ed4a591652e10bd2b63f9330cf993bf4a6cdce247ba",
+      "annotationSHA256": "3073f534087bd4c46f1fd665b8951840282538e4013f4694769649c508411888",
       "path": "web/api-core.mjs",
       "anchor": "Portable source-over",
       "operations": [
@@ -5733,7 +5840,7 @@
       ]
     },
     {
-      "annotationSHA256": "17d684632de79014cd740af2a42f5c4e38b0a4fb3fde2d3a855214174b0f0523",
+      "annotationSHA256": "064af0fdbf46c1ff4b423f831d45614d16b72c2bdbb037b171f49825f0bef014",
       "path": "web/api-core.mjs",
       "anchor": "glassEffectView",
       "operations": [
@@ -5757,7 +5864,7 @@
       ]
     },
     {
-      "annotationSHA256": "bd8073924460ff19e1f546d7be98acc82a6bc75d532e41f5c71e450eec6c2a9d",
+      "annotationSHA256": "7d60727f9fff0878682e77965ee990cb6edaccbdca6aeee373b45799edcfca07",
       "path": "rust/public.rs",
       "anchor": "material_with_context",
       "operations": [
@@ -5781,7 +5888,7 @@
       ]
     },
     {
-      "annotationSHA256": "14c54379206232998312aec83436b7caed67d1a68f63832724bd0f7746b45fdd",
+      "annotationSHA256": "0215ecbc58c16b74dcefe0a4930f50e2fe8b5856230218d73b124abd8b001aab",
       "path": "rust/public.rs",
       "anchor": "union_field",
       "operations": [
@@ -5805,7 +5912,7 @@
       ]
     },
     {
-      "annotationSHA256": "4df7dde47781cfd636dde2b251f27b19f683209a149eee59dd0ab0b8e37af06f",
+      "annotationSHA256": "30500246f27132b34f89c3701adfbd374712b6ba3d41cd8a781b75d6ae74b085",
       "path": "rust/public.rs",
       "anchor": "Authored host transition",
       "operations": [
@@ -5829,7 +5936,7 @@
       ]
     },
     {
-      "annotationSHA256": "b62c3ac47cad34b0574117d409ba9db90933b77c931d65dd76cee12a3d699cdf",
+      "annotationSHA256": "ebc15dcc7a455fd8cba7a29812164334d3a97c9109f0e2b938d515aa276cea3f",
       "path": "rust/public.rs",
       "anchor": "interaction_step",
       "operations": [
@@ -5853,7 +5960,7 @@
       ]
     },
     {
-      "annotationSHA256": "6cfad51d7125f7e18dd8a33cf60f39edbb2bf24284b9aab1609de15cb7041c90",
+      "annotationSHA256": "e73d19dabe3546a5e5de559885fcf55e23350e1c26ea23cfed6ac80a758ebb0a",
       "path": "rust/public.rs",
       "anchor": "sample_resolved_group",
       "operations": [
@@ -6176,7 +6283,7 @@
       ]
     },
     {
-      "annotationSHA256": "40fbfd6c793bebfac63ee00c40cb197edd8ca6906ec28b21772539ec000517f3",
+      "annotationSHA256": "8ba8de1904db0621b75dff94934545ec81f753b5ef7b0fc7bd72c8cde1aaba3c",
       "path": "web/api-core.mjs",
       "anchor": "Explicit host-supplied half rows, not a recovered automatic adaptive producer.",
       "operations": [
@@ -6200,7 +6307,7 @@
       ]
     },
     {
-      "annotationSHA256": "5848a8d9c39c77602dbf01ef1f8bd0c426efeb7af3f242cef6052b23c58fba37",
+      "annotationSHA256": "14e2cdbf1d3d2680a1732883ae9f2d1d24efb6290987fde6c8e4ba0ef52346b2",
       "path": "rust/public.rs",
       "anchor": "This does not infer native adaptation from backdrop pixels.",
       "operations": [
@@ -6224,7 +6331,7 @@
       ]
     },
     {
-      "annotationSHA256": "dec6e0445a50e18c9cc44d4a0138a2f5261b2386fb4f77a129979a95d5ec58e7",
+      "annotationSHA256": "e2cf966fab6f9e4f91c8dbe1d31f83f2d62daa786f560213ecf6dfa60fa47680",
       "path": "web/api-core.mjs",
       "anchor": "Target-observed QuartzCore affine YCC constructor.",
       "operations": [
@@ -6248,7 +6355,7 @@
       ]
     },
     {
-      "annotationSHA256": "1255a1d0319e004060b2662b133347dd30df6a15732472cb5f659988ec7d289d",
+      "annotationSHA256": "dded3d55f2011158d1e059e6c010935d644c5a3ce981781393e9bbbd14a049f2",
       "path": "rust/public.rs",
       "anchor": "Target-observed native YCC affine matrix constructor",
       "operations": [
@@ -6282,7 +6389,7 @@
       ]
     },
     {
-      "annotationSHA256": "c2a7da59c387ebe9b4832ba2f9ac561b399efc45e3f93df7525f3abc6373f164",
+      "annotationSHA256": "d26ff39c4f8a5e6320eeaa54eaca94ecc8db03b42748f363e23b8b08c17e80e8",
       "path": "rust/public.rs",
       "anchor": "Sparse target-observed native YCC affine constructor",
       "operations": [
@@ -6306,7 +6413,7 @@
       ]
     },
     {
-      "annotationSHA256": "f95ae6e479b73ace828cf60e6fd9e960e37db567d73ec1019c2aa1a2a6f4b5e1",
+      "annotationSHA256": "d03e8032851ddfc27c57190e6a43dfa6c47b48546d5068e1cf2665d53b91321b",
       "path": "web/api-core.mjs",
       "anchor": "Bounded settled 320x64 static untinted Regular capsule selector.",
       "operations": [
@@ -6330,7 +6437,7 @@
       ]
     },
     {
-      "annotationSHA256": "ffe9974975637b7cc93d9c901615f6c747ee01f60acc8e033eb551f37539b40e",
+      "annotationSHA256": "0574d0b4223562e7c3dadcea65159958399d5284b0d9bd1662182131dbd57905",
       "path": "rust/public.rs",
       "anchor": "Bounded settled 320x64 static untinted Regular capsule binding.",
       "operations": [
@@ -6399,7 +6506,7 @@
       ]
     },
     {
-      "annotationSHA256": "1d521070da2d0a598fdd4959694851c7aba4c4ec92d97835061e7ac09e3c8817",
+      "annotationSHA256": "c14da469986302debf09c4140d4faf7c7529e9ed153fb5a0b0da258aa24211f4",
       "path": "web/api-core.mjs",
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "operations": [
@@ -6423,7 +6530,7 @@
       ]
     },
     {
-      "annotationSHA256": "6ed76e18d328ba4eda4da02e398222b40c8b6879031618a59807a0f0d76c53d6",
+      "annotationSHA256": "b002de37316b789257464a9e36dd5094af5d4d6fb0554542d5a7c2e3d14a7c6a",
       "path": "web/api-core.mjs",
       "anchor": "Bounded settled Regular capsule handoff",
       "operations": [
@@ -6447,7 +6554,7 @@
       ]
     },
     {
-      "annotationSHA256": "9bc930da0f9594871ff3a95e2c8671d4c824bb1b7a266a8e9fbba6b9bf04268e",
+      "annotationSHA256": "edfcce05fe05e5f4da4cabdd388497a478967b470557655d5badf9cb0d67eaf6",
       "path": "rust/public.rs",
       "anchor": "Native notification quantizer: f32 multiply by 64",
       "operations": [
@@ -6471,7 +6578,7 @@
       ]
     },
     {
-      "annotationSHA256": "c644907fb8147f2668c8e0333ceb1d60c077c2593593b05a3e6b3817f6efeff8",
+      "annotationSHA256": "56a7731eb14d7669e7bba3d962297c2531d157d4742126cdac888e082bf56c6a",
       "path": "rust/public.rs",
       "anchor": "Bounded settled Regular capsule handoff",
       "operations": [
@@ -6495,7 +6602,7 @@
       ]
     },
     {
-      "annotationSHA256": "c442f48d802087172e4546134b9807d5441b5c3529493549cddc5ba7c36f6284",
+      "annotationSHA256": "ed62bae828add76ed97fa6eeb077f61b3b4fc38ccc0cfd782cc18db25bdc9bb4",
       "path": "web/api-core.mjs",
       "anchor": "Host backend routing; never mask shader, validation or device-loss errors.",
       "operations": [
@@ -6576,7 +6683,7 @@
       ]
     },
     {
-      "annotationSHA256": "41e321e123938d3fee39c9192126bf66955994b84d0017891075952d5a85be32",
+      "annotationSHA256": "16bb2e44f74bdb1112a85cc2f9e6d6e3834f2be981fdea2ede8d08c92cf76e8b",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_face_binding",
       "operations": [
@@ -6836,7 +6943,7 @@
       ]
     },
     {
-      "annotationSHA256": "95b05f07b9e816883a622046cbe3f1f2e317ced208b1306cc5805727ef796d0c",
+      "annotationSHA256": "426fce5f8ee9011c15fa371dd37fccfd7cc342ac6cf16f02bd8c29dd6be5de65",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_frame(",
       "operations": [
@@ -6869,7 +6976,7 @@
       ]
     },
     {
-      "annotationSHA256": "5801f44f9b841162e205d284b4215b24e863b69c4e57fe82544952af1f9ee080",
+      "annotationSHA256": "519bac5a1aeb021b8b4a52ddcecc6221ea114b8ca920ac97d18b17b41cbaf98d",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeRegularCapsuleResolvedBinding",
       "operations": [
@@ -6893,7 +7000,7 @@
       ]
     },
     {
-      "annotationSHA256": "78376236921d7045765ac7c02ed5575b3ff6403765b9ced9cad796cb3ae1f565",
+      "annotationSHA256": "4441b08a2946bb759323226bd2dff7bfdafe7a8c36e651cc06d7b42b631008bc",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeRegularCapsuleEffect",
       "operations": [
@@ -6917,7 +7024,7 @@
       ]
     },
     {
-      "annotationSHA256": "7d9816ae24d4f2d8035948d119dc350d1426d5afca6ce7a81ec0e52565375ac6",
+      "annotationSHA256": "a59bb9f51c5e62a1c9ed5f764692f1fed0c350191f911c618bd08b2af5cc7268",
       "path": "rust/public.rs",
       "anchor": "pub fn native_regular_capsule_resolved_binding",
       "operations": [
@@ -6941,7 +7048,7 @@
       ]
     },
     {
-      "annotationSHA256": "0823ac88348a6e052b5d64589fd5003315ed85119b64c9a083c27665c299a6c1",
+      "annotationSHA256": "8ad1381e8e8ed7194fba7bb9f7fb4b436436112117f0748059d26a1fd8a742ae",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_native_luma",
       "operations": [
@@ -6965,7 +7072,7 @@
       ]
     },
     {
-      "annotationSHA256": "a9963e24e487b021e61a96350c6d4f0819a8bbe4bf87ca84086e4f5f88bc21ec",
+      "annotationSHA256": "f4fd84b02afc793300fb5167ca465ab162397d13a89c1e3dc91bec0080ceb306",
       "path": "web/native-appearance.mjs",
       "anchor": "export function vibrantColorMatrix",
       "operations": [
@@ -6976,7 +7083,7 @@
       ]
     },
     {
-      "annotationSHA256": "d44f2805b3d8243490bc1cb58814efdbe79af67df63d9ea4a13839ffc792bdf0",
+      "annotationSHA256": "6b758e8c4f2c2f3fc64d4a2b5d4cb48fd622a7ae80b3c81f4ac60a40759e17d8",
       "path": "web/native-appearance.mjs",
       "anchor": "export function buttonVibrantLayer",
       "operations": [
@@ -6987,7 +7094,7 @@
       ]
     },
     {
-      "annotationSHA256": "d422d37b64de8d4d05611cee3b5e0571b67ee7d027af21e6d3cc3abf1e07acbb",
+      "annotationSHA256": "8e6f2dc57312f84955cb9fbd257f3ce96bcd97b2833453be0e6f9b4acf4554fa",
       "path": "web/native-appearance.mjs",
       "anchor": "export function tintVibrantLayer",
       "operations": [
@@ -6998,7 +7105,7 @@
       ]
     },
     {
-      "annotationSHA256": "ee7e3c9813e6bf566a8eb06055ef3422d1fccc13035520428e02b70fdf79ae02",
+      "annotationSHA256": "6f5d3b89b9a4d4e5670803a110f4feb871c901a88163aa89899c53ae8c87926e",
       "path": "web/native-appearance.mjs",
       "anchor": "export function keyFillHighlight",
       "operations": [
@@ -7009,7 +7116,7 @@
       ]
     },
     {
-      "annotationSHA256": "d12db1e07f9d16326a8d287424a1eb879466fd9cc2fc1dd14d34665cf13a7ab8",
+      "annotationSHA256": "81eff56695b277414cc2510d4e40da2551002d80ba62049ed1684e7fe9c32497",
       "path": "web/native-appearance.mjs",
       "anchor": "export function appearanceQueryLanes",
       "operations": [
@@ -7020,7 +7127,7 @@
       ]
     },
     {
-      "annotationSHA256": "969cf621dcc883e5d16a02fa1941e0052a59794c8a49782dd0c16643072435e2",
+      "annotationSHA256": "38bb4ee07b018e847d07941679d43446b8fd7204ccd5e802983ce21b0f4d64fa",
       "path": "rust/native_appearance.rs",
       "anchor": "pub fn vibrant_color_matrix",
       "operations": [
@@ -7031,7 +7138,7 @@
       ]
     },
     {
-      "annotationSHA256": "a59d690714e509871535aa3bd06d3b83abf2051351a23053a556a00b3aff27ca",
+      "annotationSHA256": "9cef0036cbe71ee9e4aa74da81b00a4c26a184374f13fb03014d641e2a3a7d51",
       "path": "rust/native_appearance.rs",
       "anchor": "pub fn matrix_rows",
       "operations": [
@@ -7042,7 +7149,7 @@
       ]
     },
     {
-      "annotationSHA256": "b73b56eb17a61582a2b3b738d2e6e28717138ed0ace181fecf587b3a7f7c4a14",
+      "annotationSHA256": "06c0c6668cc0f10026147cc6f1384a73fbaa65d584f07a08e45f07140ea61201",
       "path": "rust/native_appearance.rs",
       "anchor": "pub fn button_vibrant_layer",
       "operations": [
@@ -7053,7 +7160,7 @@
       ]
     },
     {
-      "annotationSHA256": "8ff85f067c8a2129cfc3ab807f87662d403af3ed76347da0069afffc2b34acba",
+      "annotationSHA256": "d3062967a387cd2dc90d064b5e4f3228c6561b20ef5e8073b2c76202f3dcd3c1",
       "path": "rust/native_appearance.rs",
       "anchor": "pub fn tint_vibrant_layer",
       "operations": [
@@ -7064,7 +7171,7 @@
       ]
     },
     {
-      "annotationSHA256": "dbbdecf21f52abb578517bd6659ede33aa47403571e46941c5aa9a949c14d5ce",
+      "annotationSHA256": "31f611939294a1b6c52ee0d91672cf48c8dcad63faeb47530db620978e39290b",
       "path": "rust/native_appearance.rs",
       "anchor": "pub fn key_fill_highlight",
       "operations": [
@@ -7086,7 +7193,7 @@
       ]
     },
     {
-      "annotationSHA256": "ae6f9f66b59910decabb53f12dcce979beebb59f972ae6eff02c844bf2457278",
+      "annotationSHA256": "cfcff768c31488359b77382c670322bfb60167fbfa0019f4b8e241d854de9c40",
       "path": "web/native-appearance.wgsl",
       "anchor": "fn vibrant(q:Query)",
       "operations": [
@@ -7097,7 +7204,7 @@
       ]
     },
     {
-      "annotationSHA256": "701abf0c80eeb9795418ad74be15516bf7af8361780ea7857eaf718d1d67efaf",
+      "annotationSHA256": "4df9be6cdfc113bfd31ae5737ff6a25941fc60b715d3f18bda256ea50f4189ac",
       "path": "web/native-appearance.wgsl",
       "anchor": "fn highlight(q:Query)",
       "operations": [
@@ -7141,7 +7248,7 @@
       ]
     },
     {
-      "annotationSHA256": "e232ef87b01cd745bdab5808a534aa1ba99e4dc38f1380735c656d75ae0c6081",
+      "annotationSHA256": "dfef325d1090513f3dcd8c095a2266a245fcdfea9a50a3115d1601bf433e3d75",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "export async function createNativeCompositorEvaluator",
       "operations": [
@@ -7233,7 +7340,7 @@
       ]
     },
     {
-      "annotationSHA256": "db79b2916f8dbadd84e49da346815a8e078e83158961a76c41aa9a6551998256",
+      "annotationSHA256": "f5fd474730409c8dfb22478c368361e80e2880c626d58455881a7456fb0e7784",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -7323,7 +7430,7 @@
       ]
     },
     {
-      "annotationSHA256": "a4cae4df0227e1600c06314a0aa181d3c7020de4047a706fd0d0fab28df37d9e",
+      "annotationSHA256": "8ae3599c684014a2018b6480adb87b34fd49c6ae8c63e4aae5935533b942469b",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -7347,7 +7454,7 @@
       ]
     },
     {
-      "annotationSHA256": "05de241949191e4fa5c7f580ec799d8fa9427405b9cadb623d8ef2ffcc0015d0",
+      "annotationSHA256": "60fe15c1af0269b91d86bdfcb3113569b21925fb585ea4940a4f63cabd3869f9",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7463,7 +7570,7 @@
       ]
     },
     {
-      "annotationSHA256": "04587e3d78049549230c8bb062004f6b57438e06431b1f7912493378b92e79c9",
+      "annotationSHA256": "080a4875d48354066ef4db76af9b47e87ee514ec2a16c8306094ec4178174b9d",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -7487,7 +7594,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc7836db1495434ae646678261a13627887e23fc9d56836202e533085ccccc86",
+      "annotationSHA256": "8a05da621b9fde6ee7874ccd87252166192906fdcfb6f3276de4828a239aaab0",
       "path": "web/api-core.mjs",
       "anchor": "export async function renderResolvedFilterFrame",
       "operations": [
@@ -7581,7 +7688,7 @@
       ]
     },
     {
-      "annotationSHA256": "bfdb75e2acad51b385d4d2ad5311b48d8d882de0eec76bc1ac358b2fe039c8ff",
+      "annotationSHA256": "8edfc56850b91ca8aeb1b4ce365c24d091b4abd97cab90462009819ae73aad9d",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7617,7 +7724,7 @@
       ]
     },
     {
-      "annotationSHA256": "b5b76bd4605116247cb5058bc17184edf6dc889faef768bac06992a7bfa82c4e",
+      "annotationSHA256": "8d54c7628de6b37976b64aa1cf11523ebe7641271415d1ca349cfb2b7775461f",
       "path": "web/api-core.mjs",
       "anchor": "import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -7641,7 +7748,7 @@
       ]
     },
     {
-      "annotationSHA256": "2525fcd0945638bcf00b1203cc6af4d5bc6ffc6a593e9520fe83ccba798901f3",
+      "annotationSHA256": "58a14dc196fd6ad0c06a4add84c651c3b5031addd960a06c5d71cb50daa95904",
       "path": "web/api-core.mjs",
       "anchor": "function uniformLatticeLevel",
       "operations": [
@@ -7665,7 +7772,7 @@
       ]
     },
     {
-      "annotationSHA256": "17b8f0a478518bfac3655286f7093b1ca15385868c5d3a41b1d3bc7167422230",
+      "annotationSHA256": "8edd0ba0896c9660dda5913a21fb9cc087ed0ab1d41f930193ce7fa29adee4f7",
       "path": "web/api-core.mjs",
       "anchor": "function observedCapsuleGeometry",
       "operations": [
@@ -7689,7 +7796,7 @@
       ]
     },
     {
-      "annotationSHA256": "9caea2620757746fbfb6fe940f4da30d80b79f461bbc83a44c7f76c502a3ed72",
+      "annotationSHA256": "112ac26f1c1cceb2c17c87bf34e9afbe7546996301fc1f63bd8fa8964b809f1b",
       "path": "web/api-core.mjs",
       "anchor": "export function resolveSceneMaterial",
       "operations": [
@@ -7768,7 +7875,7 @@
       ]
     },
     {
-      "annotationSHA256": "5222a368e6f3ed8e2207a9fec16760a6f9b2a54f457924a2004b0e39dace6dec",
+      "annotationSHA256": "72ad676b935211f3a536caf2397f9d5de0065e1a7e5344ae890d3f2441840b97",
       "path": "rust/public.rs",
       "anchor": "//! Public surface descriptors and finite material projection shared with the WebGPU frontend.",
       "operations": [
@@ -7792,7 +7899,7 @@
       ]
     },
     {
-      "annotationSHA256": "e670f2f232eacbddc2df97429c21e54a5f216282d705be97465b1c8471362b75",
+      "annotationSHA256": "13e7ab9c7e0e3dd1e1f349058373dbf19e74c23cf630bcf92aaca15860e8cd90",
       "path": "rust/public.rs",
       "anchor": "pub fn resolve_scene_material",
       "operations": [
@@ -7816,7 +7923,7 @@
       ]
     },
     {
-      "annotationSHA256": "bce241f2d78135c0ab4efc999980b06f43b9b46c769a443949c935fa9d92a1fd",
+      "annotationSHA256": "6fa9d4ef13ab3697f4e5a2c6987d4acfc2b647d2233eef85226df690d91de8a4",
       "path": "rust/public.rs",
       "anchor": "fn resolve_for_scene",
       "operations": [
@@ -7840,7 +7947,7 @@
       ]
     },
     {
-      "annotationSHA256": "cdf91c6f5805a93fcf23a1d6ca201dc84dac5e481d9d137aa0d73b6a3fb1f955",
+      "annotationSHA256": "796f6c2f63bae05c087b3e8e2cc1a319c788ed0e66dfdc77398958aaa8892fd7",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -7923,7 +8030,7 @@
       ]
     },
     {
-      "annotationSHA256": "e781e87489f29c9c41c5b3f6b3eaf49de97fc2192eaaf6b13155a6cbf8fe8156",
+      "annotationSHA256": "dca493caacffcd7363fd8bde0b158b3e661bb4d7cbe427a1aed502aa048ffce2",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -7933,7 +8040,7 @@
       ]
     },
     {
-      "annotationSHA256": "8c7e0f846c04c4160f05d8429ec57380f7502d54e7e8c4110cfb3af88d2f4223",
+      "annotationSHA256": "58415cdd0d32692ad1042367a6ec24b17afd3a37ec418e8e70318ec15832b6a9",
       "path": "web/api-core.mjs",
       "anchor": "function observedOffgridLevel",
       "operations": [
@@ -7957,7 +8064,7 @@
       ]
     },
     {
-      "annotationSHA256": "c25eb53064cd3ea19783569d5ab639087e88fdab891cf74af52a6f93c401a93e",
+      "annotationSHA256": "59916f796b5718d2bb1d9f9a73d94ed7458309aaae58e983fc1059f1f82637d9",
       "path": "rust/public.rs",
       "anchor": "const LIGHT: &[(f64, u8)]",
       "operations": [
@@ -8036,7 +8143,7 @@
       ]
     },
     {
-      "annotationSHA256": "77cddbc78464434a203e050cc36304ce5437820b00dcd1601928bc5fe04718c3",
+      "annotationSHA256": "e87141a855fcc7df50eebf7ce4b72d361ec2fa49b5467e59f0397b7854712739",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -9658,7 +9765,7 @@
       ]
     },
     {
-      "annotationSHA256": "94d5ae35d9159dd1db98c6b941fe9481fd9e6a45033fc0b8fd4223591b71fb80",
+      "annotationSHA256": "1f2aedc989dffb6ccab76a522faa3135a8d295bb0d49c5fc2b51fd3b450de7e3",
       "path": "rust/public.rs",
       "anchor": "Native cache +0x1c is Float32",
       "operations": [
@@ -10028,7 +10135,7 @@
       ]
     },
     {
-      "annotationSHA256": "c01c14160213660ee7aa99028d57ae1fece02979bc4150a158d3d89271a17ef1",
+      "annotationSHA256": "fa78955e13579bbe406609563d4d1175e239b6244aa7cbd81f92d9fbed2f1d46",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeContainerFilterScalars",
       "operations": [
@@ -10052,7 +10159,7 @@
       ]
     },
     {
-      "annotationSHA256": "38ffe597525075f3e85461f16d88f373861b4ed3dd11abb91136cc6865a5adf2",
+      "annotationSHA256": "73b1ba86832c05412180e82bd13293b29f2e914c565212dd167264b40422a4ec",
       "path": "web/api-core.mjs",
       "anchor": "function collapseContainerUnion",
       "operations": [
@@ -10076,7 +10183,7 @@
       ]
     },
     {
-      "annotationSHA256": "184f2d2dd92b16617973ac6a4fd6b15e1494275ae9e524091614f8b8c05c13f1",
+      "annotationSHA256": "a94495602f8a2f19417135e495a5858e8ce07c3f0d8b62922d29048b1e1a3c95",
       "path": "rust/public.rs",
       "anchor": "pub fn native_container_filter_scalars",
       "operations": [
@@ -10100,7 +10207,7 @@
       ]
     },
     {
-      "annotationSHA256": "76d41a227ffdda87b3b13a3f0297a359ed39d542ef3289987ee51b08f03e67b8",
+      "annotationSHA256": "c7fc76eacf20a3ad9835d9dfd958bf42bacb1ab7877e99dc2bfa1cbf507dae07",
       "path": "rust/public.rs",
       "anchor": "fn collapse_container_union",
       "operations": [
@@ -10124,7 +10231,7 @@
       ]
     },
     {
-      "annotationSHA256": "338c5669d085f87e3225e35b25e2bc1b071cd9e13496c7e53553e03db2d44cea",
+      "annotationSHA256": "7bd073348fe9246d666b5b0a4187dcad8fe9e81c04604c79fec1f5c73094f555",
       "path": "web/api-core.mjs",
       "anchor": " backdropBatches(){",
       "operations": [
@@ -10148,7 +10255,7 @@
       ]
     },
     {
-      "annotationSHA256": "94b19a008c2876519d1dd060567438598214c59e39658cc83ed9b1abb8a25d90",
+      "annotationSHA256": "68725c30db6ffe786dfbe7078a9c1e44576790e4296b57d47ca8d0c711b9d53d",
       "path": "web/api-core.mjs",
       "anchor": "export function resolveContainerBatchFilter",
       "operations": [
@@ -10172,7 +10279,7 @@
       ]
     },
     {
-      "annotationSHA256": "08825d9eb8216a9e0063561bd2f45845e68cea972972adf05c98600243d3cacf",
+      "annotationSHA256": "057dfc8c8ec4260c51a112eb269efa0e6f93bd83fd301b01f94b03d3fdbd9db9",
       "path": "web/api-core.mjs",
       "anchor": "export async function renderAirUnionFrame",
       "operations": [
@@ -10196,7 +10303,7 @@
       ]
     },
     {
-      "annotationSHA256": "6c50a11cd161b4f721c98b57aaea594f4863cf2b59b122a7bbf6c43a74c05b0c",
+      "annotationSHA256": "bccebd13e0dcec3eb89dd5882d59a228e28fd3598a768176e45d79e62ed4c5c2",
       "path": "rust/public.rs",
       "anchor": "pub fn backdrop_batches",
       "operations": [
@@ -10220,7 +10327,7 @@
       ]
     },
     {
-      "annotationSHA256": "82e7009c52e4427c67ebf80ca50fa11ae778ce1a08587db775ff5224ae920d01",
+      "annotationSHA256": "8fc55a92d18a4882ced97efe39397f42c49242a99b6b80bcf7fce393ecb08068",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_frame",
       "operations": [
@@ -10254,7 +10361,7 @@
       ]
     },
     {
-      "annotationSHA256": "2f7c141c268e8c6a33ef45f850db21662c7a95d3749ecd204d08db0519e964b3",
+      "annotationSHA256": "9c68242bdbd30ccb194ae5833b22bbd4a09e3206b07ec918da7e380d970c74e1",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeContainerAppearancePlan",
       "operations": [
@@ -10298,7 +10405,7 @@
       ]
     },
     {
-      "annotationSHA256": "e63b7386f7af325d9e03f332d3f1300b4a9e4e75825c8618a5a6067d15630f8f",
+      "annotationSHA256": "a42199c595d44d2e32752dd970a6880e1f8e6a47e8abcb6aed1d570c0d4031d4",
       "path": "rust/public.rs",
       "anchor": "pub fn container_appearance_plan",
       "operations": [
@@ -10322,7 +10429,7 @@
       ]
     },
     {
-      "annotationSHA256": "7e6c00eb6e38d8248a136bae32492f46a0888aad42f90ee71beb5f73bdd55a11",
+      "annotationSHA256": "9edc68dfde5b5c44b76daf1c3593ba6205dc26ce1a1361f0a0cafdbbf6c64c4f",
       "path": "rust/public.rs",
       "anchor": "pub fn render_air_union_with_tint",
       "operations": [
@@ -10366,7 +10473,7 @@
       ]
     },
     {
-      "annotationSHA256": "0aac9140b0854bf5b23290722c18f6389657047bb14b70620175260ed7633ef9",
+      "annotationSHA256": "7d1202b5adecf22e7bfcd3da04872e2a6fb225122ff066048085f92112dea7b8",
       "path": "rust/public.rs",
       "anchor": "pub fn native_sdf_union_pair",
       "operations": [
@@ -10390,7 +10497,7 @@
       ]
     },
     {
-      "annotationSHA256": "90cfa88e0b0e8db4cd9be2d48b8ac3da36707b8bc862acce2e84bf8400b8edba",
+      "annotationSHA256": "01fb3f9c950faebb17d3f59597c3fc9cdf807278b3e7c64960a594ea3d90d1e4",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeMaterializationPose",
       "operations": [
@@ -10449,7 +10556,7 @@
       ]
     },
     {
-      "annotationSHA256": "ca31598f16a5b1628c6c17d7bf54215c7126b5cc8a96e4698e9e00f23e7c2940",
+      "annotationSHA256": "9fa32cc60f0c9c71c63c54e6c30b15f31e96e794dd255ce2ea07af92b0f7fb41",
       "path": "rust/public.rs",
       "anchor": "pub fn native_materialization_phases",
       "operations": [
@@ -10656,7 +10763,7 @@
       ]
     },
     {
-      "annotationSHA256": "ca8c06a099ceffe556a1e8210f748702f8d94ad7df3f97ea5cf809a66f4349ae",
+      "annotationSHA256": "e7041aa4bbf30a499fc68cde568840168ac729e1823c5c8a6dbca77b31c4a803",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "operations": [
@@ -10762,7 +10869,7 @@
       ]
     },
     {
-      "annotationSHA256": "960d52459908387fd10392be5407441099db6a4d81d47ab7af424ebe26815fc8",
+      "annotationSHA256": "8023ea39d91e50fd306296e47fc6d7c7495cb697fefdb41767c6f78aa50917dc",
       "path": "web/api-core.mjs",
       "anchor": "nativeResolvedBlur(0,blurContext)",
       "operations": [
@@ -10786,7 +10893,7 @@
       ]
     },
     {
-      "annotationSHA256": "f64318cf54d805231845040bea1e3deb689b90c013dd5becfe4ebce7846946c9",
+      "annotationSHA256": "b77f6a8906f172882da198f62d7e24b17855187a08264344771b91d916c91d32",
       "path": "rust/public.rs",
       "anchor": "pub fn native_readback_transform_scale",
       "operations": [
@@ -10810,7 +10917,7 @@
       ]
     },
     {
-      "annotationSHA256": "13c096483e89937b18918465ca5a95ad8760d82660393c148742b917a760bf4f",
+      "annotationSHA256": "4b0604a5faea64a3acf9b6771041c9180cfea0f7163b852be66d225a04399fea",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_blur",
       "operations": [
@@ -10834,7 +10941,7 @@
       ]
     },
     {
-      "annotationSHA256": "9b67ef8e6c44e08c17c47e9baacd9382d49db8d41170b4813c048f25f957b7d6",
+      "annotationSHA256": "e2755c8fe21300276c5dc510aba4a2651990734077d6dccb95bc9058513a3a52",
       "path": "rust/public.rs",
       "anchor": "pub fn with_resolved_blur",
       "operations": [
@@ -10878,7 +10985,7 @@
       ]
     },
     {
-      "annotationSHA256": "79d2804cd9288aee395b78f6a4096d7368e868a7344fec377c847f3376571774",
+      "annotationSHA256": "44cafcf9b1f3279fb8b0ff743fe28f1ba70126cce0f804d59b66f4c23ad769b7",
       "path": "rust/public.rs",
       "anchor": "let dimension = (f64::from(width.max(height) as f32).log2() as f32).floor() as u32 + 1;",
       "operations": [
@@ -10922,7 +11029,7 @@
       ]
     },
     {
-      "annotationSHA256": "788dfb72fa1f6338605b9e1a41117be7a3f4845132f45479d366aac467995516",
+      "annotationSHA256": "99835372622d718566b876aef2b6b3d709d9426e56100ec01995d48174e35eac",
       "path": "rust/public.rs",
       "anchor": "let squared = (a * a + b * b).max(c * c + d * d);",
       "operations": [
@@ -10998,7 +11105,7 @@
       ]
     },
     {
-      "annotationSHA256": "ed5f7e083437f40340f831a436b88496340d909b49809a192d70c7417b29d6a5",
+      "annotationSHA256": "00e07e6616356a5108137ffbc5e93cdb5c7b07ffe7658453e86a4fbf029b7f75",
       "path": "web/api-core.mjs",
       "anchor": "const observedColoredLevels",
       "operations": [
@@ -11064,7 +11171,7 @@
       ]
     },
     {
-      "annotationSHA256": "da34c5a229c1a3b8a7273b21ab967a886ac3681cde757f9df0c97bbe114e4e28",
+      "annotationSHA256": "6fe52ca455bd3f4da781bba49b8f29571626ef4092e48713e19a513a86963bcf",
       "path": "rust/public.rs",
       "anchor": "const COLORS:",
       "operations": [
@@ -11088,7 +11195,7 @@
       ]
     },
     {
-      "annotationSHA256": "49be6007e00be03e5300f8c6244e81370bfe6aebbff34353b94deca6384032f9",
+      "annotationSHA256": "c0d7a638f5f6936e474e00085f3fabf13d0ad056d177d510575324350b9825cb",
       "path": "web/api-core.mjs",
       "anchor": "let renderRows=rows",
       "operations": [
@@ -11112,7 +11219,7 @@
       ]
     },
     {
-      "annotationSHA256": "dd3bc28b7afad701ab1e326dcb7de6631ed40b7850d8c3dba9220dac9df1f9de",
+      "annotationSHA256": "1a422247366faaa3bea3cf9531b9fad1abcbb2143be2b08966d37694a99f4a04",
       "path": "rust/public.rs",
       "anchor": "pub fn with_native_uniform_srgb",
       "operations": [
@@ -11136,7 +11243,7 @@
       ]
     },
     {
-      "annotationSHA256": "858dd384b57bfab7e764785025889e6c53a5b72d544fa0c6e23d3b61dc1b938a",
+      "annotationSHA256": "5e66c6a1acc7bd6fbd301819777a62397f25677824f1cfb87d9935d098fbe186",
       "path": "web/api-core.mjs",
       "anchor": "const observedGraySourceCodes",
       "operations": [
@@ -11160,7 +11267,7 @@
       ]
     },
     {
-      "annotationSHA256": "61f00906541eb5e01616754195b57ec5a8dc440dd917abbd4955a3a0023f3259",
+      "annotationSHA256": "5eff5922c968b7c084f1967d873ed8fe209f76a08985e65d29383fe48225da50",
       "path": "rust/public.rs",
       "anchor": "const GRAY_SOURCE_CODES",
       "operations": [
@@ -11448,7 +11555,7 @@
       ]
     },
     {
-      "annotationSHA256": "61826835a6e29782a73c70588b8f9f052e1797240cce9ac7984046543c49da97",
+      "annotationSHA256": "6890290b4576655b7366102bc0d1120790dddc4cded28d917ef4ecae346acf67",
       "path": "web/api-core.mjs",
       "anchor": "function observedClearGeometry(surface)",
       "operations": [
@@ -11472,7 +11579,7 @@
       ]
     },
     {
-      "annotationSHA256": "94c37be6535390cb3f64b8c73fcc738a36283b30dd8df1cfd09a7a23f2f9c0a3",
+      "annotationSHA256": "149f24886e557813fb789ff05385ff177aedc86f7fafbd04b21accedd31651e0",
       "path": "rust/public.rs",
       "anchor": "let observed = static_regular",
       "operations": [
@@ -11496,7 +11603,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e1a3381604b120b8d79e057b48e2dfae73ae7b482dd231248192039ff72d571",
+      "annotationSHA256": "243227802af2bf33bbe2cb7f2b1ed6ecd04cc8a773218be497acf6570cf4437d",
       "path": "web/api-core.mjs",
       "anchor": "function observedStaticRegularGeometry(surface)",
       "operations": [
@@ -11520,7 +11627,7 @@
       ]
     },
     {
-      "annotationSHA256": "4030f8d06121121d9cf3409e32a41a580d61656249041355ec69d7db0298595b",
+      "annotationSHA256": "ac09dc67727583bd1ad056f24aa0811494ec2f1dcf98ed090a4205500508d980",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -11544,7 +11651,7 @@
       ]
     },
     {
-      "annotationSHA256": "dd75d1b730a6565e2d74e573ac7a6b4b725c3e621237024be7b51b0f5a376e6c",
+      "annotationSHA256": "050a33a5427a52c94272f4757c763eaa6549be5d1b68f82b6cacd90f087f6b1c",
       "path": "web/api-core.mjs",
       "anchor": "function observedClearGeometry(surface)",
       "operations": [
@@ -11568,7 +11675,7 @@
       ]
     },
     {
-      "annotationSHA256": "77a51a4cd3986f39b84d27dec7fa02a150e8799bf522b8e33d26652645512925",
+      "annotationSHA256": "dbb68d2077c01e1876cbfd335aa3ba0b26cfc749d2a839cf9800af708aeb3da9",
       "path": "rust/public.rs",
       "anchor": "fn observed_static_regular_geometry",
       "operations": [
@@ -12112,7 +12219,7 @@
       ]
     },
     {
-      "annotationSHA256": "b6e9d020daf3950fa5a3d1926a7e00dfaf1894a28daf8c04632f9b043cbfa35f",
+      "annotationSHA256": "9cee342f007509c728085d87b0aaa894269009e68b215fb7430bb363b1175a66",
       "path": "web/api-core.mjs",
       "anchor": "export {nativeCaptureScale,nativeCaptureDescriptor",
       "operations": [
@@ -12122,7 +12229,7 @@
       ]
     },
     {
-      "annotationSHA256": "e72546938b90b0b429bfb6109871d305d1da57e03680b3753590ec10d87dce4d",
+      "annotationSHA256": "55ec36ff5aa164e2058800ab69a62986c9d128ab72bd10e0547332a41d90fc10",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_descriptor",
       "operations": [
@@ -12132,7 +12239,7 @@
       ]
     },
     {
-      "annotationSHA256": "9898ebfce7a6b392e3ccfd9e5a34dd1a809c0b7c4f48b7a876144b436767cf55",
+      "annotationSHA256": "49926979313a839b991b6e51e007ddb6535cd19fb96fcc3d8956cc1bfbed8075",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -12162,7 +12269,7 @@
       ]
     },
     {
-      "annotationSHA256": "c0d03cbba3172b6908152ce500fd4e9b15d437934f2daa30a80b904276f84d69",
+      "annotationSHA256": "f17e00a5842d47c14f0dd57943836d18f22f12285065ca45119c74e78718c9bf",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_grid_rect",
       "operations": [
@@ -12172,7 +12279,7 @@
       ]
     },
     {
-      "annotationSHA256": "77e782551815f20d3de04138769a926d7f63523873ac5d64a592ec8b68f7cf17",
+      "annotationSHA256": "e28565934135a3bb0d761985cc34667b0ae3461903f116c0f015e389abea9330",
       "path": "rust/public.rs",
       "anchor": "pub fn native_capture_surface_descriptor",
       "operations": [
@@ -12202,7 +12309,7 @@
       ]
     },
     {
-      "annotationSHA256": "26221dc5f465d7b2ff8afafbcf78602b4ef09307dac8f7ff677b2dcc3a707807",
+      "annotationSHA256": "37524104b80044cc7985f141b828d69180cd1dd4916f149d60b12554518936b6",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -12212,7 +12319,7 @@
       ]
     },
     {
-      "annotationSHA256": "5a35a9900290dfdaa6cd151f824190da9904b9531154eb33f54ecf425e021a88",
+      "annotationSHA256": "9ae2d9715d1985548e4a61096e03e604d14bf0f0803863bace07d0626e922a17",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -12286,7 +12393,7 @@
       ]
     },
     {
-      "annotationSHA256": "af86ca7a5c2df332733a2fa20dc12e8b29f7405be066f7ff2d552f4699772e49",
+      "annotationSHA256": "486bee7432f6d5554a8f9c01e151e715c6229b6afd17b56de89d6154232409cd",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -12347,7 +12454,7 @@
       ]
     },
     {
-      "annotationSHA256": "9f034cd1d3bbe0f7b9321a9ed0f3034655da798139662e71f2f78ecd1dfd7f66",
+      "annotationSHA256": "a65c0c8fcd03173867c43d977070bf2ce2a82d4fe7eb19a59c8e1d80b02d3061",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -12356,7 +12463,7 @@
       ]
     },
     {
-      "annotationSHA256": "664044ef224ecc6bb617bee70f06332e480e3905cb0917c877a752479763eca9",
+      "annotationSHA256": "e25b99b10bf4e2a268f8d4cf88a7cf8cf6c236f89e7e145b6bb9cd0dded854cc",
       "path": "web/api-core.mjs",
       "anchor": "function nativeResolvedContainerGroup",
       "operations": [
@@ -12367,7 +12474,7 @@
       ]
     },
     {
-      "annotationSHA256": "857e5e592b288355a5fb34730947c7a7f5e26ee3c6ce5dfd7bc3a9abce72748a",
+      "annotationSHA256": "9d8c5ff604802fd41dbe8ce9cf9805b10c885ded4f3007235163bad95d2b3b65",
       "path": "web/api-core.mjs",
       "anchor": "function nativeResolvedContainerOwnership",
       "operations": [
@@ -12378,7 +12485,7 @@
       ]
     },
     {
-      "annotationSHA256": "3480c64b1d2d26f77abbc438317b0c83f77a0b4747068917d36db28cd01dae7a",
+      "annotationSHA256": "81753b7304d83b605e4bf0399a3b015688564950c2058436ada33577a5e5a0bf",
       "path": "web/api-core.mjs",
       "anchor": "backdropDescriptors(previous=[]",
       "operations": [
@@ -12389,7 +12496,7 @@
       ]
     },
     {
-      "annotationSHA256": "bc3c5e7e68468ff61b0c5068ecc18a6e88f94700e14538da72841c8d7cce6280",
+      "annotationSHA256": "027357708b516cd07dd5e66c9ec6cecfb2f27d873c86e95c8587dea1ef674c2c",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_container_group",
       "operations": [
@@ -12400,7 +12507,7 @@
       ]
     },
     {
-      "annotationSHA256": "afdc5588f13244db22d78c4c1b2cd2ed4f884d229529c5dcceb191e19ffd9a9a",
+      "annotationSHA256": "d66344ca807c2cf9ed89a1917fa18295d760b758138c95bb66e97a926adc43b7",
       "path": "rust/public.rs",
       "anchor": "pub fn native_resolved_container_ownership",
       "operations": [
@@ -12411,7 +12518,7 @@
       ]
     },
     {
-      "annotationSHA256": "c72ef828f7e58b26dafdedfdfca95548840423a7a7f20561940096b7805a03e3",
+      "annotationSHA256": "e1b4ee1dcd7878e0dc7ac7ed69baa205f4c8799b10988c6b52c35216d7d8b5ad",
       "path": "rust/public.rs",
       "anchor": "pub fn backdrop_descriptors_after",
       "operations": [
@@ -12463,7 +12570,7 @@
       ]
     },
     {
-      "annotationSHA256": "c47e6412ce1f311b2789bac352850e0872892a9fd135beeb8f5a60fd8ffa891e",
+      "annotationSHA256": "9f3837a42d5e039413eb959f7f8cf91eb3ca69617d4f6bb3435592049acfe292",
       "path": "rust/public.rs",
       "anchor": "pub fn native_material_scalars",
       "operations": [
@@ -12473,7 +12580,7 @@
       ]
     },
     {
-      "annotationSHA256": "1e0855d9b8e14be9822b0af8721dff867c074a2c4ae344020e3dd9b17a57e311",
+      "annotationSHA256": "8a942a929b4d5ca933ee3ac3924a140328b01b73036d2d588d656c8a97112f6e",
       "path": "rust/public.rs",
       "anchor": "pub fn native_appkit_inactive_material",
       "operations": [
@@ -12483,7 +12590,7 @@
       ]
     },
     {
-      "annotationSHA256": "14e2b7c91ad1152efddc1d93b2687eb975dd45864caa3ceb380eff632fec2c9b",
+      "annotationSHA256": "1c16157efaa36e103a6683cfc740e57da81b6fe67b838a3f9de7af05714f92c7",
       "path": "rust/public.rs",
       "anchor": "pub fn native_material_blur_chain",
       "operations": [
@@ -12494,7 +12601,7 @@
       ]
     },
     {
-      "annotationSHA256": "6bee03d93a6cec69d7c46be988f638cbdd4c08e9d6e27494b40b2fd8a0ded14f",
+      "annotationSHA256": "3376a22cb2eda6e3df067399f459eaa262f52cf3ca261e0693a65573f8cb17df",
       "path": "rust/public.rs",
       "anchor": "pub fn native_bind_material_blur_word",
       "operations": [
@@ -12522,7 +12629,7 @@
       ]
     },
     {
-      "annotationSHA256": "e9870629ed31c1541695cb5eff0d4d8301f0f923c2a2226860169406e52a3b17",
+      "annotationSHA256": "af72d34a0caad6b6be977123910fa47f1300a83ca701058903c80358a82328e1",
       "path": "web/api-core.mjs",
       "anchor": "function observedTransparentTint(surface)",
       "operations": [
@@ -12532,7 +12639,7 @@
       ]
     },
     {
-      "annotationSHA256": "bebf37acdc99905c57a2ac56bbea6e7111eb356bd94e3dbe58aca0124741ffaa",
+      "annotationSHA256": "57b6cc133581bcf9b43f2116b97ebb4d787c930f6de8f1f281aa6e876fcd09a4",
       "path": "rust/public.rs",
       "anchor": "fn observed_transparent_tint(&self)",
       "operations": [
@@ -12551,7 +12658,7 @@
       ]
     },
     {
-      "annotationSHA256": "a38ab14c8820bd3b49586713f406a1caecfb00cf9a2263def05ccf7b0e48aca6",
+      "annotationSHA256": "9fd3d04fae34bed8f7698c5d4c9bf56cc9448fad10450128dc3b760c14e7178a",
       "path": "rust/public.rs",
       "anchor": "pub fn inactive_window_foreground(&self)",
       "operations": [
@@ -12560,7 +12667,7 @@
       ]
     },
     {
-      "annotationSHA256": "624ef06576eea934a39f7cc764507f3a2862af4b521d63dc6677b6e33525973d",
+      "annotationSHA256": "521a929c11b9ea596656875e5efdaee2cc3fd78f220a6611c60e43cff29fbc7e",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -12599,7 +12706,7 @@
       ]
     },
     {
-      "annotationSHA256": "98dfa8bf3f3e368afe3c850c6d86586eb0219bd8a4724a365b079201163f15df",
+      "annotationSHA256": "38ced90ef0eea719e45e270175c0ce5cef533e5f4a6a39ac3d8bea18a048b3de",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q?.kind===\"inactiveTint\"",
       "operations": [
@@ -12609,7 +12716,7 @@
       ]
     },
     {
-      "annotationSHA256": "f8eb9a16e1d145c5457920af4d830aec0d01d9c7a56c3755d426290294a053d0",
+      "annotationSHA256": "15a95889b1aebf4446bca5f76b907e5c558699c2cd0dcaef5a693be2c7bd65c0",
       "path": "web/api-core.mjs",
       "anchor": "export function nativeInactiveUniformTintHalf",
       "operations": [
@@ -12639,7 +12746,7 @@
       ]
     },
     {
-      "annotationSHA256": "9198ceebdf98052cd4965acd212bcfb8b51d487b789cc782ee5169e6fe785fa4",
+      "annotationSHA256": "743619873c15415528f6b6dd25580959bd607628148ee601620b4450bbaa7932",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q?.kind===\"inactiveUniformTint\"",
       "operations": [
@@ -12702,7 +12809,7 @@
       ]
     },
     {
-      "annotationSHA256": "fdef22008d207b70192b79334745bfb18b4ce95302b41a9a5944554939f1e2a5",
+      "annotationSHA256": "8a2a6b70a8749fec53fd9382948183b42a85e5c36adf3a19fa7fe7430333c98d",
       "path": "web/api-core.mjs",
       "anchor": "function frameBinding(bytes,layout,edr,bleedPositive)",
       "operations": [
@@ -12712,7 +12819,7 @@
       ]
     },
     {
-      "annotationSHA256": "7213e38b7b271faf43afb2ec24196460c4c075cea27d1d8e051acbbeb3000c99",
+      "annotationSHA256": "81097dfe89374f1387533d823599422af70c645947da04135623fb62f836eb24",
       "path": "rust/public.rs",
       "anchor": "pub fn render_native_analytic",
       "operations": [
@@ -12746,7 +12853,7 @@
       ]
     },
     {
-      "annotationSHA256": "81ea6693074acb53596bf74daf6166d8c3f03db69a568e09486dd5f925f2d03f",
+      "annotationSHA256": "82c9ccf50eb6f01cb5a5ce9b2ea4dc0051f855a89fd4081f1fb006720e4c5460",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -12828,7 +12935,7 @@
       ]
     },
     {
-      "annotationSHA256": "e1ee59a21533af6852146b1aef2c6a07bc267f7b289e9c37edb535510ac7bba9",
+      "annotationSHA256": "5aa1bd7515710da914c03e049437cd866ea5d8f7a5b7a802b7452a01b051ec60",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -12898,7 +13005,7 @@
       ]
     },
     {
-      "annotationSHA256": "3cb3234055d2ea9ff920885daf64a5934f568683096ea36f04a6dd0853cd1539",
+      "annotationSHA256": "19a25cc49e86ab251ebdb13079e16a694c4fcc6e7150a665df3ac3c57c787ce9",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -12978,7 +13085,7 @@
       ]
     },
     {
-      "annotationSHA256": "5b550a799340d4966ccc12d415b6564b3b43825e0a3d8ca7f04fee2d5155c0b4",
+      "annotationSHA256": "2c2615bfe6af86d6a6b034deeb2c3f090b4f12ba892d43b8b8a4ee29505984c5",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -13141,7 +13248,7 @@
       ]
     },
     {
-      "annotationSHA256": "998ce25bbf9ee319fa50a897f5b3a96e7570a46b86042d2485841e97578d41fa",
+      "annotationSHA256": "1bdc97c0b7794e8eb728066186299246db896d6a80d83f217f8b8e1ef75d586e",
       "path": "rust/native_appearance.rs",
       "anchor": "//! Continuous counterparts of retained QuartzCore fixed_frag_lph_cph AIR helpers.",
       "operations": [
@@ -13183,7 +13290,7 @@
       ]
     },
     {
-      "annotationSHA256": "6329497c8e479fcb1ba40e1df8616e1dacdc804b8b4afc5e67530329e63267cb",
+      "annotationSHA256": "bcb44699c20e819eb2091d8ad4a2dc6528e15588271d2f448a8df3103a01906f",
       "path": "web/native-appearance.mjs",
       "anchor": "// Continuous counterparts of target QuartzCore fixed_frag_lph_cph AIR helpers.",
       "operations": [
@@ -13193,7 +13300,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc131f9f7f1e9fca879327c00e9b4deb99884329f87c5fc27fbf2cf34a5da3d5",
+      "annotationSHA256": "22ae7d6ee5b26281d252a9c595febef3a9fb08ed6d3d7cdca8368aa1d0945e2f",
       "path": "web/native-appearance.wgsl",
       "anchor": "// Independent continuous f32 counterpart of retained QuartzCore AIR helpers.",
       "operations": [
@@ -13213,7 +13320,7 @@
       ]
     },
     {
-      "annotationSHA256": "4abb26fefa7a3769e0650e4254cb1428562ceb24d2447dcee2db7848c174831b",
+      "annotationSHA256": "2d725eba426d1a38b0a5e46b72f0d733ee1e51cfd7356fd929660e47f8d7f9bd",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -13223,7 +13330,7 @@
       ]
     },
     {
-      "annotationSHA256": "c0a5349007514985676b840de2a9a2cb01931ea1ed10973bc49b0e727dde253f",
+      "annotationSHA256": "21a6c73d640a832fa927590f45e05901cac3bf22d47ce24c59688bacb7e60d36",
       "path": "rust/compositor.rs",
       "anchor": "pub fn finite_blend",
       "operations": [
@@ -13232,7 +13339,7 @@
       ]
     },
     {
-      "annotationSHA256": "2be14b2e86f6d3f3bec5dfb4e5d3e8dc23ede543fbce2b3941505786fd6831bf",
+      "annotationSHA256": "8dc9b78a8378c977924646befd0798c784c356cd84de33ecc5bf7250e60744db",
       "path": "rust/compositor.rs",
       "anchor": "pub fn finite_capture_mips",
       "operations": [
@@ -13251,7 +13358,7 @@
       ]
     },
     {
-      "annotationSHA256": "cf6d88272e2c55db2d57d0841de0c8d1a70bee848dc668fffeef5813c2096be8",
+      "annotationSHA256": "71fd2e991a3a87ed58af096108a493b1bdf353c649392b787abaf815dc0bd5eb",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q.kind===\"blendOver\"||q.kind===\"blendIn\")",
       "operations": [
@@ -13276,6 +13383,96 @@
       "operations": [
         "comp-source-over",
         "comp-c-stage"
+      ]
+    },
+    {
+      "annotationSHA256": "ae99aeb65ee7e526bbc6c67abfe8e2030ec1ee09e67c65b5e7362725914ee121",
+      "path": "rust/compositor.rs",
+      "anchor": "pub struct FiniteSpatialStage",
+      "operations": [
+        "comp-frame",
+        "comp-topology",
+        "comp-source-over",
+        "source-capture",
+        "source-mip-generation"
+      ]
+    },
+    {
+      "annotationSHA256": "ca7254c363a87a89d5f7e90501e5dc96fefb2e54886a66056fa9447c3be66bd9",
+      "path": "rust/native_appearance.rs",
+      "anchor": "pub fn evaluate_finite_resolved_derivative",
+      "operations": [
+        "optics-key-fill",
+        "numeric-gpu",
+        "numeric-derivatives"
+      ]
+    },
+    {
+      "annotationSHA256": "397d5c6f8e58ca32db1be1bb1265c77c46fcdd4451c6edb234e6666c3dd3c019",
+      "path": "rust/public.rs",
+      "anchor": "pub fn render_air_finite_spatial_frame",
+      "operations": [
+        "comp-frame",
+        "comp-topology",
+        "comp-source-over",
+        "source-capture",
+        "source-mip-generation"
+      ]
+    },
+    {
+      "annotationSHA256": "265983f8dab8d9c34aac70f22f8ea355e9af84db709e693563049f642ed4fd04",
+      "path": "types/index.d.mts",
+      "anchor": "export interface FiniteSpatialFrame",
+      "operations": [
+        "comp-frame",
+        "comp-topology",
+        "comp-source-over",
+        "source-capture",
+        "source-mip-generation"
+      ]
+    },
+    {
+      "annotationSHA256": "e0e4c533acdbe4b79d92548e41abe1d5a83951890a75bf4bdf4efa0a34f47c5a",
+      "path": "web/api-core.mjs",
+      "anchor": "async function renderFiniteSpatialFrame",
+      "operations": [
+        "comp-frame",
+        "comp-topology",
+        "comp-source-over",
+        "source-capture",
+        "source-mip-generation"
+      ]
+    },
+    {
+      "annotationSHA256": "becc5c4dccd1021b1042ca049043117e12fd860e80fc25d4abcbddfc00df3769",
+      "path": "web/native-appearance.mjs",
+      "anchor": "function finiteHighlight",
+      "operations": [
+        "optics-key-fill",
+        "numeric-gpu",
+        "numeric-derivatives"
+      ]
+    },
+    {
+      "annotationSHA256": "dc657924094257690f61a71601cff087d1d250bc4b68fd52028da2d155846875",
+      "path": "web/native-appearance.wgsl",
+      "anchor": "fn spatialRamp",
+      "operations": [
+        "optics-key-fill",
+        "numeric-gpu",
+        "numeric-derivatives"
+      ]
+    },
+    {
+      "annotationSHA256": "b6d9786d6aeacb6a612addc629b3939fa75aeae86e7aa039b8e6476e60bdfd81",
+      "path": "web/native-compositor-gpu.mjs",
+      "anchor": "finiteCaptureMipSource",
+      "operations": [
+        "comp-frame",
+        "comp-topology",
+        "comp-source-over",
+        "source-capture",
+        "source-mip-generation"
       ]
     }
   ],
@@ -14707,6 +14904,20 @@
       "remaining": "Native hue-dependent material/graph producer and dynamic tint composition. Resolved default HDR color animation coordinates and inverse recovered; automatic tint optical matrix/hue producer and layer binding remain open. Explicit public color to HDR payload is now tested as a composed path; hue-dependent private optical layer generation remains open. Pass 16: inactive red/blue full frames identical in tested domain; retained active matrices differ. Positive tint candidate 25/576 held-out one-code residuals, all retained. Active hue, extended/headroom optical handoff, custom fill/glow, actual GPU source/destination and dynamic feedback remain open. Continuation: bounded inactive hue/headroom invariance and exact public resolved alpha-to-optics composition, 1,104 half4 centers including 144 same-frame pairs across 24 settled mutations. Active hue-dependent producer, native resource identity, general mask, feedback and temporal composition remain open.",
       "qualifiedSubclaims": [
         "Exact confirmed inactive public color alpha and neutral scheme matrix handoff; 3,312 half RGB lanes, including 432 same-frame changed-state lanes; no active hue claim."
+      ]
+    },
+    {
+      "id": "owned-original-source-spatial-frame-pass20-25f80",
+      "operation": "comp-frame",
+      "from": "portable",
+      "to": "bounded-native",
+      "kind": "bounded-evidence",
+      "evidence": "evidence/qualification/native-spatial-feedback-v1/receipt.json",
+      "sha256": "356cb1a7d03e09e15c1ba2e24eaf77f2ddbe1e7bcf645da59a5835fea436a7ab",
+      "check": "native/spatial-frame-v1/feedback.py",
+      "remaining": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved.",
+      "qualifiedSubclaims": [
+        "Named owned explicit straight-strip spatial frame domain; 53 independently reproduced complete scenes and 334,848 ordered attachment words, including live current-attachment capture; explicit inputs and three density counterexample cases excluded from exact qualification."
       ]
     }
   ],

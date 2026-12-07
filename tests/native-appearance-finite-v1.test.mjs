@@ -23,7 +23,16 @@ test("appearance physical receipt, signed-zero counterexample and unresolved cur
  assert.equal(e.fixtureSHA256,createHash("sha256").update(read(dir+"runtime.tsv")).digest("hex"));
  assert.equal(e.residuals.reduce((n,x)=>n+x[2].filter((w,i)=>w!==x[3][i]).length,0),497);
  assert.equal(r.native,true);assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);assert.equal(r.points,50176);assert.equal(r.words,200704);assert.equal(r.discarded,14211);assert.deepEqual(r.residuals,[]);
- assert.equal(r.shaderSHA256,createHash("sha256").update(read("web/native-appearance.wgsl")).digest("hex"));
+ assert.equal(r.shaderSHA256,createHash("sha256").update(read("benchmarks/baselines/native-optical-strengthening/web-native-appearance.wgsl.reviewed")).digest("hex"));
  assert.equal(z.shaderSHA256,createHash("sha256").update(read("benchmarks/baselines/native-optical-strengthening/web-native-appearance.wgsl.zero-candidate")).digest("hex"));
  assert.equal(z.residuals.length,345);
+});
+
+test("resolved varying-normal derivative replay",()=>{
+ const rows=fixtures(true);assert.equal(rows.length,31744);
+ for(const r of rows){
+  const got=keyFillHighlight(r.q);
+  assert.equal(got.discarded,r.discarded,r.name+" "+r.index);
+  assert.deepEqual(got.rgba.map(binary16Bits),r.want,r.name+" "+r.index);
+ }
 });

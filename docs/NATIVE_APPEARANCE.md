@@ -82,3 +82,5 @@ this route only if its operands satisfy the exact half contract;
 do not round continuous geometry or infer automatic producer selection.
 The evidence does not establish native framebuffer blend, arbitrary
 derivative quads, private resource order or authoritative G14G ISA.
+
+Pass 20 strengthening: the explicitly resolved varying-normal key/fill route (JS quadDerivativeResolved: true or Rust evaluate_finite_resolved_derivative) qualifies the recovered directional dot and selected reciprocal-FMA gate on retained and fresh prospective owned native controls. All 497 prior residuals are resolved in this scope. The high-ramp/wide-division alternatives remain observationally indistinguishable; explicit derivative remains required. See PASS20_HANDOFF.md for independent backend qualification and preserved counterexamples. The old quadNormalConstant route and default continuous appearance remain supported.

@@ -213,6 +213,15 @@ export function decodeAirForegroundUniforms(bytes:Uint8Array,options:{layout:"ba
 export function evaluateAirForeground(p:AirForegroundPoint,u:AirForegroundUniforms,sample:(uv:Vec2,lod:number)=>RGBA):RGBA;
 export function createAirOpticsEvaluator(source:AirMipSource):Promise<{adapter:AdapterInfo;evaluate(points:readonly AirPoint[],uniforms:AirUniforms,bleed?:AirBleed|null,finiteBackground?:Extract<FiniteRefractionState,{background:true}>|null):Promise<AirResult[]>;evaluateForeground(points:readonly AirForegroundPoint[],uniforms:AirForegroundUniforms):Promise<RGBA[]>;evaluateBinding(points:readonly (AirPoint|AirForegroundPoint)[],bytes:Uint8Array,route:NativeBindingRouteV1&{layout:NativeBindingLayoutV1}):Promise<AirResult[]>;dispose():void}>;
 export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
+/** Explicit owned native finite straight-strip route; no automatic mounted binding/geometry selection. */
+export type FiniteSpatialMapping={rect:Rect;sdfRect:readonly [number,number,number,number]};
+export type FiniteSpatialStage =
+ | {kind?:"optical";sourceIndex?:number;captureCurrent?:{base:readonly [number,number]};bytes:Uint8Array;edrWord:number;bleedPositive:boolean|null;mapping:FiniteSpatialMapping;scissor?:Rect}
+ | {kind:"vibrant"|"backdrop";uniform:Uint16Array;coverage?:number;scissor?:Rect}
+ | {kind:"highlight";uniform:Uint16Array;normal:Vec2;mapping:FiniteSpatialMapping;scissor?:Rect}
+ | {kind:"mask";coverage?:number;mapping:FiniteSpatialMapping;scissor?:Rect};
+export interface FiniteSpatialFrame {initial:Uint16Array;sources?:readonly AirMipSource[];stages:readonly FiniteSpatialStage[];retainStages?:boolean}
+export function renderAirFrame(surface:Surface,source:AirMipSource,uniforms:null,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;finiteSpatial:FiniteSpatialFrame}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan;stageWords?:Uint16Array[]}>;
 export function renderAirUnionFrame(group:readonly Surface[],spacing:number,source:AirMipSource,uniforms:AirUniforms,viewport:Viewport,options:BackendOptions&{sourceRect:Rect;shadowOffset?:Vec2;bleed?:AirBleed|null;tintProjection?:boolean}):Promise<{rgba:Float32Array;backend:"gpu"|"cpu";precision:PrecisionPlan}>;
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
@@ -356,7 +365,7 @@ export function strokeDistance(model:StrokeUnion,p:Vec2,options?:{tolerance?:num
 /** Recovered AIR algebra with explicitly resolved sampled/destination colors and row-major matrix. */
 export interface VibrantOperands { sourceAlpha:number; sampled:Vec4; destination?:Vec4; clampLimit?:number; preserveHue?:boolean; nativeFiniteAppearance?:boolean }
 export interface VibrantQuery extends VibrantOperands { kind:"vibrant"; matrix:readonly number[] }
-export interface HighlightOperands { field:Vec4; key:Vec4; fill:Vec4; shaping:Vec4; keyColor:Vec4; fillColor:Vec4; fwidth:number; nativeFiniteAppearance?:boolean; quadNormalConstant?:boolean }
+export interface HighlightOperands { field:Vec4; key:Vec4; fill:Vec4; shaping:Vec4; keyColor:Vec4; fillColor:Vec4; fwidth:number; nativeFiniteAppearance?:boolean; quadNormalConstant?:boolean; quadDerivativeResolved?:boolean }
 export interface HighlightQuery extends HighlightOperands { kind:"highlight" }
 export interface AppearanceResult { rgba:RGBA; discarded:boolean }
 export function vibrantColorMatrix(q:VibrantOperands&{matrix:readonly number[]}):RGBA;

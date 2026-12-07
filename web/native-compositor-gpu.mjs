@@ -1,3 +1,5 @@
+import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
+export const finiteCaptureMipSource=Symbol("owned finite capture mip source");
 import {validateNativeBindingWordsV1,nativeBindingProgramV1} from "./native-filter.mjs";
 // Owned explicit native C-stage compatibility evaluator. Native mask, rasterization
 // and active-display composition are not inferred.
@@ -21,7 +23,40 @@ export async function createNativeCompositorEvaluator(){
   const error=info.messages.filter(m=>m.type==="error");if(error.length)throw Error(error.map(e=>e.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
   batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);check();
+  let capturePipeline;
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+   async [finiteCaptureMipSource](source,base=[0,0]){
+    check();
+    if(!(source instanceof AirMipSource)||source.sampling!=="native-half"||source.count!==1||
+       !Array.isArray(base)||base.length!==2||!base.every(v=>Number.isSafeInteger(v)&&v>=-32768&&v<=32767))throw RangeError("Finite spatial capture requires one half source and explicit crop");
+    const {words}=source[gpuTransport]();
+    if(!words.every(w=>Math.abs(w&0x7fff)<=0x4400))throw RangeError("Finite capture source magnitude");
+    capturePipeline??=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"mipStageMain"}});
+    const p=await capturePipeline;check();
+    async function dispatch(mode,src,w,h,width,height,origin){
+     const n=width*height,rows=new Uint32Array(n*16);
+     for(let y=0;y<height;y++)for(let x=0;x<width;x++)rows.set([mode,w,h,0,x,y,origin[0]>>>0,origin[1]>>>0],(y*width+x)*16);
+     const b=device.createBuffer({size:src.byteLength,usage:GPUBufferUsage.STORAGE,mappedAtCreation:true});
+     let executor;
+     try{
+      new Uint32Array(b.getMappedRange()).set(src);b.unmap();
+      executor=createBatchExecutor(device,p,(input,out)=>[input,out,b],check);
+      return await executor.run(rows,n*32,Math.ceil(n/64),mapped=>{
+       const a=new Uint32Array(mapped),o=new Uint32Array(n*4);
+       for(let i=0;i<n;i++)o.set(a.subarray(i*8,i*8+4),i*4);
+       if(!o.every(finiteWord))throw RangeError("Finite capture overflow");
+       return o;
+      });
+     }finally{executor?.dispose();b.destroy();}
+    }
+    // Native copy writes the base and first mip from the same immutable
+    // source generation; the downsample consumes that newly generated mip.
+    const w=source.width,h=source.height;
+    const level0=w===32&&h===32&&base.every(v=>v===0)?words:await dispatch(0,words,w,h,32,32,base);
+    const level1=await dispatch(1,words,w,h,16,16,base);
+    const level2=await dispatch(2,level1,16,16,8,8,[0,0]);
+    return AirMipSource.fromHalfWords([{width:32,height:32,words:level0},{width:16,height:16,words:level1},{width:8,height:8,words:level2}]);
+   },
    async evaluate(rows){
     check();if(!Array.isArray(rows)||!rows.length||rows.length>65536||rows.length*64>limit)throw RangeError("Invalid native compositor batch");
     const input=new Uint32Array(rows.length*16);

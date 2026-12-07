@@ -272,3 +272,404 @@ pub fn finite_capture_mips(
     levels.push(down);
     Ok(levels)
 }
+
+/// Explicit native straight-strip stage in the ordinary AIR frame API.
+/// Logical mapping is independent of output density; scissor and quad
+/// derivatives are explicitly final-raster execution state.
+#[derive(Clone, Debug)]
+pub struct FiniteSpatialStage {
+    pub operator: FiniteSpatialOperator,
+    pub mapping_rect: [f64; 4],
+    pub sdf_rect: [f64; 4],
+    pub scissor: [usize; 4],
+}
+#[derive(Clone, Debug)]
+pub enum FiniteSpatialSource {
+    Original(usize),
+    Current([i32; 2]),
+}
+#[derive(Clone, Debug)]
+pub enum FiniteSpatialOperator {
+    Optical {
+        binding: crate::native_filter::BindingWordsV1,
+        edr_word: u16,
+        bleed_positive: Option<bool>,
+        source: FiniteSpatialSource,
+    },
+    Vibrancy {
+        uniform: Box<[u16; 128]>,
+        coverage: f64,
+        backdrop: bool,
+    },
+    Highlight {
+        uniform: Box<[u16; 128]>,
+        normal: crate::Vec2,
+    },
+    Mask {
+        coverage: f64,
+    },
+}
+
+fn finite_strip_distance(d: f32) -> f64 {
+    let h = |v: f64| value(bits(v));
+    let k = 4.0f32 * 1.5286649465560913f32;
+    let n = ((d + k) / k).max(0.);
+    let q = (n * 1.5286649465560913f32 - 0.5286650061607361f32).max(0.);
+    let z = h((q * 0.6541655659675598f32 + 0.3458344340324402f32 - 1.) as f64);
+    h(h((d + 4.).min(0.) as f64) + h((k * z as f32) as f64))
+}
+
+fn strip_distances(
+    stage: &FiniteSpatialStage,
+    view: &crate::Viewport,
+    shadow: [f64; 2],
+) -> Result<Vec<f32>> {
+    let [lx, ly, lw, lh] = stage.mapping_rect;
+    let [x0, y0, x1, y1] = stage.sdf_rect;
+    if stage
+        .mapping_rect
+        .iter()
+        .chain(&stage.sdf_rect)
+        .any(|v| !v.is_finite())
+        || lw <= 0.
+        || lh <= 0.
+        || x1 <= x0
+        || y1 <= y0
+    {
+        return Err(Error("invalid finite spatial mapping"));
+    }
+    let rate = view.density * view.magnification;
+    let pos = |x: f64, y: f64| {
+        [
+            x0 + (x1 - x0) * (x - lx) / lw,
+            y0 + (y1 - y0) * (y - ly) / lh,
+        ]
+    };
+    for [x, y] in [
+        pos(view.origin[0], view.origin[1]),
+        pos(
+            view.origin[0] + view.width as f64 / rate,
+            view.origin[1] + view.height as f64 / rate,
+        ),
+    ] {
+        if !(8. ..=28.).contains(&x)
+            || !(4. ..=12.).contains(&y)
+            || !(4. ..=32.).contains(&(x + shadow[0]))
+            || !(0. ..=16.).contains(&(y + shadow[1]))
+        {
+            return Err(Error("outside qualified positive straight strip"));
+        }
+    }
+    (0..view.width)
+        .map(|x| {
+            let v = pos(view.origin[0] + (x as f64 + 0.5) / rate, view.origin[1])[0] - 24.;
+            if v as f32 as f64 != v {
+                return Err(Error("finite strip vertex interpolation not exact"));
+            }
+            Ok(v as f32)
+        })
+        .collect()
+}
+fn strip_coverage(d: f64, fw: f64) -> f64 {
+    value(bits(
+        ((0.5 + value(bits(-d / value(bits(fw)).max(value(0x068e))))) as f32).clamp(0., 1.) as f64,
+    ))
+}
+fn frame_mips(
+    raw: &[u16],
+    size: [usize; 2],
+    base: [i32; 2],
+) -> Result<crate::air_optics::MipSource> {
+    let levels = finite_capture_mips(raw, size, base, [16, 16], false)?;
+    crate::air_optics::MipSource::from_half_words(
+        levels
+            .into_iter()
+            .enumerate()
+            .map(|(i, l)| (32 >> i, 32 >> i, l))
+            .collect(),
+    )
+}
+pub(crate) fn render_finite_spatial_frame(
+    sources: &[&[u16]],
+    stages: &[FiniteSpatialStage],
+    view: &crate::Viewport,
+    source_rect: [f64; 4],
+    initial: &[u16],
+) -> Result<Vec<crate::Color>> {
+    use crate::native_filter::BindingLayoutV1::{Sdf128, Sdf272};
+    use FiniteSpatialOperator::*;
+    let finite = |v: &[f64]| v.iter().all(|v| v.is_finite());
+    let valid_source = |v: &[u16]| {
+        v.chunks_exact(4)
+            .all(|p| p[3] <= 0x3c00 && p[..3].iter().all(|&w| w <= p[3]))
+    };
+    let rate = view.density * view.magnification;
+    if view.samples != 1
+        || view.width == 0
+        || view.height == 0
+        || view.width % 2 != 0
+        || view.height % 2 != 0
+        || view.width.checked_mul(view.height).map_or(true, |n| {
+            n > 65536 || view.width > 4096 || view.height > 4096 || n * 4 != initial.len()
+        })
+        || !finite(&source_rect)
+        || source_rect[2] <= 0.
+        || source_rect[3] <= 0.
+        || !rate.is_finite()
+        || rate <= 0.
+        || !finite(&view.origin)
+        || sources.is_empty()
+        || sources.len() > 16
+        || stages.is_empty()
+        || stages.len() > 32
+        || sources.iter().any(|s| s.len() != 4096 || !valid_source(s))
+        || !valid_source(initial)
+    {
+        return Err(Error("invalid finite spatial frame"));
+    }
+    let mut mips: Vec<Option<crate::air_optics::MipSource>> =
+        (0..sources.len()).map(|_| None).collect();
+    let mut out = initial.to_vec();
+    let half = |v| value(bits(v));
+    let f = |v: f64| v as f32 as f64;
+    let valid_cov = |c: f64| (0. ..=1.).contains(&c) && half(c) == c;
+    for stage in stages {
+        let [sx, sy, w, h] = stage.scissor;
+        if w == 0
+            || h == 0
+            || sx.checked_add(w).map_or(true, |x| x > view.width)
+            || sy.checked_add(h).map_or(true, |y| y > view.height)
+        {
+            return Err(Error("invalid finite spatial scissor"));
+        }
+        let pixels =
+            (sy..sy + h).flat_map(|y| (sx..sx + w).map(move |x| (x, y, 4 * (y * view.width + x))));
+        match &stage.operator {
+            Vibrancy {
+                uniform,
+                coverage,
+                backdrop,
+            } => {
+                if !uniform.iter().copied().all(valid) || !valid_cov(*coverage) {
+                    return Err(Error("invalid finite spatial appearance binding"));
+                }
+                let u = |i: usize| value(uniform[i]);
+                let matrix = std::array::from_fn(|r| std::array::from_fn(|j| u(48 + 4 * j + r)));
+                for (_, _, i) in pixels {
+                    let destination = std::array::from_fn(|k| value(out[i + k]));
+                    let sampled = if *backdrop {
+                        std::array::from_fn(|k| value(initial[i + k]))
+                    } else {
+                        destination
+                    };
+                    let result = crate::native_appearance::Vibrant {
+                        source_alpha: *coverage,
+                        sampled,
+                        destination,
+                        matrix,
+                        clamp_limit: u(68),
+                        preserve_hue: u(69) > 0.,
+                    }
+                    .evaluate_finite()?;
+                    out[i..i + 4].copy_from_slice(&result.map(bits));
+                }
+            }
+            Mask { coverage } => {
+                if !valid_cov(*coverage) {
+                    return Err(Error("invalid finite spatial mask"));
+                }
+                let distances = strip_distances(stage, view, [0., 0.])?;
+                let d: Vec<_> = distances.into_iter().map(finite_strip_distance).collect();
+                for (x, _, i) in pixels {
+                    let a = bits(half(
+                        strip_coverage(d[x], f((d[x ^ 1] - d[x]).abs())) * coverage,
+                    ));
+                    let dest = out[i..i + 4].try_into().unwrap();
+                    let (v, _) = finite_blend(
+                        FiniteBlendMode::DestinationIn,
+                        [0, 0, 0, a],
+                        dest,
+                        [0; 4],
+                        true,
+                    )?;
+                    out[i..i + 4].copy_from_slice(&v);
+                }
+            }
+            Highlight { uniform, normal } => {
+                if !uniform.iter().copied().all(valid)
+                    || normal
+                        .iter()
+                        .any(|&v| !v.is_finite() || v.abs() > 1. || half(v) != v)
+                    || *normal == [0., 0.]
+                {
+                    return Err(Error("invalid finite spatial highlight binding"));
+                }
+                let u = |i: usize| value(uniform[i]);
+                let v = |i: usize| std::array::from_fn(|k| u(i + k));
+                let key = v(104);
+                let fill = v(108);
+                let shaping = v(112);
+                let d: Vec<_> = strip_distances(stage, view, [0., 0.])?
+                    .into_iter()
+                    .map(finite_strip_distance)
+                    .collect();
+                let inv = half(
+                    1. / half(half(normal[0] * normal[0]) + half(normal[1] * normal[1])).sqrt(),
+                );
+                let nd = |x: usize| f(-half(d[x] + shaping[3]) * inv);
+                for (x, _, i) in pixels {
+                    let q = crate::native_appearance::Highlight {
+                        field: [d[x], normal[0], normal[1], 0.],
+                        key,
+                        fill,
+                        shaping,
+                        key_color: v(116),
+                        fill_color: v(120),
+                        fwidth: f((nd(x ^ 1) - nd(x)).abs()),
+                    }
+                    .evaluate_finite(true)?;
+                    let dest = out[i..i + 4].try_into().unwrap();
+                    let (result, _) = finite_blend(
+                        FiniteBlendMode::SourceOver,
+                        q.rgba.map(bits),
+                        dest,
+                        [0; 4],
+                        !q.discarded,
+                    )?;
+                    out[i..i + 4].copy_from_slice(&result);
+                }
+            }
+            Optical {
+                binding,
+                edr_word,
+                bleed_positive,
+                source,
+            } => {
+                if !matches!(binding.layout, Sdf128 | Sdf272) {
+                    return Err(Error("invalid finite spatial optical layout"));
+                }
+                let bytes = binding.pack()?;
+                let read =
+                    |i: usize| f32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()) as f64;
+                let a: [f64; 12] = std::array::from_fn(|i| read(i * 4));
+                let foreground = binding.layout == Sdf128;
+                let program = crate::native_filter::binding_program_v1(
+                    binding.layout,
+                    *bleed_positive,
+                    *edr_word,
+                )?;
+                if a[0] != 24.
+                    || a[1] != 32.
+                    || a[2].abs() != 4.
+                    || a[3] != 0.
+                    || a[5] != 0.
+                    || a[7] != 1.
+                    || a[8] != 1.
+                    || a[9] != 1.
+                    || a[10] != 4.
+                    || a[11] != 0.
+                    || [a[4], a[6]]
+                        .iter()
+                        .any(|&v| !v.is_finite() || half(v) != v || v.abs() > 1.)
+                {
+                    return Err(Error("outside qualified finite straight SDF prefix"));
+                }
+                let shadow = if foreground {
+                    [0., 0.]
+                } else {
+                    [read(112), read(116)]
+                };
+                let distances = strip_distances(stage, view, shadow)?;
+                let d: Vec<_> = distances
+                    .iter()
+                    .copied()
+                    .map(finite_strip_distance)
+                    .collect();
+                // Explicit resource ownership. A current-attachment capture
+                // always creates a new generation; only original immutable
+                // sources may be reused within this frame.
+                let current;
+                let source = match source {
+                    FiniteSpatialSource::Original(index) => {
+                        if *index >= sources.len() {
+                            return Err(Error("invalid finite spatial source index"));
+                        }
+                        if mips[*index].is_none() {
+                            mips[*index] = Some(frame_mips(sources[*index], [32, 32], [0, 0])?);
+                        }
+                        mips[*index].as_ref().unwrap()
+                    }
+                    FiniteSpatialSource::Current(base) => {
+                        current = frame_mips(&out, [view.width, view.height], *base)?;
+                        &current
+                    }
+                };
+                let fg = if foreground {
+                    Some(binding.decode_foreground(program.edr_word)?)
+                } else {
+                    None
+                };
+                for (x, y, i) in pixels {
+                    let uv = [
+                        (view.origin[0] + (x as f64 + 0.5) / rate - source_rect[0])
+                            / source_rect[2],
+                        (view.origin[1] + (y as f64 + 0.5) / rate - source_rect[1])
+                            / source_rect[3],
+                    ];
+                    if uv.iter().any(|&v| !v.is_finite() || f(v) != v) {
+                        return Err(Error("finite strip UV not exact"));
+                    }
+                    let fw = f((d[x ^ 1] - d[x]).abs());
+                    let normal = [a[4], a[6]];
+                    let color = if let Some(u) = &fg {
+                        crate::air_foreground::evaluate_finite(
+                            crate::air_foreground::Point {
+                                uv,
+                                normal,
+                                distance: d[x],
+                                fwidth: fw,
+                                field_opacity: 1.,
+                            },
+                            u,
+                            |uv, lod| source.sample(uv, lod),
+                        )?
+                    } else {
+                        let p = crate::air_optics::Point {
+                            uv,
+                            normal: if a[2] < 0. { [0., 0.] } else { normal },
+                            distance: if a[2] < 0. { 0. } else { d[x] },
+                            coverage: if a[2] < 0. {
+                                0.
+                            } else {
+                                strip_coverage(d[x], fw)
+                            },
+                            shadow_distance: finite_strip_distance(distances[x] + shadow[0] as f32),
+                            shadow_shape_opacity: 1.,
+                        };
+                        binding
+                            .evaluate_native_background(
+                                bleed_positive.ok_or(Error("explicit bleed branch required"))?,
+                                program.edr_word,
+                                p,
+                                source,
+                            )?
+                            .rgba
+                    };
+                    let dest = out[i..i + 4].try_into().unwrap();
+                    let (v, _) = finite_blend(
+                        FiniteBlendMode::SourceOver,
+                        color.map(bits),
+                        dest,
+                        [0; 4],
+                        true,
+                    )?;
+                    out[i..i + 4].copy_from_slice(&v);
+                }
+            }
+        }
+    }
+    Ok(out
+        .chunks_exact(4)
+        .map(|v| std::array::from_fn(|i| value(v[i])))
+        .collect())
+}
