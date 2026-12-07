@@ -123,3 +123,7 @@ The opt-in shared-context wrapper stack and explicit value-history/marked write-
 ## Owned direct hit and programmatic action boundary (Pass 26)
 
 See [PASS26_HANDOFF.md](PASS26_HANDOFF.md) for the native receipts, exact domains and retained negative controls. The additive nativeOwnedViewHitTest / owned_view_hit_test takes explicit logical axis-aligned view geometry and ordering, not rendered pixels. nativeOwnedControlAction / owned_control_action supplies only the qualified enabled programmatic binding result with an explicit action ID. Actual physical dispatch, focus, capture, gestures, cancellation and native scheduling remain unproved.
+
+## Pass 27 resolved interactive appearance
+
+See [Pass 27 handoff](PASS27_HANDOFF.md). The visible inactive owned SwiftUI button direct-delivery domain supplies actual discrete action identities, pressed matrix endpoints and changing-backdrop controls. Optional resolved signed RGB bias and explicit idle alpha are accepted by the existing button appearance/layout path; independent Rust exposes the matching appearance and resolved overlay renderer. The pressed conditional alpha law matches 90 observations. No automatic bias/focus producer, unrestricted idle interpolation, native GPU draw join, or physical hover/force/keyboard/accessibility routing is established. Existing defaults remain unchanged.

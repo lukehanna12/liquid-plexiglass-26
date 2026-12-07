@@ -1,0 +1,403 @@
+{
+  "backgroundInterventions": {
+    "vary-a": {
+      "changedFillSnapshots": 32,
+      "changedScalarKeys": [
+        "inputBleedAmount",
+        "inputBleedColorMatrixBlack",
+        "inputBleedColorMatrixSaturation",
+        "inputBleedColorMatrixWhite",
+        "inputBleedDarkenBlend",
+        "inputBleedHeight",
+        "inputBlurRadius",
+        "inputFaceColorMatrixBlack",
+        "inputFaceColorMatrixWhite",
+        "inputInnerRefractionAmount",
+        "inputInnerRefractionHeight",
+        "inputMaxHeadroom",
+        "inputShadowAmount",
+        "inputShadowColorMatrixSaturation",
+        "inputShadowColorMatrixWhite",
+        "inputShadowHeight"
+      ],
+      "changedSnapshots": 32
+    },
+    "vary-b": {
+      "changedFillSnapshots": 32,
+      "changedScalarKeys": [
+        "inputBleedAmount",
+        "inputBleedColorMatrixBlack",
+        "inputBleedColorMatrixSaturation",
+        "inputBleedColorMatrixWhite",
+        "inputBleedDarkenBlend",
+        "inputBleedHeight",
+        "inputBlurRadius",
+        "inputFaceColorMatrixBlack",
+        "inputFaceColorMatrixWhite",
+        "inputInnerRefractionAmount",
+        "inputInnerRefractionHeight",
+        "inputMaxHeadroom",
+        "inputShadowAmount",
+        "inputShadowColorMatrixSaturation",
+        "inputShadowColorMatrixWhite",
+        "inputShadowHeight"
+      ],
+      "changedSnapshots": 32
+    },
+    "vary-control-a": {
+      "changedFillSnapshots": 31,
+      "changedScalarKeys": [
+        "inputBleedAmount",
+        "inputBleedColorMatrixBlack",
+        "inputBleedColorMatrixSaturation",
+        "inputBleedColorMatrixWhite",
+        "inputBleedDarkenBlend",
+        "inputBleedHeight",
+        "inputBlurRadius",
+        "inputFaceColorMatrixBlack",
+        "inputFaceColorMatrixWhite",
+        "inputInnerRefractionAmount",
+        "inputInnerRefractionHeight",
+        "inputMaxHeadroom",
+        "inputShadowAmount",
+        "inputShadowColorMatrixSaturation",
+        "inputShadowColorMatrixWhite",
+        "inputShadowHeight"
+      ],
+      "changedSnapshots": 31
+    },
+    "vary-control-b": {
+      "changedFillSnapshots": 31,
+      "changedScalarKeys": [
+        "inputBleedAmount",
+        "inputBleedColorMatrixBlack",
+        "inputBleedColorMatrixSaturation",
+        "inputBleedColorMatrixWhite",
+        "inputBleedDarkenBlend",
+        "inputBleedHeight",
+        "inputBlurRadius",
+        "inputFaceColorMatrixBlack",
+        "inputFaceColorMatrixWhite",
+        "inputInnerRefractionAmount",
+        "inputInnerRefractionHeight",
+        "inputMaxHeadroom",
+        "inputShadowAmount",
+        "inputShadowColorMatrixSaturation",
+        "inputShadowColorMatrixWhite",
+        "inputShadowHeight"
+      ],
+      "changedSnapshots": 31
+    }
+  },
+  "counts": {
+    "actionJoins": 12,
+    "actionStateChecks": 1104,
+    "derivedFaceHalfWords": 6624,
+    "directEventIdentities": 112,
+    "faceScalarInputs": 3864,
+    "fixedAppearanceEndpoints": 368,
+    "idleInterpolationCandidates": 154,
+    "inactiveDisabledMatrixChecks": 92,
+    "intermediateAppearanceBias": 109,
+    "matrixWords": 25680,
+    "mouseMovedIdentities": 48,
+    "pressedAlphaJoins": 90,
+    "pressedSnapshots": 90,
+    "scalarWords": 27600,
+    "scenes": 12,
+    "snapshots": 552
+  },
+  "faceReferenceSHA256": "d3ae4f9d3a2dd4ef4bf133e1873cc3941ba86bfa5a39c9d17f5bddea0c9d3313",
+  "idleAlphaCandidateResiduals": [
+    {
+      "actualAlpha": 0.3051263391971588,
+      "bias": -0.005052804946899414,
+      "candidateAlpha": 0.29005053639411926,
+      "id": 1005,
+      "sample": 0,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.30081695318222046,
+      "bias": 0.16732263565063477,
+      "candidateAlpha": 0.28832677006721497,
+      "id": 1005,
+      "sample": 1,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2870931923389435,
+      "bias": 0.7162728309631348,
+      "candidateAlpha": 0.28283727169036865,
+      "id": 1005,
+      "sample": 2,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2783679664134979,
+      "bias": -0.13471835851669312,
+      "candidateAlpha": 0.2913472056388855,
+      "id": 1007,
+      "sample": 0,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.28209638595581055,
+      "bias": -0.28385472297668457,
+      "candidateAlpha": 0.29283854365348816,
+      "id": 1007,
+      "sample": 1,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.29410678148269653,
+      "bias": -0.7642703652381897,
+      "candidateAlpha": 0.29764270782470703,
+      "id": 1007,
+      "sample": 2,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.29410678148269653,
+      "bias": -0.7642703652381897,
+      "candidateAlpha": 0.29764270782470703,
+      "id": 1008,
+      "sample": 0,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.295286625623703,
+      "bias": -0.8114641904830933,
+      "candidateAlpha": 0.2981146574020386,
+      "id": 1008,
+      "sample": 1,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.29860419034957886,
+      "bias": -0.9441666603088379,
+      "candidateAlpha": 0.2994416654109955,
+      "id": 1008,
+      "sample": 2,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2996963560581207,
+      "bias": -0.9878535270690918,
+      "candidateAlpha": 0.2998785376548767,
+      "id": 1010,
+      "sample": 0,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2997691035270691,
+      "bias": -0.9907640814781189,
+      "candidateAlpha": 0.2999076545238495,
+      "id": 1010,
+      "sample": 1,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2999331057071686,
+      "bias": -0.9973233342170715,
+      "candidateAlpha": 0.2999732494354248,
+      "id": 1010,
+      "sample": 2,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2999331057071686,
+      "bias": -0.9973233342170715,
+      "candidateAlpha": 0.2999732494354248,
+      "id": 1011,
+      "sample": 0,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.2999492287635803,
+      "bias": -0.9979692697525024,
+      "candidateAlpha": 0.29997971653938293,
+      "id": 1011,
+      "sample": 1,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.299985408782959,
+      "bias": -0.9994154572486877,
+      "candidateAlpha": 0.29999417066574097,
+      "id": 1011,
+      "sample": 2,
+      "suite": "vary-a"
+    },
+    {
+      "actualAlpha": 0.303835928440094,
+      "bias": 0.04656362533569336,
+      "candidateAlpha": 0.2895343601703644,
+      "id": 1005,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.299149751663208,
+      "bias": 0.2340106964111328,
+      "candidateAlpha": 0.2876598834991455,
+      "id": 1005,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.28644996881484985,
+      "bias": 0.7420015335083008,
+      "candidateAlpha": 0.2825799882411957,
+      "id": 1005,
+      "sample": 2,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.25354287028312683,
+      "bias": 0.8582857847213745,
+      "candidateAlpha": 0.2814171314239502,
+      "id": 1007,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2582268714904785,
+      "bias": 0.6709250211715698,
+      "candidateAlpha": 0.2832907438278198,
+      "id": 1007,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.28223323822021484,
+      "bias": -0.28932905197143555,
+      "candidateAlpha": 0.29289329051971436,
+      "id": 1007,
+      "sample": 2,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.28223323822021484,
+      "bias": -0.28932905197143555,
+      "candidateAlpha": 0.29289329051971436,
+      "id": 1008,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.28589773178100586,
+      "bias": -0.43590831756591797,
+      "candidateAlpha": 0.29435908794403076,
+      "id": 1008,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.29539260268211365,
+      "bias": -0.8157042860984802,
+      "candidateAlpha": 0.29815706610679626,
+      "id": 1008,
+      "sample": 2,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2989625036716461,
+      "bias": -0.9585000276565552,
+      "candidateAlpha": 0.2995850145816803,
+      "id": 1010,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2992083728313446,
+      "bias": -0.9683340787887573,
+      "candidateAlpha": 0.2996833622455597,
+      "id": 1010,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2997681796550751,
+      "bias": -0.9907261729240417,
+      "candidateAlpha": 0.29990726709365845,
+      "id": 1010,
+      "sample": 2,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2997681796550751,
+      "bias": -0.9907261729240417,
+      "candidateAlpha": 0.29990726709365845,
+      "id": 1011,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2998238503932953,
+      "bias": -0.9929534196853638,
+      "candidateAlpha": 0.29992955923080444,
+      "id": 1011,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2999490797519684,
+      "bias": -0.997962236404419,
+      "candidateAlpha": 0.29997962713241577,
+      "id": 1011,
+      "sample": 2,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2999892830848694,
+      "bias": -0.9995706677436829,
+      "candidateAlpha": 0.2999957203865051,
+      "id": 1013,
+      "sample": 0,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2999918758869171,
+      "bias": -0.9996746182441711,
+      "candidateAlpha": 0.2999967634677887,
+      "id": 1013,
+      "sample": 1,
+      "suite": "vary-b"
+    },
+    {
+      "actualAlpha": 0.2999957501888275,
+      "bias": -0.9995723366737366,
+      "candidateAlpha": 0.2999957203865051,
+      "id": 1012,
+      "sample": 2,
+      "suite": "vary-control-b"
+    },
+    {
+      "actualAlpha": 0.2999957501888275,
+      "bias": -0.9995723366737366,
+      "candidateAlpha": 0.2999957203865051,
+      "id": 1013,
+      "sample": 0,
+      "suite": "vary-control-b"
+    }
+  ],
+  "scope": "Visible owned inactive non-key SwiftUI button: direct public NSWindow NSEvent delivery and matrix endpoints, explicit measured face-to-derived half rows; no physical pointer, native hover/focus vector, notification-to-spring clock or same-draw native output join.",
+  "sourceSHA256": {
+    "OwnedInteractiveProbe.swift": "53f733256c9704c6a8ab90c38fffd991ba60dc5c2404e53113e967e50a4fea68",
+    "disabled-a.jsonl.gz": "da6e78cdef5e8d0eeba37dc23199bcc792048eb6f0a17a222e112832ba9e157a",
+    "disabled-b.jsonl.gz": "f07ab19d97d522bbea1bf2a9c87fa718b9fa608f8a0bb8aa050bbdb797808546",
+    "discovery-a.jsonl.gz": "0a91bdb9981912e11a77c811ed66795ea908e142a8b237a59b6dbfcc332421c7",
+    "discovery-b.jsonl.gz": "a6b8b74336f5e2be81e72756f1165ad7a8615e919432d2321e316cc00fa4169e",
+    "held-a.jsonl.gz": "90896a6cec3342c88154c1f56f0a4c50422b1827f935074f23fe7846e219094b",
+    "held-b.jsonl.gz": "52612e601153a7f5b6d81f208129f6db7bdfe706937ce54ae0194abc39090771",
+    "idle-a.jsonl.gz": "af071aff567cdddea47532cdf0ee4301cd7135575a0d342223161222ff44907a",
+    "idle-b.jsonl.gz": "69d88e861dc1bd120a8e6ae9604beadaac069176650020ecdfdab60116103804",
+    "replay.tsv": "86e23c1bda369c0d2b47317c9a07bb98d529f768bfff6fedc301f9bba8e78611",
+    "vary-a.jsonl.gz": "a009ee422f2b9771e0e4e7e59e546fac8aa3fffaeb153ea01ec73ac451b73b78",
+    "vary-b.jsonl.gz": "c8c6730776f3eaa323544e233affdebdec82546732322be1f2c6477520b83ecf",
+    "vary-control-a.jsonl.gz": "9af069817e1720eabc80fbd3ea5cfc66497b41d414046db864d9fdd89e0cd0f0",
+    "vary-control-b.jsonl.gz": "887b6627e84337e50b5c4097617db486ce571d0eae21f8770e2cb71145b01527"
+  },
+  "target": "25F80 / Apple M2"
+}

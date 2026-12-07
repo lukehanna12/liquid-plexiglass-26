@@ -465,3 +465,7 @@ See [PASS25_STRENGTHENING.md](PASS25_STRENGTHENING.md). Separate logical registr
 ## Pass 26 | owned public event frontier
 
 See [PASS26_HANDOFF.md](PASS26_HANDOFF.md). Finite independently repeated AppKit direct hitTest and logical coordinate conversion are bounded-native (17,568 hits, 34,056 local-coordinate fields including repeats). The 160 hidden-window sendEvent attempts produced no responder callbacks. Separate owned non-key inactive programmatic actions establish 32 public control binding joins and 128 explicit modifier checkpoints, not hardware input or private transaction scheduling. No native-proof closure; event-dispatch remains open.
+
+### Pass 27 bounded interactive appearance
+
+[Handoff and limits](PASS27_HANDOFF.md). No ledger status promotion: exact resolved pressed matrix law and explicit face transport expand the bounded native control domain; physical event/vector/optical causality remains open. The paired background-only control discriminates adaptive backdrop change from event-exclusive change. New full-chain GPU replay was blocked and is not represented as verified native evidence.

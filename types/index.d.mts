@@ -389,7 +389,7 @@ export function nativeContainerTintMatrix(scheme:Scheme,rgba:Vec4):readonly numb
 export function nativeContainerTintWeight(distance:number):number;
 export function nativeContainerAppearancePlan(group:readonly Surface[]):Readonly<{tints:readonly {rgba:Vec4;visible:readonly boolean[];matrix:readonly number[]|null}[];gradientDistances:readonly number[];gradientAlpha:readonly number[];gradientCurve:readonly number[];premultiplied:boolean;clip:"destIn"|null;highlight:Readonly<Record<string,number|boolean>>}>;
 export function nativeStaticTintGraph(options:{style:OpticalStyle;scheme:Scheme;opacity?:number|null;interactive?:boolean}):Readonly<{layerCount:number;filterCount:number;baseScale:number;tintMatrix:readonly number[]|null;vibrancy:readonly number[];backdropAware:boolean;scope:string}>;
-export function nativeButtonAppearance(scheme:Scheme,pressed:boolean):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:null}>;
+export function nativeButtonAppearance(scheme:Scheme,pressed:boolean,resolved?:{bias:number;textAlpha?:number}):Readonly<{textMatrix:readonly number[];overlay:Readonly<{rgba:Vec4;opacity:number;matrix:readonly number[];backdropAware:boolean;clamp:boolean}>|null;backdropScalarsUnchanged:null}>;
 export function nativeButtonState(state:{tracking:boolean;pressed:boolean}|undefined,event:"down"|"move"|"up"|"cancel",inside:boolean):Readonly<{tracking:boolean;pressed:boolean;activate:boolean}>;
 export function nativeFiniteBlend(mode:"over"|"in",source:ArrayLike<number>,destination:ArrayLike<number>,secondary:ArrayLike<number>,covered?:boolean):{color0:RGBA;color1:RGBA};
 export function nativeFirstSuccessor(source:ArrayLike<number>,destination:ArrayLike<number>):RGBA;
@@ -496,7 +496,7 @@ export function nativeControlPose(state:NativeControlState,time?:number):NativeC
 export function advanceNativeControl(state:NativeControlState,event:NativeControlEvent,time:number,options?:NativeControlInput):NativeControlState;
 export function nativeButtonRadius(height:number):number;
 export function glassSegmentLayerMatrix(scheme:Scheme,role:string):NativeControlMatrix|null;
-export function nativeControlLayout(state:NativeControlState,options:{rect:Rect;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number}):NativeControlLayout;
+export function nativeControlLayout(state:NativeControlState,options:{rect:Rect;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number;resolvedButtonAppearance?:{bias:number;textAlpha?:number}}):NativeControlLayout;
 export function nativeControlHitTest(layout:NativeControlLayout,point:Vec2):Readonly<{inside:boolean;index:number|null;thumb:boolean;position:number|null;travel:number|null}>;
 export function nativeControlOptics(profile:NativeControlStyle|"menu"|"slider-thumb"|"control-wrapper"|"toolbar-wrapper",scheme:Scheme,options:{sourceRect:Rect;pressed?:boolean;edr?:number;face?:{white:number;black:number;saturation:number;fill:Vec4}|null;selectedSurfaceScale?:number|null;captured?:boolean;size?:Vec2|null}):NativeControlBinding;
 export function nativeControlMatrix(profile:NativeControlStyle|"menu"|"slider-thumb"|"toggle-thumb"|"glass-segmented"|"glass-toggle",scheme:Scheme,index:number):Readonly<{matrix:readonly number[];backdropAware:boolean|null;clampLimit:number|null}>;

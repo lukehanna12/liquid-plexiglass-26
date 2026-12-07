@@ -1,13 +1,21 @@
 // Native measured stable button appearance, separated from authored optical interaction.
 const validScheme=s=>s==="dark"||s==="light";
-function matrix(scheme,a){
- const sign=scheme==="dark"?1:-1;
+function matrix(sign,a){
  return Object.freeze([1,0,0,0,sign,0,1,0,0,sign,0,0,1,0,sign,0,0,0,Math.fround(a),0]);
 }
-export function nativeButtonAppearance(scheme,pressed){
+// Resolved observed signed bias, not a recovered backdrop or focus producer.
+// Pressed alpha follows the observed endpoint law; idle alpha must be supplied.
+export function nativeButtonAppearance(scheme,pressed,resolved){
  if(!validScheme(scheme)||typeof pressed!=="boolean")throw RangeError("Invalid button appearance");
- const text=matrix(scheme,pressed?(scheme==="dark"?.95:1):(scheme==="dark"?.28:.3));
- return Object.freeze({textMatrix:text,overlay:pressed?Object.freeze({rgba:Object.freeze([1,1,1,1]),opacity:1,matrix:matrix(scheme,.08),backdropAware:true,clamp:true}):null,backdropScalarsUnchanged:null});
+ let sign=scheme==="dark"?1:-1,a=pressed?(scheme==="dark"?.95:1):(scheme==="dark"?.28:.3);
+ if(resolved!==undefined){
+  if(!resolved||!Number.isFinite(resolved.bias)||Math.abs(resolved.bias)>1)throw RangeError("Invalid resolved button bias");
+  sign=Math.fround(resolved.bias);
+  a=resolved.textAlpha===undefined&&pressed?1-.025*(sign+1):resolved.textAlpha;
+  if(!Number.isFinite(a)||a<0||a>1)throw RangeError("Explicit finite idle alpha or valid pressed alpha required");
+ }
+ const text=matrix(sign,a);
+ return Object.freeze({textMatrix:text,overlay:pressed?Object.freeze({rgba:Object.freeze([1,1,1,1]),opacity:1,matrix:matrix(sign,.08),backdropAware:true,clamp:true}):null,backdropScalarsUnchanged:null});
 }
 // Host supplies hit testing. Measured mouse down, drag out/in, and release
 // behavior. Cancel is an explicit host policy, not a recovered native event.

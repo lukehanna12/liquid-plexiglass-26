@@ -1,5 +1,6 @@
 // Native graph controls and empirical timing, not the private platform event dispatcher.
 import {CONTROL_EVIDENCE} from "./control-evidence.mjs";
+import {nativeButtonState,nativeButtonAppearance} from "./native-interaction.mjs";
 import {Glass,glassEffect,nativeFaceMatrix,renderAirFrame,validateViewport,createNativeAppearanceEvaluator,createAirOpticsEvaluator,evaluateAirBackground,evaluateAirForeground,field,WebGPUUnavailableError} from "./api-core.mjs";
 import {shellLayer,shellSolidSample} from "./shell-layout.mjs";
 import {shellSourceFromScene} from "./shell-native-material.mjs";
@@ -161,9 +162,12 @@ export function advanceNativeControl(previous,event,time,options={}){
   return finish();
  }
  if(n.kind==="button"){
-  if(event==="down"){n.tracking=inside;n.pressed=inside;n.phase=inside?"tracking":"idle";}
-  else if(event==="move")n.pressed=n.tracking&&inside;
-  else if(event==="up"){n.activate=n.tracking&&inside;stop();}
+  if(["down","move","up"].includes(event)){
+   const b=nativeButtonState(n,event,inside);
+   n.tracking=b.tracking;n.pressed=b.pressed;n.activate=b.activate;
+   if(event==="down")n.phase=inside?"tracking":"idle";
+   else if(event==="up")stop();
+  }
  }else if(isSegment(n.kind)){
   if(event==="down"){n.tracking=inside&&allowed(index);n.pressed=n.tracking;n.phase=n.tracking?"tracking":"idle";n.highlight=n.tracking?index:null;}
   else if(event==="move"&&n.tracking){n.highlight=inside&&allowed(index)?index:null;n.pressed=n.highlight!==null;}
@@ -190,8 +194,9 @@ export function nativeButtonRadius(height){
  const i=a.findIndex(x=>x[0]>=height),[x,y]=a[i-1],[u,v]=a[i];return y+(v-y)*(height-x)/(u-x);
 }
 function segmentedRadius(h){return h<=24?h/4:nativeButtonRadius(h);}
-export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4}={}){
+export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance}={}){
  const p=nativeControlPose(s,time);
+ if(resolvedButtonAppearance!==undefined&&(s.kind!=="button"||!["regular","clear"].includes(s.style)))throw RangeError("Resolved appearance requires regular or clear button");
  if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
  const segR=s.kind==="glass-segmented"?segmentedRadius(h):6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
@@ -253,7 +258,7 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   }
  }
  const backdrop=hasWrapper(s.kind)?{id:"control-wrapper",rect:r.slice(),radius:Math.min(w,h)/2,profile:s.kind==="toolbar-segmented"?"toolbar-wrapper":"control-wrapper",pressed:s.pressed,opacity:1}:null;
- return freeze({kind:s.kind,scheme,rtl:s.rtl,rect:r.slice(),regions,solid,glass,backdrop,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled):null,pose:p});
+ return freeze({kind:s.kind,scheme,rtl:s.rtl,rect:r.slice(),regions,solid,glass,backdrop,appearance:s.kind==="button"?buttonAppearance(s.style,s.scheme,s.pressed,s.enabled,resolvedButtonAppearance):null,pose:p});
 }
 export function nativeControlHitTest(layout,point){
  if(!vec(point,2))throw RangeError("Invalid point");
@@ -392,7 +397,16 @@ export function nativeControlMatrix(profile,scheme,index){
 // Foreground labels, glyphs and symbol masks are resolved by the host. Same
 // measured matrix can be evaluated by the CPU or existing WebGPU appearance evaluator.
 function matrixInput(x){if(!x)return null;const bytes=Uint8Array.from(x.inputColorMatrix.match(/../g),v=>parseInt(v,16)),d=new DataView(bytes.buffer);return {matrix:Array.from({length:20},(_,i)=>d.getFloat32(i*4,true)),clampLimit:x.inputClamp??0};}
-function buttonAppearance(style,scheme,pressed,enabled){const m=BUTTON_MATRICES[(!enabled&&style==="prominent"?"regular":style)+"-"+scheme+"-"+pressed],text=matrixInput(m.text);if(!enabled)text.matrix[18]=Math.fround(scheme==="dark"?.28:.3);return {text,overlay:matrixInput(m.overlay),tint:matrixInput(m.tint)};}
+function buttonAppearance(style,scheme,pressed,enabled,resolved){
+ const m=BUTTON_MATRICES[(!enabled&&style==="prominent"?"regular":style)+"-"+scheme+"-"+pressed],text=matrixInput(m.text),overlay=matrixInput(m.overlay);
+ if(!enabled)text.matrix[18]=Math.fround(scheme==="dark"?.28:.3);
+ if(resolved!==undefined){
+  const a=nativeButtonAppearance(scheme,pressed,resolved);
+  text.matrix=[...a.textMatrix];
+  if(overlay&&a.overlay)overlay.matrix=[...a.overlay.matrix];
+ }
+ return {text,overlay,tint:matrixInput(m.tint)};
+}
 export function glassSegmentLayerMatrix(scheme,role){
  if(role==="base")return nativeControlMatrix("glass-segmented",scheme,0);
  if(role==="base-2")return nativeControlMatrix("glass-segmented",scheme,1);

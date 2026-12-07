@@ -993,9 +993,15 @@
         "evidence/native-input-provider-scope.json",
         "docs/NATIVE_FEEDBACK_V1.md",
         "evidence/qualification/native-feedback-v1/receipt.json",
-        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open."
+      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open. Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open.",
+      "qualification": " Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open."
     },
     {
       "id": "time-clock",
@@ -1442,10 +1448,15 @@
         "evidence/qualification/native-control-action-v1/receipt.json",
         "native/event-v1/verify-actions.py",
         "tests/native-owned-control-action.test.mjs",
-        "tests/native_owned_control_action.rs"
+        "tests/native_owned_control_action.rs",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open.",
-      "qualification": " Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open."
+      "limitation": "Native pointer, gesture, keyboard, focus, cancellation and event ordering. Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler.",
+      "qualification": " Pass 26: 160 actual direct synthetic NSEvent sendEvent attempts to hidden non-key owned windows, zero responder callbacks; no physical event join. Separate permitted enabled programmatic NSControl target-action: 52 attempts, 36 sent, 32 binding joins, 16 missing SwiftUI button action sources and four suppressed same-value slider actions. No input injection or active/focus access workaround. Actual pointer/keyboard/gesture/AX/cancellation/concurrency remain open. Pass 27: 112 direct NSEvent identities in visible inactive non-key owned SwiftUI button host, 12 actual inside-release actions; not physical dispatcher, arbitrary gestures, focus, cancellation or scheduler."
     },
     {
       "id": "event-hit-test",
@@ -1476,9 +1487,15 @@
         "time-retarget"
       ],
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Actual native hover state, trajectory and effect coupling."
+      "limitation": "Actual native hover state, trajectory and effect coupling. Pass 27: 48 mouseMoved direct identities with outside/interior/re-entry trajectories, no positive private hover state/focus or event-to-optical join.",
+      "qualification": " Pass 27: 48 mouseMoved direct identities with outside/interior/re-entry trajectories, no positive private hover state/focus or event-to-optical join."
     },
     {
       "id": "event-press",
@@ -1490,9 +1507,15 @@
         "time-transaction"
       ],
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses."
+      "limitation": "Finite press/drag/reentry/release and matrix endpoints; native time and cancellation outside witnesses. Pass 27: 552 snapshots in 12 fresh processes, 90 pressed snapshots, 12 action joins, 25,680 matrix words exact; conditional pressed alpha from explicit signed bias, overlay .08. Inactive disabled .15 is explicit; idle interpolation has 34/154 residuals. Physical force, accessibility, clock and arbitrary cancellation unqualified.",
+      "qualification": " Pass 27: 552 snapshots in 12 fresh processes, 90 pressed snapshots, 12 action joins, 25,680 matrix words exact; conditional pressed alpha from explicit signed bias, overlay .08. Inactive disabled .15 is explicit; idle interpolation has 34/154 residuals. Physical force, accessibility, clock and arbitrary cancellation unqualified."
     },
     {
       "id": "event-activation",
@@ -1520,9 +1543,15 @@
         "material-bind-layout"
       ],
       "evidence": [
-        "docs/NATIVE_INTERACTION.md"
+        "docs/NATIVE_INTERACTION.md",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Dynamic optical operand generation for generic interactive glass."
+      "limitation": "Dynamic optical operand generation for generic interactive glass. Pass 27: measured shared text/overlay bias, exact conditional pressed alpha, explicit 6,624 derived face half words and bounded CPU template composition. No event-to-private-vector, same-draw encoder, full native output or generic glass producer; new GPU replay tool call blocked, not retried.",
+      "qualification": " Pass 27: measured shared text/overlay bias, exact conditional pressed alpha, explicit 6,624 derived face half words and bounded CPU template composition. No event-to-private-vector, same-draw encoder, full native output or generic glass producer; new GPU replay tool call blocked, not retried."
     },
     {
       "id": "control-layout",
@@ -3708,10 +3737,15 @@
         "evidence/qualification/native-material-vector-v2/summary.json",
         "native/verify-native-material-vector-v2.py",
         "tests/native_material_vector_v2.rs",
-        "tests/native-material-vector-v2.test.mjs"
+        "tests/native-material-vector-v2.test.mjs",
+        "docs/PASS27_HANDOFF.md",
+        "evidence/qualification/native-interactive-v1/receipt.json",
+        "native/interactive-v1/verify.py",
+        "tests/native-interactive-v1.test.mjs",
+        "tests/native_interactive_v1.rs"
       ],
-      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence.",
-      "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt. Supplement: 1,024 public finite-input boundary contexts, 5,120 exact fields including subnormal/signed-zero/overflow results; explicit library rejection of overflow."
+      "limitation": "Public native UnitPoint getter scales each finite binary64 coordinate by 128; setter divides by 128; pair arithmetic and norm in observed finite range. Private resolved material focus getter/setter thunk targets known from prior receipt, but nonzero private event-driven focus producer, unrestricted extreme and nonfinite inputs remain unqualified. Public boundary overflow is observed, not admitted as active library transport. Pass 23: explicit resolved vector constructor/decoder composes retained UnitPoint times 128 contract; 124 negative-zero pair cases and zero numerically in all private pairs despite owned interaction/focus requests. Nonzero private producer and unrestricted input remain blocked by missing evidence. Pass 27: direct coordinates known only from constructed owned NSEvents; no positive private event-derived coordinate observation or vector join. Do not substitute public UnitPoint.",
+      "qualification": "10240 native public contexts (6144 held-out, including signed zero), 133120 exact output fields and independent Python/Rust/JS replay; actual pinned private getter/setter dispatch identity linked from prior style-key receipt. Supplement: 1,024 public finite-input boundary contexts, 5,120 exact fields including subnormal/signed-zero/overflow results; explicit library rejection of overflow. Pass 27: direct coordinates known only from constructed owned NSEvents; no positive private event-derived coordinate observation or vector join. Do not substitute public UnitPoint."
     },
     {
       "id": "time-material-focus-spring",
@@ -4220,7 +4254,7 @@
     },
     {
       "path": "rust/lib.rs",
-      "gitBlob": "7b197e4398736be8ecc73f6a356420cb2ef61ddb",
+      "gitBlob": "6dadaab988f0b00e476b1dd5efeaf89126ac14b0",
       "classification": "mixed",
       "operations": [
         "comp-frame",
@@ -4228,6 +4262,9 @@
         "env-platform",
         "event-dispatch",
         "event-hit-test",
+        "event-optics",
+        "event-press",
+        "feedback-dynamic-face",
         "geometry-container-bounds",
         "geometry-container-group",
         "geometry-container-material",
@@ -4333,7 +4370,7 @@
     },
     {
       "path": "rust/native_controls.rs",
-      "gitBlob": "89cbc0f25eb2838a23fbb3fafb172c242db1d8fd",
+      "gitBlob": "7c67aea00e5c1620b700bf8338ab54450edff82a",
       "classification": "mixed",
       "operations": [
         "control-button",
@@ -4344,6 +4381,9 @@
         "control-slider",
         "control-switch",
         "event-hit-test",
+        "event-optics",
+        "event-press",
+        "feedback-dynamic-face",
         "time-nonspring",
         "time-retarget",
         "time-transition"
@@ -4377,7 +4417,7 @@
     },
     {
       "path": "rust/native_interaction.rs",
-      "gitBlob": "b732154ecee7cdd4f240c2182843686a477a1112",
+      "gitBlob": "a3291f1958c875206ca564bd01e34c42d2cef732",
       "classification": "mixed",
       "operations": [
         "env-platform",
@@ -4387,6 +4427,7 @@
         "event-hover",
         "event-optics",
         "event-press",
+        "feedback-dynamic-face",
         "time-retarget",
         "time-transaction"
       ],
@@ -4858,7 +4899,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "419178087173f126b7f2c71a37d5f4468558aeae",
+      "gitBlob": "9d40288318dbec7032a8997c2df9572a08602ca2",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -4868,6 +4909,9 @@
         "env-public",
         "event-dispatch",
         "event-hit-test",
+        "event-optics",
+        "event-press",
+        "feedback-dynamic-face",
         "geometry-container-bounds",
         "geometry-container-group",
         "geometry-container-material",
@@ -5952,7 +5996,7 @@
     },
     {
       "path": "web/native-controls.mjs",
-      "gitBlob": "eb81d52a7d4c15aca032897a648bf608d9b6cb4c",
+      "gitBlob": "1a7c945d43b31d3cff8945943c0aa188955a06b8",
       "classification": "mixed",
       "operations": [
         "control-button",
@@ -5963,6 +6007,9 @@
         "control-slider",
         "control-switch",
         "event-hit-test",
+        "event-optics",
+        "event-press",
+        "feedback-dynamic-face",
         "time-nonspring",
         "time-retarget",
         "time-transition"
@@ -6029,7 +6076,7 @@
     },
     {
       "path": "web/native-interaction.mjs",
-      "gitBlob": "a23c9b322b9786ec958583995dc5d6c942f87ebd",
+      "gitBlob": "d2d2cb7a546216bf9115476f8ad98877ca3edcd3",
       "classification": "mixed",
       "operations": [
         "env-platform",
@@ -6039,6 +6086,7 @@
         "event-hover",
         "event-optics",
         "event-press",
+        "feedback-dynamic-face",
         "time-retarget",
         "time-transaction"
       ],
@@ -6831,7 +6879,7 @@
       ]
     },
     {
-      "annotationSHA256": "4a4e54ba3b8451e37d93b0848c7eba0c241f3eec1723370a3a87cfa414a17da6",
+      "annotationSHA256": "22fbd5c3febafe883a4444e8966654969d131c81d6779db3cfa5cd69a4ce40c5",
       "path": "rust/lib.rs",
       "anchor": "dispatch guard",
       "operations": [
@@ -6883,7 +6931,7 @@
       ]
     },
     {
-      "annotationSHA256": "a1dce1ff98f4495c1a76591b273ce600271f3c49086058531092ac0ea46644d5",
+      "annotationSHA256": "416bb803220d588cb8b00716577e186b1da860bdf0cd6b241785f927ce587dea",
       "path": "web/native-interaction.mjs",
       "anchor": "Cancel is an explicit host policy",
       "operations": [
@@ -7554,7 +7602,7 @@
       ]
     },
     {
-      "annotationSHA256": "b48db768a7f18cca6a0128bcbe942467af834727154683353e56286789c5e0ed",
+      "annotationSHA256": "5b4fa6c6b0c88835dfa344032b057cad9165c4149995f1f3452baeaf83e86609",
       "path": "web/native-interaction.mjs",
       "anchor": "backdropScalarsUnchanged:null",
       "operations": [
@@ -7568,7 +7616,7 @@
       ]
     },
     {
-      "annotationSHA256": "9e0a5dcd897582fe75dd5cdf60db9d7fb1585cc2bb8e0f0983b0f9c1babeffaf",
+      "annotationSHA256": "e085ea4d552f8317d09f9fc796c097700468abb8c0adb5cedb124cdaf4b4a8eb",
       "path": "rust/native_interaction.rs",
       "anchor": "pub backdrop_scalars_unchanged: Option<bool>",
       "operations": [
@@ -7582,7 +7630,7 @@
       ]
     },
     {
-      "annotationSHA256": "89032746f76a1f2b01627b963b44d10b969d7add077c1836bf1bb895aebd8253",
+      "annotationSHA256": "64f827a1de4d273cb7a8c9183fc77eda4f1049db8238826876a3dd0faf2305f8",
       "path": "rust/lib.rs",
       "anchor": "let reach = self",
       "operations": [
@@ -8239,7 +8287,7 @@
       ]
     },
     {
-      "annotationSHA256": "725197fb966d9645302c4bd66c69af4b608ef7162c03ac824dbfbaa01250e01f",
+      "annotationSHA256": "f887c4630ee1e56d32da3809455aaa20ac2291c2e36412fd3a460f0a426723a0",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8301,7 +8349,7 @@
       ]
     },
     {
-      "annotationSHA256": "30d2f925bfcd82196ca03299f0bd7f4733bcd630f9e6d7793a6084281673dc49",
+      "annotationSHA256": "eeb6fb7ffb2ab9a57b6712029a955ca1bd681e1afbdcffdcaa54af52adaf87b2",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8465,7 +8513,7 @@
       ]
     },
     {
-      "annotationSHA256": "7a7264288dfa93b71eaa89f024fce32ba847dff2cf79bd05d438cb9419587951",
+      "annotationSHA256": "1eec6ce20c1772ba7e33d37414da0069317eb3f0d84336e3921c86f38ea72b73",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8535,7 +8583,7 @@
       ]
     },
     {
-      "annotationSHA256": "3439a1486866c3e67c442de90063fc2cb57b35c6428e408f02ed09f292f68893",
+      "annotationSHA256": "597be7efe736e42922abc197e6b47255e186d130a11c87ba0038d571d1e74a9b",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8693,7 +8741,7 @@
       ]
     },
     {
-      "annotationSHA256": "a554335a244eaa4b64c12ecf00ed25c8e1cdf6b1b7f100810fc3ae11a53a83a2",
+      "annotationSHA256": "b1323b468700bde2404d62a06ed075e34d55d0fbd4729676b6a525f90166c598",
       "path": "rust/lib.rs",
       "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
       "operations": [
@@ -8794,7 +8842,7 @@
       ]
     },
     {
-      "annotationSHA256": "a3542852d38a9d6547e40699562579a383698b1c3ee132975d3af69dad9dab42",
+      "annotationSHA256": "bf1f8be8d67e3b3dc2dd4173b6db18fd663abe5a6d4743c4a6ca20708706e03f",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -8877,7 +8925,7 @@
       ]
     },
     {
-      "annotationSHA256": "299c868c996e5df29491a9bd27b44f8a59aa18ed736ca65e31c023665fe34274",
+      "annotationSHA256": "59b261be3857edc65057f16981ec04cab4aa6d3b48cb695799fa8ab172fe4c78",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -8961,7 +9009,7 @@
       ]
     },
     {
-      "annotationSHA256": "df4f7a746ac7c1eed5a3eb47fdf561c0b29a88f5c9a61525516c6473a6acaedf",
+      "annotationSHA256": "7d006b59550b519cb94fda4c25fb8ce5c71a4c5e017228d354136278e6cb9d95",
       "path": "rust/lib.rs",
       "anchor": "pub mod shell;",
       "operations": [
@@ -8990,7 +9038,7 @@
       ]
     },
     {
-      "annotationSHA256": "04641b027ffdf661e68d037053af338716226189ec85ffdd1781838e5e750b67",
+      "annotationSHA256": "c426c59896e5db570a5a3191e210a3d520aba51fae4b142f25bb7048c8ea22df",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -10140,7 +10188,7 @@
       ]
     },
     {
-      "annotationSHA256": "34419e3f2467f413c0a2187f91e0a978a18490d4e45aa334a8ca65d56ffe28d8",
+      "annotationSHA256": "6fcc87dcf9625792137e391c762ee0d3c90fa5c8418708365586de0df07889b4",
       "path": "web/native-controls.mjs",
       "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher.",
       "operations": [
@@ -10230,7 +10278,7 @@
       ]
     },
     {
-      "annotationSHA256": "6706f37e636ad2a5dc803d1fd2f38efb3a701e16cf2585fe79a3ef98a659ebce",
+      "annotationSHA256": "f9c45328ab1555ef983875192ec4f8031206504f8a3d4116fd9e8de47ced9b02",
       "path": "rust/native_controls.rs",
       "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured",
       "operations": [
@@ -10266,7 +10314,7 @@
       ]
     },
     {
-      "annotationSHA256": "9665afefe31132386ae3805267fe53e896c92deef6989db26f9b74e443d50857",
+      "annotationSHA256": "6c0010931f41c505eb812f0f345a0f5be1ecc8b74beff14acc7a316b20c801b9",
       "path": "web/native-controls.mjs",
       "anchor": "export function menuFilterScalars",
       "operations": [
@@ -10284,7 +10332,7 @@
       ]
     },
     {
-      "annotationSHA256": "f2caee56dd7304e79f9f1c7e04ee91fd2205c84c06fdc6b8452efa816230c529",
+      "annotationSHA256": "208709f2d07a4bd97b6a5a221afe8928e7b4edd4749c039974160ac95d4375a9",
       "path": "web/native-controls.mjs",
       "anchor": "export function menuReplayBytes",
       "operations": [
@@ -10302,7 +10350,7 @@
       ]
     },
     {
-      "annotationSHA256": "f4b10cdd415da89d9ddcb3c17985cde7ab80b349409e40f98dcacf6e269cc08f",
+      "annotationSHA256": "78efb237e23d4b77e31ae1233c15d25ef676a0140f5753fc3c71aa09f1274926",
       "path": "web/native-controls.mjs",
       "anchor": "function selectionColor",
       "operations": [
@@ -10338,7 +10386,7 @@
       ]
     },
     {
-      "annotationSHA256": "de136f3900c05536dd246d0402d42358092f9115dd6c86645be79d1b2ecf9f62",
+      "annotationSHA256": "d56cad6f32e31ac6e76722fcfd3c504dd72127f488fd4998c09ace1edd7b0ceb",
       "path": "rust/native_controls.rs",
       "anchor": "fn menu_selection_color",
       "operations": [
@@ -10356,7 +10404,7 @@
       ]
     },
     {
-      "annotationSHA256": "15dcc13082df8e298033052c791c4e3aaa2ad9416ebc659eb4c372e94e63355d",
+      "annotationSHA256": "6c3e26e4e3eb1baea702bfeb5f95a2da7b5548920007ed2927f0f57272821ce7",
       "path": "rust/native_controls.rs",
       "anchor": "pub fn menu_filter_scalars",
       "operations": [
@@ -10374,7 +10422,7 @@
       ]
     },
     {
-      "annotationSHA256": "23ec34079fd04949c678cd3cc562bd58bd51d1aa6611767f2da1c54007aae10c",
+      "annotationSHA256": "bd96d33fa27a7eb1cd73bca16a1a3456147f25aab629cdaf6015b10ee51123c0",
       "path": "web/native-controls.mjs",
       "anchor": "const thumbShape",
       "operations": [
@@ -10392,7 +10440,7 @@
       ]
     },
     {
-      "annotationSHA256": "92a13aa9b3f58a2e703bccfe2c51e56f938d07ceb086cc86c987c7a5676db57d",
+      "annotationSHA256": "66af9e7666b27d455e254ebfc1d7d3315115cc6e6277115742d431b77a90b496",
       "path": "web/native-controls.mjs",
       "anchor": "const dragValue",
       "operations": [
@@ -10410,7 +10458,7 @@
       ]
     },
     {
-      "annotationSHA256": "92fe277cbf07d978e5374d87b2df73afef0c48b6a4aabaa522420824760b6fa4",
+      "annotationSHA256": "828fa68df54d8a362b447547c8cf074c57ff5865d4d0d08581a228896b446704",
       "path": "rust/native_controls.rs",
       "anchor": "fn thumb_progress",
       "operations": [
@@ -10428,7 +10476,7 @@
       ]
     },
     {
-      "annotationSHA256": "29f8fdfcc62f9138961f9b5b9005981b01d678acb427571822f1c334f9d8c08b",
+      "annotationSHA256": "e78359929a5d218bd1ab1631b94692c00c29351797d25c16ad510b195a98f5d0",
       "path": "rust/native_controls.rs",
       "anchor": "fn drag_value",
       "operations": [
@@ -10446,7 +10494,7 @@
       ]
     },
     {
-      "annotationSHA256": "94d05cb7deb77ac03ad22dad14f4964fcc4c9bb3f197a14a78f5811aa78fbd74",
+      "annotationSHA256": "5382d0fda6e59013ae771cde2e6492e230da620095b09fdc0bbfc85def875f38",
       "path": "web/native-controls.mjs",
       "anchor": "export function sliderThumbOptics",
       "operations": [
@@ -10464,7 +10512,7 @@
       ]
     },
     {
-      "annotationSHA256": "3764b600804010ab463e2964bc631ab835eda6f8c6abba13811b10f790c830a6",
+      "annotationSHA256": "9f24d0b38bf1c74a7a25a9b379d8204bd6bf59bab46b49a9f20d5eaa2062321b",
       "path": "rust/native_controls.rs",
       "anchor": "pub fn slider_thumb_optics",
       "operations": [
@@ -10482,7 +10530,7 @@
       ]
     },
     {
-      "annotationSHA256": "eb8c1e1b0dbae5e1db65b6f295e394582f96c195c14005be99a183ded1593272",
+      "annotationSHA256": "48e5631f8ff9adeb64e0aeffe48d30a7360885d8fd9f52488da397062b2705c8",
       "path": "web/native-controls.mjs",
       "anchor": "const toggleGrow",
       "operations": [
@@ -10500,7 +10548,7 @@
       ]
     },
     {
-      "annotationSHA256": "ac2417b42b3a0800c66522cc8029ff4a32eb765ff90dc9a3feb7c376f119bb7e",
+      "annotationSHA256": "23c0576b94d8bfbf8e78bcae903611caa94bc8c20314d77bed9cd21676bb26a6",
       "path": "web/native-controls.mjs",
       "anchor": "if(s.kind===\"toolbar-segmented\")",
       "operations": [
@@ -10518,7 +10566,7 @@
       ]
     },
     {
-      "annotationSHA256": "7ad13d5f1f6a32ee8890f8a17fe3b13bebf1e780f981a149da9ba563b9af8c5e",
+      "annotationSHA256": "687043a4ff73796c6d63db4a5d0176ed03c717358807dc5e6d8cdc550f1669f6",
       "path": "web/native-controls.mjs",
       "anchor": "if(profile===\"toolbar-wrapper\")",
       "operations": [
@@ -10536,7 +10584,7 @@
       ]
     },
     {
-      "annotationSHA256": "e164ffc1baf74d91ee09e19fe823008ee763a6ea12a6d1f8144e8039155980ae",
+      "annotationSHA256": "b9fdcfe54ef33bc6ee8c9d637bee0227abc7db75cfba39b16202f4ba2cc1285f",
       "path": "rust/native_controls.rs",
       "anchor": "const TOGGLE_GROW",
       "operations": [
@@ -10554,7 +10602,7 @@
       ]
     },
     {
-      "annotationSHA256": "01814a5d6a712f23d692929632ac55dba3d1771e60ed88732a48e34bdbfa3a24",
+      "annotationSHA256": "8a393d9217723befedb37410cbdaae45f393c3f649a5cbf6c2f12fee1bf7ac29",
       "path": "rust/native_controls.rs",
       "anchor": "pub fn toolbar_wrapper_optics",
       "operations": [
@@ -10572,7 +10620,7 @@
       ]
     },
     {
-      "annotationSHA256": "89c3bf8c26c4ba1a3830e3c7a82f359eb4a4cad15302cb20a9244c3353bf30bf",
+      "annotationSHA256": "9ac3fb9ea63aeeb825dcc366fd1223bc93e1d31b42971583e4709e4965beccb3",
       "path": "rust/native_controls.rs",
       "anchor": "pub fn wrapped_control_matrix",
       "operations": [
@@ -10694,7 +10742,7 @@
       ]
     },
     {
-      "annotationSHA256": "1196a294bc5f38b4a6bb7c084b71cec6793965bc1b742a8ab20e07d751097454",
+      "annotationSHA256": "f139d91da1f72ae663788bac1cd0cfae1aa5c767e96727bbe988f55c5a12db1f",
       "path": "web/native-controls.mjs",
       "anchor": "function switchDragTarget",
       "operations": [
@@ -10712,7 +10760,7 @@
       ]
     },
     {
-      "annotationSHA256": "7d8152fbeca8b51ffb1dc6ef10f77779021b60e85b92e76cb6921a02c04c74d8",
+      "annotationSHA256": "47182c0be6b380f0e9236a4da7305355d9f1086754f6b40c6f16ee8168daca5f",
       "path": "rust/native_controls.rs",
       "anchor": "fn switch_drag_target",
       "operations": [
@@ -10730,7 +10778,7 @@
       ]
     },
     {
-      "annotationSHA256": "d45ba986a3346cf468540314a85099988dd0e76dc7af216f7d142d46b389aa45",
+      "annotationSHA256": "cbbd8e2943609590272c1cbbeea4dbde77129dc9257de1f16f1ae89300ebff99",
       "path": "web/native-controls.mjs",
       "anchor": "function switchSpring",
       "operations": [
@@ -10748,7 +10796,7 @@
       ]
     },
     {
-      "annotationSHA256": "3b2274b64f3d0b93670dd8c0f0474874db92a9eb4f218e9c5354a5414e9d7f7a",
+      "annotationSHA256": "3e0db4b84de05e215df6a8ae3cda2b70cdb7e090cf729ef75fa836dbb3312b3f",
       "path": "rust/native_controls.rs",
       "anchor": "fn switch_spring",
       "operations": [
@@ -10766,7 +10814,7 @@
       ]
     },
     {
-      "annotationSHA256": "dfad714d8e70fa8a5a2af6bd05c33848cebfe7a4ffe1a4cfb29df8bc140ff1d0",
+      "annotationSHA256": "20a5f2e276caa7a1b3938111ffdcba4bb32d0202dd876dd84893e4939263fc82",
       "path": "web/native-controls.mjs",
       "anchor": "function switchDragTarget",
       "operations": [
@@ -10784,7 +10832,7 @@
       ]
     },
     {
-      "annotationSHA256": "afb373608d899baa8b05990237d6c18adf1ceafe5fd2973d703080f2209388e9",
+      "annotationSHA256": "11e534d78659d63fcda5618375256d707ab51d3e390a1f6e01863131dd7f4563",
       "path": "rust/native_controls.rs",
       "anchor": "fn switch_drag_target",
       "operations": [
@@ -10802,7 +10850,7 @@
       ]
     },
     {
-      "annotationSHA256": "b4ac3b245cc3baf728afc11ddebd502c2cfe65a66fc33d57859d0e6ef0338204",
+      "annotationSHA256": "eabb1bfa120b207401336769b0724204d3ec2a76511faf0ec2b5e3a5023eda2c",
       "path": "web/native-controls.mjs",
       "anchor": "function snapSlider",
       "operations": [
@@ -10820,7 +10868,7 @@
       ]
     },
     {
-      "annotationSHA256": "a5176ee7e5263de9d1e147e2d6d8ea4fb49ae269626ea0aba5638170e0ed49f9",
+      "annotationSHA256": "fdc88473b4f8487684cb73f1eaa990a90cb596119ad74155efa76d7f5fc1c8d6",
       "path": "rust/native_controls.rs",
       "anchor": "fn snap(",
       "operations": [
@@ -10838,7 +10886,7 @@
       ]
     },
     {
-      "annotationSHA256": "1939cd9b73eb69277ccee0ee4f69cd2b489c7affe1b4b7b23be9959d71553d1d",
+      "annotationSHA256": "0cdb704d0dd1018aaa6e6260d4d6a42eba27ac816d7934e0b559902377ee0600",
       "path": "web/native-controls.mjs",
       "anchor": "function sliderLiftRelease",
       "operations": [
@@ -10856,7 +10904,7 @@
       ]
     },
     {
-      "annotationSHA256": "239ac3794c873d09020641d38c9d29ed3753bba64cf4f062611e396c98665a00",
+      "annotationSHA256": "2bacd02982e66b77652b1a7f2da23903003f6622b85cd5073f036dff5a710c22",
       "path": "rust/native_controls.rs",
       "anchor": "fn slider_lift_release",
       "operations": [
@@ -10874,7 +10922,7 @@
       ]
     },
     {
-      "annotationSHA256": "00549e165b374c8f25e91c629e73995147e4f5f286451fdb51be3cab96a5877d",
+      "annotationSHA256": "64e8ee2badf5a9a175e8ee2d02b1aeaf56eb5ebeb7007543fa35dc499cb627d3",
       "path": "web/native-controls.mjs",
       "anchor": "const step=n.steps?1/n.steps:",
       "operations": [
@@ -10892,7 +10940,7 @@
       ]
     },
     {
-      "annotationSHA256": "a227d03a1015fa9d046b8a2bbb9a52502aa92659d236c5619b0e9f47a1501a50",
+      "annotationSHA256": "5cf29793a88e9307415f590ab3fe9521beed44eb38d8d67cb316756efce1fb30",
       "path": "rust/native_controls.rs",
       "anchor": "let arrow = matches!(key, Key::Left",
       "operations": [
@@ -10910,7 +10958,7 @@
       ]
     },
     {
-      "annotationSHA256": "44587184fe9ebe13e8e5e403ebd27cf35ed76be3457531305c6b43cf499d2ac4",
+      "annotationSHA256": "389dcd8d70fce89bac3ad1d8d6009d9e5b3bef195b2043c7414e67ef81705a7c",
       "path": "web/native-controls.mjs",
       "anchor": "n.increment>0&&n.increment<=1",
       "operations": [
@@ -10928,7 +10976,7 @@
       ]
     },
     {
-      "annotationSHA256": "6b06acc043dbb6f4d5d7eb68b5477a10f5c3177ca0c9971a967ae384f6ae85cc",
+      "annotationSHA256": "e1ef23cec3f0ea51172f907a95541b04902dbc370cb7604c3e4f0c7b73e19057",
       "path": "rust/native_controls.rs",
       "anchor": "n.increment > 0. && n.increment <= 1.",
       "operations": [
@@ -10946,7 +10994,7 @@
       ]
     },
     {
-      "annotationSHA256": "9f5e397a2d278a78f23e21674be913428c07752b448094009a4fd1be4aacf8d8",
+      "annotationSHA256": "c26c4e8567f3c8ffc7c996bafeb942d91f65a07de4116a4a5c55d66aef5310d8",
       "path": "web/native-controls.mjs",
       "anchor": "n.increment>0&&n.increment<=1",
       "operations": [
@@ -10964,7 +11012,7 @@
       ]
     },
     {
-      "annotationSHA256": "c517598aa6b649cccae9bf5fa346e31b47b16edfec0c660f4e9d012a24a76d7e",
+      "annotationSHA256": "4c6d290be5ec496da84887655b884b229238bcb787bdd2594f1a99914b650d93",
       "path": "rust/native_controls.rs",
       "anchor": "let arrow = matches!(key, Key::Left",
       "operations": [
@@ -11368,7 +11416,7 @@
       ]
     },
     {
-      "annotationSHA256": "5d13ae750284a8fa44378ed10c3490d4ae4ff92cf16919da4b9a386c2ec930ec",
+      "annotationSHA256": "18df1f618c0e70eeb12e27f07684c8001bfacfa74dd728bbda6ed3ba44a16dba",
       "path": "web/native-controls.mjs",
       "anchor": "export function nativeButtonRadius",
       "operations": [
@@ -11437,7 +11485,7 @@
       ]
     },
     {
-      "annotationSHA256": "d8771e50643a831459f5c8c0d4f964a63498980cfba05f4e91d7e384b6ba3443",
+      "annotationSHA256": "c7898254b85b6edac7fc408cf71d380844e6a7d5782ccdad5c7a063018c41119",
       "path": "rust/native_controls.rs",
       "anchor": "pub fn button_size_optics",
       "operations": [
@@ -11647,7 +11695,7 @@
       ]
     },
     {
-      "annotationSHA256": "320af75f3fd8fc2c619e33176265f8c46bfa24ad275cb85ab7f0990ba57d4608",
+      "annotationSHA256": "9bd5c8fdeed9857d59959dce7dc56fd5d3f1670c04e01faa965b8464060891f9",
       "path": "rust/lib.rs",
       "anchor": "fn sparse_axis_weights",
       "operations": [
@@ -11989,7 +12037,7 @@
       ]
     },
     {
-      "annotationSHA256": "fa8a461d12415312c06462e7255f92ad2d0bedede6bfc5a60e5970be0bd1e089",
+      "annotationSHA256": "452ba6b4e1cddcdc5716034c4e28d5099fb70a4e73e423aa493de8147c739b11",
       "path": "rust/lib.rs",
       "anchor": "pub fn uniform_rgb",
       "operations": [
@@ -12567,7 +12615,7 @@
       ]
     },
     {
-      "annotationSHA256": "f495a702bf5ca978a0dbd82a779e368608850c2e2b7488d856213adbd9dd8cca",
+      "annotationSHA256": "3f61495f2e1a9da8f8efa376b8620cf0083dfff941d9b53049ade07f07de0187",
       "path": "rust/lib.rs",
       "anchor": "/// Retained private CPU mode predicate",
       "operations": [
@@ -12596,7 +12644,7 @@
       ]
     },
     {
-      "annotationSHA256": "28f86acd66464ead8ea767bab00d838f684b72630fe796770f0a6b66056d02a9",
+      "annotationSHA256": "2f5dd87c7f110c8f2eefb435777c732f03c113fe2ba72e002a6b4d96cd185c0d",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_materialize(",
       "operations": [
@@ -12667,7 +12715,7 @@
       ]
     },
     {
-      "annotationSHA256": "cbeb4427469ed71d7f04c0662b13f631034004912537328471442e6849f76a10",
+      "annotationSHA256": "e5d37e9c1822a1b85e971cee7ed99c52c5f78abfc56de98ec9f9b52286c1692f",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_prefix",
       "operations": [
@@ -12717,7 +12765,7 @@
       ]
     },
     {
-      "annotationSHA256": "db1cb68869dcd21608313758c5b76e4806bf4b1d78c4ecb9890810429844ae1b",
+      "annotationSHA256": "cc02d5f391f7fff744f86e2e73f1b5a12e6df2729fe682f17a8bb9a641cbb2c2",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_select_shape",
       "operations": [
@@ -12767,7 +12815,7 @@
       ]
     },
     {
-      "annotationSHA256": "972ecaba1c285015fd1c587ff79e4dd276e48250c445c01ce475b5dcfe660dd8",
+      "annotationSHA256": "9f47e1309c25b58e28e591fda1e9d52e67fc5bf30c6ea46d4a40ba6657517efd",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_scissor",
       "operations": [
@@ -12817,7 +12865,7 @@
       ]
     },
     {
-      "annotationSHA256": "bc2ff843d7b2494bfe0ef277bf519aed45367f70a5415db431853763a4220370",
+      "annotationSHA256": "5955ad8187e7746d97b7c7db6bf813498a7acd7a0f272ebc1f590a2e71aeb456",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_prepare",
       "operations": [
@@ -12867,7 +12915,7 @@
       ]
     },
     {
-      "annotationSHA256": "a6e363f537f17ccaf282de6e32951e3e022bed9f4f212e7c04c9de60dca5a7a8",
+      "annotationSHA256": "201653c9c61912ec9a53488832b7bd5d05443a8906bc8a93ce64d1cc8014eb07",
       "path": "rust/lib.rs",
       "anchor": "fn native_sdf_grid",
       "operations": [
@@ -12896,7 +12944,7 @@
       ]
     },
     {
-      "annotationSHA256": "a2c069b42c4613b8ab05dd8acbed62f061d0df7d9a2209d36aeb9ce088d156d7",
+      "annotationSHA256": "5fc498de1dcad5b1615c3056e38a6edeec8998b653cf5281c3b158872725778e",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_relations",
       "operations": [
@@ -12907,7 +12955,7 @@
       ]
     },
     {
-      "annotationSHA256": "8ffb9f566958cef3c59dd48f07d15b5c472964950beb18e6a9f9e097848278a6",
+      "annotationSHA256": "0ababf0672eb6d0d828f4fc030b20873ae6ade6742cbe9326e57c380c54beb7c",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_rect_transform",
       "operations": [
@@ -12940,7 +12988,7 @@
       ]
     },
     {
-      "annotationSHA256": "7595e2f9917fafa01e6eaae1ca4d668eecc84ac8ebac9ba3078317b0dae79e43",
+      "annotationSHA256": "c48aa0d7178c1e97341840679d805e468fa3b9f48fcf70d2e455977054e46358",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_mounted_shape_route",
       "operations": [
@@ -12953,7 +13001,7 @@
       ]
     },
     {
-      "annotationSHA256": "41327f13e9f28ba86246506f0ce01d07f1cf26ca7b2d252d57063ed75ec44d8a",
+      "annotationSHA256": "2be743b10ea58ebcb989126ba1a3feca75f96c4e69cbd49564c231833eeaba39",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_public_analytic_radius_candidate",
       "operations": [
@@ -12992,7 +13040,7 @@
       ]
     },
     {
-      "annotationSHA256": "0cdb978a4dcf60f9d9e16ad33585bafd7de9e6b3a6e33522e075e61a397d6aec",
+      "annotationSHA256": "d849473a2121c53fdfa97d514310f08feab37b2cbedca818d4c7bc558c4164d6",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_resolved_grid_v1",
       "operations": [
@@ -13003,7 +13051,7 @@
       ]
     },
     {
-      "annotationSHA256": "b50c9010467a9bc9930db4b35df5bc0334c56dba066fe4f9e0d967e9e60f32e1",
+      "annotationSHA256": "814d779aa1fd53ba2e79c95a56fa98618ae8d6a9c0d88ea4ff71273cfec3df75",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_draw_bindings_v1",
       "operations": [
@@ -13036,7 +13084,7 @@
       ]
     },
     {
-      "annotationSHA256": "b1a45cf1a354cce068f18b35c7a0800d7b4e9a076c9cfaa34a8134886e64379c",
+      "annotationSHA256": "ff23520f8134dc4936c57742fc2232560d02e8063b7e92007fca0fe8258ee012",
       "path": "rust/lib.rs",
       "anchor": "pub fn native_sdf_mesh_v1(",
       "operations": [
@@ -13086,7 +13134,7 @@
       ]
     },
     {
-      "annotationSHA256": "62ecffffba48f986278ec2872544126899537ecd0d3c63044cb25abb39a08517",
+      "annotationSHA256": "1f433fefa20ddd8d6b80fd52e930acd3880f1dfefb30dbb27f516911ba0842b7",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -13156,7 +13204,7 @@
       ]
     },
     {
-      "annotationSHA256": "264becf7e269a8b61b47edb04d9f0648f434eddc07e47c5a3d10fd2e2c3bacf0",
+      "annotationSHA256": "4fa35fbe20b753d52c0ab1c53657afcdd6ab98613a9ef1751c8b2da61b43fcf3",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -13166,7 +13214,7 @@
       ]
     },
     {
-      "annotationSHA256": "349429067ddd5f4b3798f273bd01b73fd19d4084f8d098a705686b24484d7be9",
+      "annotationSHA256": "dd448359a3948234ec873a8203316097c134e03c3244f21e6a6c8b9a9c0748a9",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -13240,7 +13288,7 @@
       ]
     },
     {
-      "annotationSHA256": "ae212157d90c3a2df9a68a465c548c208d3fa1677afe4a8b2c77fa3e4a1b1d91",
+      "annotationSHA256": "81233876c385c06fdb3db1945bf9428c83dbe8cf508e8191e66f41195c6c6ceb",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -13301,7 +13349,7 @@
       ]
     },
     {
-      "annotationSHA256": "a1d9863e1934eb1eebf7ba6c23554bf99091b906bd6b81625a5a024255253c0c",
+      "annotationSHA256": "7b752413617d07e1cae5f95cb874f21a02b8e9e2f716ac6db5e77476fb0990c4",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -13514,7 +13562,7 @@
       ]
     },
     {
-      "annotationSHA256": "3e9e595e12b3788894559b054479916025942f5e1a085f1dbcdae3babaf0cdbe",
+      "annotationSHA256": "b04fb6ad1da110e6614101b95a97c2c4dffff03117d6f09c26eb344f3fc7eb42",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -13700,7 +13748,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc0bbc95a97c46d799a060efcde1cd44eeb63656fea7bc581d626f5bfe7247c1",
+      "annotationSHA256": "85376887da346a9e6a051ba5d534fecebc51c1a040b6494643d402e6d0efcf50",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -13782,7 +13830,7 @@
       ]
     },
     {
-      "annotationSHA256": "c253c603285c1275ea6645eba6612478a3fc88242890a3f4147b0fa6beab6ec5",
+      "annotationSHA256": "a6c2072524f01b6a543bd25104763161a05b517270e7d4d3ee4edae8178cade2",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -13852,7 +13900,7 @@
       ]
     },
     {
-      "annotationSHA256": "103bde359ca2bda7d0242c7dccc7fef739cf0cfb0ecfdea663fa9f6547cd4f18",
+      "annotationSHA256": "35b46e6eb4fe97e096997156763e6d3d51a542777359b14fdd8b5b531fca44c6",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -13932,7 +13980,7 @@
       ]
     },
     {
-      "annotationSHA256": "336f95178b1fba750f9dc6ed25fa80ef40a3873ee72b9518889292e6828c0bca",
+      "annotationSHA256": "5702b385acab522c9dc29b9ab917c91645fcabbd67b4f07b8227c7f89439430e",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -14167,7 +14215,7 @@
       ]
     },
     {
-      "annotationSHA256": "8408811dea7f6d91e9d2e196afc0096edbe4149687e494bb24d882b743e38d02",
+      "annotationSHA256": "081168f2aac0c1b26420556de2022851fede4da6f62e97a7975a4d15cc8d969d",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -14267,7 +14315,7 @@
       ]
     },
     {
-      "annotationSHA256": "3258cdf41346a7e29b4af6c8ae4d27107e50a170ca487c82c6e5be28f0da5494",
+      "annotationSHA256": "2261f7acd0be09f71fc93195d0485b1f08dd14b2b06cda51551603ad9172667a",
       "path": "types/index.d.mts",
       "anchor": "export interface FiniteSpatialFrame",
       "operations": [
@@ -14336,7 +14384,7 @@
       ]
     },
     {
-      "annotationSHA256": "55d5851fec10a00f4fc68a88d52ff09cad9b35e955a06572ae0e466cf7d4acfd",
+      "annotationSHA256": "874179be1d0373abaaa737cabd70f65c9e358280d1a175de43bec9e322c1c43d",
       "path": "rust/lib.rs",
       "anchor": "resolved_animation_schedule,",
       "operations": [
@@ -14388,7 +14436,7 @@
       ]
     },
     {
-      "annotationSHA256": "db88647c24e77ca833f5f98ab798f7e677f90ab7dc890c6dc72b3b104a3cd4f1",
+      "annotationSHA256": "de5e57cc6a1e5fc3ecdea89cfc1012dcb6aa4b0e6ed48efc3a669b2fcfc621c3",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedAnimationStackWrapper=",
       "operations": [
@@ -14433,7 +14481,7 @@
       ]
     },
     {
-      "annotationSHA256": "47f0e8086aecf404a6c508c096d584464e6b355de0266c29cfb10983e790231c",
+      "annotationSHA256": "efb16eb8317d34854e59e3570b17bd8a72be7ac998ae4bf1cb0cea5381156d14",
       "path": "rust/lib.rs",
       "anchor": "resolved_temporal_dispatch,",
       "operations": [
@@ -14490,7 +14538,7 @@
       ]
     },
     {
-      "annotationSHA256": "e60069a174b41e62e3cf88e3feb3f7a7b013e55b7222807d94e417f449503661",
+      "annotationSHA256": "305a03df627117c0809bce6d9f4fe74fbde0ecece06798fd0287e92238a0b04d",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedTemporalState",
       "operations": [
@@ -14528,7 +14576,7 @@
       ]
     },
     {
-      "annotationSHA256": "51b9e4a34bb17c06b110dcd5145f816b5c957fcb66edcecafad6366d40ff22a3",
+      "annotationSHA256": "624630a45392753e055b2cffed095b7d2cad131e0fcbfad7d436b88ccd7f11e6",
       "path": "rust/lib.rs",
       "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
       "operations": [
@@ -14584,7 +14632,7 @@
       ]
     },
     {
-      "annotationSHA256": "51201dd4ef1a1732d4e08b2659068e8f898d94acb5701339c5f35deb52105558",
+      "annotationSHA256": "e550efa6c98c2bcd7aaee3ec92cbdac31e26bc97d9fa7eb23b171f71806e8042",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationPreset(",
       "operations": [
@@ -14612,7 +14660,7 @@
       ]
     },
     {
-      "annotationSHA256": "f5e043311cf7edd2774ecf7a2afd7ccb069117754bf0f573693a1b6439025bd4",
+      "annotationSHA256": "1147e3f99e6435860e2d1884f153d549740d7a78557b3aa9f1968811a2f1838c",
       "path": "rust/lib.rs",
       "anchor": "resolved_native_animation_descriptor, resolved_native_animation_preset,",
       "operations": [
@@ -14696,7 +14744,7 @@
       ]
     },
     {
-      "annotationSHA256": "3df3fdba2d19135477cf2322761d50d6eec9ef129818ac10e05b8ea0d1b1aa52",
+      "annotationSHA256": "6db5e311b60ac60364a03ade1e4c7982f6792b393fb97358865cd7e166714871",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationDescriptor(",
       "operations": [
@@ -14759,7 +14807,7 @@
       ]
     },
     {
-      "annotationSHA256": "c256b61d1c3c1d7cf548cf268dfb6c98b1d08e685de9ea0bc0afa2150c5374dd",
+      "annotationSHA256": "3c17fb7c27efa392fc6c9fc0560c68ad8d89af850ef99d05c4e4811102368621",
       "path": "rust/lib.rs",
       "anchor": "ResolvedMaterialStyleKey, ResolvedMaterialVector,",
       "operations": [
@@ -14843,7 +14891,7 @@
       ]
     },
     {
-      "annotationSHA256": "49f944710268951faeee036631f3c965b0e7e4f6acdfeb52135cf063a892cd18",
+      "annotationSHA256": "8a1549a50ccd90fa6488c4344b2bf262b3e907cc831a08ef775ffc798ab228d9",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialVector {",
       "operations": [
@@ -14903,7 +14951,7 @@
       ]
     },
     {
-      "annotationSHA256": "1ffd392897ec47abacc7b8fa613f84d7809e2a1d381602b24eb3ca2c30c068fc",
+      "annotationSHA256": "df388b910ca2fceaec9626276aa5e28128ed0e75d2d7e120b3befb9d64465446",
       "path": "rust/lib.rs",
       "anchor": "ResolvedMaterialSpringState,",
       "operations": [
@@ -14975,7 +15023,7 @@
       ]
     },
     {
-      "annotationSHA256": "4e4ecc39d511fa36dc82d8357bbc652e43a08157dfa9e3ccde2bf982b07ace22",
+      "annotationSHA256": "a27e21b0ccef4e87f0c71b9c694209428b771edd10bcf86cd5dc674c19218b44",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialSpringState {",
       "operations": [
@@ -15023,7 +15071,7 @@
       ]
     },
     {
-      "annotationSHA256": "c305e54b2243b2912fed6d32f6cddccbdf5e3121f050eff8a3721f251e535b2f",
+      "annotationSHA256": "7af2e8eafc1be432a9870d8d4a606852102fb4e7fe2e5c3a1eb3c8edd02d9036",
       "path": "rust/lib.rs",
       "anchor": "native_resolved_container_transfer,",
       "operations": [
@@ -15059,7 +15107,7 @@
       ]
     },
     {
-      "annotationSHA256": "7de4372374c99f2795bb230485b2d26de8e8fa6793c1e538c698f3f4a8cb1feb",
+      "annotationSHA256": "3476ea438f0767c7d15bbbf02535cbc5d5489a59c3438ed73b447e477a872926",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerTransferOwner",
       "operations": [
@@ -15095,7 +15143,7 @@
       ]
     },
     {
-      "annotationSHA256": "c0a77db9ec6c9ac6c500726a469a0532127461a16da1151e1b52b9e8143e493d",
+      "annotationSHA256": "55a20722cfc8b97710dcf2df19346e1065644525b5faadf4c3c8dc718f4d69b7",
       "path": "rust/lib.rs",
       "anchor": "native_resolved_container_morph,",
       "operations": [
@@ -15131,7 +15179,7 @@
       ]
     },
     {
-      "annotationSHA256": "df76b74a7c2479b7331396f0bf018df5c2f78032e31fb8964395a6604096a4f2",
+      "annotationSHA256": "4846018f9638e15ba14b47daae0d8f06ec4e5d0887424a8e1df56534cc5fd527",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerMorphStart",
       "operations": [
@@ -15155,7 +15203,7 @@
       ]
     },
     {
-      "annotationSHA256": "822f59374c92acdddd6baa580ae8d81fbdc148aaa9e48fd88841e8e054277943",
+      "annotationSHA256": "2c88ad9e91d46bd926287952f6a25782265b0e20ca38b5469eaf3a16c4b50143",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeOwnedViewHitTest",
       "operations": [
@@ -15164,7 +15212,7 @@
       ]
     },
     {
-      "annotationSHA256": "91c25c49e698e9e882a19b7863c1542540b2edce885a46117832684e835cf349",
+      "annotationSHA256": "03f3cbb136bb8cf30fbcefc13240a9753b061fcf540ce6793cdf09cbab165aea",
       "path": "web/native-interaction.mjs",
       "anchor": "export function nativeOwnedControlAction",
       "operations": [
@@ -15173,7 +15221,7 @@
       ]
     },
     {
-      "annotationSHA256": "0e32d885f07f1aa46444e2b959ed7c74acfec63f90aae41770ca03b365afbe74",
+      "annotationSHA256": "986f6485f1e82319f4f149320ff6b39adbed234596a3736a860681be9ba88cb4",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn owned_view_hit_test",
       "operations": [
@@ -15182,12 +15230,52 @@
       ]
     },
     {
-      "annotationSHA256": "58ae3b3560d70ba18cb8524bd2aec1b35d8a458970c0043b4d6c39f6dcb993bf",
+      "annotationSHA256": "1164c0d6d19014c2d82b96d13d33d0335bc95f6d448e949dcbdea9a2aff640d2",
       "path": "rust/native_interaction.rs",
       "anchor": "pub fn owned_control_action",
       "operations": [
         "event-dispatch",
         "time-transaction"
+      ]
+    },
+    {
+      "annotationSHA256": "c0570cd4aad6003179888c854f0b88ee01f45aa53ee9093f4c216081166af796",
+      "path": "web/native-interaction.mjs",
+      "anchor": "export function nativeButtonAppearance",
+      "operations": [
+        "event-press",
+        "event-optics",
+        "feedback-dynamic-face"
+      ]
+    },
+    {
+      "annotationSHA256": "4c9963219d31ec097d1574c1f7fa7a7a548e9ca06179bd2a36c3e23938260b40",
+      "path": "web/native-controls.mjs",
+      "anchor": "function buttonAppearance",
+      "operations": [
+        "event-press",
+        "event-optics",
+        "feedback-dynamic-face"
+      ]
+    },
+    {
+      "annotationSHA256": "a23c855d06ce60da44158b30b9f86577c9eb03619a9947e79cdbd2c4dec5eeb4",
+      "path": "rust/native_interaction.rs",
+      "anchor": "pub fn resolved_appearance",
+      "operations": [
+        "event-press",
+        "event-optics",
+        "feedback-dynamic-face"
+      ]
+    },
+    {
+      "annotationSHA256": "43e364b33a32aab77d620afc66db63ca07b686be8d0b16cb278220815c3c7183",
+      "path": "rust/native_controls.rs",
+      "anchor": "pub fn render_frame_with_button_appearance",
+      "operations": [
+        "event-press",
+        "event-optics",
+        "feedback-dynamic-face"
       ]
     }
   ],

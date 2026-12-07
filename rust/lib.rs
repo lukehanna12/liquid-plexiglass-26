@@ -1975,7 +1975,6 @@ pub mod components {
         pub use crate::native_controls::menu_replay_bytes;
         pub use crate::native_controls::native_button_radius;
         pub use crate::native_controls::optics;
-        pub use crate::native_controls::render_frame;
         pub use crate::native_controls::slider_thumb_matrix;
         pub use crate::native_controls::slider_thumb_optics;
         pub use crate::native_controls::timing;
@@ -1995,10 +1994,13 @@ pub mod components {
         pub use crate::native_controls::State;
         pub use crate::native_controls::Style;
         pub use crate::native_controls::DEFAULT_ACCENT;
-        pub use crate::native_interaction::appearance;
+        pub use crate::native_controls::{render_frame, render_frame_with_button_appearance};
         pub use crate::native_interaction::ButtonAppearance;
         pub use crate::native_interaction::ButtonEvent;
         pub use crate::native_interaction::ButtonState;
+        pub use crate::native_interaction::{
+            appearance, resolved_appearance, ResolvedButtonAppearance,
+        };
         pub use crate::native_interaction::{
             owned_control_action, OwnedControlAction, OwnedControlValue,
         };

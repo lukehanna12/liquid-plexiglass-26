@@ -10,7 +10,10 @@ pub struct ButtonAppearance {
 }
 
 fn matrix(scheme: Scheme, a: f32) -> [f32; 20] {
-    let s = if scheme == Scheme::Dark { 1. } else { -1. };
+    matrix_with_bias(if scheme == Scheme::Dark { 1. } else { -1. }, a)
+}
+
+fn matrix_with_bias(s: f32, a: f32) -> [f32; 20] {
     [
         1., 0., 0., 0., s, 0., 1., 0., 0., s, 0., 0., 1., 0., s, 0., 0., 0., a, 0.,
     ]
@@ -30,9 +33,39 @@ pub fn appearance(scheme: Scheme, pressed: bool) -> ButtonAppearance {
     }
 }
 
+/// Caller-resolved native matrix operands; not an automatic focus/feedback law.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ResolvedButtonAppearance {
+    pub bias: f32,
+    /// Idle alpha is required. Pressed alpha may use the observed endpoint law.
+    pub text_alpha: Option<f32>,
+}
+
+pub fn resolved_appearance(
+    pressed: bool,
+    resolved: ResolvedButtonAppearance,
+) -> Result<ButtonAppearance, crate::Error> {
+    if !resolved.bias.is_finite() || resolved.bias.abs() > 1. {
+        return Err(crate::Error("invalid resolved button bias"));
+    }
+    let alpha = match resolved.text_alpha {
+        Some(a) => a,
+        None if pressed => (1. - 0.025 * (f64::from(resolved.bias) + 1.)) as f32,
+        None => return Err(crate::Error("explicit idle alpha required")),
+    };
+    if !alpha.is_finite() || !(0. ..=1.).contains(&alpha) {
+        return Err(crate::Error("invalid resolved button alpha"));
+    }
+    Ok(ButtonAppearance {
+        text_matrix: matrix_with_bias(resolved.bias, alpha),
+        overlay_matrix: pressed.then(|| matrix_with_bias(resolved.bias, 0.08)),
+        backdrop_scalars_unchanged: None,
+    })
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ButtonState {
-    tracking: bool,
+    pub(crate) tracking: bool,
     pub pressed: bool,
     pub activate: bool,
 }

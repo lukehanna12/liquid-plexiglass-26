@@ -5,6 +5,9 @@ use crate::{
     control_evidence as evidence,
     native_appearance::{self, Vibrant},
     native_filter::{self, Binding},
+    native_interaction::{
+        self, ButtonAppearance, ButtonEvent, ButtonState, ResolvedButtonAppearance,
+    },
     public::{Effect, Glass, PublicShape, Scheme},
     shell::{Layer, LayerKind},
     Color, Error, Result, Vec2, Viewport,
@@ -1079,23 +1082,34 @@ impl State {
                     n.choose(input.index);
                 }
             }
-            Kind::Button => match event {
-                Event::Down => {
-                    n.tracking = input.inside;
-                    n.pressed = input.inside;
-                    n.phase = if input.inside {
-                        Phase::Tracking
-                    } else {
-                        Phase::Idle
-                    };
+            Kind::Button => {
+                let b_event = match event {
+                    Event::Down => Some(ButtonEvent::Down),
+                    Event::Move => Some(ButtonEvent::Move),
+                    Event::Up => Some(ButtonEvent::Up),
+                    _ => None,
+                };
+                if let Some(b_event) = b_event {
+                    let b = ButtonState {
+                        tracking: n.tracking,
+                        pressed: n.pressed,
+                        activate: false,
+                    }
+                    .advance(b_event, input.inside);
+                    n.tracking = b.tracking;
+                    n.pressed = b.pressed;
+                    n.activate = b.activate;
+                    if event == Event::Down {
+                        n.phase = if input.inside {
+                            Phase::Tracking
+                        } else {
+                            Phase::Idle
+                        };
+                    } else if event == Event::Up {
+                        n.stop();
+                    }
                 }
-                Event::Move => n.pressed = n.tracking && input.inside,
-                Event::Up => {
-                    n.activate = n.tracking && input.inside;
-                    n.stop();
-                }
-                _ => {}
-            },
+            }
             Kind::Segmented | Kind::GlassSegmented | Kind::ToolbarSegmented => match event {
                 Event::Down => {
                     n.tracking = input.inside && n.allowed(input.index);
@@ -2432,6 +2446,38 @@ pub fn render_frame(
     view: &Viewport,
     binding: Option<&Binding>,
 ) -> Result<Vec<Color>> {
+    render_frame_impl(l, source, source_rect, view, binding, None)
+}
+
+/// Compose the resolved button overlay with the existing optical renderer.
+/// Text masks remain host-owned, and all other binding fields are explicit.
+pub fn render_frame_with_button_appearance(
+    l: &ControlLayout,
+    source: &MipSource,
+    source_rect: Rect,
+    view: &Viewport,
+    binding: Option<&Binding>,
+    resolved: ResolvedButtonAppearance,
+) -> Result<Vec<Color>> {
+    let g = l
+        .glass
+        .as_ref()
+        .filter(|g| l.kind == Kind::Button && matches!(g.profile, Style::Regular | Style::Clear))
+        .ok_or(Error(
+            "resolved appearance requires regular or clear button",
+        ))?;
+    let a = native_interaction::resolved_appearance(g.pressed, resolved)?;
+    render_frame_impl(l, source, source_rect, view, binding, Some(a))
+}
+
+fn render_frame_impl(
+    l: &ControlLayout,
+    source: &MipSource,
+    source_rect: Rect,
+    view: &Viewport,
+    binding: Option<&Binding>,
+    resolved_button: Option<ButtonAppearance>,
+) -> Result<Vec<Color>> {
     let rate = view.density * view.magnification;
     let n = view
         .width
@@ -2643,9 +2689,18 @@ pub fn render_frame(
                     }
                     if mask.as_ref().unwrap().solid_sample(p)?[3] > 0. && l.kind == Kind::Button {
                         for role in ["tint", "overlay"] {
-                            if let Some((m, clamp_limit)) =
-                                button_matrix(g.profile, l.scheme, g.pressed, role)
-                            {
+                            let matrix = button_matrix(g.profile, l.scheme, g.pressed, role);
+                            let matrix = if role == "overlay" {
+                                match resolved_button {
+                                    Some(a) => {
+                                        a.overlay_matrix.and_then(|m| matrix.map(|(_, c)| (m, c)))
+                                    }
+                                    None => matrix,
+                                }
+                            } else {
+                                matrix
+                            };
+                            if let Some((m, clamp_limit)) = matrix {
                                 q = native_appearance::vibrant_color_matrix(Vibrant {
                                     source_alpha: 1.,
                                     sampled: source.sample(
