@@ -3047,15 +3047,25 @@
       "rule": "Explicit finite f64 logical elapsed time and wrapper composition, integer repeat count and child-nil transition; transaction flags/identities are discrete. Pass 21 nested repeats read one incoming start/cycle snapshot and write on unwind; resolved per-modifier value history and marked owned-view write/drain protocol. Negative local elapsed remains explicit. Native child elapsed lies on observed host binary64 lattice, but requested renderer time, display-link stamps and callback measurement are distinct; 28 incompatible candidate origin brackets. Pass 21 strengthening connects explicit resolved scalar time and transaction history to finite spatial attachments; independent unmarked registration/depth controls do not authorize automatic scheduling. Reject exhausted state; no inferred physical clock or unrestricted scheduler.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-cross-merge/receipt.json",
         "evidence/qualification/native-time-scheduling-v1/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
         "native/time-scheduling-v1/replay.py",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cross-merge.py",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-animation-selection.test.mjs",
+        "tests/native_animation_selection.rs"
       ],
-      "registeredSourcePaths": [],
-      "residual": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open."
+      "registeredSourcePaths": [
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs"
+      ],
+      "residual": "Native family dispatch and public wrapper rejection of velocity/merge plus repeat state qualified in retained explicit contexts; automatic selection, arbitrary wrappers and private routing remain open. Pass 22: 26 public named descriptors, 48 mounted transaction configurations, 180 checkpoints and 1,560 sampled solver observations; explicit public preset mapping qualified. Automatic private/control-specific selection remains open."
     },
     {
       "id": "time-circular-animation-resolved",
@@ -3063,16 +3073,21 @@
       "contract": "circular",
       "rule": "Retained binary64 circular sqrt expression order; Float32 vector velocity has separately rounded factors, Float64 scalar and pair order differs. Nonfinite derivative/velocity represented as absent, not fabricated zero.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-circular-analytic.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_circular_analytic.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved."
+      "residual": "Explicit finite circular timing animation with inclusive duration, zero duration or after-duration nil, derivative-based velocity and scalar/generic vector operation-order distinction. Nonfinite velocities excluded, automatic producer and arbitrary contexts unresolved. Pass 22 adds 60 zero-target endpoint controls, including 24 terminal and 9 singular-velocity observations; no broader private selection claim."
     },
     {
       "id": "time-circular-value-resolved",
@@ -3080,17 +3095,22 @@
       "contract": "circular",
       "rule": "Retained binary64 circular sqrt expression order; Float32 vector velocity has separately rounded factors, Float64 scalar and pair order differs. Nonfinite derivative/velocity represented as absent, not fabricated zero.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
         "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-circular-analytic.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_circular_analytic.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded."
+      "residual": "Explicit resolved circular ease-in, ease-out and ease-in-out value and finite derivative arithmetic on [0,1], no cubic quantization. Nonfinite derivative represented as absent; out-of-domain and automatic curve selection excluded. Pass 22 adds 39 sampled resolved value/derivative controls; original proof scope unchanged."
     },
     {
       "id": "time-clock",
@@ -3157,16 +3177,25 @@
       "contract": "cubic",
       "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cubic-timing.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-cubic-timing.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_cubic_timing.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open."
+      "residual": "Finite explicit cubic timing controls, scalar Float32 and Float64 and retained nested pair handoff; duration endpoint inclusive, zero duration or elapsed greater than duration nil, no animation velocity or fresh logical latch. Automatic transaction and other non-fluid evaluation remain open. Pass 22 public timing preset duration 0.35 and sampled exact cubic outputs; private automatic selection remains open."
     },
     {
       "id": "time-cubic-quantization",
@@ -3174,16 +3203,21 @@
       "contract": "cubic",
       "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cubic-timing.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-cubic-timing.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_cubic_timing.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof."
+      "residual": "Resolved finite cubic value quantization only: exact multiplication by 2^20, round nearest with ties away from zero, multiplication by 2^-20. Root producer, exceptional input and derivative singularities outside proof. Pass 22 preserves exact quantization arithmetic and proof scope; sampled root controls do not establish an unrestricted producer."
     },
     {
       "id": "time-cubic-root-resolved",
@@ -3191,16 +3225,21 @@
       "contract": "cubic",
       "rule": "Resolved binary64 cubic root iteration/fallback; native final quantization multiply 2^20, nearest ties away, multiply 2^-20; vector output typed. Singular derivative absent, no arbitrary root instruction proof or automatic family inference.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-cubic-timing/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cubic-timing.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-cubic-timing.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_cubic_timing.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven."
+      "residual": "Eight Newton iterations, tolerance 2^-20 and fallback bisection reproduce all 25,832 sampled public cubic values and 25,813 finite derivative words. Native helper instruction body not recovered; unrestricted exact root path remains unproven. Pass 22 adds 143 discriminating root/endpoint controls; helper body and unrestricted root proof remain unavailable."
     },
     {
       "id": "time-finish",
@@ -3282,16 +3321,26 @@
       "contract": "analytic",
       "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-circular-analytic.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_circular_analytic.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance."
+      "residual": "Explicit resolved interpolating spring mass, stiffness, damping and relative initial velocity; bounded domain mass [0.125,4], stiffness [1,500], initial velocity [-6,6]. Ratio clamped at critical damping. Host transcendental word equality not unrestricted; scalar32 exact and finite Float64 within 2e-12 relative/absolute tolerance. Pass 22 adds 405 analytic contexts and 9,255 active samples; Apple Python candidate 9,251 exact position words and four within existing 2e-12 tolerance; not a universal libm bound."
     },
     {
       "id": "time-interpolating-logical-clock",
@@ -3299,16 +3348,25 @@
       "contract": "analytic",
       "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-circular-analytic.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_circular_analytic.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded."
+      "residual": "Nominal logical-completion threshold 2*pi/sqrt(stiffness), independent of mass; sticky latch updated only for nonterminal samples. Direct finite ordinary contexts; arbitrary native early finish and wrappers excluded. Pass 22 adds 12,960 boundary observations and explicit unwrapped integration of the logical latch; 11,340 admitted branch decisions; arbitrary native early-finish/wrappers remain excluded."
     },
     {
       "id": "time-interpolating-settling-resolved",
@@ -3316,16 +3374,26 @@
       "contract": "analytic",
       "rule": "Host exp/log/sin/cos and sqrt in resolved finite analytic spring; Float64 tolerance 2e-12; 24 retained one-ULP terminal observations (six distinct contexts) remain bounded and guard terminal decisions. No universal bit exactness or private early-finish claim.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/apple-candidate-residuals.json",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-circular-analytic.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_circular_analytic.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven."
+      "residual": "Undamped no finite terminal time; underdamped logarithmic envelope and critical 0.1-second residual search with later peak guard. 6 distinct underdamped boundary times differ by 1 binary64 ULP on target; guard near predicted underdamped terminal boundary; unrestricted exact gate not proven. Pass 22 retains 1,215 terminal target joins; eight additional distinct underdamped candidate deviations up to two binary64 ULP, 1,620 guarded samples, 11,340 admitted branch decisions. Exact unrestricted terminal gate remains open."
     },
     {
       "id": "time-material-extra-norm-reduction",
@@ -3589,23 +3657,32 @@
       "rule": "Resolved cubic/circular/analytic child contracts are separate; no unrestricted family/parameter selection or exceptional policy.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-circular-analytic/receipt.json",
         "evidence/qualification/native-cubic-timing/receipt.json",
         "evidence/qualification/native-wrapper-transaction/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-circular-analytic.py",
         "native/verify-native-cubic-timing.py",
-        "native/verify-native-wrapper-transaction.py"
+        "native/verify-native-wrapper-transaction.py",
+        "tests/native-animation-selection.test.mjs",
+        "tests/native_animation_selection.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
+        "rust/lib.rs",
         "rust/native_controls.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/control-captures.mjs",
         "web/control-evidence.mjs",
         "web/control-gpu.mjs",
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open."
+      "residual": "Resolved cubic, circular and interpolating spring evaluation recovered within explicit finite domains. Public wrapper semantics, unrestricted root/transcendental/terminal paths, automatic selection and early-finish delegation remain open. Delay/speed/logical and child-nil repeat wrappers now recovered in sampled resolved domains; arbitrary nested repeat stacks and automatic clock scheduling remain open. Pass 22: explicit unwrapped scalar analytic integration and independent Rust/JS replay; 143 cubic, 39 circular, 60 zero-target circular and 12,960 analytic boundary samples. General roots, private routing and transcendental identity remain open."
     },
     {
       "id": "time-response-blend-resolved",
@@ -3705,20 +3782,29 @@
       "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
       "evidence": [
         "docs/BACKDROP_FEEDBACK.md",
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-spring-parameters/receipt.json",
         "evidence/qualification/native-spring-state/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-spring-batch.py",
         "native/verify-native-spring-parameters.py",
         "native/verify-native-spring-state.py",
-        "native/verify-native-vector-merge.py"
+        "native/verify-native-vector-merge.py",
+        "tests/native-animation-selection.test.mjs",
+        "tests/native_animation_selection.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
+        "rust/lib.rs",
+        "rust/public.rs",
+        "types/index.d.mts",
+        "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open."
+      "residual": "Direct resolved spring batch includes stiffness cap, damping and response blend controls; automatic parameter selection and all non-spring coefficients remain open. Public finite duration/bounce constructor mapping now recovered; native automatic context selection remains open. Pass 22: named public default/spring/smooth, snappy, bouncy and interactiveSpring sampled parameters; no private control-specific producer."
     },
     {
       "id": "time-spring-public-parameters",
@@ -3726,20 +3812,25 @@
       "contract": "spring",
       "rule": "Resolved clock and coefficients f64; fixed 1/300 recurrence uses concrete scalar32 or scalar64/pair64 operations, with explicitly narrowed f32 scale, Float32 square before widening norm, ordered pair reduction and inclusive finite scalar terminal comparisons. Preserve logical/normal distinction and retained nonfinite exclusions, no general mixed vector or physical clock inference.",
       "evidence": [
+        "docs/PASS22_HANDOFF.md",
+        "evidence/qualification/native-animation-selection-v1/receipt.json",
         "evidence/qualification/native-spring-parameters/receipt.json",
+        "native/verify-native-animation-selection.py",
         "native/verify-native-cross-merge.py",
         "native/verify-native-spring-batch.py",
         "native/verify-native-spring-parameters.py",
         "native/verify-native-spring-state.py",
         "native/verify-native-vector-merge.py",
+        "tests/native-animation-selection.test.mjs",
         "tests/native-spring-batch.test.mjs",
+        "tests/native_animation_selection.rs",
         "tests/native_spring_batch.rs"
       ],
       "registeredSourcePaths": [
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim."
+      "residual": "Exact public finite duration/bounce constructor conversion for explicit duration, bounce/extraBounce, and blend duration, with infinite damping rejected; no automatic parameter producer or private vector claim. Pass 22 preserves the original proof domain and hash-links retained constructor receipts; sampled public spring presets do not expand that proof."
     },
     {
       "id": "time-spring-recurrence",
