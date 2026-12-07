@@ -13,4 +13,21 @@ const check=(r,native)=>{
 };
 check(JSON.parse(readFileSync(new URL("../evidence/qualification/native-time-scheduling-v1/physical-gpu.json",import.meta.url))),true);
 check(JSON.parse(readFileSync(process.argv[2])),false);
-console.log(JSON.stringify({resolvedPositionAttachmentWords:35448,physicalAndHostedParity:true,sourceBound:true}));
+// Retain the historical feedback qualification and explicitly verify the
+// independently repeated byte-identical reports for the reviewed sources.
+const priorDir="evidence/qualification/native-time-scheduling-v1/";
+const feedbackDir="evidence/qualification/native-feedback-v1/";
+const json=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url)));
+const old=json(priorDir+"feedback-gpu-prior.json"),current=json(feedbackDir+"gpu-receipt.json");
+assert.deepEqual(old.reports,current.reports);
+for(const [p,h] of Object.entries(old.sourceSHA256)){
+ const changed=p==="web/backdrop-feedback.mjs"||p==="rust/backdrop_feedback.rs";
+ const prior=changed?"benchmarks/baselines/native-time-scheduling/"+p.replaceAll("/","-")+".prior":p;
+ assert.equal(hash(prior),h);
+ assert.equal(hash(p),current.sourceSHA256[p]);
+}
+for(const [oldName,newName] of [["apple-webgpu.json","feedback-reducer-requalified.json"],["optics-apple-webgpu.json","feedback-optics-requalified.json"]]){
+ assert.equal(hash(feedbackDir+oldName),old.reports[oldName]);
+ assert.equal(hash(priorDir+newName),old.reports[oldName]);
+}
+console.log(JSON.stringify({resolvedPositionAttachmentWords:35448,physicalAndHostedParity:true,sourceBound:true,feedbackReducerWords:4096,feedbackOpticalChannels:4608}));

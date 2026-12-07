@@ -17,6 +17,10 @@ Clock and renderer experiments are actual owned SwiftUI updates (56 scenes total
 
 The 198,531 direct child elapsed values are on the host binary64 time lattice, but that does not identify the physical clock or its zero point. There are 1,642 display/context intervals with multiple distinct elapsed values. A naive event-begin-to-callback origin bracket fails in 28 renderer witness contexts; the incompatible brackets are retained in the receipt. There are 168 requested offscreen renders, 24 sentinel observations, and no child callbacks inside the recorded renderer intervals. Requested frame times, native elapsed, callback measurement latency and actual presentation are distinct. No active-display timing equivalence is claimed. The physical graph-clock origin/source and scheduling outside the controlled marked protocol remain inaccessible/unresolved; no restricted inspection or bypass was attempted.
 
+## Preserved feedback regression evidence
+
+The additive wrapper/transaction functions changed the two source hashes in the existing feedback GPU receipt, while leaving its runtime feedback paths unchanged. Both original physical Apple GPU checks were independently re-executed on the revised sources: 4,096 exact reducer words and 4,608 optical channels reproduced the prior report bytes exactly. The historical GPU source receipt and identical new reports are preserved in the Pass 21 directory; the existing feedback source receipt now binds the newly qualified sources. The historical feedback trace/arithmetic receipt and report bytes are unchanged. The release gate verifies both source versions and both report hashes.
+
 ## Reproduction and remaining dependencies
 
 Raw gzip JSONL, exact hashes and trace-derived fixture are in `evidence/qualification/native-time-scheduling-v1/`. Verify with `python3 native/time-scheduling-v1/replay.py`, the independent JS/Rust time-scheduling tests, and `LP_NATIVE=1 node scripts/native-time-scheduling-gpu-check.mjs` on the target. Raw logs contain public observations from the owned probes only. The deterministic replay verifies the archived controls; it does not turn finite samples into a native proof.
