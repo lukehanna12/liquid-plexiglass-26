@@ -11,12 +11,20 @@ const physical=JSON.parse(read(root+(strengthening?"physical-frames.json":"physi
 assert.equal(physical.native,true);
 assert.equal(physical.adapter.vendor,"apple");assert.equal(physical.adapter.isFallbackAdapter,false);
 const expected=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl",root+(strengthening?"frames.json":"fixture.json")];
-function check(r){
+const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-feedback.mjs.prior";
+function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/backdrop-feedback.mjs"?priorReducer:p),h,p);
 }
-check(physical);assert.deepEqual(physical.stats,stats);
+check(physical,true);assert.deepEqual(physical.stats,stats);
+const newDir="evidence/qualification/native-material-vector-v2/";
+const qualification=JSON.parse(read(newDir+"receipt.json"));
+const fresh=qualification.physical[strengthening?"physical-strengthening":"physical-baseline"];
+assert.equal(hash(newDir+fresh.path),fresh.sha256);
+const current=JSON.parse(read(newDir+fresh.path));
+assert.equal(current.native,true);assert.equal(current.adapter.vendor,"apple");assert.equal(current.adapter.isFallbackAdapter,false);
+check(current);assert.deepEqual(current.stats,stats);
 const fixture=temporalFrameFixture(strengthening),combined=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
 for(let i=0;i<8;i++){
  const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+(strengthening?"strengthening":"baseline")+"-"+i,"attachment.json")));

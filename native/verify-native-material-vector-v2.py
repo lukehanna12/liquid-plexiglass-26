@@ -105,6 +105,12 @@ def main():
             assert d['frames']==d['changed']==frames and d['channels']==frames*384
             assert 0<=d['maxAbsoluteError']<=2e-4
         for f,h in d['sourceSHA256'].items():verify_source(f,h)
+    x=receipt['physical']['physical-time-scheduling'];b=(P/x['path']).read_bytes();assert sha(b)==x['sha256']
+    d=json.loads(b);assert d['native'] and d['adapter']['vendor']=='apple' and not d['adapter']['isFallbackAdapter']
+    assert d['counts']=={'N':448,'S':12762,'R':384,'A':8123,'T':171,'V':2161,'Q':148,'W':1404,'D':680}
+    assert d['rows']==4431 and d['words']==35448 and d['residuals']==[]
+    for field,path in [('fixtureSHA256','evidence/qualification/native-time-scheduling-v1/replay.tsv'),('reducerSHA256','web/backdrop-feedback.mjs'),('shaderSHA256','web/native-compositor.wgsl')]:
+        verify_source(path,d[field])
     counts={};rows=[]
     for name,r in receipt['batches'].items():
         raw=(P/r['path']).read_bytes();assert sha(raw)==r['sha256']

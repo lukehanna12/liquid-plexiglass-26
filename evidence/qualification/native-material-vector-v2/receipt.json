@@ -43,7 +43,10 @@
     "evidence/qualification/native-environment/receipt.json": "4ee0ffb3025e6e6d5e6555732d2b33c8475eec89bfdb7feab0850ce010ba4200",
     "evidence/qualification/native-animation-strengthening-v1/receipt.json": "484f482fce10791f2ac1095cec76e616f18ffae3aca8d71b7648e2d0af37708b",
     "evidence/qualification/native-feedback-v1/receipt.json": "83ae5b6411d91dd58835471874ac457d6870991a75744430ad99f32f33ecc9b4",
-    "evidence/qualification/native-feedback-v1/gpu-receipt.json": "1d91860b7164cf5b4cd94161f5f0d2a27694c9c96fcdefcccdc2f3781404bfb4"
+    "evidence/qualification/native-feedback-v1/gpu-receipt.json": "1d91860b7164cf5b4cd94161f5f0d2a27694c9c96fcdefcccdc2f3781404bfb4",
+    "evidence/qualification/native-time-scheduling-v1/physical-gpu.json": "a74e4a02211b3e421dc9b3d72bf029e34798d33bb1f2535324372261e054b468",
+    "evidence/qualification/native-temporal-frame-v1/physical-gpu.json": "1c88134b51c6607755668eb663610e1ea624d79998919963394ac4a6c7a21f0e",
+    "evidence/qualification/native-animation-strengthening-v1/physical-frames.json": "3df7632741f7bea81fff1731d51b34e4eb010c242f7095ca8b2a7ad1c93c2381"
   },
   "colorCancellation": {
     "path": "color-cancellation.txt.gz",
@@ -82,6 +85,10 @@
     "physical-feedback-backdrop": {
       "path": "physical-feedback-backdrop.json",
       "sha256": "062f4c25a1107e9ec064ff717516defd81dbf9258374b617ebe4f1aa85366f54"
+    },
+    "physical-time-scheduling": {
+      "path": "physical-time-scheduling.json",
+      "sha256": "76e1beec1c3b0e79712d15001ea5139e9422d9a9b455ca9240b57eb158f0a9d3"
     }
   }
 }
