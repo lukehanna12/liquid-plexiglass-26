@@ -733,3 +733,4 @@ export function nativeWindowFaceClamp(white:number):number;
 export function nativeWindowResolvedAppearance(state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2):WindowResolvedAppearanceV2;
 export function nativeWindowAppearanceBytes(template:Uint8Array,layout:ResolvedFilterInputs["layout"],state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2,gamma:number):Uint8Array;
 export function resolveNativeWindowMaterialBindingV2(binding:NativeBindingWordsV1,inputs:WindowBindingContextV2,state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2):ReturnType<typeof resolveNativeFilter>;
+export function nativeWindowAffineMatrix(white:number,black:number,saturation:number):number[];

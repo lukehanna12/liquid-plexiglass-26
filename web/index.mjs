@@ -20,3 +20,4 @@ export {nativeOwnedControlAction} from "./native-interaction.mjs";
 export {nativeResolvedBackdropStyleFace} from "./native-interaction.mjs";
 
 export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperands,nativeOwnedHover,nativeActiveButtonFiniteMatrix,nativeOwnedPress} from "./native-interaction.mjs";
+export {nativeWindowAffineMatrix} from "./native-affine.mjs";
