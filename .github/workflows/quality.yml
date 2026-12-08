@@ -206,6 +206,7 @@ jobs:
       - run: node scripts/air-optics-gpu-check.mjs
         if: matrix.group == 'air-optics'
       - run: node scripts/window-activation-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
       - run: node scripts/native-window-state-gpu.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/gpu-numeric-check.mjs
