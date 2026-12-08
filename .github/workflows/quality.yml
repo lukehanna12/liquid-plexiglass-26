@@ -74,6 +74,7 @@ jobs:
       - run: python3 native/interaction-v3/qualify-optics.py
       - run: python3 native/window-state-v1/verify.py
       - run: python3 native/window-appearance-v2/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/window-appearance-v3/verify.py
       - run: python3 native/container-v1/verify.py
       - run: python3 native/material-v1/verify.py
       - run: python3 native/tint-v1/verify.py
@@ -124,6 +125,7 @@ jobs:
       - run: node scripts/window-activation-parity.mjs
       - run: node scripts/native-window-state-parity.mjs
       - run: node scripts/native-window-appearance-parity.mjs
+      - run: node scripts/native-window-appearance-v3-parity.mjs
       - run: node scripts/native-controls-parity.mjs
       - run: node scripts/native-interactive-v1-parity.mjs
       - run: node scripts/native-interactive-style-v1-parity.mjs
@@ -212,6 +214,8 @@ jobs:
       - run: node scripts/native-window-state-gpu.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/native-window-appearance-gpu.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-window-appearance-v3-gpu.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/gpu-numeric-check.mjs
         if: matrix.group == 'window-numeric'

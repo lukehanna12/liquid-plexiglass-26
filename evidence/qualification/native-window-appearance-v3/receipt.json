@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / G14G",
+  "sourceCommit": "bcb577559fd0d7ef9ac56cd112ce4d2384577b8b",
+  "counts": {
+    "traceRuns": 4,
+    "traceGraphSamples": 144,
+    "descriptors": 176,
+    "observer": 19,
+    "spring": 124,
+    "exactVectorSubtract": 124,
+    "exactScalarPosition": 119,
+    "mountedObserver": 15,
+    "activationDescriptorGraphJoins": 32,
+    "inactiveDarkObserverBlack": 9,
+    "inactiveHalfExact": 4,
+    "unjoinedSpring": 5,
+    "publicRuns": 4,
+    "publicGraphSamples": 324,
+    "publicExactMatrices": 102,
+    "fullActiveGraphJoins": 39,
+    "publicSettledCandidates": 108,
+    "publicInactiveDarkBlack": 20,
+    "oldBlackResiduals": 11,
+    "candidateBlackResiduals": 0,
+    "oldAlphaResiduals": 4,
+    "candidateAlphaResiduals": 0,
+    "fullInactiveGraphJoins": 20,
+    "publicInactiveHalfExact": 4,
+    "historicalMixedTargetJoins": 4,
+    "retainedInactiveHalfExact": 6
+  },
+  "observerTargets": [
+    {
+      "rgb": [
+        0,
+        0,
+        1
+      ],
+      "target": 0.0625
+    },
+    {
+      "rgb": [
+        0.125,
+        0.375,
+        0.875
+      ],
+      "target": 0.375
+    },
+    {
+      "rgb": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "target": 0.5
+    },
+    {
+      "rgb": [
+        0.875,
+        0.375,
+        0.125
+      ],
+      "target": 0.5
+    }
+  ],
+  "traces": [
+    {
+      "id": "trace-attach-dark-held",
+      "scheme": "dark",
+      "held": true,
+      "counts": {
+        "descriptors": 44,
+        "observer": 5,
+        "spring": 31,
+        "exactVectorSubtract": 31,
+        "exactScalarPosition": 31,
+        "mountedObserver": 4,
+        "activationDescriptorGraphJoins": 8,
+        "inactiveDarkObserverBlack": 4,
+        "inactiveHalfExact": 2
+      }
+    },
+    {
+      "id": "trace-attach-dark",
+      "scheme": "dark",
+      "held": false,
+      "counts": {
+        "descriptors": 46,
+        "observer": 5,
+        "spring": 33,
+        "exactVectorSubtract": 33,
+        "exactScalarPosition": 33,
+        "mountedObserver": 4,
+        "activationDescriptorGraphJoins": 8,
+        "inactiveDarkObserverBlack": 4,
+        "inactiveHalfExact": 2
+      }
+    },
+    {
+      "id": "trace-attach-light-held",
+      "scheme": "light",
+      "held": true,
+      "counts": {
+        "descriptors": 45,
+        "observer": 5,
+        "spring": 32,
+        "exactVectorSubtract": 32,
+        "exactScalarPosition": 27,
+        "mountedObserver": 4,
+        "activationDescriptorGraphJoins": 8,
+        "unjoinedSpring": 5,
+        "inactiveDarkObserverBlack": 1
+      }
+    },
+    {
+      "id": "trace-attach-light",
+      "scheme": "light",
+      "held": false,
+      "counts": {
+        "descriptors": 41,
+        "observer": 4,
+        "spring": 28,
+        "exactVectorSubtract": 28,
+        "exactScalarPosition": 28,
+        "mountedObserver": 3,
+        "activationDescriptorGraphJoins": 8
+      }
+    }
+  ],
+  "historicalRemountReplay": [
+    {
+      "id": "remount-dark.jsonl.gz:d-blue",
+      "q": 0.0625,
+      "branch": "dark",
+      "explicitShadowAlpha": false,
+      "fields": []
+    },
+    {
+      "id": "remount-held-dark.jsonl.gz:h-mixed-b",
+      "q": 0.5,
+      "branch": "dark",
+      "explicitShadowAlpha": false,
+      "fields": []
+    },
+    {
+      "id": "remount-held-dark.jsonl.gz:h-mixed-a",
+      "q": 0.375,
+      "branch": "dark",
+      "explicitShadowAlpha": false,
+      "fields": []
+    },
+    {
+      "id": "remount-held-light.jsonl.gz:h-mixed-a",
+      "q": 0.375,
+      "branch": "light",
+      "explicitShadowAlpha": true,
+      "fields": []
+    },
+    {
+      "id": "remount-held-light.jsonl.gz:h-mixed-b",
+      "q": 0.5,
+      "branch": "light",
+      "explicitShadowAlpha": true,
+      "fields": []
+    },
+    {
+      "id": "remount-light.jsonl.gz:d-blue",
+      "q": 0.0625,
+      "branch": "dark",
+      "explicitShadowAlpha": false,
+      "fields": [
+        "Face",
+        "Shadow",
+        "Bleed",
+        "ShadowOpacity",
+        "MaxHeadroom",
+        "vibrancy"
+      ]
+    }
+  ],
+  "residuals": [
+    {
+      "id": "dark-discovery.jsonl.gz:case-5:mount-repeat",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "light-discovery.jsonl.gz:case-2:mount-repeat",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "light-discovery.jsonl.gz:case-4:mount-repeat",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "light-discovery.jsonl.gz:case-4:inactive-late",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "light-discovery.jsonl.gz:case-4:return-late",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "light-held.jsonl.gz:case-3:mount-repeat",
+      "fields": [
+        "Face"
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "evidence/qualification/native-window-appearance-v2/fixtures.json": "5360ab0afb0285223cf246f2fe25123a033348beea4e81dea77fe7f084ac8e02",
+    "evidence/qualification/native-window-appearance-v2/remount-dark.jsonl.gz": "0dd2f0e3f35ab14c0eb18a645948331073b5438777291bb524dbbdf6dfdf70eb",
+    "evidence/qualification/native-window-appearance-v2/remount-held-dark.jsonl.gz": "f989718e02c2f7af532b8ee2bd80542fc2fd94de5b43b3e1a9f55121c15a431c",
+    "evidence/qualification/native-window-appearance-v2/remount-held-light.jsonl.gz": "1e0842258d657f334c01f07e80e7446e8d5adb43a9f4b6796caa12c0d3d45fea",
+    "evidence/qualification/native-window-appearance-v2/remount-light.jsonl.gz": "8df4e1cfe68af6950adf87fa3837b5c8d4bdf03aa9cac7cb4bdc8099769c396a",
+    "evidence/qualification/native-window-appearance-v3/OwnedAppearance.Info.plist": "95127b7103c8fafa1a543c641fc4832b5b8c50fdb76063c79628e6c339043694",
+    "evidence/qualification/native-window-appearance-v3/OwnedAppearance.swift": "ea75f154ecdaec693f92f91b4cafae40e6e31a871296bd5577094fd4eaf1b6d5",
+    "evidence/qualification/native-window-appearance-v3/OwnedTrace.Info.plist": "07b95a37560d66a86fb5e2cd1758b550cf8ad95dda28b35738dedfb2d47695cf",
+    "evidence/qualification/native-window-appearance-v3/OwnedTrace.swift": "9e8b3d008b65e25fa96f9eec002fb0ea384bd7de54c43232d7609d3ad417e9f6",
+    "evidence/qualification/native-window-appearance-v3/dark-discovery.jsonl.gz": "1560ed21c55882e16f5068d3c5c5b6d8da20881d11e39761e70122feaf5de003",
+    "evidence/qualification/native-window-appearance-v3/dark-held.jsonl.gz": "83b19905ae34ad8af654d09e54c72bbf1520f6e00d3f299eaa0a07eb063c5dfd",
+    "evidence/qualification/native-window-appearance-v3/light-discovery.jsonl.gz": "55645c88af454cd8861d04bb0242e7abd415d289e3cd19b75f9845de834daff1",
+    "evidence/qualification/native-window-appearance-v3/light-held.jsonl.gz": "02eca924eda701048d075f3b71c3042218aa27d25211e2f53484b20e325eac92",
+    "evidence/qualification/native-window-appearance-v3/observe_owned.py": "1268e6d74b40848cf91344965d368cb884d9146d58bdfa253c6c5a29be976892",
+    "evidence/qualification/native-window-appearance-v3/observe_owned_dark_held.py": "00b4f335e9f6ef380ad4e4cd5e429a7eb7777385a6db2bcceea76207eee9b435",
+    "evidence/qualification/native-window-appearance-v3/observe_owned_light.py": "74084f05a3a2f2a6b44274a50174ba93f992f9848fa7a2f76be05381b77c6530",
+    "evidence/qualification/native-window-appearance-v3/observe_owned_light_held.py": "fc109fcd3b8572736983442d3e6ce799fd831efe702e04215cfb7adeda290674",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-dark-held.jsonl.gz": "a1cb379c319fc70fbf9202a2f4546cbf5beb229473add071381a8a2e43d80632",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-dark-held.log.gz": "44c5611d60508d4054e3a82eb07d0bcc92938f71f8a9040dab95eec3a94c2e8b",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-dark.jsonl.gz": "026efdf12549d63c4bfaa1be5c7b7238f380a0bd9cc12b45fe3fa975eee7657a",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-dark.log.gz": "8c1dcca6dece976613115408ff21c866b9cf05fdf85e35cf03ee1342a9d22621",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-light-held.jsonl.gz": "8241630f1b59c6b5f9710ac9e85b29d10b95e5dc9d74891b9921e9ae59faecfb",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-light-held.log.gz": "5f0b241bfa76ff3684e3929131d0bcd86e661645a7859c5856b79604e0ddd04c",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-light.jsonl.gz": "8dcd3793b6721b35d9dc4be241dc949e75a66b61886d0e5d149e97af1a78fc83",
+    "evidence/qualification/native-window-appearance-v3/trace-attach-light.log.gz": "10575ca8b3f731b403474baded4ca5d821e3de62169bd12afeef80490d2e3f21",
+    "evidence/qualification/native-window-appearance-v3/trace-dark.jsonl.gz": "bc232333282693c885428db786a4333a941c9d32f132da451acf0778c84f9095",
+    "evidence/qualification/native-window-appearance-v3/trace-dark.log.gz": "ce49709a421428705c420328bfdd75c59b53ac54c82acd30dc9d76ae766d049b",
+    "native/verify-native-material-vector-v2.py": "34c3ce1b4b810de1f7b0b7968eab837b9e3981a02286df92530aebfac4e044bf",
+    "native/verify-native-spring-batch.py": "76ce2980753f85bc2e6ae9005460d2d5726474eee71999b8453a90d6d2652b18",
+    "native/window-appearance-v2/verify.py": "472767786afa02b6a5ff2c6257e046819a933db846e8cde5885664d6776264fe"
+  },
+  "scope": "Resolved compact settled activation; observer target and spring subtraction joins in owned processes; no native activation solver or source footprint. Public checkpoint phase is not solver time. Historical residuals and failed launch retained."
+}

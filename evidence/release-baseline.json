@@ -2115,7 +2115,7 @@
       "anchor": "export function inactiveWindowProfile",
       "scope": "Bounded default inactive face profiles from sampled controls; exact host-resolved face overrides defaults.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2123,7 +2123,7 @@
       "anchor": "export function inactiveWindowUniforms",
       "scope": "Logical source rectangle and scale are host inputs; finite endpoint defaults extend measured controls; explicit binding permits exact native parameters.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2131,7 +2131,7 @@
       "anchor": "export function windowActivationState",
       "scope": "Host-driven discrete activation state is a portable transaction abstraction, not a recovered native event scheduler.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2139,7 +2139,7 @@
       "anchor": "export function requestWindowActivation",
       "scope": "Revision-based transaction staging and interruption policy are authored host integration behavior.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2147,7 +2147,7 @@
       "anchor": "export function commitWindowActivation",
       "scope": "Revision checks and commit semantics are authored, not measured compositor timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2155,7 +2155,7 @@
       "anchor": "export function windowAppearanceWeight",
       "scope": "Optional linear continuous weight is authored, not a measured native timing curve.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2163,7 +2163,7 @@
       "anchor": "export function windowGlassForeground(",
       "scope": "Observed vibrancy suppression; tint defaults are bounded and custom matrices may be supplied.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2171,7 +2171,7 @@
       "anchor": "export async function renderWindowGlassFrame",
       "scope": "Independent endpoint evaluations and premultiplied interpolation are an authored continuous transition, not native compositor timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2179,7 +2179,7 @@
       "anchor": "export function nativeWindowCapturedBinding",
       "scope": "Raw binding captures are finite measured endpoints; source remapping and inactive singular-lane normalization are documented interpretations.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "web/window-appearance.mjs",
@@ -2187,7 +2187,7 @@
       "anchor": "export function windowGlassForegroundQuery",
       "scope": "Host supplies geometry and coverage; no native foreground mask recovery is claimed.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b"
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2195,7 +2195,7 @@
       "anchor": "pub fn inactive_window_profile(",
       "scope": "Bounded default inactive face profiles from sampled controls; exact host-resolved face overrides defaults.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2203,7 +2203,7 @@
       "anchor": "pub fn inactive_window_uniforms(",
       "scope": "Logical source geometry and scale are host inputs; finite endpoint defaults extend measured controls.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2211,7 +2211,7 @@
       "anchor": "pub struct WindowActivation",
       "scope": "Revisioned host transaction is authored integration behavior, not native timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2219,7 +2219,7 @@
       "anchor": "pub fn window_appearance_weight(",
       "scope": "Optional linear weight is authored, not a measured native timing curve.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2227,7 +2227,7 @@
       "anchor": "pub fn window_glass_foreground(",
       "scope": "Observed vibrancy suppression; tint defaults bounded and host matrices supported.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2235,7 +2235,7 @@
       "anchor": "pub fn render_window_glass_frame(",
       "scope": "Independent endpoint evaluations with authored premultiplied blend; not recovered compositor timing.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2243,7 +2243,7 @@
       "anchor": "pub fn native_window_captured_binding(",
       "scope": "Finite measured binding; source remapping and inactive singular-lane normalization are documented interpretations.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "rust/window_appearance.rs",
@@ -2251,7 +2251,7 @@
       "anchor": "pub fn window_glass_foreground_query(",
       "scope": "Host-resolved foreground coverage and geometry; native mask not recovered.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc"
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362"
     },
     {
       "path": "web/air-optics.mjs",
@@ -2522,7 +2522,7 @@
       "line": 166,
       "anchor": "Resolved native Double operands multiply before Float32 transport.",
       "scope": "Explicit resolved native Double transform and surface operand product before Float32 factor transport in inactive-window fallback. Corrects Rust/JS disagreement for fractional host inputs; no automatic native scale or timing producer inferred.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3928,7 +3928,7 @@
       "line": 86,
       "anchor": "export function windowGlassForeground(",
       "scope": "Host-confirmed inactive public descriptor selects measured neutral matrix; actual sample/destination and mask supplied by host. Not active hue or positive tint composition proof.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "mixed"
     },
     {
@@ -5104,7 +5104,7 @@
       "line": 177,
       "anchor": "function observedSelection(o){",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5112,7 +5112,7 @@
       "line": 204,
       "anchor": "export function commitNativeWindowMaterial(",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5120,7 +5120,7 @@
       "line": 209,
       "anchor": "export function nativeWindowStateScalars(",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5128,7 +5128,7 @@
       "line": 215,
       "anchor": "export function nativeWindowStateBinding(",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5136,7 +5136,7 @@
       "line": 440,
       "anchor": "pub struct NativeWindowObservation {",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5144,7 +5144,7 @@
       "line": 477,
       "anchor": "pub struct NativeWindowMaterialState {",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5152,7 +5152,7 @@
       "line": 546,
       "anchor": "pub fn captured_binding(",
       "scope": "Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5160,23 +5160,23 @@
       "line": 612,
       "anchor": "pub fn native_window_face_clamp(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/window_appearance.rs",
-      "line": 629,
+      "line": 635,
       "anchor": "pub fn resolved_appearance(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "rust/window_appearance.rs",
-      "line": 848,
+      "line": 868,
       "anchor": "pub fn resolve_material_binding(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -5184,23 +5184,23 @@
       "line": 227,
       "anchor": "export function nativeWindowFaceClamp(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/window-appearance.mjs",
-      "line": 233,
+      "line": 239,
       "anchor": "export function nativeWindowResolvedAppearance(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
       "path": "web/window-appearance.mjs",
-      "line": 277,
+      "line": 287,
       "anchor": "export function resolveNativeWindowMaterialBindingV2(",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged.",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -10683,6 +10683,24 @@
       "baselineSource": "benchmarks/baselines/native-window-appearance-v2/types-api-appearance-matrices.d.mts.prior",
       "reviewedSource": "benchmarks/baselines/native-window-appearance-v2/types-api-appearance-matrices.d.mts.reviewed",
       "scope": "Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged."
+    }
+  ],
+  "nativeWindowAppearanceV3Changes": [
+    {
+      "path": "rust/window_appearance.rs",
+      "priorGitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
+      "baselineSource": "benchmarks/baselines/native-window-appearance-v3/rust-window_appearance.rs.prior",
+      "reviewedSource": "benchmarks/baselines/native-window-appearance-v3/rust-window_appearance.rs.reviewed",
+      "scope": "Pass 28 continuation: bounded settled inactive-dark compact black and fill-alpha operation ordering, independently observed mixed-source observer targets, exact 48/52-point controls; old explicit override retained, dynamic branch/light shadow and native timing/source unresolved; default renderer unchanged."
+    },
+    {
+      "path": "web/window-appearance.mjs",
+      "priorGitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
+      "baselineSource": "benchmarks/baselines/native-window-appearance-v3/web-window-appearance.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/native-window-appearance-v3/web-window-appearance.mjs.reviewed",
+      "scope": "Pass 28 continuation: bounded settled inactive-dark compact black and fill-alpha operation ordering, independently observed mixed-source observer targets, exact 48/52-point controls; old explicit override retained, dynamic branch/light shadow and native timing/source unresolved; default renderer unchanged."
     }
   ]
 }

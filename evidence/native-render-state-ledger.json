@@ -660,10 +660,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously. Pass 28: all 286 retained and 567 fresh owned actual 2x graph observations match existing explicit extrema arithmetic for 31,561 numeric and 1,706 Boolean fields, including outer/inner/blur/shadow/SDR/holding/bleed. Committed scheme/activity now hands off to explicit scalar producer. Active clamp (three fresh words), adaptive face (six fresh tuples), private scale/capture and active fractional analysis remain unqualified. Historical material residuals not waived.",
-      "qualification": "Pass 28: all 286 retained and 567 fresh owned actual 2x graph observations match existing explicit extrema arithmetic for 31,561 numeric and 1,706 Boolean fields, including outer/inner/blur/shadow/SDR/holding/bleed. Committed scheme/activity now hands off to explicit scalar producer. Active clamp (three fresh words), adaptive face (six fresh tuples), private scale/capture and active fractional analysis remain unqualified. Historical material residuals not waived. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously. Pass 28: all 286 retained and 567 fresh owned actual 2x graph observations match existing explicit extrema arithmetic for 31,561 numeric and 1,706 Boolean fields, including outer/inner/blur/shadow/SDR/holding/bleed. Committed scheme/activity now hands off to explicit scalar producer. At the original Pass 28 checkpoint, active clamp (three fresh words) and adaptive face (six fresh tuples) were unqualified; the subsequent v2 strengthening qualified bounded resolved appearance and clamp, not arbitrary automatic selection. Private scale/capture and active fractional analysis remain unqualified. Historical material residuals not waived. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28: all 286 retained and 567 fresh owned actual 2x graph observations match existing explicit extrema arithmetic for 31,561 numeric and 1,706 Boolean fields, including outer/inner/blur/shadow/SDR/holding/bleed. Committed scheme/activity now hands off to explicit scalar producer. Active clamp (three fresh words), adaptive face (six fresh tuples), private scale/capture and active fractional analysis remain unqualified. Historical material residuals not waived. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "material-blur-radius",
@@ -748,10 +752,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open.",
-      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Finite grayscale lattice and off-grid selection; arbitrary color, geometry and dynamic behavior. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16 adds observed static 128x84 Regular/Clear capsule automatic selection and zero-alpha optical identity for uniform opaque decoded bytes. Arbitrary color reduction and dynamic selection remain open. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "material-face-matrix",
@@ -785,10 +793,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open.",
-      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Native affine YCC matrix and filled half packing; exact domain beyond retained controls. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 16: 144 independent native center RGB lanes agree with the existing half-face construction for 128x84 capsule; no general dynamic matrix producer. Continuation: 9 of 144 RGBA16Float face-word residuals retained, including cancellation; no new general face selection. Further continuation: exact automatic uniform encoded sRGB 1/32 lattice face-to-positive-tint handoff at inactive 128x84 capsule, 432 face and 432 tint RGB lanes; paired-face interior 4,576,320 exact comparisons at least 2 logical points inside, 445 residuals in wider 1-point interior. General source, active hue, resource, feedback and edge remain unresolved. V4 follow-up supersedes the earlier nine half-face and retained byte-composition residuals in their tested domains using the effective uniform half diamond, style-specific RGB snap and separately quantized BGRA8 premultiplied tint/alpha readback. 348 owned invisible static grids, 20,592 exact center RGB, 199,019,712 exact original-source interior RGB lanes at least two logical points inside 18 realized style/shape/dimension combinations in two formats and schemes, 233,920 matrix words; finite sampled colors with no 1/32 API gate. Ordinary positive tint auto-selection with explicit host inactivity, exact recognized uniform byte source, qualified geometry and single noninteractive effect; unresolved fringe remains a documented portable interpolation. 399 actual animated frame observations with 4,788 exact source-to-output RGB lanes given each effect's own resolved face inputs and effective tint alpha; separate untinted pairing fails 222 lanes during combined scheme/source/alpha transition, explained by differing observed face ownership. Automatic continuous clock, arbitrary source and geometry, edge coverage, actual native resource bindings, active hue, custom fill/glow and feedback remain open. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "material-clear-face",
@@ -996,10 +1008,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved.",
-      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Observed hysteresis ranges and branch controls; arbitrary material branch policy. Pass 13: Six settled face branch outputs including two cross-context outcomes; arbitrary material selection, branch-crossing animation and native event policy remain unresolved. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "feedback-target",
@@ -1013,9 +1029,14 @@
         "docs/BACKDROP_FEEDBACK.md",
         "docs/NATIVE_FEEDBACK_V1.md",
         "evidence/qualification/native-feedback-v1/receipt.json",
-        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity."
+      "limitation": "Finite material target lattice and face mappings; general dynamic target generation. Pass 13: Six exact settled black/white/alpha triples, including two distinct delegate/observer lattices; no general dynamic target producer or resource identity. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": " Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "feedback-dynamic-face",
@@ -1058,10 +1079,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open. Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer. Passes 26–27 strengthening: translated idle-alpha endpoint candidate 3/154 original residuals but 6/154 new held-out residuals versus zero with original interpolation. Six alternative coefficient order/precision variants across 118 retained joins fail exact recovery; 48 retained coefficient residuals remain. No candidate installed.",
-      "qualification": "Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Four noninterrupted trajectories; 52 differing scalar words, crossing and retarget behavior not proved. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 13: 211 descriptor observations, 18 exact settled scalars; 4608 resolved optical channels on physical Apple WebGPU (max 1.1920928955078125e-7). Prior 52 dynamic residuals (15 black, 7 white, 30 alpha), interruption/cross-branch timing and vector completion remain open. Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer. Passes 26–27 strengthening: translated idle-alpha endpoint candidate 3/154 original residuals but 6/154 new held-out residuals versus zero with original interpolation. Six alternative coefficient order/precision variants across 118 retained joins fail exact recovery; 48 retained coefficient residuals remain. No candidate installed. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 27: matched two repetitions of varying-background event and no-event controls, 32 vs 31 changed descriptor/fill snapshots per process, 16 changed scalar keys, event-exclusive attribution rejected. 34/154 idle-alpha candidate residuals distinct from prior dynamic-face residuals. Explicit face operands only; notification/retarget schedule and full binding lineage remain open. Pass 27 strengthening: Matched background perturbation with and without direct events: four identical observer targets each; 58 exact residual subtractions (24 two-style mixed), 58/58 continuous pre-settling positions exact across eight observed target contexts; isolated zero-seed >1s candidate fails (three words) as a negative control; 67/174 light-face candidate descriptor fields differ (14 black, 22 white, 31 alpha), including mixed branch transitions. Actual residual/descriptor joins, not producer proof or wall-clock recovery. Pass 27 strengthening: four matched traces, 118 exact continuous private vector positions; weighted two-style candidate reduces 143 to 48 discrepancies in 354 coefficients. Exact mixed white only, 48/48; 14 black, 3 single-style white, 31 alpha residuals retained. Explicit observed black and fill, no automatic blend selector or unrestricted descriptor producer. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "time-clock",
@@ -1655,10 +1680,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: actual public app hide/resign/unhide (four processes) and visible resign/reactivation (four owned aux-app pairs); 40 main-notification/profile commit joins and 14 scheme-request/commit joins. AppActive alone and key focus alone are insufficient state selectors; stale nested-loop/frontmost disagreements rejected. Not physical click dispatch or private clock/activation scheduler. No blocked analysis retry.",
-      "qualification": "Pass 28: actual public app hide/resign/unhide (four processes) and visible resign/reactivation (four owned aux-app pairs); 40 main-notification/profile commit joins and 14 scheme-request/commit joins. AppActive alone and key focus alone are insufficient state selectors; stale nested-loop/frontmost disagreements rejected. Not physical click dispatch or private clock/activation scheduler. No blocked analysis retry. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: actual public app hide/resign/unhide (four processes) and visible resign/reactivation (four owned aux-app pairs); 40 main-notification/profile commit joins and 14 scheme-request/commit joins. AppActive alone and key focus alone are insufficient state selectors; stale nested-loop/frontmost disagreements rejected. Not physical click dispatch or private clock/activation scheduler. No blocked analysis retry. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28: actual public app hide/resign/unhide (four processes) and visible resign/reactivation (four owned aux-app pairs); 40 main-notification/profile commit joins and 14 scheme-request/commit joins. AppActive alone and key focus alone are insufficient state selectors; stale nested-loop/frontmost disagreements rejected. Not physical click dispatch or private clock/activation scheduler. No blocked analysis retry. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "event-optics",
@@ -1954,10 +1983,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: 15 actual owned 2x processes, 567 admitted samples, 186 notifications, 40 exact main-notification/profile commit joins, 14 scheme request/commit joins. 84 keyless-main active, 60 visible inactive-app, 62 field focus, 39 hidden. Actual visible app resign/return in four owned auxiliary-app pairs. 25 activity and 14 scheme immediate lag checkpoints; no layer animation keys. Explicit host revision includes scheme, rejects inconsistent state and fractional active. First observed commit timing is sampled, not native duration. Full certification hard blocked by active fractional, private timing and resource/material gaps.",
-      "qualification": "Pass 28: 15 actual owned 2x processes, 567 admitted samples, 186 notifications, 40 exact main-notification/profile commit joins, 14 scheme request/commit joins. 84 keyless-main active, 60 visible inactive-app, 62 field focus, 39 hidden. Actual visible app resign/return in four owned auxiliary-app pairs. 25 activity and 14 scheme immediate lag checkpoints; no layer animation keys. Explicit host revision includes scheme, rejects inconsistent state and fractional active. First observed commit timing is sampled, not native duration. Full certification hard blocked by active fractional, private timing and resource/material gaps. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: 15 actual owned 2x processes, 567 admitted samples, 186 notifications, 40 exact main-notification/profile commit joins, 14 scheme request/commit joins. 84 keyless-main active, 60 visible inactive-app, 62 field focus, 39 hidden. Actual visible app resign/return in four owned auxiliary-app pairs. 25 activity and 14 scheme immediate lag checkpoints; no layer animation keys. Explicit host revision includes scheme, rejects inconsistent state and fractional active. First observed commit timing is sampled, not native duration. Full certification hard blocked by active fractional, private timing and resource/material gaps. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28: 15 actual owned 2x processes, 567 admitted samples, 186 notifications, 40 exact main-notification/profile commit joins, 14 scheme request/commit joins. 84 keyless-main active, 60 visible inactive-app, 62 field focus, 39 hidden. Actual visible app resign/return in four owned auxiliary-app pairs. 25 activity and 14 scheme immediate lag checkpoints; no layer animation keys. Explicit host revision includes scheme, rejects inconsistent state and fractional active. First observed commit timing is sampled, not native duration. Full certification hard blocked by active fractional, private timing and resource/material gaps. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "window-material",
@@ -1981,10 +2014,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: retained 286 and fresh 567 model observations replay all 37 numeric and two Boolean scalar fields (31,561 and 1,706); 11,340 fresh base matrix words exact. Activity based on observed app/main/visible; separate requested and committed scheme/activity selects existing explicit scalar/foreground and original 240x48 central binding. 96 projected Rust/JS/physical Apple GPU frames, 4,992 channels, 48 changed and 34 unchanged lag frames; CPU parity 7.452365469173827e-8 and GPU 5.960464477539063e-8. Three fresh active clamp words and six adaptive face tuples not inferred. No native display, fractional active or automatic adaptive selection proof; hard full-release-certification blocker.",
-      "qualification": "Pass 28: retained 286 and fresh 567 model observations replay all 37 numeric and two Boolean scalar fields (31,561 and 1,706); 11,340 fresh base matrix words exact. Activity based on observed app/main/visible; separate requested and committed scheme/activity selects existing explicit scalar/foreground and original 240x48 central binding. 96 projected Rust/JS/physical Apple GPU frames, 4,992 channels, 48 changed and 34 unchanged lag frames; CPU parity 7.452365469173827e-8 and GPU 5.960464477539063e-8. Three fresh active clamp words and six adaptive face tuples not inferred. No native display, fractional active or automatic adaptive selection proof; hard full-release-certification blocker. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: retained 286 and fresh 567 model observations replay all 37 numeric and two Boolean scalar fields (31,561 and 1,706); 11,340 fresh base matrix words exact. Activity based on observed app/main/visible; separate requested and committed scheme/activity selects existing explicit scalar/foreground and original 240x48 central binding. 96 projected Rust/JS/physical Apple GPU frames, 4,992 channels, 48 changed and 34 unchanged lag frames; CPU parity 7.452365469173827e-8 and GPU 5.960464477539063e-8. Three fresh active clamp words and six adaptive face tuples were not inferred at the original checkpoint; see the subsequent bounded v2 resolved appearance/clamp and v3 settled-domain qualifications. No native display, fractional active or automatic adaptive selection proof; hard full-release-certification blocker. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28: retained 286 and fresh 567 model observations replay all 37 numeric and two Boolean scalar fields (31,561 and 1,706); 11,340 fresh base matrix words exact. Activity based on observed app/main/visible; separate requested and committed scheme/activity selects existing explicit scalar/foreground and original 240x48 central binding. 96 projected Rust/JS/physical Apple GPU frames, 4,992 channels, 48 changed and 34 unchanged lag frames; CPU parity 7.452365469173827e-8 and GPU 5.960464477539063e-8. Three fresh active clamp words and six adaptive face tuples not inferred. No native display, fractional active or automatic adaptive selection proof; hard full-release-certification blocker. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "optics-program-select",
@@ -2152,10 +2189,14 @@
         "docs/PASS28_APPEARANCE_STRENGTHENING.md",
         "evidence/qualification/native-window-appearance-v2/receipt.json",
         "native/window-appearance-v2/verify.py",
-        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json",
+        "docs/PASS28_ACTIVATION_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v3/receipt.json",
+        "evidence/qualification/native-window-appearance-v3/physical-gpu.json",
+        "native/window-appearance-v3/verify.py"
       ],
-      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Pass 28: actual owned window state-to-model amount/height and opacity matches active .2*d/.125*d and Regular Float32(.3) vs Clear zero, inactive zero. Explicit state-selected original central binding (not inferred active fractional or other geometry); 96 projected frames, 4,992 channels, independently reproduced by Rust/JS/physical Apple WGSL. 48 changed, 34 lag frames unchanged. No new native draw lineage, active fractional/curved/mode-5 or authoritative G14G proof.",
-      "qualification": "Pass 28: actual owned window state-to-model amount/height and opacity matches active .2*d/.125*d and Regular Float32(.3) vs Clear zero, inactive zero. Explicit state-selected original central binding (not inferred active fractional or other geometry); 96 projected frames, 4,992 channels, independently reproduced by Rust/JS/physical Apple WGSL. 48 changed, 34 lag frames unchanged. No new native draw lineage, active fractional/curved/mode-5 or authoritative G14G proof. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged."
+      "limitation": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Pass 28: actual owned window state-to-model amount/height and opacity matches active .2*d/.125*d and Regular Float32(.3) vs Clear zero, inactive zero. Explicit state-selected original central binding (not inferred active fractional or other geometry); 96 projected frames, 4,992 channels, independently reproduced by Rust/JS/physical Apple WGSL. 48 changed, 34 lag frames unchanged. No new native draw lineage, active fractional/curved/mode-5 or authoritative G14G proof. Pass 28 continuation: direct observer targets for four formerly unjoined mixed-color remount controls (two explicit light shadow fills); 20 exact new inactive-dark black and fill-alpha controls, six original q=.5 fallback words now reproducible at 48/52 points. Original light-blue mixed state and six new face-matrix candidate residuals retained. No unrestricted feedback/branch, activation solver, original resource or fractional-scale proof.",
+      "qualification": "Pass 28: actual owned window state-to-model amount/height and opacity matches active .2*d/.125*d and Regular Float32(.3) vs Clear zero, inactive zero. Explicit state-selected original central binding (not inferred active fractional or other geometry); 96 projected frames, 4,992 channels, independently reproduced by Rust/JS/physical Apple WGSL. 48 changed, 34 lag frames unchanged. No new native draw lineage, active fractional/curved/mode-5 or authoritative G14G proof. Pass 28 strengthening: 3,645 graph clamp joins (15 clamp words); 97 exact model rows with six explicit inactive-black residual inputs, 49/54 remounts qualified, 42/48 activation checkpoints without that fallback, 320 retained appearance words and 194 independently generated projected frames with explicit Context and settled feedback. Static Clear and large Regular select from committed activity; compact branch/target and light shadow fill remain bounded. Source footprint, private solver and original compositor lineage unestablished; fractional active exclusion unchanged. Pass 28 continuation: 468 owned graph samples, 19 observer words, 124 exact concrete vector subtractions, 119 exact scalar spring positions, 32 activation descriptor-graph joins, 59 exact settled dark-branch graphs, 118 projected physical Apple WebGPU frames (9,440 channels; max 8.940696716308594e-8). Explicit source/Context; no native activation solver or original mounted frame inference."
     },
     {
       "id": "optics-shadow",
@@ -4795,7 +4836,7 @@
     },
     {
       "path": "rust/window_appearance.rs",
-      "gitBlob": "d4067313d294b5a95997dcd270dc9730ada54cfc",
+      "gitBlob": "23a052ec5d70d7644b08939817153006e3b50362",
       "classification": "mixed",
       "operations": [
         "time-retarget",
@@ -6533,7 +6574,7 @@
     },
     {
       "path": "web/window-appearance.mjs",
-      "gitBlob": "9028069ab84f9cd44a23bcfdc763d66d72ffa40b",
+      "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603",
       "classification": "mixed",
       "operations": [
         "time-retarget",
@@ -10152,7 +10193,7 @@
       ]
     },
     {
-      "annotationSHA256": "4cf6dd937321e9b34193411c1509d91f00e26a1531f2d2cf78e5659ee9986327",
+      "annotationSHA256": "6624ab5609e6186db7f13f69a54e82329c83dd99cee2a6e53a4c1ae0f2419543",
       "path": "web/window-appearance.mjs",
       "anchor": "export function inactiveWindowProfile",
       "operations": [
@@ -10163,7 +10204,7 @@
       ]
     },
     {
-      "annotationSHA256": "1923f35e1971f7109c289507ffac356468c2c64613c3ab7c1f25ebdf3b8ddcc1",
+      "annotationSHA256": "9819fbd521f66070918b9c0e96446bcfdbf1a3e157fcd4725c7c58c791f608a5",
       "path": "web/window-appearance.mjs",
       "anchor": "export function inactiveWindowUniforms",
       "operations": [
@@ -10174,7 +10215,7 @@
       ]
     },
     {
-      "annotationSHA256": "6d64a5435687bdfbf43758a44742151add3c0a11677da0b646f117a8203f1b87",
+      "annotationSHA256": "2fb6e04f5d8cab46c3e141c53a77b30759551ae9a68228fec8c0963f9091d9cc",
       "path": "web/window-appearance.mjs",
       "anchor": "export function windowActivationState",
       "operations": [
@@ -10185,7 +10226,7 @@
       ]
     },
     {
-      "annotationSHA256": "0554193174de76ef38e1157b3fcf604e9ffb2f88903f7f092f0a231d826fa5a9",
+      "annotationSHA256": "a34057edb9a35d96f34ad0180ca9edb66699fc18701e97605fec3036173e603a",
       "path": "web/window-appearance.mjs",
       "anchor": "export function requestWindowActivation",
       "operations": [
@@ -10196,7 +10237,7 @@
       ]
     },
     {
-      "annotationSHA256": "9011777459703b533bbbcc9e05d2c29d0dc3ead467e1687dafd7decef8a2d6ec",
+      "annotationSHA256": "011d8259c2f6c8c168939e7ca14f7ac5f8603d25c51c407725f86b49a16e5744",
       "path": "web/window-appearance.mjs",
       "anchor": "export function commitWindowActivation",
       "operations": [
@@ -10207,7 +10248,7 @@
       ]
     },
     {
-      "annotationSHA256": "2da2072952be5f3329ca9ff15ab08c5446607f5b0a14650c9aab9772b1f3d48c",
+      "annotationSHA256": "33c8eb76a90534e2c9948def0c84007d3dd3ecb21cfa62c9e6b18c170f795547",
       "path": "web/window-appearance.mjs",
       "anchor": "export function windowAppearanceWeight",
       "operations": [
@@ -10218,7 +10259,7 @@
       ]
     },
     {
-      "annotationSHA256": "55444b9b600050d6e3b8ff697e8817ba946d47edd9123be4531f9dddad39c6f2",
+      "annotationSHA256": "931509b0ff6628279230222568978867af335f4043279d2fc6f79a1a0704d047",
       "path": "web/window-appearance.mjs",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -10229,7 +10270,7 @@
       ]
     },
     {
-      "annotationSHA256": "a30199b83fec0d05df5565dfcb60743bf6fe3a46bdcb0fbbcbae41cb6bbe5ff7",
+      "annotationSHA256": "df646f9ba93f3bd1d8910bc8641634ecd2b00fe19275daa13b7ef18679e671b4",
       "path": "web/window-appearance.mjs",
       "anchor": "export async function renderWindowGlassFrame",
       "operations": [
@@ -10240,7 +10281,7 @@
       ]
     },
     {
-      "annotationSHA256": "e8ad40260b64bd20ae2742ff0d619117d7270d57aadcfb87ed8f34dca3cee813",
+      "annotationSHA256": "22723fd734b8facdcd05da2fe29e56a5e3ff9f79fd49bced84ee33e42382f2e8",
       "path": "web/window-appearance.mjs",
       "anchor": "export function nativeWindowCapturedBinding",
       "operations": [
@@ -10251,7 +10292,7 @@
       ]
     },
     {
-      "annotationSHA256": "0cd5b004bf654926a099c50eac3b6defbd7439d592a776f38e0ac705ef551681",
+      "annotationSHA256": "7edfff547933a06a698222ce9c2a07272cbc41ece503356b61a952e33528cafd",
       "path": "web/window-appearance.mjs",
       "anchor": "export function windowGlassForegroundQuery",
       "operations": [
@@ -10262,7 +10303,7 @@
       ]
     },
     {
-      "annotationSHA256": "44dc40d0ab06e149818588e0ae0f06223041a26d3bd118d823a5fe1462db66c6",
+      "annotationSHA256": "cd714f893e89e69d881bb229f76c12c8f8b7626efa79c8b8985ac2ecd1ee4b24",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn inactive_window_profile(",
       "operations": [
@@ -10273,7 +10314,7 @@
       ]
     },
     {
-      "annotationSHA256": "3e55bf5a2852e513258787ca8dfff3d13b668f4349f5c06ebd1df6b48cf11448",
+      "annotationSHA256": "165f8d887140390b246a4b8a50bdb8405ee87edfdccacc957d50a5a92b2386cf",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn inactive_window_uniforms(",
       "operations": [
@@ -10284,7 +10325,7 @@
       ]
     },
     {
-      "annotationSHA256": "d3b9e598f1d8a42d860fe12f66952400a16cae787cc503b3dfb8092b0ca218d0",
+      "annotationSHA256": "27464783d2c3aacb0e554ad1704e4d21c5be10f1d3e3a6ee9cd82bab89a6bac7",
       "path": "rust/window_appearance.rs",
       "anchor": "pub struct WindowActivation",
       "operations": [
@@ -10295,7 +10336,7 @@
       ]
     },
     {
-      "annotationSHA256": "e8929b559768a4db632b64505fd7b63637f94f6e4dc655b058832cbcf0c47b42",
+      "annotationSHA256": "494500f7fe04ef80886f571e0bb93d0e175d6b48db7a4f4ac2cffef5a8d6a6c0",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn window_appearance_weight(",
       "operations": [
@@ -10306,7 +10347,7 @@
       ]
     },
     {
-      "annotationSHA256": "b2592bb620764cbe1e75ef1178104f3253b5bb190e07bd12c6b81fa195ab77c5",
+      "annotationSHA256": "4e383510a8391bab153eb1763bf88fefe3e3fb1c5e2307e6e8d9d12c4e4e68f5",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn window_glass_foreground(",
       "operations": [
@@ -10317,7 +10358,7 @@
       ]
     },
     {
-      "annotationSHA256": "17e2f7b1a4e2c88a92aace65f09cfa7aa02ab3f08d40b89780fa1180881c3f37",
+      "annotationSHA256": "57823839b3271bf00081c62581e7acb4b0eefa0f253fe8131cde8345d6880fd0",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn render_window_glass_frame(",
       "operations": [
@@ -10328,7 +10369,7 @@
       ]
     },
     {
-      "annotationSHA256": "5a20f08624c3c96cef14cfbb4b6b443f129bbfdb42789b3a3be716aff9b9d11c",
+      "annotationSHA256": "abcac7702369d533b03b1d1be982987d2abd35f7ada5ab064e42502103e56ef1",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn native_window_captured_binding(",
       "operations": [
@@ -10339,7 +10380,7 @@
       ]
     },
     {
-      "annotationSHA256": "b037b2edd301772fb7cd4aaaaad1db50663dfaf80bd4ce0b971ac4b89ea0781d",
+      "annotationSHA256": "ef28986c8c1f1f4798ed5e24fd7392396220be36bceef628f02b9ca120ee0e11",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn window_glass_foreground_query(",
       "operations": [
@@ -10934,7 +10975,7 @@
       ]
     },
     {
-      "annotationSHA256": "c15a520c566dd387a6c416be0593f5d2adc20fcf03e69ec6fbbe38b00bc9b5d4",
+      "annotationSHA256": "49185c532d247941bbb6cfd9e0229de3334362ee373c83a7ed7cd561c741834c",
       "path": "rust/window_appearance.rs",
       "anchor": "Resolved native Double operands multiply before Float32 transport.",
       "operations": [
@@ -13774,7 +13815,7 @@
       ]
     },
     {
-      "annotationSHA256": "8c08b4c1852401d250259a0d46d80fd520636e672a3aea11c1389b1230b12850",
+      "annotationSHA256": "e587b51184fa98132bf0fb64cd1550ec27083844ef9b640cefc0f4cf1e7e7d46",
       "path": "web/window-appearance.mjs",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -15631,7 +15672,7 @@
       ]
     },
     {
-      "annotationSHA256": "ba9355bd3e5885ed4ab2c3911b9775e7e588c076057c9325aa9d400e28c7de63",
+      "annotationSHA256": "2d4c7d7424d70024680ed118e48041f5ca3b18de04a7e16e23dd1a2b2e0390ba",
       "path": "web/window-appearance.mjs",
       "anchor": "function observedSelection(o){",
       "operations": [
@@ -15640,7 +15681,7 @@
       ]
     },
     {
-      "annotationSHA256": "f3eaf80020f28d1420b0ead7b8189112d063330790d9e39a3a8fe91558231f2d",
+      "annotationSHA256": "7321f17cb54cce715baea54fb347a870c9797ab97b245cca4e4bb7ddf8ba82bc",
       "path": "web/window-appearance.mjs",
       "anchor": "export function commitNativeWindowMaterial(",
       "operations": [
@@ -15650,7 +15691,7 @@
       ]
     },
     {
-      "annotationSHA256": "84994510b5f0d81ef13d722d4ce3c83a7b144e75ef9a09b5b1146cd927519193",
+      "annotationSHA256": "f4990c7aa835c078bde77521919cd64f384c0a3514002a2b488b5064f0a6d08b",
       "path": "web/window-appearance.mjs",
       "anchor": "export function nativeWindowStateScalars(",
       "operations": [
@@ -15660,7 +15701,7 @@
       ]
     },
     {
-      "annotationSHA256": "61244d0292c1ec5e573dd8c722bee6d633f0931814d6b5d167bcc613fa3957a6",
+      "annotationSHA256": "0042af56c5ee74f669ee036b9e063ab4da99779a194de92c233161f1e175c8e5",
       "path": "web/window-appearance.mjs",
       "anchor": "export function nativeWindowStateBinding(",
       "operations": [
@@ -15669,7 +15710,7 @@
       ]
     },
     {
-      "annotationSHA256": "daa8ea4a90a0362042b353b54a28cbb1945fa91a338db18c821a4796182869d4",
+      "annotationSHA256": "219d104883fbe8bb13df1fed11c5631a0292faf1049a4e1f4a62455559b028e4",
       "path": "rust/window_appearance.rs",
       "anchor": "pub struct NativeWindowObservation {",
       "operations": [
@@ -15678,7 +15719,7 @@
       ]
     },
     {
-      "annotationSHA256": "a90dbdc124ba898241aa499013918d37f5cd81aa22f0a07a00ba7be254068f42",
+      "annotationSHA256": "36c2ad30ec6ea1a607b8c6e9c7bbfa691194aca9c684e4258a93d487b6418490",
       "path": "rust/window_appearance.rs",
       "anchor": "pub struct NativeWindowMaterialState {",
       "operations": [
@@ -15689,7 +15730,7 @@
       ]
     },
     {
-      "annotationSHA256": "7bea107455129bf1d7b7e3f758bf352626ded13b006276d44efd25318113e3a9",
+      "annotationSHA256": "8065287012aa05b8d3df9c6ea1277dc01eb1bc6ac586f41124b479aabc23e4e8",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn captured_binding(",
       "operations": [
@@ -15698,7 +15739,7 @@
       ]
     },
     {
-      "annotationSHA256": "08e4f3b90cbe97ad430ec8a3e3aa56da2690849763e2f5fbaf467374a967ca86",
+      "annotationSHA256": "6977f5a89a1c170b6ce0e37a4fa682d9ed29974efc5e0bd3fac35cae068dafbe",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn native_window_face_clamp(",
       "operations": [
@@ -15707,7 +15748,7 @@
       ]
     },
     {
-      "annotationSHA256": "a2ae176cc2635ff463bcfd7763262556314d35f419dece67ca313579052ce2c2",
+      "annotationSHA256": "b8a72398910d1e70953525be2d597b6705520c1517bebd651730d54cc8098070",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn resolved_appearance(",
       "operations": [
@@ -15718,7 +15759,7 @@
       ]
     },
     {
-      "annotationSHA256": "96474cae65ac8c899abe55495deb5448741b32d4d80450b858884a8a6ad605be",
+      "annotationSHA256": "949f670b19e46bb83ef9f9fdb046a41af91b362df4b882ad456f27fe51f74502",
       "path": "rust/window_appearance.rs",
       "anchor": "pub fn resolve_material_binding(",
       "operations": [
@@ -15727,7 +15768,7 @@
       ]
     },
     {
-      "annotationSHA256": "ed34611da9d21cd39f8e4b10b3c1bfad5cac141679003923806c7d53b8052e33",
+      "annotationSHA256": "2bcb7c2d36b3563cf4363eb08db606b2f9cf3b2b865194339056bae1360715d4",
       "path": "web/window-appearance.mjs",
       "anchor": "export function nativeWindowFaceClamp(",
       "operations": [
@@ -15736,7 +15777,7 @@
       ]
     },
     {
-      "annotationSHA256": "935de8ec2d4bd8037f4808394508fee22950cc0f211be732ea9e3c10ab56d04c",
+      "annotationSHA256": "e50114b4305f08b753710c1de4b8bf9e21810f89cc05e2119b817777157a0287",
       "path": "web/window-appearance.mjs",
       "anchor": "export function nativeWindowResolvedAppearance(",
       "operations": [
@@ -15747,7 +15788,7 @@
       ]
     },
     {
-      "annotationSHA256": "4f9491b0f76e2dd14c14fa40622e565aed1dd49cb1909fdc0b34707421639054",
+      "annotationSHA256": "080fbebcea6a074b502d9a2737e40278a38922f04dcceebf16cf06cf88a9a9fc",
       "path": "web/window-appearance.mjs",
       "anchor": "export function resolveNativeWindowMaterialBindingV2(",
       "operations": [

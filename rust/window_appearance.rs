@@ -625,6 +625,12 @@ pub fn native_window_face_clamp(white: f32) -> Result<f32> {
     .linear_rgba[0]
         .max(1.))
 }
+// Observed settled inactive dark Regular domain; no dynamic/source inference.
+fn settled_inactive_dark_face_v3(dimension: f64, q: f32) -> bool {
+    let lattice = q * 32.;
+    (dimension == 48. && [2., 6., 7., 12., 16., 20., 28.].contains(&lattice))
+        || (dimension == 52. && [2., 10., 12., 15., 16., 17., 23.].contains(&lattice))
+}
 impl NativeWindowMaterialState {
     pub fn resolved_appearance(
         self,
@@ -668,9 +674,12 @@ impl NativeWindowMaterialState {
                 _ => return Err(Error("explicit branch or settled fresh mount required")),
             };
             let residual = !active && branch == Scheme::Dark && z.luminance == 0.5;
+            let qualified = residual && settled_inactive_dark_face_v3(dimension, z.luminance);
             if (if residual {
-                !z.inactive_face_black
-                    .is_some_and(|v| (0. ..=1.).contains(&v))
+                match z.inactive_face_black {
+                    Some(v) => !(0. ..=1.).contains(&v),
+                    None => !qualified,
+                }
             } else {
                 z.inactive_face_black.is_some()
             }) || match branch {
@@ -743,11 +752,22 @@ impl NativeWindowMaterialState {
             matrix(white, black, 1., a, light)
         } else {
             let m = crate::backdrop_feedback::native_backdrop_face(q, branch)?;
+            let recovered = !light && settled_inactive_dark_face_v3(dimension, q);
+            let black = if recovered {
+                (q - (0.15f32 - 0.05f32)).clamp(0.1, 0.8)
+            } else {
+                m.black
+            };
+            let alpha = if recovered {
+                (0.25 + (f64::from(q) * 5. / 14.) as f32).clamp(0.25, 0.5)
+            } else {
+                m.premultiplied_fill[3]
+            };
             matrix(
                 m.white,
-                black_override.unwrap_or(m.black),
+                black_override.unwrap_or(black),
                 m.saturation,
-                m.premultiplied_fill[3],
+                alpha,
                 light,
             )
         };

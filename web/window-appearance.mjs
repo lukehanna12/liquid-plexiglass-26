@@ -230,6 +230,12 @@ export function nativeWindowFaceClamp(white){
  const w=f(white);
  return w<=1?1:Math.max(1,resolvedMaterialColor("srgb",[w,w,w,1]).linearRGBA[0]);
 }
+// Inactive compact Regular: bounded settled 2x controls at 48/52 points.
+// Preserve the pre-existing path elsewhere; this is not a dynamic branch or
+// arbitrary geometry producer. The qualified lattice is the observed domain.
+function settledInactiveDarkFaceV3(dimension,q){
+ return dimension===48&&[2,6,7,12,16,20,28].includes(q*32)||dimension===52&&[2,10,12,15,16,17,23].includes(q*32);
+}
 export function nativeWindowResolvedAppearance(state,{style,dimension,feedback=null}={}){
  const {active,scheme}=materialState(state).committed,f=Math.fround;
  if(!["clear","regular"].includes(style)||!Number.isFinite(dimension)||dimension<24||dimension>112||dimension>64&&dimension<64.5)throw RangeError("Outside observed window appearance geometry");
@@ -243,7 +249,8 @@ export function nativeWindowResolvedAppearance(state,{style,dimension,feedback=n
   else throw RangeError("Explicit branch or settled fresh mount required");
   alpha=feedback.shadowFillAlpha??null;blackOverride=feedback.inactiveFaceBlack??null;
   const residual=!active&&branch==="dark"&&q===.5;
-  if(residual?!unit(blackOverride):blackOverride!==null)throw RangeError("Known inactive dark face residual requires an explicit black operand");
+  const qualified=residual&&settledInactiveDarkFaceV3(dimension,q);
+  if(residual?(blackOverride===null?!qualified:!unit(blackOverride)):blackOverride!==null)throw RangeError("Known inactive dark face residual requires an explicit black operand");
   if(branch==="light"&&!unit(alpha)||branch==="dark"&&alpha!==null)throw RangeError("Explicit light adaptive shadow alpha required");
  }else if(feedback!==null)throw RangeError("Static window appearance does not consume adaptive feedback");
  const light=branch==="light",reg=style==="regular";
@@ -258,7 +265,10 @@ export function nativeWindowResolvedAppearance(state,{style,dimension,feedback=n
   face=matrix(white,black,1,a,light);
  }else{
   const x=nativeBackdropFace(q,branch);
-  face=matrix(x.white,blackOverride??x.black,x.saturation,x.fill[3],light);
+  const recovered=!light&&settledInactiveDarkFaceV3(dimension,q);
+  const black=recovered?Math.max(f(.1),Math.min(f(.8),f(q-f(f(.15)-f(.05))))):x.black;
+  const a=recovered?Math.max(f(.25),Math.min(f(.5),f(.25+f(q*5/14)))):x.fill[3];
+  face=matrix(x.white,blackOverride??black,x.saturation,a,light);
  }
  const scalars=nativeMaterialScalars(style,branch,active?"active":"inactive",dimension,dimension,2);
  const rawShadowAlpha=f(!reg?.1:light?(compact?alpha:.12):0);
