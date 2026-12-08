@@ -87,6 +87,7 @@ jobs:
       - run: python3 native/control-declarations-v1/verify.py
       - run: python3 native/control-integration-v1/verify.py
       - run: python3 native/shell-v1/verify.py
+      - run: python3 native/shell-v2/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
@@ -295,6 +296,8 @@ jobs:
       - run: node scripts/shell-gpu-check.mjs
         if: matrix.group == 'shell'
       - run: node scripts/native-shell-v1-gpu-check.mjs
+        if: matrix.group == 'shell'
+      - run: node scripts/native-shell-v2-gpu-check.mjs
         if: matrix.group == 'shell'
       - run: node scripts/native-appearance-gpu-check.mjs
         if: matrix.group == 'shell'

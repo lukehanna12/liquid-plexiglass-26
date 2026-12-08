@@ -27,3 +27,8 @@ export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControl
 export {resolvedClockFlushOffset,clockGlassAlignedPlan} from "./clock-font.mjs";
 export {resolvedShellLayout,resolvedShellHitTest} from "./shell-layout.mjs";
 export {resolvedAppsGrid} from "./shell-layout.mjs";
+export {nativeDockCrowdedLayout} from "./shell-layout.mjs";
+export {nativeAppsView} from "./shell-layout.mjs";
+export {nativeNotificationIntrinsic,nativeNotificationLayout} from "./shell-notifications.mjs";
+export {nativeSquareWidgetHost} from "./shell-layout.mjs";
+export {nativeNotificationObservation} from "./shell-notifications.mjs";

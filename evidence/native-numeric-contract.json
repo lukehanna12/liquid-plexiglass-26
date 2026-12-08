@@ -3016,16 +3016,20 @@
       "rule": "Portable/finite layout; unrestricted native geometry unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
         "web/shell-layout.mjs"
       ],
-      "residual": "35 exact public AX cell rects, two section rects and 14 tabs in one realized seven-column panel; host counts and selection, RTL mirroring portable; native reflow, symbols, scroll, interaction and layout producer unresolved."
+      "residual": "35 exact public AX cell rects, two section rects and 14 tabs in one realized seven-column panel; host counts and selection, RTL mirroring portable; native reflow, symbols, scroll, interaction and layout producer unresolved. Strengthening: One successful public category action: 475 to 520 viewport height, 51 exact cells including 16 category cells, 574-point section-width residual; explicit host counts/extent, no native scrollbar arithmetic, other panel sizes, catalog or ranking. Stale element and unsupported scroll not retried."
     },
     {
       "id": "shell-apps-material",
@@ -3034,10 +3038,14 @@
       "rule": "Finite native material inputs, unrestricted producer unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
@@ -3045,7 +3053,7 @@
         "web/shell-layout.mjs",
         "web/shell-native-material.mjs"
       ],
-      "residual": "Owned declared Apps profiles with exact settled filter fields and backdrop scale across geometry, background and same-view appearance changes; private automatic selection, sources and compositor ordering unresolved."
+      "residual": "Owned declared Apps profiles with exact settled filter fields and backdrop scale across geometry, background and same-view appearance changes; private automatic selection, sources and compositor ordering unresolved. Strengthening: Observed category viewport feeds prior profile projection with explicit source, selection and scheme. Actual native material state unresolved."
     },
     {
       "id": "shell-clock-font",
@@ -3054,16 +3062,20 @@
       "rule": "Portable continuous glyph geometry and retained metrics; no universal native typography producer.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/clock_font.rs",
         "web/clock-font.mjs"
       ],
-      "residual": "5,850 exact tab-free CoreText line flush controls, including independent held-out cases; width zero and trailing whitespace handled; tab cases explicitly excluded. Font shaping, fallback, private font selection and clock state still unresolved."
+      "residual": "5,850 exact tab-free CoreText line flush controls, including independent held-out cases; width zero and trailing whitespace handled; tab cases explicitly excluded. Font shaping, fallback, private font selection and clock state still unresolved. Strengthening: 30 owned same-view checkpoints under explicit synthetic time and 12/24-hour modes. Width 400/800 repeats; 63/96 fitting advance counterexamples against public regular/tabular metrics, no new automatic clock-specific font producer."
     },
     {
       "id": "shell-clock-optics",
@@ -3072,16 +3084,20 @@
       "rule": "Finite retained clock scalar/optical fields, no complete native runtime producer.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/clock_font.rs",
         "web/clock-font.mjs"
       ],
-      "residual": "Aligned host-provided continuous union geometry through existing gradient/vibrancy operators; physical GPU projection only. Native mask raster, optical source and actual clock producer still unresolved."
+      "residual": "Aligned host-provided continuous union geometry through existing gradient/vibrancy operators; physical GPU projection only. Native mask raster, optical source and actual clock producer still unresolved. Strengthening: 30 owned synthetic clock state/graph checkpoints retained; no new native optical selection or clock compositor evidence; prior continuous glyph path contracts preserved."
     },
     {
       "id": "shell-dock-layout",
@@ -3090,16 +3106,20 @@
       "rule": "Finite Dock geometry; arbitrary native layout/timing unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
         "web/shell-layout.mjs"
       ],
-      "residual": "39 repeated actual AX items, two corroborated separator subroles, configured 46 versus realized max 43.15789794921875; host rectangles supported, no inferred native resize, magnification, reflow or interruption law."
+      "residual": "39 repeated actual AX items, two corroborated separator subroles, configured 46 versus realized max 43.15789794921875; host rectangles supported, no inferred native resize, magnification, reflow or interruption law. Strengthening: 21 repeated settled pairs, 39..50 items with two separators, 46-point preference, 1710x1107 bottom, magnification off: all list bounds exact and 3576 item components within 0.00012684567923315626 pt. 60 public transition samples include 5 list-count inconsistencies; other sizes/orientations, magnification and native animation unresolved."
     },
     {
       "id": "shell-dock-material",
@@ -3108,10 +3128,14 @@
       "rule": "Finite retained Dock bindings; actual source/output lineage unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
@@ -3119,7 +3143,7 @@
         "web/shell-layout.mjs",
         "web/shell-native-material.mjs"
       ],
-      "residual": "Owned declared Dock profile exact fields and scale during geometry/background and appearance changes; actual dynamic source, foreground and ordering unresolved."
+      "residual": "Owned declared Dock profile exact fields and scale during geometry/background and appearance changes; actual dynamic source, foreground and ordering unresolved. Strengthening: Automatic bounded settled Dock geometry feeds prior declared profile projection; radius, scheme and backdrop remain explicit; native compositor lineage unresolved."
     },
     {
       "id": "shell-notification-material",
@@ -3128,10 +3152,14 @@
       "rule": "Retained notification bindings; automatic native producer unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
@@ -3140,7 +3168,7 @@
         "web/shell-native-material.mjs",
         "web/shell-notifications.mjs"
       ],
-      "residual": "Owned normal/subdued declarations and same-view appearance/subdued transitions reproduce captured fields; host-resolved ordering and profiles only, arbitrary native selection and actual source unresolved."
+      "residual": "Owned normal/subdued declarations and same-view appearance/subdued transitions reproduce captured fields; host-resolved ordering and profiles only, arbitrary native selection and actual source unresolved. Strengthening: Admitted intrinsic height and public occurrence displacement feed prior declared profile; actual native opacity, scheme, subdued state and source remain unresolved."
     },
     {
       "id": "shell-notification-state",
@@ -3149,17 +3177,21 @@
       "rule": "Finite observed notification layout/state; automatic native timing unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
         "web/shell-layout.mjs",
         "web/shell-notifications.mjs"
       ],
-      "residual": "Two synthetic public AX content-height candidates, 344x57 and 344x104.5, exact settled endpoints; host height, grouping, gestures and dynamics still explicit or portable, no native scheduler law."
+      "residual": "Two synthetic public AX content-height candidates, 344x57 and 344x104.5, exact settled endpoints; host height, grouping, gestures and dynamics still explicit or portable, no native scheduler law. Strengthening: 29 synthetic cases; 24 admitted intrinsic heights exact, 5 mixed overflow excluded (3 half-point residuals); 615 public occurrence samples label presence and settlement with explicit projected opacity. Private grouping, interaction, dismissal reason, expansion, text policy and native clock unresolved."
     },
     {
       "id": "shell-widget",
@@ -3168,10 +3200,14 @@
       "rule": "Finite widget controls, unrestricted state/optical producer unestablished.",
       "evidence": [
         "docs/PASS30_HANDOFF.md",
+        "docs/PASS30_STRENGTHENING.md",
         "docs/SHELL_SUPPLEMENTS.md",
         "evidence/qualification/native-shell-v1/physical-gpu.json",
         "evidence/qualification/native-shell-v1/receipt.json",
-        "native/shell-v1/verify.py"
+        "evidence/qualification/native-shell-v2/physical-gpu.json",
+        "evidence/qualification/native-shell-v2/receipt.json",
+        "native/shell-v1/verify.py",
+        "native/shell-v2/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/shell.rs",
@@ -3179,7 +3215,7 @@
         "web/shell-layout.mjs",
         "web/shell-native-material.mjs"
       ],
-      "residual": "Owned small/large geometric variants and appearance/subdued transitions; public WindowManager root but no live widget windows. Arbitrary content/style producer, system placement and native state unresolved."
+      "residual": "Owned small/large geometric variants and appearance/subdued transitions; public WindowManager root but no live widget windows. Arbitrary content/style producer, system placement and native state unresolved. Strengthening: Four repeated actual 180x180 public desktop host windows, three on screen; retained 8-point inset into 164 content, explicit observed visibility and material declaration. Other sizes, placement and native subdued selection unresolved."
     },
     {
       "id": "source-bgra-lod",

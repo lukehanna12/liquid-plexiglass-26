@@ -310,6 +310,9 @@ impl Default for AppsOptions {
     }
 }
 pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
+    apps_gallery_mode(o, false)
+}
+fn apps_gallery_mode(o: &AppsOptions, category_view: bool) -> Result<AppsLayout> {
     let rect = o.rect;
     let [_, _, w, h] = rect;
     let s = o.scheme;
@@ -333,8 +336,9 @@ pub fn apps_gallery(o: &AppsOptions) -> Result<AppsLayout> {
     let trailing = frame(rect, [w - 44., 10.5, 27., 34.]);
     let divider = frame(rect, [20., 56., w - 40., 1.]);
     let categories = frame(rect, [20., 67., w - 40., 24.]);
-    let gallery = frame(rect, [0., 102., w, h - 102.]);
-    let track = frame(rect, [w - 18., 101., 19., h - 100.]);
+    let top = if category_view { 57. } else { 102. };
+    let gallery = frame(rect, [0., top, w, h - top]);
+    let track = frame(rect, [w - 18., top - 1., 19., h - top + 2.]);
     let track_height = track[3] - 8.;
     let th = track_height.min((track_height * o.scroll_fraction).max(6.));
     let thumb = [
@@ -1492,4 +1496,331 @@ pub fn resolved_apps_grid(o: &ResolvedAppsGridOptions) -> Result<ResolvedAppsGri
         y += height + o.section_gap;
     }
     Ok(ResolvedAppsGrid { sections, slots })
+}
+
+/// Only the measured crowded bottom Dock branch. IDs and separator roles are
+/// caller-owned; no private app catalog or compositor state is inferred.
+#[derive(Clone, Debug)]
+pub struct CrowdedDockItem {
+    pub id: String,
+    pub separator: bool,
+}
+#[derive(Clone, Debug)]
+pub struct CrowdedDockLayout {
+    pub shell: ResolvedShellLayout,
+    pub tile_size: f64,
+    pub separators: Vec<Rect>,
+}
+pub fn native_dock_crowded_layout(
+    screen: Rect,
+    configured_tile: f64,
+    orientation: DockOrientation,
+    magnification: bool,
+    items: &[CrowdedDockItem],
+    scheme: Scheme,
+    radius: f64,
+) -> Result<CrowdedDockLayout> {
+    if !rect_ok(screen)
+        || screen[2] != 1710.
+        || screen[3] != 1107.
+        || configured_tile != 46.
+        || orientation != DockOrientation::Bottom
+        || magnification
+        || !(39..=50).contains(&items.len())
+        || !radius.is_finite()
+        || radius < 0.
+    {
+        return Err(Error("unsupported native crowded Dock domain"));
+    }
+    let mut ids = std::collections::HashSet::new();
+    if items
+        .iter()
+        .any(|i| i.id.is_empty() || !ids.insert(i.id.as_str()))
+    {
+        return Err(Error("invalid Dock item"));
+    }
+    let separator_count = items.iter().filter(|i| i.separator).count();
+    if separator_count != 2 {
+        return Err(Error("unsupported Dock separator count"));
+    }
+    let t = (screen[2] + 12.) / (items.len() as f64 - 0.55 * separator_count as f64 + 2.);
+    let h = t + 12.;
+    let mut x = screen[0] + t - 6.;
+    let y = screen[1] + screen[3] - 10. - h;
+    let p = (t - 9. + 0.5).floor();
+    let rect = [
+        screen[0] + p,
+        screen[1] + (screen[3] - 10. - h + 0.5).floor(),
+        screen[2] - 2. * p,
+        (h + 0.5).floor(),
+    ];
+    let mut separators = vec![];
+    let regions: Vec<_> = items
+        .iter()
+        .map(|i| {
+            let w = t * if i.separator { 0.45 } else { 1. };
+            let r = [x, y, w, h];
+            x += w;
+            if i.separator {
+                separators.push(r);
+            }
+            ResolvedShellRegion {
+                id: i.id.clone(),
+                rect: r,
+                enabled: true,
+            }
+        })
+        .collect();
+    let shell = resolved_shell_layout(
+        ResolvedShellKind::Dock,
+        scheme,
+        rect,
+        &[ResolvedShellPanel {
+            id: "dock-glass".into(),
+            rect,
+            radius,
+            opacity: 1.,
+            subdued: false,
+        }],
+        &regions,
+    )?;
+    Ok(CrowdedDockLayout {
+        shell,
+        tile_size: t,
+        separators,
+    })
+}
+
+/// Bounded observed mode-to-viewport transition; the host supplies catalog
+/// counts, extent, selection and scrolling. No private indexing or ranking.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeAppsViewMode {
+    Catalog,
+    Category,
+}
+#[derive(Clone, Debug)]
+pub struct NativeAppsView {
+    pub layout: AppsLayout,
+    pub grid: ResolvedAppsGrid,
+    pub content_height: f64,
+    pub category_strip_visible: bool,
+    pub scrollbar_visible: bool,
+}
+pub fn native_apps_view(
+    mode: NativeAppsViewMode,
+    options: &AppsOptions,
+    section_counts: &[usize],
+    selected: &[usize],
+    content_height: f64,
+) -> Result<NativeAppsView> {
+    if !rect_ok(options.rect)
+        || options.rect[2] != 844.
+        || options.rect[3] != 577.
+        || !unit(options.scroll)
+        || !positive(content_height)
+    {
+        return Err(Error("unsupported native Apps view"));
+    }
+    let category = mode == NativeAppsViewMode::Category;
+    let viewport_height = if category { 520. } else { 475. };
+    let grid = resolved_apps_grid(&ResolvedAppsGridOptions {
+        origin: [20., if category { 68. } else { 113. }],
+        section_counts: section_counts.to_vec(),
+        selected: selected.to_vec(),
+        ..Default::default()
+    })?;
+    let shift = (content_height - viewport_height).max(0.) * options.scroll;
+    let mut o = options.clone();
+    if category {
+        o.category_widths.clear();
+    }
+    o.scroll_fraction = (viewport_height / content_height).min(1.);
+    o.slots = grid
+        .slots
+        .iter()
+        .map(|s| {
+            let mut s = s.clone();
+            s.rect[1] -= shift;
+            s
+        })
+        .collect();
+    Ok(NativeAppsView {
+        layout: apps_gallery_mode(&o, category)?,
+        grid,
+        content_height,
+        category_strip_visible: !category,
+        scrollbar_visible: content_height > viewport_height,
+    })
+}
+
+/// CoreText pre-truncation line counts, not final native card geometry.
+#[derive(Clone, Copy, Debug)]
+pub struct NativeNotificationLineMetrics {
+    pub title_lines: usize,
+    pub body_lines: usize,
+    pub body_prefix_hard_breaks: usize,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeNotificationIntrinsic {
+    pub width: f64,
+    pub height: f64,
+    pub title_height: f64,
+    pub body_height: f64,
+    pub body_offset: f64,
+    pub text_leading: f64,
+    pub line_width: f64,
+}
+pub fn native_notification_intrinsic(
+    m: NativeNotificationLineMetrics,
+) -> Result<NativeNotificationIntrinsic> {
+    if !(1..=4096).contains(&m.title_lines)
+        || !(1..=4096).contains(&m.body_lines)
+        || (![0, 4].contains(&m.body_prefix_hard_breaks)
+            || (m.body_prefix_hard_breaks != 0 && m.body_lines <= 4))
+    {
+        return Err(Error("invalid native banner line metrics"));
+    }
+    let title_height = if m.title_lines > 2 {
+        31.5
+    } else {
+        16. * m.title_lines as f64
+    };
+    let body_height = if m.body_lines > 4 {
+        63.5
+    } else {
+        16. * m.body_lines as f64
+    };
+    let height = 25.
+        + title_height
+        + body_height
+        + if m.body_lines > 4 && m.body_prefix_hard_breaks == 4 {
+            0.5
+        } else {
+            0.
+        };
+    Ok(NativeNotificationIntrinsic {
+        width: 344.,
+        height,
+        title_height,
+        body_height,
+        body_offset: 12. + title_height,
+        text_leading: 58.,
+        line_width: 274.,
+    })
+}
+pub fn native_notification_layout(
+    state: NotificationState,
+    m: NativeNotificationLineMetrics,
+    mut options: NotificationOptions,
+) -> Result<(NotificationLayout, NativeNotificationIntrinsic)> {
+    if state.style != NotificationStyle::Banner
+        || state.group_count != 1
+        || state.expanded
+        || options.screen[2] != 1710.
+        || options.screen[3] != 1107.
+    {
+        return Err(Error("unsupported native banner domain"));
+    }
+    let i = native_notification_intrinsic(m)?;
+    options.width = i.width;
+    options.height = i.height;
+    options.margin = 16.;
+    options.top = 50.;
+    Ok((notification_layout(state, options)?, i))
+}
+
+/// Public square widget host geometry. The fixed inset is retained native
+/// evidence; actual visibility and material declaration are explicit inputs.
+pub fn native_square_widget_host(
+    host: Rect,
+    onscreen: bool,
+    scheme: Scheme,
+    subdued: bool,
+    radius: f64,
+) -> Result<WidgetLayout> {
+    if !rect_ok(host) || host[2] != 180. || host[3] != 180. || !radius.is_finite() || radius < 0. {
+        return Err(Error("unsupported native square widget host"));
+    }
+    let mut q = desktop_widget(
+        [host[0] + 8., host[1] + 8.],
+        164.,
+        scheme,
+        false,
+        if subdued {
+            WidgetStyle::Monochrome
+        } else {
+            WidgetStyle::FullColor
+        },
+        Some(radius),
+    )?;
+    if !onscreen {
+        q.layers.clear();
+    }
+    Ok(q)
+}
+
+/// Single associated public AX occurrence. These are sample labels, not
+/// private animation states or recovered optical opacity.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NotificationObservationPhase {
+    Unseen,
+    BeforeSettlement,
+    Settled,
+    AfterSettlement,
+    Absent,
+}
+pub fn native_notification_observation(
+    previous: NotificationObservationPhase,
+    metrics: NativeNotificationLineMetrics,
+    sample: Option<Rect>,
+    options: NotificationOptions,
+    opacity: f64,
+) -> Result<(NotificationObservationPhase, NotificationLayout)> {
+    use NotificationObservationPhase as P;
+    if !unit(opacity) {
+        return Err(Error("invalid notification observation opacity"));
+    }
+    let mut state = NotificationState::new(NotificationStyle::Banner, 1)?;
+    if sample.is_some() {
+        state = state
+            .advance(NotificationEvent::Show, true)?
+            .advance(NotificationEvent::Arrive, true)?;
+    }
+    let (q, _) = native_notification_layout(state, metrics, options)?;
+    let Some(r) = sample else {
+        return Ok((
+            if previous == P::Unseen {
+                P::Unseen
+            } else {
+                P::Absent
+            },
+            q,
+        ));
+    };
+    if previous == P::Absent
+        || !finite(&r)
+        || r[1] != q.rect[1]
+        || (r[2] - q.rect[2]).abs() > 2f64.powi(-40)
+        || r[3] != q.rect[3]
+    {
+        return Err(Error("unsupported notification observation"));
+    }
+    let phase = if r[0] == q.rect[0] {
+        P::Settled
+    } else if matches!(previous, P::Settled | P::AfterSettlement) {
+        P::AfterSettlement
+    } else {
+        P::BeforeSettlement
+    };
+    Ok((
+        phase,
+        apply_notification_pose(
+            &q,
+            NotificationPose {
+                translation: [r[0] - q.rect[0], 0.],
+                scale: [1., 1.],
+                opacity,
+            },
+        )?,
+    ))
 }

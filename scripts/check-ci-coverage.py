@@ -67,7 +67,7 @@ assert set(groups(after)) == set(groups(before)) | set(SPLIT)
 def normalized_webgpu(body):
     out = []
     for s in steps(body):
-        if s == "- run: node scripts/native-shell-v1-gpu-check.mjs\n        if: matrix.group == 'shell'":
+        if s in ("- run: node scripts/native-shell-v1-gpu-check.mjs\n        if: matrix.group == 'shell'", "- run: node scripts/native-shell-v2-gpu-check.mjs\n        if: matrix.group == 'shell'"):
             continue
         if s == "- run: node scripts/ci-gpu-session-check.mjs\n        if: matrix.group == 'window-numeric-appearance'" + COLD_ENV:
             continue
@@ -80,6 +80,8 @@ assert normalized_webgpu(before) == normalized_webgpu(after)
 assert runs(after).count("node scripts/ci-gpu-session-check.mjs")==1
 assert runs(after).count("node scripts/native-shell-v1-gpu-check.mjs")==1
 assert got["python3 native/shell-v1/verify.py"]==1
+assert runs(after).count("node scripts/native-shell-v2-gpu-check.mjs")==1
+assert got["python3 native/shell-v2/verify.py"]==1
 for s in steps(after):
     if "lossless-dispatch-check.mjs" in s or "npm run check:extensions:gpu" in s:
         assert s.endswith(COLD_ENV)

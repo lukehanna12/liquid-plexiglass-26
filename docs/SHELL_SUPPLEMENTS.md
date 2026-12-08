@@ -122,3 +122,7 @@ The private source tests compare 199 independent Rust/JS controls and test all f
 ## Pass 30 resolved shell interfaces
 
 See [Pass 30 handoff](PASS30_HANDOFF.md) for the complete coverage matrix, quantitative observations and unresolved producer boundaries. The opt-in resolved shell layout, hit routing and Apps grid accept explicit host inputs; the aligned clock plan accepts host-resolved tab-free placement metrics and original glyph geometry. These do not replace the existing portable defaults or establish native timing, automatic state selection or system composition.
+
+### Pass 30 strengthening
+
+See [PASS30_STRENGTHENING.md](PASS30_STRENGTHENING.md) for the guarded settled crowded Dock producer, notification intrinsic and public occurrence adapters, observed Apps viewport mode, square widget host adapter, owned clock counterexamples and independent qualification. These opt-in producers preserve the prior portable and explicit resolved interfaces; they do not recover unrestricted native shell layout or compositor state.

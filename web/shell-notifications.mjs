@@ -87,3 +87,31 @@ export function notificationHitTest(shell,x,y){
  if(shell.state.hover&&inside(shell.regions.close))return "close";
  return shell.regions.cards.some(inside)?"card":null;
 }
+
+// Admitted 25F80 synthetic banner typography: host CoreText at 13 points,
+// semibold title and regular body, line break width 274. Lines are counted
+// before title/body caps. The number of hard terminations in the first four body lines is a host
+// metric (not final height). No private text renderer is reconstructed.
+export function nativeNotificationIntrinsic({titleLines,bodyLines,bodyPrefixHardBreaks=0}={}){
+ if(!Number.isSafeInteger(titleLines)||titleLines<1||titleLines>4096||!Number.isSafeInteger(bodyLines)||bodyLines<1||bodyLines>4096||!Number.isSafeInteger(bodyPrefixHardBreaks)||![0,4].includes(bodyPrefixHardBreaks)||bodyPrefixHardBreaks!==0&&bodyLines<=4)throw RangeError("Invalid native banner line metrics");
+ const titleHeight=titleLines>2?31.5:16*titleLines,bodyHeight=bodyLines>4?63.5:16*bodyLines;
+ const height=25+titleHeight+bodyHeight+(bodyLines>4&&bodyPrefixHardBreaks===4?.5:0);
+ return Object.freeze({width:344,height,titleHeight,bodyHeight,bodyOffset:12+titleHeight,textLeading:58,lineWidth:274,scope:"bounded-native-banner-lines"});
+}
+export function nativeNotificationLayout(state,metrics,{screen=[0,0,1710,1107],scheme="dark",radius=20,subdued=false}={}){
+ if(!validState(state)||state.style!=="banner"||state.groupCount!==1||state.expanded||!finite(screen,4)||screen[2]!==1710||screen[3]!==1107)throw RangeError("Unsupported native banner domain");
+ const intrinsic=nativeNotificationIntrinsic(metrics),q=notificationLayout(state,{screen,width:intrinsic.width,height:intrinsic.height,scheme,radius,subdued});
+ return Object.freeze({...q,intrinsic});
+}
+
+// Single associated public AX occurrence. These are observation labels, not
+// the native animator's state, time, dismissal reason or optical opacity.
+export function nativeNotificationObservation(previous,metrics,sample,{screen=[0,0,1710,1107],scheme="dark",radius=20,subdued=false,opacity=1}={}){
+ if(!["unseen","before-settlement","settled","after-settlement","absent"].includes(previous)||!Number.isFinite(opacity)||opacity<0||opacity>1)throw RangeError("Invalid notification observation");
+ const state=notificationState(),present=sample!==null;
+ const q=nativeNotificationLayout(present?advanceNotification(advanceNotification(state,"show"),"arrive"):state,metrics,{screen,scheme,radius,subdued});
+ if(!present)return Object.freeze({phase:previous==="unseen"?"unseen":"absent",layout:q});
+ if(previous==="absent"||!finite(sample,4)||sample[1]!==q.rect[1]||Math.abs(sample[2]-q.rect[2])>2**-40||sample[3]!==q.rect[3])throw RangeError("Unsupported notification observation");
+ const phase=sample[0]===q.rect[0]?"settled":previous==="settled"||previous==="after-settlement"?"after-settlement":"before-settlement";
+ return Object.freeze({phase,layout:applyNotificationPose(q,{translation:[sample[0]-q.rect[0],0],scale:[1,1],opacity})});
+}

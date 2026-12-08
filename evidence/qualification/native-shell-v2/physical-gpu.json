@@ -1,0 +1,34 @@
+{
+  "adapter": {
+    "architecture": "metal-3",
+    "isFallbackAdapter": false,
+    "vendor": "apple"
+  },
+  "channels": 1320,
+  "frames": 55,
+  "maxError": 5.960464477539063e-08,
+  "nonzero": 52,
+  "scope": "Synthetic changing backdrop pixels and explicit material declarations driven by bounded native geometry producers, not native compositor frames.",
+  "sourceSHA256": {
+    "evidence/qualification/native-shell-v2/frame-inputs.txt": "5ff7eb6e0bdcae4123c8ff9c17c5373e263ebdf81e13dd84bdf24ec8334f7411",
+    "evidence/qualification/native-shell-v2/projected-render.txt": "546d4462b7416ffc04b544b575c3e6e6c120c50cd3d2d5a4d35d0fd21593e78a",
+    "rust/shell.rs": "477e9bb413ebf595eed4dcf33160f94a3f2d49b2ed4475f73a24efeef2d2c41d",
+    "scripts/native-shell-v2-fixtures.mjs": "0d350d14c5f57d349117656bb0dc654bab4e4906cae4b33b8e0acdb2bc84c3b6",
+    "scripts/native-shell-v2-gpu-check.mjs": "895eca3f01a39aaefe4de49ea9e97e6ba3bc0387acbab40a7d9f475a9b414ea8",
+    "tests/native-shell-v2.test.mjs": "17fdac42f07e22af2ba64e2853bc41030c7f6e8e85ad94cd79464848e445a5e1",
+    "tests/native_shell_v2.rs": "4950d68b45aa4a759b4279c0e0390a1cef36814f6decc1b04efba7706fb88e06",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/bgra8-sampler.wgsl": "cf265ec8ac4c05001b62403d3f4fddc3487c2cad99be66576f6ebb51d45159f3",
+    "web/bgra8-trilinear.wgsl": "ed44e4400b98114eead95db10b5dd6a9870d58e6a17f4edd53f268d54c9cf5ff",
+    "web/canvas.wgsl": "75c2f7cce59df193f427bdc97f0cf5e6dddd2b71bfcdce2e2b45a0e48c3d9209",
+    "web/continuous.wgsl": "5bffb3ac722a0527bcbcb42aa485633dc681a2dc7216f4b06a0f8adc97e17f9b",
+    "web/control-solids.wgsl": "5c63e61f1b5985d52aa8e7637e41283bcf7882fa4f8c1318fe0b01f2556d5b51",
+    "web/half-sampler.wgsl": "d41a0bb5a2a5f428f4a454457385b90e9d189f28e7e09dd0450635b85b6c21e2",
+    "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+    "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+    "web/shell-layout.mjs": "1aa25acfdd8119cf751881f2f584b4d70beaa2a26e0b4f20e0e3028113bd4193",
+    "web/shell-native-material.mjs": "c769a758dc156b9926d8fe12449f69b93ce40aab21f6da2f77668b056c069170",
+    "web/shell-notifications.mjs": "dafc069132f410a9c087f54b3ae7e11cb98d4d568b125703f78ce482d6d93bcc",
+    "web/vector-path.wgsl": "080887b6f79b019d8e77f7dd434a79ffd3fe3d5d4a2ecec1a6b1180d70d6442b"
+  }
+}

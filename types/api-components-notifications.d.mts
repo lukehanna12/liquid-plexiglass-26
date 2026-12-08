@@ -13,3 +13,7 @@ export type {NotificationEvent} from "./shell.mjs";
 export type {NotificationState} from "./shell.mjs";
 export type {NotificationPose} from "./shell.mjs";
 export type {NotificationLayout} from "./shell.mjs";
+export {nativeNotificationIntrinsic,nativeNotificationLayout} from "./shell.mjs";
+export type {NativeNotificationLineMetrics,NativeNotificationIntrinsic} from "./shell.mjs";
+export {nativeNotificationObservation} from "./shell.mjs";
+export type {NotificationObservationPhase} from "./shell.mjs";

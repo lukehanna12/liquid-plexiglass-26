@@ -38,12 +38,13 @@ export function desktopWidget({origin=[0,0],size=164,scheme="dark",active=false,
  const inset=size*8/164;
  return layout("widget",rect,layers,{host:[origin[0]-inset,origin[1]-inset,size+2*inset,size+2*inset],content:rect},{active,style:resolved});
 }
-export function appsGallery({rect=[0,0,844,577],scheme="dark",selectedCategory=0,categoryWidths=[98.5,57.5,67.5],scroll=0,scrollFraction=72.5/469,slots=[],radius=24}={}){
+export function appsGallery(options={}){return appsGalleryMode(options,false);}
+function appsGalleryMode({rect=[0,0,844,577],scheme="dark",selectedCategory=0,categoryWidths=[98.5,57.5,67.5],scroll=0,scrollFraction=72.5/469,slots=[],radius=24}={},categoryView=false){
  if(!rectOK(rect)||rect[2]<190||rect[3]<130||!schemeOK(scheme)||!Number.isInteger(selectedCategory)||selectedCategory<0||!Array.isArray(categoryWidths)||categoryWidths.length>100||!categoryWidths.every(positive)||!unit(scroll)||!positive(scrollFraction)||scrollFraction>1||!Array.isArray(slots)||slots.length>512)throw RangeError("Invalid Apps gallery");
  const [x,y,w,h]=rect,fg=rgba(scheme,[0,0,0,.09],[1,1,1,.12]),selected=rgba(scheme,[0,0,0,.12],[1,1,1,.18]);
  // Reference uses measured AX point offsets. Resize/reflow policy is portable.
- const search=frame(rect,[59,11,w-115,34]),searchButton=frame(rect,[61,17,25,22]),leading=frame(rect,[15,10.5,34,34]),trailing=frame(rect,[w-44,10.5,27,34]),divider=frame(rect,[20,56,w-40,1]),categories=frame(rect,[20,67,w-40,24]),gallery=frame(rect,[0,102,w,h-102]);
- const track=frame(rect,[w-18,101,19,h-100]),trackHeight=track[3]-8,thumbH=Math.min(trackHeight,Math.max(6,trackHeight*scrollFraction)),thumb=[rect[0]+w-9,track[1]+4+(trackHeight-thumbH)*scroll,6,thumbH];
+ const search=frame(rect,[59,11,w-115,34]),searchButton=frame(rect,[61,17,25,22]),leading=frame(rect,[15,10.5,34,34]),trailing=frame(rect,[w-44,10.5,27,34]),divider=frame(rect,[20,56,w-40,1]),categories=frame(rect,[20,67,w-40,24]),gallery=frame(rect,[0,categoryView?57:102,w,h-(categoryView?57:102)]);
+ const track=frame(rect,[w-18,categoryView?56:101,19,h-(categoryView?55:100)]),trackHeight=track[3]-8,thumbH=Math.min(trackHeight,Math.max(6,trackHeight*scrollFraction)),thumb=[rect[0]+w-9,track[1]+4+(trackHeight-thumbH)*scroll,6,thumbH];
  const layers=[shellNativeLayer("apps-panel",rect,radius,scheme,"apps"),layer("apps-search",search,17,scheme,"solid",fg),layer("apps-leading",leading,17,scheme,"solid",fg),layer("apps-trailing",trailing,13.5,scheme,"solid",fg),layer("apps-divider",divider,.5,scheme,"solid",fg)];
  // The native AX control roles and search button bounds are observed. Glyph
  // construction is a portable analytic counterpart, not a native symbol trace.
@@ -275,4 +276,46 @@ export function resolvedAppsGrid({origin=[20,113],width=804,columns=7,rowHeight=
   y+=height+sectionGap;
  }
  return freeze({sections,slots,geometry:"resolved-grid-projection"});
+}
+
+// Public AX count/reversal controls on 25F80: the admitted crowded branch
+// has 39...50 ordered items, two separators, a 46-point preference and a
+// 1710x1107 display. Item bounds differ from AX by Float32-scale residuals.
+// Platter mask, pointer magnification and actual system binding remain unknown.
+export function nativeDockCrowdedLayout({screen=[0,0,1710,1107],configuredTile=46,orientation="bottom",magnification=false,items,scheme="dark",radius}={}){
+ if(!finite(screen,4)||screen[2]!==1710||screen[3]!==1107||configuredTile!==46||orientation!=="bottom"||magnification!==false||!Array.isArray(items)||items.length<39||items.length>50||!schemeOK(scheme)||!Number.isFinite(radius)||radius<0)throw RangeError("Unsupported native crowded Dock domain");
+ const ids=new Set();let separators=0;
+ for(const item of items){
+  if(!item||typeof item.id!=="string"||!item.id||ids.has(item.id)||typeof item.separator!=="boolean")throw RangeError("Invalid Dock item");
+  ids.add(item.id);separators+=Number(item.separator);
+ }
+ if(separators!==2)throw RangeError("Unsupported Dock separator count");
+ const t=(screen[2]+12)/(items.length-.55*separators+2),h=t+12;
+ let x=screen[0]+t-6;const y=screen[1]+screen[3]-10-h;
+ const p=Math.floor(t-9+.5),rect=[screen[0]+p,screen[1]+Math.floor(screen[3]-10-h+.5),screen[2]-2*p,Math.floor(h+.5)];
+ const hits=items.map(i=>{const w=t*(i.separator?.45:1),r=[x,y,w,h];x+=w;return {id:i.id,rect:r,enabled:true};});
+ const shell=resolvedShellLayout({kind:"dock",scheme,rect,panels:[{id:"dock-glass",rect,radius,subdued:false}],regions:hits});
+ return freeze({...shell,tileSize:t,configuredTile,orientation,geometry:"bounded-native-crowded",separators:hits.filter((_,i)=>items[i].separator).map(h=>h.rect)});
+}
+
+// Native public category activation replaces the 45-point category strip
+// with the collection viewport. Catalog identity, total extent and selection
+// remain host inputs. Slot geometry uses the already qualified grid producer.
+export function nativeAppsView({mode,rect=[0,0,844,577],scheme="dark",sectionCounts,categoryWidths=[],selected=[],selectedCategory=0,scroll=0,contentHeight,radius=24}={}){
+ if(!["catalog","category"].includes(mode)||!rectOK(rect)||rect[2]!==844||rect[3]!==577||!unit(scroll)||!positive(contentHeight))throw RangeError("Unsupported native Apps view");
+ const categoryView=mode==="category",viewportHeight=categoryView?520:475;
+ const grid=resolvedAppsGrid({origin:[20,categoryView?68:113],sectionCounts,selected});
+ const shift=Math.max(0,contentHeight-viewportHeight)*scroll;
+ const slots=grid.slots.map(s=>({selected:s.selected,rect:[s.rect[0],s.rect[1]-shift,s.rect[2],s.rect[3]]}));
+ const q=appsGalleryMode({rect,scheme,selectedCategory,categoryWidths:categoryView?[]:categoryWidths,scroll,scrollFraction:Math.min(1,viewportHeight/contentHeight),slots,radius},categoryView);
+ return freeze({...q,mode,grid,contentHeight,categoryStripVisible:!categoryView,scrollbarVisible:contentHeight>viewportHeight,geometry:"bounded-native-view-transition"});
+}
+
+// Public square widget hosts; the 8-point content inset is retained native
+// geometry. Visibility and subdued declaration are caller observations,
+// not inferred from screen clipping, focus or private widget content.
+export function nativeSquareWidgetHost({host,onscreen,scheme="dark",subdued,radius}={}){
+ if(!rectOK(host)||host[2]!==180||host[3]!==180||typeof onscreen!=="boolean"||typeof subdued!=="boolean"||!Number.isFinite(radius)||radius<0)throw RangeError("Unsupported native square widget host");
+ const q=desktopWidget({origin:[host[0]+8,host[1]+8],size:164,scheme,style:subdued?"monochrome":"full-color",radius});
+ return freeze({...q,layers:onscreen?q.layers:[],onscreen,geometry:"bounded-native-square-host"});
 }

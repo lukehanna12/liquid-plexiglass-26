@@ -1,0 +1,136 @@
+{
+  "apps": {
+    "actions": [
+      0,
+      -25202,
+      -25206
+    ],
+    "categorySectionWidthResidual": 574,
+    "exactCellRectangles": 51,
+    "newCategoryCells": 16,
+    "views": 2
+  },
+  "clock": {
+    "checkpoints": 30,
+    "fittingAdvanceMaxResiduals": {
+      "63-False": 7.3916015625,
+      "63-True": 4.94384765625,
+      "96-False": 10.546875,
+      "96-True": 8.25
+    }
+  },
+  "dock": {
+    "componentComparisons": 3576,
+    "counts": [
+      39,
+      40,
+      41,
+      43,
+      45,
+      48,
+      46,
+      42,
+      39,
+      39,
+      44,
+      47,
+      50,
+      49,
+      40,
+      39,
+      39,
+      42,
+      40,
+      43,
+      39
+    ],
+    "exactListBounds": 21,
+    "itemsCompared": 894,
+    "maxItemResidual": 0.00012684567923315626,
+    "settledPairs": 21,
+    "temporalSamples": 60,
+    "transientListCountMismatches": 5
+  },
+  "notification": {
+    "absentSamples": 92,
+    "admitted": 24,
+    "admittedObservationSamples": 615,
+    "cases": 29,
+    "excluded": 5,
+    "excludedHeightResiduals": [
+      0.0,
+      0.0,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "maxWidthResidual": 2.2737367544323206e-13,
+    "observationPhases": [
+      5,
+      60,
+      445,
+      33,
+      72
+    ],
+    "presentSamples": 637,
+    "settledSamples": 526
+  },
+  "physicalGPU": {
+    "adapter": {
+      "architecture": "metal-3",
+      "isFallbackAdapter": false,
+      "vendor": "apple"
+    },
+    "channels": 1320,
+    "frames": 55,
+    "maxError": 5.960464477539063e-08,
+    "nonzero": 52,
+    "scope": "Synthetic changing backdrop pixels and explicit material declarations driven by bounded native geometry producers, not native compositor frames."
+  },
+  "projectedFrames": 55,
+  "schema": 1,
+  "scope": "Bounded public shell geometry and owned clock checkpoints; no private scheduler or native compositor lineage.",
+  "sha256": {
+    "docs/native/notification-metrics.swift": "06d665ec400ac49e2527ffea7aa9b18efc9c4b1211aee6cb32cae6333c2eee9a",
+    "evidence/qualification/native-shell-v2/AppsPanelVisibility.swift": "fdc3ce3064a3d4a6161379ddb08b569f226925d2b453a7a24534951571cc3414",
+    "evidence/qualification/native-shell-v2/AppsState.swift": "d1035c38eb59dc128074c605e9b4e88930b0d56d964cb1d366646714a97284ef",
+    "evidence/qualification/native-shell-v2/ClockState.m": "6aff11953c3f22de6a4f50f517a7ddc23c009913df016a37d57e44ac80bad3c6",
+    "evidence/qualification/native-shell-v2/ClockTypography.swift": "1738dc13b93e3b76bd49f3f6df74c8fd830a3bb6a18ae0f8bbf8d4340f675529",
+    "evidence/qualification/native-shell-v2/DockCount.swift": "ffc5b77e37debcc7118cc302c524cbfdb8d87d9e70ca450610a1edc4f52653ed",
+    "evidence/qualification/native-shell-v2/DockHeldout.swift": "70159701a8ff46af948d8d1e8525bd1b37b5a29e6ac908fa9960677d0dbbdf53",
+    "evidence/qualification/native-shell-v2/DockTemporal.swift": "dda491f08a31ba254eb8090ce3814b76f911f94d8f10d2ce5411b63d075e9b2f",
+    "evidence/qualification/native-shell-v2/NotificationBoundary.swift": "6622f2a7e75acd13365f26658e132313064b4548e75b24dfe64b911648dbc2e4",
+    "evidence/qualification/native-shell-v2/NotificationHardBreak.swift": "1d78603aeba84c4492ec638e599f122f01e48bbb3081fe5b5d1ad085cbadaaab",
+    "evidence/qualification/native-shell-v2/NotificationIntrinsic.swift": "c16594179f3fe80ed1b4abecd30df5057d830a7635333be2b301e2e6a9792c7b",
+    "evidence/qualification/native-shell-v2/WidgetGeometry.swift": "72403cbc72a115fe6f6f748642a50e77ce94c06eb9f2844a7871bd1d8aad3cc9",
+    "evidence/qualification/native-shell-v2/apps-panel-visibility.json": "2e7d3e1c6eb87b8e124e00de09391eafbbed6879da79b2c1b1cf6e098d578881",
+    "evidence/qualification/native-shell-v2/apps-rows.txt": "966364ccc67a910554e347f23d5180f4ccd0fca83f299bd158eb6f0e66b4d1bd",
+    "evidence/qualification/native-shell-v2/apps-state.json": "32d0aff9afc4387dfd34faa893d16111292d3cb749fcfaaf0d357be7d6f30fa3",
+    "evidence/qualification/native-shell-v2/clock-state.json": "4a19477c778f242f5698a465c446eed92ed23cf35dc430b010839374bc2c05c7",
+    "evidence/qualification/native-shell-v2/clock-typography.json": "fddd1b6c5c20d9cbca5dd20ebe613736165e22bc5188f53b4e1698883c89313b",
+    "evidence/qualification/native-shell-v2/dock-count.json": "ec25e681e5bdbfd4cc482f9393779880bf0933ff8bdc82c6adc050c311999463",
+    "evidence/qualification/native-shell-v2/dock-heldout.json": "65f0de17647f04b21af19de3c20085fac30d72896af6bca19846940b667d1bf0",
+    "evidence/qualification/native-shell-v2/dock-rows.txt": "7a8f1fb02b1ff63f86135f4db0a35e2b7a23ca0af47fe274220c16a47663260d",
+    "evidence/qualification/native-shell-v2/dock-temporal.json": "724ece8e22f6ffbd239888b881817da4fd120c17a2852f1b53570ccc4128c937",
+    "evidence/qualification/native-shell-v2/frame-inputs.txt": "5ff7eb6e0bdcae4123c8ff9c17c5373e263ebdf81e13dd84bdf24ec8334f7411",
+    "evidence/qualification/native-shell-v2/notification-boundary.json": "15918615d93ee3fcb6d24d33fa19a0bdaa7acecb5345713c1cb6f51da8e1d97a",
+    "evidence/qualification/native-shell-v2/notification-discovery.json": "2078cede47b15c7e2ba29ae732d133c9d7e065ff9479c9462cbc516659c265b2",
+    "evidence/qualification/native-shell-v2/notification-hardbreak.json": "643cf42bc09e9d6d9753ab12be072bfa317398e2d2ab2d991f9af53a834971ff",
+    "evidence/qualification/native-shell-v2/notification-heldout.json": "d00e33a98c94620b3c63357a872f99e85f09f83180d5619114789abda526e952",
+    "evidence/qualification/native-shell-v2/notification-metrics.json": "a9790eb54598610aa569bfe5e2bf60cd7d121618ad22e388229470d63ae749e6",
+    "evidence/qualification/native-shell-v2/notification-observations.txt": "4d5e48e7596e4e9728cb64587931f3dd49f5fae6f42932418c4bf6de8c24e6ec",
+    "evidence/qualification/native-shell-v2/notification-rows.txt": "47c4b09bda2933a90af49242d17fdc737299b1f0d07b449345c88a03834e0a29",
+    "evidence/qualification/native-shell-v2/physical-gpu.json": "7ee4e390fdaa2f7a433af2ebdfb1d5532659d95853bc817a68ad53c3abdb8835",
+    "evidence/qualification/native-shell-v2/start-records.json": "7b007d79529e3e37375413d5482c7f2b93f5640c54a312f32d4a6f0ad6ecf182",
+    "evidence/qualification/native-shell-v2/widget-geometry-repeat.json": "01bea6787d28370d9c04df57ac215fc9cd9f4de53144dc2b7588f70faa08bfba",
+    "evidence/qualification/native-shell-v2/widget-geometry.json": "01bea6787d28370d9c04df57ac215fc9cd9f4de53144dc2b7588f70faa08bfba",
+    "evidence/qualification/native-shell-v2/widget-rows.txt": "cea3cd406d2a3e66a5a565bb693ba3fc5d6008654d934805613e4b0291589d7e",
+    "native/shell-v2/verify.py": "ae6cf5b74e8b0b7b396d388d87d74234e87285a625b83df5b48493cc5b10201a"
+  },
+  "target": "25F80 / Apple M2 / G14G",
+  "widgets": {
+    "hosts": 4,
+    "onScreen": 3,
+    "repeatExact": true
+  }
+}

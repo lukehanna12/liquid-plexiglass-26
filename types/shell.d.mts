@@ -88,7 +88,20 @@ export interface ResolvedShellPanel {id:string;rect:Rect;radius:number;subdued:b
 export interface ResolvedShellRegion {id:string;rect:Rect;enabled:boolean}
 export type ResolvedShellLayout=ShellLayout<{hits:readonly Readonly<ResolvedShellRegion>[]}>&Readonly<{surface:ResolvedShellKind;geometry:"host-resolved"}>;
 export function resolvedShellLayout(options:{kind:ResolvedShellKind;scheme:Scheme;rect:Rect;panels:readonly ResolvedShellPanel[];regions?:readonly ResolvedShellRegion[]}):ResolvedShellLayout;
-export function resolvedShellHitTest(shell:ResolvedShellLayout,x:number,y:number):string|null;
+export function resolvedShellHitTest(shell:ResolvedShellLayout|CrowdedDockLayout,x:number,y:number):string|null;
 export interface ResolvedAppsGridOptions {origin?:Vec2;width?:number;columns?:number;rowHeight?:number;rowGap?:number;sectionGap?:number;sectionCounts:readonly number[];selected?:readonly number[];direction?:"ltr"|"rtl"}
 export interface ResolvedAppsGrid {readonly sections:readonly Rect[];readonly slots:readonly Readonly<{rect:Rect;selected:boolean}>[];readonly geometry:"resolved-grid-projection"}
 export function resolvedAppsGrid(options:ResolvedAppsGridOptions):ResolvedAppsGrid;
+export interface CrowdedDockItem {id:string;separator:boolean}
+export interface CrowdedDockOptions {screen?:Rect;configuredTile?:number;orientation?:DockOrientation;magnification?:boolean;items:readonly CrowdedDockItem[];scheme?:Scheme;radius:number}
+export type CrowdedDockLayout=Omit<ResolvedShellLayout,"geometry">&Readonly<{geometry:"bounded-native-crowded";tileSize:number;configuredTile:number;orientation:"bottom";separators:readonly Rect[]}>;
+export function nativeDockCrowdedLayout(options:CrowdedDockOptions):CrowdedDockLayout;
+export type NativeAppsViewMode="catalog"|"category";
+export function nativeAppsView(options:{mode:NativeAppsViewMode;rect?:Rect;scheme?:Scheme;sectionCounts:readonly number[];categoryWidths?:readonly number[];selected?:readonly number[];selectedCategory?:number;scroll?:number;contentHeight:number;radius?:number}):ReturnType<typeof appsGallery>&Readonly<{mode:NativeAppsViewMode;grid:ResolvedAppsGrid;contentHeight:number;categoryStripVisible:boolean;scrollbarVisible:boolean;geometry:"bounded-native-view-transition"}>;
+export interface NativeNotificationLineMetrics {titleLines:number;bodyLines:number;bodyPrefixHardBreaks?:number}
+export interface NativeNotificationIntrinsic {readonly width:344;readonly height:number;readonly titleHeight:number;readonly bodyHeight:number;readonly bodyOffset:number;readonly textLeading:58;readonly lineWidth:274;readonly scope:"bounded-native-banner-lines"}
+export function nativeNotificationIntrinsic(metrics:NativeNotificationLineMetrics):NativeNotificationIntrinsic;
+export function nativeNotificationLayout(state:NotificationState,metrics:NativeNotificationLineMetrics,options?:{screen?:Rect;scheme?:Scheme;radius?:number;subdued?:boolean}):NotificationLayout&Readonly<{intrinsic:NativeNotificationIntrinsic}>;
+export function nativeSquareWidgetHost(options:{host:Rect;onscreen:boolean;scheme?:Scheme;subdued:boolean;radius:number}):ReturnType<typeof desktopWidget>&Readonly<{onscreen:boolean;geometry:"bounded-native-square-host"}>;
+export type NotificationObservationPhase="unseen"|"before-settlement"|"settled"|"after-settlement"|"absent";
+export function nativeNotificationObservation(previous:NotificationObservationPhase,metrics:NativeNotificationLineMetrics,sample:Rect|null,options?:{screen?:Rect;scheme?:Scheme;radius?:number;subdued?:boolean;opacity?:number}):Readonly<{phase:NotificationObservationPhase;layout:NotificationLayout}>;
