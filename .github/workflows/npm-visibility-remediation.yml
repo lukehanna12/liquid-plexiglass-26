@@ -1,0 +1,28 @@
+name: Verify and remediate initial npm package visibility
+on: workflow_dispatch
+permissions:
+  contents: read
+  packages: write
+jobs:
+  verify:
+    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect package visibility and remove only unintended initial publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint=users/lukehanna12/packages/npm/liquid-plexiglass-26
+          gh api "$endpoint" --jq '{name,package_type,visibility,version_count,repository:.repository.full_name}'
+          visibility=$(gh api "$endpoint" --jq .visibility)
+          if [[ "$visibility" == private ]]; then
+            echo 'Confirmed private package; no deletion.'; exit 0
+          fi
+          [[ "$visibility" == public ]]
+          test "$(gh api "$endpoint" --jq .version_count)" = 1
+          gh api "$endpoint/versions" --jq '.[]|{id,name}'
+          test "$(gh api "$endpoint/versions" --jq '.[0].name')" = '0.1.0-rc.6.q.325.g925dc9b63464'
+          gh api --method DELETE "$endpoint"
+          echo 'Removed unintended public package; no other version was present.'
