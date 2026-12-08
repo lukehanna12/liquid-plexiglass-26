@@ -154,3 +154,80 @@ export function encodeFixedOutput(rgba,format){
  }
  return Uint8Array.from(bgra,x=>clamp(even(255*x),0,255));
 }
+
+// Explicit tightly packed little-endian linear RGBA attachment transport.
+// No color-space selection, unpremultiplication, tone mapping or re-sampling.
+function attachmentLayout(bytes,sourceFormat,format){
+ if(!(bytes instanceof Uint8Array)||!["rgba16Float","rgba32Float"].includes(sourceFormat)||!OUTPUT_FORMATS.includes(format))throw RangeError("Invalid explicit attachment encoding");
+ const half=sourceFormat==="rgba16Float",stride=half?8:16,wide=format!=="bgra8Unorm"&&format!=="bgra8Unorm_sRGB";
+ if(bytes.byteLength%stride)throw RangeError("Incomplete RGBA attachment pixel");
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),count=bytes.byteLength/stride;
+ for(let i=0;i<bytes.byteLength;i+=stride/4){
+  const w=half?view.getUint16(i,true):view.getUint32(i,true);
+  if(half?(w&0x7c00)===0x7c00:(w&0x7f800000)===0x7f800000)throw RangeError("Nonfinite attachment word");
+ }
+ return {half,stride,wide,view,count,outStride:wide?8:4};
+}
+export function encodeFixedAttachment(bytes,sourceFormat,format){
+ const {half,stride,view,count,outStride}=attachmentLayout(bytes,sourceFormat,format);
+ if(half&&format==="rgba16Float")return Uint8Array.from(bytes);
+ const out=new Uint8Array(count*outStride);
+ for(let i=0;i<count;i++){
+  const p=i*stride,rgba=Array.from({length:4},(_,k)=>half?decodeBinary16(view.getUint16(p+2*k,true)):view.getFloat32(p+4*k,true));
+  out.set(encodeFixedOutput(rgba,format),i*outStride);
+ }
+ return out;
+}
+
+// Independent integer WGSL implementation of the fixed format word contract.
+import {createBatchExecutor} from "./gpu-batch.mjs";
+export async function createFixedAttachmentEncoder(){
+ const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
+ if(!adapter)throw Error("WebGPU unavailable for attachment encoding");
+ const device=await adapter.requestDevice();
+ let table=null,batch=null,disposed=false,lost=false;const errors=[];
+ const onError=e=>errors.push(e.error?.message??"GPU error");
+ device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
+ const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Attachment encoder unavailable");};
+ const dispose=()=>{if(!disposed){disposed=true;batch?.dispose();table?.destroy();device.removeEventListener("uncapturederror",onError);device.destroy();}};
+ try{
+  const response=await fetch(new URL("./output-encoding.wgsl",import.meta.url));
+  if(!response.ok)throw Error("Attachment encoding shader unavailable");
+  const module=device.createShaderModule({code:await response.text()});
+  const info=await module.getCompilationInfo(),invalid=info.messages.filter(m=>m.type==="error");
+  if(invalid.length)throw Error(invalid.map(m=>m.message).join("; "));
+  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
+  const thresholds=Uint32Array.from([...XR_SRGB_THRESHOLDS,...BGRA8_SRGB_THRESHOLDS]);
+  table=device.createBuffer({size:thresholds.byteLength,usage:GPUBufferUsage.STORAGE,mappedAtCreation:true});
+  new Uint32Array(table.getMappedRange()).set(thresholds);table.unmap();
+  batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out,table],check);
+  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
+  const maxRows=Math.min(16384,Math.floor(limit/24),device.limits.maxComputeWorkgroupsPerDimension*64);
+  if(maxRows<1)throw RangeError("Insufficient GPU attachment encoding budget");
+  check();
+  return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
+   async encode(bytes,sourceFormat,format){
+    check();
+    if(!(bytes instanceof Uint8Array))throw RangeError("Invalid explicit attachment encoding");
+    // Snapshot before any await, including the validation of the input.
+    const {half,stride,wide,view,count,outStride}=attachmentLayout(Uint8Array.from(bytes),sourceFormat,format);
+    const out=new Uint8Array(count*outStride),dst=new DataView(out.buffer),mode=OUTPUT_FORMATS.indexOf(format);
+    for(let base=0;base<count;base+=maxRows){
+     const n=Math.min(maxRows,count-base),rows=new Uint32Array(n*6);
+     for(let i=0;i<n;i++){
+      const p=(base+i)*stride;
+      for(let k=0;k<4;k++)rows[i*6+k]=half?view.getUint16(p+2*k,true):view.getUint32(p+4*k,true);
+      rows[i*6+4]=half?0:1;rows[i*6+5]=mode;
+     }
+     await batch.run(rows,n*16,Math.ceil(n/64),mapped=>{
+      const a=new Uint32Array(mapped);
+      for(let i=0;i<n;i++)for(let k=0;k<4;k++){
+       const p=(base+i)*outStride;
+       if(wide)dst.setUint16(p+k*2,a[i*4+k],true);else dst.setUint8(p+k,a[i*4+k]);
+      }
+     });
+    }
+    check();return out;
+   },dispose});
+ }catch(e){dispose();throw e;}
+}

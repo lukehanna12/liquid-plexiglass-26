@@ -5,3 +5,5 @@ export {encodeFixedOutput} from "./index.mjs";
 export {OUTPUT_FORMATS} from "./index.mjs";
 export type {RGBA} from "./index.mjs";
 export type {OutputFormat} from "./index.mjs";
+export {encodeFixedAttachment,createFixedAttachmentEncoder} from "./index.mjs";
+export type {AttachmentSourceFormat} from "./index.mjs";

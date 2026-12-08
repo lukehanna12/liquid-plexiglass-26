@@ -41,3 +41,13 @@ On 25F80 / Apple M2, two independently launched owned Metal processes per format
 On macOS build 25F80 / Apple M2, native Metal output measurements locate all 255 positive Float32 transition words for BGRA8 sRGB RGB quantization. Unlike XR, the operative boundaries are on the Float32 operand, not its binary16 representation. The explicit quantizer uses monotone code boundaries, negative saturation, and the unchanged linear alpha conversion. These are discrete format transitions, not rasterized optical fields or fitted color curves.
 
 Two independent native runs each measured 354,557 cases: signed finite half-domain and Float32 midpoint neighbors, 32,768 mixed-word controls, nine Float32 words around each of the 255 transitions, and 65,536 uniform mixed-channel controls. The previous sRGB formula disagreed on 12,353 rows; the new model agrees on every retained row. The native transition search also ran twice. All native byte streams are hash-bound in evidence/qualification/native-bgra8-output-frontier. Run node native/verify-bgra8-output-frontier.mjs on the exact target to reproduce the evidence and node scripts/bgra8-output-frontier-parity.mjs to independently replay it through Rust and JavaScript. The internal hardware arithmetic and active-display Glass compositor lineage remain unproven.
+
+## Explicit attachment successor (Pass 31)
+
+`encodeFixedAttachment(bytes, sourceFormat, format)` and the Rust
+`output_color::encode_fixed_attachment` accept tightly packed finite
+little-endian linear RGBA16Float or RGBA32Float pixels. The independent WGSL
+`createFixedAttachmentEncoder()` exposes the same explicit byte contract.
+No implicit color-space conversion, alpha normalization, unpremultiplication,
+display profile or tone mapping is performed. See [Pass 31](PASS31_HANDOFF.md)
+for repeated native attachment and output-word evidence and remaining limits.

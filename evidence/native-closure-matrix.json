@@ -94,7 +94,7 @@
       "prerequisites": [
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open.",
+      "remainingOrProofScope": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open. Pass 31 6,144 public color rows, 24,576 exact resolved words with independently measured target powf; 9,968 primitive inputs, 56 mathematical primitive residuals and 67 resolved mathematical residuals, including 2,048 near-zero cancellation controls. Conditional one-word primitive envelope; no universal host power equivalence.",
       "evidence": [
         "evidence/qualification/native-color-resolution/receipt.json",
         "native/verify-native-color-resolution.py",
@@ -103,13 +103,16 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "docs/PASS31_HANDOFF.md"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "environmentContract": "evidence/native-environment-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/2",
-      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open."
+      "falsifier": "Confirmed public readback differs from independently predicted resolved fields or branch. Evaluate specifically against: Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open. Pass 31 6,144 public color rows, 24,576 exact resolved words with independently measured target powf; 9,968 primitive inputs, 56 mathematical primitive residuals and 67 resolved mathematical residuals, including 2,048 near-zero cancellation controls. Conditional one-word primitive envelope; no universal host power equivalence."
     },
     {
       "id": "env-public",
@@ -1458,7 +1461,7 @@
       "prerequisites": [
         "source-capture"
       ],
-      "remainingOrProofScope": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection.",
+      "remainingOrProofScope": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection. Pass 31 explicit finite raw half and Float32 texture sources, public color resolution followed by host-declared premultiplication, and actual owned optical attachment directly consumed by successor draw. Automatic source format and native premultiplication/working-space routing remain unestablished.",
       "evidence": [
         "evidence/qualification/owned-observation/sampler.json.gz",
         "native/observation/observe.py",
@@ -1467,12 +1470,15 @@
         "evidence/qualification/native-source-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
-        "evidence/qualification/native-source-v1/fused-frontier.json"
+        "evidence/qualification/native-source-v1/fused-frontier.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "docs/PASS31_HANDOFF.md"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/11",
-      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection."
+      "falsifier": "Same-event native source/resource words, dimensions, selection or sampled values differ. Evaluate specifically against: Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection. Pass 31 explicit finite raw half and Float32 texture sources, public color resolution followed by host-declared premultiplication, and actual owned optical attachment directly consumed by successor draw. Automatic source format and native premultiplication/working-space routing remain unestablished."
     },
     {
       "id": "source-mip-dimensions",
@@ -4607,14 +4613,17 @@
         "comp-frame",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Finite working-space and color matrix controls; actual runtime color space selection.",
+      "remainingOrProofScope": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "docs/PASS31_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Finite working-space and color matrix controls; actual runtime color space selection."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open."
     },
     {
       "id": "display-transfer",
@@ -4628,14 +4637,17 @@
       "prerequisites": [
         "display-working-space"
       ],
-      "remainingOrProofScope": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage.",
+      "remainingOrProofScope": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "docs/PASS31_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Extended sRGB and standalone ColorSync finite controls; runtime destination lineage."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order."
     },
     {
       "id": "display-edr",
@@ -4691,16 +4703,19 @@
         "display-edr",
         "display-dither"
       ],
-      "remainingOrProofScope": "Fixed target encodings and XR residuals; native active-display complete chain.",
+      "remainingOrProofScope": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
-        "native/numeric/verify.py"
+        "native/numeric/verify.py",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "docs/PASS31_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Fixed target encodings and XR residuals; native active-display complete chain."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open."
     },
     {
       "id": "display-present",

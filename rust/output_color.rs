@@ -368,3 +368,56 @@ mod tests {
         assert!(encode_fixed_output([f64::NAN; 4], Format::Bgra10Xr).is_err());
     }
 }
+
+/// Explicit tightly packed little-endian linear RGBA attachment source words.
+/// No color-space selection, unpremultiplication, resampling or tone mapping.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AttachmentSourceFormat {
+    Rgba16Float,
+    Rgba32Float,
+}
+
+/// Encode a host-resolved attachment at the explicit finite output boundary.
+/// Nonfinite words and incomplete pixels are rejected before returning output.
+pub fn encode_fixed_attachment(
+    bytes: &[u8],
+    source_format: AttachmentSourceFormat,
+    format: Format,
+) -> Result<Vec<u8>> {
+    let half = source_format == AttachmentSourceFormat::Rgba16Float;
+    let stride = if half { 8 } else { 16 };
+    if bytes.len() % stride != 0 {
+        return Err(Error("incomplete RGBA attachment pixel"));
+    }
+    let out_stride = if matches!(format, Format::Bgra8Unorm | Format::Bgra8UnormSrgb) {
+        4
+    } else {
+        8
+    };
+    let length = (bytes.len() / stride)
+        .checked_mul(out_stride)
+        .ok_or(Error("attachment output extent overflow"))?;
+    let mut out = Vec::new();
+    out.try_reserve_exact(length)
+        .map_err(|_| Error("attachment output allocation failed"))?;
+    for pixel in bytes.chunks_exact(stride) {
+        let rgba = std::array::from_fn(|i| {
+            if half {
+                decode_half(u16::from_le_bytes(
+                    pixel[2 * i..2 * i + 2].try_into().unwrap(),
+                ))
+            } else {
+                f32::from_le_bytes(pixel[4 * i..4 * i + 4].try_into().unwrap()) as f64
+            }
+        });
+        if !finite(&rgba) {
+            return Err(Error("nonfinite attachment word"));
+        }
+        if half && format == Format::Rgba16Float {
+            out.extend_from_slice(pixel);
+        } else {
+            out.extend_from_slice(&encode_fixed_output(rgba, format)?);
+        }
+    }
+    Ok(out)
+}

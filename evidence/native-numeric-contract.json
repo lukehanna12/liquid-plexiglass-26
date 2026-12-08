@@ -84,6 +84,7 @@
       "registeredSourcePaths": [
         "rust/compositor.rs",
         "rust/lib.rs",
+        "rust/presentation.rs",
         "rust/public.rs",
         "types/index.d.mts",
         "web/api-core.mjs",
@@ -93,8 +94,7 @@
         "web/gpu-batch.mjs",
         "web/native-compositor-gpu.mjs",
         "web/precision.mjs",
-        "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/presentation.mjs"
       ],
       "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference. Pass 25: actual callback phase to explicit resolved transfer geometry/optical consumer, 20480 independent native owned direct shader words, 2048 separate owned CPU/Apple GPU transfer channels max 1.1920928955078125e-7. User reported partial diagnostic-window occlusion/shadow; mounted graph only, no actual native screen, frame/resource or unobstructed active-window proof. Pass 25 strengthening: 55296 native raw output words independently reproduced by Python, Rust, JS, physical Apple WGSL; automatic morph and transfer owned CPU/GPU 16 branches/2048 channels max 5.960464477539063e-8. Prior user-reported diagnostic window obstruction/shadow retained; no original mounted output, active-window or native compositor source/presentation equivalence."
     },
@@ -417,23 +417,27 @@
       "id": "display-encode",
       "ledgerStatus": "bounded-native",
       "contract": "output",
-      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host power and actual display routing remain open; historical XR one-code residuals are eliminated on the retained finite threshold frontier. Pass 31 adds the explicit owned optical attachment successor and raw finite RGBA16Float/RGBA32Float source-to-target word contract (1,899,520 exact words), not automatic native pre-display lineage.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
+        "docs/PASS31_HANDOFF.md",
         "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
         "native/numeric/verify.py"
       ],
       "registeredSourcePaths": [
         "rust/output_color.rs",
+        "rust/presentation.rs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
         "web/gpu-batch.mjs",
         "web/output-color.mjs",
+        "web/output-encoding.wgsl",
         "web/precision.mjs",
-        "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/presentation.mjs"
       ],
-      "residual": "Fixed target encodings and XR residuals; native active-display complete chain."
+      "residual": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open."
     },
     {
       "id": "display-present",
@@ -446,12 +450,12 @@
       "registeredSourcePaths": [
         "demo/index.html",
         "demo/studio.mjs",
+        "rust/presentation.rs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
         "web/gpu-batch.mjs",
         "web/precision.mjs",
-        "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/presentation.mjs"
       ],
       "residual": "Final runtime presentation, frame timing and active-display resource lineage."
     },
@@ -459,31 +463,38 @@
       "id": "display-transfer",
       "ledgerStatus": "bounded-native",
       "contract": "output",
-      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host power and actual display routing remain open; historical XR one-code residuals are eliminated on the retained finite threshold frontier. Pass 31 adds the explicit owned optical attachment successor and raw finite RGBA16Float/RGBA32Float source-to-target word contract (1,899,520 exact words), not automatic native pre-display lineage.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
-        "evidence/qualification/native-numeric-contract/receipt.json"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/output_color.rs",
-        "web/output-color.mjs"
+        "web/output-color.mjs",
+        "web/output-encoding.wgsl"
       ],
-      "residual": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage."
+      "residual": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order."
     },
     {
       "id": "display-working-space",
       "ledgerStatus": "bounded-native",
       "contract": "output",
-      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host pow and XR residuals open. Native working space and actual display routing unknown.",
+      "rule": "Separate signed transfer/ColorSync real arithmetic and fixed output quantization: f32 source, RGBA16Float truncation toward zero (not generic IEEE half codec), BGRA8/XR retained code thresholds/round-even branches; host power and actual display routing remain open; historical XR one-code residuals are eliminated on the retained finite threshold frontier. Pass 31 adds the explicit owned optical attachment successor and raw finite RGBA16Float/RGBA32Float source-to-target word contract (1,899,520 exact words), not automatic native pre-display lineage.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
-        "evidence/qualification/native-numeric-contract/receipt.json"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-numeric-contract/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/output_color.rs",
         "web/output-color.mjs"
       ],
-      "residual": "Finite working-space and color matrix controls; actual runtime color space selection."
+      "residual": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open."
     },
     {
       "id": "env-color-modifiers-resolved",
@@ -536,9 +547,12 @@
       "rule": "Explicit f32 signed reciprocal and separately rounded affine transfer, then target powf; sparse P3 omits absent zero terms. Signed LMS power host-dependent. Exact directed integer reference encloses mathematical powers, conditional adjacent-word interval replays cancellation; finite observed domain only. Pass 23 independent repeated target powf matches all retained chain and HDR getter fields and 1080 prospective cancellation contexts; 316 one-word mathematical primitive discrepancies retained. No universal host-power contract. Preserve signed zero, reject nonfinite results.",
       "evidence": [
         "docs/NATIVE_ENVIRONMENT.md",
+        "docs/PASS31_HANDOFF.md",
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-color-resolution/receipt.json",
         "evidence/qualification/native-environment/receipt.json",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
         "native/environment/verify.py",
         "native/verify-native-color-resolution.py",
         "native/verify-native-hdr-producer.py",
@@ -549,7 +563,7 @@
         "rust/backdrop_feedback.rs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open."
+      "residual": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open. Pass 31 6,144 public color rows, 24,576 exact resolved words with independently measured target powf; 9,968 primitive inputs, 56 mathematical primitive residuals and 67 resolved mathematical residuals, including 2,048 near-zero cancellation controls. Conditional one-word primitive envelope; no universal host power equivalence."
     },
     {
       "id": "env-platform",
@@ -1178,19 +1192,19 @@
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "rust/presentation.rs",
         "rust/vector.rs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
         "web/gpu-batch.mjs",
         "web/native-field.mjs",
         "web/precision.mjs",
+        "web/presentation.mjs",
         "web/reference.mjs",
         "web/stroke-union.mjs",
         "web/svg-ingestion.mjs",
         "web/vector-field.mjs",
-        "web/vector-path.wgsl",
-        "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/vector-path.wgsl"
       ],
       "residual": "Continuous final quadrature remains portable. Actual native vertex and owned vertex coverage match at 1x and 4x across 33 declared final sampling cases. Independent ideal dyadic reference matches all 1x and all but three edge-sensitive 4x counts. Explicit diagnostic projection, sample locations and topology; compositor sample selection, exact hardware subpixel and universal AA/coverage remain open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
     },
@@ -1925,6 +1939,7 @@
       "registeredSourcePaths": [
         "rust/lib.rs",
         "rust/output_color.rs",
+        "rust/presentation.rs",
         "rust/vector.rs",
         "types/index.d.mts",
         "types/native-affine.d.mts",
@@ -1937,13 +1952,12 @@
         "web/gpu-batch.mjs",
         "web/native-field.mjs",
         "web/precision.mjs",
+        "web/presentation.mjs",
         "web/reference.mjs",
         "web/stroke-union.mjs",
         "web/svg-ingestion.mjs",
         "web/vector-field.mjs",
-        "web/vector-path.wgsl",
-        "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/vector-path.wgsl"
       ],
       "residual": "Portable common-anchor f64 rebasing and precision dispatch; explicit IEEE codec and native byte transport validated, with signed-zero, subnormal, overflow midpoint and opaque-tail regressions. Missing lanes rejected. Native target-coordinate rounding, private packing/selection, reachable operands and complete precision semantics remain unqualified. Pass 17 bounded explicit versioned LPH raw field/padding transport, target selector table, resolved descriptor/affine packing and noncontracted IEEE half envelope reference; no automatic complete native resource/Context/clock producer or execution proof. 270 byte-transport cases (65,424 bytes), all six LPH table entries, 12 actual sampled driver draws with 934 independently derived words and separately bound EDR (all 0x3c00), 10 complete diagonal reconstructions from poisoned derived lanes and explicit unresolved operands; 24 retained analytic copy-bind-draw joins. 24,000 noncontracted half reference cases. Native padding policy, actual source/field texels and lineage, all branch producer joins, transformed blur/Context/headroom, native fast contraction and temporal interaction remain open. Existing selector proof unchanged. Pass 17 V2 adds raw bound f32/half shader consumption (680 points / 40 bindings, six variants; bit-identical normalized GPU controls), ordinary resolved-filter/container integration with exact half EDR and fallback for nonrepresentable EDR. Positive bleed selection precedes opacity narrowing. No new native finite instruction claim."
     },
@@ -3325,6 +3339,7 @@
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
+        "rust/presentation.rs",
         "web/air-mip-source.mjs",
         "web/canvas.mjs",
         "web/canvas.wgsl",
@@ -3333,9 +3348,8 @@
         "web/native-field.mjs",
         "web/native-mip-scenes.mjs",
         "web/precision.mjs",
-        "web/sampling.mjs",
         "web/presentation.mjs",
-        "rust/presentation.rs"
+        "web/sampling.mjs"
       ],
       "residual": "Logical reconstruction and final footprint are portable mathematical counterparts, not native texture pipeline. Pass 12: Explicit immutable source grid and normalized coordinate/LOD separate from output viewport and logical geometry. Actual Glass affine crop mapping and general native continuity not established."
     },
@@ -3385,6 +3399,9 @@
         "docs/BGRA8_SOURCE.md",
         "docs/HALF_SAMPLER.md",
         "docs/NATIVE_SOURCE_V1.md",
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
+        "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-source-v1/arithmetic-receipt.json",
         "evidence/qualification/native-source-v1/fused-frontier.json",
         "evidence/qualification/native-source-v1/gpu-receipt.json",
@@ -3398,9 +3415,10 @@
         "rust/air_optics.rs",
         "web/bgra8-sampler.mjs",
         "web/bgra8-sampler.wgsl",
-        "web/bgra8-trilinear.wgsl"
+        "web/bgra8-trilinear.wgsl",
+        "web/output-encoding.wgsl"
       ],
-      "residual": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection."
+      "residual": "Native encoded BGRA8 finite sampling; coordinate and format reachability outside controls. Pass 12: Explicit raw BGRA8/sRGB/XR decode, alpha clamp, channel-preserving returns and format-specific product truncation. No actual Glass color/premultiplication or format selection. Pass 31 explicit finite raw half and Float32 texture sources, public color resolution followed by host-declared premultiplication, and actual owned optical attachment directly consumed by successor draw. Automatic source format and native premultiplication/working-space routing remain unestablished."
     },
     {
       "id": "source-mip-dimensions",

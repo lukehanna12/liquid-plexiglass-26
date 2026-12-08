@@ -403,6 +403,9 @@ export function decodeSRGB(x:number):number;
 export function encodeSRGB(x:number):number;
 export function standaloneDisplayConversion(rgba:Vec4):RGBA;
 export function encodeFixedOutput(rgba:Vec4,format:OutputFormat):Uint8Array;
+export type AttachmentSourceFormat = "rgba16Float"|"rgba32Float";
+export function encodeFixedAttachment(bytes:Uint8Array,sourceFormat:AttachmentSourceFormat,format:OutputFormat):Uint8Array;
+export function createFixedAttachmentEncoder():Promise<{adapter:AdapterInfo;encode(bytes:Uint8Array,sourceFormat:AttachmentSourceFormat,format:OutputFormat):Promise<Uint8Array>;dispose():void}>;
 export interface Subpath {start:Vec2;segments:Curve[];closed:boolean}
 export interface SVGOperation {subpaths:Subpath[];fill:boolean;stroke:boolean;width:number;cap:"round"|"butt"|"square";join:"round"|"bevel"|"miter";miter:number;rule:"nonzero"|"evenodd"}
 export interface IconSVG {viewBox:Rect;ops:SVGOperation[];arcTolerance:number}

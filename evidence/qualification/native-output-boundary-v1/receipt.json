@@ -1,0 +1,303 @@
+{
+  "groups": {
+    "float32": {
+      "formats": {
+        "bgra10XR": {
+          "residuals": 0,
+          "sha256": "4dc658d98a118cea6ef0e0188cb66d5473d3f642dba417c378e7bd27b8406cd3",
+          "words": 72704
+        },
+        "bgra10XR_sRGB": {
+          "residuals": 0,
+          "sha256": "89c26af5bbec20e36cccd3ff8d9eaf7dbb86e754601d41be2d704631984b6115",
+          "words": 72704
+        },
+        "bgra8Unorm": {
+          "residuals": 0,
+          "sha256": "665c47e522b03e42290cc769fb1d23447ccc3090ad5fc874283eec1789d94cb8",
+          "words": 72704
+        },
+        "bgra8Unorm_sRGB": {
+          "residuals": 0,
+          "sha256": "9fd042794e0377a66edcd6943e0e78941ef580d011200231e38cfcf61f7ca863",
+          "words": 72704
+        },
+        "rgba16Float": {
+          "residuals": 0,
+          "sha256": "faf501aff9c984c0fd18c232e52c977b9323b92637f6d7131546f6f4a790053c",
+          "words": 72704
+        }
+      },
+      "pixels": 18176,
+      "sourceFormat": "rgba32Float"
+    },
+    "half": {
+      "formats": {
+        "bgra10XR": {
+          "residuals": 0,
+          "sha256": "9307ca9be41da315c5cb047dee1960adacbbee927170c8b1b35076adb732ac60",
+          "words": 253952
+        },
+        "bgra10XR_sRGB": {
+          "residuals": 0,
+          "sha256": "e8056bc7630553cc61cafe56894b652c58f26916bf1ae8da3f441a386e6162fe",
+          "words": 253952
+        },
+        "bgra8Unorm": {
+          "residuals": 0,
+          "sha256": "27ff7d5be35d83d6d3014abb02cbf7f0bc1c000155451bb1f40b143ac6802a17",
+          "words": 253952
+        },
+        "bgra8Unorm_sRGB": {
+          "residuals": 0,
+          "sha256": "3f72f9708ab2b369e37d2b1e72b9388cfb45157f2732ab39de0e141dec10d445",
+          "words": 253952
+        },
+        "rgba16Float": {
+          "residuals": 0,
+          "sha256": "57db88c1bd85ca96548bf6c3f876cfb9a0441475346f57e2c8daea88df08c504",
+          "words": 253952
+        }
+      },
+      "pixels": 63488,
+      "sourceFormat": "rgba16Float"
+    },
+    "optical": {
+      "formats": {
+        "bgra10XR": {
+          "residuals": 0,
+          "sha256": "f1f6cb8472f695a7febca982e5631fbae0cae26b19e87982a03ec95625027bb5",
+          "words": 28672
+        },
+        "bgra10XR_sRGB": {
+          "residuals": 0,
+          "sha256": "a121afb2854a9ee177272f69fbb3a9fc9100333fb444b193dca6c8a8b297311d",
+          "words": 28672
+        },
+        "bgra8Unorm": {
+          "residuals": 0,
+          "sha256": "65b4182f6320c6d137055b0324fcdd9ee8f5d73e91bee029481631dbba3332af",
+          "words": 28672
+        },
+        "bgra8Unorm_sRGB": {
+          "residuals": 0,
+          "sha256": "f8486395d0b10095628f10ff68a0ae7833cba27263bedf8cad58dea2433c2f3c",
+          "words": 28672
+        },
+        "rgba16Float": {
+          "residuals": 0,
+          "sha256": "c09573b914e20a1e3a79b5cb9768280ff1b6253a1c5c84924ce78b4603be9024",
+          "words": 28672
+        }
+      },
+      "pixels": 7168,
+      "sourceFormat": "rgba16Float"
+    },
+    "public": {
+      "formats": {
+        "bgra10XR": {
+          "residuals": 0,
+          "sha256": "72fbf0f1d1ab043805f2d7474024d25a756b2e08ace0f1fb46e08486599cef40",
+          "words": 24576
+        },
+        "bgra10XR_sRGB": {
+          "residuals": 0,
+          "sha256": "7aa742be341fda09331e89807890a2a0691420c13d2194b8549ced295fb4fb99",
+          "words": 24576
+        },
+        "bgra8Unorm": {
+          "residuals": 0,
+          "sha256": "517d2a0aa8eca08af9060e260aec3f81803cbfb747997fd55102ff7a6041e32f",
+          "words": 24576
+        },
+        "bgra8Unorm_sRGB": {
+          "residuals": 0,
+          "sha256": "fddeafc767bcc6bb716406519a82a130ac541eb37cc614ea5b2af343ac548d73",
+          "words": 24576
+        },
+        "rgba16Float": {
+          "residuals": 0,
+          "sha256": "fa4a64fb17b18608ae8ffc9652b7f908bd63ae690a8761844d85baae7a9522fe",
+          "words": 24576
+        }
+      },
+      "pixels": 6144,
+      "sourceFormat": "rgba32Float"
+    }
+  },
+  "hashes": {
+    "color-math-residuals": {
+      "archiveSHA256": "e7c4d59e8d531a5bf5f64c3be73f5347d25dff68b2ab65209397ac81837ab35d",
+      "bytes": 1072,
+      "sha256": "2e247b541e1b98fff110d6e2c764a2cbc5b14395cb52d202ae59c70fcaf3ebd8"
+    },
+    "float32-bgra10XR": {
+      "archiveSHA256": "09df656096aed6d55f91f08d097cc3b8f987eb8f46aec08cc2f576500fbb95ae",
+      "bytes": 145408,
+      "sha256": "4dc658d98a118cea6ef0e0188cb66d5473d3f642dba417c378e7bd27b8406cd3"
+    },
+    "float32-bgra10XR_sRGB": {
+      "archiveSHA256": "dc77705782d03a919d3c2c953b7794a46c1473861242c69903359bac65f48a97",
+      "bytes": 145408,
+      "sha256": "89c26af5bbec20e36cccd3ff8d9eaf7dbb86e754601d41be2d704631984b6115"
+    },
+    "float32-bgra8Unorm": {
+      "archiveSHA256": "fcf07a91ac4f5194335c3b42da447038ee113139c54224a796817c4a75045613",
+      "bytes": 72704,
+      "sha256": "665c47e522b03e42290cc769fb1d23447ccc3090ad5fc874283eec1789d94cb8"
+    },
+    "float32-bgra8Unorm_sRGB": {
+      "archiveSHA256": "fa956814619bd157c4158384fb59888dc9fd3943f40235b038b596f568662c3b",
+      "bytes": 72704,
+      "sha256": "9fd042794e0377a66edcd6943e0e78941ef580d011200231e38cfcf61f7ca863"
+    },
+    "float32-input": {
+      "archiveSHA256": "e41ccc7908d9efd38115c4dd683c2115478606fc3f4aefe1dd1ad2876b8e112c",
+      "bytes": 290816,
+      "sha256": "63857d973305ac2ee80746c8b8d7e0d12b25d6b441d76f31c7c656346c092384"
+    },
+    "float32-rgba16Float": {
+      "archiveSHA256": "6c78ccf54dc8df95c13ece56e146439073aeda381c17f78858ae03a566b63c19",
+      "bytes": 145408,
+      "sha256": "faf501aff9c984c0fd18c232e52c977b9323b92637f6d7131546f6f4a790053c"
+    },
+    "half-bgra10XR": {
+      "archiveSHA256": "61da051393d677826c33dd1d143798613ead20d7cb51ede30d47bd5bec2da81d",
+      "bytes": 507904,
+      "sha256": "9307ca9be41da315c5cb047dee1960adacbbee927170c8b1b35076adb732ac60"
+    },
+    "half-bgra10XR_sRGB": {
+      "archiveSHA256": "0fa48fa98eb2fbc4ddd8b7a49a1223733e3b7049718fb273b56e619b93df8a11",
+      "bytes": 507904,
+      "sha256": "e8056bc7630553cc61cafe56894b652c58f26916bf1ae8da3f441a386e6162fe"
+    },
+    "half-bgra8Unorm": {
+      "archiveSHA256": "dd8c5606d7a7dc5eb7cbd76ed4de93117f10c8c03c1dd34d5d35de99f4b31529",
+      "bytes": 253952,
+      "sha256": "27ff7d5be35d83d6d3014abb02cbf7f0bc1c000155451bb1f40b143ac6802a17"
+    },
+    "half-bgra8Unorm_sRGB": {
+      "archiveSHA256": "abdee2dbfa2817394ff5e9d0a2e8ce5c60151422cfcaaad8fd3f1dfe5b5ff278",
+      "bytes": 253952,
+      "sha256": "3f72f9708ab2b369e37d2b1e72b9388cfb45157f2732ab39de0e141dec10d445"
+    },
+    "half-input": {
+      "archiveSHA256": "4e2f059d6688e20d8d52337644fe9e8481c39e4488ca43731a7db6241df17ada",
+      "bytes": 507904,
+      "sha256": "57db88c1bd85ca96548bf6c3f876cfb9a0441475346f57e2c8daea88df08c504"
+    },
+    "half-rgba16Float": {
+      "archiveSHA256": "4e2f059d6688e20d8d52337644fe9e8481c39e4488ca43731a7db6241df17ada",
+      "bytes": 507904,
+      "sha256": "57db88c1bd85ca96548bf6c3f876cfb9a0441475346f57e2c8daea88df08c504"
+    },
+    "optical-bgra10XR": {
+      "archiveSHA256": "224b376b35a377a103c60ae872dec4b3581fe3f7d522bc84bfb9dabf5f13be47",
+      "bytes": 57344,
+      "sha256": "f1f6cb8472f695a7febca982e5631fbae0cae26b19e87982a03ec95625027bb5"
+    },
+    "optical-bgra10XR_sRGB": {
+      "archiveSHA256": "143717f59c83975ddca2470c24dabc6470f42428b43eb9f10fff8271b7a2e661",
+      "bytes": 57344,
+      "sha256": "a121afb2854a9ee177272f69fbb3a9fc9100333fb444b193dca6c8a8b297311d"
+    },
+    "optical-bgra8Unorm": {
+      "archiveSHA256": "5289daef6bab453c77010c52d4d4eb8f59ef656dae63838ff4f9320ad4bdde15",
+      "bytes": 28672,
+      "sha256": "65b4182f6320c6d137055b0324fcdd9ee8f5d73e91bee029481631dbba3332af"
+    },
+    "optical-bgra8Unorm_sRGB": {
+      "archiveSHA256": "480e2603f995787627f3b2feccc5ea4db92d5e0203296dd8b1bd648d51a2e64f",
+      "bytes": 28672,
+      "sha256": "f8486395d0b10095628f10ff68a0ae7833cba27263bedf8cad58dea2433c2f3c"
+    },
+    "optical-input": {
+      "archiveSHA256": "534bcfc2ff13906826c0c03f72c11a0262e100dc06f0ec205eebab8d9988899d",
+      "bytes": 57344,
+      "sha256": "c09573b914e20a1e3a79b5cb9768280ff1b6253a1c5c84924ce78b4603be9024"
+    },
+    "optical-rgba16Float": {
+      "archiveSHA256": "534bcfc2ff13906826c0c03f72c11a0262e100dc06f0ec205eebab8d9988899d",
+      "bytes": 57344,
+      "sha256": "c09573b914e20a1e3a79b5cb9768280ff1b6253a1c5c84924ce78b4603be9024"
+    },
+    "powf": {
+      "archiveSHA256": "6e9eb71007df3b9e1f05743c441146ff78ca0d9c0006090db6b31170de8c0400",
+      "bytes": 79744,
+      "sha256": "384b536e2721ae800f206dedf9f9e34a4a6633ecafd0958f44c984faf0372d42"
+    },
+    "public-bgra10XR": {
+      "archiveSHA256": "b28c56321ec0deef8443a72fd8b850700931435c6b399991b1b5aec738c20436",
+      "bytes": 49152,
+      "sha256": "72fbf0f1d1ab043805f2d7474024d25a756b2e08ace0f1fb46e08486599cef40"
+    },
+    "public-bgra10XR_sRGB": {
+      "archiveSHA256": "a8b3e446f84655a3112970e7c2a49f94459b1b878aeb8a1517e3f29ff290004a",
+      "bytes": 49152,
+      "sha256": "7aa742be341fda09331e89807890a2a0691420c13d2194b8549ced295fb4fb99"
+    },
+    "public-bgra8Unorm": {
+      "archiveSHA256": "d46b809ea47cbb477a025b6958c720627f4ee4ec33f52a201bbc702b266fe195",
+      "bytes": 24576,
+      "sha256": "517d2a0aa8eca08af9060e260aec3f81803cbfb747997fd55102ff7a6041e32f"
+    },
+    "public-bgra8Unorm_sRGB": {
+      "archiveSHA256": "7d66cd198fcb35337029b332300b939ce8f0143fb30318b101460e4f0dc9318b",
+      "bytes": 24576,
+      "sha256": "fddeafc767bcc6bb716406519a82a130ac541eb37cc614ea5b2af343ac548d73"
+    },
+    "public-cases": {
+      "archiveSHA256": "9285eed23f9e54c4caf0b8d42e5097209a33bf90966fa6777cfaac72849f2e36",
+      "bytes": 221184,
+      "sha256": "051ff0f17b604e8cdcf4576e4fd075a50d53dc1975281423b6ae4ddf2cad9804"
+    },
+    "public-input": {
+      "archiveSHA256": "a915b4576df74fd9d096288f40ad37535a96a74059cc831bf123c5f9db3dcf99",
+      "bytes": 98304,
+      "sha256": "b215eb3fce703c235f586baa45a0b5bf4b2d630801718ce1dbc01301a02145c4"
+    },
+    "public-resolved": {
+      "archiveSHA256": "79141df6eba2851fbccc30d6d763d66ad441bf5d34187fef086382ac6c7d23b2",
+      "bytes": 98304,
+      "sha256": "0320d31772baab2bb9854ef813a28a5f015b7881caa1c0787a09a25ff8fe7ad7"
+    },
+    "public-rgba16Float": {
+      "archiveSHA256": "6bf0bcc1c5169668096ae10d312d167b7d94bf339d141701bd3df465f746a6b4",
+      "bytes": 49152,
+      "sha256": "fa4a64fb17b18608ae8ffc9652b7f908bd63ae690a8761844d85baae7a9522fe"
+    }
+  },
+  "opticalStageWords": 71680,
+  "originalOpticalCases": 28,
+  "publicColor": {
+    "cancellationRows": 2048,
+    "explicitPremultiplicationResiduals": 0,
+    "mathematicalResiduals": 67,
+    "maxCancellationAbsoluteResidual": 5.960464477539063e-08,
+    "maxMathematicalAbsoluteResidual": 1.9073486328125e-06,
+    "maxNonzeroCancellationRelativeResidual": 2.0,
+    "nativeResolvedResiduals": 0,
+    "nearZeroRows": 2048,
+    "powfMathematicalResiduals": 56,
+    "powfPrimitives": 9968,
+    "resolvedWords": 24576
+  },
+  "replicates": 2,
+  "scope": "Owned repeated native optical output object to explicit offscreen render target; explicit public Color resolution, host premultiplication and raw source formats. Not automatic runtime working-space selection, actual system pre-display resource identity, EDR or display lineage.",
+  "sources": {
+    "evidence/qualification/native-bgra8-output-frontier/witness.json": "b1c02cead236f186033fa49a70af1de0c79f0d830ada8864fee0bee351876c6a",
+    "evidence/qualification/native-spatial-frame-v1/receipt.json": "f8d877e3348e16e01389443b6b7f24c0bf6bf902a60f510dae0e04353a6ec326",
+    "evidence/qualification/native-xr-frontier/witness.json": "7b2f81fbe5f5677a40b1b3be954f8d9cc733f392e9716cbf108a55f49bac08d5",
+    "native/environment/OwnedPow.c": "1c63b84b72fce9c9b43d5fcd4b78bed1b9d67637749b71e16695c8ff1130d29e",
+    "native/environment/power_interval.py": "f9bb8d0cd70c029c58861ba2ea792420c9b0e7484349c22aad24bd644b369514",
+    "native/output-boundary-v1/Boundary.swift": "422321c119ae2a117767b5c58fed86f29a98329bc4f8371db374372ca3d0b280",
+    "native/output-boundary-v1/Synthetic.swift": "e4a38ce5bda19f50e2b6d81d1e1794b424a3526af4352c1bdce5d7678f4bdce2",
+    "native/output-boundary-v1/cases.py": "342e3b5fab59b52b68c792463a584df54e782aaa34fdd1a32cb55aee024db0c7",
+    "native/output-boundary-v1/prepare.py": "e5f361dd55d2c72a427d85d762d540bb4eb36f5219cc5fdf01f3aada993d0f31",
+    "native/output-boundary-v1/verify.py": "52acb14cf766044606eb80e34f25825ceea7b81c5c4246ab6576b0ca3da26769",
+    "native/spatial-frame-v1/Probe.swift": "a46e01247d664ead066bddfddf8d07b934547e08891ff6f3043d58edbfd25677",
+    "native/spatial-frame-v1/spatial_replay.py": "b7562d9fd6aaa8015478a29689e555f6073e096800d46817dd91ce548aed72eb"
+  },
+  "target": "25F80 / Apple M2 / G14G",
+  "totalOutputWords": 1899520
+}

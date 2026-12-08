@@ -3,7 +3,7 @@ import {unormByte} from "./bgra8-sampler.mjs";
 import {query,pointReference,createEvaluator,renderTile,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {precisionPlan,renderCPU,validateViewport} from "./precision.mjs";
 export {precisionPlan,validateViewport,MAX_OUTPUT_PIXELS,MAX_FINAL_SAMPLES} from "./precision.mjs";
-export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,OUTPUT_FORMATS} from "./output-color.mjs";
+export {decodeSRGB,encodeSRGB,standaloneDisplayConversion,encodeFixedOutput,encodeFixedAttachment,createFixedAttachmentEncoder,OUTPUT_FORMATS} from "./output-color.mjs";
 import {resolveNativeFilter,resolveNativeAppKitBindingV2,decodeNativeBindingV1,unpackNativeBindingV1,resolveNativeBackgroundBindingV1} from "./native-filter.mjs";
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeSRGB,encodeSRGB} from "./output-color.mjs";
