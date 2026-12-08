@@ -561,16 +561,21 @@
       "id": "event-activation",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Actual native activation state and clock unestablished; blocked analysis not retried.",
+      "rule": "Actual owned visible app resign/return in four processes and 40 main notification/profile joins. No physical dispatch or private clock; blocked analysis not retried.",
       "evidence": [
         "docs/NATIVE_INTERACTION.md",
-        "evidence/native-input-provider-scope.json"
+        "docs/PASS28_HANDOFF.md",
+        "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-window-state-v1/receipt.json",
+        "native/window-state-v1/verify.py",
+        "tests/native-window-state-v1.test.mjs",
+        "tests/native_window_state_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/native_interaction.rs",
         "web/native-interaction.mjs"
       ],
-      "residual": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Observed click/activation counts and finite release semantics; complete platform dispatch. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: actual public app hide/resign/unhide (four processes) and visible resign/reactivation (four owned aux-app pairs); 40 main-notification/profile commit joins and 14 scheme-request/commit joins. AppActive alone and key focus alone are insufficient state selectors; stale nested-loop/frontmost disagreements rejected. Not physical click dispatch or private clock/activation scheduler. No blocked analysis retry."
     },
     {
       "id": "event-dispatch",
@@ -1478,14 +1483,19 @@
       "id": "material-filter-scalar",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "431 finite material rows: 15,947 exact numeric words, 862 Boolean fields; active Regular binary64 endpoint difference and separate Float32 opacity interpolation; explicit min/max and display scale, active 2x only. 90 historical residual fields isolated; private adaptive clamp, color, phase and input selection unestablished.",
+      "rule": "431 finite material rows: 15,947 exact numeric words, 862 Boolean fields; active Regular binary64 endpoint difference and separate Float32 opacity interpolation; explicit min/max and display scale, active 2x only. 90 historical residual fields isolated; Pass 28 retained 286 and 567 actual owned 2x rows reproduce 31,561 numeric and 1,706 Boolean fields, with explicit committed scheme/activity. Private adaptive clamp, color, phase and input selection unestablished.",
       "evidence": [
         "docs/NATIVE_MATERIAL_V1.md",
+        "docs/PASS28_HANDOFF.md",
         "docs/RESOLVED_FILTER.md",
         "evidence/native-input-provider-scope.json",
         "evidence/qualification/native-material-v1/gpu-receipt.json",
         "evidence/qualification/native-material-v1/receipt.json",
-        "native/material-v1/verify.py"
+        "evidence/qualification/native-window-state-v1/receipt.json",
+        "native/material-v1/verify.py",
+        "native/window-state-v1/verify.py",
+        "tests/native-window-state-v1.test.mjs",
+        "tests/native_window_state_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/lib.rs",
@@ -1497,7 +1507,7 @@
         "web/native-filter.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously."
+      "residual": "Resolved v5 scalar relations and retained rows; automatic private input selection missing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 15: 431 finite rows, 15,947 numeric fields and 862 Boolean fields exact, including 241 retained active 2x container rows, 22 retained reactivation endpoints, 168 new inactive observations including 12 causal traces. Explicit extrema/scale, binary64 endpoint interpolation and separately rounded Float32 opacity. Ten distinct adaptive active clamp words retained; not inferred. 90 temporal residual fields in 26 groups (80 extrema, 10 insertion min/phase), 48 nonempty groups unresolved. Automatic private material/phase, color/clamp/headroom and interaction selection open; active fractional analysis blocked, not retried. External unrelated OS-window shadow acquisition excluded only as previously. Pass 28: all 286 retained and 567 fresh owned actual 2x graph observations match existing explicit extrema arithmetic for 31,561 numeric and 1,706 Boolean fields, including outer/inner/blur/shadow/SDR/holding/bleed. Committed scheme/activity now hands off to explicit scalar producer. Active clamp (three fresh words), adaptive face (six fresh tuples), private scale/capture and active fractional analysis remain unqualified. Historical material residuals not waived."
     },
     {
       "id": "material-public",
@@ -2176,6 +2186,7 @@
         "docs/NATIVE_REFRACTION_V1.md",
         "docs/NATIVE_REFRACTION_V2.md",
         "docs/PASS20_HANDOFF.md",
+        "docs/PASS28_HANDOFF.md",
         "evidence/oracle/model/OPEN_PROOFS.json",
         "evidence/qualification/native-appearance-finite-v1/runtime-receipt.json",
         "evidence/qualification/native-background-v1/runtime-receipt.json",
@@ -2204,6 +2215,8 @@
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
+        "evidence/qualification/native-window-state-v1/physical-gpu.json",
+        "evidence/qualification/native-window-state-v1/receipt.json",
         "native/refraction-v1/active_handoff.py",
         "native/refraction-v1/continuous-replay.mjs",
         "native/refraction-v1/interventions.py",
@@ -2212,7 +2225,12 @@
         "native/refraction-v2/causal.py",
         "native/refraction-v2/lod_order.py",
         "native/refraction-v2/runtime.py",
-        "native/verify-native-mounted-scale.py"
+        "native/verify-native-mounted-scale.py",
+        "native/window-state-v1/verify.py",
+        "scripts/native-window-state-gpu.mjs",
+        "scripts/native-window-state-parity.mjs",
+        "tests/native-window-state-v1.test.mjs",
+        "tests/native_window_state_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/air_optics.rs",
@@ -2227,7 +2245,7 @@
         "web/native-filter.mjs",
         "web/public-scalars.mjs"
       ],
-      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim."
+      "residual": "Recovered outer displacement and sampling; exact finite native execution unresolved. Mounted inactive native refraction distance endpoints now match all 260 observed display-scale contexts; outer refraction is disabled in these captures, so active execution/packing remains unqualified. Pass 18: 20 mounted prior model/positive-mode binding joins, 560 exact resolved refraction bytes, 10 enabled outer rows; paired interventions prove active amount/opacity influence on owned source, not original resource lineage. Bounded material-extrema-to-ABI writer feeds existing continuous consumers; 260 bound-vs-normalized physical WGSL points exact. All 178 cases independently repeated (182,272 half words/run). Exact G14G contraction, sample coordinates/LOD, helper lanes, curved/mode-5 and other unobserved active routes, upstream appearance/clock and original resource lineage remain open. No closure or baseline change. Continuation: 3,720 repeated owned native cases, 36,864/36,864 original words and 228,864/228,864 fully covered four-mip words exact; 48/48 right-associated controls, 0/48 left. Rust/JS/physical WGSL explicit finite point consumers match 335,168/335,168 native words. SDF cast order, fused shift, full Float32 UV, half direct division and narrow/wide mixture recovered on declared domain. General curved/mode-5, helper lanes, active appearance, BGRA composition and actual source producer remain open. No status promotion. Subsequent encoded BGRA8 composition closes that bounded explicit-source comparison: 224 additional twice-executed cases, 228,864/228,864 fully covered native words exact, using existing Pass 12 integer sampler; all 564,032 half/BGRA8 finite-point words agree in Rust, JS and physical Apple WGSL. Total new cases 3,944, 7,888 executions. Automatic capture, curved geometry, helper-lane/derivative producers and active appearance remain open. No status promotion. Strengthening: 510 independently paired encoded BGRA8Unorm source cases, 421,888 exact background and 100,352 exact foreground output words in Python/Rust/JS and each physical Apple raw/normalized WGSL route. Nontrivial affine normals, fractional coverage, signed shifts and explicit wide/narrow branches; finite straight fields, unblended RGBA16Float target, no automatic native resource, geometry or executed ISA claim. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Pass 28: actual owned window state-to-model amount/height and opacity matches active .2*d/.125*d and Regular Float32(.3) vs Clear zero, inactive zero. Explicit state-selected original central binding (not inferred active fractional or other geometry); 96 projected frames, 4,992 channels, independently reproduced by Rust/JS/physical Apple WGSL. 48 changed, 34 lag frames unchanged. No new native draw lineage, active fractional/curved/mode-5 or authoritative G14G proof."
     },
     {
       "id": "optics-presentation",
@@ -4887,10 +4905,18 @@
       "id": "window-material",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite measured profiles and inactive scale; actual activation-dependent optical producer unestablished.",
+      "rule": "Actual observed state-to-explicit scalar and central 240x48 binding: 31,561 numeric and 1,706 Boolean fields exact; 96 projected frames, 4,992 channels. Adaptive active face, private resource scale and timing unestablished.",
       "evidence": [
         "docs/INACTIVE_WINDOW.md",
-        "evidence/native-input-provider-scope.json"
+        "docs/PASS28_HANDOFF.md",
+        "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-window-state-v1/physical-gpu.json",
+        "evidence/qualification/native-window-state-v1/receipt.json",
+        "native/window-state-v1/verify.py",
+        "scripts/native-window-state-gpu.mjs",
+        "scripts/native-window-state-parity.mjs",
+        "tests/native-window-state-v1.test.mjs",
+        "tests/native_window_state_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/shell_native_material.rs",
@@ -4898,16 +4924,21 @@
         "web/shell-native-material.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Finite inactive Regular/Clear binding and foreground behavior; complete native dynamic selection. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: retained 286 and fresh 567 model observations replay all 37 numeric and two Boolean scalar fields (31,561 and 1,706); 11,340 fresh base matrix words exact. Activity based on observed app/main/visible; separate requested and committed scheme/activity selects existing explicit scalar/foreground and original 240x48 central binding. 96 projected Rust/JS/physical Apple GPU frames, 4,992 channels, 48 changed and 34 unchanged lag frames; CPU parity 7.452365469173827e-8 and GPU 5.960464477539063e-8. Three fresh active clamp words and six adaptive face tuples not inferred. No native display, fractional active or automatic adaptive selection proof; hard full-release-certification blocker."
     },
     {
       "id": "window-state",
       "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Finite state/activation observations; current blocked active analysis not retried.",
+      "rule": "Actual owned 2x app/main/key/visible and scheme request/commit; 40 profile notification and 14 scheme request joins, 25 profile and 14 scheme immediate lag samples. Not native clock law; blocked active analysis not retried.",
       "evidence": [
         "docs/INACTIVE_WINDOW.md",
-        "evidence/native-input-provider-scope.json"
+        "docs/PASS28_HANDOFF.md",
+        "evidence/native-input-provider-scope.json",
+        "evidence/qualification/native-window-state-v1/receipt.json",
+        "native/window-state-v1/verify.py",
+        "tests/native-window-state-v1.test.mjs",
+        "tests/native_window_state_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/public_sdk.rs",
@@ -4915,7 +4946,7 @@
         "web/public-sdk.mjs",
         "web/window-appearance.mjs"
       ],
-      "residual": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived."
+      "residual": "Captured active/inactive endpoints and host commit model; real activation timing. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 28: 15 actual owned 2x processes, 567 admitted samples, 186 notifications, 40 exact main-notification/profile commit joins, 14 scheme request/commit joins. 84 keyless-main active, 60 visible inactive-app, 62 field focus, 39 hidden. Actual visible app resign/return in four owned auxiliary-app pairs. 25 activity and 14 scheme immediate lag checkpoints; no layer animation keys. Explicit host revision includes scheme, rejects inconsistent state and fractional active. First observed commit timing is sampled, not native duration. Full certification hard blocked by active fractional, private timing and resource/material gaps."
     }
   ],
   "ownedCPUReceipt": "evidence/qualification/native-numeric-contract/receipt.json",

@@ -711,3 +711,14 @@ export function nativeActiveButtonFiniteMatrix(scheme:"dark"|"light",pressed:boo
 export type OwnedPressEvent = "down"|"move"|"up"|"disable"|"enable"|"directEscape"|"keyLost"|"keyRestored";
 export type OwnedPressState = Readonly<{enabled:boolean;tracking:boolean;pressed:boolean;activate:boolean}>;
 export function nativeOwnedPress(state:OwnedPressState|undefined,event:OwnedPressEvent,inside:boolean):OwnedPressState;
+
+/** Observed owned 2x window facts, distinct from responder focus and display animation. */
+export interface NativeWindowObservation {readonly appActive:boolean;readonly frontmost:boolean;readonly key:boolean;readonly main:boolean;readonly visible:boolean;readonly scheme:Scheme;readonly displayScale:number}
+export interface NativeWindowSelection {readonly active:boolean;readonly scheme:Scheme}
+export interface NativeWindowMaterialState {readonly requested:NativeWindowSelection;readonly committed:NativeWindowSelection;readonly revision:number}
+export function nativeWindowMaterialState(observation:NativeWindowObservation):NativeWindowMaterialState;
+export function requestNativeWindowMaterial(state:NativeWindowMaterialState,observation:NativeWindowObservation):NativeWindowMaterialState;
+export function commitNativeWindowMaterial(state:NativeWindowMaterialState,revision:number):NativeWindowMaterialState;
+export function nativeWindowStateScalars(state:NativeWindowMaterialState,style:OpticalStyle,minDimension:number,maxDimension:number):NativeMaterialScalars;
+export function nativeWindowStateBinding(state:NativeWindowMaterialState,options:{style:OpticalStyle;size:Vec2;sourceRect?:Rect|null;edr?:number}):ReturnType<typeof nativeWindowCapturedBinding>;
+export function nativeWindowStateForeground(state:NativeWindowMaterialState,style:OpticalStyle):ReturnType<typeof windowGlassForeground>;

@@ -1,0 +1,22 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 96,
+  "channels": 4992,
+  "maxAbsoluteError": 5.960464477539063e-8,
+  "changedFrames": 48,
+  "lagFrames": 34,
+  "scope": "Actual observed state selects explicit retained endpoint; no native display output or fractional active claim",
+  "sourceSHA256": {
+    "evidence/qualification/native-window-state-v1/state.tsv": "b8708edb750312c2493c6b98b6d11d52c55fce7dab253806d1cb67dda8d6a7a4",
+    "scripts/native-window-state-fixtures.mjs": "37377923c592ed9ea430a630c69897bc893e334f25cb8456b42a5f8767c1dd19",
+    "scripts/native-window-state-gpu.mjs": "cdd191f5582be61beb4c861fae06f2510eac76ba3a2d38ea6304be6e11fe678f",
+    "benchmarks/baselines/native-window-state-v1/web-window-appearance.mjs.reviewed": "0ca512d7ae69889b0f010c292f4853b08fbb4a0c6f979e504c86cfeb12aee92c",
+    "benchmarks/baselines/native-window-state-v1/rust-window_appearance.rs.reviewed": "d8a6f854e8fdec58529ab12e2f15d116032a1e4f65e35816532f3885ec98135d",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985"
+  }
+}

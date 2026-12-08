@@ -2,7 +2,7 @@
 // Native endpoints are distinct from portable source mapping and host scheduling.
 import {Glass,nativeFaceMatrix,renderAirFrame} from "./api-core.mjs";
 import {decodeFaceHalfRows} from "./dashboard-glass-material.js";
-import {nativePublicBlurRadius,observedBlurWord,publicFilterScalars} from "./public-scalars.mjs";
+import {nativePublicBlurRadius,observedBlurWord,publicFilterScalars,nativeMaterialScalars} from "./public-scalars.mjs";
 import {validateAirUniforms,validateAirBleed} from "./air-optics.mjs";
 import {validateViewport,MAX_FINAL_SAMPLES,MAX_OUTPUT_PIXELS} from "./precision.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
@@ -168,4 +168,54 @@ export function windowGlassForegroundQuery(appearance,layer,operands){
 export function windowGlassForegroundLayer(appearance,layer,operands){
  const q=windowGlassForegroundQuery(appearance,layer,operands);
  return q===null?null:vibrantColorMatrix(q);
+}
+
+// Actual owned 2x observations: main-window material activity is distinct
+// from key focus and the first responder. No fractional active inference.
+function observedSelection(o){
+ if(!o||!["appActive","frontmost","key","main","visible"].every(k=>typeof o[k]==="boolean")||
+    !["dark","light"].includes(o.scheme)||o.displayScale!==2||o.appActive!==o.frontmost||
+    o.key&&!o.main||o.main&&(!o.appActive||!o.visible))
+  throw RangeError("Outside qualified owned window state");
+ return freeze({active:o.appActive&&o.main&&o.visible,scheme:o.scheme});
+}
+function materialState(s){
+ const valid=x=>x&&typeof x.active==="boolean"&&["dark","light"].includes(x.scheme);
+ if(!s||!valid(s.requested)||!valid(s.committed)||!Number.isSafeInteger(s.revision)||s.revision<0||
+    s.revision===0&&(s.requested.active!==s.committed.active||s.requested.scheme!==s.committed.scheme))
+  throw RangeError("Invalid native window material revision");
+ return s;
+}
+function snapshotMaterial(requested,committed,revision){
+ return freeze({requested:freeze({active:requested.active,scheme:requested.scheme}),committed:freeze({active:committed.active,scheme:committed.scheme}),revision});
+}
+export function nativeWindowMaterialState(observation){
+ const q=observedSelection(observation);return snapshotMaterial(q,q,0);
+}
+export function requestNativeWindowMaterial(state,observation){
+ const s=materialState(state),q=observedSelection(observation);
+ const change=q.active!==s.requested.active||q.scheme!==s.requested.scheme;
+ if(change&&s.revision===Number.MAX_SAFE_INTEGER)throw RangeError("Window material revision exhausted");
+ return snapshotMaterial(q,s.committed,s.revision+Number(change));
+}
+// Explicit host-observed graph commit boundary, not a guessed timing law.
+export function commitNativeWindowMaterial(state,revision){
+ const s=materialState(state);
+ if(!Number.isSafeInteger(revision)||revision<0||revision>s.revision)throw RangeError("Invalid native window material commit");
+ return snapshotMaterial(s.requested,revision===s.revision?s.requested:s.committed,s.revision);
+}
+export function nativeWindowStateScalars(state,style,minDimension,maxDimension){
+ const q=materialState(state).committed;
+ return nativeMaterialScalars(style,q.scheme,q.active?"active":"inactive",minDimension,maxDimension,2);
+}
+// Select the retained central binding only; explicit source remap/EDR and
+// geometry remain the caller's responsibility. Not an automatic capture.
+export function nativeWindowStateBinding(state,{style,size,sourceRect=null,edr=1}={}){
+ const q=materialState(state).committed;
+ if(!vec(size,2)||size[0]!==240||size[1]!==48)throw RangeError("Outside retained window binding geometry");
+ return nativeWindowCapturedBinding({style,scheme:q.scheme,active:q.active,sourceRect,edr});
+}
+export function nativeWindowStateForeground(state,style){
+ const q=materialState(state).committed;
+ return windowGlassForeground({style,scheme:q.scheme,active:q.active});
 }

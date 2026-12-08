@@ -477,3 +477,7 @@ Pass 27 strengthening: 118 exact continuous mixed spring positions from four mat
 ### Passes 26–27 owned hover and optical strengthening
 
 See [the continuation](PASS26_27_HOVER_OPTICS_STRENGTHENING.md): actual native hover callbacks and event-derived native foreground matrix-to-owned target shader joins advance event-hover and event-optics to bounded-native. Hit-test and press remain bounded-native; native structural dispatch and interruption evidence do not close their entire original scope. The baseline denominator and closure criteria are unchanged.
+
+### Pass 28 | Owned window state and material handoff
+
+See [Pass 28 handoff](PASS28_HANDOFF.md). The retained 286 activation observations and 567 fresh admitted actual 2x owned observations reproduce 31,561 scalar and 1,706 Boolean fields. 40 main-notification/profile and 14 scheme-request/commit joins distinguish main from key and responder focus; 96 state-selected projected frames preserve the existing optical consumers. The requested/committed selection includes scheme and activity, not a guessed native timing curve. All five primary operations remain bounded-native. Active fractional capture-analysis is not retried, and full native release certification remains hard blocked by missing active resource/material and timing evidence. Immutable baseline and six ordinary distribution gates unchanged.

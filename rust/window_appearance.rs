@@ -433,3 +433,144 @@ pub fn window_glass_foreground_layer(
         .map(crate::native_appearance::vibrant_color_matrix)
         .transpose()
 }
+
+/// Publicly observed owned 2x window facts. Key and responder focus are not
+/// interchangeable with main-window material activity.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeWindowObservation {
+    pub app_active: bool,
+    pub frontmost: bool,
+    pub key: bool,
+    pub main: bool,
+    pub visible: bool,
+    pub scheme: Scheme,
+    pub display_scale: f64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NativeWindowSelection {
+    pub active: bool,
+    pub scheme: Scheme,
+}
+
+impl NativeWindowObservation {
+    /// Admit only state combinations observed in the owned-window controls.
+    /// App/frontmost disagreement is a transient, not an inactivity inference.
+    pub fn selection(self) -> Result<NativeWindowSelection> {
+        if self.display_scale != 2.
+            || self.app_active != self.frontmost
+            || self.key && !self.main
+            || self.main && (!self.app_active || !self.visible)
+        {
+            return Err(Error("outside qualified owned window state"));
+        }
+        Ok(NativeWindowSelection {
+            active: self.app_active && self.main && self.visible,
+            scheme: self.scheme,
+        })
+    }
+}
+
+/// Host-observed request/commit boundary including appearance scheme. This
+/// revision protocol does not infer a fixed native delay or animation curve.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NativeWindowMaterialState {
+    pub requested: NativeWindowSelection,
+    pub committed: NativeWindowSelection,
+    pub revision: u64,
+}
+
+impl NativeWindowMaterialState {
+    pub fn new(observation: NativeWindowObservation) -> Result<Self> {
+        let selection = observation.selection()?;
+        Ok(Self {
+            requested: selection,
+            committed: selection,
+            revision: 0,
+        })
+    }
+    fn valid(&self) -> Result<()> {
+        if self.revision > 9_007_199_254_740_991
+            || self.revision == 0 && self.requested != self.committed
+        {
+            return Err(Error("invalid native window material revision"));
+        }
+        Ok(())
+    }
+    pub fn request(mut self, observation: NativeWindowObservation) -> Result<Self> {
+        self.valid()?;
+        let selection = observation.selection()?;
+        if selection != self.requested {
+            if self.revision == 9_007_199_254_740_991 {
+                return Err(Error("window material revision exhausted"));
+            }
+            self.revision += 1;
+            self.requested = selection;
+        }
+        Ok(self)
+    }
+    pub fn commit(mut self, revision: u64) -> Result<Self> {
+        self.valid()?;
+        if revision > self.revision {
+            return Err(Error("invalid native window material commit"));
+        }
+        if revision == self.revision {
+            self.committed = self.requested;
+        }
+        Ok(self)
+    }
+    /// Existing native scalar arithmetic, with explicit resolved extrema.
+    /// Adaptive clamp, face, resource scale and animation producer stay open.
+    pub fn scalars(
+        self,
+        style: Style,
+        min_dimension: f64,
+        max_dimension: f64,
+    ) -> Result<crate::public::NativeMaterialScalars> {
+        self.valid()?;
+        crate::public::native_material_scalars(
+            style,
+            self.committed.scheme,
+            if self.committed.active {
+                crate::public::ContainerMaterialProfile::Active
+            } else {
+                crate::public::ContainerMaterialProfile::Inactive
+            },
+            min_dimension,
+            max_dimension,
+            2.,
+        )
+    }
+    /// Select only the retained central 240x48 optical binding. This is an
+    /// explicit template, not a general active appearance or source producer.
+    pub fn captured_binding(
+        self,
+        style: Style,
+        size: Vec2,
+        source_rect: Option<[f64; 4]>,
+        edr: f64,
+    ) -> Result<crate::native_filter::Binding> {
+        self.valid()?;
+        if size != [240., 48.] {
+            return Err(Error("outside retained window binding geometry"));
+        }
+        native_window_captured_binding(
+            style,
+            self.committed.scheme,
+            self.committed.active,
+            source_rect,
+            edr,
+        )
+    }
+    /// Untinted measured base vibrancy matrix and visibility.
+    pub fn foreground(self, style: Style) -> Result<WindowForeground> {
+        self.valid()?;
+        window_glass_foreground(
+            style,
+            self.committed.scheme,
+            self.committed.active,
+            None,
+            None,
+        )
+    }
+}
