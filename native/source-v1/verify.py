@@ -198,6 +198,10 @@ def main():
     # hashes must resolve against the exact pre-V2 layer, not the new files.
     prior={name:"benchmarks/baselines/native-binding-v2/"+name.replace("/","-")+".prior"
            for name in ("rust/air_optics.rs","web/air-optics.wgsl")}
-    for name,h in gpu["sourceSHA256"].items():assert sha((ROOT/prior.get(name,name)).read_bytes())==h
+    # Pass 31 adds an explicit attachment encoder without altering the
+    # historical source-path receipt. Verify its exact retained source layer.
+    prior["web/output-color.mjs"]="benchmarks/baselines/native-output-boundary-v1/web-output-color.mjs.prior"
+    for name,h in gpu["sourceSHA256"].items():
+        assert sha((ROOT/prior.get(name,name)).read_bytes())==h,name
     print(json.dumps({k:v for k,v in r.items() if k not in ("fullVersusSingleResiduals","sourceSHA256","rawSHA256")}))
 if __name__=="__main__":main()
