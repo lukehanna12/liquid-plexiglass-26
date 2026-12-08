@@ -1499,7 +1499,7 @@ mod shared_encoded_sampling_tests {
 }
 
 #[cfg(test)]
-mod shared_encoded_sampling_tests {
+mod shared_encoded_boundary_tests {
     use super::*;
     use std::{hint::black_box, time::Instant};
 
@@ -1510,49 +1510,83 @@ mod shared_encoded_sampling_tests {
             state = state.wrapping_mul(1664525).wrapping_add(1013904223);
             state
         };
-        let points: Vec<_> = (0..32768).map(|i| {
-            let u = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
-            let v = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
-            let lod = if i % 4 == 0 { (i % 7) as f64 } else {
-                f64::from(next()) / f64::from(u32::MAX) * 8.0 - 1.0
-            };
-            ([u, v], lod)
-        }).collect();
-        for format in [EncodedFormat::Bgra8Unorm, EncodedFormat::Bgra8UnormSrgb,
-                       EncodedFormat::Bgra10Xr, EncodedFormat::Bgra10XrSrgb] {
-            let xr = matches!(format, EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb);
-            let levels = [(65,35),(32,17),(16,8),(8,4),(4,2),(2,1),(1,1)].into_iter()
-                .map(|(w,h)| {
+        let points: Vec<_> = (0..32768)
+            .map(|i| {
+                let u = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
+                let v = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
+                let lod = if i % 4 == 0 {
+                    (i % 7) as f64
+                } else {
+                    f64::from(next()) / f64::from(u32::MAX) * 8.0 - 1.0
+                };
+                ([u, v], lod)
+            })
+            .collect();
+        for format in [
+            EncodedFormat::Bgra8Unorm,
+            EncodedFormat::Bgra8UnormSrgb,
+            EncodedFormat::Bgra10Xr,
+            EncodedFormat::Bgra10XrSrgb,
+        ] {
+            let xr = matches!(
+                format,
+                EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb
+            );
+            let levels = [(65, 35), (32, 17), (16, 8), (8, 4), (4, 2), (2, 1), (1, 1)]
+                .into_iter()
+                .map(|(w, h)| {
                     let mut bytes = Vec::new();
-                    for i in 0..w*h*4 {
+                    for i in 0..w * h * 4 {
                         let r = next();
                         if xr {
-                            let code = if i%11==0 { [0,384,894,1023][i%4] } else { (r>>16) as u16 & 1023 };
-                            bytes.extend_from_slice(&(code<<6).to_le_bytes());
+                            let code = if i % 11 == 0 {
+                                [0, 384, 894, 1023][i % 4]
+                            } else {
+                                (r >> 16) as u16 & 1023
+                            };
+                            bytes.extend_from_slice(&(code << 6).to_le_bytes());
                         } else {
-                            bytes.push((r>>24) as u8);
+                            bytes.push((r >> 24) as u8);
                         }
                     }
-                    (w,h,bytes)
-                }).collect();
+                    (w, h, bytes)
+                })
+                .collect();
             let source = EncodedMipTexture::new(format, levels).unwrap();
-            for &(uv,lod) in &points {
-                assert_eq!(source.values(uv,lod).unwrap().map(f64::to_bits),
-                    source.values_scalar_reference(uv,lod).unwrap().map(f64::to_bits),
-                    "{format:?} {uv:?} {lod}");
+            for &(uv, lod) in &points {
+                assert_eq!(
+                    source.values(uv, lod).unwrap().map(f64::to_bits),
+                    source
+                        .values_scalar_reference(uv, lod)
+                        .unwrap()
+                        .map(f64::to_bits),
+                    "{format:?} {uv:?} {lod}"
+                );
             }
-            for (uv,lod) in [([f64::NAN,0.],0.),([0.,f64::INFINITY],1.),([0.,0.],f64::NAN)] {
-                assert_eq!(format!("{:?}",source.values(uv,lod)),format!("{:?}",source.values_scalar_reference(uv,lod)));
+            for (uv, lod) in [
+                ([f64::NAN, 0.], 0.),
+                ([0., f64::INFINITY], 1.),
+                ([0., 0.], f64::NAN),
+            ] {
+                assert_eq!(
+                    format!("{:?}", source.values(uv, lod)),
+                    format!("{:?}", source.values_scalar_reference(uv, lod))
+                );
             }
             if std::env::var_os("LP_BENCH").is_some() {
-                let mut timings = [Vec::new(),Vec::new()];
+                let mut timings = [Vec::new(), Vec::new()];
                 for round in 0..9 {
-                    for k in if round%2==0 {[0,1]} else {[1,0]} {
-                        let t=Instant::now();
-                        for &(uv,lod) in &points {
-                            black_box(if k==0 {source.values_scalar_reference(uv,lod)} else {source.values(uv,lod)}).unwrap();
+                    for k in if round % 2 == 0 { [0, 1] } else { [1, 0] } {
+                        let t = Instant::now();
+                        for &(uv, lod) in &points {
+                            black_box(if k == 0 {
+                                source.values_scalar_reference(uv, lod)
+                            } else {
+                                source.values(uv, lod)
+                            })
+                            .unwrap();
                         }
-                        timings[k].push(t.elapsed().as_secs_f64()*1e3);
+                        timings[k].push(t.elapsed().as_secs_f64() * 1e3);
                     }
                 }
                 println!("LP_RUST_ENCODED {format:?} {timings:?}");
@@ -1562,19 +1596,28 @@ mod shared_encoded_sampling_tests {
 
     #[test]
     fn borrowed_bgra8_blit_matches_original_sampling() {
-        let mut seed=0x812314u32;
-        for (w,h) in [(65,35),(32,17),(1,7),(7,1),(2,2)] {
-            let bytes: Vec<_>=(0..w*h*4).map(|_|{seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);(seed>>24) as u8}).collect();
-            let (dw,dh,out)=public_blit_bgra8_downsample(&bytes,w,h).unwrap();
-            let source=[(w,h,bytes)];
+        let mut seed = 0x812314u32;
+        for (w, h) in [(65, 35), (32, 17), (1, 7), (7, 1), (2, 2)] {
+            let bytes: Vec<_> = (0..w * h * 4)
+                .map(|_| {
+                    seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                    (seed >> 24) as u8
+                })
+                .collect();
+            let (dw, dh, out) = public_blit_bgra8_downsample(&bytes, w, h).unwrap();
+            let source = [(w, h, bytes)];
             for y in 0..dh {
                 for x in 0..dw {
-                    let uv=[f64::from((x as f32+0.5)/dw as f32),f64::from((y as f32+0.5)/dh as f32)];
-                    let q=bgra8_q4(&source,uv,0.).unwrap();
+                    let uv = [
+                        f64::from((x as f32 + 0.5) / dw as f32),
+                        f64::from((y as f32 + 0.5) / dh as f32),
+                    ];
+                    let q = bgra8_q4(&source, uv, 0.).unwrap();
                     for c in 0..4 {
-                        let v=(f64::from(q[c])/4080.) as f32;
-                        let expected=(f64::from(v)*255.).round_ties_even().clamp(0.,255.) as u8;
-                        assert_eq!(out[(y*dw+x)*4+c],expected);
+                        let v = (f64::from(q[c]) / 4080.) as f32;
+                        let expected =
+                            (f64::from(v) * 255.).round_ties_even().clamp(0., 255.) as u8;
+                        assert_eq!(out[(y * dw + x) * 4 + c], expected);
                     }
                 }
             }

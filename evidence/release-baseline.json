@@ -866,7 +866,7 @@
       "line": 59,
       "anchor": "pub fn continuous_lod",
       "scope": "Continuous real-arithmetic interpolation on explicit native operands, not unrestricted G14G private arithmetic or automatic producer selection.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1170,7 +1170,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Independent continuous LPH background and edge bleed arithmetic; explicit half source lattice and finite validation. No private mip or parameter producer inferred.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1338,7 +1338,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Exposes base source dimensions; no optical arithmetic changes.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1490,7 +1490,7 @@
       "line": 608,
       "anchor": "pub fn from_bgra8_bytes",
       "scope": "Independent Rust finite BGRA8 source sampling, bounded host-owned mip validation and coordinate/half transport; no private capture, mip producer or optical raster.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2267,7 +2267,7 @@
       "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
       "scope": "Independent Rust terminal active-window blur ramp interpretation with the same explicit left-side equality assumption and narrow validation exception. Also admits the exact retained clock-text ramp.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa"
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb"
     },
     {
       "path": "web/air-optics-gpu.mjs",
@@ -2530,7 +2530,7 @@
       "line": 502,
       "anchor": "Native Float32 shader transport precedes half LOD conversion.",
       "scope": "Native BGRA8 explicit LOD Float32 transport before half ties-even and Q6 floor; matches existing WGSL and native Float32 input contract. Finite input source compatibility, not an automatic native format or LOD producer.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2866,7 +2866,7 @@
       "line": 77,
       "anchor": "fn window_blur_step",
       "scope": "Mounted 25F80 native materialization geometry/optical independent phases, continuous stable layout and shared scalar re-selection, five native button and glass-segmented sizes, disabled prominence and measured vibrancy matrices. Foreground/blur phase parameters exposed; host clock, source and adaptive context remain unresolved.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3672,7 +3672,7 @@
       "line": 801,
       "anchor": "pub struct EncodedMipTexture",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -3688,7 +3688,7 @@
       "line": 1071,
       "anchor": "pub fn public_blit_xr_downsample",
       "scope": "Pass 12: explicit finite owned public texture sampling and independent single-stage mip generation; signed-zero texture return and format-specific decode, product truncation, return/store rounding. Actual Glass resource lineage, automatic selection and full-chain generation remain unqualified. Continuous logical geometry and authored extensions unchanged.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4096,7 +4096,7 @@
       "line": 348,
       "anchor": "// Pass 18: explicitly bound half refraction",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4160,7 +4160,7 @@
       "line": 366,
       "anchor": "if (source.native_half.is_none() && !source.is_native_bgra8())",
       "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4192,7 +4192,7 @@
       "line": 722,
       "anchor": "pub fn evaluate_foreground(",
       "scope": "Pass 19 bounded opt-in finite seven-tap foreground on independently resolved field and owned native-half source; unblended half target. Not the original blended BGRA10_XR pairing or universal G14G arithmetic; continuous route preserved.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4248,7 +4248,7 @@
       "line": 1106,
       "anchor": "pub(crate) fn finite_background(",
       "scope": "Pass 19 bounded opt-in finite background: resolved straight-field state, explicit native-half owned source and raw inverse heights; independently tested shadow, four-mip bleed/refraction, matrix/face mixing, holding, clamp and EDR. No automatic geometry, capture, active material, resource, runtime color or executed ISA proof; default continuous and Pass 18 routes preserved.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4336,7 +4336,7 @@
       "line": 1,
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "scope": "Direct owned target BGRA8Unorm sampled optical background and foreground into unblended RGBA16Float output; reuse exact encoded source sampler and finite arithmetic. Geometry and resource selection remain explicit.",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -11481,7 +11481,7 @@
       "baselineSource": "benchmarks/baselines/shared-rust-sampling/rust-air_optics.rs.prior",
       "reviewedSource": "benchmarks/baselines/shared-rust-sampling/rust-air_optics.rs.reviewed",
       "priorGitBlob": "bd2cae91d71f4acf183b637810f53273ec81c736",
-      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "gitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
       "scope": "Rust immutable half and encoded texture sampling share unchanged LOD, spatial coordinates and integer weights across RGBA; single-level public blit shares weights and borrows validated BGRA8 bytes; existing scalar rounding, finite validation and ordered arithmetic preserved."
     },
     {
