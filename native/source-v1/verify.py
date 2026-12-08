@@ -205,6 +205,7 @@ def main():
     # modifying the historical GPU receipt or its original source hashes.
     for name in ("web/half-sampler.mjs","web/bgra8-sampler.mjs","web/air-mip-source.mjs"):
         prior[name]="benchmarks/baselines/package-performance/"+name.replace("/","-")+".prior"
+    prior["rust/half_sampler.rs"]="benchmarks/baselines/shared-rust-sampling/rust-half_sampler.rs.prior"
     for name,h in gpu["sourceSHA256"].items():
         assert sha((ROOT/prior.get(name,name)).read_bytes())==h,name
     print(json.dumps({k:v for k,v in r.items() if k not in ("fullVersusSingleResiduals","sourceSHA256","rawSHA256")}))

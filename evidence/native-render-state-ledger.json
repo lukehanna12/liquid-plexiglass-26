@@ -4536,7 +4536,7 @@
     },
     {
       "path": "rust/air_optics.rs",
-      "gitBlob": "bd2cae91d71f4acf183b637810f53273ec81c736",
+      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
       "classification": "bounded-native",
       "operations": [
         "material-bind-layout",
@@ -4684,7 +4684,7 @@
     },
     {
       "path": "rust/half_sampler.rs",
-      "gitBlob": "df27236f27cc86a9a5f4fb7e3a3b9b608f8666b7",
+      "gitBlob": "6aaeef24f0ba2e13629520ccb774ac26382ab606",
       "classification": "bounded-native",
       "operations": [
         "numeric-cpu",
@@ -8177,7 +8177,7 @@
       ]
     },
     {
-      "annotationSHA256": "38dbfd1a9dfb08dcca1caeb706807602b5208abc2a89f67e756ce666af1dbc01",
+      "annotationSHA256": "f8f6c4790005400197363b2f2c94efa1046df4d7cc072f3eac8009bca7d05982",
       "path": "rust/air_optics.rs",
       "anchor": "pub fn continuous_lod",
       "operations": [
@@ -8726,7 +8726,7 @@
       ]
     },
     {
-      "annotationSHA256": "102d7b25f09ca5507fa1882bc28bc304407b4fdc62401860e1c2d55e3270d059",
+      "annotationSHA256": "d4879ee460609fab7e87c4d58c56d40cb9caf938a432357521a18799131a9c0f",
       "path": "rust/air_optics.rs",
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "operations": [
@@ -8743,7 +8743,7 @@
       ]
     },
     {
-      "annotationSHA256": "6f43cd03bfaf5f58359ea8ac395d3dee000ffe1fea12b9686fa812f8b96b3bae",
+      "annotationSHA256": "7b0d1a6bfb82126d1662e111fe5f0b2fbb3fa69b53adbf7f01bbc6a526058f48",
       "path": "rust/half_sampler.rs",
       "anchor": "//! Finite M2/G14G half texture sampler arithmetic; not a native shader proof.",
       "operations": [
@@ -9022,7 +9022,7 @@
       ]
     },
     {
-      "annotationSHA256": "bedeb9bb53942dfb47bb222c31ee585d86b9009c0ede42164d67e359ec7d6cf9",
+      "annotationSHA256": "e788d4fa2a534bcdf14dac32c1b0476c82a16fc90989d5563e46bc43740b751d",
       "path": "rust/air_optics.rs",
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "operations": [
@@ -9039,7 +9039,7 @@
       ]
     },
     {
-      "annotationSHA256": "847cb9f83cafa5fc9a4e0c8047fff09e1320fbd75a662d04b4c8294b9fb6cf29",
+      "annotationSHA256": "2698c1f7cce4209b281ed5d1ac021025813089ba76f8a9af292e932a8a4b7057",
       "path": "rust/half_sampler.rs",
       "anchor": "//! Finite M2/G14G half texture sampler arithmetic; not a native shader proof.",
       "operations": [
@@ -9366,7 +9366,7 @@
       ]
     },
     {
-      "annotationSHA256": "3d9041d04e915c61db419ebb65e3fd227b98dbf446fccc227eeada6ea0e34eaa",
+      "annotationSHA256": "2776059e47a2563d4635d58fd843ae38e469bd2dfa9dbb86cac3b944729845c3",
       "path": "rust/air_optics.rs",
       "anchor": "pub fn from_bgra8_bytes",
       "operations": [
@@ -10604,7 +10604,7 @@
       ]
     },
     {
-      "annotationSHA256": "40ce9474aaf673eeba8201ad3a719f5b812cdf145e78a77e813efe0e3dfce3a1",
+      "annotationSHA256": "80ea1b6c0a31d4f9c4b2054a6c3b50af5f930b305656ccc3a8fdb58778285efa",
       "path": "rust/air_optics.rs",
       "anchor": "// The measured active-window and clock-text terminal ramps are limiting steps.",
       "operations": [
@@ -11116,7 +11116,7 @@
       ]
     },
     {
-      "annotationSHA256": "ccd72faf8d647a4cbc0352b8772f005d7a35d1e19e51cdc53d0ac43c6aeb26ea",
+      "annotationSHA256": "1829314d03117c7004ad397a9d2da9ab9f5cfd08add6404420fa91217c147d7f",
       "path": "rust/half_sampler.rs",
       "anchor": "pub fn public_blit_half_downsample",
       "operations": [
@@ -11182,7 +11182,7 @@
       ]
     },
     {
-      "annotationSHA256": "fd8aaa2f9b508ca9049fd12cc03e52274d9b16f92c7fb58c7d028614d630f96f",
+      "annotationSHA256": "03f6cdc602900cf3f1b8f1ef770d017e150e9c41f3d3b2fff2988d117bdb8dc4",
       "path": "rust/air_optics.rs",
       "anchor": "Native Float32 shader transport precedes half LOD conversion.",
       "operations": [
@@ -11970,7 +11970,7 @@
       ]
     },
     {
-      "annotationSHA256": "01afb16abd2ef8f4b6550bb5ea8780ab6d044252df605f9e0aacda6581b55e80",
+      "annotationSHA256": "3eb57e4e295889540465060de5fad6ce69d60f1a62e270116921760902856f64",
       "path": "rust/air_optics.rs",
       "anchor": "fn window_blur_step",
       "operations": [
@@ -13701,7 +13701,7 @@
       ]
     },
     {
-      "annotationSHA256": "a4090f4378561e1041851b8360802f5f8d84a2af386b844e0ad803df084b248d",
+      "annotationSHA256": "da30fc6413fe240a90acaf80edd78f2e3ddc668a1f00e533d2fcb140f2550bdc",
       "path": "rust/air_optics.rs",
       "anchor": "pub struct EncodedMipTexture",
       "operations": [
@@ -13720,7 +13720,7 @@
       ]
     },
     {
-      "annotationSHA256": "2258f8e0088ea7260036adcad2c4140094b6fc08364bbb2a310f13e068e5a72e",
+      "annotationSHA256": "7cd442b5a2d867fbce8bf1f8e314f5d743bdfde8fe0bc5680a3de78f803286fe",
       "path": "rust/air_optics.rs",
       "anchor": "pub fn public_blit_xr_downsample",
       "operations": [
@@ -14227,7 +14227,7 @@
       ]
     },
     {
-      "annotationSHA256": "8213c18d35f0feb5adfc73e1724069792bf37d618e3b6c3498f23aa9140a28bd",
+      "annotationSHA256": "16f887b69de1d08ebd289730acd161d7801989e4f426c1134250277713e443fc",
       "path": "rust/air_optics.rs",
       "anchor": "// Pass 18: explicitly bound half refraction",
       "operations": [
@@ -14307,7 +14307,7 @@
       ]
     },
     {
-      "annotationSHA256": "93a5a27938fe60de0ff6efdde5f85d7c1dec346e59d0b476ded7435b8b3bfc23",
+      "annotationSHA256": "473851ef88470e90f54ad15d5f24e0bf1287c75afa564635b29a4c415144cf1f",
       "path": "rust/air_optics.rs",
       "anchor": "if (source.native_half.is_none() && !source.is_native_bgra8())",
       "operations": [
@@ -14347,7 +14347,7 @@
       ]
     },
     {
-      "annotationSHA256": "e626f7fe30399dc6dfe78e4c9630abe1cdfc6b1162fe02a1cbecfdf88c54d740",
+      "annotationSHA256": "b843ea8cbb06f4e470eaaba3918f6d429c82ea6443e8e1fcbefe88ed78d0d0cd",
       "path": "rust/air_optics.rs",
       "anchor": "pub fn evaluate_foreground(",
       "operations": [
@@ -14417,7 +14417,7 @@
       ]
     },
     {
-      "annotationSHA256": "8b5780ee8d15dbdf85e4d2458a63467e1924a0392a041a473cffe95d8e952025",
+      "annotationSHA256": "5e3798c4cb801337e17c7c98cddc16ee5908863f008b1089c77687be5e665b20",
       "path": "rust/air_optics.rs",
       "anchor": "pub(crate) fn finite_background(",
       "operations": [
@@ -14578,7 +14578,7 @@
       ]
     },
     {
-      "annotationSHA256": "46d110816fedcb3890916bc9d55bf3eb8cecfc59497a4c8792095257ee2e33ad",
+      "annotationSHA256": "0432e2661a43c806daec7348bfbdd95b5c409cc24be04ca75e37960fc6a9d7e2",
       "path": "rust/air_optics.rs",
       "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
       "operations": [

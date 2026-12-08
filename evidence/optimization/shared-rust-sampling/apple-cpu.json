@@ -1,0 +1,183 @@
+{
+  "scope": "Interleaved serial release-profile CPU tests; 32768 RGBA queries per family, raw f64/half output parity; additional one-stage mip and invalid-coordinate checks. Timings are descriptive, not CI gates.",
+  "sourceBlobs": [
+    {
+      "path": "rust/air_optics.rs",
+      "baselineSource": "benchmarks/baselines/shared-rust-sampling/rust-air_optics.rs.prior",
+      "reviewedSource": "benchmarks/baselines/shared-rust-sampling/rust-air_optics.rs.reviewed",
+      "priorGitBlob": "bd2cae91d71f4acf183b637810f53273ec81c736",
+      "gitBlob": "afafc656ddedabb851b785d411933a5082dc1efa",
+      "scope": "Rust immutable half and encoded texture sampling share unchanged LOD, spatial coordinates and integer weights across RGBA; single-level public blit shares weights and borrows validated BGRA8 bytes; existing scalar rounding, finite validation and ordered arithmetic preserved."
+    },
+    {
+      "path": "rust/half_sampler.rs",
+      "baselineSource": "benchmarks/baselines/shared-rust-sampling/rust-half_sampler.rs.prior",
+      "reviewedSource": "benchmarks/baselines/shared-rust-sampling/rust-half_sampler.rs.reviewed",
+      "priorGitBlob": "df27236f27cc86a9a5f4fb7e3a3b9b608f8666b7",
+      "gitBlob": "6aaeef24f0ba2e13629520ccb774ac26382ab606",
+      "scope": "Rust immutable half and encoded texture sampling share unchanged LOD, spatial coordinates and integer weights across RGBA; single-level public blit shares weights and borrows validated BGRA8 bytes; existing scalar rounding, finite validation and ordered arithmetic preserved."
+    }
+  ],
+  "families": [
+    {
+      "format": "Bgra8Unorm",
+      "queries": 32768,
+      "comparedChannels": 131072,
+      "differences": 0,
+      "scalarMS": [
+        3.089292,
+        3.004459,
+        2.93575,
+        2.902375,
+        2.8787079999999996,
+        3.061875,
+        3.0675,
+        3.139083,
+        3.082291
+      ],
+      "sharedMS": [
+        2.120667,
+        2.160875,
+        2.06275,
+        2.098667,
+        2.029083,
+        2.130708,
+        2.545042,
+        2.21725,
+        2.158083
+      ],
+      "medianMS": [
+        3.061875,
+        2.130708
+      ]
+    },
+    {
+      "format": "Bgra8UnormSrgb",
+      "queries": 32768,
+      "comparedChannels": 131072,
+      "differences": 0,
+      "scalarMS": [
+        3.2297919999999998,
+        3.274459,
+        3.265125,
+        3.177458,
+        3.2725,
+        3.1744160000000003,
+        3.216125,
+        3.2052500000000004,
+        3.122666
+      ],
+      "sharedMS": [
+        2.640625,
+        2.641792,
+        2.876334,
+        2.664917,
+        2.641166,
+        2.6445000000000003,
+        2.652958,
+        2.639875,
+        2.6156669999999997
+      ],
+      "medianMS": [
+        3.216125,
+        2.641792
+      ]
+    },
+    {
+      "format": "Bgra10Xr",
+      "queries": 32768,
+      "comparedChannels": 131072,
+      "differences": 0,
+      "scalarMS": [
+        3.616209,
+        3.4364999999999997,
+        5.588292,
+        3.3536669999999997,
+        3.413583,
+        3.894583,
+        3.778833,
+        3.765,
+        3.446833
+      ],
+      "sharedMS": [
+        2.4085,
+        2.470167,
+        3.1555,
+        2.502667,
+        2.368041,
+        2.3809590000000003,
+        2.771625,
+        2.4075830000000003,
+        2.365583
+      ],
+      "medianMS": [
+        3.616209,
+        2.4085
+      ]
+    },
+    {
+      "format": "Bgra10XrSrgb",
+      "queries": 32768,
+      "comparedChannels": 131072,
+      "differences": 0,
+      "scalarMS": [
+        3.3435,
+        3.401542,
+        3.502292,
+        3.955291,
+        3.5619169999999998,
+        3.502875,
+        4.301083,
+        3.647417,
+        3.925625
+      ],
+      "sharedMS": [
+        2.757167,
+        2.5545,
+        2.550625,
+        2.6789579999999997,
+        2.5328749999999998,
+        2.579125,
+        2.720292,
+        2.5968340000000003,
+        3.998417
+      ],
+      "medianMS": [
+        3.5619169999999998,
+        2.5968340000000003
+      ]
+    },
+    {
+      "format": "Half",
+      "queries": 32768,
+      "comparedChannels": 131072,
+      "differences": 0,
+      "scalarMS": [
+        10.786917,
+        6.796958,
+        7.068333000000001,
+        7.1325,
+        6.708125,
+        8.175875000000001,
+        7.0355419999999995,
+        13.367,
+        7.261334000000001
+      ],
+      "sharedMS": [
+        7.014832999999999,
+        5.924167,
+        5.138542,
+        5.250375,
+        5.309915999999999,
+        5.180792,
+        7.414874999999999,
+        5.327458999999999,
+        5.271750000000001
+      ],
+      "medianMS": [
+        7.1325,
+        5.309915999999999
+      ]
+    }
+  ]
+}

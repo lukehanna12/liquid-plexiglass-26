@@ -83,3 +83,23 @@ zero differences. Apple GPU medians for the isolated alignment witness
 are 0.071542 ms versus 0.038438 ms and for the full native half-source
 witness 0.418000 ms versus 0.193063 ms. These are separate operations,
 not additional gains to the earlier Themes frame timings.
+
+## Rust shared sampling
+
+The native CPU implementation now shares half-texture LOD preparation,
+per-level spatial addresses and Q16 weights across RGBA. The encoded
+BGRA8, BGRA8 sRGB, BGRA10 XR and BGRA10 XR sRGB families likewise share
+the existing coordinate and integer-weight preparation. Public half mip
+generation shares weights, and the public single-level BGRA8 blit borrows
+the validated source rather than copying it. These are ordinary runtime
+paths, including future consumers of the same samplers; no caller-specific
+performance mode is required.
+
+The Rust scalar and vector-valued sampling tests run in normal cargo test
+qualification, including fractional LOD, odd dimensions, clamped UV,
+finite signed half endpoints, encoded XR boundaries and output words.
+An opt-in serial release-profile benchmark (LP_BENCH=1 cargo test
+--release --lib shared_ -- --nocapture --test-threads=1) records nine
+paired measurements per family. The prior implementation is retained
+for source integrity and the scalar encoded reference is compiled only
+in tests. No new persistent sample or output cache was introduced.

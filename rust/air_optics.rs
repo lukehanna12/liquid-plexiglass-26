@@ -506,37 +506,41 @@ fn bgra8_q4(levels: &[(usize, usize, Vec<u8>)], uv: Vec2, lod: f64) -> Result<[u
     let b = (a + 1).min(last);
     let fraction = (q % 64) as u32;
     let weighted = |index: usize, weight: u32| -> Result<[u32; 4]> {
-        if weight == 0 {
-            return Ok([0; 4]);
-        }
         let (w, h, bytes) = &levels[index];
-        let axis = |u: f64, n: usize| {
-            let x = ((u as f32 * n as f32) as f64 - 0.5).clamp(0., (n - 1) as f64);
-            let a = x.floor() as usize;
-            (
-                a,
-                (a + 1).min(n - 1),
-                ((x - a as f64) * 256. + 0.5).floor() as u32,
-            )
-        };
-        let (x, x1, p) = axis(uv[0], *w);
-        let (y, y1, q) = axis(uv[1], *h);
-        let weights = crate::half_sampler::mip_weights(p, q, weight)?;
-        let indices = [
-            (y * w + x) * 4,
-            (y * w + x1) * 4,
-            (y1 * w + x) * 4,
-            (y1 * w + x1) * 4,
-        ];
-        Ok(std::array::from_fn(|c| {
-            (0..4)
-                .map(|j| u32::from(bytes[indices[j] + c]) * weights[j])
-                .sum()
-        }))
+        bgra8_weighted(*w, *h, bytes, uv, weight)
     };
     let a = weighted(a, 64 - fraction)?;
     let b = weighted(b, fraction)?;
     Ok(std::array::from_fn(|c| (a[c] + b[c] + 2048) / 4096))
+}
+
+fn bgra8_weighted(w: usize, h: usize, bytes: &[u8], uv: Vec2, weight: u32) -> Result<[u32; 4]> {
+    if weight == 0 {
+        return Ok([0; 4]);
+    }
+    let axis = |u: f64, n: usize| {
+        let x = ((u as f32 * n as f32) as f64 - 0.5).clamp(0., (n - 1) as f64);
+        let a = x.floor() as usize;
+        (
+            a,
+            (a + 1).min(n - 1),
+            ((x - a as f64) * 256. + 0.5).floor() as u32,
+        )
+    };
+    let (x, x1, p) = axis(uv[0], w);
+    let (y, y1, q) = axis(uv[1], h);
+    let weights = crate::half_sampler::mip_weights(p, q, weight)?;
+    let indices = [
+        (y * w + x) * 4,
+        (y * w + x1) * 4,
+        (y1 * w + x) * 4,
+        (y1 * w + x1) * 4,
+    ];
+    Ok(std::array::from_fn(|c| {
+        (0..4)
+            .map(|j| u32::from(bytes[indices[j] + c]) * weights[j])
+            .sum()
+    }))
 }
 
 /// Immutable fixed-source mip lattice with continuous normalized sampling.
@@ -661,9 +665,9 @@ impl MipSource {
             }));
         }
         if let Some(source) = &self.native_half {
+            let words = source.sample_rgba_bits(uv[0], uv[1], lod)?;
             let mut out = [0.; 4];
-            for (c, v) in out.iter_mut().enumerate() {
-                let w = source.sample_bits(uv[0], uv[1], lod, c)?;
+            for (w, v) in words.into_iter().zip(out.iter_mut()) {
                 let sign = if w & 0x8000 != 0 { -1. } else { 1. };
                 let e = (w >> 10) & 31;
                 let m = w & 1023;
@@ -740,7 +744,6 @@ pub fn public_blit_bgra8_downsample(
     {
         return Err(Error("invalid public BGRA8 mip source"));
     }
-    let levels = [(width, height, bytes.to_vec())];
     let (w, h) = ((width / 2).max(1), (height / 2).max(1));
     let mut out = vec![0; w * h * 4];
     for y in 0..h {
@@ -749,7 +752,7 @@ pub fn public_blit_bgra8_downsample(
                 f64::from((x as f32 + 0.5) / w as f32),
                 f64::from((y as f32 + 0.5) / h as f32),
             ];
-            let codes = bgra8_q4(&levels, uv, 0.)?;
+            let codes = bgra8_weighted(width, height, bytes, uv, 64)?.map(|v| (v + 2048) / 4096);
             for c in 0..4 {
                 let q = codes[c];
                 let v = (f64::from(q) / 4080.) as f32;
@@ -828,6 +831,98 @@ impl EncodedMipTexture {
         Ok(Self { format, levels })
     }
     fn values(&self, uv: Vec2, lod: f64) -> Result<[f64; 4]> {
+        if !finite(&uv) || !lod.is_finite() {
+            return Err(Error("finite encoded sample coordinates required"));
+        }
+        let last = self.levels.len() - 1;
+        let l = f64::from(lod as f32).clamp(0., last as f64);
+        let q = (decode_bgra_half(crate::output_color::half_bits(l)) * 64.).floor() as usize;
+        let a = q / 64;
+        let b = (a + 1).min(last);
+        let r = (q % 64) as u32;
+        let xr = matches!(
+            self.format,
+            EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb
+        );
+        let weighted = |i: usize, r: u32| -> Result<[i64; 4]> {
+            if r == 0 {
+                return Ok([0; 4]);
+            }
+            let (w, h, bytes) = &self.levels[i];
+            let axis = |u: f64, n: usize| {
+                let x = (f64::from(u as f32 * n as f32) - 0.5).clamp(0., (n - 1) as f64);
+                let a = x.floor() as usize;
+                (
+                    a,
+                    (a + 1).min(n - 1),
+                    ((x - a as f64) * 256. + 0.5).floor() as u32,
+                )
+            };
+            let (x, x1, p) = axis(uv[0], *w);
+            let (y, y1, q) = axis(uv[1], *h);
+            let ws = crate::half_sampler::mip_weights(p, q, r)?;
+            let indices = [(x, y), (x1, y), (x, y1), (x1, y1)].map(|(x, y)| (y * w + x) * 4);
+            Ok(std::array::from_fn(|c| {
+                let shift = if c == 3 {
+                    0
+                } else {
+                    match self.format {
+                        EncodedFormat::Bgra8Unorm => 0,
+                        EncodedFormat::Bgra8UnormSrgb => 4,
+                        EncodedFormat::Bgra10Xr => 3,
+                        EncodedFormat::Bgra10XrSrgb => 7,
+                    }
+                };
+                let mut sum = 0i64;
+                for (index, weight) in indices.into_iter().zip(ws) {
+                    let at = index + c;
+                    let raw = if xr {
+                        i64::from(u16::from_le_bytes([bytes[at * 2], bytes[at * 2 + 1]]) >> 6)
+                    } else {
+                        i64::from(bytes[at])
+                    };
+                    let v = if c == 3 {
+                        if xr {
+                            raw.clamp(384, 894)
+                        } else {
+                            raw
+                        }
+                    } else {
+                        match self.format {
+                            EncodedFormat::Bgra8Unorm | EncodedFormat::Bgra10Xr => raw,
+                            EncodedFormat::Bgra8UnormSrgb => {
+                                decode_encoded_srgb(raw as usize, false)
+                            }
+                            EncodedFormat::Bgra10XrSrgb => decode_encoded_srgb(raw as usize, true),
+                        }
+                    };
+                    sum += (v * i64::from(weight)) >> shift;
+                }
+                sum
+            }))
+        };
+        let a = weighted(a, 64 - r)?;
+        let b = weighted(b, r)?;
+        let mut out = [0.; 4];
+        for (j, c) in [2, 1, 0, 3].into_iter().enumerate() {
+            let sum = a[c] + b[c];
+            out[j] = if xr && c == 3 {
+                (((sum + 4096) >> 13) - 3072) as f64 / 4080.
+            } else {
+                match self.format {
+                    EncodedFormat::Bgra8Unorm => ((sum + 2048) >> 12) as f64 / 4080.,
+                    EncodedFormat::Bgra8UnormSrgb => {
+                        ((sum + 2048) >> 12) as f64 / if c == 3 { 4080. } else { 4095. }
+                    }
+                    EncodedFormat::Bgra10Xr => (((sum + 256) >> 9) - 6144) as f64 / 8160.,
+                    EncodedFormat::Bgra10XrSrgb => ((sum + 256) >> 9) as f64 / 8192.,
+                }
+            };
+        }
+        Ok(out)
+    }
+    #[cfg(test)]
+    fn values_scalar_reference(&self, uv: Vec2, lod: f64) -> Result<[f64; 4]> {
         if !finite(&uv) || !lod.is_finite() {
             return Err(Error("finite encoded sample coordinates required"));
         }
@@ -1295,4 +1390,194 @@ pub(crate) fn finite_background(
         return Err(Error("nonfinite finite background output"));
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod shared_encoded_sampling_tests {
+    use super::*;
+    use std::hint::black_box;
+    use std::time::Instant;
+
+    #[test]
+    fn shared_encoded_rgba_exact() {
+        let mut seed = 0x71a4ef63u32;
+        let mut random = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed
+        };
+        let points: Vec<_> = (0..32768)
+            .map(|i| {
+                let u = f64::from(random()) / f64::from(u32::MAX) * 1.6 - 0.3;
+                let v = f64::from(random()) / f64::from(u32::MAX) * 1.6 - 0.3;
+                let lod = if i % 4 == 0 {
+                    (i % 6) as f64
+                } else {
+                    f64::from(random()) / f64::from(u32::MAX) * 7.0 - 1.0
+                };
+                ([u, v], lod)
+            })
+            .collect();
+        for format in [
+            EncodedFormat::Bgra8Unorm,
+            EncodedFormat::Bgra8UnormSrgb,
+            EncodedFormat::Bgra10Xr,
+            EncodedFormat::Bgra10XrSrgb,
+        ] {
+            let xr = matches!(
+                format,
+                EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb
+            );
+            let mut levels = Vec::new();
+            for (w, h) in [(65, 35), (32, 17), (16, 8), (8, 4), (4, 2), (2, 1), (1, 1)] {
+                let mut bytes = Vec::new();
+                for i in 0..w * h * 4 {
+                    let n = random();
+                    if xr {
+                        let v = if i % 11 == 0 {
+                            [0, 384, 894, 1023][i % 4]
+                        } else {
+                            n & 1023
+                        };
+                        bytes.extend_from_slice(&((v as u16) << 6).to_le_bytes());
+                    } else {
+                        bytes.push(n as u8);
+                    }
+                }
+                levels.push((w, h, bytes));
+            }
+            let source = EncodedMipTexture::new(format, levels).unwrap();
+            for &(uv, lod) in &points {
+                let old = source
+                    .values_scalar_reference(uv, lod)
+                    .unwrap()
+                    .map(f64::to_bits);
+                let new = source.values(uv, lod).unwrap().map(f64::to_bits);
+                assert_eq!(old, new, "{format:?} {uv:?} {lod}");
+            }
+            assert!(source.values([f64::NAN, 0.], 0.).is_err());
+            assert!(source.values([0., 0.], f64::INFINITY).is_err());
+            if std::env::var_os("LP_BENCH").is_some() {
+                let mut timings = [Vec::new(), Vec::new()];
+                for round in 0..9 {
+                    for k in if round % 2 == 0 { [0, 1] } else { [1, 0] } {
+                        let t = Instant::now();
+                        for &(uv, lod) in &points {
+                            black_box(if k == 0 {
+                                source.values_scalar_reference(uv, lod)
+                            } else {
+                                source.values(uv, lod)
+                            })
+                            .unwrap();
+                        }
+                        timings[k].push(t.elapsed().as_secs_f64() * 1e3);
+                    }
+                }
+                println!("LP_RUST_ENCODED {format:?} {timings:?}");
+            }
+        }
+        for (width, height) in [(65, 35), (1, 17), (18, 1), (2, 2)] {
+            let bytes: Vec<u8> = (0..width * height * 4).map(|_| random() as u8).collect();
+            let (w, h, got) = public_blit_bgra8_downsample(&bytes, width, height).unwrap();
+            let levels = [(width, height, bytes)];
+            for y in 0..h {
+                for x in 0..w {
+                    let uv = [
+                        f64::from((x as f32 + 0.5) / w as f32),
+                        f64::from((y as f32 + 0.5) / h as f32),
+                    ];
+                    let codes = bgra8_q4(&levels, uv, 0.).unwrap();
+                    for c in 0..4 {
+                        let expected = (f64::from((f64::from(codes[c]) / 4080.) as f32) * 255.)
+                            .round_ties_even()
+                            .clamp(0., 255.) as u8;
+                        assert_eq!(got[(y * w + x) * 4 + c], expected);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod shared_encoded_sampling_tests {
+    use super::*;
+    use std::{hint::black_box, time::Instant};
+
+    #[test]
+    fn all_encoded_formats_share_exact_footprints() {
+        let mut state = 0x179b30adu32;
+        let mut next = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            state
+        };
+        let points: Vec<_> = (0..32768).map(|i| {
+            let u = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
+            let v = f64::from(next()) / f64::from(u32::MAX) * 1.5 - 0.25;
+            let lod = if i % 4 == 0 { (i % 7) as f64 } else {
+                f64::from(next()) / f64::from(u32::MAX) * 8.0 - 1.0
+            };
+            ([u, v], lod)
+        }).collect();
+        for format in [EncodedFormat::Bgra8Unorm, EncodedFormat::Bgra8UnormSrgb,
+                       EncodedFormat::Bgra10Xr, EncodedFormat::Bgra10XrSrgb] {
+            let xr = matches!(format, EncodedFormat::Bgra10Xr | EncodedFormat::Bgra10XrSrgb);
+            let levels = [(65,35),(32,17),(16,8),(8,4),(4,2),(2,1),(1,1)].into_iter()
+                .map(|(w,h)| {
+                    let mut bytes = Vec::new();
+                    for i in 0..w*h*4 {
+                        let r = next();
+                        if xr {
+                            let code = if i%11==0 { [0,384,894,1023][i%4] } else { (r>>16) as u16 & 1023 };
+                            bytes.extend_from_slice(&(code<<6).to_le_bytes());
+                        } else {
+                            bytes.push((r>>24) as u8);
+                        }
+                    }
+                    (w,h,bytes)
+                }).collect();
+            let source = EncodedMipTexture::new(format, levels).unwrap();
+            for &(uv,lod) in &points {
+                assert_eq!(source.values(uv,lod).unwrap().map(f64::to_bits),
+                    source.values_scalar_reference(uv,lod).unwrap().map(f64::to_bits),
+                    "{format:?} {uv:?} {lod}");
+            }
+            for (uv,lod) in [([f64::NAN,0.],0.),([0.,f64::INFINITY],1.),([0.,0.],f64::NAN)] {
+                assert_eq!(format!("{:?}",source.values(uv,lod)),format!("{:?}",source.values_scalar_reference(uv,lod)));
+            }
+            if std::env::var_os("LP_BENCH").is_some() {
+                let mut timings = [Vec::new(),Vec::new()];
+                for round in 0..9 {
+                    for k in if round%2==0 {[0,1]} else {[1,0]} {
+                        let t=Instant::now();
+                        for &(uv,lod) in &points {
+                            black_box(if k==0 {source.values_scalar_reference(uv,lod)} else {source.values(uv,lod)}).unwrap();
+                        }
+                        timings[k].push(t.elapsed().as_secs_f64()*1e3);
+                    }
+                }
+                println!("LP_RUST_ENCODED {format:?} {timings:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn borrowed_bgra8_blit_matches_original_sampling() {
+        let mut seed=0x812314u32;
+        for (w,h) in [(65,35),(32,17),(1,7),(7,1),(2,2)] {
+            let bytes: Vec<_>=(0..w*h*4).map(|_|{seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);(seed>>24) as u8}).collect();
+            let (dw,dh,out)=public_blit_bgra8_downsample(&bytes,w,h).unwrap();
+            let source=[(w,h,bytes)];
+            for y in 0..dh {
+                for x in 0..dw {
+                    let uv=[f64::from((x as f32+0.5)/dw as f32),f64::from((y as f32+0.5)/dh as f32)];
+                    let q=bgra8_q4(&source,uv,0.).unwrap();
+                    for c in 0..4 {
+                        let v=(f64::from(q[c])/4080.) as f32;
+                        let expected=(f64::from(v)*255.).round_ties_even().clamp(0.,255.) as u8;
+                        assert_eq!(out[(y*dw+x)*4+c],expected);
+                    }
+                }
+            }
+        }
+    }
 }

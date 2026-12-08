@@ -102,8 +102,18 @@ pub fn trilinear_bits(
     if r > 63 || a.iter().chain(b.iter()).any(|w| w & 0x7c00 == 0x7c00) {
         return Err(Error("invalid finite half mip operands"));
     }
-    let (sa, ea) = align(a, mip_weights(a_weights[0], a_weights[1], 64 - r)?);
-    let (sb, eb) = align(b, mip_weights(b_weights[0], b_weights[1], r)?);
+    trilinear_weighted(
+        a,
+        b,
+        mip_weights(a_weights[0], a_weights[1], 64 - r)?,
+        mip_weights(b_weights[0], b_weights[1], r)?,
+    )
+}
+
+// The caller has already validated the finite words and Q16 weights.
+fn trilinear_weighted(a: [u16; 4], b: [u16; 4], wa: [u32; 4], wb: [u32; 4]) -> Result<u16> {
+    let (sa, ea) = align(a, wa);
+    let (sb, eb) = align(b, wb);
     let e = ea.max(eb);
     let rebase = |s: i32, exp: i32| {
         let shift = e - exp;
@@ -165,6 +175,19 @@ impl Texture {
         let at = |x, y| self.words[(y * self.width + x) * 4 + c];
         Ok(([at(a, d), at(b, d), at(a, e), at(b, e)], [x, y]))
     }
+    // Borrowed immutable texture: constructor has validated every half word.
+    fn footprint(&self, u: f64, v: f64, r: u32) -> Result<([usize; 4], [u32; 4])> {
+        let (a, b, x) = axis(u, self.width)?;
+        let (d, e, y) = axis(v, self.height)?;
+        let indices = [
+            d * self.width + a,
+            d * self.width + b,
+            e * self.width + a,
+            e * self.width + b,
+        ]
+        .map(|i| i * 4);
+        Ok((indices, mip_weights(x, y, r)?))
+    }
     pub fn sample_bits(&self, u: f64, v: f64, c: usize) -> Result<u16> {
         let (taps, [x, y]) = self.taps(u, v, c)?;
         blend_bits(taps, x, y).map(texture_word)
@@ -205,7 +228,7 @@ impl MipTexture {
     pub fn dimensions(&self) -> [usize; 2] {
         [self.levels[0].width, self.levels[0].height]
     }
-    pub fn sample_bits(&self, u: f64, v: f64, lod: f64, c: usize) -> Result<u16> {
+    fn lod_parts(&self, lod: f64) -> Result<(usize, u32)> {
         if !lod.is_finite() {
             return Err(Error("finite mip LOD required"));
         }
@@ -226,14 +249,44 @@ impl MipTexture {
             0.
         }) * step;
         let q = (rounded * 64.).floor() as usize;
-        let level = q / 64;
-        let r = (q % 64) as u32;
+        Ok((q / 64, (q % 64) as u32))
+    }
+    pub fn sample_bits(&self, u: f64, v: f64, lod: f64, c: usize) -> Result<u16> {
+        let (level, r) = self.lod_parts(lod)?;
+        let last = self.levels.len() - 1;
         let (a, aw) = self.levels[level].taps(u, v, c)?;
         if r == 0 {
             return blend_bits(a, aw[0], aw[1]).map(texture_word);
         }
         let (b, bw) = self.levels[(level + 1).min(last)].taps(u, v, c)?;
         trilinear_bits(a, b, aw, bw, r).map(texture_word)
+    }
+
+    // All channels use the same spatial footprint and exact integer weights.
+    // No input or output is retained after this sample.
+    pub(crate) fn sample_rgba_bits(&self, u: f64, v: f64, lod: f64) -> Result<[u16; 4]> {
+        let (level, r) = self.lod_parts(lod)?;
+        let a = &self.levels[level];
+        let (ia, wa) = a.footprint(u, v, 64 - r)?;
+        let mut out = [0; 4];
+        if r == 0 {
+            for (c, v) in out.iter_mut().enumerate() {
+                let (sum, e) = align(ia.map(|i| a.words[i + c]), wa);
+                *v = texture_word(pack(sum, e - 17)?);
+            }
+        } else {
+            let b = &self.levels[(level + 1).min(self.levels.len() - 1)];
+            let (ib, wb) = b.footprint(u, v, r)?;
+            for (c, v) in out.iter_mut().enumerate() {
+                *v = texture_word(trilinear_weighted(
+                    ia.map(|i| a.words[i + c]),
+                    ib.map(|i| b.words[i + c]),
+                    wa,
+                    wb,
+                )?);
+            }
+        }
+        Ok(out)
     }
 }
 
@@ -266,9 +319,10 @@ pub fn public_blit_half_downsample(
     for (y, &(d, e, l)) in ys.iter().enumerate() {
         for (x, &(a, b, k)) in xs.iter().enumerate() {
             let indices = [d * width + a, d * width + b, e * width + a, e * width + b];
+            let weights = mip_weights(k, l, 64)?;
             for c in 0..4 {
-                let v = blend_bits(indices.map(|j| words[j * 4 + c]), k, l)?;
-                out[(y * w + x) * 4 + c] = if v & 0x7fff == 0 { 0 } else { v };
+                let (sum, exponent) = align(indices.map(|j| words[j * 4 + c]), weights);
+                out[(y * w + x) * 4 + c] = texture_word(pack(sum, exponent - 17)?);
             }
         }
     }
@@ -280,5 +334,103 @@ fn texture_word(w: u16) -> u16 {
         0
     } else {
         w
+    }
+}
+
+#[cfg(test)]
+mod shared_sampling_tests {
+    use super::*;
+    use std::hint::black_box;
+    use std::time::Instant;
+
+    #[test]
+    fn shared_half_rgba_exact() {
+        let mut seed = 0x47ed10a2u32;
+        let mut random = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed
+        };
+        let mut levels = Vec::new();
+        for (w, h) in [(65, 35), (32, 17), (16, 8), (8, 4), (4, 2), (2, 1), (1, 1)] {
+            let words = (0..w * h * 4)
+                .map(|i| {
+                    let r = random();
+                    if i % 13 == 0 {
+                        [0, 0x8000, 1, 0x8001, 0x7bff, 0xfbff][i % 6]
+                    } else {
+                        (r % 0x7c00) as u16 | ((r >> 16) as u16 & 0x8000)
+                    }
+                })
+                .collect();
+            levels.push(Texture::new(w, h, words).unwrap());
+        }
+        let source = MipTexture::new(levels).unwrap();
+        let mut points = Vec::new();
+        for i in 0..32768 {
+            let u = f64::from(random()) / f64::from(u32::MAX) * 1.5 - 0.25;
+            let v = f64::from(random()) / f64::from(u32::MAX) * 1.5 - 0.25;
+            let lod = if i % 4 == 0 {
+                (i % 7) as f64
+            } else {
+                f64::from(random()) / f64::from(u32::MAX) * 8.0 - 1.0
+            };
+            points.push((u, v, lod));
+        }
+        let scalar = |u, v, lod| -> Result<[u16; 4]> {
+            let mut out = [0; 4];
+            for (c, w) in out.iter_mut().enumerate() {
+                *w = source.sample_bits(u, v, lod, c)?;
+            }
+            Ok(out)
+        };
+        for &(u, v, lod) in &points {
+            let old = scalar(u, v, lod);
+            let new = source.sample_rgba_bits(u, v, lod);
+            match (old, new) {
+                (Ok(a), Ok(b)) => assert_eq!(a, b, "{u} {v} {lod}"),
+                (Err(a), Err(b)) => assert_eq!(format!("{a:?}"), format!("{b:?}")),
+                (a, b) => panic!("sample error mismatch {a:?} {b:?}"),
+            }
+        }
+        for (u, v, lod) in [
+            (f64::NAN, 0., 0.),
+            (0., f64::INFINITY, 1.),
+            (0., 0., f64::NAN),
+        ] {
+            assert_eq!(
+                format!("{:?}", scalar(u, v, lod)),
+                format!("{:?}", source.sample_rgba_bits(u, v, lod))
+            );
+        }
+        // Independent original single-level scalar route.
+        let t = &source.levels[0];
+        let (w, h, out) = public_blit_half_downsample(&t.words, t.width, t.height).unwrap();
+        for y in 0..h {
+            for x in 0..w {
+                let u = f64::from((x as f32 + 0.5) / w as f32);
+                let v = f64::from((y as f32 + 0.5) / h as f32);
+                for c in 0..4 {
+                    assert_eq!(out[(y * w + x) * 4 + c], t.sample_bits(u, v, c).unwrap());
+                }
+            }
+        }
+        if std::env::var_os("LP_BENCH").is_some() {
+            let mut timings = [Vec::new(), Vec::new()];
+            for round in 0..9 {
+                for k in if round % 2 == 0 { [0, 1] } else { [1, 0] } {
+                    let t = Instant::now();
+                    for &(u, v, lod) in &points {
+                        black_box(if k == 0 {
+                            scalar(u, v, lod)
+                        } else {
+                            source.sample_rgba_bits(u, v, lod)
+                        })
+                        .ok();
+                    }
+                    timings[k].push(t.elapsed().as_secs_f64() * 1e3);
+                }
+            }
+            println!("LP_RUST_HALF {timings:?}");
+        }
     }
 }
