@@ -103,3 +103,7 @@ An opt-in serial release-profile benchmark (LP_BENCH=1 cargo test
 paired measurements per family. The prior implementation is retained
 for source integrity and the scalar encoded reference is compiled only
 in tests. No new persistent sample or output cache was introduced.
+
+## Prepared vector topology
+
+The ordinary JavaScript prepared-path constructor owns a deeply frozen copy of the original controls. Its topology classification is retained in a weakly keyed internal record and reused by every field consumer with the matching fill rule. The public raw-contour path still validates and classifies mutable input on each call. Neither nearest points nor optical samples are cached. Union render setup also calculates its footprint budget once per frame. These changes preserve the same classification and query arithmetic; cached and uncached field results are compared exactly in the ordinary test suite. Stationary-root seeding and tangent-derived normals are separate numerical accuracy changes, not claimed as byte-identical optimizations of the earlier solver.

@@ -41,6 +41,9 @@ import {nativeAffineMatrix} from "@dofinances/liquid-plexiglass-26/native-affine
 assert.equal(nativeAffineMatrix(.75,.25,1).length,20);
 import {nativePublicOutline,contourField} from "@dofinances/liquid-plexiglass-26/geometry/field";
 assert.equal(contourField(nativePublicOutline("continuous",[-20,-10,40,20],[4,6,0,0]),[0,0]).inside,true);
+const curved=contourField([[[[-5,0],[0,-9],[6,0]],[[6,0],[-5,0]]]], [0,-4.6],{tolerance:1e-7});
+assert.ok(curved.converged&&curved.opticalNormal&&Math.abs(Math.hypot(...curved.opticalNormal)-1)<1e-12);
+
 import {startServer} from ${JSON.stringify(pathToFileURL(join(installed,"scripts/serve.mjs")).href)};
 import {evaluateMosaic,mosaicShaderURL} from "@dofinances/liquid-plexiglass-26/extensions/materials/mosaic";
 import {materials} from "@dofinances/liquid-plexiglass-26/extensions";
@@ -77,6 +80,8 @@ try{
  writeFileSync(join(consumer,"smoke.mjs"),smoke);exec(process.execPath,["smoke.mjs"],consumer);
  const typed=`import { Glass, glassEffect, ContinuousScene, render, renderUnion, createCanvasRenderer, nativeFaceMatrix, desktopWidget, renderShellFrame, clockFontRequest, AirMipSource, renderInactiveWindowFrame, nativeWindowCapturedBinding, type Surface, type Viewport } from "@dofinances/liquid-plexiglass-26";
 import { roundedBoxField } from "@dofinances/liquid-plexiglass-26/reference";
+import { contourField, nativePublicOutline } from "@dofinances/liquid-plexiglass-26/geometry/field";
+const normal: readonly [number,number]|null = contourField(nativePublicOutline("continuous",[-20,-10,40,20],[4,6,0,0]),[0,0]).opticalNormal; void normal;
 import { query, createEvaluator } from "@dofinances/liquid-plexiglass-26/webgpu";
 import { nativeAffineMatrix } from "@dofinances/liquid-plexiglass-26/native-affine";
 const scene = new ContinuousScene(1,1,[.2,.4,.6,1]);

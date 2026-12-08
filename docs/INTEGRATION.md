@@ -103,3 +103,7 @@ greater resolution; a fixed photograph or a captured native mip lattice
 cannot gain information by zooming. Original native floating-point and
 capture semantics remain unchanged. Explicit resource and precision guards
 reject rather than silently reduce the requested resolution.
+
+### Continuous-resolution host obligations
+
+Supply the original outline controls for the current logical geometry and font size, not an alpha raster, sampled SDF, normal map, or a polygonized approximation with an undisclosed error. Do not alter logical dimensions or optical size merely to zoom the view. Render the actual destination footprint and invalidate on viewport, density, or transform changes; a host that animates a CSS transform must request the corresponding current frame rather than enlarge stale glass pixels. For supported prepared Bezier paths, the ordinary high-level CPU and GPU rendering routes resolve the analytic field at each final sample. Low-level finite diagnostic vector evaluation and bounded SVG cubic arc exports are not exact arbitrary-magnification routes. See the mandatory acceptance criteria in EVIDENCE_POLICY.md.

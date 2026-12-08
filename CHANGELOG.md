@@ -1,5 +1,11 @@
 # Changelog
 
+### Continuous-resolution strengthening
+
+- Require original analytic geometry and stable smooth-curve normals throughout continuous rendering; separate finite native and diagnostic routes.
+- Resolve stationary curve candidates and tangent normals in Rust and JavaScript; ordinary GPU rendering consumes the shared per-final-sample field.
+- Reuse immutable prepared topology and frame-local precision budgets, without retaining optical samples.
+
 ### Mosaic | Authored extension
 
 - Port the full calibrated DoFinances clock-text tint as an opt-in Rust, JavaScript and WebGPU material, with scale/value/hue/backdrop adaptation and exact neutral identity.

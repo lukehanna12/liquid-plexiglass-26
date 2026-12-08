@@ -105,7 +105,7 @@ export class ContinuousScene {
   box(x:number,y:number,rx?:number,ry?:number): RGBA;
 }
 export interface Field { distance: number; gradient?: Vec2|null; opticalNormal?: Vec2; levelCurvature?: number|null }
-export interface ContourResult { distance: number|null; signedInterval: Vec2|null; inside: boolean|null; converged: boolean; nearestOffset: Vec2; [key:string]: unknown }
+export interface ContourResult { distance: number|null; signedInterval: Vec2|null; inside: boolean|null; converged: boolean; nearestOffset: Vec2; opticalNormal: Vec2|null; [key:string]: unknown }
 export function prepareVectorPath(contours: Contours,options?: {fillRule?: PreparedPath["fillRule"]; tolerance?: number}): PreparedPath;
 export function contourField(contours: Contours,p: Vec2,options?: {fillRule?: PreparedPath["fillRule"]; tolerance?: number; maxNodes?: number}): ContourResult;
 export function field(surface: Surface,x:number,y:number,options?: {tolerance?:number}): Field;

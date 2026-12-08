@@ -25,6 +25,50 @@ function closestLine(c,p){
  const t=len===0?0:Math.max(0,Math.min(1,((p[0]-a[0])*(dx/len)+(p[1]-a[1])*(dy/len))/len));
  return {t,point:lerp(a,b,t)};
 }
+// Stationary points of squared distance are roots of B(t) dot B'(t).
+// A degree-n Bezier has a degree-(2n-1) stationary polynomial. Isolate
+// sign-changing roots between derivative roots, retaining all derivative
+// roots as harmless additional curve candidates (including repeated roots).
+// The existing control-hull distance bound still independently guards the
+// result. No flattened curves or sampled optical fields are introduced.
+function polynomialCandidates(coefficients){
+ const c=coefficients.slice();while(c.length>1&&c.at(-1)===0)c.pop();
+ const scale=Math.max(...c.map(Math.abs));
+ if(!(scale>0)||!Number.isFinite(scale)||c.length===1)return [];
+ for(let i=0;i<c.length;i++)c[i]/=scale;
+ if(c.length===2){const t=-c[0]/c[1];return t>0&&t<1?[t]:[];}
+ const critical=polynomialCandidates(c.slice(1).map((v,i)=>v*(i+1)));
+ const knots=[0,...critical,1],roots=critical.slice();
+ const value=t=>{let v=c.at(-1);for(let i=c.length-2;i>=0;i--)v=v*t+c[i];return v;};
+ for(let i=1;i<knots.length;i++){
+  let lo=knots[i-1],hi=knots[i],a=value(lo),b=value(hi);
+  if(a===0||b===0||Math.sign(a)===Math.sign(b))continue;
+  for(let j=0;j<64;j++){
+   const mid=(lo+hi)*.5;if(mid===lo||mid===hi)break;
+   const m=value(mid);if(m===0){lo=hi=mid;break;}
+   if(Math.sign(m)===Math.sign(a)){lo=mid;a=m;}else hi=mid;
+  }
+  roots.push((lo+hi)*.5);
+ }
+ return [...new Set(roots.filter(t=>t>0&&t<1))].sort((a,b)=>a-b);
+}
+function stationaryCandidates(local){
+ const n=local.length-1,extent=Math.max(...local.flat().map(Math.abs));
+ if(!(extent>0)||!Number.isFinite(extent))return [];
+ const a=local.map(p=>p.map(x=>x/extent)),coeff=[a[0]];
+ coeff.push(a[1].map((v,k)=>n*(v-a[0][k])));
+ if(n>=2)coeff.push(a[2].map((v,k)=>(n===2?1:3)*(v-2*a[1][k]+a[0][k])));
+ if(n===3)coeff.push(a[3].map((v,k)=>v-3*a[2][k]+3*a[1][k]-a[0][k]));
+ const dot=Array(2*n).fill(0);
+ for(let i=0;i<=n;i++)for(let j=1;j<=n;j++)dot[i+j-1]+=j*(coeff[i][0]*coeff[j][0]+coeff[i][1]*coeff[j][1]);
+ return polynomialCandidates(dot);
+}
+function curveTangent(c,t){
+ if(!(t>0&&t<1)||c.length===2)return null;
+ const n=c.length-1,d=c.slice(1).map((p,i)=>p.map((v,k)=>n*(v-c[i][k])));
+ const tangent=split(d,t)[0].at(-1),length=Math.hypot(...tangent);
+ return length>0&&Number.isFinite(length)?tangent.map(v=>v/length):null;
+}
 export function closestCurve(c,p,{tolerance=1e-6,maxNodes=200000}={}){
  segment(c);point(p);
  if(!Number.isFinite(tolerance)||tolerance<=0||!Number.isSafeInteger(maxNodes)||maxNodes<1)throw new RangeError("Invalid distance budget");
@@ -35,9 +79,10 @@ export function closestCurve(c,p,{tolerance=1e-6,maxNodes=200000}={}){
  let best={distance:Infinity,t:0,point:local[0]},nodes=0,stack=[{c:local,a:0,b:1,lower:bounds(local,origin)}],discarded=Infinity;
  function candidate(q,t){const d=Math.hypot(...q);if(d<best.distance)best={distance:d,t,point:q};}
  candidate(local[0],0);candidate(local.at(-1),1);
+ for(const t of stationaryCandidates(local))candidate(split(local,t)[0].at(-1),t);
  while(stack.length&&nodes<maxNodes){
   const n=stack.pop();nodes++;
-  if(n.lower>=best.distance-tolerance){discarded=Math.min(discarded,n.lower);continue;}
+  if(n.lower>=best.distance-Math.min(tolerance,best.distance/8)){discarded=Math.min(discarded,n.lower);continue;}
   const m=(n.a+n.b)/2;
   if(m===n.a||m===n.b){discarded=Math.min(discarded,n.lower);continue;}
   const [l,r]=split(n.c);candidate(l.at(-1),m);
@@ -93,18 +138,9 @@ function signedArea(c){
  }
  return area/2;
 }
-export function contourField(contours,p,{tolerance=1e-6,fillRule="nonzero",maxNodes=200000}={}){
- point(p);
- if(!Array.isArray(contours)||!contours.length||!["nonzero","evenodd"].includes(fillRule))throw new RangeError("Closed outline contours and valid fill rule required");
- let winding=0,uncertain=false,best=null,lower=Infinity,nodes=0,converged=true;
- for(const c of contours){
-  if(!Array.isArray(c)||!c.length)throw new RangeError("Empty contour");
-  c.forEach(segment);
-  for(let i=0;i<c.length;i++)if(dist(c[i].at(-1),c[(i+1)%c.length][0])!==0)throw new RangeError("Contour is not closed");
- }
- // Under nonzero fill, a same-direction nested contour may not separate filled
- // and empty regions. Classify its two sides using other contours' winding
- // plus its own orientation (signed area from exact polynomial quadrature).
+const preparedTopology=new WeakMap();
+function classifyTopology(contours,fillRule){
+ const active=[];
  for(let i=0;i<contours.length;i++){
   const c=contours[i];let outsideWinding=0,classificationUncertain=false;
   for(let j=0;j<contours.length;j++)if(i!==j)for(const s of contours[j]){
@@ -112,22 +148,51 @@ export function contourField(contours,p,{tolerance=1e-6,fillRule="nonzero",maxNo
   }
   const orientation=Math.sign(signedArea(c));
   if(!orientation||classificationUncertain)throw new RangeError("Degenerate or unresolved contour nesting");
-  const active=fillRule==="evenodd"||(outsideWinding===0)!==(outsideWinding+orientation===0);
+  active.push(fillRule==="evenodd"||(outsideWinding===0)!==(outsideWinding+orientation===0));
+ }
+ return active;
+}
+export function contourField(contours,p,{tolerance=1e-6,fillRule="nonzero",maxNodes=200000}={}){
+ point(p);
+ if(!Array.isArray(contours)||!contours.length||!["nonzero","evenodd"].includes(fillRule))throw new RangeError("Closed outline contours and valid fill rule required");
+ let winding=0,uncertain=false,best=null,lower=Infinity,nodes=0,converged=true;
+ const cached=preparedTopology.get(contours);
+ if(!cached)for(const c of contours){
+  if(!Array.isArray(c)||!c.length)throw new RangeError("Empty contour");
+  c.forEach(segment);
+  for(let i=0;i<c.length;i++)if(dist(c[i].at(-1),c[(i+1)%c.length][0])!==0)throw new RangeError("Contour is not closed");
+ }
+ const topology=cached?.fillRule===fillRule?cached.active:classifyTopology(contours,fillRule);
+ for(let i=0;i<contours.length;i++){
+  const c=contours[i],active=topology[i];
   for(const s of c){
    const w=crossing(s,p);winding+=w.winding;uncertain||=active&&w.uncertain;
    if(!active)continue;
    const a=closestCurve(s,p,{tolerance,maxNodes});nodes+=a.nodes;converged&&=a.converged;
-   if(!best||a.distance<best.distance)best=a;lower=Math.min(lower,a.lower);
+   if(!best||a.distance<best.distance)best={...a,tangent:curveTangent(s,a.t)};lower=Math.min(lower,a.lower);
   }
  }
  if(!best)throw new RangeError("No active boundary");
  const inside=fillRule==="evenodd"?Math.abs(winding)%2===1:winding!==0;
  const signKnown=!uncertain&&lower>0;
  const signedInterval=signKnown?(inside?[-best.upper,-lower]:[lower,best.upper]):[-best.upper,best.upper];
+ // At an interior smooth nearest point the normal is perpendicular to the
+ // original curve tangent. Computing it from a tiny nearest-point offset
+ // amplifies parameter roundoff into visible rim-light angular errors.
+ // Endpoint and degenerate tangent cases retain the geometric offset.
+ const sign=inside?-1:1;
+ let opticalNormal=null;
+ if(signKnown){
+  const offset=best.offset.map(v=>-v/best.distance*sign);
+  if(best.tangent){
+   const n=[-best.tangent[1],best.tangent[0]],dot=n[0]*offset[0]+n[1]*offset[1];
+   opticalNormal=dot===0?offset:n.map(v=>v*(dot<0?-1:1));
+  }else opticalNormal=offset;
+ }
  return {distance:signKnown?(inside?-best.distance:best.distance):null,signedInterval,inside:signKnown?inside:null,
   winding,converged:converged&&best.upper-lower<=tolerance,nodes,nearest:best.point,nearestOffset:best.offset,lower,upper:best.upper,
   // Nearest point alone cannot certify uniqueness at medial axes or seams.
-  gradient:null};
+  gradient:null,opticalNormal};
 }
 
 // Exact curve degree elevation plus monotone-y splitting; no fixed tessellation.
@@ -141,15 +206,9 @@ export function prepareVectorPath(contours,{fillRule="nonzero",tolerance=1e-4}={
  // A prepared path is a stable CPU/GPU snapshot. Freeze copied controls
  // rather than letting external mutations alter one backend only.
  contours=Object.freeze(contours.map(c=>Object.freeze(c.map(s=>Object.freeze(s.map(p=>Object.freeze(p.slice())))))));
- const active=[];
- for(let i=0;i<contours.length;i++){
-  const c=contours[i];let winding=0;
-  for(let j=0;j<contours.length;j++)if(i!==j)for(const s of contours[j]){
-   const w=crossing(s,c[0][0]);if(w.uncertain)throw new RangeError("Unresolved nesting");winding+=w.winding;
-  }
-  const sign=Math.sign(signedArea(c));if(!sign)throw new RangeError("Degenerate contour");
-  if(fillRule==="evenodd"||(winding===0)!==(winding+sign===0))active.push(c);
- }
+ const topology=classifyTopology(contours,fillRule);
+ const active=contours.filter((_,i)=>topology[i]);
+ preparedTopology.set(contours,{fillRule,active:topology});
  const coords=active.flat(2),minX=Math.min(...coords.map(p=>p[0])),maxX=Math.max(...coords.map(p=>p[0])),minY=Math.min(...coords.map(p=>p[1])),maxY=Math.max(...coords.map(p=>p[1]));
  const middle=(a,b)=>Number.isFinite(a+b)?(a+b)/2:a/2+b/2;
  const origin=[middle(minX,maxX),middle(minY,maxY)],scale=Math.max(maxX-minX,maxY-minY);

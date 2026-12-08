@@ -73,7 +73,7 @@ test("high-level diamond presentation does not allocate a redundant GPU prefix",
  const {readFileSync}=await import("node:fs");
  const index=readFileSync(new URL("../web/api-core.mjs",import.meta.url),"utf8");
  const canvas=readFileSync(new URL("../web/canvas.mjs",import.meta.url),"utf8");
- assert.match(index,/createEvaluator\(scene,\{path:surface.path,kernel:"diamond",integrator:"direct"\}\)/);
+ assert.match(index,/field\(surface,x,y,\{tolerance:plan.budget\}\);q\[5\]=8;q.set\(\[f.distance,...f.opticalNormal,1\],48\)/);
  assert.match(index,/createEvaluator\(scene,\{kernel:"diamond",integrator:"direct"\}\)/);
  assert.match(canvas,/integrator="direct",offscreen=false/);
  assert.match(canvas,/lastFrame=null;\s*const width=canvas.width/);

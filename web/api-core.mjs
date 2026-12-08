@@ -525,7 +525,7 @@ export function material(surface){
 }
 export function field(surface,x,y,{tolerance=surface.path?.tolerance}={}){
  const [left,top,w,h]=surface.rect,px=x-left-w/2,py=y-top-h/2,g=surface.geometry;
- if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");const d=Math.abs(q.distance),sign=q.inside?-1:1;return {...q,opticalNormal:d>0?q.nearestOffset.map(v=>-v/d*sign):[0,0]};}
+ if(surface.path){const q=contourField(surface.path.contours,[px,py],{fillRule:surface.path.fillRule,tolerance:Math.min(surface.path.tolerance,tolerance)});if(q.distance===null||!q.converged)throw Error("Unresolved vector boundary");return q;}
  if(g.renderMode===6||g.radius===0&&g.nativeMode===4)return roundedBoxField(px,py,w,h,g.radius);
  return g.nativeMode===4?mode4Field(px,py,w,h,g.radius):mode5Field(px,py,w,h,g.cornerLanes);
 }
@@ -593,7 +593,17 @@ export async function render(surface,scene,viewport,state,{backend="auto",native
  if(backend==="cpu"||backend==="auto"&&(plan.route==="cpu"||!globalThis.navigator?.gpu))return cpu();
  if(plan.route!=="gpu")throw RangeError("GPU coordinate precision exhausted");
  let gpu;
- try{gpu=await createEvaluator(scene,{path:surface.path,kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>makeQuery(surface,x,y,state)});}
+ try{
+  // The standalone f32 vector diagnostic bounds distance, not angular
+  // error. Resolve original curves in f64 at each final sample and send
+  // just that sample's analytic field to the ordinary optical kernel.
+  gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});
+  return await renderTile(gpu,{...options,makeQuery:(x,y)=>{
+   const q=makeQuery(surface,x,y,state);
+   if(surface.path){const f=field(surface,x,y,{tolerance:plan.budget});q[5]=8;q.set([f.distance,...f.opticalNormal,1],48);}
+   return q;
+  }});
+ }
  catch(e){if(backend==="auto"&&(e instanceof WebGPUUnavailableError||surface.path&&String(e.message).includes("Unresolved vector path sample")))return cpu();throw e;}
  finally{gpu?.dispose();}
 }
@@ -981,11 +991,12 @@ export async function renderUnion(group,scene,viewport,{spacing=0,state={},backe
  const options={samples:4,...viewport};
  const plans=group.map(s=>precisionPlan(s,scene,options));
  if(plans.some(p=>p.route==="unsupported"))throw RangeError("Coordinate precision exhausted");
- const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options,nativeBatch}),{...plans[0],route:"cpu",budget:Math.min(...plans.map(p=>p.budget))});
+ const budget=Math.min(...plans.map(p=>p.budget)),fieldState={...state,fieldTolerance:budget};
+ const cpu=()=>renderCPU(group[0],scene,options,state,(_s,b,x,y,options)=>sampleUnion(group,b,x,y,{spacing,state:options,nativeBatch}),{...plans[0],route:"cpu",budget});
  if(backend==="cpu"||backend==="auto"&&(plans.some(p=>p.route==="cpu")||!globalThis.navigator?.gpu))return cpu();
  if(plans.some(p=>p.route!=="gpu"))throw RangeError("Union GPU precision exhausted");
  let gpu;
- try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,state,undefined,nativeBatch)});}
+ try{gpu=await createEvaluator(scene,{kernel:"diamond",integrator:"direct"});return await renderTile(gpu,{...options,makeQuery:(x,y)=>groupQuery(group,x,y,spacing,fieldState,undefined,nativeBatch)});}
  catch(e){if(backend==="auto"&&e instanceof WebGPUUnavailableError)return cpu();throw e;}
  finally{gpu?.dispose();}
 }

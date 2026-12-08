@@ -51,7 +51,101 @@ fn lower(c: &[Vec2]) -> f64 {
             .fold(f64::MIN_POSITIVE, |a, b| a.max(b.abs()));
     (lo[0].max(-hi[0]).max(0.).hypot(lo[1].max(-hi[1]).max(0.)) - pad).max(0.)
 }
-fn nearest(c: &[Vec2], tolerance: f64) -> Result<Vec2> {
+// Candidate stationary roots of B(t) dot B'(t), in local normalized
+// coordinates. The control-hull subdivision independently bounds distance.
+fn polynomial_candidates(mut c: Vec<f64>) -> Vec<f64> {
+    while c.len() > 1 && *c.last().unwrap() == 0. {
+        c.pop();
+    }
+    let scale = c.iter().fold(0f64, |m, v| m.max(v.abs()));
+    if scale <= 0. || !scale.is_finite() || c.len() == 1 {
+        return vec![];
+    }
+    for v in &mut c {
+        *v /= scale;
+    }
+    if c.len() == 2 {
+        let t = -c[0] / c[1];
+        return if t > 0. && t < 1. { vec![t] } else { vec![] };
+    }
+    let critical = polynomial_candidates(
+        c.iter()
+            .enumerate()
+            .skip(1)
+            .map(|(i, v)| *v * i as f64)
+            .collect(),
+    );
+    let mut knots = vec![0.];
+    knots.extend_from_slice(&critical);
+    knots.push(1.);
+    let mut roots = critical;
+    let value = |t: f64| {
+        c.iter()
+            .rev()
+            .skip(1)
+            .fold(*c.last().unwrap(), |v, a| v * t + a)
+    };
+    for w in knots.windows(2) {
+        let (mut lo, mut hi) = (w[0], w[1]);
+        let (mut a, b) = (value(lo), value(hi));
+        if a == 0. || b == 0. || a.is_sign_positive() == b.is_sign_positive() {
+            continue;
+        }
+        for _ in 0..64 {
+            let mid = (lo + hi) * 0.5;
+            if mid == lo || mid == hi {
+                break;
+            }
+            let m = value(mid);
+            if m == 0. {
+                lo = mid;
+                hi = mid;
+                break;
+            }
+            if m.is_sign_positive() == a.is_sign_positive() {
+                lo = mid;
+                a = m;
+            } else {
+                hi = mid;
+            }
+        }
+        roots.push((lo + hi) * 0.5);
+    }
+    roots.retain(|t| *t > 0. && *t < 1.);
+    roots.sort_by(f64::total_cmp);
+    roots.dedup();
+    roots
+}
+fn stationary_candidates(c: &[Vec2]) -> Vec<f64> {
+    let n = c.len() - 1;
+    let extent = c.iter().flatten().fold(0f64, |m, x| m.max(x.abs()));
+    if extent <= 0. || !extent.is_finite() {
+        return vec![];
+    }
+    let a: Vec<_> = c.iter().map(|p| [p[0] / extent, p[1] / extent]).collect();
+    let mut coeff = vec![
+        a[0],
+        std::array::from_fn(|k| n as f64 * (a[1][k] - a[0][k])),
+    ];
+    if n >= 2 {
+        coeff.push(std::array::from_fn(|k| {
+            (if n == 2 { 1. } else { 3. }) * (a[2][k] - 2. * a[1][k] + a[0][k])
+        }));
+    }
+    if n == 3 {
+        coeff.push(std::array::from_fn(|k| {
+            a[3][k] - 3. * a[2][k] + 3. * a[1][k] - a[0][k]
+        }));
+    }
+    let mut dot = vec![0.; 2 * n];
+    for i in 0..=n {
+        for j in 1..=n {
+            dot[i + j - 1] += j as f64 * (coeff[i][0] * coeff[j][0] + coeff[i][1] * coeff[j][1]);
+        }
+    }
+    polynomial_candidates(dot)
+}
+fn nearest(c: &[Vec2], tolerance: f64) -> Result<(Vec2, f64)> {
     if c.len() == 2 {
         let a = c[0];
         let b = [c[1][0] - a[0], c[1][1] - a[1]];
@@ -68,40 +162,49 @@ fn nearest(c: &[Vec2], tolerance: f64) -> Result<Vec2> {
                 sat((-a[0] * (b[0] / d) - a[1] * (b[1] / d)) / d)
             }
         };
-        return Ok(lerp(c[0], c[1], t));
+        return Ok((lerp(c[0], c[1], t), t));
     }
-    let mut best = if len(c[0]) < len(*c.last().unwrap()) {
-        c[0]
+    let (mut best, mut best_t) = if len(c[0]) < len(*c.last().unwrap()) {
+        (c[0], 0.)
     } else {
-        *c.last().unwrap()
+        (*c.last().unwrap(), 1.)
     };
-    let mut stack = vec![c.to_vec()];
+    for t in stationary_candidates(c) {
+        let q = at(c, t);
+        if len(q) < len(best) {
+            best = q;
+            best_t = t;
+        }
+    }
+    let mut stack = vec![(c.to_vec(), 0., 1.)];
     let mut nodes = 0usize;
-    while let Some(v) = stack.pop() {
+    while let Some((v, a, b)) = stack.pop() {
         nodes += 1;
         if nodes > 200_000 {
             return Err(Error("curve budget exhausted"));
         }
-        if lower(&v) >= len(best) - tolerance {
+        if lower(&v) >= len(best) - tolerance.min(len(best) / 8.) {
             continue;
         }
         let (l, r) = split(&v, 0.5);
         let mid = *l.last().unwrap();
+        let t = (a + b) * 0.5;
         if len(mid) < len(best) {
-            best = mid
+            best = mid;
+            best_t = t;
         }
         if l == v || r == v {
             return Err(Error("curve subdivision exhausted"));
         }
         if lower(&l) < lower(&r) {
-            stack.push(r);
-            stack.push(l)
+            stack.push((r, t, b));
+            stack.push((l, a, t))
         } else {
-            stack.push(l);
-            stack.push(r)
+            stack.push((l, a, t));
+            stack.push((r, t, b))
         }
     }
-    Ok(best)
+    Ok((best, best_t))
 }
 fn extrema(c: &[Vec2]) -> Vec<f64> {
     let d: Vec<f64> = c.windows(2).map(|w| w[1][1] - w[0][1]).collect();
@@ -329,21 +432,38 @@ impl Path {
         }
         let mut best = [f64::INFINITY, 0.];
         let mut winding = 0;
+        let mut tangent = None;
         for (i, contour) in self.contours.iter().enumerate() {
             for segment in contour {
                 let c: Vec<Vec2> = segment.iter().map(|a| [a[0] - p[0], a[1] - p[1]]).collect();
                 if !self.active[i] {
                     continue;
                 }
-                let v = nearest(&c, tolerance)?;
+                let (v, t) = nearest(&c, tolerance)?;
                 if len(v) < len(best) {
-                    best = v
+                    best = v;
+                    tangent = if t > 0. && t < 1. && segment.len() > 2 {
+                        let n = (segment.len() - 1) as f64;
+                        let derivative: Vec<_> = segment
+                            .windows(2)
+                            .map(|w| [n * (w[1][0] - w[0][0]), n * (w[1][1] - w[0][1])])
+                            .collect();
+                        let q = at(&derivative, t);
+                        let length = len(q);
+                        if length > 0. && length.is_finite() {
+                            Some([q[0] / length, q[1] / length])
+                        } else {
+                            None
+                        }
+                    } else {
+                        None
+                    };
                 }
                 winding += crossing(&c)?;
             }
         }
         let d = len(best);
-        if !d.is_finite() || d <= tolerance {
+        if !d.is_finite() || d == 0. {
             return Err(Error("unresolved vector boundary"));
         }
         let inside = match self.fill_rule {
@@ -351,9 +471,22 @@ impl Path {
             FillRule::NonZero => winding != 0,
         };
         let s = if inside { -1. } else { 1. };
+        let offset = [-best[0] / d * s, -best[1] / d * s];
+        let normal = if let Some(t) = tangent {
+            let n = [-t[1], t[0]];
+            let dot = n[0] * offset[0] + n[1] * offset[1];
+            if dot == 0. {
+                offset
+            } else {
+                let sign = if dot < 0. { -1. } else { 1. };
+                [n[0] * sign, n[1] * sign]
+            }
+        } else {
+            offset
+        };
         Ok(Field {
             distance: d * s,
-            normal: [-best[0] / d * s, -best[1] / d * s],
+            normal,
         })
     }
     pub fn sample(&self, surface: &Surface, scene: &Scene, p: Vec2) -> Result<Color> {
@@ -391,6 +524,38 @@ impl Path {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn curved_rim_normals_are_stable_at_final_footprint() {
+        for curve in [
+            vec![[-5., 0.], [0., -9.], [6., 0.]],
+            vec![[-5., 0.], [-2., -8.], [4., -10.], [6., 0.]],
+        ] {
+            let degree = (curve.len() - 1) as f64;
+            let derivative: Vec<Vec2> = curve
+                .windows(2)
+                .map(|w| [degree * (w[1][0] - w[0][0]), degree * (w[1][1] - w[0][1])])
+                .collect();
+            let path =
+                Path::new(vec![vec![curve.clone(), vec![[6., 0.], [-5., 0.]]]], 1e-4).unwrap();
+            for t in [0.187654321, 0.371234567, 0.712345678] {
+                let p = at(&curve, t);
+                let v = at(&derivative, t);
+                let l = len(v);
+                let n = [v[1] / l, -v[0] / l];
+                for d in [-0.1, -0.001, -1e-7, -1e-9, 0.1, 0.001, 1e-7, 1e-9] {
+                    let q = [p[0] + n[0] * d, p[1] + n[1] * d];
+                    for zoom in [1., 10., 100., 1000., 1e6] {
+                        let f = path.field_with_tolerance(q, 1. / (16. * zoom)).unwrap();
+                        assert!((f.distance - d).abs() < 2e-13, "{f:?}");
+                        assert!(
+                            len([f.normal[0] - n[0], f.normal[1] - n[1]]) < 2e-9,
+                            "{f:?}"
+                        );
+                    }
+                }
+            }
+        }
+    }
     #[test]
     fn vector_square() {
         let p = Path::new(
