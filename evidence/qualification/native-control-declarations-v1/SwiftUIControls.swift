@@ -1,0 +1,101 @@
+import AppKit
+import SwiftUI
+import QuartzCore
+import Metal
+
+@MainActor final class Model: ObservableObject {
+ @Published var selected = 0
+ @Published var value = 0.13
+ @Published var on = false
+ @Published var enabled = true
+ @Published var actions = 0
+}
+struct Control: View {
+ @ObservedObject var m: Model
+ let route:String
+ let labels:[String]
+ let dark:Bool
+ let rtl:Bool
+ let size:ControlSize
+ @ViewBuilder var picker:some View {
+  Picker("Mode",selection:$m.selected){ForEach(labels.indices,id:\.self){i in Text(labels[i]).tag(i).disabled(i==1)}}.labelsHidden()
+ }
+ @ViewBuilder var content:some View {
+  switch route {
+   case "button-regular": Button(labels[0]){m.actions+=1}.buttonStyle(.glass)
+   case "button-clear": Button(labels[0]){m.actions+=1}.buttonStyle(.glass(.clear))
+   case "button-prominent": Button(labels[0]){m.actions+=1}.buttonStyle(.glassProminent)
+   case "segmented": picker.pickerStyle(.segmented)
+   case "glass-segmented": picker.pickerStyle(.segmented).glassEffect(.regular.interactive())
+   case "slider": Slider(value:$m.value,in:0...1).labelsHidden().frame(width:220)
+   case "toggle": Toggle("Switch",isOn:$m.on).toggleStyle(.switch).labelsHidden()
+   case "glass-toggle": Toggle("Switch",isOn:$m.on).toggleStyle(.switch).labelsHidden().glassEffect(.regular.interactive())
+   case "dropdown": picker.pickerStyle(.menu)
+   default: Menu("Choose"){ForEach(labels.indices,id:\.self){i in Button(labels[i]){m.selected=i;m.actions+=1}.disabled(i==1)}}.menuStyle(.button)
+  }
+ }
+ var body:some View {ZStack{Color.gray;content.disabled(!m.enabled).controlSize(size)}.frame(width:420,height:140).environment(\.colorScheme,dark ? .dark:.light).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)}
+}
+func encode(_ o:Any?)->Any {
+ if let v=o as? NSNumber{return v.doubleValue.isFinite ? v : String(describing:v)}
+ if let v=o,CFGetTypeID(v as CFTypeRef)==CGColor.typeID {let c=v as! CGColor;return ["components":c.components ?? [],"space":c.colorSpace?.name.map{String($0)} ?? "unknown"] as [String:Any]}
+ if let v=o as? NSValue {
+  let t=String(cString:v.objCType)
+  if t=="{CAColorMatrix=ffffffffffffffffffff}"{var a=[UInt8](repeating:0,count:80);a.withUnsafeMutableBytes{v.getValue($0.baseAddress!,size:80)};return a.map{String(format:"%02x",$0)}.joined()}
+  if t=="{CGSize=dd}"{return [v.sizeValue.width,v.sizeValue.height]}
+  if t=="{CGPoint=dd}"{return [v.pointValue.x,v.pointValue.y]}
+  if t=="{CGRect={CGPoint=dd}{CGSize=dd}}"{let r=v.rectValue;return [r.minX,r.minY,r.width,r.height]}
+  return t
+ }
+ if let v=o as? String{return v}
+ if let v=o as? [Any]{return v.map{encode($0)}}
+ return o == nil ? NSNull() : String(describing:type(of:o!)) as Any
+}
+func rect(_ r:CGRect)->[Double]{[r.minX,r.minY,r.width,r.height]}
+func transform(_ t:CATransform3D)->[Double]{[t.m11,t.m12,t.m13,t.m14,t.m21,t.m22,t.m23,t.m24,t.m31,t.m32,t.m33,t.m34,t.m41,t.m42,t.m43,t.m44]}
+func state(_ l:CALayer)->[String:Any]{["bounds":rect(l.bounds),"position":[l.position.x,l.position.y],"opacity":l.opacity,"radius":l.cornerRadius,"transform":transform(l.transform),"hidden":l.isHidden,"background":encode(l.backgroundColor)]}
+func animation(_ a:CAAnimation)->[String:Any] {
+ var v:[String:Any]=["class":NSStringFromClass(type(of:a)),"duration":a.duration,"speed":a.speed,"beginTime":a.beginTime,"timeOffset":a.timeOffset,"removed":a.isRemovedOnCompletion,"fillMode":a.fillMode.rawValue]
+ if let f=a.timingFunction{var p=[Float](repeating:0,count:2);var points=[[Float]]();for i in 0..<4{f.getControlPoint(at:i,values:&p);points.append(p)};v["timing"]=points}
+ if let b=a as? CABasicAnimation{v["keyPath"]=b.keyPath ?? "";v["from"]=encode(b.fromValue);v["to"]=encode(b.toValue);v["by"]=encode(b.byValue)}
+ if let s=a as? CASpringAnimation{v["mass"]=s.mass;v["stiffness"]=s.stiffness;v["damping"]=s.damping;v["initialVelocity"]=s.initialVelocity;v["settlingDuration"]=s.settlingDuration}
+ if let k=a as? CAKeyframeAnimation{v["values"]=encode(k.values);v["keyTimes"]=encode(k.keyTimes);v["keyPath"]=k.keyPath ?? ""}
+ if let g=a as? CAAnimationGroup{v["children"]=(g.animations ?? []).map(animation)}
+ return v
+}
+func graph(_ root:CALayer)->[[String:Any]]{
+ var out=[[String:Any]]()
+ func visit(_ l:CALayer,_ path:String){
+  let filters=(l.filters ?? []).compactMap{f -> [String:Any]? in guard let o=f as? NSObject else{return nil};var inputs:[String:Any]=[:];for k in (o.value(forKey:"inputKeys") as? [String] ?? []).sorted(){inputs[k]=encode(o.value(forKey:k))};return ["type":encode(o.value(forKey:"type")),"inputs":inputs]}
+  out.append(["path":path,"class":NSStringFromClass(type(of:l)),"model":state(l),"presentation":l.presentation().map(state) as Any? ?? NSNull(),"filters":filters,"animations":(l.animationKeys() ?? []).compactMap{key -> [String:Any]? in guard let a=l.animation(forKey:key) else{return nil};return ["key":key,"animation":animation(a)]}])
+  for (i,c) in (l.sublayers ?? []).enumerated(){visit(c,path+"/"+String(i))}
+ }
+ visit(root,"0");return out
+}
+func emit(_ v:[String:Any]){let d=try! JSONSerialization.data(withJSONObject:v,options:[.sortedKeys]);print(String(decoding:d,as:UTF8.self))}
+func views(_ v:NSView)->[[String:Any]]{[["class":NSStringFromClass(type(of:v)),"rect":rect(v.frame),"hidden":v.isHidden]] + v.subviews.flatMap(views)}
+@MainActor func run(){
+ let held=CommandLine.arguments.contains("--held"),dark=CommandLine.arguments.contains("--dark")
+ let app=NSApplication.shared;app.setActivationPolicy(.accessory)
+ let size:ControlSize=held ? .large:.small
+ let labels=held ? ["Longer label","B","Fourth option","D"]:["A","Long second","C"]
+ let device=MTLCreateSystemDefaultDevice()?.name ?? "none"
+ emit(["kind":"header","os":ProcessInfo.processInfo.operatingSystemVersionString,"device":device,"held":held,"dark":dark])
+ for route in ["button-regular","button-clear","button-prominent","segmented","glass-segmented","slider","toggle","glass-toggle","dropdown","menu"] {
+  let m=Model()
+  let w=NSWindow(contentRect:NSRect(x:50,y:70,width:420,height:140),styleMask:[.titled],backing:.buffered,defer:false)
+  w.isReleasedWhenClosed=false;w.appearance=NSAppearance(named:dark ? .darkAqua:.aqua)
+  let host=NSHostingView(rootView:Control(m:m,route:route,labels:labels,dark:dark,rtl:held,size:size))
+  w.contentView=host;host.wantsLayer=true;w.orderFront(nil)
+  func settle(_ delay:Double){host.layoutSubtreeIfNeeded();CATransaction.flush();RunLoop.current.run(until:Date().addingTimeInterval(delay))}
+  func cap(_ stage:String,_ start:Double){
+   emit(["kind":"sample","route":route,"stage":stage,"elapsed":ProcessInfo.processInfo.systemUptime-start,"selected":m.selected,"value":m.value,"on":m.on,"enabled":m.enabled,"actions":m.actions,"scale":w.backingScaleFactor,"key":w.isKeyWindow,"main":w.isMainWindow,"active":app.isActive,"visible":w.isVisible,"mounted":host.window===w,"firstResponder":w.firstResponder.map{NSStringFromClass(type(of:$0))} ?? "nil","graph":host.layer.map(graph) ?? [],"views":views(host)])
+  }
+  settle(0.4);cap("baseline",ProcessInfo.processInfo.systemUptime)
+  var start=ProcessInfo.processInfo.systemUptime;m.selected=1;m.value=0.67;m.on=true;cap("declare-immediate",start);settle(0.35);cap("declare-settled",start)
+  start=ProcessInfo.processInfo.systemUptime;m.enabled=false;m.selected=labels.count-1;m.value=0.31;m.on=false;cap("disable-immediate",start);settle(0.35);cap("disable-settled",start)
+  w.orderOut(nil);w.close()
+ }
+ emit(["kind":"done"])
+}
+MainActor.assumeIsolated{run()}

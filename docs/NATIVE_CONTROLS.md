@@ -344,3 +344,9 @@ logical destination as the sampled backdrop is an explicit portable source
 selection, not native nested compositor proof. Arbitrary sizes, accent
 selection and system event timing remain bounded. All geometry and masks are
 continuous in logical coordinates.
+
+## Pass 29 | Explicit AppKit declaration and resting geometry
+
+See [Pass 29 handoff](PASS29_HANDOFF.md) for the declaration-to-render-state matrix, native probe receipts and exact residuals. In ordinary idle segmented/dropdown state, programmatic assignment accepts a valid disabled item index without an action. User actions still respect parent and item enablement. An explicit ordinary segmented choose event represents an authorized host action, not system accessibility delivery.
+
+The opt-in JS layout option appKitGeometry accepts {kind:"segmented",widths:[...]} for explicit fitted AppKit widths or {kind:"slider-rest",displayScale:2} for the measured resting horizontal cell domain. Rust exposes layout_with_appkit_geometry and AppKitControlGeometry via native_controls and the control component alias. These modes preserve the observed logical item/cell rectangles, not native glyph, selection-mask, pointer seam, animation or source/encoder identity. Default continuous geometry is unchanged. Unqualified sizes, scale and motion are rejected instead of silently promoted.

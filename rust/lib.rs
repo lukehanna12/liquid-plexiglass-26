@@ -1969,7 +1969,6 @@ pub mod components {
         pub use crate::native_controls::control_wrapper_optics;
         pub use crate::native_controls::glass_segment_layer_matrix;
         pub use crate::native_controls::hit_test;
-        pub use crate::native_controls::layout;
         pub use crate::native_controls::menu_filter_scalars;
         pub use crate::native_controls::menu_optics;
         pub use crate::native_controls::menu_replay_bytes;
@@ -1994,6 +1993,9 @@ pub mod components {
         pub use crate::native_controls::State;
         pub use crate::native_controls::Style;
         pub use crate::native_controls::DEFAULT_ACCENT;
+        pub use crate::native_controls::{
+            layout, layout_with_appkit_geometry, AppKitControlGeometry,
+        };
         pub use crate::native_controls::{render_frame, render_frame_with_button_appearance};
         pub use crate::native_interaction::ButtonAppearance;
         pub use crate::native_interaction::ButtonEvent;

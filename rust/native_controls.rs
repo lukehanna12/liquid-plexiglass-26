@@ -959,7 +959,15 @@ impl State {
                         if input.index.is_none() {
                             return Err(Error("selection required"));
                         }
-                        n.select(input.index)
+                        if n.phase == Phase::Idle
+                            && matches!(n.kind, Kind::Segmented | Kind::Dropdown)
+                        {
+                            let i = input.index.unwrap();
+                            n.changed = n.selected != i;
+                            n.selected = i;
+                        } else {
+                            n.select(input.index);
+                        }
                     }
                     _ => return Err(Error("button has no set value")),
                 };
@@ -1136,6 +1144,14 @@ impl State {
                     n.stop();
                     n.highlight = None;
                 }
+                Event::Choose
+                    if n.kind == Kind::Segmented
+                        && n.phase == Phase::Idle
+                        && n.allowed(input.index) =>
+                {
+                    n.select(input.index);
+                    n.activate = true;
+                }
                 _ => {}
             },
             Kind::Toggle | Kind::GlassToggle => match event {
@@ -1277,7 +1293,31 @@ pub fn native_button_radius(h: f64) -> Result<f64> {
     }
     unreachable!()
 }
+/// Explicit public AppKit geometry, separate from the default continuous path.
+/// The segment mode transports declared logical widths; the slider mode is
+/// limited to resting horizontal cells at the measured 2x backing scale.
+#[derive(Clone, Copy, Debug)]
+pub enum AppKitControlGeometry<'a> {
+    SegmentWidths(&'a [f64]),
+    RestingSlider { display_scale: f64 },
+}
 pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
+    layout_impl(s, t, o, None)
+}
+pub fn layout_with_appkit_geometry(
+    s: &State,
+    t: f64,
+    o: LayoutOptions,
+    geometry: AppKitControlGeometry<'_>,
+) -> Result<ControlLayout> {
+    layout_impl(s, t, o, Some(geometry))
+}
+fn layout_impl(
+    s: &State,
+    t: f64,
+    o: LayoutOptions,
+    geometry: Option<AppKitControlGeometry<'_>>,
+) -> Result<ControlLayout> {
     let p = s.pose(t)?;
     if !rect_ok(o.rect)
         || !o.accent.into_iter().all(unit)
@@ -1291,6 +1331,70 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         return Err(Error("invalid control geometry"));
     }
     let [x, y, w, h] = o.rect;
+    let mut native_items = None;
+    let mut native_slider = None;
+    match geometry {
+        Some(AppKitControlGeometry::SegmentWidths(widths)) => {
+            if s.kind != Kind::Segmented
+                || ![16., 20., 24., 28.].contains(&h)
+                || widths.len() != s.count
+                || !widths
+                    .iter()
+                    .all(|&v| (1. ..=4096.).contains(&v) && (2. * v).fract() == 0.)
+                || (widths.iter().sum::<f64>() + (widths.len() - 1) as f64).ceil() != w
+            {
+                return Err(Error("unqualified AppKit segment geometry"));
+            }
+            let slack = w - (widths.iter().sum::<f64>() + (widths.len() - 1) as f64);
+            let mut offset = 0.;
+            native_items = Some(
+                widths
+                    .iter()
+                    .map(|&v| {
+                        let b = [
+                            x + if s.rtl {
+                                w - offset - v
+                            } else {
+                                slack + offset
+                            },
+                            y,
+                            v,
+                            h,
+                        ];
+                        offset += v + 1.;
+                        b
+                    })
+                    .collect::<Vec<_>>(),
+            );
+        }
+        Some(AppKitControlGeometry::RestingSlider { display_scale }) => {
+            let (kw, bh) = match h {
+                12. => (16., 4.),
+                14. => (18., 4.),
+                16. => (20., 6.),
+                20. => (24., 6.),
+                _ => return Err(Error("unqualified AppKit slider height")),
+            };
+            if s.kind != Kind::Slider
+                || display_scale != 2.
+                || !(199. ..=263.5).contains(&w)
+                || (2. * w).fract() != 0.
+                || s.phase != Phase::Idle
+                || s.tracking
+                || s.motion != Motion::None
+                || p.thumb_progress != [0., 0.]
+                || p.thumb_material != 0.
+            {
+                return Err(Error("unqualified AppKit resting slider geometry"));
+            }
+            let v = if s.rtl { 1. - p.value } else { p.value };
+            let center = kw / 2. + (w - kw) * v;
+            let lo = (2. * (center - kw / 2.)).round() / 2.;
+            let hi = (2. * (center + kw / 2.)).round() / 2.;
+            native_slider = Some(([x + lo, y, hi - lo, h], [x, y + (h - bh) / 2., w, bh]));
+        }
+        None => {}
+    }
     let k = h / 24.;
     let mut l = ControlLayout {
         kind: s.kind,
@@ -1439,12 +1543,20 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         }
         Kind::Segmented | Kind::GlassSegmented => {
             let sw = w / s.count as f64;
-            for i in 0..s.count {
-                let j = if s.rtl { s.count - 1 - i } else { i };
-                l.items.push([x + j as f64 * sw, y, sw, h]);
+            let exact_items = native_items.is_some();
+            if let Some(items) = native_items {
+                l.items = items;
+            } else {
+                for i in 0..s.count {
+                    let j = if s.rtl { s.count - 1 - i } else { i };
+                    l.items.push([x + j as f64 * sw, y, sw, h]);
+                }
             }
             let inset_rect = |i: usize| {
                 let b = l.items[i];
+                if exact_items {
+                    return b;
+                }
                 let j = if s.rtl { s.count - 1 - i } else { i };
                 let v = if j == 0 {
                     0.
@@ -1479,7 +1591,11 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                 }
                 q(
                     &format!("divider-{j}"),
-                    [x + j as f64 * sw, y + 5. * k, k.min(sw * 0.1), 14. * k],
+                    if exact_items {
+                        [l.items[left][0] + l.items[left][2], y + 5. * k, 1., 14. * k]
+                    } else {
+                        [x + j as f64 * sw, y + 5. * k, k.min(sw * 0.1), 14. * k]
+                    },
                     k / 2.,
                     n(oa),
                     1.,
@@ -1543,29 +1659,42 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
         }
         Kind::Slider => {
             let k = h / 16.;
-            let tw = w.min((20. + 5. * p.thumb_progress[0]) * k);
+            let tw = native_slider
+                .map(|(r, _)| r[2])
+                .unwrap_or_else(|| w.min((20. + 5. * p.thumb_progress[0]) * k));
             let th = (16. + 4. * p.thumb_progress[1]) * k;
             let tk = th / 16.;
             let ty = y + (h - th) / 2.;
             let v = if s.rtl { 1. - p.value } else { p.value };
-            let cx = x + tw / 2. + (w - tw) * v;
-            let track = [x, y + 5. * k, w, 6. * k];
+            let cx = native_slider
+                .map(|(r, _)| r[0] + tw / 2.)
+                .unwrap_or_else(|| x + tw / 2. + (w - tw) * v);
+            let track = native_slider
+                .map(|(_, r)| r)
+                .unwrap_or([x, y + 5. * k, w, 6. * k]);
             let fill = if s.rtl {
-                [cx, y + 5. * k, x + w - cx, 6. * k]
+                [cx, track[1], x + w - cx, track[3]]
             } else {
-                [x, y + 5. * k, cx - x, 6. * k]
+                [x, track[1], cx - x, track[3]]
             };
-            let thumb = [cx - tw / 2., ty, tw, th];
+            let thumb = native_slider
+                .map(|(r, _)| r)
+                .unwrap_or([cx - tw / 2., ty, tw, th]);
+            let radius = if native_slider.is_some() {
+                track[3] / 2.
+            } else {
+                3. * k
+            };
             l.track = Some(track);
             l.thumb = Some(thumb);
-            q("track", track, 3. * k, n(oa), 1.)?;
+            q("track", track, radius, n(oa), 1.)?;
             if fill[2] > 0. {
                 if s.enabled {
                     for (i, c) in [a(1.), n(oa), a(0.5), a(0.5)].into_iter().enumerate() {
-                        q(&format!("fill-{i}"), fill, 3. * k, c, 1.)?;
+                        q(&format!("fill-{i}"), fill, radius, c, 1.)?;
                     }
                 } else {
-                    q("fill-disabled", fill, 3. * k, n(oa), 0.25)?;
+                    q("fill-disabled", fill, radius, n(oa), 0.25)?;
                 }
             }
             let z = (if s.enabled { 1. } else { 0.5 }) * (1. - p.thumb_material);
@@ -1585,7 +1714,7 @@ pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
                     } else {
                         "thumb-shadow-tight"
                     },
-                    [cx - tw / 2., ty + dy * tk, tw, th],
+                    [thumb[0], ty + dy * tk, tw, th],
                     th / 2.,
                     [0., 0., 0., alpha],
                     z,

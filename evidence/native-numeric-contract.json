@@ -172,7 +172,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite button controls and material bindings; actual event/animation producer unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -183,7 +189,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Normal/prominent button state, foreground matrix and captured bindings; arbitrary animation."
+      "residual": "128 direct configured Return calls corroborate existing enable/action endpoint; retained normal/prominent/clear matrix/bindings and fresh inactive SwiftUI graphs. Actual keyboard/focus/AX dispatch, arbitrary labels, roles, source and animation remain open."
     },
     {
       "id": "control-layout",
@@ -191,7 +197,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite native layout controls, explicit geometry; arbitrary selection and precision unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -204,7 +216,7 @@
         "web/native-controls.mjs",
         "web/public-sdk.mjs"
       ],
-      "residual": "Measured control dimensions and poses; complete size/style/layout environment."
+      "residual": "80 explicit fitted integral/half-point segment layouts, 256 AX item rectangles and 608 resting horizontal 2x slider cell geometries exact. All size/style/label/font/locale/environment, native hit seams and arbitrary geometry remain open."
     },
     {
       "id": "control-menu",
@@ -212,7 +224,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite public menu cases; complete native selection and output unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -223,7 +241,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Finite popup selection/filter and dropdown poses; complete menu state and animation."
+      "residual": "256 shared segment/popup assignment observations and settled SwiftUI closed popup selections; native nonselecting Menu reports -1, not supported by runtime dropdown. Prior popup/filter/encoder/fade evidence preserved. Full open/close producer, placement, content, focus/dispatch, nested menu and exact timing remain open."
     },
     {
       "id": "control-optical-bind",
@@ -231,7 +249,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite retained optical word bindings, no unrestricted producer or native GPU execution.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -242,7 +266,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Captured normal-size control optical words and portable projection; full producer and dynamic routing."
+      "residual": "200 fresh inactive SwiftUI glass filter graph observations and 32 nonvacuous projected frames (1536 channels, physical Apple GPU max 5.960464477539063e-8). Existing captured words and projection routes retained. Actual active source/encoder association, adaptive parameters, masks, full control variant and native pixels remain open."
     },
     {
       "id": "control-segment",
@@ -250,7 +274,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite segment layout, selection and transition controls; arbitrary producer unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -261,7 +291,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Finite selected segment, layout/animation and control state; general continuous interpolation."
+      "residual": "256 assignment rows (segment and popup), 80 explicit-width layouts and 88 enabled-parent direct AX choices; 64 disabled-parent direct action counterexamples intentionally excluded, 16 initial unset records not representable, SwiftUI item-disabled readback not transported. Wrapper/toolbar and full selection/animation/dispatch remain bounded."
     },
     {
       "id": "control-slider",
@@ -269,7 +299,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite slider steps, pointer/keyboard and tracking; full native event/numeric range unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -280,7 +316,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Finite tick, key, increment, focused and release semantics; arbitrary state and continuous drag."
+      "residual": "608 exact resting 2x knob/bar readbacks including 480 discriminating boundary cases, 20 direct-edge residuals resolved with separate center-based edge rounding; retained tick/increment/focus/release/lift evidence. Arbitrary active tracking, range, scales, geometry and solver remain open."
     },
     {
       "id": "control-switch",
@@ -288,7 +324,13 @@
       "contract": "unestablished-or-existing-scope",
       "rule": "Finite native switch motion and dispatch; unrestricted timing and material state unestablished.",
       "evidence": [
-        "docs/NATIVE_CONTROLS.md"
+        "docs/NATIVE_CONTROLS.md",
+        "docs/PASS29_HANDOFF.md",
+        "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
+        "evidence/qualification/native-control-declarations-v1/receipt.json",
+        "native/control-declarations-v1/verify.py",
+        "tests/native-control-declarations-v1.test.mjs",
+        "tests/native_control_declarations_v1.rs"
       ],
       "registeredSourcePaths": [
         "rust/control_evidence.rs",
@@ -299,7 +341,7 @@
         "web/control-solids.wgsl",
         "web/native-controls.mjs"
       ],
-      "residual": "Finite dispatch, motion and interruption receipts; generic solver and endpoint scope."
+      "residual": "192 exact programmatic endpoint assignments without action, four size fit classes and fresh actual typed SwiftUI values; retained dispatch/interruption and motion evidence. General size/scale solver, native lift/shadow/source and focus/AX/cancellation remain open."
     },
     {
       "id": "display-dither",

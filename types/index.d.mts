@@ -498,7 +498,7 @@ export function nativeControlPose(state:NativeControlState,time?:number):NativeC
 export function advanceNativeControl(state:NativeControlState,event:NativeControlEvent,time:number,options?:NativeControlInput):NativeControlState;
 export function nativeButtonRadius(height:number):number;
 export function glassSegmentLayerMatrix(scheme:Scheme,role:string):NativeControlMatrix|null;
-export function nativeControlLayout(state:NativeControlState,options:{rect:Rect;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number;resolvedButtonAppearance?:{bias:number;textAlpha?:number}}):NativeControlLayout;
+export function nativeControlLayout(state:NativeControlState,options:{rect:Rect;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number;resolvedButtonAppearance?:{bias:number;textAlpha?:number};appKitGeometry?:{kind:"segmented";widths:readonly number[]}|{kind:"slider-rest";displayScale:2}}):NativeControlLayout;
 export function nativeControlHitTest(layout:NativeControlLayout,point:Vec2):Readonly<{inside:boolean;index:number|null;thumb:boolean;position:number|null;travel:number|null}>;
 export function nativeControlOptics(profile:NativeControlStyle|"menu"|"slider-thumb"|"control-wrapper"|"toolbar-wrapper",scheme:Scheme,options:{sourceRect:Rect;pressed?:boolean;edr?:number;face?:{white:number;black:number;saturation:number;fill:Vec4}|null;selectedSurfaceScale?:number|null;captured?:boolean;size?:Vec2|null}):NativeControlBinding;
 export function nativeControlMatrix(profile:NativeControlStyle|"menu"|"slider-thumb"|"toggle-thumb"|"glass-segmented"|"glass-toggle",scheme:Scheme,index:number):Readonly<{matrix:readonly number[];backdropAware:boolean|null;clampLimit:number|null}>;

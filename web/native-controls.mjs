@@ -139,7 +139,12 @@ export function advanceNativeControl(previous,event,time,options={}){
  if(event==="focus"){if(typeof focused!=="boolean")throw RangeError("Invalid focus state");n.focused=focused;if(!focused){if(isToggle(n.kind))setToggle(n.value);stop();if(n.kind==="dropdown"&&n.phase==="open")close();}return finish();}
  if(event==="tick")return finish();
  if(event==="set"){
-  if(n.kind==="slider")setValue(value,animate);else if(isToggle(n.kind))setToggle(value);else if(isSegment(n.kind)||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");setSelected(index);}
+  if(n.kind==="slider")setValue(value,animate);else if(isToggle(n.kind))setToggle(value);else if(isSegment(n.kind)||n.kind==="dropdown"){if(index===null)throw RangeError("Selection required");
+   // AppKit selectOne and NSPopUpButton declarations may select disabled
+   // items without an action. The live tracking and wrapped paths retain
+   // their existing host policy.
+   if(n.phase==="idle"&&(n.kind==="segmented"||n.kind==="dropdown")){n.changed=n.selected!==index;n.selected=index;}else setSelected(index);
+  }
   else throw RangeError("Button has no set value");
   return finish();
  }
@@ -172,6 +177,10 @@ export function advanceNativeControl(previous,event,time,options={}){
   if(event==="down"){n.tracking=inside&&allowed(index);n.pressed=n.tracking;n.phase=n.tracking?"tracking":"idle";n.highlight=n.tracking?index:null;}
   else if(event==="move"&&n.tracking){n.highlight=inside&&allowed(index)?index:null;n.pressed=n.highlight!==null;}
   else if(event==="up"){if(n.tracking&&inside&&allowed(index))setSelected(index);stop();n.highlight=null;}
+  // An explicit host-authorized selection action (e.g. an accessibility
+  // action), distinct from assignment and pointer tracking. The parent
+  // enabled guard above intentionally remains in force.
+  else if(event==="choose"&&n.kind==="segmented"&&n.phase==="idle"&&allowed(index)){setSelected(index);n.activate=true;}
  }else if(isToggle(n.kind)){
   if(event==="down"&&inside){n.tracking=true;n.pressed=true;n.phase="tracking";n.dragging=false;n.dragOffset=position??n.value;n.dragPosition=null;n.switchInitial=n.value;}
   else if(event==="move"&&n.tracking&&position!==null){const v=switchDragTarget(n,position);if(v!==(n.dragPosition??n.value)){n.dragging=true;if(n.continuous){setToggle(v);n.activate=n.changed;}else{retargetToggle(v);n.dragPosition=v;}}}
@@ -194,10 +203,32 @@ export function nativeButtonRadius(height){
  const i=a.findIndex(x=>x[0]>=height),[x,y]=a[i-1],[u,v]=a[i];return y+(v-y)*(height-x)/(u-x);
 }
 function segmentedRadius(h){return h<=24?h/4:nativeButtonRadius(h);}
-export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance}={}){
+// Explicit AppKit cell geometry from mounted public readbacks. These modes
+// are separate from the continuous default and do not claim native pixels,
+// pointer dispatch, glyph measurement or presentation timing.
+function appKitControlGeometry(s,p,r,g){
+ if(g===undefined)return null;
+ if(!g||!rect(r)||!["segmented","slider-rest"].includes(g.kind))throw RangeError("Invalid AppKit control geometry");
+ const [x,y,w,h]=r;
+ if(g.kind==="segmented"){
+  const widths=g.widths;
+  if(s.kind!=="segmented"||![16,20,24,28].includes(h)||!Array.isArray(widths)||widths.length!==s.count||!widths.every(v=>Number.isFinite(v)&&v>=1&&v<=4096&&Number.isInteger(2*v))||Math.ceil(widths.reduce((a,b)=>a+b,0)+widths.length-1)!==w)throw RangeError("Unqualified AppKit segment geometry");
+  const slack=w-(widths.reduce((a,b)=>a+b,0)+widths.length-1);let offset=0;const items=widths.map(v=>{const b=[x+(s.rtl?w-offset-v:slack+offset),y,v,h];offset+=v+1;return b;});
+  return {items};
+ }
+ const metrics={12:[16,4],14:[18,4],16:[20,6],20:[24,6]}[h];
+ if(s.kind!=="slider"||g.displayScale!==2||!metrics||w<199||w>263.5||!Number.isInteger(2*w)||s.phase!=="idle"||s.tracking||s.motion!=="none"||p.thumbProgress.some(v=>v!==0)||p.thumbMaterial!==0)throw RangeError("Unqualified AppKit resting slider geometry");
+ const [kw,bh]=metrics,center=kw/2+(w-kw)*(s.rtl?1-p.value:p.value);
+ // Preserve center construction and separate edge rounding; a snapped
+ // rectangle can be half a point wider than its nominal knob.
+ const lo=Math.round(2*(center-kw/2))/2,hi=Math.round(2*(center+kw/2))/2;
+ return {thumb:[x+lo,y,hi-lo,h],bar:[x,y+(h-bh)/2,w,bh]};
+}
+export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance,appKitGeometry}={}){
  const p=nativeControlPose(s,time);
  if(resolvedButtonAppearance!==undefined&&(s.kind!=="button"||!["regular","clear"].includes(s.style)))throw RangeError("Resolved appearance requires regular or clear button");
  if(!rect(r)||!vec(accent,4)||!accent.every(unit)||!Number.isFinite(menuWidth)||menuWidth<24||!Number.isFinite(rowHeight)||rowHeight<12||!Number.isFinite(menuGap)||menuGap<0)throw RangeError("Invalid control geometry");
+ const nativeGeometry=appKitControlGeometry(s,p,r,appKitGeometry);
  const [x,y,w,h]=r,k=h/24,scheme=s.scheme,solid=[],glass=[],regions={items:[],thumb:null,track:null,popup:null},q=(id,b,r,c,o=1)=>solid.push(shellLayer(id,b,Math.min(r,b[2]/2,b[3]/2),scheme,"solid",c,o)),a=(alpha)=>[accent[0],accent[1],accent[2],alpha*accent[3]],f=(b)=>[x+b[0],y+b[1],b[2],b[3]];
  const segR=s.kind==="glass-segmented"?segmentedRadius(h):6*k,segInset=s.kind==="glass-segmented"?1:k,segAlpha=s.kind==="glass-segmented"?.08:overlayAlpha;
  const background=()=>{q("base",r,segR,neutral(scheme,s.kind==="glass-segmented"?(scheme==="dark"?.08:.04):baseAlpha),s.enabled?1:s.kind==="dropdown"?.5:1);q("base-2",r,segR,neutral(scheme,.03),s.enabled?1:s.kind==="dropdown"?.5:1);};
@@ -212,12 +243,12 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;q("divider-"+j,f([j*sw,8*tk,scale,20*tk]),scale/2,divider,z);}
  }else if(isSegment(s.kind)){
   background();const sw=w/s.count;
-  for(let i=0;i<s.count;i++){const j=s.rtl?s.count-1-i:i;regions.items.push(f([j*sw,0,sw,h]));}
-  const insetRect=i=>{const b=regions.items[i],inset=(s.rtl?s.count-1-i:i)===0?0:Math.min(segInset,b[2]*.1);return [b[0]+inset,b[1],b[2]-inset,b[3]];};
+  if(nativeGeometry?.items)regions.items.push(...nativeGeometry.items);else for(let i=0;i<s.count;i++){const j=s.rtl?s.count-1-i:i;regions.items.push(f([j*sw,0,sw,h]));}
+  const insetRect=i=>{const b=regions.items[i];if(nativeGeometry?.items)return b;const inset=(s.rtl?s.count-1-i:i)===0?0:Math.min(segInset,b[2]*.1);return [b[0]+inset,b[1],b[2]-inset,b[3]];};
   const selection=insetRect(s.selected),z=s.enabled?1:.25;
   for(const [i,c] of [a(1),neutral(scheme,segAlpha),a(.5),a(.5)].entries())q("selected-"+i,selection,segR,c,z);
   if(s.highlight!==null&&s.highlight!==s.selected&&s.tracking){const r=insetRect(s.highlight);q("press",r,segR,neutral(scheme,segAlpha));q("press-2",r,segR,neutral(scheme,segAlpha));}
-  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
+  for(let j=1;j<s.count;j++){const left=s.rtl?s.count-j:j-1,right=s.rtl?s.count-j-1:j;if([left,right].includes(s.selected)||[left,right].includes(s.highlight))continue;const b=nativeGeometry?.items?[regions.items[left][0]+regions.items[left][2],y+5*k,1,14*k]:f([j*sw,5*k,Math.min(k,sw*.1),14*k]);q("divider-"+j,b,k/2,neutral(scheme,overlayAlpha));}
  }else if(isToggle(s.kind)){
   // Native normal switch: 54x24 track, 32x20 rest, 50x31 lift; fixed 18-point center travel.
   const tw=Math.min(w,32*k)+18*k*p.thumbProgress[0],th=(20+11*p.thumbProgress[1])*k,ty=y+(h-th)/2;
@@ -232,17 +263,17 @@ export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,m
   if(p.thumbMaterial>0)glass.push({id:"toggle-thumb",rect:regions.thumb,radius:Math.min(tw,th)/2,profile:"slider-thumb",pressed:s.pressed,opacity:p.thumbMaterial});
  }else if(s.kind==="slider"){
   // Native normal size 240 x 16, thumb 20 x 16, track 6, centre travel w-20.
-  const k=h/16,tw=Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=x+tw/2+(w-tw)*v,track=[x,y+5*k,w,6*k],fill=s.rtl?[cx,y+5*k,x+w-cx,6*k]:[x,y+5*k,cx-x,6*k];
-  regions.track=track;regions.thumb=[cx-tw/2,ty,tw,th];
-  q("track",track,3*k,neutral(scheme,overlayAlpha));
-  if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,3*k,c);else q("fill-disabled",fill,3*k,neutral(scheme,overlayAlpha),.25);}
+  const k=h/16,tw=nativeGeometry?.thumb[2]??Math.min(w,(20+5*p.thumbProgress[0])*k),th=(16+4*p.thumbProgress[1])*k,tk=th/16,ty=y+(h-th)/2,v=s.rtl?1-p.value:p.value,cx=nativeGeometry?nativeGeometry.thumb[0]+tw/2:x+tw/2+(w-tw)*v,track=nativeGeometry?.bar??[x,y+5*k,w,6*k],fill=s.rtl?[cx,track[1],x+w-cx,track[3]]:[x,track[1],cx-x,track[3]],radius=nativeGeometry?track[3]/2:3*k;
+  regions.track=track;regions.thumb=nativeGeometry?.thumb??[cx-tw/2,ty,tw,th];
+  q("track",track,radius,neutral(scheme,overlayAlpha));
+  if(fill[2]>0){if(s.enabled)for(const [i,c] of [a(1),neutral(scheme,overlayAlpha),a(.5),a(.5)].entries())q("fill-"+i,fill,radius,c);else q("fill-disabled",fill,radius,neutral(scheme,overlayAlpha),.25);}
   // Native light thumb has two shadow layers; dark is a private RBDrawingLayer.
   // Analytic Gaussian parameters are fitted to owned native cacheDisplay samples.
   const dark=scheme==="dark",z=(s.enabled?1:.5)*(1-p.thumbMaterial),body=dark?.9531050324440002:1;
   const shadows=dark?[[6,3,.04451236540953556],[1,1,.06632307068543485]]:[[4,3,0],[2,1,.07773755939056767]];
   for(const [i,[sigma,dy,alpha]] of shadows.entries()){
    if(alpha===0)continue;
-   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[cx-tw/2,ty+dy*tk,tw,th],Math.min(th/2,tw/2),scheme,"solid",[0,0,0,alpha],z);
+   const l=shellLayer(i===0?"thumb-shadow-wide":"thumb-shadow-tight",[regions.thumb[0],ty+dy*tk,tw,th],Math.min(th/2,tw/2),scheme,"solid",[0,0,0,alpha],z);
    solid.push({...l,shadowSigma:sigma*tk});
   }
   q("thumb",regions.thumb,th/2,[body,body,body,1],z);

@@ -1,0 +1,1171 @@
+{
+  "sdk": "26.5",
+  "files": [
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSButton.h",
+      "sha256": "7bf7b747743f40a798ed77424f049f85f4f7aef0408ab06edb8b03cbd780c85f",
+      "matches": [
+        {
+          "line": 72,
+          "text": "/*! Sets the button\u2019s type, which affects its user interface and behavior when clicked. See the NSButtonType enumeration for possible options and their behaviors. */"
+        },
+        {
+          "line": 73,
+          "text": "- (void)setButtonType:(NSButtonType)type;"
+        },
+        {
+          "line": 105,
+          "text": "/*! The bezel style of the button, which provides a set of bezel artwork, layout metrics, and content styling from a set of system-provided styles. See the NSBezelStyle enumeration for a list of available styles. The bezel style is not used if the `bordered` property is set to `NO`. */"
+        },
+        {
+          "line": 106,
+          "text": "@property NSBezelStyle bezelStyle;"
+        },
+        {
+          "line": 151,
+          "text": "@property NSControlStateValue state;"
+        },
+        {
+          "line": 171,
+          "text": "- (BOOL)performKeyEquivalent:(NSEvent *)key;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSegmentedControl.h",
+      "sha256": "63fdffbec0f88b5379a7c8166f670025df1bfff8c8c0046827f207d852ab710a",
+      "matches": [
+        {
+          "line": 18,
+          "text": "typedef NS_ENUM(NSUInteger, NSSegmentSwitchTracking) {"
+        },
+        {
+          "line": 19,
+          "text": "NSSegmentSwitchTrackingSelectOne = 0,  // only one button can be selected"
+        },
+        {
+          "line": 20,
+          "text": "NSSegmentSwitchTrackingSelectAny = 1,  // any button can be selected"
+        },
+        {
+          "line": 21,
+          "text": "NSSegmentSwitchTrackingMomentary = 2,  // only selected while tracking"
+        },
+        {
+          "line": 22,
+          "text": "NSSegmentSwitchTrackingMomentaryAccelerator API_AVAILABLE(macos(10.10.3)) = 3, // accelerator behavior, only selected while tracking"
+        },
+        {
+          "line": 25,
+          "text": "typedef NS_ENUM(NSInteger, NSSegmentStyle) {"
+        },
+        {
+          "line": 26,
+          "text": "NSSegmentStyleAutomatic = 0, //Appearance is chosen depending on the type of window and the control's position inside it"
+        },
+        {
+          "line": 27,
+          "text": "NSSegmentStyleRounded = 1,"
+        },
+        {
+          "line": 28,
+          "text": "NSSegmentStyleRoundRect = 3,"
+        },
+        {
+          "line": 29,
+          "text": "NSSegmentStyleTexturedSquare = 4,"
+        },
+        {
+          "line": 30,
+          "text": "NSSegmentStyleSmallSquare = 6,"
+        },
+        {
+          "line": 31,
+          "text": "NSSegmentStyleSeparated API_AVAILABLE(macos(10.10)) = 8,"
+        },
+        {
+          "line": 34,
+          "text": "NSSegmentStyleTexturedRounded API_AVAILABLE(macos(10.5)) = 2,"
+        },
+        {
+          "line": 35,
+          "text": "NSSegmentStyleCapsule API_AVAILABLE(macos(10.5)) = 5"
+        },
+        {
+          "line": 57,
+          "text": "@property NSInteger selectedSegment;"
+        },
+        {
+          "line": 61,
+          "text": "- (void)setWidth:(CGFloat)width forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 76,
+          "text": "- (void)setSelected:(BOOL)selected forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 79,
+          "text": "- (void)setEnabled:(BOOL)enabled forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 80,
+          "text": "- (BOOL)isEnabledForSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 91,
+          "text": "@property NSSegmentStyle segmentStyle API_AVAILABLE(macos(10.5));"
+        },
+        {
+          "line": 95,
+          "text": "@property NSSegmentSwitchTracking trackingMode API_AVAILABLE(macos(10.10.3));"
+        },
+        {
+          "line": 97,
+          "text": "/*  This message is valid only for trackingMode=NSSegmentSwitchTrackingMomentaryAccelerator and provides the double value for the selected segment."
+        },
+        {
+          "line": 101,
+          "text": "@property (nullable, copy) NSColor *selectedSegmentBezelColor API_AVAILABLE(macos(10.12.2)); // The color of the selected segment's bevel, in appearances that support it"
+        },
+        {
+          "line": 103,
+          "text": "@property (readonly) NSInteger indexOfSelectedItem API_AVAILABLE(macos(10.4)); // same as selectedSegment, but useful for connecting a segmented control to -[NSTabView takeSelectedTabViewItemFromSender:]"
+        },
+        {
+          "line": 126,
+          "text": "@param trackingMode The selection mode for the control. The NSSegmentSwitchTracking enum describes the possible values and their effects."
+        },
+        {
+          "line": 131,
+          "text": "+ (instancetype)segmentedControlWithLabels:(NSArray<NSString *> *)labels trackingMode:(NSSegmentSwitchTracking)trackingMode target:(nullable id)target action:(nullable SEL)action API_AVAILABLE(macos(10.12));"
+        },
+        {
+          "line": 138,
+          "text": "@param trackingMode The selection mode for the control. The NSSegmentSwitchTracking enum describes the possible values and their effects."
+        },
+        {
+          "line": 143,
+          "text": "+ (instancetype)segmentedControlWithImages:(NSArray<NSImage *> *)images trackingMode:(NSSegmentSwitchTracking)trackingMode target:(nullable id)target action:(nullable SEL)action API_AVAILABLE(macos(10.12));"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSegmentedCell.h",
+      "sha256": "d57e6b4d2a73920091f1e7559156a8f04def42ddea45cbee2e9e6642a25e9c48",
+      "matches": [
+        {
+          "line": 26,
+          "text": "@property NSInteger selectedSegment;"
+        },
+        {
+          "line": 35,
+          "text": "@property NSSegmentSwitchTracking trackingMode;"
+        },
+        {
+          "line": 41,
+          "text": "- (void)setWidth:(CGFloat)width forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 55,
+          "text": "- (void)setSelected:(BOOL)selected forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 58,
+          "text": "- (void)setEnabled:(BOOL)enabled forSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 59,
+          "text": "- (BOOL)isEnabledForSegment:(NSInteger)segment;"
+        },
+        {
+          "line": 71,
+          "text": "@property NSSegmentStyle segmentStyle API_AVAILABLE(macos(10.5));"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSlider.h",
+      "sha256": "618440dcb270a2a14a4f53bb6071811fb0d8d05b83bd2b8e48ee3f61b2430c3d",
+      "matches": [
+        {
+          "line": 18,
+          "text": "@property NSSliderType sliderType API_AVAILABLE(macos(10.10));"
+        },
+        {
+          "line": 23,
+          "text": "/*! The value this slider will be filled from. This slider will be filled from its `neutralValue` to its current value. If `neutralValue` has not been explicitly set before, access to `neutralValue` will return `minValue`. */"
+        },
+        {
+          "line": 24,
+          "text": "@property double neutralValue API_AVAILABLE(macos(26.0));"
+        },
+        {
+          "line": 25,
+          "text": "@property double altIncrementValue;"
+        },
+        {
+          "line": 45,
+          "text": "@property NSInteger numberOfTickMarks;"
+        },
+        {
+          "line": 48,
+          "text": "//   This has no effect if numberOfTickMarks is 0."
+        },
+        {
+          "line": 53,
+          "text": "//   This has no effect if numberOfTickMarks is 0."
+        },
+        {
+          "line": 54,
+          "text": "@property BOOL allowsTickMarkValuesOnly;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSliderCell.h",
+      "sha256": "57597abdc1ff64e473fcaa9f67ffb1b1fbe70209d1b515d630539fc9cfd3e2fa",
+      "matches": [
+        {
+          "line": 30,
+          "text": "@property double altIncrementValue;"
+        },
+        {
+          "line": 32,
+          "text": "@property NSSliderType sliderType;"
+        },
+        {
+          "line": 35,
+          "text": "@property (readonly) NSRect trackRect;"
+        },
+        {
+          "line": 39,
+          "text": "- (NSRect)knobRectFlipped:(BOOL)flipped;"
+        },
+        {
+          "line": 40,
+          "text": "- (NSRect)barRectFlipped:(BOOL)flipped API_AVAILABLE(macos(10.9));"
+        },
+        {
+          "line": 56,
+          "text": "@property NSInteger numberOfTickMarks;"
+        },
+        {
+          "line": 59,
+          "text": "//   This has no effect if numberOfTickMarks is 0."
+        },
+        {
+          "line": 64,
+          "text": "//   This has no effect if numberOfTickMarks is 0."
+        },
+        {
+          "line": 65,
+          "text": "@property BOOL allowsTickMarkValuesOnly;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSSwitch.h",
+      "sha256": "66638d3115c3309bfe2693906747d8028540d5c21b7059af3ed601f98c538e4b",
+      "matches": [
+        {
+          "line": 21,
+          "text": "@property NSControlStateValue state;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSPopUpButton.h",
+      "sha256": "fd10b903815a6493154d6b15d8e9c8059a199e8f2a0d130143974ee28a8b50f8",
+      "matches": [
+        {
+          "line": 59,
+          "text": "- (instancetype)initWithFrame:(NSRect)buttonFrame pullsDown:(BOOL)flag;"
+        },
+        {
+          "line": 67,
+          "text": "@property BOOL pullsDown;"
+        },
+        {
+          "line": 70,
+          "text": "@property BOOL autoenablesItems;"
+        },
+        {
+          "line": 109,
+          "text": "- (void)selectItemAtIndex:(NSInteger)index;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h",
+      "sha256": "84f508cfaf3cd5e268c7883a53c85df28191767000daca9110074d382d9ed89c",
+      "matches": [
+        {
+          "line": 137,
+          "text": "/* Set and get whether the menu autoenables items.  If a menu autoenables items, then calls to -[NSMenuItem setEnabled:] are ignored, and the enabled state is computed via the NSMenuValidation informal protocol below.  Autoenabling is on by default. */"
+        },
+        {
+          "line": 138,
+          "text": "@property BOOL autoenablesItems;"
+        },
+        {
+          "line": 145,
+          "text": "- (BOOL)performKeyEquivalent:(NSEvent *)event;"
+        },
+        {
+          "line": 163,
+          "text": "- (void)cancelTracking API_AVAILABLE(macos(10.5));"
+        },
+        {
+          "line": 166,
+          "text": "- (void)cancelTrackingWithoutAnimation API_AVAILABLE(macos(10.6));"
+        },
+        {
+          "line": 280,
+          "text": "- (void)menuWillOpen:(NSMenu *)menu API_AVAILABLE(macos(10.5)) NS_SWIFT_UI_ACTOR;"
+        },
+        {
+          "line": 281,
+          "text": "- (void)menuDidClose:(NSMenu *)menu API_AVAILABLE(macos(10.5)) NS_SWIFT_UI_ACTOR;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSMenuItem.h",
+      "sha256": "b7359a27b36b135af673139dff4be18534c54b7d8ce756218962777e04cc24d3",
+      "matches": [
+        {
+          "line": 83,
+          "text": "@property NSControlStateValue state;"
+        },
+        {
+          "line": 88,
+          "text": "@property (getter=isEnabled) BOOL enabled;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSControl.h",
+      "sha256": "2a711fff7a4afb724341fdfe5e51987031df07a04ba996ca8845270f6b41cc47",
+      "matches": [
+        {
+          "line": 29,
+          "text": "@property (getter=isEnabled) BOOL enabled;"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/AppKit.framework/Headers/NSAccessibilityProtocols.h",
+      "sha256": "670f13a595760ab59aebca9447c35e87709f094ac702a928edc66beab28e00b6",
+      "matches": [
+        {
+          "line": 39,
+          "text": "- (BOOL)accessibilityPerformPress;"
+        },
+        {
+          "line": 842,
+          "text": "- (BOOL)accessibilityPerformPress API_AVAILABLE(macos(10.10));"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUI.framework/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "sha256": "da276921c83f2fa0e00bb3892865cfb4d3326d895984947c260b018306433bef",
+      "matches": [
+        {
+          "line": 27,
+          "text": "nonisolated public func accessibilityValue(_ valueDescription: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 28,
+          "text": "nonisolated public func accessibilityValue(_ valueKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 29,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityValue(_ valueResource: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 30,
+          "text": "accessibilityValue(Text(valueResource), isEnabled: isEnabled)"
+        },
+        {
+          "line": 32,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityValue<S>(_ value: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 36,
+          "text": "nonisolated public func accessibilityValue(_ valueDescription: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 37,
+          "text": "nonisolated public func accessibilityValue(_ valueKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 38,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityValue(_ valueResource: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 39,
+          "text": "accessibilityValue(Text(valueResource), isEnabled: isEnabled)"
+        },
+        {
+          "line": 41,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityValue<S>(_ value: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 45,
+          "text": "nonisolated public func accessibilityValue(_ valueDescription: SwiftUICore.Text, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 47,
+          "text": "nonisolated public func accessibilityValue(_ valueKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 49,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityValue(_ valueResource: Foundation.LocalizedStringResource, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> {"
+        },
+        {
+          "line": 50,
+          "text": "accessibilityValue(Text(valueResource), isEnabled: isEnabled)"
+        },
+        {
+          "line": 53,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityValue<S>(_ value: S, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 419,
+          "text": "nonisolated public func handGestureShortcut(_ shortcut: SwiftUI.HandGestureShortcut, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 707,
+          "text": "nonisolated public func accessibilityLabel(_ label: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 708,
+          "text": "nonisolated public func accessibilityLabel(_ labelKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 709,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityLabel(_ label: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 710,
+          "text": "accessibilityLabel(Text(label), isEnabled: isEnabled)"
+        },
+        {
+          "line": 712,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityLabel<S>(_ label: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 716,
+          "text": "nonisolated public func accessibilityLabel(_ label: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 717,
+          "text": "nonisolated public func accessibilityLabel(_ labelKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 718,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityLabel(_ label: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 719,
+          "text": "accessibilityLabel(Text(label), isEnabled: isEnabled)"
+        },
+        {
+          "line": 721,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityLabel<S>(_ label: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 730,
+          "text": "nonisolated public func accessibilityLabel(_ label: SwiftUICore.Text, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 732,
+          "text": "nonisolated public func accessibilityLabel(_ labelKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 734,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityLabel(_ label: Foundation.LocalizedStringResource, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> {"
+        },
+        {
+          "line": 735,
+          "text": "accessibilityLabel(Text(label), isEnabled: isEnabled)"
+        },
+        {
+          "line": 738,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityLabel<S>(_ label: S, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 1066,
+          "text": "public struct Button {"
+        },
+        {
+          "line": 1239,
+          "text": "extension SwiftUI.PrimitiveButtonStyle where Self == SwiftUI.GlassButtonStyle {"
+        },
+        {
+          "line": 1240,
+          "text": "@_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public static var glass: SwiftUI.GlassButtonStyle {"
+        },
+        {
+          "line": 1247,
+          "text": "public struct GlassButtonStyle : SwiftUI.PrimitiveButtonStyle {"
+        },
+        {
+          "line": 1251,
+          "text": "@_Concurrency.MainActor @preconcurrency public func makeBody(configuration: SwiftUI.GlassButtonStyle.Configuration) -> some SwiftUICore.View"
+        },
+        {
+          "line": 1255,
+          "text": "public typealias Body = @_opaqueReturnTypeOf(\"$s7SwiftUI16GlassButtonStyleV8makeBody13configurationQrAA09PrimitivedE13ConfigurationV_tF\", 0) __"
+        },
+        {
+          "line": 1258,
+          "text": "extension SwiftUI.GlassButtonStyle : Swift.Sendable {"
+        },
+        {
+          "line": 1415,
+          "text": "nonisolated public func scrollTargetLayout(isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 2022,
+          "text": "@available(iOS, introduced: 16.0, deprecated: 100000.0, message: \"Use `dropDestination(for:isEnabled:action:)` with an `action` that takes a `DropSession` parameter instead.\")"
+        },
+        {
+          "line": 2023,
+          "text": "@available(macOS, introduced: 13.0, deprecated: 100000.0, message: \"Use `dropDestination(for:isEnabled:action:)` with an `action` that takes a `DropSession` parameter instead.\")"
+        },
+        {
+          "line": 2033,
+          "text": "nonisolated public func dropDestination<T>(for type: T.Type = T.self, isEnabled: Swift.Bool = true, action: @escaping (_ items: [T], _ session: SwiftUI.DropSession) -> Swift.Void) -> some SwiftUICore.View where T : CoreTransferable.Transferable"
+        },
+        {
+          "line": 2510,
+          "text": "@_alwaysEmitIntoClient nonisolated public func symbolEffectsRemoved(_ isEnabled: Swift.Bool = true) -> some SwiftUICore.View {"
+        },
+        {
+          "line": 2511,
+          "text": "return modifier(_SymbolEffectsRemovedModifier(isEnabled: isEnabled))"
+        },
+        {
+          "line": 2518,
+          "text": "internal var isEnabled: Swift.Bool"
+        },
+        {
+          "line": 2519,
+          "text": "@_alwaysEmitIntoClient internal init(isEnabled: Swift.Bool) { self.isEnabled = isEnabled }"
+        },
+        {
+          "line": 2753,
+          "text": "nonisolated public func accessibilityHint(_ hint: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 2754,
+          "text": "nonisolated public func accessibilityHint(_ hintKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 2755,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityHint(_ hint: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 2756,
+          "text": "accessibilityHint(Text(hint), isEnabled: isEnabled)"
+        },
+        {
+          "line": 2758,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityHint<S>(_ hint: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 2762,
+          "text": "nonisolated public func accessibilityHint(_ hint: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 2763,
+          "text": "nonisolated public func accessibilityHint(_ hintKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 2764,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityHint(_ hint: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 2765,
+          "text": "accessibilityHint(Text(hint), isEnabled: isEnabled)"
+        },
+        {
+          "line": 2767,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityHint<S>(_ hint: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 2771,
+          "text": "nonisolated public func accessibilityHint(_ hint: SwiftUICore.Text, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 2773,
+          "text": "nonisolated public func accessibilityHint(_ hintKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 2775,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityHint(_ hint: Foundation.LocalizedStringResource, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> {"
+        },
+        {
+          "line": 2776,
+          "text": "accessibilityHint(Text(hint), isEnabled: isEnabled)"
+        },
+        {
+          "line": 2779,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityHint<S>(_ hint: S, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 2952,
+          "text": "public var isEnabled: Swift.Bool"
+        },
+        {
+          "line": 2953,
+          "text": "@inlinable public init(isEnabled: Swift.Bool) {"
+        },
+        {
+          "line": 2954,
+          "text": "self.isEnabled = isEnabled"
+        },
+        {
+          "line": 2963,
+          "text": "modifier(_FlipForRTLEffect(isEnabled: enabled))"
+        },
+        {
+          "line": 3360,
+          "text": "public func hoverEffect(_ effect: some CustomHoverEffect, in group: SwiftUI.HoverEffectGroup? = nil, isEnabled: Swift.Bool = true) -> some SwiftUICore.CustomHoverEffect"
+        },
+        {
+          "line": 3371,
+          "text": "extension SwiftUI.PrimitiveButtonStyle where Self == SwiftUI.GlassProminentButtonStyle {"
+        },
+        {
+          "line": 3372,
+          "text": "@_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public static var glassProminent: SwiftUI.GlassProminentButtonStyle {"
+        },
+        {
+          "line": 3378,
+          "text": "public struct GlassProminentButtonStyle : SwiftUI.PrimitiveButtonStyle {"
+        },
+        {
+          "line": 3380,
+          "text": "@_Concurrency.MainActor @preconcurrency public func makeBody(configuration: SwiftUI.GlassProminentButtonStyle.Configuration) -> some SwiftUICore.View"
+        },
+        {
+          "line": 3384,
+          "text": "public typealias Body = @_opaqueReturnTypeOf(\"$s7SwiftUI25GlassProminentButtonStyleV8makeBody13configurationQrAA09PrimitiveeF13ConfigurationV_tF\", 0) __"
+        },
+        {
+          "line": 3387,
+          "text": "extension SwiftUI.GlassProminentButtonStyle : Swift.Sendable {"
+        },
+        {
+          "line": 3655,
+          "text": "public struct Slider<Label, ValueLabel> : SwiftUICore.View where Label : SwiftUICore.View, ValueLabel : SwiftUICore.View {"
+        },
+        {
+          "line": 4916,
+          "text": "public struct Toggle<Label> : SwiftUICore.View where Label : SwiftUICore.View {"
+        },
+        {
+          "line": 6960,
+          "text": "public struct Menu<Label, Content> : SwiftUICore.View where Label : SwiftUICore.View, Content : SwiftUICore.View {"
+        },
+        {
+          "line": 7930,
+          "text": "public func hoverEffect(in group: SwiftUI.HoverEffectGroup? = nil, isEnabled: Swift.Bool = true, body: @escaping (SwiftUICore.EmptyHoverEffectContent, Swift.Bool, SwiftUICore.GeometryProxy) -> some HoverEffectContent) -> some SwiftUICore.CustomHoverEffect"
+        },
+        {
+          "line": 7939,
+          "text": "public static func hoverEffect<C>(in group: SwiftUI.HoverEffectGroup? = nil, isEnabled: Swift.Bool = true, body: @escaping (SwiftUICore.EmptyHoverEffectContent, Swift.Bool, SwiftUICore.GeometryProxy) -> C) -> SwiftUI.ContentHoverEffect<C> where Self == SwiftUI.ContentHoverEffect<C>, C : SwiftUICore.HoverEffectContent"
+        },
+        {
+          "line": 7992,
+          "text": "nonisolated public func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Swift.Bool, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 7996,
+          "text": "nonisolated public func accessibilityRespondsToUserInteraction(_ respondsToUserInteraction: Swift.Bool, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 9215,
+          "text": "nonisolated public func hoverEffect(_ effect: some CustomHoverEffect = .automatic, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 9224,
+          "text": "nonisolated public func hoverEffect(_ effect: some CustomHoverEffect, in group: SwiftUI.HoverEffectGroup?, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 9241,
+          "text": "@_disfavoredOverload nonisolated public func hoverEffect(_ effect: SwiftUI.HoverEffect = .automatic, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 9254,
+          "text": "nonisolated public func hoverEffect(in group: SwiftUI.HoverEffectGroup? = nil, isEnabled: Swift.Bool = true, body: @escaping (SwiftUICore.EmptyHoverEffectContent, Swift.Bool, SwiftUICore.GeometryProxy) -> some HoverEffectContent) -> some SwiftUICore.View"
+        },
+        {
+          "line": 9479,
+          "text": "@_Concurrency.MainActor @preconcurrency @objc override dynamic open func performKeyEquivalent(with nsEvent: AppKit.NSEvent) -> Swift.Bool"
+        },
+        {
+          "line": 12096,
+          "text": "@_Concurrency.MainActor @preconcurrency public func backgroundExtensionEffect(isEnabled: Swift.Bool) -> some SwiftUICore.View"
+        },
+        {
+          "line": 12684,
+          "text": "extension SwiftUI.PickerStyle where Self == SwiftUI.SegmentedPickerStyle {"
+        },
+        {
+          "line": 12685,
+          "text": "@_alwaysEmitIntoClient public static var segmented: SwiftUI.SegmentedPickerStyle {"
+        },
+        {
+          "line": 12691,
+          "text": "public struct SegmentedPickerStyle : SwiftUI.PickerStyle {"
+        },
+        {
+          "line": 12693,
+          "text": "public static func _makeView<SelectionValue>(value: SwiftUICore._GraphValue<SwiftUI._PickerValue<SwiftUI.SegmentedPickerStyle, SelectionValue>>, inputs: SwiftUICore._ViewInputs) -> SwiftUICore._ViewOutputs where SelectionValue : Swift.Hashable"
+        },
+        {
+          "line": 12694,
+          "text": "public static func _makeViewList<SelectionValue>(value: SwiftUICore._GraphValue<SwiftUI._PickerValue<SwiftUI.SegmentedPickerStyle, SelectionValue>>, inputs: SwiftUICore._ViewListInputs) -> SwiftUICore._ViewListOutputs where SelectionValue : Swift.Hashable"
+        },
+        {
+          "line": 12697,
+          "text": "extension SwiftUI.SegmentedPickerStyle : Swift.Sendable {"
+        },
+        {
+          "line": 12957,
+          "text": "nonisolated public func accessibilityHidden(_ hidden: Swift.Bool, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 12961,
+          "text": "nonisolated public func accessibilityHidden(_ hidden: Swift.Bool, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 13094,
+          "text": "@_functionBuilder public struct SliderTickBuilder<V> where V : Swift.BinaryFloatingPoint {"
+        },
+        {
+          "line": 13417,
+          "text": "nonisolated public func tabViewBottomAccessory<Content>(isEnabled: Swift.Bool, @SwiftUICore.ViewBuilder content: () -> Content) -> some SwiftUICore.View where Content : SwiftUICore.View"
+        },
+        {
+          "line": 13769,
+          "text": "public struct Picker<Label, SelectionValue, Content> : SwiftUICore.View where Label : SwiftUICore.View, SelectionValue : Swift.Hashable, Content : SwiftUICore.View {"
+        },
+        {
+          "line": 14142,
+          "text": "nonisolated public func accessibilityScrollStatus(_ status: SwiftUICore.Text, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 14143,
+          "text": "nonisolated public func accessibilityScrollStatus(_ statusKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 14144,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityScrollStatus(_ status: some StringProtocol, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 14145,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityScrollStatus(_ status: Foundation.LocalizedStringResource, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 14146,
+          "text": "accessibilityScrollStatus(Text(status), isEnabled: isEnabled)"
+        },
+        {
+          "line": 14151,
+          "text": "nonisolated public func accessibilityScrollStatus(_ status: SwiftUICore.Text, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 14152,
+          "text": "nonisolated public func accessibilityScrollStatus(_ statusKey: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 14153,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityScrollStatus(_ status: some StringProtocol, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 14154,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityScrollStatus(_ status: Foundation.LocalizedStringResource, isEnabled: Swift.Bool = true) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 14155,
+          "text": "accessibilityScrollStatus(Text(status), isEnabled: isEnabled)"
+        },
+        {
+          "line": 14234,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabels: [SwiftUICore.Text], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 14235,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabelKeys: [SwiftUICore.LocalizedStringKey], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 14236,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityInputLabels<S>(_ inputLabels: [S], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 14240,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabels: [SwiftUICore.Text], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 14241,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabelKeys: [SwiftUICore.LocalizedStringKey], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 14242,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityInputLabels<S>(_ inputLabels: [S], isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 14246,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabels: [SwiftUICore.Text], isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 14248,
+          "text": "nonisolated public func accessibilityInputLabels(_ inputLabelKeys: [SwiftUICore.LocalizedStringKey], isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 14250,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityInputLabels<S>(_ inputLabels: [S], isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 16940,
+          "text": "nonisolated public func accessibilityIdentifier(_ identifier: Swift.String, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 16944,
+          "text": "nonisolated public func accessibilityIdentifier(_ identifier: Swift.String, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 16948,
+          "text": "nonisolated public func accessibilityIdentifier(_ identifier: Swift.String, isEnabled: Swift.Bool = true) -> some SwiftUI.TabContent<Self.TabValue>"
+        },
+        {
+          "line": 17065,
+          "text": "public struct SliderTickContentForEach<Data, ID, Content> : SwiftUI.SliderTickContent where Data : Swift.RandomAccessCollection, ID : Swift.Hashable, Content : SwiftUI.SliderTickContent {"
+        },
+        {
+          "line": 18468,
+          "text": "extension SwiftUI.ToggleStyle where Self == SwiftUI.DefaultToggleStyle {"
+        },
+        {
+          "line": 18469,
+          "text": "@_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public static var automatic: SwiftUI.DefaultToggleStyle {"
+        },
+        {
+          "line": 18474,
+          "text": "public struct DefaultToggleStyle : SwiftUI.ToggleStyle {"
+        },
+        {
+          "line": 18476,
+          "text": "@_Concurrency.MainActor @preconcurrency public func makeBody(configuration: SwiftUI.DefaultToggleStyle.Configuration) -> some SwiftUICore.View"
+        },
+        {
+          "line": 18479,
+          "text": "public typealias Body = @_opaqueReturnTypeOf(\"$s7SwiftUI18DefaultToggleStyleV8makeBody13configurationQrAA0dE13ConfigurationV_tF\", 0) __"
+        },
+        {
+          "line": 18482,
+          "text": "extension SwiftUI.DefaultToggleStyle : Swift.Sendable {"
+        },
+        {
+          "line": 21934,
+          "text": "public struct Button<Label> : SwiftUICore.View where Label : SwiftUICore.View {"
+        },
+        {
+          "line": 22432,
+          "text": "public struct SliderTick<V> : SwiftUI.SliderTickContent, Swift.Identifiable, Swift.Comparable where V : Swift.BinaryFloatingPoint {"
+        },
+        {
+          "line": 22819,
+          "text": "extension SwiftUI.PickerStyle where Self == SwiftUI.MenuPickerStyle {"
+        },
+        {
+          "line": 22820,
+          "text": "@_alwaysEmitIntoClient public static var menu: SwiftUI.MenuPickerStyle {"
+        },
+        {
+          "line": 22826,
+          "text": "public struct MenuPickerStyle : SwiftUI.PickerStyle {"
+        },
+        {
+          "line": 22828,
+          "text": "public static func _makeView<SelectionValue>(value: SwiftUICore._GraphValue<SwiftUI._PickerValue<SwiftUI.MenuPickerStyle, SelectionValue>>, inputs: SwiftUICore._ViewInputs) -> SwiftUICore._ViewOutputs where SelectionValue : Swift.Hashable"
+        },
+        {
+          "line": 22829,
+          "text": "public static func _makeViewList<SelectionValue>(value: SwiftUICore._GraphValue<SwiftUI._PickerValue<SwiftUI.MenuPickerStyle, SelectionValue>>, inputs: SwiftUICore._ViewListInputs) -> SwiftUICore._ViewListOutputs where SelectionValue : Swift.Hashable"
+        },
+        {
+          "line": 22832,
+          "text": "extension SwiftUI.MenuPickerStyle : Swift.Sendable {"
+        },
+        {
+          "line": 23183,
+          "text": "extension SwiftUI.ToggleStyle where Self == SwiftUI.SwitchToggleStyle {"
+        },
+        {
+          "line": 23184,
+          "text": "@_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public static var `switch`: SwiftUI.SwitchToggleStyle {"
+        },
+        {
+          "line": 23189,
+          "text": "public struct SwitchToggleStyle : SwiftUI.ToggleStyle {"
+        },
+        {
+          "line": 23197,
+          "text": "@_Concurrency.MainActor @preconcurrency public func makeBody(configuration: SwiftUI.SwitchToggleStyle.Configuration) -> some SwiftUICore.View"
+        },
+        {
+          "line": 23200,
+          "text": "public typealias Body = @_opaqueReturnTypeOf(\"$s7SwiftUI17SwitchToggleStyleV8makeBody13configurationQrAA0dE13ConfigurationV_tF\", 0) __"
+        },
+        {
+          "line": 23203,
+          "text": "extension SwiftUI.SwitchToggleStyle : Swift.Sendable {"
+        },
+        {
+          "line": 23207,
+          "text": "nonisolated public func accessibilityActivationPoint(_ activationPoint: CoreFoundation.CGPoint, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23208,
+          "text": "nonisolated public func accessibilityActivationPoint(_ activationPoint: SwiftUICore.UnitPoint, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23212,
+          "text": "nonisolated public func accessibilityActivationPoint(_ activationPoint: CoreFoundation.CGPoint, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23213,
+          "text": "nonisolated public func accessibilityActivationPoint(_ activationPoint: SwiftUICore.UnitPoint, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23219,
+          "text": "nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23220,
+          "text": "nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23221,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 23223,
+          "text": "point, description: Text(description), isEnabled: isEnabled)"
+        },
+        {
+          "line": 23225,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityDragPoint<S>(_ point: SwiftUICore.UnitPoint, description: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 23226,
+          "text": "nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23227,
+          "text": "nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier>"
+        },
+        {
+          "line": 23228,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> {"
+        },
+        {
+          "line": 23230,
+          "text": "point, description: Text(description), isEnabled: isEnabled)"
+        },
+        {
+          "line": 23232,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityDropPoint<S>(_ point: SwiftUICore.UnitPoint, description: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Self, SwiftUI.AccessibilityAttachmentModifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 23238,
+          "text": "nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23239,
+          "text": "nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23240,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityDragPoint(_ point: SwiftUICore.UnitPoint, description: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 23242,
+          "text": "point, description: Text(description), isEnabled: isEnabled)"
+        },
+        {
+          "line": 23244,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityDragPoint<S>(_ point: SwiftUICore.UnitPoint, description: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        },
+        {
+          "line": 23245,
+          "text": "nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.Text, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23246,
+          "text": "nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: SwiftUICore.LocalizedStringKey, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier>"
+        },
+        {
+          "line": 23247,
+          "text": "@_disfavoredOverload @_alwaysEmitIntoClient nonisolated public func accessibilityDropPoint(_ point: SwiftUICore.UnitPoint, description: Foundation.LocalizedStringResource, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> {"
+        },
+        {
+          "line": 23249,
+          "text": "point, description: Text(description), isEnabled: isEnabled)"
+        },
+        {
+          "line": 23251,
+          "text": "@_disfavoredOverload nonisolated public func accessibilityDropPoint<S>(_ point: SwiftUICore.UnitPoint, description: S, isEnabled: Swift.Bool) -> SwiftUICore.ModifiedContent<Content, Modifier> where S : Swift.StringProtocol"
+        }
+      ]
+    },
+    {
+      "path": "System/Library/Frameworks/SwiftUICore.framework/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface",
+      "sha256": "18577568a167a7ab27abd42968891cf913d455a9bbd3d30b01eda8f8011af0db",
+      "matches": [
+        {
+          "line": 191,
+          "text": "public var isEnabled: Swift.Bool {"
+        },
+        {
+          "line": 204,
+          "text": "keyPath: \\.isEnabled, transform: { $0 = $0 && !disabled }))"
+        },
+        {
+          "line": 2016,
+          "text": "public func colorEffect(_ shader: SwiftUICore.Shader, isEnabled: Swift.Bool = true) -> some SwiftUICore.VisualEffect"
+        },
+        {
+          "line": 2018,
+          "text": "public func distortionEffect(_ shader: SwiftUICore.Shader, maxSampleOffset: CoreFoundation.CGSize, isEnabled: Swift.Bool = true) -> some SwiftUICore.VisualEffect"
+        },
+        {
+          "line": 2020,
+          "text": "public func layerEffect(_ shader: SwiftUICore.Shader, maxSampleOffset: CoreFoundation.CGSize, isEnabled: Swift.Bool = true) -> some SwiftUICore.VisualEffect"
+        },
+        {
+          "line": 3844,
+          "text": "public var isEnabled: Swift.Bool"
+        },
+        {
+          "line": 3845,
+          "text": "@_alwaysEmitIntoClient public init(traitKey: Trait.Type = Trait.self, value: Trait.Value, isEnabled: Swift.Bool) {"
+        },
+        {
+          "line": 3847,
+          "text": "self.isEnabled = isEnabled"
+        },
+        {
+          "line": 3864,
+          "text": "@_alwaysEmitIntoClient @_Concurrency.MainActor @preconcurrency public func _trait<K>(_ key: K.Type = K.self, _ value: K.Value, isEnabled: Swift.Bool) -> some SwiftUICore.View where K : SwiftUICore._ViewTraitKey {"
+        },
+        {
+          "line": 3866,
+          "text": "value: value, isEnabled: isEnabled))"
+        },
+        {
+          "line": 5764,
+          "text": "public func interactive(_ isEnabled: Swift.Bool = true) -> SwiftUICore.Glass"
+        },
+        {
+          "line": 6131,
+          "text": "public enum ControlSize : Swift.CaseIterable, Swift.Sendable {"
+        },
+        {
+          "line": 6978,
+          "text": "nonisolated public func colorEffect(_ shader: SwiftUICore.Shader, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 6980,
+          "text": "nonisolated public func distortionEffect(_ shader: SwiftUICore.Shader, maxSampleOffset: CoreFoundation.CGSize, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 6982,
+          "text": "nonisolated public func layerEffect(_ shader: SwiftUICore.Shader, maxSampleOffset: CoreFoundation.CGSize, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 8677,
+          "text": "nonisolated public func typesettingLanguage(_ language: Foundation.Locale.Language, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 8680,
+          "text": "nonisolated public func typesettingLanguage(_ language: SwiftUICore.TypesettingLanguage, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 8690,
+          "text": "public func typesettingLanguage(_ language: Foundation.Locale.Language, isEnabled: Swift.Bool = true) -> SwiftUICore.Text"
+        },
+        {
+          "line": 8692,
+          "text": "public func typesettingLanguage(_ language: SwiftUICore.TypesettingLanguage, isEnabled: Swift.Bool = true) -> SwiftUICore.Text"
+        },
+        {
+          "line": 11493,
+          "text": "internal static var isEnabled: Swift.Bool {"
+        },
+        {
+          "line": 11787,
+          "text": "public var isEnabled: Swift.Bool"
+        },
+        {
+          "line": 11788,
+          "text": "@_alwaysEmitIntoClient public init(shape: ClipShape, isEnabled: Swift.Bool) {"
+        },
+        {
+          "line": 11790,
+          "text": "self.isEnabled = isEnabled"
+        },
+        {
+          "line": 13013,
+          "text": "public func textScale(_ scale: SwiftUICore.Text.Scale, isEnabled: Swift.Bool = true) -> SwiftUICore.Text"
+        },
+        {
+          "line": 13022,
+          "text": "nonisolated public func textScale(_ scale: SwiftUICore.Text.Scale, isEnabled: Swift.Bool = true) -> some SwiftUICore.View"
+        },
+        {
+          "line": 18668,
+          "text": "@_alwaysEmitIntoClient nonisolated public func gesture<T>(_ gesture: T, isEnabled: Swift.Bool) -> some SwiftUICore.View where T : SwiftUICore.Gesture {"
+        },
+        {
+          "line": 18669,
+          "text": "self.gesture(gesture, including: isEnabled ? .all : .subviews)"
+        },
+        {
+          "line": 18672,
+          "text": "@_alwaysEmitIntoClient nonisolated public func highPriorityGesture<T>(_ gesture: T, isEnabled: Swift.Bool) -> some SwiftUICore.View where T : SwiftUICore.Gesture {"
+        },
+        {
+          "line": 18673,
+          "text": "highPriorityGesture(gesture, including: isEnabled ? .all : .subviews)"
+        },
+        {
+          "line": 18676,
+          "text": "@_alwaysEmitIntoClient nonisolated public func simultaneousGesture<T>(_ gesture: T, isEnabled: Swift.Bool) -> some SwiftUICore.View where T : SwiftUICore.Gesture {"
+        },
+        {
+          "line": 18677,
+          "text": "simultaneousGesture(gesture, including: isEnabled ? .all : .subviews)"
+        },
+        {
+          "line": 18683,
+          "text": "nonisolated public func gesture<T>(_ gesture: T, name: Swift.String, isEnabled: Swift.Bool = true) -> some SwiftUICore.View where T : SwiftUICore.Gesture"
+        },
+        {
+          "line": 18685,
+          "text": "nonisolated public func highPriorityGesture<T>(_ gesture: T, name: Swift.String, isEnabled: Swift.Bool = true) -> some SwiftUICore.View where T : SwiftUICore.Gesture"
+        },
+        {
+          "line": 18687,
+          "text": "nonisolated public func simultaneousGesture<T>(_ gesture: T, name: Swift.String, isEnabled: Swift.Bool = true) -> some SwiftUICore.View where T : SwiftUICore.Gesture"
+        }
+      ]
+    }
+  ]
+}

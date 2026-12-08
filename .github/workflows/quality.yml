@@ -61,6 +61,7 @@ jobs:
       - run: python3 native/observation/verify_capture_grid.py
       - run: python3 native/observation/verify_capture_surface.py
       - run: python3 native/observation/verify_capture_grid_scenes.py
+      - run: python3 native/control-declarations-v1/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
@@ -127,6 +128,7 @@ jobs:
       - run: node scripts/native-window-appearance-parity.mjs
       - run: node scripts/native-window-appearance-v3-parity.mjs
       - run: node scripts/native-controls-parity.mjs
+      - run: node scripts/native-control-declarations-v1-parity.mjs
       - run: node scripts/native-interactive-v1-parity.mjs
       - run: node scripts/native-interactive-style-v1-parity.mjs
       - run: node scripts/native-owned-active-v2-parity.mjs
@@ -400,6 +402,14 @@ jobs:
         env:
           LP_CONTROL_SHARD: ${{ matrix.shard }}
           LP_CONTROL_SHARDS: 10
+      - run: node scripts/native-control-declarations-v1-gpu-check.mjs
+        if: matrix.shard == 0
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: native-control-declarations-v1-webgpu
+          path: benchmark-output/native-control-declarations-v1-gpu.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: native-control-webgpu-${{ matrix.shard }}
