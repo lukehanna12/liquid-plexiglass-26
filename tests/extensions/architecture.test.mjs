@@ -32,6 +32,15 @@ test("native browser bundle retains exact old build bytes; extensions are separa
   assert.deepEqual(compact.sourceSHA256,nativeReport.portableFragment.sourceSHA256);
   assert.ok(nativeReport.portableFragment.generalBytes<nativeReport.portableFragment.originalBytes);
 
+  const {optimizeGpuShader}=await import("../../web/gpu-batch.mjs");
+  const {createHash}=await import("node:crypto");
+  assert.deepEqual(nativeReport.shaderOptimization.map(r=>r.file).sort(),nativeReport.shaderAssets.slice().sort());
+  const hash=s=>createHash("sha256").update(s).digest("hex");
+  for(const r of nativeReport.shaderOptimization){
+   const raw=await readFile(join(root,"web",r.file),"utf8"),opt=optimizeGpuShader(raw);
+   assert.equal(r.sourceSHA256,hash(raw));assert.equal(r.optimizedSHA256,hash(opt));assert.equal(r.transformed,raw!==opt);
+  }
+  for(const name of ["air-optics.wgsl","half-sampler.wgsl","native-compositor.wgsl"])assert.equal(nativeReport.shaderOptimization.find(r=>r.file===name).transformed,true);
   for(const p of nativeReport.shaderAssets){assert.ok(!p.startsWith("extension-"));assert.deepEqual(await readFile(join(after,p)),await readFile(join(root,"web",p)));}
   const ext=await buildBrowser(extension,{features:["extensions"]});
   assert.deepEqual(ext.exports,["extensions"]);

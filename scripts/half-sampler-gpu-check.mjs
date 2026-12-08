@@ -21,3 +21,7 @@ try{
  const report={cases:rows.length,exactWords:rows.length,adapter:result.adapter,scope:"owned integer WebGPU compatibility operator; not native Glass instruction equivalence"};
  await mkdir("benchmark-output",{recursive:true});await writeFile("benchmark-output/half-sampler-gpu.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));
 }finally{await browser?.close();await server.close();}
+
+// Additional exact, independently dispatched source-optimization witnesses.
+await import("./shared-integer-gpu-check.mjs");
+await import("./native-sampling-performance.mjs");

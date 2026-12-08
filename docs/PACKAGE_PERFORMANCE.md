@@ -38,3 +38,48 @@ or retained native qualification. The website's measured GPU completion and
 browser animation-frame interval are separate: a site-owned compositor,
 DOM layout, display refresh rate and browser scheduling may limit cadence.
 No universal 12 ms animation-frame guarantee follows from this release.
+
+## Shared integer GPU execution
+
+The library's common GPU source loader applies a source-only transformation
+to the complete recognized half-alignment function in AIR, the standalone
+half sampler and the compositor. It evaluates the four integer lanes
+together, retains invalid-word handling and performs the same signed
+integer accumulation. The AIR sampling body also shares spatial addresses,
+loads and Q16 weights across the four channels in the same invocation.
+No texture samples, output pixels, or frames are retained.
+
+Exact original body matching is required. A future changed arithmetic
+body is not rewritten; its qualified source executes unchanged. All
+unchanged shared kernels automatically inherit the transformation, even
+when a new caller uses them. The raw shader assets and original receipts
+remain byte-identical. The ordinary library acquisition and browser bundle
+use the same transformation, and the existing GPU CI lanes run independent
+old/new comparisons and interleaved timings. The transformation does not
+depend on viewport, website, a specific material or a user-provided cache.
+
+
+The new performance witnesses compare identical source inputs using GPU timestamps where available. Timings are not fixed CI thresholds.
+
+## Future-incorporation contract
+
+The browser build inventories every native shader asset, including new
+assets added later, and records the raw and prepared SHA-256 and whether
+a qualified rewrite applied. The shipped raw shader remains unchanged;
+the shared loader applies the same idempotent transformation at runtime.
+The architecture tests check the inventory against the actual source
+and verify that native GPU compilation modules use the common loader.
+A synthetic future caller demonstrates that a new consumer of an
+unchanged integer operator inherits the rewrite. Unknown shader arithmetic
+remains untouched rather than being optimized by speculative algebra.
+Portable optical specialization is independently generated on each build,
+and is selected only for its documented input contract. All historical
+qualification remains mandatory; the integer and sampling tests are
+additional, not replacements.
+
+Fresh local measurements on the exact reviewed source compare 1,048,576
+alignment and sampling result words over Metal and SwiftShader, with
+zero differences. Apple GPU medians for the isolated alignment witness
+are 0.071542 ms versus 0.038438 ms and for the full native half-source
+witness 0.418000 ms versus 0.193063 ms. These are separate operations,
+not additional gains to the earlier Themes frame timings.

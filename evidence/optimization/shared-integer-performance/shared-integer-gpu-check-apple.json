@@ -1,0 +1,54 @@
+{
+  "vendor": "apple",
+  "architecture": "metal-3",
+  "isFallbackAdapter": false,
+  "timestamp": true,
+  "count": 65536,
+  "words": 131072,
+  "transportWords": 262144,
+  "differences": 0,
+  "first": null,
+  "median": [
+    0.0715415,
+    0.0384375
+  ],
+  "times": [
+    [
+      0.075708,
+      0.071417,
+      0.071209,
+      0.071542,
+      0.071833,
+      0.071584,
+      0.071541,
+      0.071667,
+      0.071333,
+      0.071458,
+      0.07125,
+      0.071583
+    ],
+    [
+      0.03875,
+      0.038084,
+      0.039125,
+      0.0385,
+      0.038875,
+      0.038375,
+      0.038375,
+      0.038292,
+      0.038208,
+      0.038625,
+      0.038209,
+      0.043459
+    ]
+  ],
+  "optimizerGitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
+  "sourceSHA256": {
+    "web/gpu-batch.mjs": "4e90ad87e37cf798d9cf6ddfc40d2be3f50bd5244669ea58f4e962af9606931b",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/half-sampler.wgsl": "d41a0bb5a2a5f428f4a454457385b90e9d189f28e7e09dd0450635b85b6c21e2",
+    "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+    "scripts/shared-integer-gpu-check.mjs": "2c4b98ff08e91111b4aab83a275d3a2d53186ce222f260391608ac9976fca6a7",
+    "scripts/native-sampling-performance.mjs": "9af790711e4de6ddc5751d8fa628f87b55d9510e85a321cef72f5a399bbd00f4"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "vendor": "google",
+  "architecture": "swiftshader",
+  "isFallbackAdapter": true,
+  "timestamp": true,
+  "count": 65536,
+  "words": 131072,
+  "transportWords": 262144,
+  "differences": 0,
+  "first": null,
+  "median": [
+    1.378791,
+    0.714729
+  ],
+  "times": [
+    [
+      1.0555,
+      0.906416,
+      1.142125,
+      1.1395,
+      1.410792,
+      1.08525,
+      1.358791,
+      1.520417,
+      1.489917,
+      1.457667,
+      1.481584,
+      1.398791
+    ],
+    [
+      0.571333,
+      0.564292,
+      0.561583,
+      0.575042,
+      0.6735,
+      0.659791,
+      0.769458,
+      0.769958,
+      0.802958,
+      0.781333,
+      0.769834,
+      0.755958
+    ]
+  ],
+  "optimizerGitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
+  "sourceSHA256": {
+    "web/gpu-batch.mjs": "4e90ad87e37cf798d9cf6ddfc40d2be3f50bd5244669ea58f4e962af9606931b",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/half-sampler.wgsl": "d41a0bb5a2a5f428f4a454457385b90e9d189f28e7e09dd0450635b85b6c21e2",
+    "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+    "scripts/shared-integer-gpu-check.mjs": "2c4b98ff08e91111b4aab83a275d3a2d53186ce222f260391608ac9976fca6a7",
+    "scripts/native-sampling-performance.mjs": "9af790711e4de6ddc5751d8fa628f87b55d9510e85a321cef72f5a399bbd00f4"
+  }
+}

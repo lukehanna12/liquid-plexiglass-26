@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createBatchExecutor,startShaderLoad} from "../web/gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad,optimizeGpuShader} from "../web/gpu-batch.mjs";
 
 function fixture(){
  const buffers=[],binds=[],writes=[],pending=[];
@@ -107,4 +107,55 @@ test("diagnostic GPU execution leases preserve cold starts, isolation, loss and 
   const [u,v]=await Promise.all([get(),get()]);assert.equal(u.device,v.device);
   u.release();v.release();await s.close();assert.equal(u.device.destroyed,1);
  }finally{await s?.close();if(saved)Object.defineProperty(globalThis,"navigator",saved);else delete globalThis.navigator;}
+});
+
+test("qualified integer transformations run automatically and changed kernels fall back",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const read=n=>readFile(new URL("../web/"+n+".wgsl",import.meta.url),"utf8");
+ const raw=await Promise.all(["air-optics","half-sampler","native-compositor","continuous"].map(read));
+ const optimized=await startShaderLoad(()=>raw)();
+ for(let i=0;i<3;i++){
+  assert.notEqual(raw[i],optimized[i]);
+  assert.match(optimized[i],/let signed=select/);
+  assert.equal(optimizeGpuShader(optimized[i]),optimized[i]);
+  assert.equal(await startShaderLoad(()=>raw[i])(),optimized[i]);
+ }
+ assert.match(optimized[0],/struct HalfFootprint/);
+ assert.equal(optimized[3],raw[3]);
+ const future=raw[1]+"\n// Future caller uses the same admitted integer kernel.\nfn futureHalf(a:vec4<u32>,b:vec4<u32>)->Aligned{return align(a,b);}";
+ assert.notEqual(await startShaderLoad(()=>future)(),future);
+ assert.match(optimizeGpuShader(future),/fn futureHalf/);
+
+ const revised=raw[1].replace("var products=vec4<u32>(0u);","var products=vec4<u32>(0u); // new arithmetic revision");
+ assert.notEqual(revised,raw[1]);
+ assert.equal(optimizeGpuShader(revised),revised);
+ const extra=raw[0]+"\n// another caller: halfTaps(";
+ assert.doesNotMatch(optimizeGpuShader(extra),/struct HalfFootprint/);
+ for(const revised of [
+  raw[0].replace("let e=max(a.exponent,b.exponent);","let e=max(a.exponent,b.exponent); // changed blend"),
+  raw[0].replace("let a=((256u-kx)*(256u-ky)*r+32u)/64u;","let a=((256u-kx)*(256u-ky)*r+32u)/64u; // changed weight"),
+  raw[0].replace("if(u<=0.0){return HalfAxis","if(u<0.0){return HalfAxis")
+ ])assert.doesNotMatch(optimizeGpuShader(revised),/struct HalfFootprint/);
+
+});
+
+test("all native GPU compilation sites use the common shader preparation path",async()=>{
+ const {readdir,readFile}=await import("node:fs/promises");
+ const root=new URL("../web/",import.meta.url);
+ const paths=[];
+ async function walk(dir,prefix=""){
+  for(const e of await readdir(dir,{withFileTypes:true})){
+   if(e.name==="extensions")continue;
+   if(e.isDirectory())await walk(new URL(e.name+"/",dir),prefix+e.name+"/");
+   else if(e.name.endsWith(".mjs"))paths.push(prefix+e.name);
+  }
+ }
+ await walk(root);
+ for(const path of paths){
+  if(path==="gpu-batch.mjs")continue;
+  const text=await readFile(new URL(path,root),"utf8");
+  if(!/\.createShaderModule\s*\(|\.module\s*\(/.test(text))continue;
+  assert.match(text,/\bstartShaderLoad\s*\(/,path+" must use common shader preparation");
+  assert.match(text,/from ["'][^"']*gpu-batch\.mjs["']/,path);
+ }
 });

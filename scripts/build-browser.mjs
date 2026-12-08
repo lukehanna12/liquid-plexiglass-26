@@ -33,6 +33,20 @@ export async function buildBrowser(output=resolve(root,"dist"),{features=[],sour
  const copied=[...nativeAssets.map(name=>({name,source:join(root,"web",name)})),...extensionAssets];
  for(const {name,source} of copied){await copyFile(source,join(output,name));assert.deepEqual(await readFile(source),await readFile(join(output,name)),name);}
  const emittedAssets=copied.map(x=>x.name);
+ // Inventory every native WGSL asset from the current revision, including
+ // future additions. Raw assets are preserved for historical qualification.
+ // The ordinary runtime applies this same source optimizer before compilation.
+ const shaderOptimization=[];
+ if(assets.length&&await readFile(join(root,"web","gpu-batch.mjs")).catch(e=>{if(e.code==="ENOENT")return null;throw e;})){
+  const {optimizeGpuShader}=await import(pathToFileURL(join(root,"web","gpu-batch.mjs")).href);
+  for(const {name,source} of copied.filter(x=>assets.includes(x.name))){
+   const raw=await readFile(source,"utf8"),optimized=optimizeGpuShader(raw);
+   assert.equal(optimizeGpuShader(optimized),optimized,name+" optimizer idempotence");
+   const hash=s=>createHash("sha256").update(s).digest("hex");
+   shaderOptimization.push({file:name,sourceSHA256:hash(raw),optimizedSHA256:hash(optimized),transformed:raw!==optimized});
+  }
+ }
+
  // Generate the already-qualified portable closures directly from the
  // source revision. This is build-time code preparation, not a render cache.
  // Legacy bundles and all raw WGSL assets remain byte-identical.
@@ -74,7 +88,7 @@ export async function buildBrowser(output=resolve(root,"dist"),{features=[],sour
  if(includeExtensions)for(const p of extensionInputs)source.push(resolve(root,p));
  if(includeExtensions)source.push(...extensionAssets.map(x=>x.source));
  const generated=[...Object.keys(result.metafile.outputs).map(f=>resolve(root,f)),...emittedAssets.map(f=>join(output,f))];
- const report={source:await measure(source),distribution:await measure(generated),exports:Object.keys(entryPoints),shaderAssets:copied.map(x=>x.name),portableFragment,scope:includeExtensions?"explicit authored-extension distribution; selected extension shader assets and any required native assets":selected.length?"selected canonical feature distribution; all shared WGSL assets preserved; uncompressed and per-file compression estimates":"full portable browser API distribution; uncompressed, per-file gzip and Brotli estimates, not measured transfer latency"};
+ const report={source:await measure(source),distribution:await measure(generated),exports:Object.keys(entryPoints),shaderAssets:copied.map(x=>x.name),portableFragment,shaderOptimization,scope:includeExtensions?"explicit authored-extension distribution; selected extension shader assets and any required native assets":selected.length?"selected canonical feature distribution; all shared WGSL assets preserved; uncompressed and per-file compression estimates":"full portable browser API distribution; uncompressed, per-file gzip and Brotli estimates, not measured transfer latency"};
  await writeFile(join(output,"distribution-report.json"),JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify({sourceBytes:report.source.bytes,distributionBytes:report.distribution.bytes,sourceGzip:report.source.gzip,distributionGzip:report.distribution.gzip,sourceBrotli:report.source.brotli,distributionBrotli:report.distribution.brotli}));
  return report;
 }

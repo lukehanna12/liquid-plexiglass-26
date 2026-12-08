@@ -2967,7 +2967,7 @@
     },
     {
       "path": "web/gpu-batch.mjs",
-      "gitBlob": "47d1c8dd1691c8556afb22de41749a25b52f1933",
+      "gitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
       "line": 1,
       "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
       "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction.",
@@ -11463,6 +11463,16 @@
       "priorGitBlob": "4cffb93852955068ba8bc7093c85403be278a46a",
       "gitBlob": "6ab71c88c8044842dfffd5141ed495299f3652c9",
       "scope": "Explicit bounded opaque RGB, zero-contribution and packed matrix portable specialization; general and previous opaque paths preserved, source declaration guards and exact GPU comparison; no native-equivalence promotion."
+    }
+  ],
+  "sharedIntegerPerformanceChanges": [
+    {
+      "path": "web/gpu-batch.mjs",
+      "baselineSource": "benchmarks/baselines/shared-integer-performance/web-gpu-batch.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/shared-integer-performance/web-gpu-batch.mjs.reviewed",
+      "priorGitBlob": "47d1c8dd1691c8556afb22de41749a25b52f1933",
+      "gitBlob": "28c81d51fbccc99d5f62c5cbcc08e0c58f1e850f",
+      "scope": "Exact shared integer alignment vectorization and invocation-local AIR half footprint and Q16 weight sharing, applied through the common shader loader with unchanged raw source and historical receipts."
     }
   ]
 }
