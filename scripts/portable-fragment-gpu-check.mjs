@@ -4,14 +4,24 @@ import {chromium} from "playwright";
 import {linkPortableFragmentKernels} from "../web/portable-fragment.mjs";
 const source=name=>readFileSync(new URL("../web/"+name+".wgsl",import.meta.url),"utf8");
 const inputs=[source("air-optics"),source("native-appearance")];
-const variants=[linkPortableFragmentKernels(...inputs,{optimize:false}),linkPortableFragmentKernels(...inputs)];
 const native=process.env.LP_NATIVE==="1";
+// Compare full-link, pruned general and full-coverage specialized kernels on every backend.
+function fullLink(source,prefix,group,air=false){
+ if(air){
+  const start=source.indexOf("fn sampleAir("),open=source.indexOf("{",start);
+  let depth=1,end=open+1;for(;depth&&end<source.length;end++){if(source[end]==="{")depth++;else if(source[end]==="}")depth--;}
+  source=source.slice(0,open+1)+"\nreturn lpHostSource(uv,z);\n"+source.slice(end-1);
+ }
+ const names=new Set([...source.matchAll(/^(?:fn|struct|const)\s+(\w+)|^@group\(\d+\) @binding\(\d+\) var(?:<[^>]+>)?\s+(\w+)/gm)].map(m=>m[1]||m[2]));
+ return source.replace(/@group\(0\)/g,"@group("+group+")").replace(/\b[A-Za-z_]\w*\b/g,n=>names.has(n)?prefix+n:n);
+}
+const variants=[{air:fullLink(inputs[0],"lpAir_",3,true),appearance:fullLink(inputs[1],"lpAppearance_",2)},linkPortableFragmentKernels(...inputs,{optimize:false}),linkPortableFragmentKernels(...inputs,{optimize:true})];
 const browser=await chromium.launch({...(process.env.LP_BROWSER?{executablePath:process.env.LP_BROWSER}:{channel:"chromium"}),headless:true,args:native?["--enable-unsafe-webgpu"]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
 try{
  const page=await browser.newPage();
  await page.route("http://127.0.0.1:19173/**",route=>route.fulfill({contentType:"text/html",body:"<!doctype html><title>LP26 fragment parity</title>"}));
  await page.goto("http://127.0.0.1:19173/");
- const result=await page.evaluate(async ({variants})=>{
+ const result=await page.evaluate(async ({variants,native})=>{
   const adapter=await navigator.gpu.requestAdapter(),device=await adapter.requestDevice();
   const count=16384;
   const common=String.raw`
@@ -58,7 +68,7 @@ fn appearanceQuery(i:u32)->lpAppearance_Query{
   const pipelines=[],compile=[];
   for(let i=0;i<variants.length;i++){
    const code=variants[i].air+variants[i].appearance+common+
-   "@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let k=id.x;let a=lpAir_evaluate(airQuery(k,false));let b=lpAir_"+(i?"evaluateOpaque":"evaluate")+"(airQuery(k,true));let c=lpAppearance_vibrant(appearanceQuery(k));let p=k*7u;output[p]=bitcast<vec4<u32>>(a.rgba);output[p+1u]=bitcast<vec4<u32>>(a.diagnostics);output[p+2u]=bitcast<vec4<u32>>(a.status);output[p+3u]=bitcast<vec4<u32>>(b.rgba);output[p+4u]=bitcast<vec4<u32>>(b.diagnostics);output[p+5u]=bitcast<vec4<u32>>(b.status);output[p+6u]=bitcast<vec4<u32>>(c.rgba);}";
+   "@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let k=id.x;let a=lpAir_evaluate(airQuery(k,false));let b=lpAir_"+(i===2?"evaluateOpaque":"evaluate")+"(airQuery(k,true));let c=lpAppearance_vibrant(appearanceQuery(k));let p=k*7u;output[p]=bitcast<vec4<u32>>(a.rgba);output[p+1u]=bitcast<vec4<u32>>(a.diagnostics);output[p+2u]=bitcast<vec4<u32>>(a.status);output[p+3u]=bitcast<vec4<u32>>(b.rgba);output[p+4u]=bitcast<vec4<u32>>(b.diagnostics);output[p+5u]=bitcast<vec4<u32>>(b.status);output[p+6u]=bitcast<vec4<u32>>(c.rgba);}";
    const t=performance.now(),m=device.createShaderModule({code});
    const info=await m.getCompilationInfo();if(info.messages.some(x=>x.type==="error"))throw Error(info.messages.map(x=>x.message).join("\n"));
    const p=await device.createComputePipelineAsync({layout:"auto",compute:{module:m,entryPoint:"main"}});compile.push(performance.now()-t);
@@ -66,15 +76,16 @@ fn appearanceQuery(i:u32)->lpAppearance_Query{
   }
   function dispatch(i,n,copy=false){const enc=device.createCommandEncoder(),pass=enc.beginComputePass();const {p,g}=pipelines[i];pass.setPipeline(p);pass.setBindGroup(0,g);for(let k=0;k<n;k++)pass.dispatchWorkgroups(count/64);pass.end();if(copy)enc.copyBufferToBuffer(output,0,read,0,output.size);device.queue.submit([enc.finish()]);}
   const values=[];
-  for(let i=0;i<2;i++){dispatch(i,1,true);await read.mapAsync(GPUMapMode.READ);values.push(new Uint32Array(read.getMappedRange().slice(0)));read.unmap();}
-  let differences=0,first=null;const laneDifferences=Array(28).fill(0);for(let i=0;i<values[0].length;i++)if(values[0][i]!==values[1][i]){differences++;laneDifferences[i%28]++;if(!first)first={i,a:values[0][i],b:values[1][i]};}
+  for(let i=0;i<variants.length;i++){dispatch(i,1,true);await read.mapAsync(GPUMapMode.READ);values.push(new Uint32Array(read.getMappedRange().slice(0)));read.unmap();}
+  let differences=0,first=null;const laneDifferences=Array(28).fill(0);
+  for(let k=1;k<values.length;k++)for(let i=0;i<values[0].length;i++)if(values[0][i]!==values[k][i]){differences++;laneDifferences[i%28]++;if(!first)first={k,i,a:values[0][i],b:values[k][i]};}
   if(differences)throw Error(JSON.stringify({differences,first,laneDifferences}));
-  const times=[[],[]];for(let i=0;i<2;i++){dispatch(i,4);await device.queue.onSubmittedWorkDone();}
-  for(let j=0;j<8;j++)for(const i of j%2?[1,0]:[0,1]){const t=performance.now();dispatch(i,8);await device.queue.onSubmittedWorkDone();times[i].push((performance.now()-t)/8);}
+  const times=variants.map(()=>[]);for(let i=0;i<variants.length;i++){dispatch(i,4);await device.queue.onSubmittedWorkDone();}
+  for(let j=0;j<8;j++)for(const i of j%2?[2,1,0]:[0,1,2]){const t=performance.now();dispatch(i,8);await device.queue.onSubmittedWorkDone();times[i].push((performance.now()-t)/8);}
   const median=a=>{const x=[...a].sort((a,b)=>a-b);return (x[3]+x[4])*.5;};
   const vendor=adapter.info.vendor,architecture=adapter.info.architecture,isFallbackAdapter=adapter.info.isFallbackAdapter;device.destroy();
-  return {vendor,architecture,isFallbackAdapter,count,words:values[0].length,differences,compile,median:times.map(median),times};
- },{variants});
+  return {vendor,architecture,isFallbackAdapter,count,words:values[0].length*(values.length-1),differences,compile,median:times.map(median),times};
+ },{variants,native});
  if(native)assert.ok(result.vendor==="apple"&&!result.isFallbackAdapter,JSON.stringify(result));
  assert.equal(result.differences,0);
  console.log(JSON.stringify(result));

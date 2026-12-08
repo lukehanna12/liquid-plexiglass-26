@@ -48,20 +48,16 @@ function opaqueEvaluate(source){
  s=removeBranch(s,"if(coverage<1.0){");
  return s;
 }
-function unrollDistribution(s){
- const from="for(var i=0u;i<3u;i++){let a=q.weights[i+1u];if(a!=0.0){let lo=q.distances[i];let hi=q.distances[i+1u];if(hi==lo){w-=a*select(0.0,1.0,d>lo);}else{w-=a*sat((d-lo)/(hi-lo));}}}";
- const to=Array.from({length:3},(_,i)=>"{let a=q.weights["+String(i+1)+"u];if(a!=0.0){let lo=q.distances["+String(i)+"u];let hi=q.distances["+String(i+1)+"u];if(hi==lo){w-=a*select(0.0,1.0,d>lo);}else{w-=a*sat((d-lo)/(hi-lo));}}}").join("\n");
- return once(s,from,to);
-}
 /**
  * Link only the portable background/appearance closure. The caller supplies
  * lpHostSource(uv:vec2<f32>,z:f32)->vec4<f32>, with the same sampling
  * semantics as its unoptimized transport. No native-half path is substituted.
  * evaluateOpaque requires q.shape.z === 1.0. The host sampler must be
  * pure for the duration of each invocation.
- * With optimize:false the same closure is emitted without arithmetic rewrites.
+ * The default emits the general closure without arithmetic rewrites.
+ * Explicit optimize:true is only for a backend/domain with exact parity evidence.
  */
-export function linkPortableFragmentKernels(airSource,appearanceSource,{optimize=true,opaqueOnly=false}={}){
+export function linkPortableFragmentKernels(airSource,appearanceSource,{optimize=false,opaqueOnly=false}={}){
  if(typeof airSource!=="string"||typeof appearanceSource!=="string")throw TypeError("Explicit WGSL sources required");
  const air=declarations(airSource),appearance=declarations(appearanceSource);
  const sample=air.get("sampleAir");
@@ -70,8 +66,7 @@ export function linkPortableFragmentKernels(airSource,appearanceSource,{optimize
  if(opaqueOnly&&!optimize)throw RangeError("Opaque specialization requires optimize");
  const roots=opaqueOnly?[]:["evaluate"];
  if(optimize){
-  air.set("distributionOpaque",unrollDistribution(air.get("distribution")).replace("fn distribution(","fn distributionOpaque("));
-  air.set("evaluateOpaque",opaqueEvaluate(air.get("evaluate")).replaceAll("distribution(","distributionOpaque("));roots.push("evaluateOpaque");
+  air.set("evaluateOpaque",opaqueEvaluate(air.get("evaluate")));roots.push("evaluateOpaque");
  }
  return Object.freeze({air:closure(air,roots,"lpAir_"),appearance:closure(appearance,["vibrant","highlight"],"lpAppearance_")});
 }

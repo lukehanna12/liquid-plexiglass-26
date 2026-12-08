@@ -5292,7 +5292,7 @@
     },
     {
       "path": "types/api-rendering-webgpu.d.mts",
-      "gitBlob": "3f0b84f09845fb2f1a37501270479bfc5cf349d2",
+      "gitBlob": "d157b47afb4250bad508351892b139562694ba0c",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -5355,7 +5355,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "f20692be07102e59b743b34a2b70bd247029e3c8",
+      "gitBlob": "4cffb93852955068ba8bc7093c85403be278a46a",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -5932,7 +5932,7 @@
     },
     {
       "path": "web/api-rendering-webgpu.mjs",
-      "gitBlob": "aa022118d1185ac6de7b5b37bec5babaef61c028",
+      "gitBlob": "a407374372a06b302da57941f35bb7293eefca55",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -6363,7 +6363,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "728fa45f04efccd4f4e65414a3b211f2006db485",
+      "gitBlob": "f297449476c68e8b3a9ad271d66fe0f0d5fb53d8",
       "classification": "maintenance",
       "operations": [],
       "exclusion": "maintenance"
@@ -6594,6 +6594,20 @@
         "display-encode",
         "display-transfer",
         "source-linear"
+      ],
+      "exclusion": null
+    },
+    {
+      "path": "web/portable-fragment.mjs",
+      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
+      "classification": "portable",
+      "operations": [
+        "numeric-gpu",
+        "optics-envelope",
+        "optics-inner-refraction",
+        "optics-outer-refraction",
+        "optics-shadow",
+        "optics-vibrancy"
       ],
       "exclusion": null
     },
@@ -8802,7 +8816,7 @@
       ]
     },
     {
-      "annotationSHA256": "e292589dcf6e139ef20f7a18b1e73c33b4458aa196bb9f654f6b44cc89ed22f6",
+      "annotationSHA256": "a548f99eef905bce4cc5553f9a1a024f468c30c1471f4ec472e73a519912bd70",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -9036,7 +9050,7 @@
       ]
     },
     {
-      "annotationSHA256": "0fda427b3ab701dd7b853e55d70656dc1945a70cec415f870c16ec7fbffc027a",
+      "annotationSHA256": "7f6a50e33a144640be7eb398bd8b6a3093f5e812e464e897ad5f2d81f8ab3d7d",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -9295,7 +9309,7 @@
       ]
     },
     {
-      "annotationSHA256": "0375150cfbebe6de50a1c800a3bc3760e16341d35d560e4344941c52fc280e82",
+      "annotationSHA256": "ff465a34b628f27243d33beb979b945964406ce17ae1b501af2439cb291a3dbf",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -9378,7 +9392,7 @@
       ]
     },
     {
-      "annotationSHA256": "e6dc6ea99d85f5823ace37829db047d64abbcb2b36d434eeec8ea73d2f481b9f",
+      "annotationSHA256": "efe6b10bccdc0d5b1c14edfcc24ff037cf33f3f50a7901b31c7e16958ce4e970",
       "path": "types/index.d.mts",
       "anchor": "static fromBGRA8Bytes",
       "operations": [
@@ -9453,7 +9467,7 @@
       ]
     },
     {
-      "annotationSHA256": "4c438665a70960baf2ddbb7d9555772c2b4a8aff258762d88676136442855003",
+      "annotationSHA256": "eb595f9634c42ea3b23e7ee329adf443a50bba598331218bfed4297f668d540b",
       "path": "web/index.mjs",
       "anchor": "export {SHELL_EVIDENCE",
       "operations": [
@@ -9491,7 +9505,7 @@
       ]
     },
     {
-      "annotationSHA256": "899dc13fa25346fe08b0ec9388bb24af5da1ac3634156f34bbb646f39f34ee86",
+      "annotationSHA256": "6fdcc77a3458f8224053a8958a59b915f4e0167151bb149d1757088cee18f5aa",
       "path": "types/index.d.mts",
       "anchor": "export * from \"./shell.mjs\"",
       "operations": [
@@ -13587,7 +13601,7 @@
       ]
     },
     {
-      "annotationSHA256": "f9759e218a79456695dcc000516792ba7c0c5d9358dd82bd928c375a36a2387a",
+      "annotationSHA256": "c010f3751df53987f7bdf1ca5dc2d5da657d1471cf053c3c8c6f5ae93a05a0a9",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureDescriptor",
       "operations": [
@@ -13657,7 +13671,7 @@
       ]
     },
     {
-      "annotationSHA256": "15dfab913e5d9478a15a996c96a17f73c44575e9ecef7277a3ad83f7b9d263bc",
+      "annotationSHA256": "18cf9705c88636d40511ff22c68ee10bfd40e0c8186aab441c8c9d4620d7eb13",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureGridRect",
       "operations": [
@@ -13667,7 +13681,7 @@
       ]
     },
     {
-      "annotationSHA256": "48fcc2286a32fcc0216cbe3c20218c0088e19002b5deab93d4e90075578a82b2",
+      "annotationSHA256": "8c304db844f412546c112396908c37ba56d0900fd3c0a4b02d40e3a5d9727586",
       "path": "types/index.d.mts",
       "anchor": "export function nativeCaptureSurfaceDescriptor",
       "operations": [
@@ -13741,7 +13755,7 @@
       ]
     },
     {
-      "annotationSHA256": "76d8c0156189da91011389829100817e26f17481e5ca055d12b5e1dd387083c4",
+      "annotationSHA256": "e2aec0e1847a3f41b379f5f607df617ff921bc3c3399a36db5437eef520ad14a",
       "path": "types/index.d.mts",
       "anchor": "export class NativeEncodedMipTexture",
       "operations": [
@@ -13802,7 +13816,7 @@
       ]
     },
     {
-      "annotationSHA256": "8c8faab5dba07b3fdc585b91d74994597a6c1a90d4b764341573475b35a244a2",
+      "annotationSHA256": "34270151ca4d3a87b32a5ce07b483a17196786db28a0822f131877e2c8c41022",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedBackdropReduction",
       "operations": [
@@ -14015,7 +14029,7 @@
       ]
     },
     {
-      "annotationSHA256": "41dbeaf3b630e05672e8e00223b0a1b493339ab23111441e8012891a3d82fa75",
+      "annotationSHA256": "98a2c2f8c6861f225ba8998bdfde6882983f1561032b28ab9e3ccaa45b26753f",
       "path": "types/index.d.mts",
       "anchor": "export function windowGlassForeground(",
       "operations": [
@@ -14201,7 +14215,7 @@
       ]
     },
     {
-      "annotationSHA256": "d700f19d8b302d1e022f617ef07accae63fb439f3100f124e1b2bb7f48392f73",
+      "annotationSHA256": "510bdbaf712bb3a23551674efdd59643142f5af0c6d386773fac5723d5aa5bf4",
       "path": "types/index.d.mts",
       "anchor": "export function resolveNativeMaterialBackgroundBindingV1",
       "operations": [
@@ -14283,7 +14297,7 @@
       ]
     },
     {
-      "annotationSHA256": "cffc532f4c197f5be1e96ef9f73e4ecbfba07c31b024749e2a5ccc7199692843",
+      "annotationSHA256": "947d9bedcfe5279d071311c8b5b7580a7bdbdd68b81204616449a31eff814c85",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState",
       "operations": [
@@ -14353,7 +14367,7 @@
       ]
     },
     {
-      "annotationSHA256": "cf3299a786dd08ddcb7535c2c9db964df964ce55183e734cfbbf41e1e7c98c78",
+      "annotationSHA256": "dbc5fc77faf0051eeef7fda0ba05a79b6d5a1e41c4c755e8345864e58a7c5cdd",
       "path": "types/index.d.mts",
       "anchor": "export interface AirForegroundUniforms",
       "operations": [
@@ -14433,7 +14447,7 @@
       ]
     },
     {
-      "annotationSHA256": "b538771fdaa1b9dc879abf1b5b88aa811ef20c6429a39986a0ac950323b39550",
+      "annotationSHA256": "f6713544ed3d9682255d92583751a321de8d65da3da2ae7f8605e96ea4ecdb2d",
       "path": "types/index.d.mts",
       "anchor": "export type FiniteRefractionState =",
       "operations": [
@@ -14668,7 +14682,7 @@
       ]
     },
     {
-      "annotationSHA256": "6ea6a3957dc786dbded6a7e5b53fd484e7bfd7a84812b47bc04bfd9a5e6e8b7c",
+      "annotationSHA256": "5df5b628badc70df0b83dc9c4556c2be25268fd0fc8e5e047a80af701375a316",
       "path": "types/index.d.mts",
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "operations": [
@@ -14768,7 +14782,7 @@
       ]
     },
     {
-      "annotationSHA256": "fd64d17b9c24a79ea1c10498215b9b73c566546899f8fe6e28ead33e7a34c37d",
+      "annotationSHA256": "9a298f00feec6aea382cf8d2892ef402c5f51768679135d3882ca1d9e5809691",
       "path": "types/index.d.mts",
       "anchor": "export interface FiniteSpatialFrame",
       "operations": [
@@ -14863,7 +14877,7 @@
       ]
     },
     {
-      "annotationSHA256": "751d2694f93e9eb6cefeec8dab0ddf950f5ec51ef54babd026a52623e3f5bfc6",
+      "annotationSHA256": "71b4cad6b0eb4c150f9793930f11ded33d88f5ba10a47891526afd2d39e2107a",
       "path": "web/index.mjs",
       "anchor": "resolvedAnimationStackZero",
       "operations": [
@@ -14889,7 +14903,7 @@
       ]
     },
     {
-      "annotationSHA256": "44c309da89bed60411021be297bcd9c4a97318dcfef43e8a00e451927f8e02a0",
+      "annotationSHA256": "c708b645e933da130c5cbe6a1551c93517a4e1cb8d6d8a91e07141900159b465",
       "path": "types/index.d.mts",
       "anchor": "export type ResolvedAnimationStackWrapper=",
       "operations": [
@@ -14972,7 +14986,7 @@
       ]
     },
     {
-      "annotationSHA256": "1c13dce59244671dc79243a09905676f619ed12f3efa1338ce3d76ba0f7320f4",
+      "annotationSHA256": "db6fa9184b3fc704d482ca1d1b10c3c0f8c18b3573f027c6ab44d4fd4a2d2fbe",
       "path": "web/index.mjs",
       "anchor": "resolvedTemporalZero",
       "operations": [
@@ -14991,7 +15005,7 @@
       ]
     },
     {
-      "annotationSHA256": "d2ef4596f2c808dfa39af520a8c26e224aa2fb8f9fb29b1b096b9cb7cc9514ca",
+      "annotationSHA256": "fe7efb13d485a286c98d3c845df309900a4ebe97c976691eeb9b5b569f721654",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedTemporalState",
       "operations": [
@@ -15071,7 +15085,7 @@
       ]
     },
     {
-      "annotationSHA256": "5b4d28e19b1bae2296e2b70661996f92d4c647bf42bd1dff96068182f9daac9e",
+      "annotationSHA256": "771dc29ac302653115ff653a15d951af617cd9f93c9fc523c026cebea77cee16",
       "path": "web/index.mjs",
       "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
@@ -15085,7 +15099,7 @@
       ]
     },
     {
-      "annotationSHA256": "8b5bb45e3e84b83b549ea71580e70d7d60df435419679278b5c764f840c6c578",
+      "annotationSHA256": "465325245891b059f1e5f4197cdd84d92c5fcc424769a28a0c3b8ad8ee0a72ce",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationPreset(",
       "operations": [
@@ -15176,7 +15190,7 @@
       ]
     },
     {
-      "annotationSHA256": "151b20f72fc8da043702f08e6a0547cb450cb9d9f7ace4b34439781ba1573439",
+      "annotationSHA256": "e9424a0a77467d952a4e713b2195aa6dc372b20ee0cb1c77cae7871e75a7911d",
       "path": "web/index.mjs",
       "anchor": "export {resolvedNativeAnimationDescriptor,",
       "operations": [
@@ -15197,7 +15211,7 @@
       ]
     },
     {
-      "annotationSHA256": "fa49d11ad2712ef15378961b07267048b1146a843bdcf33b187fa102e41f3c39",
+      "annotationSHA256": "31e926b5fad21107c1b59813b8c09b9533ee9014e0853b4bee6023f97cc3a9d5",
       "path": "types/index.d.mts",
       "anchor": "export function resolvedNativeAnimationDescriptor(",
       "operations": [
@@ -15302,7 +15316,7 @@
       ]
     },
     {
-      "annotationSHA256": "ab5500c711d0c012c7d40d01c75e210ef47d3f595afd26fefa4dc087b2fbab45",
+      "annotationSHA256": "58cb6e3b8d09be31229e2f56495af81291e350f97adbcc8753d92c740b1c3422",
       "path": "web/index.mjs",
       "anchor": "resolvedMaterialVectorFromResolved,",
       "operations": [
@@ -15344,7 +15358,7 @@
       ]
     },
     {
-      "annotationSHA256": "f6fd7ce5604ec6e6ba799dd665d2482e25dea4f0893c89f017ef0d69686e15ad",
+      "annotationSHA256": "047f67b5306add2b664506e8c075857e2baec24ef5699af8fbfb9d611c83c34f",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialVector {",
       "operations": [
@@ -15440,7 +15454,7 @@
       ]
     },
     {
-      "annotationSHA256": "a4b23fdd5f654b9e6791cc194d6bb509b35432980ba210393250dca56c7b9653",
+      "annotationSHA256": "93756c33d26b3d8e2865f8eb1323fb6558815de1cd942a08b702d045cccf5e68",
       "path": "web/index.mjs",
       "anchor": "resolvedMaterialSpringAdvance,",
       "operations": [
@@ -15476,7 +15490,7 @@
       ]
     },
     {
-      "annotationSHA256": "27edde22d56ae1a2fe468d6968991a7cf3734961c58a99607c7e8844f605e2e9",
+      "annotationSHA256": "edc79d0a142b8734e6332ed8e920c33fa7b98e34d86c4926347b15ec79e1757b",
       "path": "types/index.d.mts",
       "anchor": "export interface ResolvedMaterialSpringState {",
       "operations": [
@@ -15560,7 +15574,7 @@
       ]
     },
     {
-      "annotationSHA256": "cb14fc3a386bfecd85236147062089cd5e828ac4777925f37c14f8bf41d6a60a",
+      "annotationSHA256": "0f6b146de1f3a972fbaaf3d384abe3fb710eb74af8c9daaf8ecd1bb966fc5205",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerTransferOwner",
       "operations": [
@@ -15632,7 +15646,7 @@
       ]
     },
     {
-      "annotationSHA256": "cf6471289905869b8a245e847977d52d9afce8f39fb345fa44b87eabdc9a3a38",
+      "annotationSHA256": "fa8583e85897778c7f839f67e2e1fe07e292886770200b5d6bd0ffd668ac2779",
       "path": "types/index.d.mts",
       "anchor": "export interface ContainerMorphStart",
       "operations": [
@@ -16237,6 +16251,16 @@
         "display-encode",
         "display-transfer",
         "source-linear"
+      ]
+    },
+    {
+      "annotationSHA256": "4b7be4bf0ae8ce2473a61de09d59175ac5aa1d5d9909d667f88eacbba04aaeb6",
+      "path": "web/portable-fragment.mjs",
+      "anchor": "export function linkPortableFragmentKernels(",
+      "operations": [
+        "numeric-gpu",
+        "optics-envelope",
+        "optics-shadow"
       ]
     }
   ],

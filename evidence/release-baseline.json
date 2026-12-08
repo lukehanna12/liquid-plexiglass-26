@@ -5437,11 +5437,11 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "6e50d1f15233965f3cc38b7580d63f6137a68aeb",
-      "line": 64,
+      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
+      "line": 60,
       "anchor": "export function linkPortableFragmentKernels(",
       "classification": "non-native-or-bounded-native",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     }
   ],
   "reviewedChanges": [
@@ -6075,9 +6075,9 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "6e50d1f15233965f3cc38b7580d63f6137a68aeb",
+      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
       "reviewedSource": "benchmarks/baselines/portable-fragment/web-portable-fragment.mjs.reviewed",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     }
   ],
   "productionChanges": [
@@ -11336,7 +11336,7 @@
       "reviewedSource": "benchmarks/baselines/portable-fragment/web-index.mjs.reviewed",
       "priorGitBlob": "728fa45f04efccd4f4e65414a3b211f2006db485",
       "gitBlob": "f297449476c68e8b3a9ad271d66fe0f0d5fb53d8",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     },
     {
       "path": "web/api-rendering-webgpu.mjs",
@@ -11344,7 +11344,7 @@
       "reviewedSource": "benchmarks/baselines/portable-fragment/web-api-rendering-webgpu.mjs.reviewed",
       "priorGitBlob": "aa022118d1185ac6de7b5b37bec5babaef61c028",
       "gitBlob": "a407374372a06b302da57941f35bb7293eefca55",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     },
     {
       "path": "types/index.d.mts",
@@ -11352,7 +11352,7 @@
       "reviewedSource": "benchmarks/baselines/portable-fragment/types-index.d.mts.reviewed",
       "priorGitBlob": "f20692be07102e59b743b34a2b70bd247029e3c8",
       "gitBlob": "4cffb93852955068ba8bc7093c85403be278a46a",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     },
     {
       "path": "types/api-rendering-webgpu.d.mts",
@@ -11360,7 +11360,7 @@
       "reviewedSource": "benchmarks/baselines/portable-fragment/types-api-rendering-webgpu.d.mts.reviewed",
       "priorGitBlob": "3f0b84f09845fb2f1a37501270479bfc5cf349d2",
       "gitBlob": "d157b47afb4250bad508351892b139562694ba0c",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     }
   ]
 }

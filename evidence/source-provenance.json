@@ -1548,11 +1548,11 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "6e50d1f15233965f3cc38b7580d63f6137a68aeb",
-      "line": 64,
+      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
+      "line": 60,
       "anchor": "export function linkPortableFragmentKernels(",
       "classification": "portable",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
     }
   ]
 }
