@@ -38,3 +38,6 @@ export {nativeResolvedBackdropStyleFace} from "./index.mjs";
 
 export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperands,nativeOwnedHover,nativeActiveButtonFiniteMatrix,nativeOwnedPress} from "./index.mjs";
 export type {OwnedAffineHitView,OwnedDirectEventState,OwnedDirectEventInput} from "./index.mjs";
+
+export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,advanceNativeFocusedControlKey,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeAppKitMenuPlacement} from "./index.mjs";
+export type {IntrinsicControlSize,NativeCommandMenuState} from "./index.mjs";

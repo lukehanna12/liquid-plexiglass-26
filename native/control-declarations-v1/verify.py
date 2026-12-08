@@ -141,7 +141,9 @@ def main():
     physical=json.loads((E/"physical-gpu.json").read_text())
     assert physical["native"] and physical["adapter"]["vendor"]=="apple" and not physical["adapter"]["isFallbackAdapter"]
     assert physical["frames"]==32 and physical["channels"]==1536 and physical["distinctFrames"]>=8 and physical["maxAbsoluteError"]<=2e-4
-    for path,sha in physical["sourceSHA256"].items():assert digest(ROOT/path)==sha,path
+    for path,sha in physical["sourceSHA256"].items():
+        historical="benchmarks/baselines/native-control-integration-v1/web-native-controls.mjs.prior" if path=="web/native-controls.mjs" else path
+        assert digest(ROOT/historical)==sha,path
     assert counts=={"assignment":256,"buttonKey":128,"directAX":176,"directAXDisabledParentAction":64,"directEdgeResidual":20,"disabledItemAssignment":64,"disabledParentAssignment":128,"groupOnly":48,"initialUnset":16,"observations":1888,"processes":28,"segmentItems":256,"segmentLayouts":80,"sliderDiscriminating":480,"sliderGeometry":608,"swiftuiGraph":400,"swiftuiItemDisabledNotTransported":8,"swiftuiOpticalGraph":200,"swiftuiSettledTyped":84,"switchDeclaration":192}
     print(json.dumps(counts,sort_keys=True))
 if __name__=="__main__":main()

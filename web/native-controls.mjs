@@ -193,6 +193,68 @@ export function advanceNativeControl(previous,event,time,options={}){
  return finish();
 }
 
+// Resolved focused SwiftUI/AppKit window-local key route. This is explicitly
+// separate from the generic host keyboard policy and does not synthesize OS events.
+export function advanceNativeFocusedControlKey(s,key,time){
+ checkState(s);
+ const qualified=(["slider","segmented","glass-segmented"].includes(s.kind)&&["left","right","home","end"].includes(key))||(isToggle(s.kind)&&["space","enter"].includes(key));
+ if(!qualified)throw RangeError("Unqualified focused control key");
+ if(!s.enabled)return advanceNativeControl(s,"tick",time);
+ if(!s.focused)throw RangeError("Focused native control key requires confirmed first responder");
+ if(s.kind==="slider"&&["left","right","home","end"].includes(key))return advanceNativeControl(s,"key",time,{key});
+ if((s.kind==="segmented"||s.kind==="glass-segmented")&&["left","right","home","end"].includes(key))return advanceNativeControl(s,"tick",time);
+ if(isToggle(s.kind)&&["space","enter"].includes(key))return key==="space"?advanceNativeControl(s,"key",time,{key}):advanceNativeControl(s,"tick",time);
+ throw RangeError("Unqualified focused control key");
+}
+
+// Active Regular light button mixed-style black field, after resolved spring
+// state. White/fill and the automatic native source remain independent inputs.
+export function nativeActiveControlFaceBlack(luminance,darkWeight){
+ if(!unit(luminance)||!unit(darkWeight))throw RangeError("Invalid resolved active control face");
+ const f=Math.fround,b=Math.max(f(.1),Math.min(f(.85),f(f(luminance)-f(.15))));
+ return f(f(b*f(1-darkWeight))+f(b*f(darkWeight)));
+}
+
+// Nonselecting command menu: native callbacks are distinct from Picker selection.
+function checkCommandMenu(s){
+ if(!s||!["light","dark"].includes(s.scheme)||typeof s.rtl!=="boolean"||typeof s.enabled!=="boolean"||typeof s.open!=="boolean"||!Number.isSafeInteger(s.count)||s.count<1||s.count>128||!Number.isFinite(s.time)||s.time<0||!Array.isArray(s.disabledItems)||new Set(s.disabledItems).size!==s.disabledItems.length||!s.disabledItems.every(i=>integer(i,s.count))||[s.highlight,s.lastCommand,s.invoked].some(i=>i!==null&&!integer(i,s.count))||!s.open&&s.highlight!==null||!s.enabled&&s.open)throw RangeError("Invalid command menu state");
+ return s;
+}
+export function nativeCommandMenuState({scheme="dark",rtl=false,count=3,enabled=true,disabledItems=[],time=0}={}){
+ return freeze(checkCommandMenu({scheme,rtl,count,enabled,disabledItems:[...disabledItems],time,open:false,highlight:null,lastCommand:null,invoked:null}));
+}
+export function advanceNativeCommandMenu(s,event,time,{index=null,enabled=null}={}){
+ checkCommandMenu(s);
+ if(!Number.isFinite(time)||time<s.time||!["open","move","choose","dismiss","enable","tick"].includes(event)||index!==null&&!integer(index,s.count))throw RangeError("Invalid command menu event");
+ const n={...s,time,invoked:null},allowed=index!==null&&!s.disabledItems.includes(index);
+ if(event==="enable"){if(typeof enabled!=="boolean")throw RangeError("Invalid enabled state");n.enabled=enabled;if(!enabled){n.open=false;n.highlight=null;}}
+ else if(event==="dismiss"){n.open=false;n.highlight=null;}
+ else if(s.enabled){
+  if(event==="open"){n.open=true;n.highlight=null;}
+  else if(event==="move"&&s.open)n.highlight=allowed?index:null;
+  else if(event==="choose"&&s.open&&allowed){n.invoked=index;n.lastCommand=index;n.open=false;n.highlight=null;}
+ }
+ return freeze(checkCommandMenu(n));
+}
+// Owned AppKit popUpMenuPositioningItem:nil at (0,0) in the button,
+// integral native screen coordinates. No arbitrary anchor/selected-row inference.
+export function nativeAppKitMenuPlacement(button,popupSize,screen,rtl=false){
+ if(!rect(button)||!rect(screen)||!vec(popupSize,2)||popupSize.some(v=>v<=0)||typeof rtl!=="boolean"||![...button,...popupSize,...screen].every(Number.isInteger))throw RangeError("Unqualified AppKit popup placement");
+ const [sx,sy,sw,sh]=screen,[w,h]=popupSize,lo=sx+6,hi=sx+sw-6-w;
+ if(hi<lo)throw RangeError("Popup wider than qualified screen");
+ const x=Math.max(lo,Math.min(hi,button[0]-(rtl?w:0))),top=button[1]+button[3],below=top-h,y=below>=sy+6?below:top;
+ if(y<sy+6||y+h>sy+sh-6)throw RangeError("Unqualified vertical popup placement");
+ return freeze([x,y,w,h]);
+}
+// Reuse the established projected popup renderer without exposing a persistent
+// selection on the command menu. Its closing animation remains unresolved.
+export function nativeCommandMenuLayout(s,options){
+ checkCommandMenu(s);
+ let n=nativeControlState("dropdown",{scheme:s.scheme,rtl:s.rtl,count:s.count,disabledItems:s.disabledItems,enabled:s.enabled,time:s.time});
+ if(s.open){n=advanceNativeControl(n,"open",s.time);if(s.highlight!==null)n=advanceNativeControl(n,"move",s.time,{index:s.highlight});}
+ return nativeControlLayout(n,options);
+}
+
 // Logical geometry; measured normal-size controls, equal-width reflow is explicit host layout.
 // Native five discrete SwiftUI button sizes; interpolate only the
 // unqualified in-between heights, retaining logical coordinates.
@@ -223,6 +285,44 @@ function appKitControlGeometry(s,p,r,g){
  // rectangle can be half a point wider than its nominal knob.
  const lo=Math.round(2*(center-kw/2))/2,hi=Math.round(2*(center+kw/2))/2;
  return {thumb:[x+lo,y,hi-lo,h],bar:[x,y+(h-bh)/2,w,bh]};
+}
+// Public AppKit measured text advances are inputs, not inferred browser glyph widths.
+// The fitted size and mounted frame are distinct on segmented cells.
+export function nativeControlIntrinsicMetrics(kind,{controlSize,labelWidths=[],pullsDown=false,rtl=false,sliderWidth}={}){
+ const z=["regular","small","mini","large"].indexOf(controlSize),height=[24,20,16,28][z];
+ if(z<0||!["button","segmented","dropdown","toggle","slider"].includes(kind)||!Array.isArray(labelWidths)||labelWidths.length>128||!labelWidths.every(v=>Number.isFinite(v)&&v>=0&&v<=4000)||typeof pullsDown!=="boolean"||typeof rtl!=="boolean")throw RangeError("Invalid AppKit intrinsic declaration");
+ const ceilHalf=v=>Math.ceil(2*v)/2,roundHalf=v=>Math.round(2*v)/2;
+ let fit,frame,items=[];
+ if(kind==="button"){
+  if(labelWidths.length!==1||pullsDown)throw RangeError("Text-only glass button requires one measured title");
+  fit=[ceilHalf(labelWidths[0]+[24,20,16,28][z]),[24,20,13,28][z]];
+ }else if(kind==="segmented"){
+  if(!labelWidths.length||pullsDown)throw RangeError("Segmented declaration requires measured titles");
+  const nominal=labelWidths.map(v=>Math.max(height,ceilHalf(v+[20,18,14,24][z])));
+  const w=nominal.reduce((a,b)=>a+b,0)+nominal.length-1,W=nominal.reduce((a,b)=>a+Math.ceil(b),0)+nominal.length-1;
+  fit=[w,height];frame=[W,height];
+  const visual=rtl?[...nominal].reverse():nominal,slack=(W-w)/visual.length;
+  let offset=0;
+  items=visual.map((v,i)=>{const lo=roundHalf(offset+i*slack);offset+=v;const hi=roundHalf(offset+(i+1)*slack);offset++;return [lo,0,hi-lo,height];});
+  if(rtl)items.reverse();
+ }else if(kind==="dropdown"){
+  if(!labelWidths.length)throw RangeError("Popup declaration requires measured titles");
+  fit=[Math.floor(2*((pullsDown?labelWidths[0]:Math.max(...labelWidths))+[48,40,32,56][z]))/2,height];
+ }else if(kind==="toggle"){
+  if(labelWidths.length||pullsDown)throw RangeError("Switch has no text in this scope");
+  fit=[[54,44,36,64][z],height];
+ }else{
+  if(labelWidths.length||pullsDown||!Number.isFinite(sliderWidth)||sliderWidth<199||sliderWidth>263.5||!Number.isInteger(2*sliderWidth))throw RangeError("Unqualified horizontal slider width");
+  fit=[sliderWidth,[16,14,12,20][z]];
+ }
+ return freeze({fit,frame:frame??fit.slice(),items});
+}
+export function nativeControlIntrinsicLayout(s,{origin=[0,0],controlSize,labelWidths=[],sliderWidth,...options}={}){
+ checkState(s);
+ if(!vec(origin,2)||s.kind==="button"&&s.style!=="regular"||s.kind==="segmented"&&labelWidths.length!==s.count||s.kind==="dropdown"&&labelWidths.length!==s.count)throw RangeError("Unqualified AppKit intrinsic layout");
+ const m=nativeControlIntrinsicMetrics(s.kind,{controlSize,labelWidths,sliderWidth,rtl:s.rtl});
+ const r=[...origin,...m.frame],appKitGeometry=s.kind==="segmented"?{kind:"segmented",widths:m.items.map(b=>b[2])}:s.kind==="slider"?{kind:"slider-rest",displayScale:2}:undefined;
+ return nativeControlLayout(s,{...options,rect:r,appKitGeometry});
 }
 export function nativeControlLayout(s,{rect:r,accent=accentDefault,time=s.time,menuWidth=90,rowHeight=24,menuGap=4,resolvedButtonAppearance,appKitGeometry}={}){
  const p=nativeControlPose(s,time);

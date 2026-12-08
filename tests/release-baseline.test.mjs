@@ -179,6 +179,12 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const sdfPrefix=new Map(record.nativeSdfPrefixChanges.map(r=>[r.path,r]));
  assert.equal(sdfPrefix.size,record.nativeSdfPrefixChanges.length);
  for(const path of sdfPrefix.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ const controlIntegration=new Map(record.nativeControlIntegrationChanges.map(r=>[r.path,r]));
+ assert.equal(controlIntegration.size,record.nativeControlIntegrationChanges.length);
+ for(const [path,r] of controlIntegration){
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
+  else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ }
  const ciExecutionPacked=new Map(record.ciExecutionPackedChanges.map(r=>[r.path,r]));
  assert.equal(ciExecutionPacked.size,record.ciExecutionPackedChanges.length);
  for(const path of ciExecutionPacked.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
@@ -188,7 +194,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const controlDeclarations=new Map(record.nativeControlDeclarationChanges.map(r=>[r.path,r]));
  assert.equal(controlDeclarations.size,record.nativeControlDeclarationChanges.length);
  for(const [path,r] of controlDeclarations){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const windowAppearanceV3=new Map(record.nativeWindowAppearanceV3Changes.map(r=>[r.path,r]));
@@ -197,109 +203,109 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const windowAppearance=new Map(record.nativeWindowAppearanceChanges.map(r=>[r.path,r]));
  assert.equal(windowAppearance.size,record.nativeWindowAppearanceChanges.length);
  for(const [path,r] of windowAppearance){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(controlDeclarations.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(controlDeclarations.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(controlDeclarations.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(controlDeclarations.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const windowState=new Map(record.nativeWindowStateChanges.map(r=>[r.path,r]));
  assert.equal(windowState.size,record.nativeWindowStateChanges.length);
  for(const [path,r] of windowState){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(windowAppearance.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(windowAppearance.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(windowAppearance.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(windowAppearance.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const ownedHover=new Map(record.nativeOwnedHoverChanges.map(r=>[r.path,r]));
  assert.equal(ownedHover.size,record.nativeOwnedHoverChanges.length);
  for(const [path,r] of ownedHover){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(windowState.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(windowState.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(windowState.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(windowState.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const ownedActive=new Map(record.nativeOwnedActiveChanges.map(r=>[r.path,r]));
  assert.equal(ownedActive.size,record.nativeOwnedActiveChanges.length);
  for(const [path,r] of ownedActive){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedHover.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedHover.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedHover.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedHover.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const interactiveStyle=new Map(record.nativeInteractiveStyleChanges.map(r=>[r.path,r]));
  assert.equal(interactiveStyle.size,record.nativeInteractiveStyleChanges.length);
  for(const [path,r] of interactiveStyle){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedActive.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedActive.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedActive.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedActive.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const interactive=new Map(record.nativeInteractiveChanges.map(r=>[r.path,r]));
  assert.equal(interactive.size,record.nativeInteractiveChanges.length);
  for(const [path,r] of interactive){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(interactiveStyle.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(interactiveStyle.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(interactiveStyle.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(interactiveStyle.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const ownedEvent=new Map(record.nativeOwnedEventChanges.map(r=>[r.path,r]));
  assert.equal(ownedEvent.size,record.nativeOwnedEventChanges.length);
  for(const [path,r] of ownedEvent){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(interactive.get(path)?.baselineSource??interactiveStyle.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(interactive.get(path)?.baselineSource??interactiveStyle.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(interactive.get(path)?.baselineSource??interactiveStyle.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(interactive.get(path)?.baselineSource??interactiveStyle.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const containerTransitionStrengthening=new Map(record.nativeContainerTransitionStrengtheningChanges.map(r=>[r.path,r]));
  assert.equal(containerTransitionStrengthening.size,record.nativeContainerTransitionStrengtheningChanges.length);
  for(const [path,r] of containerTransitionStrengthening){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedEvent.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedEvent.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const containerTransfer=new Map(record.nativeContainerTransferChanges.map(r=>[r.path,r]));
  assert.equal(containerTransfer.size,record.nativeContainerTransferChanges.length);
  for(const [path,r] of containerTransfer){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(containerTransitionStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(containerTransitionStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const mixedSpring=new Map(record.nativeMixedSpringChanges.map(r=>[r.path,r]));
  assert.equal(mixedSpring.size,record.nativeMixedSpringChanges.length);
  for(const [path,r] of mixedSpring){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(containerTransfer.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(containerTransfer.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const materialVectorV2=new Map(record.nativeMaterialVectorV2Changes.map(r=>[r.path,r]));
  assert.equal(materialVectorV2.size,record.nativeMaterialVectorV2Changes.length);
  for(const [path,r] of materialVectorV2){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(mixedSpring.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(mixedSpring.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const animationStrengthening=new Map(record.nativeAnimationStrengtheningChanges.map(r=>[r.path,r]));
  assert.equal(animationStrengthening.size,record.nativeAnimationStrengtheningChanges.length);
  for(const [path,r] of animationStrengthening){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(materialVectorV2.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(materialVectorV2.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const animationSelection=new Map(record.nativeAnimationSelectionChanges.map(r=>[r.path,r]));
  assert.equal(animationSelection.size,record.nativeAnimationSelectionChanges.length);
  for(const [path,r] of animationSelection){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(animationStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(animationStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const temporalIntegration=new Map(record.nativeTemporalIntegrationChanges.map(r=>[r.path,r]));
  assert.equal(temporalIntegration.size,record.nativeTemporalIntegrationChanges.length);
  for(const [path,r] of temporalIntegration){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(animationSelection.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(animationSelection.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const timeScheduling=new Map(record.nativeTimeSchedulingChanges.map(r=>[r.path,r]));
  assert.equal(timeScheduling.size,record.nativeTimeSchedulingChanges.length);
  for(const [path,r] of timeScheduling){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(temporalIntegration.get(path)?.baselineSource??materialVectorV2.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(temporalIntegration.get(path)?.baselineSource??materialVectorV2.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const spatialStrengthening=new Map(record.nativeSpatialStrengtheningChanges.map(r=>[r.path,r]));
  assert.equal(spatialStrengthening.size,record.nativeSpatialStrengtheningChanges.length);
  for(const [path,r] of spatialStrengthening){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(timeScheduling.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(timeScheduling.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const lineageV1=new Map(record.nativeCompositorLineageV1Changes.map(r=>[r.path,r]));
  assert.equal(lineageV1.size,record.nativeCompositorLineageV1Changes.length);
  for(const [path,r] of lineageV1){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(spatialStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(spatialStrengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const strengthening=new Map(record.nativeOpticalStrengtheningChanges.map(r=>[r.path,r]));
  assert.equal(strengthening.size,record.nativeOpticalStrengtheningChanges.length);
  for(const [path,r] of strengthening){
-  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(lineageV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(lineageV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const foregroundFused=new Map(record.nativeForegroundFusedChanges.map(r=>[r.path,r]));
@@ -311,13 +317,13 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const backgroundV1=new Map(record.nativeBackgroundV1Changes.map(r=>[r.path,r]));
  assert.equal(backgroundV1.size,record.nativeBackgroundV1Changes.length);
  for(const [path,r] of backgroundV1){
-  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(strengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(strengthening.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const foregroundV1=new Map(record.nativeForegroundV1Changes.map(r=>[r.path,r]));
  assert.equal(foregroundV1.size,record.nativeForegroundV1Changes.length);
  for(const [path,r] of foregroundV1){
-  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(backgroundV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(backgroundV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const refractionBGRA=new Map(record.nativeRefractionBGRAChanges.map(r=>[r.path,r]));
@@ -326,7 +332,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const refractionV2=new Map(record.nativeRefractionV2Changes.map(r=>[r.path,r]));
  assert.equal(refractionV2.size,record.nativeRefractionV2Changes.length);
  for(const [path,r] of refractionV2){
-  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(foregroundV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
+  if(path==="types/index.d.mts"){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);const current=await read(foregroundV1.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);assert.equal(blob(current),r.gitBlob,path);assert.deepEqual(current,await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const refractionV1=new Map(record.nativeRefractionV1Changes.map(r=>[r.path,r]));
@@ -334,7 +340,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  for(const [path,r] of refractionV1){
   if(path==="types/index.d.mts"||path==="types/api-optics-bindings.d.mts"){
    assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);
-   const current=await read(refractionV2.get(path)?.baselineSource??timeScheduling.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??path);
+   const current=await read(refractionV2.get(path)?.baselineSource??timeScheduling.get(path)?.baselineSource??ownedEvent.get(path)?.baselineSource??controlIntegration.get(path)?.baselineSource??path);
    assert.equal(blob(current),r.gitBlob,path);
    assert.deepEqual(current,await read(r.reviewedSource),path);
   }else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
@@ -442,7 +448,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(springState.size,record.nativeSpringStateChanges.length);
  for(const path of springState.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [controlIntegration,ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);

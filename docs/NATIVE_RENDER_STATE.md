@@ -487,3 +487,7 @@ Pass 28 continuation: see [settled activation and feedback qualification](PASS28
 ### Pass 29 | Control declaration and geometry frontier
 
 See [Pass 29 handoff](PASS29_HANDOFF.md). 28 owned processes and 1,888 observations, including 256 declaration assignments, 80 fitted segment layouts (256 item rectangles), 608 exact resting slider cell geometries, 176 direct local AX calls, 128 Return and 192 switch endpoint observations, and 400 SwiftUI graph checkpoints with 84 settled typed joins. The new bounded native control geometry modes are opt-in and the authorized action/assignment distinctions preserve existing guards. All seven control operations remain bounded-native. Full control producer, native interaction/timing, arbitrary SDK variants and native optical binding/frame lineage remain blocked. No immutable baseline reduction or status promotion.
+
+### Pass 29 strengthening
+
+[Integrated control handoff](PASS29_STRENGTHENING.md): 512 mounted intrinsic cases, 208 AX item rectangles, 760 active/key/main and 40 non-key graph checkpoints, 528 event and 154 toolbar checkpoints, 88 menu placements and two active private material traces with 35 exact mixed-spring positions/black coefficients. Nine white/alpha word residuals remain; private control event-selected animation producers and native resource lineage are not recovered. Independent 203-frame projection includes all supported routes and explicit face inputs; all seven control statuses stay bounded-native, immutable baseline unchanged.

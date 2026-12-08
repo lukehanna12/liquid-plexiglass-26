@@ -3967,7 +3967,7 @@
         "geometry-public",
         "env-platform"
       ],
-      "remainingOrProofScope": "80 explicit fitted integral/half-point segment layouts, 256 AX item rectangles and 608 resting horizontal 2x slider cell geometries exact. All size/style/label/font/locale/environment, native hit seams and arbitrary geometry remain open.",
+      "remainingOrProofScope": "80 explicit fitted integral/half-point segment layouts, 256 AX item rectangles and 608 resting horizontal 2x slider cell geometries exact. All size/style/label/font/locale/environment, native hit seams and arbitrary geometry remain open. Additional 512 active mounted intrinsic fit cases, 208 AX item rectangles; measured font advances are explicit inputs. Public AppKit size classes, RTL slack distribution, half-point edge rounding and fitted versus mounted frame verified. SwiftUI arbitrary font/locale, wrapped/toolbar intrinsic producer, hit seams, arbitrary geometry and rasterization remain open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -3975,12 +3975,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 80 explicit fitted integral/half-point segment layouts, 256 AX item rectangles and 608 resting horizontal 2x slider cell geometries exact. All size/style/label/font/locale/environment, native hit seams and arbitrary geometry remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 80 explicit fitted integral/half-point segment layouts, 256 AX item rectangles and 608 resting horizontal 2x slider cell geometries exact. All size/style/label/font/locale/environment, native hit seams and arbitrary geometry remain open. Additional 512 active mounted intrinsic fit cases, 208 AX item rectangles; measured font advances are explicit inputs. Public AppKit size classes, RTL slack distribution, half-point edge rounding and fitted versus mounted frame verified. SwiftUI arbitrary font/locale, wrapped/toolbar intrinsic producer, hit seams, arbitrary geometry and rasterization remain open."
     },
     {
       "id": "event-activation",
@@ -4030,7 +4036,7 @@
         "event-activation",
         "event-optics"
       ],
-      "remainingOrProofScope": "128 direct configured Return calls corroborate existing enable/action endpoint; retained normal/prominent/clear matrix/bindings and fresh inactive SwiftUI graphs. Actual keyboard/focus/AX dispatch, arbitrary labels, roles, source and animation remain open.",
+      "remainingOrProofScope": "128 direct configured Return calls corroborate existing enable/action endpoint; retained normal/prominent/clear matrix/bindings and fresh inactive SwiftUI graphs. Actual keyboard/focus/AX dispatch, arbitrary labels, roles, source and animation remain open. Additional active owned SwiftUI regular/clear/prominent local down/exit/reenter/up/disabled endpoints (60). Text-only AppKit glass intrinsic metrics; active feedback black partial producer. Real OS pointer, private press/focus/material selection, arbitrary masks and exact event clock remain open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4038,12 +4044,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 128 direct configured Return calls corroborate existing enable/action endpoint; retained normal/prominent/clear matrix/bindings and fresh inactive SwiftUI graphs. Actual keyboard/focus/AX dispatch, arbitrary labels, roles, source and animation remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 128 direct configured Return calls corroborate existing enable/action endpoint; retained normal/prominent/clear matrix/bindings and fresh inactive SwiftUI graphs. Actual keyboard/focus/AX dispatch, arbitrary labels, roles, source and animation remain open. Additional active owned SwiftUI regular/clear/prominent local down/exit/reenter/up/disabled endpoints (60). Text-only AppKit glass intrinsic metrics; active feedback black partial producer. Real OS pointer, private press/focus/material selection, arbitrary masks and exact event clock remain open."
     },
     {
       "id": "time-circular-value-resolved",
@@ -4423,7 +4435,7 @@
         "event-dispatch",
         "time-transition"
       ],
-      "remainingOrProofScope": "256 shared segment/popup assignment observations and settled SwiftUI closed popup selections; native nonselecting Menu reports -1, not supported by runtime dropdown. Prior popup/filter/encoder/fade evidence preserved. Full open/close producer, placement, content, focus/dispatch, nested menu and exact timing remain open.",
+      "remainingOrProofScope": "256 shared segment/popup assignment observations and settled SwiftUI closed popup selections; native nonselecting Menu reports -1, not supported by runtime dropdown. Prior popup/filter/encoder/fade evidence preserved. Full open/close producer, placement, content, focus/dispatch, nested menu and exact timing remain open. 88 exact integral owned AppKit nil-positioning-item popup frames including 28 horizontal clamps and 24 vertical flips, 88 cancel pairs; separate nonselecting command state. 24 disabled-parent direct action counterexamples excluded from host authorization. SwiftUI native command callback, disabled-item rejection, underlying index changes retained. Arbitrary anchors, menu fade, keyboard/AX/system dispatch and native optical binding remain open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4431,12 +4443,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 256 shared segment/popup assignment observations and settled SwiftUI closed popup selections; native nonselecting Menu reports -1, not supported by runtime dropdown. Prior popup/filter/encoder/fade evidence preserved. Full open/close producer, placement, content, focus/dispatch, nested menu and exact timing remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 256 shared segment/popup assignment observations and settled SwiftUI closed popup selections; native nonselecting Menu reports -1, not supported by runtime dropdown. Prior popup/filter/encoder/fade evidence preserved. Full open/close producer, placement, content, focus/dispatch, nested menu and exact timing remain open. 88 exact integral owned AppKit nil-positioning-item popup frames including 28 horizontal clamps and 24 vertical flips, 88 cancel pairs; separate nonselecting command state. 24 disabled-parent direct action counterexamples excluded from host authorization. SwiftUI native command callback, disabled-item rejection, underlying index changes retained. Arbitrary anchors, menu fade, keyboard/AX/system dispatch and native optical binding remain open."
     },
     {
       "id": "control-segment",
@@ -4451,7 +4469,7 @@
         "time-retarget",
         "time-transition"
       ],
-      "remainingOrProofScope": "256 assignment rows (segment and popup), 80 explicit-width layouts and 88 enabled-parent direct AX choices; 64 disabled-parent direct action counterexamples intentionally excluded, 16 initial unset records not representable, SwiftUI item-disabled readback not transported. Wrapper/toolbar and full selection/animation/dispatch remain bounded.",
+      "remainingOrProofScope": "256 assignment rows (segment and popup), 80 explicit-width layouts and 88 enabled-parent direct AX choices; 64 disabled-parent direct action counterexamples intentionally excluded, 16 initial unset records not representable, SwiftUI item-disabled readback not transported. Wrapper/toolbar and full selection/animation/dispatch remain bounded. 96 fitted text-only AppKit segmented layouts and 208 exact AX items. Confirmed focused SwiftUI segmented and glass-segmented arrows/Home/End leave selection unchanged in tested route; 40 disabled-item readback counterexamples. Active toolbar dark and held-light controls, two no-window startup outcomes and two transient selection mismatches retained. Native selected-state hit seams, arbitrary selection policies and private temporal writer remain open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4459,12 +4477,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 256 assignment rows (segment and popup), 80 explicit-width layouts and 88 enabled-parent direct AX choices; 64 disabled-parent direct action counterexamples intentionally excluded, 16 initial unset records not representable, SwiftUI item-disabled readback not transported. Wrapper/toolbar and full selection/animation/dispatch remain bounded."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 256 assignment rows (segment and popup), 80 explicit-width layouts and 88 enabled-parent direct AX choices; 64 disabled-parent direct action counterexamples intentionally excluded, 16 initial unset records not representable, SwiftUI item-disabled readback not transported. Wrapper/toolbar and full selection/animation/dispatch remain bounded. 96 fitted text-only AppKit segmented layouts and 208 exact AX items. Confirmed focused SwiftUI segmented and glass-segmented arrows/Home/End leave selection unchanged in tested route; 40 disabled-item readback counterexamples. Active toolbar dark and held-light controls, two no-window startup outcomes and two transient selection mismatches retained. Native selected-state hit seams, arbitrary selection policies and private temporal writer remain open."
     },
     {
       "id": "control-slider",
@@ -4478,7 +4502,7 @@
         "event-dispatch",
         "time-retarget"
       ],
-      "remainingOrProofScope": "608 exact resting 2x knob/bar readbacks including 480 discriminating boundary cases, 20 direct-edge residuals resolved with separate center-based edge rounding; retained tick/increment/focus/release/lift evidence. Arbitrary active tracking, range, scales, geometry and solver remain open.",
+      "remainingOrProofScope": "608 exact resting 2x knob/bar readbacks including 480 discriminating boundary cases, 20 direct-edge residuals resolved with separate center-based edge rounding; retained tick/increment/focus/release/lift evidence. Arbitrary active tracking, range, scales, geometry and solver remain open. Additional active mounted slider values and focused local key endpoints with disabled guards. Explicit 2x resting geometry retained; native 5% arrow reducer reused. Tap, lift/release and broader animation/dispatch/range/step producer closure remains open.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4486,12 +4510,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 608 exact resting 2x knob/bar readbacks including 480 discriminating boundary cases, 20 direct-edge residuals resolved with separate center-based edge rounding; retained tick/increment/focus/release/lift evidence. Arbitrary active tracking, range, scales, geometry and solver remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 608 exact resting 2x knob/bar readbacks including 480 discriminating boundary cases, 20 direct-edge residuals resolved with separate center-based edge rounding; retained tick/increment/focus/release/lift evidence. Arbitrary active tracking, range, scales, geometry and solver remain open. Additional active mounted slider values and focused local key endpoints with disabled guards. Explicit 2x resting geometry retained; native 5% arrow reducer reused. Tap, lift/release and broader animation/dispatch/range/step producer closure remains open."
     },
     {
       "id": "control-switch",
@@ -4506,7 +4536,7 @@
         "time-retarget",
         "time-nonspring"
       ],
-      "remainingOrProofScope": "192 exact programmatic endpoint assignments without action, four size fit classes and fresh actual typed SwiftUI values; retained dispatch/interruption and motion evidence. General size/scale solver, native lift/shadow/source and focus/AX/cancellation remain open.",
+      "remainingOrProofScope": "192 exact programmatic endpoint assignments without action, four size fit classes and fresh actual typed SwiftUI values; retained dispatch/interruption and motion evidence. General size/scale solver, native lift/shadow/source and focus/AX/cancellation remain open. 32 intrinsic mounted switch sizes and active typed endpoints. Focused local Space toggles, Return does not, disabled guarded. Glass switch nested source and private motion/interrupt/cancellation timing remain open; previous fitted curves not promoted.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4514,12 +4544,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 192 exact programmatic endpoint assignments without action, four size fit classes and fresh actual typed SwiftUI values; retained dispatch/interruption and motion evidence. General size/scale solver, native lift/shadow/source and focus/AX/cancellation remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 192 exact programmatic endpoint assignments without action, four size fit classes and fresh actual typed SwiftUI values; retained dispatch/interruption and motion evidence. General size/scale solver, native lift/shadow/source and focus/AX/cancellation remain open. 32 intrinsic mounted switch sizes and active typed endpoints. Focused local Space toggles, Return does not, disabled guarded. Glass switch nested source and private motion/interrupt/cancellation timing remain open; previous fitted curves not promoted."
     },
     {
       "id": "control-optical-bind",
@@ -4537,7 +4573,7 @@
         "material-bind-layout",
         "feedback-dynamic-face"
       ],
-      "remainingOrProofScope": "200 fresh inactive SwiftUI glass filter graph observations and 32 nonvacuous projected frames (1536 channels, physical Apple GPU max 5.960464477539063e-8). Existing captured words and projection routes retained. Actual active source/encoder association, adaptive parameters, masks, full control variant and native pixels remain open.",
+      "remainingOrProofScope": "200 fresh inactive SwiftUI glass filter graph observations and 32 nonvacuous projected frames (1536 channels, physical Apple GPU max 5.960464477539063e-8). Existing captured words and projection routes retained. Actual active source/encoder association, adaptive parameters, masks, full control variant and native pixels remain open. 760 active/key/main and 40 matched non-key graph checkpoints, 528 local event checkpoints, 154 toolbar checkpoints. Two active Regular light button traces, six feedback observations, 35 exact whole mixed-spring positions and black descriptor coefficients (nine spring samples while pressed); white 33/35, alpha 28/35, residual rows preserved. 203 independent projected frame patches with explicit white/fill/source; no native source/draw/framebuffer identity, private event-selected solver, exact shadow/foreground or unrestricted binding proof.",
       "evidence": [
         "docs/NATIVE_CONTROLS.md",
         "docs/PASS29_HANDOFF.md",
@@ -4545,12 +4581,18 @@
         "evidence/qualification/native-control-declarations-v1/physical-gpu.json",
         "native/control-declarations-v1/verify.py",
         "tests/native-control-declarations-v1.test.mjs",
-        "tests/native_control_declarations_v1.rs"
+        "tests/native_control_declarations_v1.rs",
+        "docs/PASS29_STRENGTHENING.md",
+        "evidence/qualification/native-control-integration-v1/receipt.json",
+        "evidence/qualification/native-control-integration-v1/physical-gpu.json",
+        "native/control-integration-v1/verify.py",
+        "tests/native-control-integration-v1.test.mjs",
+        "tests/native_control_integration_v1.rs"
       ],
       "measurementDomain": "mounted-model",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/28",
-      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 200 fresh inactive SwiftUI glass filter graph observations and 32 nonvacuous projected frames (1536 channels, physical Apple GPU max 5.960464477539063e-8). Existing captured words and projection routes retained. Actual active source/encoder association, adaptive parameters, masks, full control variant and native pixels remain open."
+      "falsifier": "A mounted native control differs in layout, state, action, timing or bound words. Evaluate specifically against: 200 fresh inactive SwiftUI glass filter graph observations and 32 nonvacuous projected frames (1536 channels, physical Apple GPU max 5.960464477539063e-8). Existing captured words and projection routes retained. Actual active source/encoder association, adaptive parameters, masks, full control variant and native pixels remain open. 760 active/key/main and 40 matched non-key graph checkpoints, 528 local event checkpoints, 154 toolbar checkpoints. Two active Regular light button traces, six feedback observations, 35 exact whole mixed-spring positions and black descriptor coefficients (nine spring samples while pressed); white 33/35, alpha 28/35, residual rows preserved. 203 independent projected frame patches with explicit white/fill/source; no native source/draw/framebuffer identity, private event-selected solver, exact shadow/foreground or unrestricted binding proof."
     },
     {
       "id": "display-working-space",

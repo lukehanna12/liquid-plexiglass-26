@@ -1994,6 +1994,11 @@ pub mod components {
         pub use crate::native_controls::Style;
         pub use crate::native_controls::DEFAULT_ACCENT;
         pub use crate::native_controls::{
+            active_control_face_black, advance_focused_control_key, appkit_menu_placement,
+            intrinsic_metrics, layout_with_intrinsic, CommandMenuState, IntrinsicControlMetrics,
+            IntrinsicControlSize,
+        };
+        pub use crate::native_controls::{
             layout, layout_with_appkit_geometry, AppKitControlGeometry,
         };
         pub use crate::native_controls::{render_frame, render_frame_with_button_appearance};

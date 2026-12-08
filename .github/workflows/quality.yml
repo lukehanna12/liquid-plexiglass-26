@@ -86,6 +86,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: npm ci --ignore-scripts
       - run: python3 native/control-declarations-v1/verify.py
+      - run: python3 native/control-integration-v1/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
@@ -163,6 +164,7 @@ jobs:
       - run: node scripts/native-window-appearance-v3-parity.mjs
       - run: node scripts/native-controls-parity.mjs
       - run: node scripts/native-control-declarations-v1-parity.mjs
+      - run: node scripts/native-control-integration-v1-parity.mjs
       - run: node scripts/native-interactive-v1-parity.mjs
       - run: node scripts/native-interactive-style-v1-parity.mjs
       - run: node scripts/native-owned-active-v2-parity.mjs
@@ -776,9 +778,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 6
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_1_step_1
         if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-6
+        env:
+          LP_CONTROL_SHARD: 6
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_1_step_2
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-6
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-6/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_1_step_3
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-6
           path: ${{ runner.temp }}/lp26-native-control-webgpu-6/benchmark-output/native-controls-gpu.json
@@ -844,20 +860,34 @@ jobs:
         env:
           LP_CONTROL_SHARD: 0
           LP_CONTROL_SHARDS: 10
-      - run: node scripts/native-control-declarations-v1-gpu-check.mjs
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_1_step_1
         if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-0
+        env:
+          LP_CONTROL_SHARD: 0
+          LP_CONTROL_SHARDS: 10
       - uses: actions/upload-artifact@v4
         id: task_1_step_2
         if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-0
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-0/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - run: node scripts/native-control-declarations-v1-gpu-check.mjs
+        id: task_1_step_3
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-0
+      - uses: actions/upload-artifact@v4
+        id: task_1_step_4
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' && steps.task_1_step_3.outcome == 'success' }}
         with:
           name: native-control-declarations-v1-webgpu
           path: ${{ runner.temp }}/lp26-native-control-webgpu-0/benchmark-output/native-control-declarations-v1-gpu.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
-        id: task_1_step_3
-        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' }}
+        id: task_1_step_5
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' && steps.task_1_step_3.outcome == 'success' && steps.task_1_step_4.outcome == 'success' }}
         with:
           name: native-control-webgpu-0
           path: ${{ runner.temp }}/lp26-native-control-webgpu-0/benchmark-output/native-controls-gpu.json
@@ -1119,9 +1149,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 9
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-9
+        env:
+          LP_CONTROL_SHARD: 9
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-9
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-9/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-9
           path: ${{ runner.temp }}/lp26-native-control-webgpu-9/benchmark-output/native-controls-gpu.json
@@ -1216,9 +1260,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 5
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-5
+        env:
+          LP_CONTROL_SHARD: 5
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-5
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-5/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-5
           path: ${{ runner.temp }}/lp26-native-control-webgpu-5/benchmark-output/native-controls-gpu.json
@@ -1307,9 +1365,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 7
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-7
+        env:
+          LP_CONTROL_SHARD: 7
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-7
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-7/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-7
           path: ${{ runner.temp }}/lp26-native-control-webgpu-7/benchmark-output/native-controls-gpu.json
@@ -1496,9 +1568,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 2
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-2
+        env:
+          LP_CONTROL_SHARD: 2
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-2
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-2/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-2
           path: ${{ runner.temp }}/lp26-native-control-webgpu-2/benchmark-output/native-controls-gpu.json
@@ -1591,9 +1677,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 4
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-4
+        env:
+          LP_CONTROL_SHARD: 4
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-4
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-4/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-4
           path: ${{ runner.temp }}/lp26-native-control-webgpu-4/benchmark-output/native-controls-gpu.json
@@ -1874,9 +1974,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 1
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-1
+        env:
+          LP_CONTROL_SHARD: 1
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-1
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-1/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-1
           path: ${{ runner.temp }}/lp26-native-control-webgpu-1/benchmark-output/native-controls-gpu.json
@@ -1979,9 +2093,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 8
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-8
+        env:
+          LP_CONTROL_SHARD: 8
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-8
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-8/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-8
           path: ${{ runner.temp }}/lp26-native-control-webgpu-8/benchmark-output/native-controls-gpu.json
@@ -2088,9 +2216,23 @@ jobs:
         env:
           LP_CONTROL_SHARD: 3
           LP_CONTROL_SHARDS: 10
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-control-integration-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-native-control-webgpu-3
+        env:
+          LP_CONTROL_SHARD: 3
+          LP_CONTROL_SHARDS: 10
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        with:
+          name: native-control-integration-v1-webgpu-3
+          path: ${{ runner.temp }}/lp26-native-control-webgpu-3/benchmark-output/native-control-integration-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         with:
           name: native-control-webgpu-3
           path: ${{ runner.temp }}/lp26-native-control-webgpu-3/benchmark-output/native-controls-gpu.json

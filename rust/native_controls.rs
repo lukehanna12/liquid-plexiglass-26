@@ -1226,6 +1226,202 @@ impl State {
         self.finish_transition(n, p, t)
     }
 }
+/// Explicit resolved first-responder route from owned active SwiftUI/AppKit
+/// local key delivery. Generic host keyboard policy remains unchanged.
+pub fn advance_focused_control_key(s: &State, key: Key, t: f64) -> Result<State> {
+    if !matches!(
+        (s.kind, key),
+        (
+            Kind::Slider | Kind::Segmented | Kind::GlassSegmented,
+            Key::Left | Key::Right | Key::Home | Key::End
+        ) | (Kind::Toggle | Kind::GlassToggle, Key::Space | Key::Enter)
+    ) {
+        return Err(Error("unqualified focused control key"));
+    }
+    if !s.enabled {
+        return s.advance(Event::Tick, t, Input::default());
+    }
+    if !s.focused {
+        return Err(Error(
+            "focused native control key requires confirmed first responder",
+        ));
+    }
+    match (s.kind, key) {
+        (Kind::Slider, Key::Left | Key::Right | Key::Home | Key::End) => {
+            s.advance(Event::Key(key), t, Input::default())
+        }
+        (Kind::Segmented | Kind::GlassSegmented, Key::Left | Key::Right | Key::Home | Key::End) => {
+            s.advance(Event::Tick, t, Input::default())
+        }
+        (Kind::Toggle | Kind::GlassToggle, Key::Space) => {
+            s.advance(Event::Key(key), t, Input::default())
+        }
+        (Kind::Toggle | Kind::GlassToggle, Key::Enter) => {
+            s.advance(Event::Tick, t, Input::default())
+        }
+        _ => Err(Error("unqualified focused control key")),
+    }
+}
+/// Active Regular light button mixed-style black field. Resolved inputs,
+/// not an automatic native source or a complete descriptor producer.
+pub fn active_control_face_black(luminance: f64, dark_weight: f64) -> Result<f32> {
+    if !(0. ..=1.).contains(&luminance) || !(0. ..=1.).contains(&dark_weight) {
+        return Err(Error("invalid resolved active control face"));
+    }
+    let b = (luminance as f32 - 0.15f32).clamp(0.1f32, 0.85f32);
+    Ok(b * (1. - dark_weight) as f32 + b * dark_weight as f32)
+}
+/// Nonselecting native menu command lifecycle. A command is an action, not
+/// a Picker assignment; the last command is history, not selected state.
+#[derive(Clone, Debug)]
+pub struct CommandMenuState {
+    pub scheme: Scheme,
+    pub rtl: bool,
+    pub count: usize,
+    pub enabled: bool,
+    pub disabled_items: Vec<usize>,
+    pub time: f64,
+    pub open: bool,
+    pub highlight: Option<usize>,
+    pub last_command: Option<usize>,
+    pub invoked: Option<usize>,
+}
+impl CommandMenuState {
+    pub fn new(count: usize) -> Result<Self> {
+        let s = Self {
+            scheme: Scheme::Dark,
+            rtl: false,
+            count,
+            enabled: true,
+            disabled_items: Vec::new(),
+            time: 0.,
+            open: false,
+            highlight: None,
+            last_command: None,
+            invoked: None,
+        };
+        s.validate()?;
+        Ok(s)
+    }
+    fn validate(&self) -> Result<()> {
+        if self.count == 0
+            || self.count > 128
+            || !self.time.is_finite()
+            || self.time < 0.
+            || self.disabled_items.iter().any(|&i| i >= self.count)
+            || self
+                .disabled_items
+                .iter()
+                .enumerate()
+                .any(|(i, x)| self.disabled_items[..i].contains(x))
+            || [self.highlight, self.last_command, self.invoked]
+                .into_iter()
+                .flatten()
+                .any(|i| i >= self.count)
+            || !self.open && self.highlight.is_some()
+            || !self.enabled && self.open
+        {
+            return Err(Error("invalid command menu state"));
+        }
+        Ok(())
+    }
+    pub fn advance(&self, event: Event, t: f64, input: Input) -> Result<Self> {
+        self.validate()?;
+        if !t.is_finite() || t < self.time || input.index.is_some_and(|i| i >= self.count) {
+            return Err(Error("invalid command menu event"));
+        }
+        let mut n = self.clone();
+        n.time = t;
+        n.invoked = None;
+        let allowed = input.index.filter(|i| !self.disabled_items.contains(i));
+        match event {
+            Event::Enable(enabled) => {
+                n.enabled = enabled;
+                if !n.enabled {
+                    n.open = false;
+                    n.highlight = None;
+                }
+            }
+            Event::Dismiss => {
+                n.open = false;
+                n.highlight = None;
+            }
+            Event::Open if self.enabled => {
+                n.open = true;
+                n.highlight = None;
+            }
+            Event::Move if self.enabled && self.open => {
+                n.highlight = allowed;
+            }
+            Event::Choose if self.enabled && self.open && allowed.is_some() => {
+                n.invoked = allowed;
+                n.last_command = allowed;
+                n.open = false;
+                n.highlight = None;
+            }
+            Event::Open | Event::Move | Event::Choose | Event::Tick => {}
+            _ => return Err(Error("unqualified command menu event")),
+        }
+        n.validate()?;
+        Ok(n)
+    }
+    pub fn layout(&self, o: LayoutOptions) -> Result<ControlLayout> {
+        self.validate()?;
+        let mut s = State::new(Kind::Dropdown);
+        s.count = self.count;
+        s.scheme = self.scheme;
+        s.rtl = self.rtl;
+        s.enabled = self.enabled;
+        s.disabled_items = self.disabled_items.clone();
+        s.time = self.time;
+        s.start = self.time;
+        s.thumb_start = self.time;
+        if self.open {
+            s = s.advance(Event::Open, self.time, Input::default())?;
+            if let Some(i) = self.highlight {
+                s = s.advance(
+                    Event::Move,
+                    self.time,
+                    Input {
+                        index: Some(i),
+                        ..Default::default()
+                    },
+                )?;
+            }
+        }
+        layout(&s, self.time, o)
+    }
+}
+/// Exact bounded public AppKit nil-positioning-item route at (0,0) in the
+/// owned button; screen coordinates grow upward. Other anchor modes are open.
+pub fn appkit_menu_placement(button: Rect, popup: Vec2, screen: Rect, rtl: bool) -> Result<Rect> {
+    if !rect_ok(button)
+        || !rect_ok(screen)
+        || !popup.into_iter().all(|v| v.is_finite() && v > 0.)
+        || button
+            .into_iter()
+            .chain(popup)
+            .chain(screen)
+            .any(|v| v.fract() != 0.)
+    {
+        return Err(Error("unqualified AppKit popup placement"));
+    }
+    let [sx, sy, sw, sh] = screen;
+    let [w, h] = popup;
+    let lo = sx + 6.;
+    let hi = sx + sw - 6. - w;
+    if hi < lo {
+        return Err(Error("popup wider than qualified screen"));
+    }
+    let x = (button[0] - if rtl { w } else { 0. }).clamp(lo, hi);
+    let top = button[1] + button[3];
+    let below = top - h;
+    let y = if below >= sy + 6. { below } else { top };
+    if y < sy + 6. || y + h > sy + sh - 6. {
+        return Err(Error("unqualified vertical popup placement"));
+    }
+    Ok([x, y, w, h])
+}
 pub const DEFAULT_ACCENT: Color = [0., 0.4784314036369324, 1., 1.];
 #[derive(Clone, Copy, Debug)]
 pub struct LayoutOptions {
@@ -1300,6 +1496,130 @@ pub fn native_button_radius(h: f64) -> Result<f64> {
 pub enum AppKitControlGeometry<'a> {
     SegmentWidths(&'a [f64]),
     RestingSlider { display_scale: f64 },
+}
+/// AppKit size classes for the bounded public text-only measurement route.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IntrinsicControlSize {
+    Regular,
+    Small,
+    Mini,
+    Large,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct IntrinsicControlMetrics {
+    pub fit: Vec2,
+    pub frame: Vec2,
+    pub items: Vec<Rect>,
+}
+/// Measured label advances use the appropriate native font. They are inputs:
+/// no browser font substitution, glyph reconstruction or native hit proof.
+pub fn intrinsic_metrics(
+    kind: Kind,
+    size: IntrinsicControlSize,
+    labels: &[f64],
+    pulls_down: bool,
+    rtl: bool,
+    slider_width: Option<f64>,
+) -> Result<IntrinsicControlMetrics> {
+    let z = match size {
+        IntrinsicControlSize::Regular => 0,
+        IntrinsicControlSize::Small => 1,
+        IntrinsicControlSize::Mini => 2,
+        IntrinsicControlSize::Large => 3,
+    };
+    let h = [24., 20., 16., 28.][z];
+    if labels.len() > 128 || !labels.iter().all(|&v| (0. ..=4000.).contains(&v)) {
+        return Err(Error("invalid intrinsic label advances"));
+    }
+    let ceil_half = |v: f64| (2. * v).ceil() / 2.;
+    let round_half = |v: f64| (2. * v).round() / 2.;
+    let mut items = Vec::new();
+    let mut frame = None;
+    let fit = match kind {
+        Kind::Button if labels.len() == 1 && !pulls_down => [
+            ceil_half(labels[0] + [24., 20., 16., 28.][z]),
+            [24., 20., 13., 28.][z],
+        ],
+        Kind::Segmented if !labels.is_empty() && !pulls_down => {
+            let mut widths: Vec<f64> = labels
+                .iter()
+                .map(|&v| ceil_half(v + [20., 18., 14., 24.][z]).max(h))
+                .collect();
+            let w = widths.iter().sum::<f64>() + (widths.len() - 1) as f64;
+            let mounted = widths.iter().map(|v| v.ceil()).sum::<f64>() + (widths.len() - 1) as f64;
+            frame = Some([mounted, h]);
+            if rtl {
+                widths.reverse();
+            }
+            let slack = (mounted - w) / widths.len() as f64;
+            let mut offset = 0.;
+            for (i, v) in widths.into_iter().enumerate() {
+                let lo = round_half(offset + i as f64 * slack);
+                offset += v;
+                let hi = round_half(offset + (i + 1) as f64 * slack);
+                offset += 1.;
+                items.push([lo, 0., hi - lo, h]);
+            }
+            if rtl {
+                items.reverse();
+            }
+            [w, h]
+        }
+        Kind::Dropdown if !labels.is_empty() => {
+            let v = if pulls_down {
+                labels[0]
+            } else {
+                labels.iter().copied().fold(0., f64::max)
+            };
+            [(2. * (v + [48., 40., 32., 56.][z])).floor() / 2., h]
+        }
+        Kind::Toggle if labels.is_empty() && !pulls_down => [[54., 44., 36., 64.][z], h],
+        Kind::Slider if labels.is_empty() && !pulls_down => {
+            let w = slider_width
+                .filter(|w| (199. ..=263.5).contains(w) && (2. * w).fract() == 0.)
+                .ok_or(Error("unqualified horizontal slider width"))?;
+            [w, [16., 14., 12., 20.][z]]
+        }
+        _ => return Err(Error("unqualified AppKit intrinsic declaration")),
+    };
+    Ok(IntrinsicControlMetrics {
+        fit,
+        frame: frame.unwrap_or(fit),
+        items,
+    })
+}
+/// Compose native fitted geometry with the existing independently rendered
+/// control layout. Wrapped/toolbar intrinsic declarations remain unsupported.
+pub fn layout_with_intrinsic(
+    s: &State,
+    t: f64,
+    mut o: LayoutOptions,
+    origin: Vec2,
+    size: IntrinsicControlSize,
+    labels: &[f64],
+    slider_width: Option<f64>,
+) -> Result<ControlLayout> {
+    if !origin.into_iter().all(f64::is_finite)
+        || s.kind == Kind::Button && s.style != Style::Regular
+        || matches!(s.kind, Kind::Segmented | Kind::Dropdown) && labels.len() != s.count
+    {
+        return Err(Error("unqualified AppKit intrinsic layout"));
+    }
+    let m = intrinsic_metrics(s.kind, size, labels, false, s.rtl, slider_width)?;
+    o.rect = [origin[0], origin[1], m.frame[0], m.frame[1]];
+    match s.kind {
+        Kind::Segmented => {
+            let widths: Vec<_> = m.items.iter().map(|r| r[2]).collect();
+            layout_with_appkit_geometry(s, t, o, AppKitControlGeometry::SegmentWidths(&widths))
+        }
+        Kind::Slider => layout_with_appkit_geometry(
+            s,
+            t,
+            o,
+            AppKitControlGeometry::RestingSlider { display_scale: 2. },
+        ),
+        _ => layout(s, t, o),
+    }
 }
 pub fn layout(s: &State, t: f64, o: LayoutOptions) -> Result<ControlLayout> {
     layout_impl(s, t, o, None)

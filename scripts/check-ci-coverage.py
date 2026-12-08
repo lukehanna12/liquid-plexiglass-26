@@ -82,8 +82,17 @@ for s in steps(after):
 assert OPT_ENV in after
 # Every other historical matrix and per-shard command, env, timeout and
 # artifact remains byte-identical apart from explicit session enablement.
+# Pass 29 strengthening: one additive per-shard GPU corpus, no removal or
+# alteration of the original 10-shard control commands/artifacts.
+CONTROL_INTEGRATION = '      - run: node scripts/native-control-integration-v1-gpu-check.mjs\n        env:\n          LP_CONTROL_SHARD: ${{ matrix.shard }}\n          LP_CONTROL_SHARDS: 10\n      - uses: actions/upload-artifact@v4\n        with:\n          name: native-control-integration-v1-webgpu-${{ matrix.shard }}\n          path: benchmark-output/native-control-integration-v1-gpu.json\n          if-no-files-found: error\n'
 for k in old.keys() - {"portable", "webgpu", "qualify-private-release"}:
-    assert old[k].rstrip() == new[k].replace(OPT_ENV, "").rstrip(), k
+    candidate=new[k].replace(OPT_ENV,"")
+    if k=="native-control-webgpu":
+        assert candidate.count(CONTROL_INTEGRATION)==1
+        candidate=candidate.replace(CONTROL_INTEGRATION,"")
+    assert old[k].rstrip() == candidate.rstrip(), k
+assert got["python3 native/control-integration-v1/verify.py"]==1
+assert got["node scripts/native-control-integration-v1-parity.mjs"]==1
 # Preserve the final independent receipt verification and all existing gates.
 old_final, new_final = old["qualify-private-release"], new["qualify-private-release"]
 assert steps(old_final) == steps(new_final)

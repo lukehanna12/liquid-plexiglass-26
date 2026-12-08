@@ -734,3 +734,16 @@ export function nativeWindowResolvedAppearance(state:NativeWindowMaterialState,o
 export function nativeWindowAppearanceBytes(template:Uint8Array,layout:ResolvedFilterInputs["layout"],state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2,gamma:number):Uint8Array;
 export function resolveNativeWindowMaterialBindingV2(binding:NativeBindingWordsV1,inputs:WindowBindingContextV2,state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2):ReturnType<typeof resolveNativeFilter>;
 export function nativeWindowAffineMatrix(white:number,black:number,saturation:number):number[];
+
+/** Bounded AppKit intrinsic route with native-font measured advances. */
+export type IntrinsicControlSize="regular"|"small"|"mini"|"large";
+export function nativeControlIntrinsicMetrics(kind:"button"|"segmented"|"dropdown"|"toggle"|"slider",options:{controlSize:IntrinsicControlSize;labelWidths?:readonly number[];pullsDown?:boolean;rtl?:boolean;sliderWidth?:number}):Readonly<{fit:Vec2;frame:Vec2;items:readonly Rect[]}>;
+export function nativeControlIntrinsicLayout(state:NativeControlState,options:{origin?:Vec2;controlSize:IntrinsicControlSize;labelWidths?:readonly number[];sliderWidth?:number;accent?:Vec4;time?:number;menuWidth?:number;rowHeight?:number;menuGap?:number;resolvedButtonAppearance?:{bias:number;textAlpha?:number}}):NativeControlLayout;
+export function advanceNativeFocusedControlKey(state:NativeControlState,key:NativeControlKey,time:number):NativeControlState;
+export interface NativeCommandMenuState {readonly scheme:Scheme;readonly rtl:boolean;readonly count:number;readonly enabled:boolean;readonly disabledItems:readonly number[];readonly time:number;readonly open:boolean;readonly highlight:number|null;readonly lastCommand:number|null;readonly invoked:number|null}
+export function nativeCommandMenuState(options?:{scheme?:Scheme;rtl?:boolean;count?:number;enabled?:boolean;disabledItems?:readonly number[];time?:number}):NativeCommandMenuState;
+export function advanceNativeCommandMenu(state:NativeCommandMenuState,event:"open"|"move"|"choose"|"dismiss"|"enable"|"tick",time:number,options?:{index?:number;enabled?:boolean}):NativeCommandMenuState;
+export function nativeCommandMenuLayout(state:NativeCommandMenuState,options:Parameters<typeof nativeControlLayout>[1]):NativeControlLayout;
+export function nativeAppKitMenuPlacement(button:Rect,popupSize:Vec2,screen:Rect,rtl?:boolean):Rect;
+
+export function nativeActiveControlFaceBlack(luminance:number,darkWeight:number):number;

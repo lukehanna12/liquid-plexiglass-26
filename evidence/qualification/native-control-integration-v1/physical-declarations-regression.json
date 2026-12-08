@@ -1,0 +1,20 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 32,
+  "channels": 1536,
+  "distinctFrames": 15,
+  "maxAbsoluteError": 5.960464477539063e-8,
+  "sourceSHA256": {
+    "evidence/qualification/native-control-declarations-v1/fixtures.json": "47ba2b0529c641338541d1c73dcd2913c7fd11ccc3aab2d1bacdf353feff707a",
+    "scripts/native-control-declarations-v1-gpu-check.mjs": "63b791f2757ffcd50dd2d8168cabb8184b843018f65cddf4c99d78ccea84c3b0",
+    "web/native-controls.mjs": "65ac407b8caa5e4c0c9dd40d8a03d29ddda9a9938ac1d77cac8a122268157e64",
+    "web/control-gpu.mjs": "01ff437afe1d65f489f401ee694ed538496b7ea46b6881dd1512bf37242fe67c",
+    "web/control-solids.wgsl": "5c63e61f1b5985d52aa8e7637e41283bcf7882fa4f8c1318fe0b01f2556d5b51"
+  },
+  "scope": "Independent GPU projection of readback geometry; not native framebuffer or private binding identity"
+}

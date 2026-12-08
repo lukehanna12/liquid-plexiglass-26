@@ -21,3 +21,5 @@ export {nativeResolvedBackdropStyleFace} from "./native-interaction.mjs";
 
 export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperands,nativeOwnedHover,nativeActiveButtonFiniteMatrix,nativeOwnedPress} from "./native-interaction.mjs";
 export {nativeWindowAffineMatrix} from "./native-affine.mjs";
+
+export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,advanceNativeFocusedControlKey,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeAppKitMenuPlacement} from "./native-controls.mjs";
