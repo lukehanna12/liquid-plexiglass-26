@@ -16,3 +16,8 @@ export {commitNativeWindowMaterial} from "./window-appearance.mjs";
 export {nativeWindowStateScalars} from "./window-appearance.mjs";
 export {nativeWindowStateBinding} from "./window-appearance.mjs";
 export {nativeWindowStateForeground} from "./window-appearance.mjs";
+
+export {nativeWindowFaceClamp} from "./window-appearance.mjs";
+export {nativeWindowResolvedAppearance} from "./window-appearance.mjs";
+export {nativeWindowAppearanceBytes} from "./window-appearance.mjs";
+export {resolveNativeWindowMaterialBindingV2} from "./window-appearance.mjs";

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "target": "25F80 / Apple M2 / G14G",
+  "sourceCommit": "b7aa3b572a26ccfc8ee2f1e6e1d71c95115e67cd",
+  "counts": {
+    "clampGraphs": 3645,
+    "extendedClampGraphs": 1165,
+    "freshRuns": 8,
+    "freshSamples": 526,
+    "noLayerAnimationKeys": 526,
+    "activationSamples": 48,
+    "exactGraphRows": 97,
+    "scalarWords": 3589,
+    "booleanFields": 194,
+    "vibrancyWords": 1940,
+    "appearanceMatrixWords": 2037,
+    "explicitInactiveFaceFallbacks": 6,
+    "remountControls": 54,
+    "remountQualified": 49,
+    "unjoinedColorTargets": 4,
+    "retainedAppearanceWords": 320,
+    "distinctClampPairs": 62,
+    "distinctClampWords": 15,
+    "residualCases": 7,
+    "activationQualified": 42,
+    "activationWithExplicitFallback": 48
+  },
+  "residuals": [
+    {
+      "id": "dark-discovery.jsonl:inactive-false:early",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "dark-discovery.jsonl:inactive-false:settled",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "dark-discovery.jsonl:return-false:immediate",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "dark-held.jsonl:inactive-false:early",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "dark-held.jsonl:inactive-false:settled",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "dark-held.jsonl:return-false:immediate",
+      "fields": [
+        "Face"
+      ]
+    },
+    {
+      "id": "remount-light.jsonl:d-blue",
+      "fields": [
+        "Face",
+        "Shadow",
+        "Bleed",
+        "ShadowOpacity",
+        "MaxHeadroom",
+        "vibrancy"
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "evidence/qualification/native-container/container-dark.jsonl.gz": "a1c787fa00f924f845eb76eb90f7d9578227e9f07bb461349e9bc0297cb66a37",
+    "evidence/qualification/native-container/container-operands-dark.jsonl.gz": "7b8f64aecd760f2b80514a8af4e9ee371393b3dd8c64ed29cf58d201164bfe1a",
+    "evidence/qualification/native-container/container-pair-size-dark.jsonl.gz": "f56d8abf68d2025c37c00dbe4d729f50b5b1d43c35f8e0851910a8b6080b3cd3",
+    "evidence/qualification/native-container/container-size-dark.jsonl.gz": "bf6848cba505e1c8b48ffec1c65059a632f9292060719c8528f97617e64f23e8",
+    "evidence/qualification/native-container/container-size-light.jsonl.gz": "58c00589d6c9e6098173773659e7b421ea6d33ad9aa1966e40fe10cafc38f5e3",
+    "evidence/qualification/native-container/container-variants-dark.jsonl.gz": "04ab07b9d04c0ba264cb0fe35704790d3fb97e7be1cbbf990d3497eefc6a9849",
+    "evidence/qualification/native-container/container-variants-light.jsonl.gz": "f38cff8ce7fa6846d6bd206da6c1bfe7cb522f7e8843c817df646b316483c8f6",
+    "evidence/qualification/native-feedback-v1/reduction-light_32_1_0_0.json": "ca4606ea990680a966df7f16b12504a0a447e50b4895d88371b419b0c16ab10d",
+    "evidence/qualification/native-feedback-v1/reduction-light_64_0_0_1.json": "cee5c959fc1e57f3c8902cce50ed7d4667bd54e3e3ed21a90058e289bfa8680a",
+    "evidence/qualification/native-feedback-v1/reduction-light_64_0_1_0.json": "6b605da8361e4d790ef17d8deaa9e69a441acaedc04523de929440162b4fe840",
+    "evidence/qualification/native-window-appearance-v2/AppearanceProbe.Info.plist": "21c2bdf5b2f3b9612c49ba8e1d7298bf5dce8299b3942082e830246eba15ef50",
+    "evidence/qualification/native-window-appearance-v2/AppearanceProbe.swift": "003812523928c59305b4368f36286a17608f59a1e8b09948cd2459fcd0b55697",
+    "evidence/qualification/native-window-appearance-v2/AppearanceRemount.Info.plist": "2fe06dfff3a92b6719da06f589a33a2105d12edf39b231e19ce7518bcc3b4f72",
+    "evidence/qualification/native-window-appearance-v2/AppearanceRemount.swift": "c63a1993f28d7383322b922d8604da345d3b71fc2487c6beee73d1cc6c9c7208",
+    "evidence/qualification/native-window-appearance-v2/dark-discovery.jsonl.gz": "443b3fb6a8c1eeaff0dfea4cf9b4c6b3fd928b2d26aab35b0a942929f2155a5c",
+    "evidence/qualification/native-window-appearance-v2/dark-held.jsonl.gz": "553ff6bdb9e8015c9af2833f232e8f8fb945773bb8c9820b9b8ec7af4cb2ef56",
+    "evidence/qualification/native-window-appearance-v2/light-discovery.jsonl.gz": "28bd2e926246b767e97472b002105759f11275e5d81509dd2d45f6740caf28f3",
+    "evidence/qualification/native-window-appearance-v2/light-held.jsonl.gz": "ae1c891d02d1d15c50e86810b6319620c093e747ff3736671b2b661cb3cf14a2",
+    "evidence/qualification/native-window-appearance-v2/remount-dark.jsonl.gz": "0dd2f0e3f35ab14c0eb18a645948331073b5438777291bb524dbbdf6dfdf70eb",
+    "evidence/qualification/native-window-appearance-v2/remount-held-dark.jsonl.gz": "f989718e02c2f7af532b8ee2bd80542fc2fd94de5b43b3e1a9f55121c15a431c",
+    "evidence/qualification/native-window-appearance-v2/remount-held-light.jsonl.gz": "1e0842258d657f334c01f07e80e7446e8d5adb43a9f4b6796caa12c0d3d45fea",
+    "evidence/qualification/native-window-appearance-v2/remount-light.jsonl.gz": "8df4e1cfe68af6950adf87fa3837b5c8d4bdf03aa9cac7cb4bdc8099769c396a",
+    "evidence/qualification/native-window-state-v1/app-dark-a.jsonl.gz": "b38ebed5347cb5dfe57b7b75246a29aacb59aef758fc5ee8f684d8b8c1b0268c",
+    "evidence/qualification/native-window-state-v1/app-dark-b.jsonl.gz": "a2a04c1c7026633cbab9aec354ac5f471f22f190ba9202ac64c69cb29d446c63",
+    "evidence/qualification/native-window-state-v1/app-held-a.jsonl.gz": "e0541694ed4f202e73232d9b6ae49d4d1daf9a039a79b119e2b77159dcea173d",
+    "evidence/qualification/native-window-state-v1/app-held-b.jsonl.gz": "414c9b452130ec07a301660fb48a26210f0e2a62dc57f1961947a0f3cded65e7",
+    "evidence/qualification/native-window-state-v1/appkit-dark-a.jsonl.gz": "d88c7663f8f1f08bbc9b9df608aaddc6e2584a53494c2f5bc2014a49a3e54172",
+    "evidence/qualification/native-window-state-v1/appkit-dark-b.jsonl.gz": "a8980d3cf8b8c87431708f4eb0c76f08b810c5d007df9243df039ca9721da9d7",
+    "evidence/qualification/native-window-state-v1/appkit-dark-c.jsonl.gz": "f42678c1f16b2f0931e83a275ea9ecc58a12c6fae6b9fa83b2cb1a26f38567b0",
+    "evidence/qualification/native-window-state-v1/appkit-held-a.jsonl.gz": "5aaefca309f59a6c0545ea83f68872a8f87e3d68f516ebc288d78fbd6510c15f",
+    "evidence/qualification/native-window-state-v1/appkit-held-b.jsonl.gz": "40ca37f0c1e7051df7bf8c04a06a25f3121673faca34a4a41833aac69ac16fca",
+    "evidence/qualification/native-window-state-v1/exploratory-initial.jsonl.gz": "c91062adc2ef6c5c0bbf4ba2a239f720b06e173af63800a4418a4c135cc5f631",
+    "evidence/qualification/native-window-state-v1/loop-dark-a.jsonl.gz": "f1997a76f70676f33cc4d7095f3965e48b3dd14cff33f80a8b69e7df0ecb04af",
+    "evidence/qualification/native-window-state-v1/loop-dark-b.jsonl.gz": "27abb589414eb19e7570de1b6418f8f94a0b4842f1fa40e086472ab1a9872e90",
+    "evidence/qualification/native-window-state-v1/loop-held-a.jsonl.gz": "b8218a639d59ce1b3f9e28f56d49df40f4076f0f0ba806530aa56d9979c4ef41",
+    "evidence/qualification/native-window-state-v1/loop-held-b.jsonl.gz": "9d0742439ad7108a3dfc33435f7a887418ea0341da183d4a0b42276c5b610969",
+    "evidence/qualification/native-window-state-v1/swiftui-dark-a.jsonl.gz": "4d84475ca34178a5fd53c3e79d2cdc7a311f0e45640095b15a10015236cb50a8",
+    "evidence/qualification/native-window-state-v1/swiftui-dark-b.jsonl.gz": "50194dbee8baa8f8243a8ec22b6d9e88948dde770ab7cfecc4c98886beaca5e9",
+    "evidence/qualification/native-window-state-v1/swiftui-held-a.jsonl.gz": "e7a52f6e548f549edb5e1bc8921a1936682bd35781cbf30c1d42fafd5302aba1",
+    "evidence/qualification/native-window-state-v1/swiftui-held-b.jsonl.gz": "05cc658e0ba962c8dd3d55b7604ede45ca6b4e43a471f363cd8c05c780323b03",
+    "evidence/qualification/native-window-state-v1/visible-dark-a.jsonl.gz": "f1cf1f41c94013d75b537bf82bc37716fc1f585d0f89ad76c964e45018d939ce",
+    "evidence/qualification/native-window-state-v1/visible-dark-b.jsonl.gz": "80b5ab66246099a7eb66080242257c6dfb80a952a7de50c776622c8afc0389ed",
+    "evidence/qualification/native-window-state-v1/visible-held-a.jsonl.gz": "2ac92bf3ddf9d7e78a350f7b7e64c1e630488beb5b3c1571be6cef39db491cc5",
+    "evidence/qualification/native-window-state-v1/visible-held-b.jsonl.gz": "eddf8b862b62939bb70ccc5351a67a6ec9cec81a3115b1add14463d48db6f803",
+    "evidence/qualification/window-activation/bindings.json": "919d4cb499e794bea917b9f84df3363bcb06a8655829fb3c0369ee7dc85b5108",
+    "evidence/qualification/window-activation/receipt.json": "ba28165fe2bd90c70b1fa2a61fcde5176f695b8103888e1c0c96222e510ecb57",
+    "native/material-v1/verify.py": "6b2d7f26d56d3f541302aac705993cf3f1679d98ceedf6e4b9ba8f0009d29458",
+    "native/tint-v2/verify.py": "d7d9d6226204c9fb23515726273260a64d6861ecc75d111beff6ae24763f92c8",
+    "native/tint-v4/verify.py": "d3ae4f9d3a2dd4ef4bf133e1873cc3941ba86bfa5a39c9d17f5bddea0c9d3313"
+  },
+  "scope": "Owned public model fields; resolved quantized target/branch and light shadow alpha; retained central binding lane check. No private fractional capture, animation family, source footprint, original draw or automatic light shadow selection."
+}

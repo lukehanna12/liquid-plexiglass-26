@@ -1,0 +1,28 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 194,
+  "channels": 15520,
+  "maxAbsoluteError": 1.7881393432617188e-7,
+  "changedFrames": 32,
+  "lagFrames": 16,
+  "scope": "Observed graph, explicit settled feedback and caller-owned source/Context, regenerated binding and existing optical GPU path; no original compositor draw, native solver elapsed time or fractional active claim",
+  "sourceSHA256": {
+    "evidence/qualification/native-window-appearance-v2/fixtures.json": "5360ab0afb0285223cf246f2fe25123a033348beea4e81dea77fe7f084ac8e02",
+    "scripts/native-window-appearance-fixtures.mjs": "b961632d19ca8298f7ea3f04ef098be2bedd69ccadd2e6a943232db01f2021b9",
+    "scripts/native-window-appearance-gpu.mjs": "d63bfa51a453683e6812ee7a07a7bd9316f5ede5516ea630d6ad05c64918d14f",
+    "scripts/native-window-appearance-parity.mjs": "dc49746883a06a3bb3e91957f79694824b4179ce7972b24c42a092e4841ba7d3",
+    "tests/native_window_appearance_v2.rs": "b14c59a6058a9a7e900fc315ee345894010dd51ad183f543ff8c69828a0621db",
+    "web/window-appearance.mjs": "30bcef5cb558a7486b70f961084b747bf10953e2bb1b02deebaac769dddf74b3",
+    "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+    "web/native-affine.mjs": "ed329e5a9479ebea0e0516f09dcbfa29e659faec26d8452d6e807d80f979b0a9",
+    "rust/window_appearance.rs": "ded956e73be2723ef06782fe3d91e04fb60dbedff717554eef6b17a70538f45d",
+    "rust/native_filter.rs": "a2030ea9af32681f5c692bb5645524777eedbf5c80374b2114ea10c852bbf4dc",
+    "rust/public.rs": "6c81cbf5f492453c520dbced2c26808d7aac67352e39494391bcd55c2cedf979",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985"
+  }
+}

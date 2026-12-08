@@ -8,6 +8,14 @@ const [lr,lg,lb,cbr,cbg,crg,crb,rr,gb,gr,bb]=[0x3e59b3d0,0x3f371759,0x3d93dd98,0
 const [rbias,gbias,bbias]=[0xbf49930c,0x3ea7cb71,0xbf6d844d].map(float);
 export function nativeAffineMatrix(white,black,saturation){
  if(!(white>=0&&white<=1&&black>=0&&black<=1&&saturation>=0&&saturation<=2)||typeof white!=="number"||typeof black!=="number"||typeof saturation!=="number")throw RangeError("Invalid resolved face operands");
+ return affine(white,black,saturation);
+}
+// Separately admitted resolved extended-white window path. Legacy unit guard unchanged.
+export function nativeWindowAffineMatrix(white,black,saturation){
+ if(![white,black,saturation].every(Number.isFinite)||white<0||white>f(1.15)||black<0||black>1||saturation<0||saturation>2)throw RangeError("Invalid resolved window face operands");
+ return affine(white,black,saturation);
+}
+function affine(white,black,saturation){
  white=f(white);black=f(black);saturation=f(saturation);
  const t=f(white-black),q=f(.5-.5*saturation),h=mad(saturation,.5,q);
  const a=mad(t,lr,0),b=mad(t,lg,0),c=mad(t,lb,0);

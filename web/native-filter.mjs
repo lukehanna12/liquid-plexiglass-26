@@ -2,7 +2,7 @@
 // are explicit; no native backdrop reduction or selection law is inferred.
 import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {decodeAirForegroundUniforms} from "./air-foreground.mjs";
-import {nativeAffineMatrix} from "./native-affine.mjs";
+import {nativeAffineMatrix,nativeWindowAffineMatrix} from "./native-affine.mjs";
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {nativeSdfResolvedPrefix} from "./native-field.mjs";
 import {nativeAppKitInactiveMaterial,nativeMaterialScalars,nativeReadbackTransformScale,observedBlurWord} from "./public-scalars.mjs";
@@ -10,15 +10,15 @@ const f=Math.fround;
 const finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
 const sizes={base224:224,sdf264:264,sdf272:272};
-function rows(d,offset,m){
- if(!m||![m.white,m.black].every(unit)||!Number.isFinite(m.saturation)||m.saturation<0||m.saturation>2||!finite(m.premultipliedFill,4)||!m.premultipliedFill.every(unit)||m.premultipliedFill.slice(0,3).some(x=>x>m.premultipliedFill[3]))throw RangeError("Invalid resolved YCC operands");
+function rows(d,offset,m,window=false){
+ if(!m||!(Number.isFinite(m.white)&&m.white>=0&&m.white<=(window?f(1.15):1)&&unit(m.black))||!Number.isFinite(m.saturation)||m.saturation<0||m.saturation>2||!finite(m.premultipliedFill,4)||!m.premultipliedFill.every(unit)||m.premultipliedFill.slice(0,3).some(x=>x>m.premultipliedFill[3]))throw RangeError("Invalid resolved YCC operands");
  const fill=m.premultipliedFill.map(f),scale=f(1-fill[3]);
- const a=nativeAffineMatrix(f(m.white),f(m.black),f(m.saturation)).map(x=>f(x*scale));
+ const a=(window?nativeWindowAffineMatrix:nativeAffineMatrix)(f(m.white),f(m.black),f(m.saturation)).map(x=>f(x*scale));
  for(let i=0;i<3;i++)a[i*5+4]=f(a[i*5+4]+fill[i]);
  for(let i=0;i<3;i++)for(const [j,k] of [0,1,2,4].entries())d.setUint16(offset+i*8+j*2,binary16Bits(a[i*5+k]),true);
 }
 export function resolveNativeFilter(template,inputs){return resolveNativeFilterCore(template,inputs,null);}
-function resolveNativeFilterCore(template,{layout,edr,sourceDimensions,transformScale,selectedSurfaceScale,blurRadius,bleedOpacity,bleedBlurRadius,shadowOpacity,shadowBlurRadius,shadowOffset,face,bleed,shadow,bleedDarken,holdingToneEnabled,clamp,gamma,debugClampOverride=0,resolvedAuxiliaryBlurWords=null}={},analytic=null){
+function resolveNativeFilterCore(template,{layout,edr,sourceDimensions,transformScale,selectedSurfaceScale,blurRadius,bleedOpacity,bleedBlurRadius,shadowOpacity,shadowBlurRadius,shadowOffset,face,bleed,shadow,bleedDarken,holdingToneEnabled,clamp,gamma,debugClampOverride=0,resolvedAuxiliaryBlurWords=null}={},analytic=null,window=false){
  if(!(template instanceof Uint8Array)||!Object.hasOwn(sizes,layout)||template.length!==sizes[layout]||!finite(sourceDimensions,2)||!sourceDimensions.every(x=>Number.isSafeInteger(x)&&x>0&&x<=0xffffffff)||!finite(shadowOffset,2)||![transformScale,selectedSurfaceScale,gamma].every(x=>Number.isFinite(x)&&x>0)||selectedSurfaceScale>1||![blurRadius,bleedBlurRadius,shadowBlurRadius,clamp,debugClampOverride].every(x=>Number.isFinite(x)&&x>=0)||![bleedOpacity,shadowOpacity].every(unit)||typeof bleedDarken!=="boolean"||typeof holdingToneEnabled!=="boolean")throw RangeError("Invalid resolved filter operands");
  if(!Number.isFinite(f(gamma))||f(gamma)<=0||![clamp,debugClampOverride].every(x=>Number.isFinite(f(x))))throw RangeError("Context gamma or clamp outside f32 domain");
  const bytes=Uint8Array.from(template),d=new DataView(bytes.buffer,layout==="base224"?0:48);
@@ -41,7 +41,8 @@ function resolveNativeFilterCore(template,{layout,edr,sourceDimensions,transform
  const aux=(r,o,i)=>o<=0?0:resolvedAuxiliaryBlurWords===null?f(f(f(r)*f(.5))*f(.4)):resolvedAuxiliaryBlurWords[i];
  put(44,aux(bleedBlurRadius,bleedOpacity,0));put(72,aux(shadowBlurRadius,shadowOpacity,1));
  put(64,shadowOffset[0]===0?0:-shadowOffset[0]);put(68,shadowOffset[1]===0?0:-shadowOffset[1]);
- rows(d,80,face);rows(d,104,bleed);rows(d,128,shadow);
+ if(window)put(156,shadow.premultipliedFill[3]);
+ rows(d,80,face,window);rows(d,104,bleed);rows(d,128,shadow);
  half(180,bleedOpacity);half(190,shadowOpacity);
  half(184,bleedDarken?1:-1);half(186,bleedDarken?0:1);
  half(194,holdingToneEnabled?1:0);
@@ -52,6 +53,19 @@ function resolveNativeFilterCore(template,{layout,edr,sourceDimensions,transform
  return Object.freeze({...decoded,bytes,scope:"Resolved selected-input LPH CPU handoff; diagonal finite target path; no automatic native producer or timing law"});
 }
 
+// Window-specific appearance lane writer; every other byte is preserved.
+export function windowAppearanceBytes(template,layout,appearance,gamma){
+ if(!Object.hasOwn(sizes,layout)||!(template instanceof Uint8Array)||template.length!==sizes[layout]||!Number.isFinite(f(gamma))||f(gamma)<=0)throw RangeError("Explicit window appearance binding context required");
+ const bytes=Uint8Array.from(template),d=new DataView(bytes.buffer,layout==="base224"?0:48);
+ rows(d,80,appearance.face,true);rows(d,104,appearance.bleed);rows(d,128,appearance.shadow);
+ d.setFloat32(156,appearance.shadow.premultipliedFill[3],true);
+ d.setUint16(184,binary16Bits(appearance.bleedDarken?1:-1),true);
+ d.setUint16(186,binary16Bits(appearance.bleedDarken?0:1),true);
+ const w=binary16Bits(f(f(appearance.clamp)**f(1/f(gamma))));
+ if((w&0x7c00)===0x7c00)throw RangeError("Filter half exhausted");
+ d.setUint16(200,w,true);
+ return bytes;
+}
 // V1 target-locked, lossless typed ABI transport. These names are the
 // retained LPH field declarations; a word is raw IEEE bits, not a JS float.
 // Padding has no inferred value. The SDF shape lane 3 is preserved even
@@ -148,7 +162,7 @@ export function decodeNativeBindingV1(binding,route){
 // words, never silently inherited from an anonymous template. No source
 // allocation or automatic capture/transform inference is added.
 export function resolveNativeBackgroundBindingV1(binding,inputs,scalar){return resolveBackground(binding,inputs,scalar,null);}
-function resolveBackground(binding,inputs,scalar,analytic){
+function resolveBackground(binding,inputs,scalar,analytic,window=false){
  const s=validateNativeBindingWordsV1(binding);
  if(s.foreground||!scalar||typeof scalar!=="object"||inputs.layout!==binding.layout)throw RangeError("Background binding and scalar producer required");
  const required=["innerAmount","innerHeight","outerAmount","outerHeight","thresholds","bleedAmount","bleedHeight","shadowAmount","shadowHeight","shadowRadius","shadowContribution","blurAlphas","blurDistances","bleedDistances","faceOpacity","shadowDistanceOffset","refractionOpacity","holdingDistances","holdingWhite","preserveHue"];
@@ -177,7 +191,7 @@ function resolveBackground(binding,inputs,scalar,analytic){
  hw("complex_refraction",Number(f(scalar.innerAmount)!==0||f(scalar.outerAmount)!==0||a.some((v,i)=>i>0&&v!==a[i-1])));
  // The earlier producer writes matrices, selected blur, offsets and clamp.
  // shadow_face_opacity is a distinct resolved term, not inputSDRShadowOpacity.
- return resolveNativeFilterCore(packNativeBindingV1({...binding,fields}),inputs,analytic);
+ return resolveNativeFilterCore(packNativeBindingV1({...binding,fields}),inputs,analytic,window);
 }
 // Pass 18: compose the existing bounded material producer with the binding
 // writer. This does not select activation, source, Context or private geometry.
@@ -188,6 +202,12 @@ function materialBackgroundScalars(m){
 export function resolveNativeMaterialBackgroundBindingV1(binding,inputs,{style,scheme,profile,minDimension,maxDimension,displayScale}={}){
  const m=nativeMaterialScalars(style,scheme,profile,minDimension,maxDimension,displayScale),p=m.filter;
  return resolveBackground(binding,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:m.sdrHoldingToneEnabled},materialBackgroundScalars(m),null);
+}
+// Internal window producer: complete explicit source/Context and prefix remain
+// caller-owned. Extended face and SDR shadow base are admitted only here.
+export function resolveWindowMaterialBinding(binding,inputs,m){
+ const p=m.filter;
+ return resolveBackground(binding,{...inputs,blurRadius:p.blurRadius,bleedOpacity:p.bleedOpacity,bleedBlurRadius:p.bleedBlurRadius,shadowOpacity:p.shadowOpacity,shadowBlurRadius:p.shadowBlurRadius,holdingToneEnabled:m.sdrHoldingToneEnabled},materialBackgroundScalars(m),null,true);
 }
 // AIR instruction-level noncontracted IEEE half reference. This is a
 // diagnostic, not a change to the continuous public envelope or a proof of

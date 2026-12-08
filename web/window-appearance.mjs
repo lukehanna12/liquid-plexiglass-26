@@ -8,6 +8,8 @@ import {validateViewport,MAX_FINAL_SAMPLES,MAX_OUTPUT_PIXELS} from "./precision.
 import {decodeAirBackgroundUniforms} from "./air-uniforms.mjs";
 import {vibrantColorMatrix} from "./native-appearance.mjs";
 import {nativeStaticTintGraph} from "./native-tint.mjs";
+import {nativeBackdropFace,resolvedMaterialColor} from "./backdrop-feedback.mjs";
+import {resolveWindowMaterialBinding,windowAppearanceBytes} from "./native-filter.mjs";
 const unit=x=>Number.isFinite(x)&&x>=0&&x<=1;
 const vec=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
 const freeze=o=>Object.freeze(o);
@@ -218,4 +220,61 @@ export function nativeWindowStateBinding(state,{style,size,sourceRect=null,edr=1
 export function nativeWindowStateForeground(state,style){
  const q=materialState(state).committed;
  return windowGlassForeground({style,scheme:q.scheme,active:q.active});
+}
+
+// Explicit settled feedback input, not inferred from requested RGB, wall
+// clock, focus, or a sampled notification-to-observation interval.
+export function nativeWindowFaceClamp(white){
+ const f=Math.fround;
+ if(!Number.isFinite(white)||white<0||white>f(1.15))throw RangeError("Outside resolved window white domain");
+ const w=f(white);
+ return w<=1?1:Math.max(1,resolvedMaterialColor("srgb",[w,w,w,1]).linearRGBA[0]);
+}
+export function nativeWindowResolvedAppearance(state,{style,dimension,feedback=null}={}){
+ const {active,scheme}=materialState(state).committed,f=Math.fround;
+ if(!["clear","regular"].includes(style)||!Number.isFinite(dimension)||dimension<24||dimension>112||dimension>64&&dimension<64.5)throw RangeError("Outside observed window appearance geometry");
+ const compact=style==="regular"&&dimension<=64;
+ let branch=scheme,q=null,alpha=null,blackOverride=null;
+ if(compact){
+  if(!feedback||!unit(feedback.luminance)||!Number.isInteger(feedback.luminance*32))throw RangeError("Explicit settled compact feedback target required");
+  q=feedback.luminance;
+  if(feedback.freshMount===true&&feedback.branch===undefined)branch=q>=(scheme==="dark"?29/32:7/32)?"light":"dark";
+  else if(["dark","light"].includes(feedback.branch)&&feedback.freshMount!==true)branch=feedback.branch;
+  else throw RangeError("Explicit branch or settled fresh mount required");
+  alpha=feedback.shadowFillAlpha??null;blackOverride=feedback.inactiveFaceBlack??null;
+  const residual=!active&&branch==="dark"&&q===.5;
+  if(residual?!unit(blackOverride):blackOverride!==null)throw RangeError("Known inactive dark face residual requires an explicit black operand");
+  if(branch==="light"&&!unit(alpha)||branch==="dark"&&alpha!==null)throw RangeError("Explicit light adaptive shadow alpha required");
+ }else if(feedback!==null)throw RangeError("Static window appearance does not consume adaptive feedback");
+ const light=branch==="light",reg=style==="regular";
+ const matrix=(white,black,saturation,a=0,whiteFill=false)=>freeze({white:f(white),black:f(black),saturation:f(saturation),premultipliedFill:freeze([whiteFill?a:0,whiteFill?a:0,whiteFill?a:0,a].map(f))});
+ let face;
+ if(!reg)face=active?matrix(1.15,.075,1.06):matrix(light?.95:.8,light?.2:.05,1,light?.1:.05,true);
+ else if(!compact)face=matrix(light?(active?1.03:.95):.6,light?.5:.2,1,active?.4:.35,light);
+ else if(active){
+  const black=Math.max(f(.1),Math.min(f(.85),f(q-f(.15))));
+  const white=Math.max(f(.45),Math.min(f(light?1.03:.9),f(q+.45)));
+  const a=Math.max(f(.25),Math.min(f(light?.6:.5),light?f(.75-.5*q):f(.25+f(q*5/14))));
+  face=matrix(white,black,1,a,light);
+ }else{
+  const x=nativeBackdropFace(q,branch);
+  face=matrix(x.white,blackOverride??x.black,x.saturation,x.fill[3],light);
+ }
+ const scalars=nativeMaterialScalars(style,branch,active?"active":"inactive",dimension,dimension,2);
+ const rawShadowAlpha=f(!reg?.1:light?(compact?alpha:.12):0);
+ const shadowAlpha=f(rawShadowAlpha+scalars.filter.sdrShadowOpacity);
+ if(!unit(shadowAlpha))throw RangeError("Combined shadow alpha outside unit domain");
+ const shadow=matrix(reg&&!light?.5:1,0,reg?(light?1.8:1):1.2,shadowAlpha);
+ const bleed=matrix(reg&&!light?.5:1,reg?(light?.9:0):.75,reg&&!light?1:1.2);
+ return freeze({style,scheme,branch,active,dimension,face,shadow,bleed,rawShadowAlpha,bleedDarken:!reg||light,clamp:nativeWindowFaceClamp(face.white),scalars,foreground:windowGlassForeground({style,scheme:branch,active}),scope:"Resolved owned 2x single material; compact target, branch and light shadow alpha explicit; no active source/clock inference"});
+}
+// Exact appearance-only transport into a host-supplied existing binding.
+export function nativeWindowAppearanceBytes(template,layout,state,options,gamma){
+ return windowAppearanceBytes(template,layout,nativeWindowResolvedAppearance(state,options),gamma);
+}
+// Full existing scalar writer plus recovered appearance lanes. Host still
+// resolves source dimensions, texture/Context, scale, prefix and aux blur.
+export function resolveNativeWindowMaterialBindingV2(binding,inputs,state,options){
+ const a=nativeWindowResolvedAppearance(state,options);
+ return resolveWindowMaterialBinding(binding,{...inputs,face:a.face,bleed:a.bleed,shadow:a.shadow,bleedDarken:a.bleedDarken,clamp:a.clamp},a.scalars);
 }

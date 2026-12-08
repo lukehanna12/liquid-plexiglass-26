@@ -209,7 +209,24 @@ fn put_half(b: &mut [u8], i: usize, x: f64) -> Result<()> {
     Ok(())
 }
 fn rows(b: &mut [u8], i: usize, m: Matrix) -> Result<()> {
-    let w = native_face_words(m.white, m.black, m.saturation, m.premultiplied_fill)?;
+    rows_core(b, i, m, false)
+}
+fn rows_core(b: &mut [u8], i: usize, m: Matrix, window: bool) -> Result<()> {
+    let w = if window {
+        let fill = m.premultiplied_fill;
+        if !fill.iter().all(|x| (0. ..=1.).contains(x)) || fill[..3].iter().any(|x| *x > fill[3]) {
+            return Err(Error("invalid resolved window fill"));
+        }
+        let a = crate::public::native_window_affine_matrix(m.white, m.black, m.saturation)?;
+        std::array::from_fn(|r| {
+            std::array::from_fn(|c| {
+                let v = a[r * 5 + [0, 1, 2, 4][c]] * (1. - fill[3]);
+                half_bits(f64::from(if c == 3 { v + fill[r] } else { v }))
+            })
+        })
+    } else {
+        native_face_words(m.white, m.black, m.saturation, m.premultiplied_fill)?
+    };
     for (r, row) in w.iter().enumerate() {
         for (c, w) in row.iter().enumerate() {
             b[i + r * 8 + c * 2..i + r * 8 + c * 2 + 2].copy_from_slice(&w.to_le_bytes());
@@ -228,6 +245,16 @@ fn resolve_core(
     edr: f64,
     q: Inputs,
     analytic: Option<[f64; 4]>,
+) -> Result<Binding> {
+    resolve_core_window(template, layout, edr, q, analytic, false)
+}
+fn resolve_core_window(
+    template: &[u8],
+    layout: Layout,
+    edr: f64,
+    q: Inputs,
+    analytic: Option<[f64; 4]>,
+    window: bool,
 ) -> Result<Binding> {
     if template.len() != layout.size()
         || q.source_dimensions.contains(&0)
@@ -300,7 +327,10 @@ fn resolve_core(
     for (i, x) in q.shadow_offset.into_iter().enumerate() {
         put(b, 64 + i * 4, if x == 0. { 0. } else { -x })?;
     }
-    rows(b, 80, q.face)?;
+    if window {
+        put(b, 156, f64::from(q.shadow.premultiplied_fill[3]))?;
+    }
+    rows_core(b, 80, q.face, window)?;
     rows(b, 104, q.bleed)?;
     rows(b, 128, q.shadow)?;
     put_half(b, 180, q.bleed_opacity)?;
@@ -1132,6 +1162,16 @@ fn resolve_background(
     s: BackgroundScalarsV1,
     analytic: Option<[f64; 4]>,
 ) -> Result<Binding> {
+    resolve_background_core(words, edr, q, s, analytic, false)
+}
+fn resolve_background_core(
+    words: &BindingWordsV1,
+    edr: f64,
+    q: Inputs,
+    s: BackgroundScalarsV1,
+    analytic: Option<[f64; 4]>,
+    window: bool,
+) -> Result<Binding> {
     let layout = words.layout.background()?;
     let mut bytes = words.pack()?;
     let b = &mut bytes[layout.offset()..];
@@ -1204,7 +1244,7 @@ fn resolve_background(
     ] {
         put_half(b, o, v)?;
     }
-    resolve_core(&bytes, layout, edr, q, analytic)
+    resolve_core_window(&bytes, layout, edr, q, analytic, window)
 }
 /// Explicit resolved material extrema; no inferred activation or Context.
 #[derive(Clone, Copy, Debug)]
@@ -1269,6 +1309,58 @@ pub fn resolve_material_background_binding_v1(
         ..q
     };
     resolve_background(words, edr, inputs, material_background_scalars(m), None)
+}
+
+/// Internal window route; actual source/Context and prefix remain explicit.
+pub(crate) fn resolve_window_material_binding(
+    words: &BindingWordsV1,
+    edr: f64,
+    q: Inputs,
+    m: crate::public::NativeMaterialScalars,
+) -> Result<Binding> {
+    let p = m.filter;
+    let inputs = Inputs {
+        blur_radius: p.blur_radius,
+        bleed_opacity: p.bleed_opacity,
+        bleed_blur_radius: p.bleed_blur_radius,
+        shadow_opacity: p.shadow_opacity,
+        shadow_blur_radius: p.shadow_blur_radius,
+        holding_tone_enabled: m.sdr_holding_tone_enabled,
+        ..q
+    };
+    resolve_background_core(
+        words,
+        edr,
+        inputs,
+        material_background_scalars(m),
+        None,
+        true,
+    )
+}
+/// Preserve all explicit nonappearance lanes in the supplied background binding.
+pub(crate) fn window_appearance_bytes(
+    template: &[u8],
+    layout: Layout,
+    face: Matrix,
+    bleed: Matrix,
+    shadow: Matrix,
+    bleed_darken: bool,
+    clamp: f32,
+    gamma: f32,
+) -> Result<Vec<u8>> {
+    if template.len() != layout.size() || !gamma.is_finite() || gamma <= 0. {
+        return Err(Error("explicit window appearance binding context required"));
+    }
+    let mut bytes = template.to_vec();
+    let b = &mut bytes[layout.offset()..];
+    rows_core(b, 80, face, true)?;
+    rows(b, 104, bleed)?;
+    rows(b, 128, shadow)?;
+    put(b, 156, f64::from(shadow.premultiplied_fill[3]))?;
+    put_half(b, 184, if bleed_darken { 1. } else { -1. })?;
+    put_half(b, 186, if bleed_darken { 0. } else { 1. })?;
+    put_half(b, 200, f64::from(clamp.powf(1. / gamma)))?;
+    Ok(bytes)
 }
 
 /// Exact instruction-level noncontracted IEEE half reference; not a native

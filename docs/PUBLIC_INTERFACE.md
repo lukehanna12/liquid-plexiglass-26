@@ -471,3 +471,7 @@ The root and optics bindings additionally expose resolvedMaterialSpringZero, res
 The opt-in owned interaction continuation exposes nativeOwnedHover (ordered rectangular hover callbacks and local point), nativeOwnedPress (serial direct press, disable and observed interruption transitions), and nativeActiveButtonFiniteMatrix (explicit active button foreground half matrix), together with their Rust controls counterparts. These use host-resolved input rather than physical dispatch or automatic native bindings. See [the qualification scope](PASS26_27_HOVER_OPTICS_STRENGTHENING.md).
 
 Pass 28 adds the opt-in nativeWindowMaterialState, requestNativeWindowMaterial, commitNativeWindowMaterial, nativeWindowStateScalars, nativeWindowStateBinding and nativeWindowStateForeground APIs (and Rust window material state methods), exported from root/window components. State facts are host-observed at actual 2x, activity and scheme commit together at an explicit revision, and the captured binding remains limited to 240x48. See [the bounded contract](PASS28_HANDOFF.md).
+
+## Pass 28 appearance strengthening
+
+The opt-in active-window appearance and binding contract is documented in [Pass 28 appearance strengthening](PASS28_APPEARANCE_STRENGTHENING.md). Legacy endpoint and unit-white paths are unchanged.

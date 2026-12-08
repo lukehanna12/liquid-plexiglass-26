@@ -574,3 +574,317 @@ impl NativeWindowMaterialState {
         )
     }
 }
+
+/// Resolved compact feedback target and material branch. The host must supply
+/// the light-branch raw shadow alpha; no private selector or clock is inferred.
+#[derive(Clone, Copy, Debug)]
+pub struct WindowFeedbackV2 {
+    pub luminance: f32,
+    pub branch: Option<Scheme>,
+    pub fresh_mount: bool,
+    pub shadow_fill_alpha: Option<f32>,
+    pub inactive_face_black: Option<f32>,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct WindowAppearanceOptionsV2 {
+    pub style: Style,
+    pub dimension: f64,
+    pub feedback: Option<WindowFeedbackV2>,
+}
+#[derive(Clone, Copy, Debug)]
+pub struct WindowResolvedAppearanceV2 {
+    pub style: Style,
+    pub scheme: Scheme,
+    pub branch: Scheme,
+    pub active: bool,
+    pub dimension: f64,
+    pub face: Matrix,
+    pub shadow: Matrix,
+    pub bleed: Matrix,
+    pub raw_shadow_alpha: f32,
+    pub bleed_darken: bool,
+    pub clamp: f32,
+    pub scalars: crate::public::NativeMaterialScalars,
+    pub foreground: WindowForeground,
+}
+/// Resolved face-white -> graph clamp, using the retained extended sRGB
+/// transfer arithmetic; not the private adaptive input selector.
+pub fn native_window_face_clamp(white: f32) -> Result<f32> {
+    if !(0. ..=1.15f32).contains(&white) {
+        return Err(Error("outside resolved window white domain"));
+    }
+    if white <= 1. {
+        return Ok(1.);
+    }
+    Ok(crate::backdrop_feedback::resolved_material_color(
+        crate::backdrop_feedback::ResolvedMaterialColorSpace::Srgb,
+        [white, white, white, 1.],
+        &[],
+        None,
+    )?
+    .linear_rgba[0]
+        .max(1.))
+}
+impl NativeWindowMaterialState {
+    pub fn resolved_appearance(
+        self,
+        o: WindowAppearanceOptionsV2,
+    ) -> Result<WindowResolvedAppearanceV2> {
+        self.valid()?;
+        let NativeWindowSelection { active, scheme } = self.committed;
+        let WindowAppearanceOptionsV2 {
+            style,
+            dimension,
+            feedback,
+        } = o;
+        if style == Style::Identity
+            || !(24. ..=112.).contains(&dimension)
+            || (dimension > 64. && dimension < 64.5)
+        {
+            return Err(Error("outside observed window appearance geometry"));
+        }
+        let reg = style == Style::Regular;
+        let compact = reg && dimension <= 64.;
+        let (branch, q, alpha, black_override) = if compact {
+            let z = feedback.ok_or(Error("explicit settled compact feedback target required"))?;
+            if !(0. ..=1.).contains(&z.luminance) || (z.luminance * 32.).fract() != 0. {
+                return Err(Error("explicit settled feedback target required"));
+            }
+            let branch = match (z.branch, z.fresh_mount) {
+                (None, true) => {
+                    if z.luminance
+                        >= if scheme == Scheme::Dark {
+                            29. / 32.
+                        } else {
+                            7. / 32.
+                        }
+                    {
+                        Scheme::Light
+                    } else {
+                        Scheme::Dark
+                    }
+                }
+                (Some(v), false) => v,
+                _ => return Err(Error("explicit branch or settled fresh mount required")),
+            };
+            let residual = !active && branch == Scheme::Dark && z.luminance == 0.5;
+            if (if residual {
+                !z.inactive_face_black
+                    .is_some_and(|v| (0. ..=1.).contains(&v))
+            } else {
+                z.inactive_face_black.is_some()
+            }) || match branch {
+                Scheme::Light => !z.shadow_fill_alpha.is_some_and(|v| (0. ..=1.).contains(&v)),
+                Scheme::Dark => z.shadow_fill_alpha.is_some(),
+            } {
+                return Err(Error("explicit unresolved appearance operand required"));
+            }
+            (
+                branch,
+                z.luminance,
+                z.shadow_fill_alpha.unwrap_or(0.),
+                z.inactive_face_black,
+            )
+        } else {
+            if feedback.is_some() {
+                return Err(Error(
+                    "static window appearance does not consume adaptive feedback",
+                ));
+            }
+            (scheme, 0., 0., None)
+        };
+        let light = branch == Scheme::Light;
+        let matrix = |white: f32, black: f32, saturation: f32, a: f32, white_fill: bool| {
+            let c = if white_fill { a } else { 0. };
+            Matrix {
+                white,
+                black,
+                saturation,
+                premultiplied_fill: [c, c, c, a],
+            }
+        };
+        let face = if !reg {
+            if active {
+                matrix(1.15, 0.075, 1.06, 0., false)
+            } else {
+                matrix(
+                    if light { 0.95 } else { 0.8 },
+                    if light { 0.2 } else { 0.05 },
+                    1.,
+                    if light { 0.1 } else { 0.05 },
+                    true,
+                )
+            }
+        } else if !compact {
+            matrix(
+                if light {
+                    if active {
+                        1.03
+                    } else {
+                        0.95
+                    }
+                } else {
+                    0.6
+                },
+                if light { 0.5 } else { 0.2 },
+                1.,
+                if active { 0.4 } else { 0.35 },
+                light,
+            )
+        } else if active {
+            let black = (q - 0.15f32).clamp(0.1, 0.85);
+            let white = ((f64::from(q) + 0.45) as f32).clamp(0.45, if light { 1.03 } else { 0.9 });
+            let a = if light {
+                0.75 - 0.5 * q
+            } else {
+                0.25 + (f64::from(q) * 5. / 14.) as f32
+            }
+            .clamp(0.25, if light { 0.6 } else { 0.5 });
+            matrix(white, black, 1., a, light)
+        } else {
+            let m = crate::backdrop_feedback::native_backdrop_face(q, branch)?;
+            matrix(
+                m.white,
+                black_override.unwrap_or(m.black),
+                m.saturation,
+                m.premultiplied_fill[3],
+                light,
+            )
+        };
+        let scalars = crate::public::native_material_scalars(
+            style,
+            branch,
+            if active {
+                crate::public::ContainerMaterialProfile::Active
+            } else {
+                crate::public::ContainerMaterialProfile::Inactive
+            },
+            dimension,
+            dimension,
+            2.,
+        )?;
+        let raw_shadow_alpha = if !reg {
+            0.1
+        } else if light {
+            if compact {
+                alpha
+            } else {
+                0.12
+            }
+        } else {
+            0.
+        };
+        let shadow_alpha = raw_shadow_alpha + scalars.filter.sdr_shadow_opacity as f32;
+        if !(0. ..=1.).contains(&shadow_alpha) {
+            return Err(Error("combined shadow alpha outside unit domain"));
+        }
+        let shadow = matrix(
+            if reg && !light { 0.5 } else { 1. },
+            0.,
+            if reg {
+                if light {
+                    1.8
+                } else {
+                    1.
+                }
+            } else {
+                1.2
+            },
+            shadow_alpha,
+            false,
+        );
+        let bleed = matrix(
+            if reg && !light { 0.5 } else { 1. },
+            if reg {
+                if light {
+                    0.9
+                } else {
+                    0.
+                }
+            } else {
+                0.75
+            },
+            if reg && !light { 1. } else { 1.2 },
+            0.,
+            false,
+        );
+        Ok(WindowResolvedAppearanceV2 {
+            style,
+            scheme,
+            branch,
+            active,
+            dimension,
+            face,
+            shadow,
+            bleed,
+            raw_shadow_alpha,
+            bleed_darken: !reg || light,
+            clamp: native_window_face_clamp(face.white)?,
+            scalars,
+            foreground: window_glass_foreground(style, branch, active, None, None)?,
+        })
+    }
+    pub fn appearance_bytes(
+        self,
+        template: &[u8],
+        layout: crate::native_filter::Layout,
+        o: WindowAppearanceOptionsV2,
+        gamma: f32,
+    ) -> Result<Vec<u8>> {
+        let a = self.resolved_appearance(o)?;
+        crate::native_filter::window_appearance_bytes(
+            template,
+            layout,
+            a.face,
+            a.bleed,
+            a.shadow,
+            a.bleed_darken,
+            a.clamp,
+            gamma,
+        )
+    }
+    /// Reuse the explicit scalar/geometry writer and recovered appearance
+    /// lanes. Actual source, Context, texture and prefix remain host-owned.
+    pub fn resolve_material_binding(
+        self,
+        words: &crate::native_filter::BindingWordsV1,
+        edr: f64,
+        context: WindowBindingContextV2,
+        o: WindowAppearanceOptionsV2,
+    ) -> Result<crate::native_filter::Binding> {
+        let a = self.resolved_appearance(o)?;
+        let p = a.scalars.filter;
+        let inputs = crate::native_filter::Inputs {
+            source_dimensions: context.source_dimensions,
+            transform_scale: context.transform_scale,
+            selected_surface_scale: context.selected_surface_scale,
+            shadow_offset: context.shadow_offset,
+            gamma: context.gamma,
+            debug_clamp_override: context.debug_clamp_override,
+            resolved_auxiliary_blur_words: context.resolved_auxiliary_blur_words,
+            blur_radius: p.blur_radius,
+            bleed_opacity: p.bleed_opacity,
+            bleed_blur_radius: p.bleed_blur_radius,
+            shadow_opacity: p.shadow_opacity,
+            shadow_blur_radius: p.shadow_blur_radius,
+            face: a.face,
+            bleed: a.bleed,
+            shadow: a.shadow,
+            bleed_darken: a.bleed_darken,
+            holding_tone_enabled: a.scalars.sdr_holding_tone_enabled,
+            clamp: f64::from(a.clamp),
+        };
+        crate::native_filter::resolve_window_material_binding(words, edr, inputs, a.scalars)
+    }
+}
+/// Explicit unresolved capture and Context inputs, never guessed from a window.
+#[derive(Clone, Copy, Debug)]
+pub struct WindowBindingContextV2 {
+    pub source_dimensions: [u32; 2],
+    pub transform_scale: f64,
+    pub selected_surface_scale: f64,
+    pub shadow_offset: Vec2,
+    pub gamma: f64,
+    pub debug_clamp_override: f64,
+    pub resolved_auxiliary_blur_words: Option<Vec2>,
+}

@@ -722,3 +722,14 @@ export function commitNativeWindowMaterial(state:NativeWindowMaterialState,revis
 export function nativeWindowStateScalars(state:NativeWindowMaterialState,style:OpticalStyle,minDimension:number,maxDimension:number):NativeMaterialScalars;
 export function nativeWindowStateBinding(state:NativeWindowMaterialState,options:{style:OpticalStyle;size:Vec2;sourceRect?:Rect|null;edr?:number}):ReturnType<typeof nativeWindowCapturedBinding>;
 export function nativeWindowStateForeground(state:NativeWindowMaterialState,style:OpticalStyle):ReturnType<typeof windowGlassForeground>;
+
+
+/** Explicit settled material branch and quantized feedback target; light shadow alpha remains host-resolved. */
+export interface WindowFeedbackV2 {luminance:number;branch?:Scheme;freshMount?:boolean;shadowFillAlpha?:number|null;inactiveFaceBlack?:number|null}
+export interface WindowAppearanceOptionsV2 {style:OpticalStyle;dimension:number;feedback?:WindowFeedbackV2|null}
+export interface WindowResolvedAppearanceV2 {readonly style:OpticalStyle;readonly scheme:Scheme;readonly branch:Scheme;readonly active:boolean;readonly dimension:number;readonly face:ResolvedFilterMatrix;readonly shadow:ResolvedFilterMatrix;readonly bleed:ResolvedFilterMatrix;readonly rawShadowAlpha:number;readonly bleedDarken:boolean;readonly clamp:number;readonly scalars:NativeMaterialScalars;readonly foreground:ReturnType<typeof windowGlassForeground>;readonly scope:string}
+export type WindowBindingContextV2 = Omit<ResolvedFilterInputs,"blurRadius"|"bleedOpacity"|"bleedBlurRadius"|"shadowOpacity"|"shadowBlurRadius"|"face"|"bleed"|"shadow"|"bleedDarken"|"holdingToneEnabled"|"clamp">;
+export function nativeWindowFaceClamp(white:number):number;
+export function nativeWindowResolvedAppearance(state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2):WindowResolvedAppearanceV2;
+export function nativeWindowAppearanceBytes(template:Uint8Array,layout:ResolvedFilterInputs["layout"],state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2,gamma:number):Uint8Array;
+export function resolveNativeWindowMaterialBindingV2(binding:NativeBindingWordsV1,inputs:WindowBindingContextV2,state:NativeWindowMaterialState,options:WindowAppearanceOptionsV2):ReturnType<typeof resolveNativeFilter>;

@@ -2123,7 +2123,9 @@ pub mod components {
         pub use crate::window_appearance::WindowForeground;
         pub use crate::window_appearance::WindowTransition;
         pub use crate::window_appearance::{
-            NativeWindowMaterialState, NativeWindowObservation, NativeWindowSelection,
+            native_window_face_clamp, NativeWindowMaterialState, NativeWindowObservation,
+            NativeWindowSelection, WindowAppearanceOptionsV2, WindowBindingContextV2,
+            WindowFeedbackV2, WindowResolvedAppearanceV2,
         };
     }
 }

@@ -21,3 +21,8 @@ export {commitNativeWindowMaterial} from "./index.mjs";
 export {nativeWindowStateScalars} from "./index.mjs";
 export {nativeWindowStateBinding} from "./index.mjs";
 export {nativeWindowStateForeground} from "./index.mjs";
+
+export {nativeWindowFaceClamp} from "./index.mjs";
+export {nativeWindowResolvedAppearance} from "./index.mjs";
+export {nativeWindowAppearanceBytes} from "./index.mjs";
+export {resolveNativeWindowMaterialBindingV2} from "./index.mjs";

@@ -294,6 +294,23 @@ pub fn native_affine_matrix(white: f32, black: f32, saturation: f32) -> Result<[
     {
         return Err(Error("invalid resolved native face inputs"));
     }
+    affine_matrix(white, black, saturation)
+}
+/// Separate resolved extended-white window domain; legacy unit guard unchanged.
+pub(crate) fn native_window_affine_matrix(
+    white: f32,
+    black: f32,
+    saturation: f32,
+) -> Result<[f32; 20]> {
+    if !(0. ..=1.15f32).contains(&white)
+        || !(0. ..=1.).contains(&black)
+        || !(0. ..=2.).contains(&saturation)
+    {
+        return Err(Error("invalid resolved window face operands"));
+    }
+    affine_matrix(white, black, saturation)
+}
+fn affine_matrix(white: f32, black: f32, saturation: f32) -> Result<[f32; 20]> {
     let [lr, lg, lb, cbr, cbg, crg, crb, rr, gb, gr, bb, rbias, gbias, bbias] = [
         0x3e59b3d0, 0x3f371759, 0x3d93dd98, 0xbdeab368, 0xbec55326, 0xbee88ce7, 0xbd3b98c8,
         0x3fc9930c, 0xbe3fd1dd, 0xbeefadf3, 0x3fed844d, 0xbf49930c, 0x3ea7cb71, 0xbf6d844d,

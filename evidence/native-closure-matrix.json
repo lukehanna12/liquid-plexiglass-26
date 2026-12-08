@@ -927,7 +927,11 @@
         "docs/BACKDROP_FEEDBACK.md",
         "docs/NATIVE_FEEDBACK_V1.md",
         "evidence/qualification/native-feedback-v1/receipt.json",
-        "evidence/qualification/native-feedback-v1/gpu-receipt.json"
+        "evidence/qualification/native-feedback-v1/gpu-receipt.json",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -989,7 +993,11 @@
         "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-tint-v4/receipt.json",
         "evidence/qualification/native-tint-v4/webgpu-apple.json",
-        "native/tint-v4/verify.py"
+        "native/tint-v4/verify.py",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1029,7 +1037,11 @@
         "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-tint-v4/receipt.json",
         "evidence/qualification/native-tint-v4/webgpu-apple.json",
-        "native/tint-v4/verify.py"
+        "native/tint-v4/verify.py",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1102,7 +1114,11 @@
         "evidence/qualification/native-window-state-v1/receipt.json",
         "native/window-state-v1/verify.py",
         "tests/native-window-state-v1.test.mjs",
-        "tests/native_window_state_v1.rs"
+        "tests/native_window_state_v1.rs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1152,7 +1168,11 @@
         "native/container-v1/verify-transition-physical.py",
         "tests/native-container-transition-strengthening.test.mjs",
         "tests/native_container_transition_strengthening.rs",
-        "scripts/native-container-transition-strengthening-gpu-check.mjs"
+        "scripts/native-container-transition-strengthening-gpu-check.mjs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1629,7 +1649,11 @@
         "docs/NATIVE_TINT_V4.md",
         "evidence/qualification/native-tint-v4/receipt.json",
         "evidence/qualification/native-tint-v4/webgpu-apple.json",
-        "native/tint-v4/verify.py"
+        "native/tint-v4/verify.py",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "retained-private",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1723,7 +1747,11 @@
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
-        "docs/PASS20_HANDOFF.md"
+        "docs/PASS20_HANDOFF.md",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1839,7 +1867,11 @@
         "tests/native_window_state_v1.rs",
         "evidence/qualification/native-window-state-v1/physical-gpu.json",
         "scripts/native-window-state-gpu.mjs",
-        "scripts/native-window-state-parity.mjs"
+        "scripts/native-window-state-parity.mjs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1882,7 +1914,11 @@
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
-        "docs/PASS20_HANDOFF.md"
+        "docs/PASS20_HANDOFF.md",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -1922,7 +1958,11 @@
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
-        "docs/PASS20_HANDOFF.md"
+        "docs/PASS20_HANDOFF.md",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -2275,7 +2315,11 @@
         "evidence/qualification/native-animation-strengthening-v1/physical-frames.json",
         "native/temporal-frame-v1/strengthening.py",
         "tests/native-temporal-frame.test.mjs",
-        "tests/native_temporal_frame.rs"
+        "tests/native_temporal_frame.rs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "cpu-resolved",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -3491,7 +3535,11 @@
         "tests/native-owned-active-v2.test.mjs",
         "tests/native_owned_active_v2.rs",
         "evidence/qualification/native-owned-active-v2/residual-review.json",
-        "native/interaction-v2/residuals.py"
+        "native/interaction-v2/residuals.py",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-source-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -3771,7 +3819,11 @@
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-frame-v1/webgpu-apple.json",
-        "docs/PASS20_HANDOFF.md"
+        "docs/PASS20_HANDOFF.md",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -3799,7 +3851,11 @@
         "evidence/qualification/native-appearance-finite-v1/portable-zero-counterexample.json",
         "evidence/qualification/native-spatial-highlight-v1/receipt.json",
         "evidence/qualification/native-spatial-highlight-gate-v1/receipt.json",
-        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json"
+        "evidence/qualification/native-spatial-highlight-gate-v1/webgpu-apple.json",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "native-gpu-semantics",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -3911,7 +3967,11 @@
         "evidence/qualification/native-window-state-v1/receipt.json",
         "native/window-state-v1/verify.py",
         "tests/native-window-state-v1.test.mjs",
-        "tests/native_window_state_v1.rs"
+        "tests/native_window_state_v1.rs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -5021,7 +5081,11 @@
         "evidence/qualification/native-window-state-v1/receipt.json",
         "native/window-state-v1/verify.py",
         "tests/native-window-state-v1.test.mjs",
-        "tests/native_window_state_v1.rs"
+        "tests/native_window_state_v1.rs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
@@ -5051,7 +5115,11 @@
         "tests/native_window_state_v1.rs",
         "evidence/qualification/native-window-state-v1/physical-gpu.json",
         "scripts/native-window-state-gpu.mjs",
-        "scripts/native-window-state-parity.mjs"
+        "scripts/native-window-state-parity.mjs",
+        "docs/PASS28_APPEARANCE_STRENGTHENING.md",
+        "evidence/qualification/native-window-appearance-v2/receipt.json",
+        "native/window-appearance-v2/verify.py",
+        "evidence/qualification/native-window-appearance-v2/physical-gpu.json"
       ],
       "measurementDomain": "active-window-analysis",
       "precisionContract": "evidence/native-numeric-contract.json",
