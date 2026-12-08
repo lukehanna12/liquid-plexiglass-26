@@ -652,7 +652,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "4cffb93852955068ba8bc7093c85403be278a46a",
+      "gitBlob": "6ab71c88c8044842dfffd5141ed495299f3652c9",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
@@ -1548,8 +1548,8 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "2cc3764ad49bad40dbfba18a69290cfdf7092530",
-      "line": 94,
+      "gitBlob": "bd9bbbdd59bd00fbfefb15b35e3adfe5024bbfed",
+      "line": 155,
       "anchor": "export function linkPortableFragmentKernels(",
       "classification": "portable",
       "scope": "Portable f32 helper operand projection, dynamic lane access inlining, guaranteed coverage branch elimination and invocation-local bit-identical source sample reuse. Arithmetic order, validity checks, retained native kernels and default general path unchanged. Exact same-device Apple Metal and SwiftShader comparison on analytic and real texture inputs."

@@ -27,6 +27,7 @@ test("native browser bundle retains exact old build bytes; extensions are separa
   assert.deepEqual(compact.general,linkPortableFragmentKernels(air,appearance));
   assert.deepEqual(compact.optimized,linkPortableFragmentKernels(air,appearance,{optimize:true}));
   assert.deepEqual(compact.opaque,linkPortableFragmentKernels(air,appearance,{optimize:true,opaqueOnly:true}));
+  assert.deepEqual(compact.opaqueRgb,linkPortableFragmentKernels(air,appearance,{optimize:true,opaqueOnly:true,opaqueRgbSource:true,packedAppearance:true}));
   assert.deepEqual(compact.clockProfile,nativeClockGlassProfile("settled"));
   assert.deepEqual(compact.sourceSHA256,nativeReport.portableFragment.sourceSHA256);
   assert.ok(nativeReport.portableFragment.generalBytes<nativeReport.portableFragment.originalBytes);

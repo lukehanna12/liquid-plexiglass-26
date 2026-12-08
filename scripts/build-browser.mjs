@@ -46,6 +46,7 @@ export async function buildBrowser(output=resolve(root,"dist"),{features=[],sour
   const general=linkPortableFragmentKernels(...args);
   const optimized=linkPortableFragmentKernels(...args,{optimize:true});
   const opaque=linkPortableFragmentKernels(...args,{optimize:true,opaqueOnly:true});
+  const opaqueRgb=linkPortableFragmentKernels(...args,{optimize:true,opaqueOnly:true,opaqueRgbSource:true,packedAppearance:true});
   const profile=nativeClockGlassProfile("settled");
   const sourceSHA256=Object.fromEntries([air,appearance,linkSource,clockSource].map((b,i)=>[portableSources[i],createHash("sha256").update(b).digest("hex")]));
   const text=[
@@ -54,12 +55,13 @@ export async function buildBrowser(output=resolve(root,"dist"),{features=[],sour
    "export const general=Object.freeze("+JSON.stringify(general)+");",
    "export const optimized=Object.freeze("+JSON.stringify(optimized)+");",
    "export const opaque=Object.freeze("+JSON.stringify(opaque)+");",
+   "export const opaqueRgb=Object.freeze("+JSON.stringify(opaqueRgb)+");",
    "export const clockProfile="+JSON.stringify(profile)+";",
    "export const sourceSHA256=Object.freeze("+JSON.stringify(sourceSHA256)+");",""
   ].join("\n");
   await writeFile(join(output,portableAsset),text);
   emittedAssets.push(portableAsset);
-  portableFragment={file:portableAsset,sourceSHA256,generalBytes:Buffer.byteLength(general.air+general.appearance),optimizedBytes:Buffer.byteLength(optimized.air+optimized.appearance),opaqueBytes:Buffer.byteLength(opaque.air+opaque.appearance),originalBytes:air.length+appearance.length};
+  portableFragment={file:portableAsset,sourceSHA256,generalBytes:Buffer.byteLength(general.air+general.appearance),optimizedBytes:Buffer.byteLength(optimized.air+optimized.appearance),opaqueBytes:Buffer.byteLength(opaque.air+opaque.appearance),opaqueRgbBytes:Buffer.byteLength(opaqueRgb.air+opaqueRgb.appearance),originalBytes:air.length+appearance.length};
  }
  const live=new Set([...Object.keys(result.metafile.outputs).map(f=>f.split("/").at(-1)),...emittedAssets,"distribution-report.json"]);
  for(const f of existing)if(!live.has(f))await unlink(join(output,f));

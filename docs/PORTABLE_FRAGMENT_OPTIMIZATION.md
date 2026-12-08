@@ -56,3 +56,45 @@ record 6,553,600 comparisons with zero differences in total. Timing
 is interleaved on the same device; hosted timing is descriptive, not
 a universal performance guarantee. Native finite paths are not
 silently substituted, and these are not new native equivalence claims.
+
+## Bounded opaque RGB and packed appearance
+
+The linker now exposes two separately opted-in, portable feature families:
+* opaqueRgbSource: the full-coverage AIR evaluator with unit source alpha,
+  finite canonical nonnegative source RGB in [0,65504], finite intermediate
+  calculations, and outer/holding interpolation factors in [0,1].
+  It preserves the diagnostic and status lanes, removes redundant unit-alpha
+  arithmetic, skips the second pure sample only when its weight is zero,
+  and skips the finite face matrix only at zero opacity. Callers must
+  establish the source contract, canonical zeros, and finite products.
+* packedAppearance: the original appearance operation with prepacked
+  four-component rows and biases, retaining the dynamic dot-product loop.
+  A separate diagonal operation is admitted only for unit-alpha source and
+  destination, unit opacity, identity alpha row, zero cross terms, no
+  clamp, and canonical nonnegative RGB, scales and biases in [0,1].
+
+Both are emitted by the ordinary full/WebGPU browser build in the
+opaqueRgb artifact export. Existing general, optimized and opaque
+entrypoints remain unchanged. These additional assumptions are not
+inferred from a viewport, website, or GPU vendor. Consumers must select
+the qualified variant only when the producer establishes its contract;
+otherwise they use the existing general or opaque path. Future source
+revisions regenerate the variants automatically. Changes to the guarded
+arithmetic fail closed and require renewed qualification. No render
+result, geometry, or optical sample is retained between invocations.
+
+The independent GPU check compares 65,536 queries per backend, including
+zero face opacity, zero source channels, mixed holding, refraction,
+nonzero LOD and all result/diagnostic/status words, plus full packed
+and diagonal matrix returns. The local Apple Metal and SwiftShader
+receipts contain 2,621,440 equal 32-bit words in total.
+
+The paired integration measurements retain all samples from two 40-draw
+runs for each viewport. Both implementations used the same device,
+textures, geometry, render target and GPU timestamps; optional optical
+sample caching was disabled. The LP26 output hashes matched the prior
+LP26 output in each run. Pooled medians beat the legacy comparator at all
+three sizes, but margins are narrow and the first desktop run lost.
+The mobile viewport is desktop Apple GPU emulation, not a physical phone.
+The integration measurement is not a claim of universal GPU performance
+or native render-state equivalence.

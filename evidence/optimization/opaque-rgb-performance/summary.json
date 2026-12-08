@@ -1,0 +1,36 @@
+{
+  "comparison": "Paired same-device render pass timestamps; 2 runs of 40 draws per variant per viewport; source pixels and geometry shared, optional optical sample cache disabled. Not physical mobile hardware.",
+  "sourceGitBlob": "bd9bbbdd59bd00fbfefb15b35e3adfe5024bbfed",
+  "viewports": {
+    "desktop": {
+      "samplesPerVariant": 80,
+      "pooledMedianMS": {
+        "base": 3.1145575,
+        "legacy": 2.743791,
+        "candidate": 2.7121455
+      },
+      "allLP26HashesEqual": true,
+      "bothRunsBeatLegacy": false
+    },
+    "wide": {
+      "samplesPerVariant": 80,
+      "pooledMedianMS": {
+        "base": 4.991757,
+        "legacy": 4.071167,
+        "candidate": 4.0162095
+      },
+      "allLP26HashesEqual": true,
+      "bothRunsBeatLegacy": true
+    },
+    "mobile": {
+      "samplesPerVariant": 80,
+      "pooledMedianMS": {
+        "base": 5.4448755,
+        "legacy": 4.3112885,
+        "candidate": 4.255935
+      },
+      "allLP26HashesEqual": true,
+      "bothRunsBeatLegacy": true
+    }
+  }
+}

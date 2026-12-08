@@ -29,3 +29,19 @@ test("portable fragment linker retains only reachable portable equations and the
  assert.throws(()=>linkPortableFragmentKernels(a,b,{optimize:false,opaqueOnly:true}));
  assert.deepEqual(linkPortableFragmentKernels(a,b),base);
 });
+
+test("explicit opaque RGB and row-packed variants do not change existing contracts",()=>{
+ const a=source("air-optics"),b=source("native-appearance");
+ const old=linkPortableFragmentKernels(a,b,{optimize:true,opaqueOnly:true});
+ const fast=linkPortableFragmentKernels(a,b,{optimize:true,opaqueOnly:true,opaqueRgbSource:true,packedAppearance:true});
+ assert.match(fast.air,/fn lpAir_evaluateOpaqueRgbSource\(/);
+ assert.ok(fast.air.includes(old.air.slice(old.air.indexOf("fn lpAir_evaluateOpaque(")).trim()));
+ assert.match(fast.appearance,/fn lpAppearance_vibrantRows\(/);
+ assert.match(fast.appearance,/fn lpAppearance_vibrantDiagonalOpaque\(/);
+ assert.throws(()=>linkPortableFragmentKernels(a,b,{opaqueRgbSource:true}),/requires optimize/);
+ assert.throws(()=>linkPortableFragmentKernels(a,b,{packedAppearance:true}),/requires optimize/);
+ assert.throws(()=>linkPortableFragmentKernels(a.replace("let rgb=src.rgb/max(src.a,EPS);","let rgb=src.rgb/max(src.a,EPS)+vec3<f32>(0.0);"),b,{optimize:true,opaqueRgbSource:true}),/requalification/);
+ assert.throws(()=>linkPortableFragmentKernels(a,b.replace("var color=m.rgb*alpha;","var color=m.rgb*alpha+vec3<f32>(0.0);"),{optimize:true,packedAppearance:true}),/requalification/);
+ assert.throws(()=>linkPortableFragmentKernels(a.replace("abs(x)<vec3<f32>(EPS)","abs(x)<=vec3<f32>(EPS)"),b,{optimize:true,opaqueRgbSource:true}),/requalification/);
+ assert.deepEqual(linkPortableFragmentKernels(a,b,{optimize:true,opaqueOnly:true}),old);
+});
