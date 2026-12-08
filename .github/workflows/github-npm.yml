@@ -130,9 +130,9 @@ jobs:
           # the initial explicit publication of an earlier qualified release.
           # Read the tag map, not a missing-tag npm view error JSON object.
           # Registry failures must fail the publication, never silently skip promotion.
-          npm view "$name" dist-tags --json --prefer-online --registry https://npm.pkg.github.com > "$RUNNER_TEMP/dist-tags.json"
+          npm dist-tag ls "$name" --registry https://npm.pkg.github.com > "$RUNNER_TEMP/dist-tags.txt"
           new_run=$(jq -r .run_number "$RUNNER_TEMP/quality-run.json")
-          selected=$(node "$GITHUB_WORKSPACE/scripts/qualified-registry-tag.mjs" "$RUNNER_TEMP/dist-tags.json" "$version" "$new_run")
+          selected=$(node "$GITHUB_WORKSPACE/scripts/qualified-registry-tag.mjs" "$RUNNER_TEMP/dist-tags.txt" "$version" "$new_run")
           if [[ "$selected" == "$version" ]]; then
             npm dist-tag add "$name@$version" latest-qualified --registry https://npm.pkg.github.com
           else
