@@ -57,9 +57,21 @@ export function sampleBGRA8MipFloat32(levels,u,v,lod,c){
 export function nativePublicBlitBGRA8Downsample(bytes,width,height){
  if(!(bytes instanceof Uint8Array)||![width,height].every(n=>Number.isSafeInteger(n)&&n>0&&n<=4096)||Math.max(width,height)<2||bytes.length!==width*height*4)throw RangeError("Invalid public BGRA8 mip source");
  const w=Math.max(1,Math.floor(width/2)),h=Math.max(1,Math.floor(height/2)),values=new Uint8Array(w*h*4);
- const level={width,height,values:bytes};
- for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let c=0;c<4;c++){
-  values[(y*w+x)*4+c]=unormByte(sampleBGRA8MipFloat32([level],f((x+.5)/w),f((y+.5)/h),0,c));
+ // The single-level LOD is exactly zero, so the second contribution is
+ // zero for every validated byte. Resolve the Q8 axes and Q16 weights
+ // once per destination pixel, not once per channel. All sums are exact
+ // integers below 2^32; retain the final rounding and f32 transport.
+ for(let y=0;y<h;y++){
+  const [d,e,q]=axis(f((y+.5)/h),height);
+  for(let x=0;x<w;x++){
+   const [a,b,p]=axis(f((x+.5)/w),width),t=weightsQ16(p,q,64);
+   const i0=(d*width+a)*4,i1=(d*width+b)*4,i2=(e*width+a)*4,i3=(e*width+b)*4;
+   const dst=(y*w+x)*4;
+   for(let c=0;c<4;c++){
+    const z=bytes[i0+c]*t[0]+bytes[i1+c]*t[1]+bytes[i2+c]*t[2]+bytes[i3+c]*t[3];
+    values[dst+c]=unormByte(f(Math.floor((z+2048)/4096)/4080));
+   }
+  }
  }
  return {width:w,height:h,values};
 }
@@ -82,23 +94,34 @@ function prepareEncodedDecode(format){
  if(format===1&&!srgb12)srgb12=Uint16Array.from({length:256},(_,i)=>Math.floor(signedDecode(i/255)*4095+.5));
  if(format===3&&!xr13)xr13=Int16Array.from({length:1024},(_,i)=>Math.floor(signedDecode((i-384)/510)*8192+.5));
 }
-function encodedCode(level,u,v,r,c,format){
- const {values:src,width:w,height:h}=level,[a,b,p]=axis(u,w),[d,e,q]=axis(v,h),t=weightsQ16(p,q,r);
- const xr=format>=2,shift=c===3?0:[0,4,3,7][format];
- const at=(x,y)=>{
-  const i=((y*w+x)*4+c)*(xr?2:1),code=xr?(src[i]+256*src[i+1])>>6:src[i];
-  return c===3?(xr?Math.min(894,Math.max(384,code)):code):format===1?srgb12[code]:format===3?xr13[code]:code;
- };
- return [at(a,d),at(b,d),at(a,e),at(b,e)].reduce((s,x,i)=>s+Math.floor(x*t[i]/2**shift),0);
+// Resolve coordinates and fixed-point weights once for the four channels.
+// No retained sample state: these operands belong to this invocation only.
+function encodedFootprint(level,u,v,r){
+ const {values:src,width:w,height:h}=level,[a,b,p]=axis(u,w),[d,e,q]=axis(v,h);
+ return {src,indices:[(d*w+a)*4,(d*w+b)*4,(e*w+a)*4,(e*w+b)*4],t:weightsQ16(p,q,r)};
 }
-function encodedValue(levels,u,v,lod,c,format){
- const [a,b,r]=lodState(lod,levels.length-1);
- const sum=encodedCode(levels[a],u,v,64-r,c,format)+encodedCode(levels[b],u,v,r,c,format);
+function encodedCode({src,indices,t},c,format){
+ const xr=format>=2,shift=c===3?0:[0,4,3,7][format];
+ let sum=0;
+ for(let j=0;j<4;j++){
+  const i=(indices[j]+c)*(xr?2:1),code=xr?(src[i]+256*src[i+1])>>6:src[i];
+  const x=c===3?(xr?Math.min(894,Math.max(384,code)):code):format===1?srgb12[code]:format===3?xr13[code]:code;
+  sum+=Math.floor(x*t[j]/2**shift);
+ }
+ return sum;
+}
+function encodedValue(a,b,c,format){
+ const sum=encodedCode(a,c,format)+encodedCode(b,c,format);
  if(format>=2&&c===3)return (Math.floor((sum+4096)/8192)-3072)/4080;
  if(format===1&&c!==3)return Math.floor((sum+2048)/4096)/4095;
  if(format===3)return Math.floor((sum+256)/512)/8192;
  if(format===2)return (Math.floor((sum+256)/512)-6144)/8160;
  return Math.floor((sum+2048)/4096)/4080;
+}
+// Internal four-channel path for an already validated immutable AIR source.
+export function sampleBGRA8MipRGBA(levels,u,v,lod,narrow){
+ const [lo,hi,r]=lodState(lod,levels.length-1),a=encodedFootprint(levels[lo],u,v,64-r),b=encodedFootprint(levels[hi],u,v,r);
+ return [2,1,0,3].map(c=>{const x=encodedValue(a,b,c,0);return narrow?half(x):f(x);});
 }
 // XR sRGB RGB is Q13 and its half return rounds midpoint ties away from zero.
 function xrHalf(x){
@@ -121,8 +144,10 @@ export class NativeEncodedMipTexture{
  }
  #sample(u,v,lod,narrow){
   if(![u,v,lod].every(Number.isFinite))throw RangeError("Finite encoded sample coordinates required");
+  const [lo,hi,r]=lodState(lod,this.#levels.length-1);
+  const a=encodedFootprint(this.#levels[lo],u,v,64-r),b=encodedFootprint(this.#levels[hi],u,v,r);
   return [2,1,0,3].map(c=>{
-   const x=encodedValue(this.#levels,u,v,lod,c,this.#format);
+   const x=encodedValue(a,b,c,this.#format);
    return narrow?(this.#format===3&&c!==3?xrHalf(x):half(x)):f(x);
   });
  }

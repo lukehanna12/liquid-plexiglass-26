@@ -708,7 +708,7 @@
     },
     {
       "path": "web/air-mip-source.mjs",
-      "gitBlob": "7245fa83cf19df373e6456216981c19235d10ee8",
+      "gitBlob": "68a5b02601277088584644ab9257c8f5f5d18cec",
       "line": 1,
       "anchor": "// A fixed, explicit mip lattice. Continuous normalized sampling is independent",
       "classification": "portable",
@@ -724,7 +724,7 @@
     },
     {
       "path": "web/air-optics.mjs",
-      "gitBlob": "8d772edbe460b62caa38003fe3550d9551c5d26b",
+      "gitBlob": "633aa811d5034c50a51425e01ca4899a376bf70e",
       "line": 1,
       "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
       "classification": "bounded-native",
@@ -1108,7 +1108,7 @@
     },
     {
       "path": "web/bgra8-sampler.mjs",
-      "gitBlob": "bd24413aec3f51659bd652c43e8337088b54adbf",
+      "gitBlob": "228986ccf3f50964db7549829fba0e9e3c94df9d",
       "line": 1,
       "anchor": "// Finite native BGRA8 (encoded UNORM, not linear-light) normalized clamp-edge sampler.",
       "classification": "bounded-native",
@@ -1148,7 +1148,7 @@
     },
     {
       "path": "web/canvas.mjs",
-      "gitBlob": "b1c754405b58fa65a02942436427a784b886837d",
+      "gitBlob": "afbade9705c8b7dc4d7817aac2cfa7747d7afe9e",
       "line": 1,
       "anchor": "import {packPrefix,WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "host",
@@ -1204,7 +1204,7 @@
     },
     {
       "path": "web/control-gpu.mjs",
-      "gitBlob": "d329b7d3e4226c15a73ae235d9cc4d712f5706b1",
+      "gitBlob": "fd50e08ec2c56a650f1ed24621d17c57f57494be",
       "line": 1,
       "anchor": "// Continuous rounded-rectangle control layers, final-sample GPU evaluation.",
       "classification": "mixed",
@@ -1292,7 +1292,7 @@
     },
     {
       "path": "web/half-sampler.mjs",
-      "gitBlob": "70f38167ebc4fc66bfa7dbc259e3f6e2211ada8d",
+      "gitBlob": "cee7c54932bae9dd9ee0d1e5a539187bb3208001",
       "line": 1,
       "anchor": "// M2/G14G finite RGBA16Float sampler arithmetic. Not native Glass shader closure.",
       "classification": "bounded-native",
@@ -1332,7 +1332,7 @@
     },
     {
       "path": "web/native-appearance.mjs",
-      "gitBlob": "7b1d32ec274e91b8a0f382d5458fce60135fe662",
+      "gitBlob": "8e1076262179203d9bbbb7f7c0f7987ffc04a76b",
       "line": 1,
       "anchor": "// Continuous counterparts of target QuartzCore fixed_frag_lph_cph AIR helpers.",
       "classification": "bounded-native",
@@ -1348,7 +1348,7 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
+      "gitBlob": "9fde6e09505fa987d50692d5b85afa3d598eb491",
       "line": 4,
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "classification": "host",
@@ -1420,7 +1420,7 @@
     },
     {
       "path": "web/output-color.mjs",
-      "gitBlob": "59f1b7a32a724b7e1e005bfb0f4bddaec2d1ad7e",
+      "gitBlob": "ed584436973c553f93c3dfadb2b1d796fcfe5881",
       "line": 1,
       "anchor": "// Explicit standalone color operations. Not a recovered runtime compositor chain.",
       "classification": "bounded-native",

@@ -34,9 +34,15 @@ export function validateAirUniforms(u){
  u.blurDistances.some((v,i)=>i>0&&(v<u.blurDistances[i-1]||v===u.blurDistances[i-1]&&u.blurWeights[i]!==0&&!(i===3&&windowBlurStep(u)))))throw RangeError("Invalid explicit AIR operands");
  return u;
 }
-function matrix(rows,rgb,scale=1){return [0,1,2].map(i=>scale*dot(rows.slice(4*i,4*i+3),rgb)+rows[4*i+3]);}
+function matrix(rows,rgb,scale=1){
+ const out=[0,0,0];
+ for(let i=0;i<3;i++){const j=4*i;out[i]=scale*(0+rows[j]*rgb[0]+rows[j+1]*rgb[1]+rows[j+2]*rgb[2])+rows[j+3];}
+ return out;
+}
 function distribution(d,u){
- return u.blurWeights[0]-u.blurDistances.slice(0,3).reduce((s,v,i)=>s+(u.blurWeights[i+1]===0?0:u.blurWeights[i+1]*(u.blurDistances[i+1]===v?Number(d>v):sat((d-v)/(u.blurDistances[i+1]-v)))),0);
+ let sum=0;
+ for(let i=0;i<3;i++){const v=u.blurDistances[i],next=u.blurDistances[i+1],w=u.blurWeights[i+1];sum+=w===0?0:w*(next===v?Number(d>v):sat((d-v)/(next-v)));}
+ return u.blurWeights[0]-sum;
 }
 // glass_background_lph AIR lines 513-628; host-resolved bleed operands.
 export function validateAirBleed(b){

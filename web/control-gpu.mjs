@@ -1,6 +1,7 @@
 // Continuous rounded-rectangle control layers, final-sample GPU evaluation.
 import {shellSolidSample} from "./shell-layout.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+import {startShaderLoad} from "./gpu-batch.mjs";
 // Gaussian integral over a logical rounded capsule. A&S normal-CDF and
 // fixed 24-node midpoint quadrature are authored numerical choices, not CA kernels.
 function normalCdf(x){
@@ -24,13 +25,13 @@ export function controlSolidSample(l,x,y){
 export async function createControlSolidEvaluator(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
+ const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");return response.text();});
  const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false;
  const listener=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",listener);device.lost.then(()=>lost=true);
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Control GPU unavailable");};
  const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
-  const response=await fetch(new URL("./control-solids.wgsl",import.meta.url));if(!response.ok)throw Error("Control shader unavailable");
-  const module=device.createShaderModule({code:await response.text()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
+  const module=device.createShaderModule({code:await shaderSource()});const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
   return Object.freeze({dispose,adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
    async evaluate(layers,plane,view){

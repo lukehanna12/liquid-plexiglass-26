@@ -180,10 +180,15 @@ export function encodeFixedAttachment(bytes,sourceFormat,format){
 }
 
 // Independent integer WGSL implementation of the fixed format word contract.
-import {createBatchExecutor} from "./gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 export async function createFixedAttachmentEncoder(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw Error("WebGPU unavailable for attachment encoding");
+ const shaderSource=startShaderLoad(async()=>{
+  const response=await fetch(new URL("./output-encoding.wgsl",import.meta.url));
+  if(!response.ok)throw Error("Attachment encoding shader unavailable");
+  return response.text();
+ });
  const device=await adapter.requestDevice();
  let table=null,batch=null,disposed=false,lost=false;const errors=[];
  const onError=e=>errors.push(e.error?.message??"GPU error");
@@ -191,9 +196,7 @@ export async function createFixedAttachmentEncoder(){
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Attachment encoder unavailable");};
  const dispose=()=>{if(!disposed){disposed=true;batch?.dispose();table?.destroy();device.removeEventListener("uncapturederror",onError);device.destroy();}};
  try{
-  const response=await fetch(new URL("./output-encoding.wgsl",import.meta.url));
-  if(!response.ok)throw Error("Attachment encoding shader unavailable");
-  const module=device.createShaderModule({code:await response.text()});
+  const module=device.createShaderModule({code:await shaderSource()});
   const info=await module.getCompilationInfo(),invalid=info.messages.filter(m=>m.type==="error");
   if(invalid.length)throw Error(invalid.map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});

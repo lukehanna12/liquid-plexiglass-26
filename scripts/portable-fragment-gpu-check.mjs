@@ -15,7 +15,7 @@ function fullLink(source,prefix,group,air=false){
  const names=new Set([...source.matchAll(/^(?:fn|struct|const)\s+(\w+)|^@group\(\d+\) @binding\(\d+\) var(?:<[^>]+>)?\s+(\w+)/gm)].map(m=>m[1]||m[2]));
  return source.replace(/@group\(0\)/g,"@group("+group+")").replace(/\b[A-Za-z_]\w*\b/g,n=>names.has(n)?prefix+n:n);
 }
-const variants=[{air:fullLink(inputs[0],"lpAir_",3,true),appearance:fullLink(inputs[1],"lpAppearance_",2)},linkPortableFragmentKernels(...inputs,{optimize:false}),linkPortableFragmentKernels(...inputs,{optimize:true})];
+const variants=[{air:fullLink(inputs[0],"lpAir_",3,true),appearance:fullLink(inputs[1],"lpAppearance_",2)},linkPortableFragmentKernels(...inputs,{optimize:false}),linkPortableFragmentKernels(...inputs,{optimize:true}),linkPortableFragmentKernels(...inputs,{optimize:true,opaqueOnly:true})];
 const browser=await chromium.launch({...(process.env.LP_BROWSER?{executablePath:process.env.LP_BROWSER}:{channel:"chromium"}),headless:true,args:native?["--enable-unsafe-webgpu"]:["--enable-unsafe-webgpu","--use-angle=swiftshader","--no-sandbox"]});
 try{
  const page=await browser.newPage();
@@ -68,7 +68,7 @@ fn appearanceQuery(i:u32)->lpAppearance_Query{
   const pipelines=[],compile=[];
   for(let i=0;i<variants.length;i++){
    const code=variants[i].air+variants[i].appearance+common+
-   "@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let k=id.x;let a=lpAir_evaluate(airQuery(k,false));let b=lpAir_"+(i===2?"evaluateOpaque":"evaluate")+"(airQuery(k,true));let c=lpAppearance_vibrant(appearanceQuery(k));let p=k*7u;output[p]=bitcast<vec4<u32>>(a.rgba);output[p+1u]=bitcast<vec4<u32>>(a.diagnostics);output[p+2u]=bitcast<vec4<u32>>(a.status);output[p+3u]=bitcast<vec4<u32>>(b.rgba);output[p+4u]=bitcast<vec4<u32>>(b.diagnostics);output[p+5u]=bitcast<vec4<u32>>(b.status);output[p+6u]=bitcast<vec4<u32>>(c.rgba);}";
+   "@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>){let k=id.x;let a=lpAir_"+(i===3?"evaluateOpaque(airQuery(k,true))":"evaluate(airQuery(k,false))")+";let b=lpAir_"+(i>=2?"evaluateOpaque":"evaluate")+"(airQuery(k,true));let c=lpAppearance_vibrant(appearanceQuery(k));let p=k*7u;output[p]=bitcast<vec4<u32>>(a.rgba);output[p+1u]=bitcast<vec4<u32>>(a.diagnostics);output[p+2u]=bitcast<vec4<u32>>(a.status);output[p+3u]=bitcast<vec4<u32>>(b.rgba);output[p+4u]=bitcast<vec4<u32>>(b.diagnostics);output[p+5u]=bitcast<vec4<u32>>(b.status);output[p+6u]=bitcast<vec4<u32>>(c.rgba);}";
    const t=performance.now(),m=device.createShaderModule({code});
    const info=await m.getCompilationInfo();if(info.messages.some(x=>x.type==="error"))throw Error(info.messages.map(x=>x.message).join("\n"));
    const p=await device.createComputePipelineAsync({layout:"auto",compute:{module:m,entryPoint:"main"}});compile.push(performance.now()-t);
@@ -78,13 +78,14 @@ fn appearanceQuery(i:u32)->lpAppearance_Query{
   const values=[];
   for(let i=0;i<variants.length;i++){dispatch(i,1,true);await read.mapAsync(GPUMapMode.READ);values.push(new Uint32Array(read.getMappedRange().slice(0)));read.unmap();}
   let differences=0,first=null;const laneDifferences=Array(28).fill(0);
-  for(let k=1;k<values.length;k++)for(let i=0;i<values[0].length;i++)if(values[0][i]!==values[k][i]){differences++;laneDifferences[i%28]++;if(!first)first={k,i,a:values[0][i],b:values[k][i]};}
+  let compared=0;
+  for(let k=1;k<values.length;k++)for(let i=0;i<values[0].length;i++){if(k===3&&i%28<12)continue;compared++;if(values[0][i]!==values[k][i]){differences++;laneDifferences[i%28]++;if(!first)first={k,i,a:values[0][i],b:values[k][i]};}}
   if(differences)throw Error(JSON.stringify({differences,first,laneDifferences}));
   const times=variants.map(()=>[]);for(let i=0;i<variants.length;i++){dispatch(i,4);await device.queue.onSubmittedWorkDone();}
-  for(let j=0;j<8;j++)for(const i of j%2?[2,1,0]:[0,1,2]){const t=performance.now();dispatch(i,8);await device.queue.onSubmittedWorkDone();times[i].push((performance.now()-t)/8);}
+  for(let j=0;j<8;j++)for(const i of j%2?[3,2,1,0]:[0,1,2,3]){const t=performance.now();dispatch(i,8);await device.queue.onSubmittedWorkDone();times[i].push((performance.now()-t)/8);}
   const median=a=>{const x=[...a].sort((a,b)=>a-b);return (x[3]+x[4])*.5;};
   const vendor=adapter.info.vendor,architecture=adapter.info.architecture,isFallbackAdapter=adapter.info.isFallbackAdapter;device.destroy();
-  return {vendor,architecture,isFallbackAdapter,count,words:values[0].length*(values.length-1),differences,compile,median:times.map(median),times};
+  return {vendor,architecture,isFallbackAdapter,count,words:compared,differences,compile,median:times.map(median),times};
  },{variants,native});
  if(native)assert.ok(result.vendor==="apple"&&!result.isFallbackAdapter,JSON.stringify(result));
  assert.equal(result.differences,0);

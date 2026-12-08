@@ -15,10 +15,21 @@ test("native browser bundle retains exact old build bytes; extensions are separa
   const legacy={index:join(root,"web/index.mjs"),reference:join(root,"web/reference.mjs"),webgpu:join(root,"web/gpu-evaluator.mjs"),"native-affine":join(root,"web/native-affine.mjs")};
   await build({entryPoints:legacy,outdir:before,bundle:true,splitting:true,format:"esm",platform:"browser",target:"es2022",minify:true,legalComments:"inline",outExtension:{".js":".mjs"},entryNames:"[name]",chunkNames:"chunk-[hash]",metafile:true,logLevel:"silent"});
   await buildBrowser(after);
-  const original=(await readdir(before)).sort(),current=(await readdir(after)).filter(n=>n.endsWith(".mjs")).sort();
+  const original=(await readdir(before)).sort(),current=(await readdir(after)).filter(n=>n.endsWith(".mjs")&&n!=="portable-fragment-kernels.mjs").sort();
   assert.deepEqual(current,original);
   for(const p of original)assert.deepEqual(await readFile(join(after,p)),await readFile(join(before,p)),p);
   const nativeReport=JSON.parse(await readFile(join(after,"distribution-report.json"),"utf8"));
+  assert.equal(nativeReport.portableFragment.file,"portable-fragment-kernels.mjs");
+  const {linkPortableFragmentKernels}=await import("../../web/portable-fragment.mjs");
+  const {nativeClockGlassProfile}=await import("../../web/clock-font.mjs");
+  const [air,appearance]=await Promise.all(["air-optics.wgsl","native-appearance.wgsl"].map(f=>readFile(join(root,"web",f),"utf8")));
+  const compact=await import(pathToFileURL(join(after,nativeReport.portableFragment.file)).href);
+  assert.deepEqual(compact.general,linkPortableFragmentKernels(air,appearance));
+  assert.deepEqual(compact.opaque,linkPortableFragmentKernels(air,appearance,{optimize:true,opaqueOnly:true}));
+  assert.deepEqual(compact.clockProfile,nativeClockGlassProfile("settled"));
+  assert.deepEqual(compact.sourceSHA256,nativeReport.portableFragment.sourceSHA256);
+  assert.ok(nativeReport.portableFragment.generalBytes<nativeReport.portableFragment.originalBytes);
+
   for(const p of nativeReport.shaderAssets){assert.ok(!p.startsWith("extension-"));assert.deepEqual(await readFile(join(after,p)),await readFile(join(root,"web",p)));}
   const ext=await buildBrowser(extension,{features:["extensions"]});
   assert.deepEqual(ext.exports,["extensions"]);

@@ -47,6 +47,9 @@ export function nativeHalfMipWeights(kx,ky,r){
 }
 export function nativeHalfTrilinearBits(tapsA,tapsB,kx,ky,bx,by,r){
  if(tapsA?.length!==4||tapsB?.length!==4||![...tapsA,...tapsB].every(validWord)||!Number.isInteger(r)||r<0||r>63)throw RangeError("Invalid finite half mip operands");
+ return trilinear(tapsA,tapsB,kx,ky,bx,by,r);
+}
+function trilinear(tapsA,tapsB,kx,ky,bx,by,r){
  const [a,ea]=align(tapsA,nativeHalfMipWeights(kx,ky,64-r)),[b,eb]=align(tapsB,nativeHalfMipWeights(bx,by,r)),e=Math.max(ea,eb);
  return pack(Math.trunc(a*2**(ea-e))+Math.trunc(b*2**(eb-e)),e-17);
 }
@@ -58,6 +61,8 @@ export function nativeHalfAxis(u,n){
 }
 const textureWord=w=>(w&0x7fff)===0?0:w;
 export const copyHalfTransport=Symbol("internal half texture transport");
+const halfFootprint=Symbol("internal half texture footprint");
+export const sampleHalfRGBA=Symbol("internal four-channel half mip sample");
 export class NativeHalfTexture{
  #words;
  constructor(width,height,words){
@@ -73,6 +78,12 @@ export class NativeHalfTexture{
  [copyHalfTransport](words,texels,offset){
   words.set(this.#words,offset);
   if(texels)for(let i=0;i<this.#words.length;i++)texels[offset+i]=decodeBinary16(this.#words[i]);
+ }
+ // The returned tap accessor only returns fresh arrays, never backing words.
+ [halfFootprint](u,v){
+  const [a,b,kx]=nativeHalfAxis(u,this.width),[d,e,ky]=nativeHalfAxis(v,this.height),w=this.width,t=this.#words;
+  const i0=(d*w+a)*4,i1=(d*w+b)*4,i2=(e*w+a)*4,i3=(e*w+b)*4;
+  return {kx,ky,taps:c=>[t[i0+c],t[i1+c],t[i2+c],t[i3+c]]};
  }
  taps(u,v,c){
   if(!Number.isInteger(c)||c<0||c>3)throw RangeError("Invalid half channel");
@@ -95,6 +106,12 @@ export class NativeHalfMipTexture{
   const t=this.#levels[a].taps(u,v,c);if(!r)return textureWord(blend(t.words,t.kx,t.ky));
   const b=this.#levels[Math.min(a+1,this.count-1)].taps(u,v,c);
   return textureWord(nativeHalfTrilinearBits(t.words,b.words,t.kx,t.ky,b.kx,b.ky,r));
+ }
+ [sampleHalfRGBA](u,v,lod){
+  if(!Number.isFinite(lod))throw RangeError("Finite mip LOD required");
+  const q=Math.floor(Math.max(0,Math.min(this.count-1,decodeBinary16(binary16Bits(Math.fround(lod)))))*64),a=Math.floor(q/64),r=q%64;
+  const t=this.#levels[a][halfFootprint](u,v),b=r?this.#levels[Math.min(a+1,this.count-1)][halfFootprint](u,v):null;
+  return [0,1,2,3].map(c=>decodeBinary16(textureWord(b?trilinear(t.taps(c),b.taps(c),t.kx,t.ky,b.kx,b.ky,r):blend(t.taps(c),t.kx,t.ky))));
  }
  sample(u,v,lod,c){return decodeBinary16(this.sampleBits(u,v,lod,c));}
 }

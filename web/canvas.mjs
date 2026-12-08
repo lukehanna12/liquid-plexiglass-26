@@ -1,4 +1,5 @@
 import {packPrefix,WebGPUUnavailableError} from "./gpu-evaluator.mjs";
+import {startShaderLoad} from "./gpu-batch.mjs";
 import {ContinuousScene} from "./sampling.mjs";
 import * as sdk from "./api-core.mjs";
 const makeQuery=(...a)=>sdk.makeQuery(...a),sample=(...a)=>sdk.sample(...a);
@@ -17,6 +18,11 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
  if(!canvas||typeof canvas!=="object"||!Number.isSafeInteger(canvas.width)||!Number.isSafeInteger(canvas.height)||(!offscreen&&typeof canvas.getContext!=="function"))throw TypeError("Canvas or offscreen dimensions required");
  const adapter=await globalThis.navigator?.gpu?.requestAdapter();
  if(!adapter)throw new WebGPUUnavailableError();
+ const shaderSource=startShaderLoad(()=>Promise.all(["vector-path.wgsl","continuous.wgsl","canvas.wgsl"].map(async name=>{
+  const response=await fetch(new URL(name,import.meta.url));
+  if(!response.ok)throw Error("Shader unavailable: "+name);
+  return response.text();
+ })));
  const device=await adapter.requestDevice();
  let context=null;
  const buffers=[],errors=[];
@@ -48,11 +54,7 @@ export async function createCanvasRenderer(canvas,scene,{path=null,integrator="d
  try{
   context=offscreen?null:canvas.getContext("webgpu");
   if(!offscreen&&!context)throw new WebGPUUnavailableError("WebGPU canvas unavailable");
-  const code=await Promise.all(["vector-path.wgsl","continuous.wgsl","canvas.wgsl"].map(async name=>{
-   const response=await fetch(new URL(name,import.meta.url));
-   if(!response.ok)throw Error("Shader unavailable: "+name);
-   return response.text();
-  }));
+  const code=await shaderSource();
   const shader=device.createShaderModule({code:code.join("\n")});
   const info=await shader.getCompilationInfo();
   const compilationErrors=info.messages.filter(x=>x.type==="error");

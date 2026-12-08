@@ -18,8 +18,11 @@ export function vibrantColorMatrix({sourceAlpha,sampled,destination=sampled,matr
  if(nativeFiniteAppearance===true)return finiteVibrant({sourceAlpha,sampled,destination,matrix,clampLimit,preserveHue});
  if(nativeFiniteAppearance!==false)throw RangeError("Unknown appearance execution");
  if(!unit(sourceAlpha)||!rgba(sampled)||!rgba(destination)||!finite(matrix,20)||!Number.isFinite(clampLimit)||clampLimit<0||clampLimit>65504||typeof preserveHue!=="boolean")throw RangeError("Invalid vibrant operands");
- const a=sampled[3],rgb=sampled.slice(0,3).map(v=>v/Math.max(a,EPS)),v=[...rgb,a,1];
- const m=Array.from({length:4},(_,i)=>matrix.slice(5*i,5*i+5).reduce((s,x,j)=>s+x*v[j],0));
+ const a=sampled[3],denom=Math.max(a,EPS),v=[sampled[0]/denom,sampled[1]/denom,sampled[2]/denom,a,1];
+ // Keep the leading +0, each multiply, and the original reduction order.
+ // Eliminate per-row slices, callback allocations and repeated denominators.
+ const m=[0,0,0,0];
+ for(let i=0;i<4;i++){let t=0;for(let j=0;j<5;j++)t+=matrix[5*i+j]*v[j];m[i]=t;}
  const alpha=sat(m[3])*sourceAlpha;
  let color=m.slice(0,3).map(x=>x*alpha);
  if(clampLimit>0){

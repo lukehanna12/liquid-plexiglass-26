@@ -1,7 +1,7 @@
 // A fixed, explicit mip lattice. Continuous normalized sampling is independent
 // of display pixels. No implicit GPU-generated mipmaps or optical field cache.
-import {NativeHalfTexture,NativeHalfMipTexture,copyHalfTransport} from "./half-sampler.mjs";
-import {sampleBGRA8Mip,sampleBGRA8MipFloat32} from "./bgra8-sampler.mjs";
+import {NativeHalfTexture,NativeHalfMipTexture,copyHalfTransport,sampleHalfRGBA} from "./half-sampler.mjs";
+import {sampleBGRA8MipRGBA} from "./bgra8-sampler.mjs";
 const MAX_TEXELS=16_777_216;
 export const gpuTransport=Symbol("internal AIR GPU transport");
 const halfInput=Symbol("validated native half input");
@@ -59,8 +59,8 @@ export class AirMipSource{
  }
  sample(uv,lod){
   if(!finite(uv,2)||!Number.isFinite(lod))throw RangeError("Invalid AIR source coordinate");
-  if(this.sampling==="native-bgra8")return [2,1,0,3].map(c=>sampleBGRA8Mip(this.#levels,uv[0],uv[1],lod,c));
-  if(this.#half)return [0,1,2,3].map(c=>this.#half.sample(uv[0],uv[1],lod,c));
+  if(this.sampling==="native-bgra8")return sampleBGRA8MipRGBA(this.#levels,uv[0],uv[1],lod,true);
+  if(this.#half)return this.#half[sampleHalfRGBA](uv[0],uv[1],lod);
   const z=clamp(lod,0,this.count-1),a=Math.floor(z),b=Math.min(a+1,this.count-1),t=z-a;
   const sampleLevel=i=>{
    const l=this.#levels[i],x=clamp(uv[0]*l.width-.5,0,l.width-1),y=clamp(uv[1]*l.height-.5,0,l.height-1),ix=Math.floor(x),iy=Math.floor(y),jx=Math.min(ix+1,l.width-1),jy=Math.min(iy+1,l.height-1),u=x-ix,v=y-iy;
@@ -73,7 +73,7 @@ export class AirMipSource{
  // still uses native half-return compatibility arithmetic.
  sampleBGRA8Float32(uv,lod){
   if(this.sampling!=="native-bgra8"||!finite(uv,2)||!Number.isFinite(lod))throw RangeError("Invalid resolved BGRA8 Float32 sample");
-  return [2,1,0,3].map(c=>sampleBGRA8MipFloat32(this.#levels,uv[0],uv[1],lod,c));
+  return sampleBGRA8MipRGBA(this.#levels,uv[0],uv[1],lod,false);
  }
  // The public transport retains both defensive arrays. GPU upload needs only
  // the actual shader operand, so native routes need not materialize unused f32 texels.

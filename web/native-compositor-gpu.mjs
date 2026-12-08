@@ -112,14 +112,14 @@ export async function createNativeCompositorEvaluator(){
 export async function createNativeBindingEvaluatorV1(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
+ const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-compositor.wgsl",import.meta.url));if(!response.ok)throw Error("Binding WGSL unavailable");return response.text();});
  const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false;
  const onError=e=>errors.push(e.error?.message??"GPU error");
  device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
  const batches=[],check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Binding evaluator unavailable");};
  const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);for(const b of batches)b.dispose();device.destroy();}};
  try{
-  const response=await fetch(new URL("./native-compositor.wgsl",import.meta.url));if(!response.ok)throw Error("Binding WGSL unavailable");
-  const module=device.createShaderModule({code:await response.text()}),info=await module.getCompilationInfo();
+  const module=device.createShaderModule({code:await shaderSource()}),info=await module.getCompilationInfo();
   if(info.messages.some(m=>m.type==="error"))throw Error(info.messages.map(m=>m.message).join("; "));
   for(const entryPoint of ["bindingMain","envelopeMain"]){
    const p=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});

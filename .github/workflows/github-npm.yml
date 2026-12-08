@@ -111,6 +111,12 @@ jobs:
             assert.equal(typeof library[name],"function");assert.equal(typeof browser[name],"function");
           }
           assert.deepEqual(Object.keys(library).sort(),Object.keys(browser).sort());
+          const compact=await import("./node_modules/@lukehanna12/liquid-plexiglass-26/browser/portable-fragment-kernels.mjs");
+          const shaders=["air-optics.wgsl","native-appearance.wgsl"].map(f=>readFileSync(root+"browser/"+f,"utf8"));
+          assert.deepEqual(compact.general,library.linkPortableFragmentKernels(...shaders));
+          assert.deepEqual(compact.opaque,library.linkPortableFragmentKernels(...shaders,{optimize:true,opaqueOnly:true}));
+          assert.deepEqual(compact.clockProfile,library.nativeClockGlassProfile("settled"));
+          for(const [file,hash] of Object.entries(compact.sourceSHA256))assert.equal(createHash("sha256").update(readFileSync(root+"web/"+file)).digest("hex"),hash,file);
           for(const entry of proof.manifest.files.filter(f=>f.path.startsWith("browser/"))){
             const b=readFileSync(root+entry.path);assert.equal(b.length,entry.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),entry.sha256);
           }
