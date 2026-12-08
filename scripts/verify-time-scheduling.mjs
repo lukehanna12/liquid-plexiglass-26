@@ -4,7 +4,8 @@ import {createHash} from "node:crypto";
 const hash=p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex");
 const archived="benchmarks/baselines/native-material-vector-v2/";
 const oldRuntime=p=>p==="web/backdrop-feedback.mjs"||p==="rust/backdrop_feedback.rs"?archived+p.replaceAll("/","-")+".prior":p;
-const pass23=p=>["web/backdrop-feedback.mjs","rust/backdrop_feedback.rs","web/index.mjs"].includes(p)?"benchmarks/baselines/native-mixed-spring-v1/"+p.replaceAll("/","-")+".prior":p;
+const performancePrior=p=>p==="web/control-gpu.mjs"?"benchmarks/baselines/package-performance/web-control-gpu.mjs.prior":p;
+const pass23=p=>["web/backdrop-feedback.mjs","rust/backdrop_feedback.rs","web/index.mjs"].includes(p)?"benchmarks/baselines/native-mixed-spring-v1/"+p.replaceAll("/","-")+".prior":performancePrior(p);
 const check=(r,native,historical=false)=>{
  assert.equal(r.native,native);
  if(native)assert.ok(r.adapter.vendor==="apple"&&!r.adapter.isFallbackAdapter);
@@ -60,7 +61,7 @@ for(const [name,words,channels] of [["reducer",4096,0],["optics",0,4608],["backd
 // Preserve their exact historical source binding; current hosted attachment above
 // remains bound to the current reducer and shader.
  for(const [p,h] of Object.entries(r.sourceSHA256)){
-  const prior=p==="web/index.mjs"?"benchmarks/baselines/native-owned-event-v1/web-index.mjs.prior":p;
+  const prior=p==="web/index.mjs"?"benchmarks/baselines/native-owned-event-v1/web-index.mjs.prior":performancePrior(p);
   assert.equal(hash(prior),h,p);
  }
 }
