@@ -36,6 +36,7 @@ jobs:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@lukehanna12'
+      - run: node --test tests/qualified-registry-tag.test.mjs
       - name: Resolve completed trusted qualification
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,13 +128,16 @@ jobs:
           # Only advance the tag monotonically by qualified source run number.
           # Setup-only commits on the public source repository do not prevent
           # the initial explicit publication of an earlier qualified release.
-          old=$(npm view "$name@latest-qualified" version --json 2>/dev/null || true)
-          old_run=$(printf '%s' "$old" | sed -nE 's/.*\.q\.([0-9]+)\.g.*/\1/p')
+          # Read the tag map, not a missing-tag npm view error JSON object.
+          # Registry failures must fail the publication, never silently skip promotion.
+          npm view "$name" dist-tags --json --prefer-online --registry https://npm.pkg.github.com > "$RUNNER_TEMP/dist-tags.json"
           new_run=$(jq -r .run_number "$RUNNER_TEMP/quality-run.json")
-          if [[ -z "$old" || "$old" == null || ( "$old_run" =~ ^[0-9]+$ && "$new_run" -ge "$old_run" ) ]]; then
+          selected=$(node "$GITHUB_WORKSPACE/scripts/qualified-registry-tag.mjs" "$RUNNER_TEMP/dist-tags.json" "$version" "$new_run")
+          if [[ "$selected" == "$version" ]]; then
             npm dist-tag add "$name@$version" latest-qualified --registry https://npm.pkg.github.com
-            test "$(npm view "$name@latest-qualified" version --json | jq -r .)" = "$version"
           else
-            echo "Retained existing newer or unrecognized consumer tag."
+            echo "Retained newer qualified release: $selected"
           fi
+          test "$(npm view "$name@latest-qualified" version --json --prefer-online --registry https://npm.pkg.github.com | jq -er .)" = "$selected"
+          echo "Verified consumer tag latest-qualified -> $selected"
           printf 'Public GitHub registry package: %s@%s\n' "$name" "$version" >> "$GITHUB_STEP_SUMMARY"
