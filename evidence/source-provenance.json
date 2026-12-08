@@ -580,7 +580,7 @@
     },
     {
       "path": "types/api-rendering-webgpu.d.mts",
-      "gitBlob": "3f0b84f09845fb2f1a37501270479bfc5cf349d2",
+      "gitBlob": "d157b47afb4250bad508351892b139562694ba0c",
       "line": 1,
       "anchor": "export {WebGPUUnavailableError} from \"./index.mjs\";",
       "classification": "maintenance",
@@ -652,7 +652,7 @@
     },
     {
       "path": "types/index.d.mts",
-      "gitBlob": "f20692be07102e59b743b34a2b70bd247029e3c8",
+      "gitBlob": "4cffb93852955068ba8bc7093c85403be278a46a",
       "line": 1,
       "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
       "classification": "host",
@@ -1052,7 +1052,7 @@
     },
     {
       "path": "web/api-rendering-webgpu.mjs",
-      "gitBlob": "aa022118d1185ac6de7b5b37bec5babaef61c028",
+      "gitBlob": "a407374372a06b302da57941f35bb7293eefca55",
       "line": 1,
       "anchor": "export {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "classification": "maintenance",
@@ -1308,7 +1308,7 @@
     },
     {
       "path": "web/index.mjs",
-      "gitBlob": "728fa45f04efccd4f4e65414a3b211f2006db485",
+      "gitBlob": "f297449476c68e8b3a9ad271d66fe0f0d5fb53d8",
       "line": 1,
       "anchor": "export * from \"./api-core.mjs\";",
       "classification": "maintenance",
@@ -1545,6 +1545,14 @@
       "scope": "Captured native window endpoints, native-derived inactive profiles, analytic rendering, host activation transaction, and explicitly authored optional continuous premultiplied endpoint blending. Default adaptive selection and foreground coverage are bounded assumptions; exact native binding and face inputs supported. Stable interface review: static namespace routing only, no new optical arithmetic. Pass 16: automatically select the retained static native-derived uniform source face on the exact 128x84 capsule for Regular and Clear; zero-alpha tint optical identity only on exact opaque byte inputs while retaining descriptor presence. Host-confirmed inactive public descriptor-to-matrix selection; explicit mask/source/destination and positive tint composition remain unresolved. No active hue, arbitrary geometry/source, dynamic feedback or authored extension change. Pass 28: bounded actual owned 2x application/main/key/visible observations, request/commit with scheme; explicit existing scalar/untinted foreground and retained central 240x48 binding selection. No active fractional capture, private timing, arbitrary automatic material or original compositor lineage; defaults unchanged. Pass 28 strengthening: resolved owned 2x appearance from committed activity, explicit settled compact feedback and light shadow alpha, extended white clamp and premultiplied affine/shadow/bleed packing; explicit source/Context, no private timing or fractional active proof. Legacy paths unchanged. Pass 28 continuation: bounded settled inactive-dark compact black and fill-alpha operation ordering, independently observed mixed-source observer targets, exact 48/52-point controls; old explicit override retained, dynamic branch/light shadow and native timing/source unresolved; default renderer unchanged.",
       "classification": "mixed",
       "gitBlob": "b2a72a09b376d507a1f177dca7f78045ccdfa603"
+    },
+    {
+      "path": "web/portable-fragment.mjs",
+      "gitBlob": "6e50d1f15233965f3cc38b7580d63f6137a68aeb",
+      "line": 64,
+      "anchor": "export function linkPortableFragmentKernels(",
+      "classification": "portable",
+      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Exact ordered blur updates and unchanged sampling/appearance equations; no new native operation, quality reduction, or default-renderer change."
     }
   ]
 }

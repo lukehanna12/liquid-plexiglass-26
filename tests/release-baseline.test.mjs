@@ -179,13 +179,20 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const sdfPrefix=new Map(record.nativeSdfPrefixChanges.map(r=>[r.path,r]));
  assert.equal(sdfPrefix.size,record.nativeSdfPrefixChanges.length);
  for(const path of sdfPrefix.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
- const outputBoundaryV1=new Map(record.nativeOutputBoundaryV1Changes.map(r=>[r.path,r]));
- assert.equal(outputBoundaryV1.size,record.nativeOutputBoundaryV1Changes.length);
- for(const [path,r] of outputBoundaryV1){
+ const portableFragment=new Map(record.portableFragmentChanges.map(r=>[r.path,r]));
+ assert.equal(portableFragment.size,record.portableFragmentChanges.length);
+ for(const [path,r] of portableFragment){
   if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
- const priorOutputTypes=path=>outputBoundaryV1.get(path)?.baselineSource??path;
+ const priorFragmentTypes=path=>portableFragment.get(path)?.baselineSource??path;
+ const outputBoundaryV1=new Map(record.nativeOutputBoundaryV1Changes.map(r=>[r.path,r]));
+ assert.equal(outputBoundaryV1.size,record.nativeOutputBoundaryV1Changes.length);
+ for(const [path,r] of outputBoundaryV1){
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(priorFragmentTypes(path))),r.gitBlob,path);assert.deepEqual(await read(priorFragmentTypes(path)),await read(r.reviewedSource),path);}
+  else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
+ }
+ const priorOutputTypes=path=>outputBoundaryV1.get(path)?.baselineSource??priorFragmentTypes(path);
  const shellV2=new Map(record.nativeShellV2Changes.map(r=>[r.path,r]));
  assert.equal(shellV2.size,record.nativeShellV2Changes.length);
  for(const [path,r] of shellV2){
@@ -467,7 +474,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(springState.size,record.nativeSpringStateChanges.length);
  for(const path of springState.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [outputBoundaryV1,shellV2,shellV1,controlIntegration,ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [portableFragment,outputBoundaryV1,shellV2,shellV1,controlIntegration,ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
