@@ -13,7 +13,13 @@ test("portable fragment linker retains only reachable portable equations and the
   assert.doesNotMatch(s,/@compute|@binding|var<storage>|finiteBackground|nrHalfFma|nativeHalfMip/);
  }
  assert.match(opt.air,/return lpHostSource\(uv,z\);/);
- assert.equal(opt.appearance,base.appearance);
+ assert.match(opt.appearance,/q\.lanes\[\(k\+1u\)\/4u\]/);
+ assert.doesNotMatch(opt.appearance,/fn lpAppearance_lane\(/);
+ assert.match(opt.air,/fn lpAir_distribution\(d:f32,weights:vec4<f32>,distances:vec4<f32>\)/);
+ assert.match(opt.air,/bitcast<vec2<u32>>\(uv0\)/);
+ const changed=linkPortableFragmentKernels(a.replace("var w=q.weights.x;","var w=q.weights.x+0.0;"),b.replace("q.lanes[i/4u][i%4u]","q.lanes[i/4u][i%4u]+0.0"),{optimize:true});
+ assert.match(changed.air,/fn lpAir_distribution\(d:f32,q:lpAir_Query\)/);
+ assert.match(changed.appearance,/fn lpAppearance_lane\(/);
  assert.ok(opt.air.length+opt.appearance.length<(a.length+b.length)*.35);
  assert.throws(()=>linkPortableFragmentKernels(a.replace("fn sampleAir(","fn other("),b),/ABI changed/);
  assert.match(opt.air,/for\(var i=0u;i<3u;i\+\+\)/);

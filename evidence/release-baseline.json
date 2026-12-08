@@ -5437,11 +5437,11 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
-      "line": 60,
+      "gitBlob": "2cc3764ad49bad40dbfba18a69290cfdf7092530",
+      "line": 94,
       "anchor": "export function linkPortableFragmentKernels(",
       "classification": "non-native-or-bounded-native",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
+      "scope": "Portable f32 helper operand projection, dynamic lane access inlining, guaranteed coverage branch elimination and invocation-local bit-identical source sample reuse. Arithmetic order, validity checks, retained native kernels and default general path unchanged. Exact same-device Apple Metal and SwiftShader comparison on analytic and real texture inputs."
     }
   ],
   "reviewedChanges": [
@@ -11435,6 +11435,16 @@
       "priorGitBlob": "59f1b7a32a724b7e1e005bfb0f4bddaec2d1ad7e",
       "gitBlob": "ed584436973c553f93c3dfadb2b1d796fcfe5881",
       "scope": "Lossless CPU operand sharing, ordered arithmetic and parallel cold GPU source retrieval. No optical output caching, precision change, native-equivalence promotion or public interface change."
+    }
+  ],
+  "fragmentOperandOptimizationChanges": [
+    {
+      "path": "web/portable-fragment.mjs",
+      "baselineSource": "benchmarks/baselines/fragment-operand-optimization/web-portable-fragment.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/fragment-operand-optimization/web-portable-fragment.mjs.reviewed",
+      "priorGitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
+      "gitBlob": "2cc3764ad49bad40dbfba18a69290cfdf7092530",
+      "scope": "Portable f32 helper operand projection, dynamic lane access inlining, guaranteed coverage branch elimination and invocation-local bit-identical source sample reuse. Arithmetic order, validity checks, retained native kernels and default general path unchanged. Exact same-device Apple Metal and SwiftShader comparison on analytic and real texture inputs."
     }
   ]
 }

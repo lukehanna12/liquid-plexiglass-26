@@ -25,6 +25,7 @@ test("native browser bundle retains exact old build bytes; extensions are separa
   const [air,appearance]=await Promise.all(["air-optics.wgsl","native-appearance.wgsl"].map(f=>readFile(join(root,"web",f),"utf8")));
   const compact=await import(pathToFileURL(join(after,nativeReport.portableFragment.file)).href);
   assert.deepEqual(compact.general,linkPortableFragmentKernels(air,appearance));
+  assert.deepEqual(compact.optimized,linkPortableFragmentKernels(air,appearance,{optimize:true}));
   assert.deepEqual(compact.opaque,linkPortableFragmentKernels(air,appearance,{optimize:true,opaqueOnly:true}));
   assert.deepEqual(compact.clockProfile,nativeClockGlassProfile("settled"));
   assert.deepEqual(compact.sourceSHA256,nativeReport.portableFragment.sourceSHA256);

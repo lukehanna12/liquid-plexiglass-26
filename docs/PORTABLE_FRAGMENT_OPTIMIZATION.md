@@ -28,3 +28,31 @@ the full root browser distribution and qualification-only compute
 entrypoints during page initialization. Host-owned sampling, capture,
 geometry, interaction, compositor and output format remain explicit.
 No reduction in spatial or temporal resolution is authorized.
+
+## Aggregate operand lowering
+
+The optimizer now lowers the portable distribution helper from a full
+AIR query to its two required vectors, inlines pure lane extraction
+into the existing dynamic vibrancy loop, eliminates the provably
+unreachable full-coverage guard, and reuses a source sample inside
+one invocation only if both UV and LOD bit patterns are identical.
+All dot products, ordered blur updates, final mixes, validity tests,
+and native-half entrypoints remain unchanged. The sampler purity
+contract is essential. No texture or render result is cached.
+
+The rules match source structure and automatically run when a consumer
+requests the qualified optimized closure. The ordinary package build
+emits both mixed-coverage optimized and opaque-only source from each
+new revision. The general reference closure remains available; unknown
+helper contracts are not guessed. A changed full-coverage ABI fails
+closed. The registry consumer verifies the generated variants.
+
+The release GPU check compares five paths (full, general, retained
+prior optimized, new optimized, and new opaque-only) with both an
+analytic sampler and an independently constructed eight-level real GPU
+texture. It compares all output/diagnostic/status words of AIR and
+vibrancy in the supported domains. The two local backend receipts
+record 6,553,600 comparisons with zero differences in total. Timing
+is interleaved on the same device; hosted timing is descriptive, not
+a universal performance guarantee. Native finite paths are not
+silently substituted, and these are not new native equivalence claims.

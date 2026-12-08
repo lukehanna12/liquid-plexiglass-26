@@ -1548,11 +1548,11 @@
     },
     {
       "path": "web/portable-fragment.mjs",
-      "gitBlob": "194324489d5df9bac61f50e1f47a508f9b2161a3",
-      "line": 60,
+      "gitBlob": "2cc3764ad49bad40dbfba18a69290cfdf7092530",
+      "line": 94,
       "anchor": "export function linkPortableFragmentKernels(",
       "classification": "portable",
-      "scope": "Portable build-time WGSL host linkage and explicit full-coverage specialization. Original blur distribution and appearance arithmetic retained; exact same-device comparisons on Apple Metal 3 and SwiftShader. No native operation promotion, quality reduction or default-renderer change."
+      "scope": "Portable f32 helper operand projection, dynamic lane access inlining, guaranteed coverage branch elimination and invocation-local bit-identical source sample reuse. Arithmetic order, validity checks, retained native kernels and default general path unchanged. Exact same-device Apple Metal and SwiftShader comparison on analytic and real texture inputs."
     }
   ]
 }
