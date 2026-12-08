@@ -14,3 +14,4 @@ export {nativeClockGlassVibrancyQuery} from "./clock-font.mjs";
 export {nativeClockGlassVibrantLayer} from "./clock-font.mjs";
 export {nativeClockGradientControlPoints} from "./clock-font.mjs";
 export {prepareClockOpticalMasters} from "./clock-font.mjs";
+export {resolvedClockFlushOffset,clockGlassAlignedPlan} from "./clock-font.mjs";

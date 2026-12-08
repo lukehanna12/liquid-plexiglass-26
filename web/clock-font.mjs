@@ -170,3 +170,21 @@ export function clockGradientProgress(index,x){
  }
  return cubic(t,a[1],b[1]);
 }
+
+// 25F80 CoreText tab-free single-line flush arithmetic. Physical flush is
+// explicit (the host chooses semantic alignment/RTL). Width zero is distinct.
+export function resolvedClockFlushOffset(advance,trailingWhitespace,width,flush){
+ if(![advance,trailingWhitespace,width,flush].every(Number.isFinite)||advance<0||trailingWhitespace<0||trailingWhitespace>advance||width<0||flush<0||flush>1)throw RangeError("Invalid resolved clock alignment");
+ const x=width===0?0:flush*(width-(advance-trailingWhitespace));
+ if(!Number.isFinite(x))throw RangeError("Clock alignment overflow");
+ return x===0?0:x;
+}
+// Compose the recovered line-placement arithmetic with strict current-size
+// original glyph controls. Tabs/newlines require an independently resolved origin.
+export function clockGlassAlignedPlan(run,requestedSize,variant,box){
+ if(run?.alignment?.mode!=="tab-free"||!box||!finite(box.baselineOrigin,2))throw RangeError("Tab-free native clock alignment metrics required");
+ const flushOffset=resolvedClockFlushOffset(run.metrics?.[0],run.alignment.trailingWhitespace,box.width,box.flush);
+ const baselineOrigin=[box.baselineOrigin[0]+flushOffset,box.baselineOrigin[1]];
+ if(!baselineOrigin.every(Number.isFinite))throw RangeError("Clock alignment overflow");
+ return Object.freeze({...clockGlassPlan(run,requestedSize,variant,baselineOrigin),baselineOrigin:Object.freeze(baselineOrigin),flushOffset});
+}

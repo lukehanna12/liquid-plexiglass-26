@@ -24,3 +24,5 @@ export type {ShellCapturedBinding} from "./shell.mjs";
 export type {ShellVibrancyCapture} from "./shell.mjs";
 export type {ShellVibrancyOperands} from "./shell.mjs";
 export type {ShellForegroundBinding} from "./shell.mjs";
+export {resolvedShellLayout,resolvedShellHitTest} from "./shell.mjs";
+export type {ResolvedShellKind,ResolvedShellPanel,ResolvedShellRegion,ResolvedShellLayout} from "./shell.mjs";

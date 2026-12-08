@@ -1,0 +1,486 @@
+VARIANT SwiftUI.Material._GlassVariant(config: GlassMaterialProvider.Configuration(dock))
+PHASE 0 1634.0 59.0 0.5 1.1113202083506621
+LAYER 0 NSViewBackingLayer 1734.0 159.0
+LAYER 1 CALayer 1734.0 159.0
+LAYER 1 SwiftUI.SDFLayer 1634.0 59.0
+SDFCLASS SwiftUI.SDFLayer
+LAYER 2 CALayer 1634.0 59.0
+LAYER 3 CABackdropLayer 1634.0 59.0
+SCALE Optional(0.5)
+FILTER type=glassBackground
+INPUTCOUNT 55
+INPUT inputSourceSublayerName STRING @0
+INPUT inputInnerRefractionAmount NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000
+INPUT inputInnerRefractionHeight NUMBER type=d double_bits=4034000000000000 float_bits=41a00000
+INPUT inputOuterRefractionAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputOuterRefractionHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputRefractionDistance0 NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000
+INPUT inputRefractionDistance1 NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000
+INPUT inputRefractionOpacity NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputBlurRadius NUMBER type=d double_bits=4024000000000000 float_bits=41200000
+INPUT inputBlurOpacity0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity1 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity2 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity3 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity4 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance2 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance3 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance4 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputFaceOpacity NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixWhite NUMBER type=f double_bits=3fee666660000000 float_bits=3f733333
+INPUT inputFaceColorMatrixBlack NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputFaceColorMatrixSaturation NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixFillColor CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fb99999a0000000
+INPUT inputBleedAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDistance0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedDistance1 NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDarkenBlend NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixBlack NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000
+INPUT inputBleedColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputBleedColorMatrixFillColor NULL
+INPUT inputShadowOffset VALUE size=16 hex=00000000000000000000000000002040
+INPUT inputShadowAmount NUMBER type=d double_bits=4052c00000000000 float_bits=42960000
+INPUT inputShadowHeight NUMBER type=d double_bits=405099999999999a float_bits=4284cccd
+INPUT inputShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputShadowColorMatrixBlack NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputShadowColorMatrixFillColor CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000
+INPUT inputShadowDistanceOffset NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneEnabled NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputSDRGradientDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRGradientDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputMaxHeadroom NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00
+INPUT inputShadowVibrancyContribution NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+LAYER 4 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @0
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+LAYER 5 CALayer 0.0 0.0
+LAYER 6 CASDFElementLayer 1634.0 59.0
+SDFCLASS CASDFElementLayer
+SDFKEY mode STRING bounds
+SDFKEY contentsZeroValueDistance NUMBER 0000000000000000
+SDFKEY contentsOneValueDistance NUMBER 3ff0000000000000
+SDFKEY operation STRING union
+SDFKEY gradientOvalization NUMBER 0000000000000000
+SDFKEY hitTestsAsFill NUMBER 3ff0000000000000
+LAYER 3 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @2
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+FILTER type=vibrantColorMatrix
+INPUTCOUNT 4
+INPUT inputColorMatrix VALUE size=80 hex=6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000
+INPUT inputBackdropAware NULL
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NULL
+LAYER 4 _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer 0.0 0.0
+SDFCLASS _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer
+CAPTURE
+PHASE 1 1634.0 59.0 0.12 2.261303208360914
+LAYER 0 NSViewBackingLayer 1734.0 159.0
+LAYER 1 CALayer 1734.0 159.0
+LAYER 1 SwiftUI.SDFLayer 1634.0 59.0
+SDFCLASS SwiftUI.SDFLayer
+LAYER 2 CALayer 1634.0 59.0
+LAYER 3 CABackdropLayer 1634.0 59.0
+SCALE Optional(0.5)
+FILTER type=glassBackground
+INPUTCOUNT 55
+INPUT inputSourceSublayerName STRING @0
+INPUT inputInnerRefractionAmount NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000
+INPUT inputInnerRefractionHeight NUMBER type=d double_bits=4034000000000000 float_bits=41a00000
+INPUT inputOuterRefractionAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputOuterRefractionHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputRefractionDistance0 NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000
+INPUT inputRefractionDistance1 NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000
+INPUT inputRefractionOpacity NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputBlurRadius NUMBER type=d double_bits=4024000000000000 float_bits=41200000
+INPUT inputBlurOpacity0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity1 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity2 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity3 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity4 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance2 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance3 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance4 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputFaceOpacity NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixWhite NUMBER type=f double_bits=3fee666660000000 float_bits=3f733333
+INPUT inputFaceColorMatrixBlack NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputFaceColorMatrixSaturation NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixFillColor CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fb99999a0000000
+INPUT inputBleedAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDistance0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedDistance1 NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDarkenBlend NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixBlack NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000
+INPUT inputBleedColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputBleedColorMatrixFillColor NULL
+INPUT inputShadowOffset VALUE size=16 hex=00000000000000000000000000002040
+INPUT inputShadowAmount NUMBER type=d double_bits=4052c00000000000 float_bits=42960000
+INPUT inputShadowHeight NUMBER type=d double_bits=405099999999999a float_bits=4284cccd
+INPUT inputShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputShadowColorMatrixBlack NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputShadowColorMatrixFillColor CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000
+INPUT inputShadowDistanceOffset NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneEnabled NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputSDRGradientDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRGradientDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputMaxHeadroom NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00
+INPUT inputShadowVibrancyContribution NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+LAYER 4 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @0
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+LAYER 5 CALayer 0.0 0.0
+LAYER 6 CASDFElementLayer 1634.0 59.0
+SDFCLASS CASDFElementLayer
+SDFKEY mode STRING bounds
+SDFKEY contentsZeroValueDistance NUMBER 0000000000000000
+SDFKEY contentsOneValueDistance NUMBER 3ff0000000000000
+SDFKEY operation STRING union
+SDFKEY gradientOvalization NUMBER 0000000000000000
+SDFKEY hitTestsAsFill NUMBER 3ff0000000000000
+LAYER 3 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @2
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+FILTER type=vibrantColorMatrix
+INPUTCOUNT 4
+INPUT inputColorMatrix VALUE size=80 hex=6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000
+INPUT inputBackdropAware NULL
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NULL
+LAYER 4 _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer 0.0 0.0
+SDFCLASS _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer
+CAPTURE
+PHASE 2 1634.0 59.0 0.88 3.244035541662015
+LAYER 0 NSViewBackingLayer 1734.0 159.0
+LAYER 1 CALayer 1734.0 159.0
+LAYER 1 SwiftUI.SDFLayer 1634.0 59.0
+SDFCLASS SwiftUI.SDFLayer
+LAYER 2 CALayer 1634.0 59.0
+LAYER 3 CABackdropLayer 1634.0 59.0
+SCALE Optional(0.5)
+FILTER type=glassBackground
+INPUTCOUNT 55
+INPUT inputSourceSublayerName STRING @0
+INPUT inputInnerRefractionAmount NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000
+INPUT inputInnerRefractionHeight NUMBER type=d double_bits=4034000000000000 float_bits=41a00000
+INPUT inputOuterRefractionAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputOuterRefractionHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputRefractionDistance0 NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000
+INPUT inputRefractionDistance1 NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000
+INPUT inputRefractionOpacity NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputBlurRadius NUMBER type=d double_bits=4024000000000000 float_bits=41200000
+INPUT inputBlurOpacity0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity1 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity2 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity3 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity4 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance2 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance3 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance4 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputFaceOpacity NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixWhite NUMBER type=f double_bits=3fee666660000000 float_bits=3f733333
+INPUT inputFaceColorMatrixBlack NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputFaceColorMatrixSaturation NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixFillColor CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fb99999a0000000
+INPUT inputBleedAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDistance0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedDistance1 NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDarkenBlend NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixBlack NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000
+INPUT inputBleedColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputBleedColorMatrixFillColor NULL
+INPUT inputShadowOffset VALUE size=16 hex=00000000000000000000000000002040
+INPUT inputShadowAmount NUMBER type=d double_bits=4052c00000000000 float_bits=42960000
+INPUT inputShadowHeight NUMBER type=d double_bits=405099999999999a float_bits=4284cccd
+INPUT inputShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputShadowColorMatrixBlack NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputShadowColorMatrixFillColor CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000
+INPUT inputShadowDistanceOffset NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneEnabled NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputSDRGradientDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRGradientDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputMaxHeadroom NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00
+INPUT inputShadowVibrancyContribution NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+LAYER 4 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @0
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+LAYER 5 CALayer 0.0 0.0
+LAYER 6 CASDFElementLayer 1634.0 59.0
+SDFCLASS CASDFElementLayer
+SDFKEY mode STRING bounds
+SDFKEY contentsZeroValueDistance NUMBER 0000000000000000
+SDFKEY contentsOneValueDistance NUMBER 3ff0000000000000
+SDFKEY operation STRING union
+SDFKEY gradientOvalization NUMBER 0000000000000000
+SDFKEY hitTestsAsFill NUMBER 3ff0000000000000
+LAYER 3 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @2
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+FILTER type=vibrantColorMatrix
+INPUTCOUNT 4
+INPUT inputColorMatrix VALUE size=80 hex=6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000
+INPUT inputBackdropAware NULL
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NULL
+LAYER 4 _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer 0.0 0.0
+SDFCLASS _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer
+CAPTURE
+PHASE 3 55.0 800.0 0.88 4.311316708335653
+LAYER 0 NSViewBackingLayer 155.0 900.0
+LAYER 1 CALayer 155.0 900.0
+LAYER 1 SwiftUI.SDFLayer 55.0 800.0
+SDFCLASS SwiftUI.SDFLayer
+LAYER 2 CALayer 55.0 800.0
+LAYER 3 CABackdropLayer 55.0 800.0
+SCALE Optional(0.5)
+FILTER type=glassBackground
+INPUTCOUNT 55
+INPUT inputSourceSublayerName STRING @0
+INPUT inputInnerRefractionAmount NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000
+INPUT inputInnerRefractionHeight NUMBER type=d double_bits=4034000000000000 float_bits=41a00000
+INPUT inputOuterRefractionAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputOuterRefractionHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputRefractionDistance0 NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000
+INPUT inputRefractionDistance1 NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000
+INPUT inputRefractionOpacity NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputBlurRadius NUMBER type=d double_bits=4024000000000000 float_bits=41200000
+INPUT inputBlurOpacity0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity1 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity2 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity3 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity4 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance2 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance3 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance4 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputFaceOpacity NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixWhite NUMBER type=f double_bits=3fee666660000000 float_bits=3f733333
+INPUT inputFaceColorMatrixBlack NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputFaceColorMatrixSaturation NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixFillColor CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fb99999a0000000
+INPUT inputBleedAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDistance0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedDistance1 NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDarkenBlend NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixBlack NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000
+INPUT inputBleedColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputBleedColorMatrixFillColor NULL
+INPUT inputShadowOffset VALUE size=16 hex=00000000000000000000000000002040
+INPUT inputShadowAmount NUMBER type=d double_bits=4052c00000000000 float_bits=42960000
+INPUT inputShadowHeight NUMBER type=d double_bits=405099999999999a float_bits=4284cccd
+INPUT inputShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputShadowColorMatrixBlack NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputShadowColorMatrixFillColor CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000
+INPUT inputShadowDistanceOffset NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneEnabled NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputSDRGradientDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRGradientDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputMaxHeadroom NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00
+INPUT inputShadowVibrancyContribution NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+LAYER 4 CASDFLayer 55.0 800.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @0
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+LAYER 5 CALayer 0.0 0.0
+LAYER 6 CASDFElementLayer 55.0 800.0
+SDFCLASS CASDFElementLayer
+SDFKEY mode STRING bounds
+SDFKEY contentsZeroValueDistance NUMBER 0000000000000000
+SDFKEY contentsOneValueDistance NUMBER 3ff0000000000000
+SDFKEY operation STRING union
+SDFKEY gradientOvalization NUMBER 0000000000000000
+SDFKEY hitTestsAsFill NUMBER 3ff0000000000000
+LAYER 3 CASDFLayer 55.0 800.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @2
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+FILTER type=vibrantColorMatrix
+INPUTCOUNT 4
+INPUT inputColorMatrix VALUE size=80 hex=6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000
+INPUT inputBackdropAware NULL
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NULL
+LAYER 4 _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer 0.0 0.0
+SDFCLASS _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer
+CAPTURE
+PHASE 4 1634.0 59.0 0.5 5.344061083334964
+LAYER 0 NSViewBackingLayer 1734.0 159.0
+LAYER 1 CALayer 1734.0 159.0
+LAYER 1 SwiftUI.SDFLayer 1634.0 59.0
+SDFCLASS SwiftUI.SDFLayer
+LAYER 2 CALayer 1634.0 59.0
+LAYER 3 CABackdropLayer 1634.0 59.0
+SCALE Optional(0.5)
+FILTER type=glassBackground
+INPUTCOUNT 55
+INPUT inputSourceSublayerName STRING @0
+INPUT inputInnerRefractionAmount NUMBER type=d double_bits=c04e000000000000 float_bits=c2700000
+INPUT inputInnerRefractionHeight NUMBER type=d double_bits=4034000000000000 float_bits=41a00000
+INPUT inputOuterRefractionAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputOuterRefractionHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputRefractionDistance0 NUMBER type=d double_bits=bff0000000000000 float_bits=bf800000
+INPUT inputRefractionDistance1 NUMBER type=d double_bits=bfe0000000000000 float_bits=bf000000
+INPUT inputRefractionOpacity NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputBlurRadius NUMBER type=d double_bits=4024000000000000 float_bits=41200000
+INPUT inputBlurOpacity0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity1 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity2 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity3 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurOpacity4 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBlurDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance2 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance3 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBlurDistance4 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputFaceOpacity NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixWhite NUMBER type=f double_bits=3fee666660000000 float_bits=3f733333
+INPUT inputFaceColorMatrixBlack NUMBER type=f double_bits=3fc99999a0000000 float_bits=3e4ccccd
+INPUT inputFaceColorMatrixSaturation NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputFaceColorMatrixFillColor CGCOLOR count=4 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fb99999a0000000
+INPUT inputBleedAmount NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedHeight NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDistance0 NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedDistance1 NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputBleedDarkenBlend NUMBER type=c double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputBleedColorMatrixBlack NUMBER type=f double_bits=3fe8000000000000 float_bits=3f400000
+INPUT inputBleedColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputBleedColorMatrixFillColor NULL
+INPUT inputShadowOffset VALUE size=16 hex=00000000000000000000000000002040
+INPUT inputShadowAmount NUMBER type=d double_bits=4052c00000000000 float_bits=42960000
+INPUT inputShadowHeight NUMBER type=d double_bits=405099999999999a float_bits=4284cccd
+INPUT inputShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputShadowColorMatrixBlack NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowColorMatrixSaturation NUMBER type=f double_bits=3ff3333340000000 float_bits=3f99999a
+INPUT inputShadowColorMatrixFillColor CGCOLOR count=4 0000000000000000 0000000000000000 0000000000000000 3fb99999a0000000
+INPUT inputShadowDistanceOffset NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowBlurRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputShadowRadius NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneEnabled NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRHoldingToneWhite NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputSDRGradientDistance0 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRGradientDistance1 NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputSDRShadowOpacity NUMBER type=f double_bits=0000000000000000 float_bits=00000000
+INPUT inputMaxHeadroom NUMBER type=f double_bits=40c3878000000000 float_bits=461c3c00
+INPUT inputShadowVibrancyContribution NUMBER type=d double_bits=0000000000000000 float_bits=00000000
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NUMBER type=c double_bits=0000000000000000 float_bits=00000000
+LAYER 4 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @0
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+LAYER 5 CALayer 0.0 0.0
+LAYER 6 CASDFElementLayer 1634.0 59.0
+SDFCLASS CASDFElementLayer
+SDFKEY mode STRING bounds
+SDFKEY contentsZeroValueDistance NUMBER 0000000000000000
+SDFKEY contentsOneValueDistance NUMBER 3ff0000000000000
+SDFKEY operation STRING union
+SDFKEY gradientOvalization NUMBER 0000000000000000
+SDFKEY hitTestsAsFill NUMBER 3ff0000000000000
+LAYER 3 CASDFLayer 1634.0 59.0
+SDFCLASS CASDFLayer
+SDFKEY name STRING @2
+SDFKEY smoothness NUMBER 0000000000000000
+SDFKEY gaussianRadius NUMBER 0000000000000000
+SDFKEY effectOffset NUMBER 0000000000000000
+SDFKEY mergeElements NUMBER 0000000000000000
+FILTER type=vibrantColorMatrix
+INPUTCOUNT 4
+INPUT inputColorMatrix VALUE size=80 hex=6c78823fe3a51bbfb5157bbd000000006666263f6b0939bedd93173f917e7bbd000000006666263fa22339be559f1bbfa5bd913f000000006666263f0000000000000000000000000000803f00000000
+INPUT inputBackdropAware NULL
+INPUT inputClamp NUMBER type=f double_bits=3ff0000000000000 float_bits=3f800000
+INPUT inputClampPreserveHue NULL
+LAYER 4 _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer 0.0 0.0
+SDFCLASS _TtC7SwiftUIP33_05C1F5BE6EE7940FED05100EA822F7B314SDFPortalLayer
+CAPTURE

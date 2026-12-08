@@ -31,7 +31,7 @@ export function notificationDuration(reason:NotificationCause|null):number;
 export function notificationPose(state:NotificationState,progress:number,width:number,height:number):NotificationPose;
 export function applyNotificationPose(shell:NotificationLayout,pose:NotificationPose):NotificationLayout;
 export interface ClockGlyph {readonly glyphId?:number;readonly font:string;readonly position:Vec2;readonly contours:readonly (readonly (readonly Vec2[])[])[]}
-export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly pathMode?:"raw-nonzero"|"normalized-winding";readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[];readonly unionContours?:ClockGlyph["contours"]}
+export interface ClockRun {readonly schema:1;readonly font:".SFNS-Regular";readonly size:number;readonly opticalSize?:number;readonly pathMode?:"raw-nonzero"|"normalized-winding";readonly metrics:readonly [number,number,number];readonly glyphs:readonly ClockGlyph[];readonly unionContours?:ClockGlyph["contours"];readonly alignment?:Readonly<{mode:"tab-free";trailingWhitespace:number}>}
 export function clockFontRequest(text:string,size:number):Readonly<{text:string;size:number;family:".SFNS";weight:0;host:string}>;
 export function clockFontPaths(run:ClockRun,origin?:Vec2):readonly Readonly<{font:string;contours:ClockGlyph["contours"]}>[];
 export function clockFontSVGPaths(run:ClockRun,origin?:Vec2):readonly string[];
@@ -79,3 +79,16 @@ export function nativeClockContentFormat():ClockContentFormat;
 export function clockContentLanes(distance:number,normal:Vec2):readonly [number,number,number];
 export function nativeClockGradientControlPoints():readonly (readonly Vec2[])[];
 export function clockGradientProgress(index:0|1,x:number):number;
+
+export interface ClockTextAlignment {width:number;flush:number;baselineOrigin:Vec2}
+export function resolvedClockFlushOffset(advance:number,trailingWhitespace:number,width:number,flush:number):number;
+export function clockGlassAlignedPlan(run:ClockRun,requestedSize:number,variant:ClockGlassVariant,box:ClockTextAlignment):ReturnType<typeof clockGlassPlan>&Readonly<{baselineOrigin:Vec2;flushOffset:number}>;
+export type ResolvedShellKind="notification"|"apps"|"widget"|"dock";
+export interface ResolvedShellPanel {id:string;rect:Rect;radius:number;subdued:boolean;opacity?:number}
+export interface ResolvedShellRegion {id:string;rect:Rect;enabled:boolean}
+export type ResolvedShellLayout=ShellLayout<{hits:readonly Readonly<ResolvedShellRegion>[]}>&Readonly<{surface:ResolvedShellKind;geometry:"host-resolved"}>;
+export function resolvedShellLayout(options:{kind:ResolvedShellKind;scheme:Scheme;rect:Rect;panels:readonly ResolvedShellPanel[];regions?:readonly ResolvedShellRegion[]}):ResolvedShellLayout;
+export function resolvedShellHitTest(shell:ResolvedShellLayout,x:number,y:number):string|null;
+export interface ResolvedAppsGridOptions {origin?:Vec2;width?:number;columns?:number;rowHeight?:number;rowGap?:number;sectionGap?:number;sectionCounts:readonly number[];selected?:readonly number[];direction?:"ltr"|"rtl"}
+export interface ResolvedAppsGrid {readonly sections:readonly Rect[];readonly slots:readonly Readonly<{rect:Rect;selected:boolean}>[];readonly geometry:"resolved-grid-projection"}
+export function resolvedAppsGrid(options:ResolvedAppsGridOptions):ResolvedAppsGrid;

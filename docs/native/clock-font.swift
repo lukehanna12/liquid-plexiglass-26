@@ -81,4 +81,9 @@ let optical = variation[NSNumber(value: 0x6f70737a)]?.doubleValue ?? 28
 var output: [String: Any] = ["schema": 1, "font": name, "size": size, "opticalSize": optical, "pathMode": raw ? "raw-nonzero" : "normalized-winding",
                              "metrics": [advance, Double(ascent), Double(descent)], "glyphs": glyphs]
 if union { output["unionContours"] = unionPath.map { contours($0.normalized(using: .winding)) } ?? [] }
+// The tab-free single-line flush model is independently qualified. Do not
+// emit these operands for tab/newline layout; the host must resolve its origin.
+if !text.contains("\t") && text.rangeOfCharacter(from: .newlines) == nil {
+    output["alignment"] = ["mode": "tab-free", "trailingWhitespace": CTLineGetTrailingWhitespaceWidth(line)]
+}
 FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject: output, options: [.sortedKeys]))

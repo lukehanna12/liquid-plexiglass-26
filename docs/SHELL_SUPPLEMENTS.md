@@ -118,3 +118,7 @@ See [native material capture and replay](../evidence/qualification/shell-materia
 ## Verification
 
 The private source tests compare 199 independent Rust/JS controls and test all four widget states, three Dock orientations, scale and separator geometry, Apps reflow and search, notification state/pose/drag behavior and original font outline transport. The target-native test checks seven CoreText optical-size controls and the Apple hardware WebGPU regression compares 42 representative shell frames, including both appearances, a nonuniform source, direct resolved foreground composition and exact captured displacement maps using synthetic half/BGRA8 inputs. The GPU checks prove backend parity of the supplied layer model, not native shell visual equivalence. See `native/verify-shell-font.mjs`, `scripts/shell-gpu-check.mjs`, and the source-bound evidence receipt.
+
+## Pass 30 resolved shell interfaces
+
+See [Pass 30 handoff](PASS30_HANDOFF.md) for the complete coverage matrix, quantitative observations and unresolved producer boundaries. The opt-in resolved shell layout, hit routing and Apps grid accept explicit host inputs; the aligned clock plan accepts host-resolved tab-free placement metrics and original glyph geometry. These do not replace the existing portable defaults or establish native timing, automatic state selection or system composition.

@@ -1291,3 +1291,205 @@ pub fn notification_hit_test(shell: &NotificationLayout, p: Vec2) -> Result<Opti
         None
     })
 }
+
+/// Resolved declaration, not inferred private system shell state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResolvedShellKind {
+    Notification,
+    Apps,
+    Widget,
+    Dock,
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedShellPanel {
+    pub id: String,
+    pub rect: Rect,
+    pub radius: f64,
+    pub opacity: f64,
+    pub subdued: bool,
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedShellRegion {
+    pub id: String,
+    pub rect: Rect,
+    pub enabled: bool,
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedShellLayout {
+    pub surface: ResolvedShellKind,
+    pub rect: Rect,
+    pub layers: Vec<Layer>,
+    pub regions: Vec<ResolvedShellRegion>,
+}
+/// Select the retained native declaration profile and reuse the ordinary
+/// ordered shell renderer; actual shell state, bounds and masks are host inputs.
+pub fn resolved_shell_layout(
+    kind: ResolvedShellKind,
+    scheme: Scheme,
+    rect: Rect,
+    panels: &[ResolvedShellPanel],
+    regions: &[ResolvedShellRegion],
+) -> Result<ResolvedShellLayout> {
+    if !rect_ok(rect)
+        || panels.is_empty()
+        || panels.len()
+            > if kind == ResolvedShellKind::Notification {
+                32
+            } else {
+                1
+            }
+        || regions.len() > 512
+    {
+        return Err(Error("invalid resolved shell layout"));
+    }
+    let mut ids = std::collections::HashSet::new();
+    let mut layers = Vec::with_capacity(panels.len());
+    for panel in panels {
+        if panel.id.is_empty() || !ids.insert(panel.id.as_str()) {
+            return Err(Error("invalid resolved shell panel"));
+        }
+        let profile = match (kind, panel.subdued) {
+            (ResolvedShellKind::Notification, false) => ShellMaterial::Notification,
+            (ResolvedShellKind::Notification, true) => ShellMaterial::NotificationSubdued,
+            (ResolvedShellKind::Apps, false) => ShellMaterial::Apps,
+            (ResolvedShellKind::Widget, false) => ShellMaterial::Widget,
+            (ResolvedShellKind::Widget, true) => ShellMaterial::WidgetSubdued,
+            (ResolvedShellKind::Dock, false) => ShellMaterial::Dock,
+            _ => return Err(Error("invalid resolved shell panel")),
+        };
+        layers.push(Layer::native_glass(
+            &panel.id,
+            panel.rect,
+            panel.radius,
+            scheme,
+            profile,
+            panel.opacity,
+        )?);
+    }
+    ids.clear();
+    for region in regions {
+        if region.id.is_empty() || !rect_ok(region.rect) || !ids.insert(region.id.as_str()) {
+            return Err(Error("invalid resolved shell region"));
+        }
+    }
+    Ok(ResolvedShellLayout {
+        surface: kind,
+        rect,
+        layers,
+        regions: regions.to_vec(),
+    })
+}
+/// Host-defined rectangular routing; native dispatch and nonrectangular masks
+/// remain unqualified. Later enabled regions are foreground owners.
+pub fn resolved_shell_hit_test(shell: &ResolvedShellLayout, point: Vec2) -> Result<Option<&str>> {
+    if !finite(&point) {
+        return Err(Error("invalid resolved shell hit"));
+    }
+    Ok(shell
+        .regions
+        .iter()
+        .rev()
+        .find(|r| {
+            let [x, y, w, h] = r.rect;
+            r.enabled && point[0] >= x && point[0] < x + w && point[1] >= y && point[1] < y + h
+        })
+        .map(|r| r.id.as_str()))
+}
+
+/// Host-resolved Apps cell layout. Native evidence is limited to the actual
+/// 804-point, seven-column, 92-point LTR grid on the pinned target.
+#[derive(Clone, Debug)]
+pub struct ResolvedAppsGridOptions {
+    pub origin: Vec2,
+    pub width: f64,
+    pub columns: usize,
+    pub row_height: f64,
+    pub row_gap: f64,
+    pub section_gap: f64,
+    pub section_counts: Vec<usize>,
+    pub selected: Vec<usize>,
+    pub rtl: bool,
+}
+impl Default for ResolvedAppsGridOptions {
+    fn default() -> Self {
+        Self {
+            origin: [20., 113.],
+            width: 804.,
+            columns: 7,
+            row_height: 92.,
+            row_gap: 10.,
+            section_gap: 25.,
+            section_counts: vec![],
+            selected: vec![],
+            rtl: false,
+        }
+    }
+}
+#[derive(Clone, Debug)]
+pub struct ResolvedAppsGrid {
+    pub sections: Vec<Rect>,
+    pub slots: Vec<AppSlot>,
+}
+/// Pass the resulting slots directly to AppsOptions. Other column counts,
+/// widths and RTL order are host-selected projections, not native reflow.
+pub fn resolved_apps_grid(o: &ResolvedAppsGridOptions) -> Result<ResolvedAppsGrid> {
+    if !finite(&o.origin)
+        || !positive(o.width)
+        || !(1..=64).contains(&o.columns)
+        || !positive(o.row_height)
+        || !finite(&[o.row_gap, o.section_gap])
+        || o.row_gap < 0.
+        || o.section_gap < 0.
+        || o.section_counts.is_empty()
+        || o.section_counts.len() > 512
+        || o.selected.len() > 512
+        || o.section_counts.iter().any(|n| !(1..=512).contains(n))
+    {
+        return Err(Error("invalid resolved Apps grid"));
+    }
+    let total: usize = o.section_counts.iter().sum();
+    let selection: std::collections::HashSet<usize> = o.selected.iter().copied().collect();
+    if total > 512 || selection.len() != o.selected.len() || selection.iter().any(|n| *n >= total) {
+        return Err(Error("invalid Apps grid selection or budget"));
+    }
+    let step = o.width / o.columns as f64;
+    let snap = |x: f64| (x * 2. + 0.5).floor() / 2.;
+    let cell_width = snap(step);
+    if !positive(cell_width) {
+        return Err(Error("Apps grid precision exhausted"));
+    }
+    let mut slots = Vec::with_capacity(total);
+    let mut sections = Vec::with_capacity(o.section_counts.len());
+    let mut y = o.origin[1];
+    for &count in &o.section_counts {
+        let rows = count.div_ceil(o.columns);
+        let height = o.row_height + (rows - 1) as f64 * (o.row_height + o.row_gap);
+        let rect = [o.origin[0], y, o.width, height];
+        if !rect_ok(rect) {
+            return Err(Error("Apps grid coordinate overflow"));
+        }
+        sections.push(rect);
+        for i in 0..count {
+            let col = if o.rtl {
+                o.columns - 1 - i % o.columns
+            } else {
+                i % o.columns
+            };
+            let r = [
+                o.origin[0] + snap(col as f64 * step),
+                y + (i / o.columns) as f64 * (o.row_height + o.row_gap),
+                cell_width,
+                o.row_height,
+            ];
+            if !rect_ok(r) {
+                return Err(Error("Apps grid coordinate overflow"));
+            }
+            slots.push(AppSlot {
+                rect: r,
+                selected: selection.contains(&slots.len()),
+            });
+        }
+        y += height + o.section_gap;
+    }
+    Ok(ResolvedAppsGrid { sections, slots })
+}

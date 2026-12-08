@@ -23,3 +23,7 @@ export {nativeOwnedAffineHitTest,nativeOwnedDirectEvent,nativeActiveButtonOperan
 export {nativeWindowAffineMatrix} from "./native-affine.mjs";
 
 export {nativeActiveControlFaceBlack,nativeControlIntrinsicMetrics,nativeControlIntrinsicLayout,advanceNativeFocusedControlKey,nativeCommandMenuState,advanceNativeCommandMenu,nativeCommandMenuLayout,nativeAppKitMenuPlacement} from "./native-controls.mjs";
+
+export {resolvedClockFlushOffset,clockGlassAlignedPlan} from "./clock-font.mjs";
+export {resolvedShellLayout,resolvedShellHitTest} from "./shell-layout.mjs";
+export {resolvedAppsGrid} from "./shell-layout.mjs";

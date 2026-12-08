@@ -14,3 +14,4 @@ export {shellRing} from "./shell-layout.mjs";
 export {shellSolidSample} from "./shell-layout.mjs";
 export {shellSourceFromScene} from "./shell-native-material.mjs";
 export {shellStroke} from "./shell-layout.mjs";
+export {resolvedShellLayout,resolvedShellHitTest} from "./shell-layout.mjs";

@@ -778,3 +778,75 @@ pub fn clock_gradient_progress(index: usize, x: f64) -> Result<f64> {
     }
     Ok(cubic(t, a[1], b[1]))
 }
+
+/// 25F80 tab-free single-line CoreText pen offset. Physical flush is supplied
+/// by the host, not an inferred semantic Lock Screen alignment policy.
+pub fn resolved_clock_flush_offset(
+    advance: f64,
+    trailing_whitespace: f64,
+    width: f64,
+    flush: f64,
+) -> Result<f64> {
+    if ![advance, trailing_whitespace, width, flush]
+        .iter()
+        .all(|x| x.is_finite())
+        || advance < 0.
+        || trailing_whitespace < 0.
+        || trailing_whitespace > advance
+        || width < 0.
+        || !(0. ..=1.).contains(&flush)
+    {
+        return Err(Error("invalid resolved clock alignment"));
+    }
+    let x = if width == 0. {
+        0.
+    } else {
+        flush * (width - (advance - trailing_whitespace))
+    };
+    if !x.is_finite() {
+        return Err(Error("clock alignment overflow"));
+    }
+    Ok(if x == 0. { 0. } else { x })
+}
+#[derive(Clone, Copy, Debug)]
+pub struct ClockTextAlignment {
+    /// True only for a host-resolved single-line run without tabs/newlines.
+    pub tab_free: bool,
+    pub trailing_whitespace: f64,
+    pub width: f64,
+    pub flush: f64,
+    pub baseline_origin: Vec2,
+}
+#[derive(Clone, Debug)]
+pub struct ClockAlignedPlan {
+    pub plan: ClockGlassPlan,
+    pub baseline_origin: Vec2,
+    pub flush_offset: f64,
+}
+pub fn clock_glass_aligned_plan(
+    run: &ClockRun,
+    requested_size: f64,
+    optical_size: f64,
+    variant: ClockGlassVariant,
+    alignment: ClockTextAlignment,
+) -> Result<ClockAlignedPlan> {
+    if !alignment.tab_free || !alignment.baseline_origin.iter().all(|x| x.is_finite()) {
+        return Err(Error("tab-free native clock alignment metrics required"));
+    }
+    let flush_offset = resolved_clock_flush_offset(
+        run.metrics[0],
+        alignment.trailing_whitespace,
+        alignment.width,
+        alignment.flush,
+    )?;
+    let baseline_origin = [
+        alignment.baseline_origin[0] + flush_offset,
+        alignment.baseline_origin[1],
+    ];
+    let plan = clock_glass_plan(run, requested_size, optical_size, variant, baseline_origin)?;
+    Ok(ClockAlignedPlan {
+        plan,
+        baseline_origin,
+        flush_offset,
+    })
+}

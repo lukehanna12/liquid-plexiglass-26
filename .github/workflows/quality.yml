@@ -87,6 +87,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: python3 native/control-declarations-v1/verify.py
       - run: python3 native/control-integration-v1/verify.py
+      - run: python3 native/shell-v1/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
@@ -1472,12 +1473,16 @@ jobs:
         id: task_2_step_0
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/lp26-webgpu-shell
-      - run: node scripts/native-appearance-gpu-check.mjs
+      - run: node scripts/native-shell-v1-gpu-check.mjs
         id: task_2_step_1
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/lp26-webgpu-shell
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-appearance-gpu-check.mjs
         id: task_2_step_2
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-webgpu-shell
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_3
         if: ${{ always() && steps.task_2_prepare.outcome == 'success' }}
         with:
           name: webgpu-parity-shell

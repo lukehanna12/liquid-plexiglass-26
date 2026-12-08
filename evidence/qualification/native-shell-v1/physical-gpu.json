@@ -1,0 +1,43 @@
+{
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "frames": 96,
+  "groupFrames": 5,
+  "gridFrames": 3,
+  "channels": 2496,
+  "maxError": 1.1920928955078125e-07,
+  "maxCpuError": 0,
+  "clockQueries": 576,
+  "clockInside": 71,
+  "clockOutside": 73,
+  "clockMaxError": 3.20374966555903e-08,
+  "actualHostQueries": 288,
+  "scope": "Projected declared-profile shell frames and explicit aligned continuous clock masks through existing native appearance operators; not native shell pixels, private state or timing.",
+  "sourceSHA256": {
+    "web/clock-font.mjs": "878a09ae661309f74d975497f34cdc446465288ed95a578376f585400a43496e",
+    "rust/clock_font.rs": "3b4b2f39c45ef61de02e5ca3c77e7131bb35ea90bf9df37c39d507892b86e9c8",
+    "web/shell-layout.mjs": "6bbbdaebec4def7d98fee0409060ef303ab94ce95db132ea85ca3e5d3845f74c",
+    "rust/shell.rs": "93dc84fb39e2ad8a2eba28a2e236b44e33b936ff914eeebf04eae1ca172cfce7",
+    "scripts/native-shell-v1-gpu-check.mjs": "b38fdfa2f7df4c88c86846eeff73b1937235072045e937652a926120f0af47f6",
+    "scripts/native-shell-v1-fixtures.mjs": "5ab95ea32fb4382e89effbfa2533205ab392110504d2018a49e038358ac5b383",
+    "tests/native-shell-v1.test.mjs": "586ef084522d392c187180cf83315be2f6151ca1dc9100558703fcb5e0bafac6",
+    "tests/native_shell_v1.rs": "cea5297e74fc264a465bd4e6d6c4ba1ce53c2f9017039031287f9879149c7380",
+    "evidence/qualification/native-shell-v1/projected-render.txt": "e19be3787109dafce6c5857a4bbb7a6e79d72cf1072938dab06d697860ecbe2b",
+    "evidence/qualification/native-shell-v1/shell-cases.json": "b2b8f753ba5480ddf8892c4af5bdf416dffb636980dc0dc7ac4e3d8430a9fecc",
+    "docs/native/clock-font.swift": "e0d5e41571db35dd82b6c9dc580e3bdaaf4d6185e0f3d14b04bf37756f091ecf",
+    "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+    "web/bgra8-sampler.wgsl": "cf265ec8ac4c05001b62403d3f4fddc3487c2cad99be66576f6ebb51d45159f3",
+    "web/bgra8-trilinear.wgsl": "ed44e4400b98114eead95db10b5dd6a9870d58e6a17f4edd53f268d54c9cf5ff",
+    "web/canvas.wgsl": "75c2f7cce59df193f427bdc97f0cf5e6dddd2b71bfcdce2e2b45a0e48c3d9209",
+    "web/continuous.wgsl": "5bffb3ac722a0527bcbcb42aa485633dc681a2dc7216f4b06a0f8adc97e17f9b",
+    "web/control-solids.wgsl": "5c63e61f1b5985d52aa8e7637e41283bcf7882fa4f8c1318fe0b01f2556d5b51",
+    "web/extensions/materials/mosaic/extension-materials-mosaic-tint.wgsl": "93412312ca2b2229157499929d1e8f5c2e4426d823db1860ad3e26db7052a0ce",
+    "web/half-sampler.wgsl": "d41a0bb5a2a5f428f4a454457385b90e9d189f28e7e09dd0450635b85b6c21e2",
+    "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+    "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+    "web/vector-path.wgsl": "080887b6f79b019d8e77f7dd434a79ffd3fe3d5d4a2ecec1a6b1180d70d6442b"
+  }
+}

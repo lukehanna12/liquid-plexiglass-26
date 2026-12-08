@@ -221,3 +221,58 @@ export async function renderShellFrame(shell,scene,viewport,{backend="auto",reso
  }finally{appearance?.dispose();}
 }
 export {layer as shellLayer,layout as shellLayout};
+
+// Owned shell declarations select the captured material independently of
+// dimensions in the admitted 25F80 offscreen graph domain. Geometry, actual
+// system state, mask radii and z/interaction ownership remain host-resolved.
+export function resolvedShellLayout({kind,scheme,rect,panels,regions=[]}={}){
+ if(!["notification","apps","widget","dock"].includes(kind)||!schemeOK(scheme)||!rectOK(rect)||!Array.isArray(panels)||!panels.length||panels.length>(kind==="notification"?32:1)||!Array.isArray(regions)||regions.length>512)throw RangeError("Invalid resolved shell layout");
+ const ids=new Set();
+ const layers=panels.map(p=>{
+  if(!p||typeof p.id!=="string"||!p.id||ids.has(p.id)||typeof p.subdued!=="boolean"||(p.subdued&&kind!=="notification"&&kind!=="widget"))throw RangeError("Invalid resolved shell panel");
+  ids.add(p.id);
+  return shellNativeLayer(p.id,p.rect,p.radius,scheme,kind+(p.subdued?"-subdued":""),p.opacity??1);
+ });
+ const hitIds=new Set();
+ const hits=regions.map(r=>{
+  if(!r||typeof r.id!=="string"||!r.id||hitIds.has(r.id)||!rectOK(r.rect)||typeof r.enabled!=="boolean")throw RangeError("Invalid resolved shell region");
+  hitIds.add(r.id);return {id:r.id,rect:[...r.rect],enabled:r.enabled};
+ });
+ return layout("resolved-shell",rect,layers,{hits},{surface:kind,geometry:"host-resolved"});
+}
+// Explicit ordered rectangular host hit routing. AX bounds are not native
+// hit masks, and this is not a recovered shell dispatcher.
+export function resolvedShellHitTest(shell,x,y){
+ if(shell?.kind!=="resolved-shell"||!Array.isArray(shell.regions?.hits)||!Number.isFinite(x)||!Number.isFinite(y))throw RangeError("Invalid resolved shell hit");
+ for(let i=shell.regions.hits.length-1;i>=0;i--){
+  const h=shell.regions.hits[i],[a,b,w,z]=h.rect;
+  if(h.enabled&&x>=a&&x<a+w&&y>=b&&y<b+z)return h.id;
+ }
+ return null;
+}
+
+// The observed native Apps grid uses 804 points / 7 columns and independent
+// half-point origin rounding, 92-point cells, 10-point row and 25-point
+// section gaps. Other supplied dimensions and RTL mirroring are projections;
+// no private catalog, automatic column count or scrolling policy is inferred.
+export function resolvedAppsGrid({origin=[20,113],width=804,columns=7,rowHeight=92,rowGap=10,sectionGap=25,sectionCounts,selected=[],direction="ltr"}={}){
+ if(!finite(origin,2)||!positive(width)||!Number.isInteger(columns)||columns<1||columns>64||!positive(rowHeight)||!Number.isFinite(rowGap)||rowGap<0||!Number.isFinite(sectionGap)||sectionGap<0||!Array.isArray(sectionCounts)||!sectionCounts.length||sectionCounts.length>512||!sectionCounts.every(n=>Number.isInteger(n)&&n>0&&n<=512)||!Array.isArray(selected)||selected.length>512||!["ltr","rtl"].includes(direction))throw RangeError("Invalid resolved Apps grid");
+ const total=sectionCounts.reduce((a,b)=>a+b,0),selection=new Set(selected);
+ if(total>512||selection.size!==selected.length||!selected.every(i=>Number.isInteger(i)&&i>=0&&i<total))throw RangeError("Invalid Apps grid selection or budget");
+ const step=width/columns,snap=x=>Math.floor(x*2+.5)/2,cellWidth=snap(step);
+ if(!positive(cellWidth))throw RangeError("Apps grid precision exhausted");
+ const slots=[],sections=[];let y=origin[1],index=0;
+ for(const count of sectionCounts){
+  const rows=Math.ceil(count/columns),height=rowHeight+(rows-1)*(rowHeight+rowGap),rect=[origin[0],y,width,height];
+  if(!rectOK(rect))throw RangeError("Apps grid coordinate overflow");
+  sections.push(rect);
+  for(let i=0;i<count;i++){
+   const col=direction==="ltr"?i%columns:columns-1-i%columns;
+   const r=[origin[0]+snap(col*step),y+Math.floor(i/columns)*(rowHeight+rowGap),cellWidth,rowHeight];
+   if(!rectOK(r))throw RangeError("Apps grid coordinate overflow");
+   slots.push({rect:r,selected:selection.has(index++)});
+  }
+  y+=height+sectionGap;
+ }
+ return freeze({sections,slots,geometry:"resolved-grid-projection"});
+}

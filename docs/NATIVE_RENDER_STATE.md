@@ -491,3 +491,7 @@ See [Pass 29 handoff](PASS29_HANDOFF.md). 28 owned processes and 1,888 observati
 ### Pass 29 strengthening
 
 [Integrated control handoff](PASS29_STRENGTHENING.md): 512 mounted intrinsic cases, 208 AX item rectangles, 760 active/key/main and 40 non-key graph checkpoints, 528 event and 154 toolbar checkpoints, 88 menu placements and two active private material traces with 35 exact mixed-spring positions/black coefficients. Nine white/alpha word residuals remain; private control event-selected animation producers and native resource lineage are not recovered. Independent 203-frame projection includes all supported routes and explicit face inputs; all seven control statuses stay bounded-native, immutable baseline unchanged.
+
+### Pass 30: shell surfaces
+
+See [Pass 30 bounded handoff](PASS30_HANDOFF.md). The nine shell operations remain bounded-native. Finite public CoreText alignment, Apps/Dock/notification geometry and owned profile transitions strengthen their evidence; no automatic private shell producer or original system framebuffer identity is asserted.

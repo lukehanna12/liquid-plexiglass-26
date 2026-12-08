@@ -21,3 +21,5 @@ export type {ClockGlassProfile} from "./shell.mjs";
 export type {ClockOpticalMasters} from "./shell.mjs";
 export type {ClockGlassVibrancyOperands} from "./shell.mjs";
 export type {ClockContentFormat} from "./shell.mjs";
+export {resolvedClockFlushOffset,clockGlassAlignedPlan} from "./shell.mjs";
+export type {ClockTextAlignment} from "./shell.mjs";
