@@ -201,6 +201,10 @@ def main():
     # Pass 31 adds an explicit attachment encoder without altering the
     # historical source-path receipt. Verify its exact retained source layer.
     prior["web/output-color.mjs"]="benchmarks/baselines/native-output-boundary-v1/web-output-color.mjs.prior"
+    # Package-wide lossless sampling shares invariant operands without
+    # modifying the historical GPU receipt or its original source hashes.
+    for name in ("web/half-sampler.mjs","web/bgra8-sampler.mjs","web/air-mip-source.mjs"):
+        prior[name]="benchmarks/baselines/package-performance/"+name.replace("/","-")+".prior"
     for name,h in gpu["sourceSHA256"].items():
         assert sha((ROOT/prior.get(name,name)).read_bytes())==h,name
     print(json.dumps({k:v for k,v in r.items() if k not in ("fullVersusSingleResiduals","sourceSHA256","rawSHA256")}))
