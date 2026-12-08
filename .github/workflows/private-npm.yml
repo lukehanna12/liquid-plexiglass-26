@@ -1,0 +1,127 @@
+name: Publish qualified private npm package
+
+on:
+  workflow_run:
+    workflows: ["Liquid Plexiglass 26 | Quality"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      quality_run_id:
+        description: "Successful main-branch Quality run ID"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  packages: write
+
+concurrency:
+  group: lp26-private-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'lukehanna12/liquid-plexiglass-26' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@lukehanna12'
+      - name: Resolve completed trusted qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.quality_run_id || github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/quality-run.json"
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_repository.full_name == $repo and .head_branch == "main" and
+            .path == ".github/workflows/quality.yml" and .status == "completed" and
+            .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch")
+          ' "$RUNNER_TEMP/quality-run.json" >/dev/null
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n private-distribution -D "$RUNNER_TEMP/qualified"
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n private-release-qualification -D "$RUNNER_TEMP/qualification"
+          python3 scripts/stage-private-npm.py "$RUNNER_TEMP/qualified" "$RUNNER_TEMP/qualification/private-release.json" "$RUNNER_TEMP/quality-run.json" "$RUNNER_TEMP/lp26-npm" > "$RUNNER_TEMP/npm-release.json"
+          cat "$RUNNER_TEMP/npm-release.json"
+      - name: Verify package and publish restricted version
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="users/lukehanna12/packages/npm/liquid-plexiglass-26"
+          # Refuse publication to an already-public package. A missing package
+          # is permitted: personal-account packages default to private.
+          status=$(curl --silent --show-error --output "$RUNNER_TEMP/visibility.json" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/$endpoint")
+          if [[ "$status" == 200 ]]; then
+            jq -e '.visibility == "private"' "$RUNNER_TEMP/visibility.json" >/dev/null
+          elif [[ "$status" != 404 ]]; then
+            echo "Unable to establish existing registry visibility (HTTP $status)"; exit 1
+          fi
+          cd "$RUNNER_TEMP/lp26-npm"
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          commit=$(node -p 'require("./package.json").lp26Qualification.sourceCommit')
+          mkdir "$RUNNER_TEMP/npm-packed"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/npm-packed" > "$RUNNER_TEMP/npm-pack.json"
+          archive="$RUNNER_TEMP/npm-packed/$(jq -r '.[0].filename' "$RUNNER_TEMP/npm-pack.json")"
+          if npm view "$name@$version" version --json > "$RUNNER_TEMP/npm-existing.json" 2>"$RUNNER_TEMP/npm-view-error"; then
+            test "$(jq -r . "$RUNNER_TEMP/npm-existing.json")" = "$version"
+            test "$(npm view "$name@$version" lp26Qualification.sourceCommit --json | jq -r .)" = "$commit"
+            test "$(npm view "$name@$version" dist.integrity --json | jq -r .)" = "$(jq -r '.[0].integrity' "$RUNNER_TEMP/npm-pack.json")"
+          else
+            grep -Eq 'E404|404 Not Found' "$RUNNER_TEMP/npm-view-error"
+            npm publish "$archive" --ignore-scripts --access restricted --tag "qualified-candidate" --registry https://npm.pkg.github.com
+          fi
+          gh api "$endpoint" --jq '.visibility' | grep -x private
+          # Independently consume the exact registry package as an ordinary
+          # downstream npm project. No source-checkout imports are used.
+          mkdir "$RUNNER_TEMP/npm-consumer"
+          cd "$RUNNER_TEMP/npm-consumer"
+          printf '{"name":"lp26-private-consumer-test","version":"0.0.0","private":true,"type":"module"}\n' > package.json
+          npm install --ignore-scripts --no-audit --no-fund --save-exact "$name@$version"
+          node --input-type=module - <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          import * as library from "@lukehanna12/liquid-plexiglass-26";
+          import * as browser from "./node_modules/@lukehanna12/liquid-plexiglass-26/browser/index.mjs";
+          const root="./node_modules/@lukehanna12/liquid-plexiglass-26/";
+          const pkg=JSON.parse(readFileSync(root+"package.json"));
+          const proof=JSON.parse(readFileSync(root+"lp26-qualification.json"));
+          assert.equal(pkg.lp26Qualification.sourceCommit,proof.receipt.sourceCommit);
+          for(const name of ["Glass","glassEffect","ContinuousScene","render","createCanvasRenderer"]){
+            assert.equal(typeof library[name],"function");assert.equal(typeof browser[name],"function");
+          }
+          assert.deepEqual(Object.keys(library).sort(),Object.keys(browser).sort());
+          for(const entry of proof.manifest.files.filter(f=>f.path.startsWith("browser/"))){
+            const b=readFileSync(root+entry.path);assert.equal(b.length,entry.bytes);assert.equal(createHash("sha256").update(b).digest("hex"),entry.sha256);
+          }
+          console.log("Installed registry package, public entrypoint, browser export parity and qualified browser SHA-256 verified",pkg.version);
+          JS
+          # Do not move the consumer tag backwards when manually publishing
+          # an older qualified source revision.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          expected=$(jq -r .id "$RUNNER_TEMP/quality-run.json")
+          if [[ "$latest" == "$expected" ]]; then
+            npm dist-tag add "$name@$version" latest-qualified --registry https://npm.pkg.github.com
+          else
+            echo "Newer qualification exists; retained version without advancing latest-qualified"
+          fi
+          # Verify anonymous access is refused, independently of runner auth.
+          code=$(curl -sS -o /dev/null -w '%{http_code}' 'https://npm.pkg.github.com/@lukehanna12%2fliquid-plexiglass-26')
+          [[ "$code" == 401 || "$code" == 403 || "$code" == 404 ]]
+          printf 'Private registry package: %s@%s\n' "$name" "$version" >> "$GITHUB_STEP_SUMMARY"
+
