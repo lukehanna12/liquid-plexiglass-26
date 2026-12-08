@@ -1,0 +1,756 @@
+name: Liquid Plexiglass 26 | Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: npm run check:types
+      - run: npm test
+      - run: python3 scripts/check-ci-coverage.py
+
+  portable-evidence-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: python3 scripts/check-native-sdf-joins.py
+      - run: python3 native/verify-sdf-floor.py
+      - run: python3 native/verify-sdf-materializer.py
+      - run: python3 native/verify-sdf-transform.py
+      - run: python3 native/verify-sdf-bounds.py
+      - run: python3 native/verify-sdf-descriptor.py
+      - run: python3 native/verify-operation-inventory.py
+      - run: python3 native/verify-native-vector-dispatch.py
+      - run: python3 native/verify-native-spring-state.py
+      - run: python3 native/verify-native-spring-batch.py
+      - run: python3 native/verify-native-vector-merge.py
+      - run: python3 native/verify-native-cross-merge.py
+      - run: python3 native/verify-native-spring-parameters.py
+      - run: python3 native/verify-native-cubic-timing.py
+      - run: python3 native/verify-native-circular-analytic.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-selection.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-transcendentals.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-strengthening.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-animation-residuals.py
+      - run: python3 native/verify-native-wrapper-transaction.py
+      - run: python3 native/verify-native-material-vector.py
+      - run: python3 native/verify-native-hdr-producer.py
+      - run: python3 native/verify-native-style-keys.py
+      - run: python3 native/verify-native-focus-coordinate.py
+      - run: python3 native/verify-native-color-resolution.py
+      - run: python3 native/verify-native-mounted-scale.py
+      - run: python3 native/verify-native-mounted-shape.py
+      - run: python3 native/geometry/verify.py
+      - run: python3 native/geometry/refinement/verify.py
+      - run: python3 native/transform/verify_public.py
+      - run: python3 native/bounds/verify.py
+      - run: python3 native/radius/verify.py
+      - run: python3 native/radius/verify_materializer.py
+      - run: python3 native/prefix/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/raster_verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/mesh/backend_verify.py
+      - run: node native/mesh/fragment-replay.mjs
+      - run: python3 native/observation/verify_capture_descriptor.py
+      - run: python3 native/observation/verify_capture_grid.py
+      - run: python3 native/observation/verify_capture_surface.py
+      - run: python3 native/observation/verify_capture_grid_scenes.py
+
+  portable-evidence-numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: python3 native/control-declarations-v1/verify.py
+      - run: python3 native/verify-render-state-ledger.py
+      - run: python3 native/event-v1/verify.py
+      - run: python3 native/event-v1/verify-actions.py
+      - run: python3 native/interactive-v1/verify.py
+      - run: python3 native/interactive-v1/verify-vector.py
+      - run: python3 native/interactive-v1/verify-style-face.py
+      - run: python3 native/interaction-v2/verify.py
+      - run: python3 native/interaction-v2/residuals.py
+      - run: python3 native/interaction-v2/verify-gpu-receipt.py
+      - run: python3 native/interaction-v3/verify.py
+      - run: python3 native/interaction-v3/qualify-optics.py
+      - run: python3 native/window-state-v1/verify.py
+      - run: python3 native/window-appearance-v2/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/window-appearance-v3/verify.py
+      - run: python3 native/container-v1/verify.py
+      - run: python3 native/material-v1/verify.py
+      - run: python3 native/tint-v1/verify.py
+      - run: python3 native/tint-v2/verify.py
+      - run: python3 native/tint-v3/verify.py
+      - run: python3 native/tint-v4/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/binding-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/binding-v2/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/interventions.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/active_handoff.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v1/portable-check.py
+      - run: node native/refraction-v1/continuous-replay.mjs
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/causal.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/lod_order.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/bgra.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/refraction-v2/runtime.py
+      - run: python3 native/feedback-v1/verify.py
+      - run: python3 native/source-v1/verify.py
+      - run: python3 native/source-v1/arithmetic.py
+      - run: python3 native/source-v1/fused_frontier.py
+      - run: python3 native/observation/closure_matrix.py
+      - run: python3 native/numeric/contracts.py
+      - run: python3 native/numeric/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/extra_verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/replay.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/inventory.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/foreground.py
+      - run: python3 native/environment/verify.py
+      - run: python3 -m unittest discover -s native/observation -p 'test_*.py'
+
+  portable-rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: python3 scripts/fixtures.py prepare
+      - run: cargo test
+      - run: npm run check:extensions
+      - run: node scripts/parity.mjs
+      - run: node scripts/optical-parity.mjs
+      - run: node scripts/air-parity.mjs
+      - run: node scripts/mip-parity.mjs
+      - run: node scripts/vector-parity.mjs
+      - run: node scripts/public-parity.mjs
+      - run: node scripts/output-parity.mjs
+      - run: node scripts/xr-frontier-parity.mjs
+      - run: node scripts/bgra8-output-frontier-parity.mjs
+      - run: node scripts/compositor-parity.mjs
+      - run: node scripts/native-appearance-parity.mjs
+      - run: node scripts/air-optics-parity.mjs
+      - run: node scripts/window-activation-parity.mjs
+      - run: node scripts/native-window-state-parity.mjs
+      - run: node scripts/native-window-appearance-parity.mjs
+      - run: node scripts/native-window-appearance-v3-parity.mjs
+      - run: node scripts/native-controls-parity.mjs
+      - run: node scripts/native-control-declarations-v1-parity.mjs
+      - run: node scripts/native-interactive-v1-parity.mjs
+      - run: node scripts/native-interactive-style-v1-parity.mjs
+      - run: node scripts/native-owned-active-v2-parity.mjs
+      - run: node scripts/half-sampler-parity.mjs
+      - run: node scripts/bgra8-native-parity.mjs
+      - run: node scripts/blur-helper-parity.mjs
+      - run: node scripts/blur-helper-parity.mjs --dimension-frontier
+      - run: python3 scripts/check-native-caller-fixtures.py
+      - run: python3 scripts/check-output-fixtures.py
+      - run: cargo fmt --all --check
+      - run: npm run bench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-numerical-benchmark
+          path: benchmark-output/
+
+  portable-all-features:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: python3 scripts/fixtures.py prepare
+      - run: cargo test --all-features
+
+  portable-release-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
+      - run: npm run check:package
+      - run: node scripts/build-browser.mjs dist/stable-interface-all all
+      - run: node scripts/build-browser.mjs dist/authored-extensions all-extensions
+      - run: node scripts/build-browser.mjs dist/stable-interface-clock components/clock
+      - run: npm run check:rust-package
+      - run: cargo doc --offline --no-deps
+      - run: python3 -m py_compile native/qualify.py
+      - run: cargo build --release
+
+      - run: npm run build:private-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-distribution
+          path: artifacts/private-release/
+          retention-days: 7
+
+  webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    # Independent test groups preserve successful shards on retry.
+    # Each group receives the full previous execution budget.
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground, geometry-specialization, window-numeric-appearance, feedback-container-transfer, adaptive-feedback-active]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-capture-descriptor-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-capture-grid-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/presentation-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: node scripts/interior-point-edge-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: LP_FACE_BASELINE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: LP_PRODUCTION_BASELINE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: node scripts/native-face-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-clear-half-face-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-clear-geometry-frontier-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-regular-geometry-frontier-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-clear-geometry-expansion-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/native-regular-geometry-expansion-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
+        if: matrix.group == 'geometry-specialization'
+      - run: node scripts/vector-gpu-check.mjs
+        if: matrix.group == 'geometry'
+      - run: node scripts/air-optics-gpu-check.mjs
+        if: matrix.group == 'air-optics'
+      - run: node scripts/window-activation-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-window-state-gpu.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-window-appearance-gpu.mjs
+        if: matrix.group == 'window-numeric-appearance'
+      - run: node scripts/native-window-appearance-v3-gpu.mjs
+        if: matrix.group == 'window-numeric-appearance'
+      - run: node scripts/ci-gpu-session-check.mjs
+        if: matrix.group == 'window-numeric-appearance'
+        env:
+          LP_CI_GPU_SESSION: "0"
+      - run: node scripts/gpu-numeric-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-sdf-mesh-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/half-sampler-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/bgra8-native-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/native-source-v1-gpu-check.mjs
+        if: matrix.group == 'window-numeric'
+      - run: node scripts/shell-gpu-check.mjs
+        if: matrix.group == 'shell'
+      - run: node scripts/native-appearance-gpu-check.mjs
+        if: matrix.group == 'shell'
+      - run: node scripts/adaptive-button-gpu-check.mjs
+        if: matrix.group == 'adaptive-feedback'
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.group == 'adaptive-feedback-active'
+      - run: node scripts/native-owned-active-v2-parity.mjs --gpu
+        if: matrix.group == 'adaptive-feedback-active'
+      - run: node scripts/backdrop-feedback-gpu-check.mjs
+        if: matrix.group == 'adaptive-feedback'
+      - run: node scripts/native-feedback-v1-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/native-feedback-v1-optics-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/public-sdk-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/native-clock-scale-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/native-compositor-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/container-gpu-check.mjs
+        if: matrix.group == 'feedback-container'
+      - run: node scripts/native-container-transfer-gpu-check.mjs
+        if: matrix.group == 'feedback-container-transfer'
+      - run: node scripts/native-container-transition-strengthening-gpu-check.mjs
+        if: matrix.group == 'feedback-container-transfer'
+      - run: node scripts/native-material-v1-gpu-check.mjs
+        if: matrix.group == 'material-tint'
+      - run: node scripts/native-tint-v1-gpu-check.mjs
+        if: matrix.group == 'material-tint'
+      - run: node scripts/native-tint-v2-gpu-check.mjs
+        if: matrix.group == 'material-tint'
+      - run: node scripts/native-tint-v3-gpu-check.mjs
+        if: matrix.group == 'material-tint'
+      - run: node scripts/native-tint-v4-gpu-check.mjs
+        if: matrix.group == 'material-tint'
+      - run: node scripts/native-binding-v1-gpu-check.mjs
+        if: matrix.group == 'binding'
+      - run: node scripts/native-binding-v2-gpu-check.mjs
+        if: matrix.group == 'binding'
+      - run: node scripts/native-refraction-v1-gpu-check.mjs
+        if: matrix.group == 'binding'
+      - run: node scripts/native-refraction-v2-gpu-check.mjs
+        if: matrix.group == 'refraction'
+      - run: node scripts/native-foreground-v1-gpu-check.mjs
+        if: matrix.group == 'foreground'
+      - run: node scripts/lossless-dispatch-check.mjs
+        if: matrix.group == 'refraction'
+        env:
+          LP_CI_GPU_SESSION: "0"
+      - run: npm run check:extensions:gpu
+        if: matrix.group == 'refraction'
+        env:
+          LP_CI_GPU_SESSION: "0"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webgpu-parity-${{ matrix.group }}
+          path: benchmark-output/
+
+  background-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: constant, shard: 0, count: 2, args: "--constant"}
+          - {kind: constant, shard: 1, count: 2, args: "--constant"}
+          - {kind: spatial, shard: 0, count: 3, args: ""}
+          - {kind: spatial, shard: 1, count: 3, args: ""}
+          - {kind: spatial, shard: 2, count: 3, args: ""}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/native-background-v1-gpu-check.mjs ${{ matrix.args }}
+        env:
+          LP_BACKGROUND_SHARD: ${{ matrix.shard }}
+          LP_BACKGROUND_SHARDS: ${{ matrix.count }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: background-webgpu-${{ matrix.kind }}-${{ matrix.shard }}
+          path: benchmark-output/native-background-v1-gpu.json
+          if-no-files-found: error
+
+  optical-bgra-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {family: foreground, shard: 0, count: 4}
+          - {family: foreground, shard: 1, count: 4}
+          - {family: foreground, shard: 2, count: 4}
+          - {family: foreground, shard: 3, count: 4}
+          - {family: background, shard: 0, count: 4}
+          - {family: background, shard: 1, count: 4}
+          - {family: background, shard: 2, count: 4}
+          - {family: background, shard: 3, count: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p benchmark-output
+          node scripts/native-optical-bgra-v1-gpu-check.mjs ${{ matrix.family }}
+        env:
+          LP_BGRA_SHARD: ${{ matrix.shard }}
+          LP_BGRA_SHARDS: ${{ matrix.count }}
+          LP_BGRA_EVIDENCE: benchmark-output/optical-bgra.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optical-bgra-webgpu-${{ matrix.family }}-${{ matrix.shard }}
+          path: benchmark-output/optical-bgra.json
+          if-no-files-found: error
+
+  appearance-finite-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p benchmark-output
+          node scripts/native-appearance-finite-v1-gpu-check.mjs
+          node scripts/native-owned-hover-v3-gpu.mjs
+        env:
+          LP_APPEARANCE_FINITE_EVIDENCE: benchmark-output/appearance-finite.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appearance-finite-webgpu
+          path: benchmark-output/appearance-finite.json
+          if-no-files-found: error
+
+  optical-strengthening-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 native/appearance-finite-v1/qualify.py
+          python3 native/optical-bgra-v1/experiment.py foreground
+          python3 native/optical-bgra-v1/experiment.py background
+
+  native-control-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/native-controls-gpu-check.mjs
+        env:
+          LP_CONTROL_SHARD: ${{ matrix.shard }}
+          LP_CONTROL_SHARDS: 10
+      - run: node scripts/native-control-declarations-v1-gpu-check.mjs
+        if: matrix.shard == 0
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: native-control-declarations-v1-webgpu
+          path: benchmark-output/native-control-declarations-v1-gpu.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-control-webgpu-${{ matrix.shard }}
+          path: benchmark-output/native-controls-gpu.json
+          if-no-files-found: error
+
+  foreground-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in foreground constant taps paired_taps accumulation replay final_order spatial edge runtime; do
+            python3 "native/foreground-v1/$name.py" || exit $?
+          done
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/background-v1/replay.py
+
+  background-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in spatial refinement isolated holding runtime; do
+            python3 "native/background-v1/$name.py" || exit $?
+          done
+
+  compositor-lineage-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in verify_descriptors texture_words blend optical_join sample mip_stages runtime_sources; do
+            python3 "native/compositor-lineage-v1/$name.py" || exit $?
+          done
+
+  compositor-lineage-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p compositor-qualification
+      - run: LP_BLEND_EVIDENCE=compositor-qualification/blend.json node scripts/native-compositor-lineage-blend-gpu-check.mjs
+      - run: LP_SOURCE_EVIDENCE=compositor-qualification/source.json node scripts/native-compositor-lineage-source-gpu-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compositor-lineage-webgpu
+          path: compositor-qualification/
+          retention-days: 7
+
+  spatial-strengthening-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          for name in spatial_replay fixture feedback density timing highlight_refinement highlight_gate; do
+            python3 "native/spatial-frame-v1/$name.py" || exit $?
+          done
+
+  spatial-frame-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p spatial-qualification
+      - run: node scripts/native-spatial-frame-gpu-check.mjs
+        env:
+          LP_SPATIAL_SHARD: ${{ matrix.shard }}
+          LP_SPATIAL_SHARDS: 8
+          LP_SPATIAL_EVIDENCE: spatial-qualification/spatial.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-frame-webgpu-${{ matrix.shard }}
+          path: spatial-qualification/spatial.json
+          retention-days: 7
+
+  spatial-highlight-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p spatial-qualification
+      - run: node scripts/native-appearance-finite-v1-gpu-check.mjs
+        env:
+          LP_HIGHLIGHT_REFINEMENT: 1
+          LP_APPEARANCE_FINITE_EVIDENCE: spatial-qualification/highlight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-highlight-webgpu
+          path: spatial-qualification/highlight.json
+          retention-days: 7
+
+  time-scheduling-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/time-scheduling-v1/replay.py
+
+  time-scheduling-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p time-qualification
+      - run: LP_TIME_EVIDENCE=time-qualification/attachment.json node scripts/native-time-scheduling-gpu-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: time-scheduling-webgpu
+          path: time-qualification/attachment.json
+          retention-days: 7
+
+  material-vector-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-vector-v2.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-material-color-cancellation.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-private.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-cross.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-face.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-spring-physical.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer-optics.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transfer-physical.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transition-strengthening.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transition-optics.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/container-v1/verify-transition-physical.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/verify-native-mixed-strengthening.py
+
+  temporal-integration-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/replay.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/strengthening.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/unmarked.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/temporal-frame-v1/mounted.py
+
+  temporal-integration-webgpu:
+    runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [baseline, strengthening]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p temporal-qualification
+      - run: node scripts/native-temporal-frame-gpu-check.mjs
+        env:
+          LP_TEMPORAL_STRENGTHENING: ${{ matrix.suite == 'strengthening' && '1' || '0' }}
+          LP_TEMPORAL_SHARD: ${{ matrix.shard }}
+          LP_TEMPORAL_SHARDS: 8
+          LP_TEMPORAL_EVIDENCE: temporal-qualification/attachment.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-integration-webgpu-${{ matrix.suite }}-${{ matrix.shard }}
+          path: temporal-qualification/attachment.json
+          retention-days: 7
+
+  qualify-private-release:
+    needs: [portable, portable-evidence-geometry, portable-evidence-numeric, portable-rust, portable-all-features, portable-release-build, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: private-distribution
+          path: verified-distribution
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-control-webgpu-*
+          path: control-qualification
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: background-webgpu-*
+          path: background-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: optical-bgra-webgpu-*
+          path: optical-strengthening-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: appearance-finite-webgpu
+          path: optical-strengthening-qualification/appearance-finite-webgpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: compositor-lineage-webgpu
+          path: compositor-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spatial-frame-webgpu-*
+          path: spatial-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: spatial-highlight-webgpu
+          path: spatial-qualification/spatial-highlight-webgpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: time-scheduling-webgpu
+          path: time-qualification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: temporal-integration-webgpu-*
+          path: temporal-qualification
+      - run: node scripts/verify-temporal-integration.mjs temporal-qualification
+      - run: node scripts/verify-time-scheduling.mjs time-qualification/attachment.json
+      - run: node scripts/verify-spatial-strengthening.mjs spatial-qualification
+      - run: node scripts/verify-compositor-lineage.mjs compositor-qualification
+      - run: node scripts/verify-optical-strengthening.mjs optical-strengthening-qualification
+      - run: node scripts/verify-background-shards.mjs background-qualification
+      - run: python3 scripts/verify-control-shards.py control-qualification 10
+      - run: python3 scripts/verify-private-release.py verified-distribution qualification/private-release.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-release-qualification
+          path: qualification/private-release.json
+          retention-days: 7

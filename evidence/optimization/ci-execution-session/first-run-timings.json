@@ -1,0 +1,374 @@
+{
+  "sourceCommit": "8d45f4018a00c1db9eb1180b5cc2ad5bbc76b396",
+  "workflowRun": 47989957156,
+  "elapsedSeconds": 505,
+  "runnerSeconds": 8758,
+  "passedJobs": 80,
+  "tasks": [
+    {
+      "name": "background-webgpu (spatial, 2, 3)",
+      "testSeconds": 173,
+      "duration": 238
+    },
+    {
+      "name": "native-control-webgpu (3)",
+      "testSeconds": 9,
+      "duration": 60
+    },
+    {
+      "name": "spatial-frame-webgpu (4)",
+      "testSeconds": 125,
+      "duration": 174
+    },
+    {
+      "name": "native-control-webgpu (2)",
+      "testSeconds": 13,
+      "duration": 49
+    },
+    {
+      "name": "native-control-webgpu (5)",
+      "testSeconds": 8,
+      "duration": 60
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 2)",
+      "testSeconds": 78,
+      "duration": 142
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 4)",
+      "testSeconds": 76,
+      "duration": 135
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 2)",
+      "testSeconds": 83,
+      "duration": 154
+    },
+    {
+      "name": "spatial-frame-webgpu (7)",
+      "testSeconds": 86,
+      "duration": 153
+    },
+    {
+      "name": "spatial-frame-webgpu (6)",
+      "testSeconds": 102,
+      "duration": 139
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 1)",
+      "testSeconds": 93,
+      "duration": 135
+    },
+    {
+      "name": "native-control-webgpu (8)",
+      "testSeconds": 7,
+      "duration": 54
+    },
+    {
+      "name": "native-control-webgpu (7)",
+      "testSeconds": 8,
+      "duration": 74
+    },
+    {
+      "name": "native-control-webgpu (9)",
+      "testSeconds": 9,
+      "duration": 68
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 3)",
+      "testSeconds": 103,
+      "duration": 140
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 4)",
+      "testSeconds": 100,
+      "duration": 136
+    },
+    {
+      "name": "optical-bgra-webgpu (foreground, 0, 4)",
+      "testSeconds": 21,
+      "duration": 59
+    },
+    {
+      "name": "optical-bgra-webgpu (background, 1, 4)",
+      "testSeconds": 65,
+      "duration": 105
+    },
+    {
+      "name": "optical-bgra-webgpu (background, 0, 4)",
+      "testSeconds": 54,
+      "duration": 121
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 6)",
+      "testSeconds": 92,
+      "duration": 151
+    },
+    {
+      "name": "optical-bgra-webgpu (foreground, 3, 4)",
+      "testSeconds": 16,
+      "duration": 48
+    },
+    {
+      "name": "native-control-webgpu (6)",
+      "testSeconds": 10,
+      "duration": 66
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 6)",
+      "testSeconds": 81,
+      "duration": 146
+    },
+    {
+      "name": "background-evidence",
+      "testSeconds": 70,
+      "duration": 86
+    },
+    {
+      "name": "native-control-webgpu (4)",
+      "testSeconds": 10,
+      "duration": 38
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 7)",
+      "testSeconds": 75,
+      "duration": 109
+    },
+    {
+      "name": "spatial-frame-webgpu (0)",
+      "testSeconds": 124,
+      "duration": 153
+    },
+    {
+      "name": "optical-bgra-webgpu (background, 3, 4)",
+      "testSeconds": 61,
+      "duration": 126
+    },
+    {
+      "name": "optical-bgra-webgpu (foreground, 1, 4)",
+      "testSeconds": 18,
+      "duration": 81
+    },
+    {
+      "name": "optical-bgra-webgpu (background, 2, 4)",
+      "testSeconds": 70,
+      "duration": 116
+    },
+    {
+      "name": "spatial-frame-webgpu (2)",
+      "testSeconds": 86,
+      "duration": 142
+    },
+    {
+      "name": "spatial-frame-webgpu (1)",
+      "testSeconds": 100,
+      "duration": 147
+    },
+    {
+      "name": "optical-bgra-webgpu (foreground, 2, 4)",
+      "testSeconds": 19,
+      "duration": 78
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 0)",
+      "testSeconds": 78,
+      "duration": 131
+    },
+    {
+      "name": "spatial-frame-webgpu (3)",
+      "testSeconds": 76,
+      "duration": 131
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 3)",
+      "testSeconds": 76,
+      "duration": 124
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 1)",
+      "testSeconds": 77,
+      "duration": 131
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 0)",
+      "testSeconds": 112,
+      "duration": 146
+    },
+    {
+      "name": "spatial-frame-webgpu (5)",
+      "testSeconds": 109,
+      "duration": 146
+    },
+    {
+      "name": "temporal-integration-evidence",
+      "testSeconds": 37,
+      "duration": 48
+    },
+    {
+      "name": "foreground-evidence",
+      "testSeconds": 92,
+      "duration": 107
+    },
+    {
+      "name": "webgpu (shell)",
+      "testSeconds": 10,
+      "duration": 61
+    },
+    {
+      "name": "spatial-strengthening-evidence",
+      "testSeconds": 44,
+      "duration": 62
+    },
+    {
+      "name": "webgpu (foreground)",
+      "testSeconds": 30,
+      "duration": 90
+    },
+    {
+      "name": "appearance-finite-webgpu",
+      "testSeconds": 27,
+      "duration": 64
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 5)",
+      "testSeconds": 85,
+      "duration": 146
+    },
+    {
+      "name": "background-webgpu (spatial, 0, 3)",
+      "testSeconds": 219,
+      "duration": 262
+    },
+    {
+      "name": "webgpu (window-numeric-appearance)",
+      "testSeconds": 32,
+      "duration": 100
+    },
+    {
+      "name": "time-scheduling-webgpu",
+      "testSeconds": 5,
+      "duration": 40
+    },
+    {
+      "name": "webgpu (feedback-container)",
+      "testSeconds": 40,
+      "duration": 90
+    },
+    {
+      "name": "compositor-lineage-webgpu",
+      "testSeconds": 20,
+      "duration": 88
+    },
+    {
+      "name": "webgpu (refraction)",
+      "testSeconds": 55,
+      "duration": 87
+    },
+    {
+      "name": "temporal-integration-webgpu (baseline, 7)",
+      "testSeconds": 79,
+      "duration": 132
+    },
+    {
+      "name": "material-vector-evidence",
+      "testSeconds": 72,
+      "duration": 83
+    },
+    {
+      "name": "webgpu (window-numeric)",
+      "testSeconds": 59,
+      "duration": 99
+    },
+    {
+      "name": "native-control-webgpu (1)",
+      "testSeconds": 11,
+      "duration": 44
+    },
+    {
+      "name": "optical-strengthening-evidence",
+      "testSeconds": 23,
+      "duration": 32
+    },
+    {
+      "name": "temporal-integration-webgpu (strengthening, 5)",
+      "testSeconds": 75,
+      "duration": 139
+    },
+    {
+      "name": "webgpu (geometry-specialization)",
+      "testSeconds": 165,
+      "duration": 198
+    },
+    {
+      "name": "spatial-highlight-webgpu",
+      "testSeconds": 12,
+      "duration": 84
+    },
+    {
+      "name": "background-webgpu (constant, 1, 2, --constant)",
+      "testSeconds": 162,
+      "duration": 221
+    },
+    {
+      "name": "webgpu (geometry)",
+      "testSeconds": 75,
+      "duration": 131
+    },
+    {
+      "name": "webgpu (adaptive-feedback-active)",
+      "testSeconds": 22,
+      "duration": 86
+    },
+    {
+      "name": "background-webgpu (constant, 0, 2, --constant)",
+      "testSeconds": 194,
+      "duration": 220
+    },
+    {
+      "name": "time-scheduling-evidence",
+      "testSeconds": 10,
+      "duration": 24
+    },
+    {
+      "name": "webgpu (binding)",
+      "testSeconds": 30,
+      "duration": 63
+    },
+    {
+      "name": "background-webgpu (spatial, 1, 3)",
+      "testSeconds": 180,
+      "duration": 247
+    },
+    {
+      "name": "native-control-webgpu (0)",
+      "testSeconds": 10,
+      "duration": 39
+    },
+    {
+      "name": "webgpu (feedback-container-transfer)",
+      "testSeconds": 285,
+      "duration": 325
+    },
+    {
+      "name": "webgpu (material-tint)",
+      "testSeconds": 39,
+      "duration": 107
+    },
+    {
+      "name": "compositor-lineage-evidence",
+      "testSeconds": 8,
+      "duration": 21
+    },
+    {
+      "name": "webgpu (air-optics)",
+      "testSeconds": 12,
+      "duration": 62
+    },
+    {
+      "name": "webgpu (adaptive-feedback)",
+      "testSeconds": 22,
+      "duration": 59
+    }
+  ]
+}

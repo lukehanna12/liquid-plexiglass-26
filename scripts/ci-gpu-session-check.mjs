@@ -27,7 +27,7 @@ try{
    return rows;
   };
   const cold=await render();
-  let session=startGpuExecutionSession();
+  let session=startGpuExecutionSession({coldAcquisitions:0});
   let warm;
   try{warm=await render();}finally{await session.close();}
   if(JSON.stringify(cold)!==JSON.stringify(warm))throw Error("Cold and pooled frame words differ");

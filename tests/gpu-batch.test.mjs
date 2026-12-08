@@ -102,5 +102,9 @@ test("diagnostic GPU execution leases preserve cold starts, isolation, loss and 
   await s.close();await s.close();assert.ok(devices.every(d=>d.destroyed===1));
   const fresh=await get();assert.notEqual(fresh.device,y.device);fresh.release();
   assert.equal(adapterRequests,devices.length+1);
+  assert.throws(()=>startGpuExecutionSession({coldAcquisitions:-1}),/count/);
+  s=startGpuExecutionSession({coldAcquisitions:0});
+  const [u,v]=await Promise.all([get(),get()]);assert.equal(u.device,v.device);
+  u.release();v.release();await s.close();assert.equal(u.device.destroyed,1);
  }finally{await s?.close();if(saved)Object.defineProperty(globalThis,"navigator",saved);else delete globalThis.navigator;}
 });

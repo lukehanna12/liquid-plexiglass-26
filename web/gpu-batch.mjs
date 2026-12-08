@@ -60,9 +60,10 @@ export function startShaderLoad(load){
 // destroys its source/batch buffers independently. Normal callers remain cold.
 let diagnosticSession=null;
 const sessionKeys=new Set(["air","appearance","compositor"]);
-export function startGpuExecutionSession(){
+export function startGpuExecutionSession({coldAcquisitions=2}={}){
+ if(coldAcquisitions!==0&&coldAcquisitions!==2)throw RangeError("GPU diagnostic cold acquisition count");
  if(diagnosticSession)throw Error("GPU diagnostic session already active");
- const session={slots:new Map(),seen:new Map(),closed:false};
+ const session={slots:new Map(),seen:new Map(),closed:false,coldAcquisitions};
  diagnosticSession=session;
  const close=()=>{
   if(session.closed)return session.done;
@@ -82,9 +83,9 @@ export async function acquireGpuExecutionDevice(key,unavailable,onAdapter){
   return {adapter,device};
  };
  const s=diagnosticSession;
- // Each suite exercises the ordinary cold lifecycle on its first two uses of
- // each evaluator family. Subsequent evaluators take an explicit lease.
- if(!s||(s.seen.get(key)??0)<2){
+ // Explicit lifecycle witnesses retain two cold acquisitions. Qualification
+ // corpora can opt into pooling from first use; the normal API stays cold.
+ if(!s||(s.seen.get(key)??0)<s.coldAcquisitions){
   if(s)s.seen.set(key,(s.seen.get(key)??0)+1);
   const {adapter,device}=await create(onAdapter);
   return {adapter,device,check:()=>{},release:()=>device.destroy(),

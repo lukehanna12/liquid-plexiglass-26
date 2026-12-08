@@ -1,0 +1,281 @@
+{
+  "sourceWorkflowSHA256": "c61ce1944e0cdaf83da357f12740c708992361385451cc6b9ea45d363b881e58",
+  "tasks": 73,
+  "gpuLanes": 30,
+  "evidenceLanes": 3,
+  "portableLanes": 6,
+  "finalLanes": 1,
+  "lanes": [
+    {
+      "name": "packed-evidence-01",
+      "weightSeconds": 125,
+      "tasks": [
+        "foreground-evidence",
+        "optical-strengthening-evidence"
+      ]
+    },
+    {
+      "name": "packed-evidence-02",
+      "weightSeconds": 134,
+      "tasks": [
+        "material-vector-evidence",
+        "temporal-integration-evidence",
+        "time-scheduling-evidence"
+      ]
+    },
+    {
+      "name": "packed-evidence-03",
+      "weightSeconds": 137,
+      "tasks": [
+        "background-evidence",
+        "spatial-strengthening-evidence",
+        "compositor-lineage-evidence"
+      ]
+    },
+    {
+      "name": "packed-gpu-01",
+      "weightSeconds": 290,
+      "tasks": [
+        "webgpu (feedback-container-transfer)"
+      ]
+    },
+    {
+      "name": "packed-gpu-02",
+      "weightSeconds": 224,
+      "tasks": [
+        "background-webgpu (spatial, 0, 3)"
+      ]
+    },
+    {
+      "name": "packed-gpu-03",
+      "weightSeconds": 199,
+      "tasks": [
+        "background-webgpu (constant, 0, 2, --constant)"
+      ]
+    },
+    {
+      "name": "packed-gpu-04",
+      "weightSeconds": 185,
+      "tasks": [
+        "background-webgpu (spatial, 1, 3)"
+      ]
+    },
+    {
+      "name": "packed-gpu-05",
+      "weightSeconds": 178,
+      "tasks": [
+        "background-webgpu (spatial, 2, 3)"
+      ]
+    },
+    {
+      "name": "packed-gpu-06",
+      "weightSeconds": 170,
+      "tasks": [
+        "webgpu (geometry-specialization)"
+      ]
+    },
+    {
+      "name": "packed-gpu-07",
+      "weightSeconds": 167,
+      "tasks": [
+        "background-webgpu (constant, 1, 2, --constant)"
+      ]
+    },
+    {
+      "name": "packed-gpu-08",
+      "weightSeconds": 145,
+      "tasks": [
+        "spatial-frame-webgpu (4)",
+        "native-control-webgpu (6)"
+      ]
+    },
+    {
+      "name": "packed-gpu-09",
+      "weightSeconds": 144,
+      "tasks": [
+        "spatial-frame-webgpu (0)",
+        "native-control-webgpu (0)"
+      ]
+    },
+    {
+      "name": "packed-gpu-10",
+      "weightSeconds": 138,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 0)",
+        "optical-bgra-webgpu (foreground, 3, 4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-11",
+      "weightSeconds": 147,
+      "tasks": [
+        "spatial-frame-webgpu (5)",
+        "optical-bgra-webgpu (foreground, 1, 4)",
+        "time-scheduling-webgpu"
+      ]
+    },
+    {
+      "name": "packed-gpu-12",
+      "weightSeconds": 146,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 3)",
+        "optical-bgra-webgpu (foreground, 2, 4)",
+        "native-control-webgpu (9)"
+      ]
+    },
+    {
+      "name": "packed-gpu-13",
+      "weightSeconds": 145,
+      "tasks": [
+        "spatial-frame-webgpu (6)",
+        "compositor-lineage-webgpu",
+        "native-control-webgpu (5)"
+      ]
+    },
+    {
+      "name": "packed-gpu-14",
+      "weightSeconds": 145,
+      "tasks": [
+        "spatial-frame-webgpu (1)",
+        "webgpu (adaptive-feedback-active)",
+        "native-control-webgpu (7)"
+      ]
+    },
+    {
+      "name": "packed-gpu-15",
+      "weightSeconds": 146,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 4)",
+        "optical-bgra-webgpu (foreground, 0, 4)",
+        "webgpu (shell)"
+      ]
+    },
+    {
+      "name": "packed-gpu-16",
+      "weightSeconds": 143,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 1)",
+        "webgpu (adaptive-feedback)",
+        "native-control-webgpu (2)"
+      ]
+    },
+    {
+      "name": "packed-gpu-17",
+      "weightSeconds": 144,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 6)",
+        "appearance-finite-webgpu",
+        "native-control-webgpu (4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-18",
+      "weightSeconds": 143,
+      "tasks": [
+        "spatial-frame-webgpu (2)",
+        "webgpu (binding)",
+        "spatial-highlight-webgpu"
+      ]
+    },
+    {
+      "name": "packed-gpu-19",
+      "weightSeconds": 143,
+      "tasks": [
+        "spatial-frame-webgpu (7)",
+        "webgpu (foreground)",
+        "webgpu (air-optics)"
+      ]
+    },
+    {
+      "name": "packed-gpu-20",
+      "weightSeconds": 143,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 5)",
+        "webgpu (window-numeric-appearance)",
+        "native-control-webgpu (1)"
+      ]
+    },
+    {
+      "name": "packed-gpu-21",
+      "weightSeconds": 144,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 2)",
+        "webgpu (material-tint)",
+        "native-control-webgpu (8)"
+      ]
+    },
+    {
+      "name": "packed-gpu-22",
+      "weightSeconds": 145,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 6)",
+        "webgpu (feedback-container)",
+        "native-control-webgpu (3)"
+      ]
+    },
+    {
+      "name": "packed-gpu-23",
+      "weightSeconds": 143,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 7)",
+        "optical-bgra-webgpu (background, 0, 4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-24",
+      "weightSeconds": 147,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 0)",
+        "webgpu (window-numeric)"
+      ]
+    },
+    {
+      "name": "packed-gpu-25",
+      "weightSeconds": 143,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 2)",
+        "webgpu (refraction)"
+      ]
+    },
+    {
+      "name": "packed-gpu-26",
+      "weightSeconds": 148,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 1)",
+        "optical-bgra-webgpu (background, 3, 4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-27",
+      "weightSeconds": 161,
+      "tasks": [
+        "spatial-frame-webgpu (3)",
+        "webgpu (geometry)"
+      ]
+    },
+    {
+      "name": "packed-gpu-28",
+      "weightSeconds": 156,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 3)",
+        "optical-bgra-webgpu (background, 2, 4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-29",
+      "weightSeconds": 151,
+      "tasks": [
+        "temporal-integration-webgpu (baseline, 4)",
+        "optical-bgra-webgpu (background, 1, 4)"
+      ]
+    },
+    {
+      "name": "packed-gpu-30",
+      "weightSeconds": 160,
+      "tasks": [
+        "temporal-integration-webgpu (strengthening, 5)",
+        "temporal-integration-webgpu (strengthening, 7)"
+      ]
+    }
+  ]
+}

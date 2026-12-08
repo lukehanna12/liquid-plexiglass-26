@@ -12,7 +12,7 @@ import hashlib, re, json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "evidence/optimization/ci-execution-session/quality.before.yml"
-CURRENT = ROOT / ".github/workflows/quality.yml"
+CURRENT = ROOT / "evidence/optimization/ci-execution-session/quality.unpacked.yml"
 
 def jobs(path):
     header, tail = path.read_text().split("jobs:\n", 1)
@@ -93,3 +93,7 @@ print(json.dumps({"baselineSHA256":hashlib.sha256(BASE.read_bytes()).hexdigest()
                   "originalPortableCommands":sum(want.values()),"originalWebgpuGroups":len(groups(before)),
                   "currentWebgpuGroups":len(groups(after)),"unchangedJobDefinitions":len(old)-3,
                   "releaseDependencies":len(needs(new_final)),"coverage":"all original commands, matrix coordinates and release receipt checks preserved"},sort_keys=True))
+
+# Validate the exact packed workflow generated from every checked matrix cell.
+import subprocess, sys
+subprocess.run([sys.executable,str(ROOT/"scripts/pack-ci-workflow.py"),"--check"],check=True)

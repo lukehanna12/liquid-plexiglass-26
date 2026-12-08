@@ -1,0 +1,491 @@
+{
+  "sourceCommit": "8d45f4018a00c1db9eb1180b5cc2ad5bbc76b396",
+  "physicalProgress": [
+    "2026-12-08T04:54:35Z START spatial",
+    "2026-12-08T04:54:49Z PASS spatial",
+    "2026-12-08T04:54:49Z START temporal-base",
+    "2026-12-08T04:54:56Z PASS temporal-base",
+    "2026-12-08T04:54:56Z START temporal-strengthening",
+    "2026-12-08T04:55:05Z PASS temporal-strengthening",
+    "2026-12-08T04:55:05Z START foreground",
+    "2026-12-08T04:55:11Z PASS foreground",
+    "2026-12-08T04:55:11Z START background-constant",
+    "2026-12-08T04:55:25Z PASS background-constant",
+    "2026-12-08T04:55:25Z START background-spatial",
+    "2026-12-08T04:56:10Z PASS background-spatial",
+    "2026-12-08T04:56:10Z START container-transfer",
+    "2026-12-08T04:56:16Z PASS container-transfer",
+    "2026-12-08T04:56:16Z START container-transition",
+    "2026-12-08T04:56:23Z PASS container-transition",
+    "2026-12-08T04:56:23Z START control",
+    "2026-12-08T04:56:41Z PASS control",
+    "2026-12-08T04:56:41Z START control-new",
+    "2026-12-08T04:56:49Z PASS control-new",
+    "2026-12-08T04:56:49Z START lifecycle",
+    "2026-12-08T04:56:52Z PASS lifecycle",
+    "ALL_PASS"
+  ],
+  "physicalReports": {
+    "physical-background-constant.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "cases": 320,
+        "words": 327680,
+        "exact": 327680,
+        "residuals": [],
+        "shaderSHA256": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+        "scope": "Explicit resolved finite half-source background; raw bound and normalized WGSL paths.",
+        "residualCount": 0
+      }
+    ],
+    "physical-background-spatial.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "cases": 886,
+        "words": 907264,
+        "exact": 907264,
+        "residuals": [],
+        "shaderSHA256": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+        "scope": "Explicit resolved finite half-source background; raw bound and normalized WGSL paths.",
+        "residualCount": 0
+      }
+    ],
+    "physical-container-transfer.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "cases": 20,
+        "words": 20480,
+        "exact": 20480,
+        "residuals": [],
+        "transfer": {
+          "channels": 2048,
+          "maxAbsoluteError": 1.1920928955078125e-07,
+          "branches": 16,
+          "nonzero": 16,
+          "distinct": 16,
+          "changed": 8,
+          "frames": 8
+        },
+        "sourceSHA256": {
+          "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+          "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+          "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+          "web/air-optics.mjs": "91c9a18e5ff69e6fa1f45d5678f39101fabd264121b28213477df87379b4fa21",
+          "rust/public.rs": "6c81cbf5f492453c520dbced2c26808d7aac67352e39494391bcd55c2cedf979",
+          "evidence/qualification/native-container-transfer-v1/transfer.tsv": "ff1513a29f1153192997d18bf6a5bd153955705b6a73ca8dd88759ff1805b337",
+          "evidence/qualification/native-container-transfer-v1/optical-replay.tsv": "5dfb8fec6f0c242386c506fc735d1c61262b84ec3da5cacc16c3a3353abb8f1e"
+        },
+        "scope": "Owned normalized dead-ramp finite raw/normalized WGSL comparison to native raw direct readback; separately projected actual transfer geometry/phase with explicit owned source and matrix inputs, no original compositor output claim."
+      }
+    ],
+    "physical-container-transition.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "cases": 54,
+        "words": 55296,
+        "exact": 55296,
+        "residuals": [],
+        "transfer": {
+          "channels": 2048,
+          "maxAbsoluteError": 5.960464477539063e-08,
+          "branches": 16,
+          "nonzero": 16,
+          "distinct": 16,
+          "changed": 4,
+          "frames": 4,
+          "morphFrames": 8
+        },
+        "sourceSHA256": {
+          "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+          "web/native-filter.mjs": "6baafc26e1fa14383c30664a445e33aa9aaae840ce2fc08070f53e004acc251c",
+          "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+          "web/air-optics.mjs": "91c9a18e5ff69e6fa1f45d5678f39101fabd264121b28213477df87379b4fa21",
+          "rust/public.rs": "6c81cbf5f492453c520dbced2c26808d7aac67352e39494391bcd55c2cedf979",
+          "evidence/qualification/native-container-transition-strengthening-v1/transfer.tsv": "7acc74ea8075794f81f5a04c1de9204985d42492bec640636b252881668796a4",
+          "evidence/qualification/native-container-transition-strengthening-v1/morph.tsv": "247425b5a37be5828edf2e997f2f2c73af1624321ab715c9276ceb3171bec889",
+          "evidence/qualification/native-container-transition-strengthening-v1/optical-replay.tsv": "a5b91e576ea774dc835d293b28a87a97e4fb8f84db9383314df3f411e9fdc0cd"
+        },
+        "scope": "Owned normalized dead-ramp finite raw/normalized WGSL comparison to native raw direct readback from automatically derived geometry and blur operands; separately rendered actual morph and ordered transfer geometry, explicit owned source and matrix inputs, no original compositor output claim."
+      }
+    ],
+    "physical-control-new.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "frames": 32,
+        "channels": 1536,
+        "distinctFrames": 15,
+        "maxAbsoluteError": 5.960464477539063e-08,
+        "sourceSHA256": {
+          "evidence/qualification/native-control-declarations-v1/fixtures.json": "47ba2b0529c641338541d1c73dcd2913c7fd11ccc3aab2d1bacdf353feff707a",
+          "scripts/native-control-declarations-v1-gpu-check.mjs": "63b791f2757ffcd50dd2d8168cabb8184b843018f65cddf4c99d78ccea84c3b0",
+          "web/native-controls.mjs": "4c633ffc02cb1f62cc14d479ab5469544219e9b22b6a84574e9e6c0e5a75fbb8",
+          "web/control-gpu.mjs": "01ff437afe1d65f489f401ee694ed538496b7ea46b6881dd1512bf37242fe67c",
+          "web/control-solids.wgsl": "5c63e61f1b5985d52aa8e7637e41283bcf7882fa4f8c1318fe0b01f2556d5b51"
+        },
+        "scope": "Independent GPU projection of readback geometry; not native framebuffer or private binding identity"
+      }
+    ],
+    "physical-control.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "frames": 98,
+        "channels": 72448,
+        "frameIds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "totalFrames": 98,
+        "shard": null,
+        "shardCount": 4,
+        "maxAbsoluteError": 1.7881393432617188e-07,
+        "scope": "Independent WGSL control solids, AIR optical and foreground evaluation; not native framebuffer equivalence"
+      }
+    ],
+    "physical-foreground.log": [
+      {
+        "accumulationWitness": {
+          "cases": 8193,
+          "exact": 8193,
+          "residuals": [],
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "isFallbackAdapter": false
+          }
+        }
+      },
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "cases": 112,
+        "words": 100408,
+        "exact": 100408,
+        "residuals": [],
+        "accumulationWitness": {
+          "cases": 8193,
+          "exact": 8193,
+          "residuals": [],
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "isFallbackAdapter": false
+          }
+        },
+        "shaderSHA256": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+        "scope": "Explicit resolved finite foreground, raw binding and normalized GPU path; not automatic geometry or compositor lineage",
+        "residualCount": 0
+      }
+    ],
+    "physical-lifecycle.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "frames": 10,
+        "words": 800,
+        "distinctFrames": 8,
+        "leases": 12,
+        "exact": true,
+        "scope": "Actual cold and reused GPU execution, source isolation and immutable pipeline reuse; independent full original corpus retained"
+      }
+    ],
+    "physical-spatial.log": [
+      {
+        "native": true,
+        "shard": 0,
+        "shards": 1,
+        "cases": [
+          "discovery-0",
+          "discovery-1",
+          "discovery-2",
+          "discovery-3",
+          "discovery-4",
+          "discovery-5",
+          "discovery-6",
+          "discovery-7",
+          "discovery-8",
+          "discovery-9",
+          "discovery-10",
+          "discovery-11",
+          "discovery-12",
+          "discovery-13",
+          "discovery-14",
+          "discovery-15",
+          "heldout-0",
+          "heldout-1",
+          "heldout-2",
+          "heldout-3",
+          "heldout-4",
+          "heldout-5",
+          "heldout-6",
+          "heldout-7",
+          "heldout-8",
+          "heldout-9",
+          "heldout-10",
+          "heldout-11",
+          "discovery-feedback-0",
+          "discovery-feedback-1",
+          "discovery-feedback-2",
+          "discovery-feedback-3",
+          "discovery-feedback-4",
+          "discovery-feedback-5",
+          "discovery-feedback-6",
+          "discovery-feedback-7",
+          "discovery-feedback-8",
+          "discovery-feedback-9",
+          "discovery-feedback-10",
+          "discovery-feedback-11",
+          "heldout-feedback-0",
+          "heldout-feedback-1",
+          "heldout-feedback-2",
+          "heldout-feedback-3",
+          "heldout-feedback-4",
+          "heldout-feedback-5",
+          "heldout-feedback-6",
+          "heldout-feedback-7",
+          "discovery-feedback-0-density2",
+          "discovery-feedback-2-density2",
+          "heldout-feedback-0-density2",
+          "heldout-feedback-1-density4",
+          "heldout-feedback-2-density2"
+        ],
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "words": 334848,
+        "frames": 53,
+        "residuals": [],
+        "sourceSHA256": {
+          "api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+          "native-compositor-gpu.mjs": "f9f0d85e00549adb33f525c4434d74fd27e7473ed64b2b80038e589f962a95a6",
+          "native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+          "air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+          "native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+          "native-appearance.mjs": "3b194cdb5ff18294b9ff6eec26265911b13a6948b8bef9064cadd6ae6485de59"
+        },
+        "residualCount": 0
+      }
+    ],
+    "physical-temporal-base.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "stats": {
+          "sequences": 8,
+          "frames": 56,
+          "words": 229376,
+          "sourceChanges": 24,
+          "currentCaptures": 56,
+          "positionChanges": 38,
+          "finished": 8,
+          "logical": 24
+        },
+        "residuals": [],
+        "sourceSHA256": {
+          "web/api-rendering-frame.mjs": "b8163c8a169f61e268650735959ed95d74e289c5c4d7de21e61dd75ab4d572c0",
+          "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+          "web/backdrop-feedback.mjs": "d02a8c15a80547ad364b282369d0d06433f71b47fc08e08ab6f03a98982e893b",
+          "web/native-compositor-gpu.mjs": "f9f0d85e00549adb33f525c4434d74fd27e7473ed64b2b80038e589f962a95a6",
+          "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+          "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+          "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+          "evidence/qualification/native-temporal-frame-v1/fixture.json": "0e3e480123289ec581889c20be55d1398a779210f3131611d275ec38b657181e"
+        },
+        "residualCount": 0
+      }
+    ],
+    "physical-temporal-strengthening.log": [
+      {
+        "native": true,
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "isFallbackAdapter": false
+        },
+        "stats": {
+          "sequences": 8,
+          "frames": 73,
+          "words": 299008,
+          "sourceChanges": 27,
+          "currentCaptures": 73,
+          "positionChanges": 62,
+          "finished": 8,
+          "logical": 26
+        },
+        "residuals": [],
+        "sourceSHA256": {
+          "web/api-rendering-frame.mjs": "b8163c8a169f61e268650735959ed95d74e289c5c4d7de21e61dd75ab4d572c0",
+          "web/api-core.mjs": "88cd91696d997a5f061d6e638e39fd79ba7e38e0715f42769623621095f2fdca",
+          "web/backdrop-feedback.mjs": "d02a8c15a80547ad364b282369d0d06433f71b47fc08e08ab6f03a98982e893b",
+          "web/native-compositor-gpu.mjs": "f9f0d85e00549adb33f525c4434d74fd27e7473ed64b2b80038e589f962a95a6",
+          "web/native-compositor.wgsl": "4e351773e6d85db0f5bc70be5c233a532f907b880e697cbd3af025c4798cfe2c",
+          "web/air-optics.wgsl": "f730e43b4efc05b8753a44cbc953ddf380055e07eacea2f6c9906d69c817a985",
+          "web/native-appearance.wgsl": "a14a87935006eff1c3e000d7253ec72ad3af40534f1968a12b1b3f230c247daf",
+          "evidence/qualification/native-animation-strengthening-v1/frames.json": "5ddb7ed7693c8deca5ff16f6b2ff4a1397060e866670bd1c0aad152dc232fb80"
+        },
+        "residualCount": 0
+      }
+    ]
+  },
+  "benchmarkProgress": [
+    "2026-12-08T04:52:31Z START native-window-appearance-v3-gpu 0",
+    "2026-12-08T04:52:40Z END native-window-appearance-v3-gpu 0 0",
+    "2026-12-08T04:52:40Z START native-window-appearance-v3-gpu 1",
+    "2026-12-08T04:52:47Z END native-window-appearance-v3-gpu 1 0",
+    "2026-12-08T04:52:47Z START native-window-appearance-gpu 0",
+    "2026-12-08T04:52:54Z END native-window-appearance-gpu 0 0",
+    "2026-12-08T04:52:54Z START native-window-appearance-gpu 1",
+    "2026-12-08T04:52:57Z END native-window-appearance-gpu 1 0",
+    "2026-12-08T04:52:57Z START native-window-state-gpu 0",
+    "2026-12-08T04:53:00Z END native-window-state-gpu 0 0",
+    "2026-12-08T04:53:00Z START native-window-state-gpu 1",
+    "2026-12-08T04:53:03Z END native-window-state-gpu 1 0",
+    "2026-12-08T04:53:03Z START native-spatial-frame-gpu-check 0",
+    "2026-12-08T04:53:09Z END native-spatial-frame-gpu-check 0 0",
+    "2026-12-08T04:53:09Z START native-spatial-frame-gpu-check 1",
+    "2026-12-08T04:53:17Z END native-spatial-frame-gpu-check 1 0",
+    "2026-12-08T04:53:17Z START native-temporal-frame-gpu-check 0",
+    "2026-12-08T04:53:23Z END native-temporal-frame-gpu-check 0 0",
+    "2026-12-08T04:53:23Z START native-temporal-frame-gpu-check 1",
+    "2026-12-08T04:53:27Z END native-temporal-frame-gpu-check 1 0"
+  ]
+}

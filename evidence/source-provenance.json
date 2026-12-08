@@ -1260,10 +1260,10 @@
     },
     {
       "path": "web/gpu-batch.mjs",
-      "gitBlob": "b2c6e6f2795fa1f47f6a7bf343a8d57068bdd869",
+      "gitBlob": "47d1c8dd1691c8556afb22de41749a25b52f1933",
       "line": 1,
       "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
-      "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources. Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained.",
+      "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction. Shader fetch overlaps device creation without retaining source or sharing live GPU resources; failures still propagate and dispose owned resources. Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained. Explicit diagnostic qualification session may pool from first use, separately qualified cold device lifecycle remains the default and is explicitly exercised. No optical or numeric change.",
       "classification": "host"
     },
     {
