@@ -28,7 +28,8 @@ const transitionDir="native-container-transition-strengthening-v1/";
 const transitionReceipt=evidence(transitionDir+"receipt.json").physical.spatial;
 const transitionRaw=readFileSync(new URL("../evidence/qualification/"+transitionDir+transitionReceipt.path,import.meta.url));
 assert.equal(createHash("sha256").update(transitionRaw).digest("hex"),transitionReceipt.sha256);
-check(JSON.parse(transitionRaw),cases,true);
+const preOutputCoreHash=createHash("sha256").update(readFileSync(new URL("../benchmarks/baselines/native-output-boundary-v1/web-api-core.mjs.prior",import.meta.url))).digest("hex");
+check(JSON.parse(transitionRaw),cases,true,{...sourceSHA256,"api-core.mjs":preOutputCoreHash});
 let words=0,frames=0;
 for(let s=0;s<8;s++){
  const r=JSON.parse(readFileSync(join(root,"spatial-frame-webgpu-"+s,"spatial.json"),"utf8"));

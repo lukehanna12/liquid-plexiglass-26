@@ -15,11 +15,12 @@ const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-
 const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
 const priorCore="benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior";
 const pass25Core="benchmarks/baselines/native-container-transition-strengthening-v1/web-api-core.mjs.prior";
+const preOutputCore="benchmarks/baselines/native-output-boundary-v1/web-api-core.mjs.prior";
 const preSessionCompositor="benchmarks/baselines/ci-execution-session/web-native-compositor-gpu.mjs.prior";
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(r.native&&p==="web/native-compositor-gpu.mjs"?preSessionCompositor:historical&&p==="web/api-core.mjs"?(historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(r.native&&p==="web/native-compositor-gpu.mjs"?preSessionCompositor:historical&&p==="web/api-core.mjs"?(historical==="pass25b"?preOutputCore:historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
 }
 check(physical,true);assert.deepEqual(physical.stats,stats);
 const newDir="evidence/qualification/native-material-vector-v2/";
@@ -46,7 +47,7 @@ const transition=JSON.parse(read(transitionDir+"receipt.json")).physical[strengt
 assert.equal(hash(transitionDir+transition.path),transition.sha256);
 const r25b=JSON.parse(read(transitionDir+transition.path));
 assert.equal(r25b.native,true);assert.equal(r25b.adapter.vendor,"apple");assert.equal(r25b.adapter.isFallbackAdapter,false);
-check(r25b);assert.deepEqual(r25b.stats,stats);
+check(r25b,"pass25b");assert.deepEqual(r25b.stats,stats);
 const fixture=temporalFrameFixture(strengthening),combined=Object.fromEntries(Object.keys(stats).map(k=>[k,0]));
 for(let i=0;i<8;i++){
  const r=JSON.parse(readFileSync(join(process.argv[2],"temporal-integration-webgpu-"+(strengthening?"strengthening":"baseline")+"-"+i,"attachment.json")));
