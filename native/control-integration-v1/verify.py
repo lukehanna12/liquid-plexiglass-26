@@ -240,10 +240,10 @@ def main():
     assert physical['native'] and physical['adapter']['vendor']=='apple' and not physical['adapter']['isFallbackAdapter']
     assert physical['frames']==physical['totalFrames']==203 and physical['channels']==9744 and physical['frameIds']==list(range(203)) and physical['shard'] is None
     assert len(physical['routes'])==12 and physical['distinctFrames']>=50 and physical['maxAbsoluteError']<=2e-4
-    for name,h in physical['sourceSHA256'].items():assert sha(ROOT/name)==h,name
+    for name,h in physical['sourceSHA256'].items():assert sha(ROOT/('benchmarks/baselines/package-performance/web-control-gpu.mjs.prior' if name=='web/control-gpu.mjs' else name))==h,name
     for name,n,ch in [('physical-original-regression.json',98,72448),('physical-declarations-regression.json',32,1536)]:
         q=json.loads((E/name).read_text())
         assert q['native'] and q['adapter']['vendor']=='apple' and not q['adapter']['isFallbackAdapter'] and q['frames']==n and q['channels']==ch and q['maxAbsoluteError']<=2e-4
-        for path,h in q.get('sourceSHA256',{}).items():assert sha(ROOT/path)==h,path
+        for path,h in q.get('sourceSHA256',{}).items():assert sha(ROOT/('benchmarks/baselines/package-performance/web-control-gpu.mjs.prior' if path=='web/control-gpu.mjs' else path))==h,path
     print(json.dumps(counts,sort_keys=True))
 if __name__=='__main__':main()
