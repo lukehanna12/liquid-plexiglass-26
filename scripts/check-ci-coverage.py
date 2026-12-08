@@ -69,6 +69,8 @@ def normalized_webgpu(body):
     for s in steps(body):
         if s in ("- run: node scripts/native-shell-v1-gpu-check.mjs\n        if: matrix.group == 'shell'", "- run: node scripts/native-shell-v2-gpu-check.mjs\n        if: matrix.group == 'shell'"):
             continue
+        if s == "- run: node scripts/portable-fragment-gpu-check.mjs\n        if: matrix.group == 'shell'":
+            continue
         if s == "- run: node scripts/native-output-boundary-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'":
             continue
         if s == "- run: node scripts/ci-gpu-session-check.mjs\n        if: matrix.group == 'window-numeric-appearance'" + COLD_ENV:
@@ -79,6 +81,7 @@ def normalized_webgpu(body):
         out.append(s)
     return Counter(out)
 assert normalized_webgpu(before) == normalized_webgpu(after)
+assert steps(after).count("- run: node scripts/portable-fragment-gpu-check.mjs\n        if: matrix.group == 'shell'")==1
 assert runs(after).count("node scripts/ci-gpu-session-check.mjs")==1
 assert runs(after).count("node scripts/native-shell-v1-gpu-check.mjs")==1
 assert got["python3 native/shell-v1/verify.py"]==1

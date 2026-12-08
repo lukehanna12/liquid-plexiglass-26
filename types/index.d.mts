@@ -750,3 +750,6 @@ export function nativeCommandMenuLayout(state:NativeCommandMenuState,options:Par
 export function nativeAppKitMenuPlacement(button:Rect,popupSize:Vec2,screen:Rect,rtl?:boolean):Rect;
 
 export function nativeActiveControlFaceBlack(luminance:number,darkWeight:number):number;
+
+/** Build-time portable f32 fragment linkage; the host supplies the source sampler. */
+export function linkPortableFragmentKernels(airSource:string,appearanceSource:string,options?:{optimize?:boolean;opaqueOnly?:boolean}):Readonly<{air:string;appearance:string}>;

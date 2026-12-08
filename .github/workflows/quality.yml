@@ -1487,8 +1487,12 @@ jobs:
         id: task_2_step_3
         if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/lp26-webgpu-shell
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/portable-fragment-gpu-check.mjs
         id: task_2_step_4
+        if: ${{ !cancelled() && steps.task_2_prepare.outcome == 'success' && steps.task_2_step_0.outcome == 'success' && steps.task_2_step_1.outcome == 'success' && steps.task_2_step_2.outcome == 'success' && steps.task_2_step_3.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-webgpu-shell
+      - uses: actions/upload-artifact@v4
+        id: task_2_step_5
         if: ${{ always() && steps.task_2_prepare.outcome == 'success' }}
         with:
           name: webgpu-parity-shell

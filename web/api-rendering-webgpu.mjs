@@ -7,3 +7,5 @@ export {OUTPUT} from "./gpu-evaluator.mjs";
 export {query} from "./gpu-evaluator.mjs";
 export {pointReference} from "./gpu-evaluator.mjs";
 export {packPrefix} from "./gpu-evaluator.mjs";
+
+export {linkPortableFragmentKernels} from "./portable-fragment.mjs";

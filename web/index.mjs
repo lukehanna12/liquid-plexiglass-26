@@ -32,3 +32,5 @@ export {nativeAppsView} from "./shell-layout.mjs";
 export {nativeNotificationIntrinsic,nativeNotificationLayout} from "./shell-notifications.mjs";
 export {nativeSquareWidgetHost} from "./shell-layout.mjs";
 export {nativeNotificationObservation} from "./shell-notifications.mjs";
+
+export {linkPortableFragmentKernels} from "./portable-fragment.mjs";

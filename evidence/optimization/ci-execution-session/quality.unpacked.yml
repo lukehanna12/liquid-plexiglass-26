@@ -304,6 +304,8 @@ jobs:
         if: matrix.group == 'shell'
       - run: node scripts/native-appearance-gpu-check.mjs
         if: matrix.group == 'shell'
+      - run: node scripts/portable-fragment-gpu-check.mjs
+        if: matrix.group == 'shell'
       - run: node scripts/adaptive-button-gpu-check.mjs
         if: matrix.group == 'adaptive-feedback'
       - uses: dtolnay/rust-toolchain@stable
