@@ -19,6 +19,18 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check:types
       - run: npm test
+      - run: python3 scripts/check-ci-coverage.py
+
+  portable-evidence-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
       - run: python3 scripts/check-native-sdf-joins.py
       - run: python3 native/verify-sdf-floor.py
       - run: python3 native/verify-sdf-materializer.py
@@ -61,6 +73,17 @@ jobs:
       - run: python3 native/observation/verify_capture_grid.py
       - run: python3 native/observation/verify_capture_surface.py
       - run: python3 native/observation/verify_capture_grid_scenes.py
+
+  portable-evidence-numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
       - run: python3 native/control-declarations-v1/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/event-v1/verify.py
@@ -107,9 +130,19 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/gpu-numeric/foreground.py
       - run: python3 native/environment/verify.py
       - run: python3 -m unittest discover -s native/observation -p 'test_*.py'
+
+  portable-rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
       - run: python3 scripts/fixtures.py prepare
       - run: cargo test
-      - run: cargo test --all-features
       - run: npm run check:extensions
       - run: node scripts/parity.mjs
       - run: node scripts/optical-parity.mjs
@@ -139,6 +172,31 @@ jobs:
       - run: python3 scripts/check-native-caller-fixtures.py
       - run: python3 scripts/check-output-fixtures.py
       - run: cargo fmt --all --check
+      - run: npm run bench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-numerical-benchmark
+          path: benchmark-output/
+
+  portable-all-features:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: python3 scripts/fixtures.py prepare
+      - run: cargo test --all-features
+
+  portable-release-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --ignore-scripts
       - run: npm run check:package
       - run: node scripts/build-browser.mjs dist/stable-interface-all all
       - run: node scripts/build-browser.mjs dist/authored-extensions all-extensions
@@ -148,26 +206,24 @@ jobs:
       - run: python3 -m py_compile native/qualify.py
       - run: cargo build --release
 
-      - run: npm run bench
       - run: npm run build:private-release
       - uses: actions/upload-artifact@v4
         with:
           name: private-distribution
           path: artifacts/private-release/
           retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: portable-numerical-benchmark
-          path: benchmark-output/
+
   webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     # Independent test groups preserve successful shards on retry.
     # Each group receives the full previous execution budget.
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground]
+        group: [geometry, air-optics, window-numeric, shell, adaptive-feedback, feedback-container, material-tint, binding, refraction, foreground, geometry-specialization, window-numeric-appearance, feedback-container-transfer, adaptive-feedback-active]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -184,15 +240,15 @@ jobs:
       - run: node scripts/presentation-gpu-check.mjs
         if: matrix.group == 'geometry'
       - run: node scripts/point-specialization-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: LP_INTERIOR=1 node scripts/point-specialization-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: node scripts/interior-point-edge-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: LP_FACE_BASELINE=1 node scripts/point-specialization-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: LP_PRODUCTION_BASELINE=1 node scripts/point-specialization-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: node scripts/native-face-gpu-check.mjs
         if: matrix.group == 'geometry'
       - run: node scripts/native-clear-half-face-gpu-check.mjs
@@ -206,7 +262,7 @@ jobs:
       - run: node scripts/native-regular-geometry-expansion-gpu-check.mjs
         if: matrix.group == 'geometry'
       - run: LP_BUNDLE=1 node scripts/point-specialization-check.mjs
-        if: matrix.group == 'geometry'
+        if: matrix.group == 'geometry-specialization'
       - run: node scripts/vector-gpu-check.mjs
         if: matrix.group == 'geometry'
       - run: node scripts/air-optics-gpu-check.mjs
@@ -216,9 +272,13 @@ jobs:
       - run: node scripts/native-window-state-gpu.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/native-window-appearance-gpu.mjs
-        if: matrix.group == 'window-numeric'
+        if: matrix.group == 'window-numeric-appearance'
       - run: node scripts/native-window-appearance-v3-gpu.mjs
-        if: matrix.group == 'window-numeric'
+        if: matrix.group == 'window-numeric-appearance'
+      - run: node scripts/ci-gpu-session-check.mjs
+        if: matrix.group == 'window-numeric-appearance'
+        env:
+          LP_CI_GPU_SESSION: "0"
       - run: node scripts/gpu-numeric-check.mjs
         if: matrix.group == 'window-numeric'
       - run: node scripts/native-sdf-mesh-gpu-check.mjs
@@ -236,9 +296,9 @@ jobs:
       - run: node scripts/adaptive-button-gpu-check.mjs
         if: matrix.group == 'adaptive-feedback'
       - uses: dtolnay/rust-toolchain@stable
-        if: matrix.group == 'adaptive-feedback'
+        if: matrix.group == 'adaptive-feedback-active'
       - run: node scripts/native-owned-active-v2-parity.mjs --gpu
-        if: matrix.group == 'adaptive-feedback'
+        if: matrix.group == 'adaptive-feedback-active'
       - run: node scripts/backdrop-feedback-gpu-check.mjs
         if: matrix.group == 'adaptive-feedback'
       - run: node scripts/native-feedback-v1-gpu-check.mjs
@@ -254,9 +314,9 @@ jobs:
       - run: node scripts/container-gpu-check.mjs
         if: matrix.group == 'feedback-container'
       - run: node scripts/native-container-transfer-gpu-check.mjs
-        if: matrix.group == 'feedback-container'
+        if: matrix.group == 'feedback-container-transfer'
       - run: node scripts/native-container-transition-strengthening-gpu-check.mjs
-        if: matrix.group == 'feedback-container'
+        if: matrix.group == 'feedback-container-transfer'
       - run: node scripts/native-material-v1-gpu-check.mjs
         if: matrix.group == 'material-tint'
       - run: node scripts/native-tint-v1-gpu-check.mjs
@@ -279,8 +339,12 @@ jobs:
         if: matrix.group == 'foreground'
       - run: node scripts/lossless-dispatch-check.mjs
         if: matrix.group == 'refraction'
+        env:
+          LP_CI_GPU_SESSION: "0"
       - run: npm run check:extensions:gpu
         if: matrix.group == 'refraction'
+        env:
+          LP_CI_GPU_SESSION: "0"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -289,6 +353,8 @@ jobs:
 
   background-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -318,6 +384,8 @@ jobs:
 
   optical-bgra-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -353,6 +421,8 @@ jobs:
 
   appearance-finite-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -386,6 +456,8 @@ jobs:
 
   native-control-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -452,6 +524,8 @@ jobs:
 
   compositor-lineage-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -482,6 +556,8 @@ jobs:
 
   spatial-frame-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -508,6 +584,8 @@ jobs:
 
   spatial-highlight-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -536,6 +614,8 @@ jobs:
 
   time-scheduling-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -584,6 +664,8 @@ jobs:
 
   temporal-integration-webgpu:
     runs-on: ubuntu-24.04
+    env:
+      LP_CI_GPU_SESSION: "1"
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -611,7 +693,7 @@ jobs:
           retention-days: 7
 
   qualify-private-release:
-    needs: [portable, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
+    needs: [portable, portable-evidence-geometry, portable-evidence-numeric, portable-rust, portable-all-features, portable-release-build, webgpu, background-webgpu, native-control-webgpu, foreground-evidence, background-evidence, optical-bgra-webgpu, appearance-finite-webgpu, optical-strengthening-evidence, compositor-lineage-evidence, compositor-lineage-webgpu, spatial-strengthening-evidence, spatial-frame-webgpu, spatial-highlight-webgpu, time-scheduling-evidence, time-scheduling-webgpu, temporal-integration-evidence, temporal-integration-webgpu, material-vector-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

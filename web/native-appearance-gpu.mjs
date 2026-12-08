@@ -1,23 +1,22 @@
 // Owned explicit appearance evaluator; no automatic native parameter producer.
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
-import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {appearanceQueryLanes} from "./native-appearance.mjs";
 export async function createNativeAppearanceEvaluator(){
- const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
- const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));if(!response.ok)throw Error("Appearance shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,batch=null,entry="main";const pipelines=new Map();
+ let shaderSource;
+ const acquisition=acquireGpuExecutionDevice("appearance",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-appearance.wgsl",import.meta.url));if(!response.ok)throw Error("Appearance shader unavailable");return response.text();});});
+ const lease=await acquisition,{adapter,device}=lease,errors=[];let disposed=false,lost=false,batch=null,entry="main";const pipelines=new Map();
  const onError=e=>errors.push(e.error?.message??"GPU error");
  device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
- const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Appearance evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();device.destroy();}};
+ const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Appearance evaluator unavailable");};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();lease.release();}};
  const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
  try{
-  const module=device.createShaderModule({code:await shaderSource()}),info=await module.getCompilationInfo();
+  const module=lease.module(await shaderSource()),info=await module.getCompilationInfo();
   const error=info.messages.filter(m=>m.type==="error");if(error.length)throw Error(error.map(e=>e.message).join("; "));
   async function executor(name){
    check();let pending=pipelines.get(name);
-   if(!pending){pending=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:name}});pipelines.set(name,pending);}
+   if(!pending){pending=lease.pipeline(module,name);pipelines.set(name,pending);}
    const pipeline=await pending;check();
    if(!batch||entry!==name){batch?.dispose();batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);entry=name;}
    return batch;

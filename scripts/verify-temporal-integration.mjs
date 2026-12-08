@@ -15,10 +15,11 @@ const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-
 const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
 const priorCore="benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior";
 const pass25Core="benchmarks/baselines/native-container-transition-strengthening-v1/web-api-core.mjs.prior";
+const preSessionCompositor="benchmarks/baselines/ci-execution-session/web-native-compositor-gpu.mjs.prior";
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(historical&&p==="web/api-core.mjs"?(historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(r.native&&p==="web/native-compositor-gpu.mjs"?preSessionCompositor:historical&&p==="web/api-core.mjs"?(historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
 }
 check(physical,true);assert.deepEqual(physical.stats,stats);
 const newDir="evidence/qualification/native-material-vector-v2/";

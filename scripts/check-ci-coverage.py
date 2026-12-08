@@ -1,0 +1,95 @@
+"""Fail closed if the optimization loses a pre-existing workflow command,
+matrix coordinate, artifact, environment or mandatory release dependency.
+
+The pinned input is the successful Pass 29 workflow, not a generated list of
+current tests. This checker intentionally accepts only the explicitly reviewed
+scheduling changes in this pass. Additional work can be added without changing
+the baseline. No results or runner caches are used as proof of execution.
+"""
+from collections import Counter
+from pathlib import Path
+import hashlib, re, json
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "evidence/optimization/ci-execution-session/quality.before.yml"
+CURRENT = ROOT / ".github/workflows/quality.yml"
+
+def jobs(path):
+    header, tail = path.read_text().split("jobs:\n", 1)
+    pieces = re.split(r"(?m)^  ([a-z][a-z0-9-]+):\n", tail)
+    assert not pieces[0] and len(set(pieces[1::2])) == len(pieces[1::2])
+    return header, dict(zip(pieces[1::2], pieces[2::2]))
+
+def steps(body):
+    return [s.strip() for s in re.split(r"(?m)(?=^      - )", body.split("    steps:\n", 1)[1]) if s.strip()]
+
+def runs(body):
+    return [s.splitlines()[0][len("- run: "):] for s in steps(body) if s.startswith("- run: ")]
+
+def uploads(body):
+    return Counter(s for s in steps(body) if s.startswith("- uses: actions/upload-artifact@"))
+
+def groups(body):
+    return re.search(r"(?m)^        group: \[([^\]]+)\]", body).group(1).split(", ")
+
+def needs(body):
+    return set(re.search(r"(?m)^    needs: \[([^\]]+)\]", body).group(1).split(", "))
+
+OPT_ENV = '    env:\n      LP_CI_GPU_SESSION: "1"\n'
+COLD_ENV = '\n        env:\n          LP_CI_GPU_SESSION: "0"'
+SPLIT = {"geometry-specialization": "geometry",
+         "window-numeric-appearance": "window-numeric",
+         "feedback-container-transfer": "feedback-container",
+         "adaptive-feedback-active": "adaptive-feedback"}
+LANES = {"portable", "portable-evidence-geometry", "portable-evidence-numeric",
+         "portable-rust", "portable-all-features", "portable-release-build"}
+assert hashlib.sha256(BASE.read_bytes()).hexdigest() == "328cae769668c8efcc6c4e217c6d348cc7e140223ebda633d404e62d27adca77"
+head, old = jobs(BASE)
+newhead, new = jobs(CURRENT)
+assert head == newhead
+assert set(old) <= set(new)
+assert LANES <= set(new)
+setup = "npm ci --ignore-scripts"
+# Compare all original portable commands with their full literal arguments,
+# including package consumers, optimized release build and benchmark.
+want = Counter(c for c in runs(old["portable"]) if c != setup)
+got = Counter(c for k in LANES for c in runs(new[k]) if c != setup)
+for extra in ["python3 scripts/fixtures.py prepare", "python3 scripts/check-ci-coverage.py"]:
+    assert got[extra] >= 1
+    got[extra] -= 1
+assert all(got[c] >= n for c,n in want.items()), want-got
+assert uploads(old["portable"]) == sum((uploads(new[k]) for k in LANES), Counter())
+# Restore the one-to-one logical group assignment of each original WebGPU
+# command. The only permitted condition changes are the four declared splits.
+before = old["webgpu"]
+after = new["webgpu"]
+assert set(groups(after)) == set(groups(before)) | set(SPLIT)
+def normalized_webgpu(body):
+    out = []
+    for s in steps(body):
+        if s == "- run: node scripts/ci-gpu-session-check.mjs\n        if: matrix.group == 'window-numeric-appearance'" + COLD_ENV:
+            continue
+        s = s.removesuffix(COLD_ENV)
+        for k,v in SPLIT.items():
+            s = s.replace("matrix.group == '"+k+"'", "matrix.group == '"+v+"'")
+        out.append(s)
+    return Counter(out)
+assert normalized_webgpu(before) == normalized_webgpu(after)
+assert runs(after).count("node scripts/ci-gpu-session-check.mjs")==1
+for s in steps(after):
+    if "lossless-dispatch-check.mjs" in s or "npm run check:extensions:gpu" in s:
+        assert s.endswith(COLD_ENV)
+assert OPT_ENV in after
+# Every other historical matrix and per-shard command, env, timeout and
+# artifact remains byte-identical apart from explicit session enablement.
+for k in old.keys() - {"portable", "webgpu", "qualify-private-release"}:
+    assert old[k].rstrip() == new[k].replace(OPT_ENV, "").rstrip(), k
+# Preserve the final independent receipt verification and all existing gates.
+old_final, new_final = old["qualify-private-release"], new["qualify-private-release"]
+assert steps(old_final) == steps(new_final)
+assert needs(new_final) == set(new) - {"qualify-private-release"}
+assert needs(old_final) <= needs(new_final)
+print(json.dumps({"baselineSHA256":hashlib.sha256(BASE.read_bytes()).hexdigest(),
+                  "originalPortableCommands":sum(want.values()),"originalWebgpuGroups":len(groups(before)),
+                  "currentWebgpuGroups":len(groups(after)),"unchangedJobDefinitions":len(old)-3,
+                  "releaseDependencies":len(needs(new_final)),"coverage":"all original commands, matrix coordinates and release receipt checks preserved"},sort_keys=True))

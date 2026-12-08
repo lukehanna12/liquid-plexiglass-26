@@ -4,24 +4,23 @@ import {validateNativeBindingWordsV1,nativeBindingProgramV1} from "./native-filt
 // Owned explicit native C-stage compatibility evaluator. Native mask, rasterization
 // and active-display composition are not inferred.
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
-import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {nativeInactiveTintPlan,validateInactiveTintBackground,validateInactiveUniformTintSource,validateInactiveTintBytes} from "./native-tint.mjs";
 const finiteWord=b=>Number.isInteger(b)&&b>=0&&b<=65535&&(b&0x7c00)!==0x7c00;
 const finiteColor=a=>a?.length===4&&Array.from(a).every(finiteWord)&&(a[3]<=0x3c00||a[3]===0x8000);
 export async function createNativeCompositorEvaluator(){
- const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw new WebGPUUnavailableError("No WebGPU adapter");
- const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-compositor.wgsl",import.meta.url));if(!response.ok)throw Error("Native compositor shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),errors=[];let disposed=false,lost=false,batch=null;
+ let shaderSource;
+ const acquisition=acquireGpuExecutionDevice("compositor",()=>new WebGPUUnavailableError("No WebGPU adapter"),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./native-compositor.wgsl",import.meta.url));if(!response.ok)throw Error("Native compositor shader unavailable");return response.text();});});
+ const lease=await acquisition,{adapter,device}=lease,errors=[];let disposed=false,lost=false,batch=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");
  device.addEventListener("uncapturederror",onError);device.lost.then(()=>{lost=true;});
- const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Native compositor evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();device.destroy();}};
+ const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Native compositor evaluator unavailable");};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);batch?.dispose();lease.release();}};
  const limit=Math.min(device.limits.maxStorageBufferBindingSize,device.limits.maxBufferSize);
  try{
-  const module=device.createShaderModule({code:await shaderSource()}),info=await module.getCompilationInfo();
+  const module=lease.module(await shaderSource()),info=await module.getCompilationInfo();
   const error=info.messages.filter(m=>m.type==="error");if(error.length)throw Error(error.map(e=>e.message).join("; "));
-  const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
+  const pipeline=await lease.pipeline(module,"main");
   batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);check();
   let capturePipeline;
   return Object.freeze({adapter:{vendor:adapter.info.vendor,architecture:adapter.info.architecture,isFallbackAdapter:adapter.info.isFallbackAdapter},
@@ -31,7 +30,7 @@ export async function createNativeCompositorEvaluator(){
        !Array.isArray(base)||base.length!==2||!base.every(v=>Number.isSafeInteger(v)&&v>=-32768&&v<=32767))throw RangeError("Finite spatial capture requires one half source and explicit crop");
     const {words}=source[gpuTransport]();
     if(!words.every(w=>Math.abs(w&0x7fff)<=0x4400))throw RangeError("Finite capture source magnitude");
-    capturePipeline??=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"mipStageMain"}});
+    capturePipeline??=lease.pipeline(module,"mipStageMain");
     const p=await capturePipeline;check();
     async function dispatch(mode,src,w,h,width,height,origin){
      const n=width*height,rows=new Uint32Array(n*16);

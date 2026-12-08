@@ -17,7 +17,10 @@ export async function startServer(port=0){
    if(!["web/","demo/","benchmark-output/capture/"].some(p=>relative.startsWith(p))||relative.split("/").some(p=>p.startsWith(".")))throw Error("Restricted path");
    const type=types[path.extname(resolved)];
    if(!type)throw Error("Unsupported asset");
-   const data=await readFile(resolved);
+   let data=await readFile(resolved);
+   if(relative==="demo/test.html"&&process.env.LP_CI_GPU_SESSION==="1"){
+    data=Buffer.concat([data,Buffer.from('<script type="module">import {startGpuExecutionSession} from "/web/gpu-batch.mjs";const session=startGpuExecutionSession();addEventListener("pagehide",()=>session.close(),{once:true});</script>')]);
+   }
    res.writeHead(200,{"Content-Type":type,"X-Content-Type-Options":"nosniff","Cache-Control":"no-store"});
    res.end(req.method==="HEAD"?undefined:data);
   }catch{res.writeHead(404);res.end("Not found");}

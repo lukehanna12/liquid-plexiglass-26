@@ -8,10 +8,11 @@ const cases=[...spatialFrameFixtures(),...feedbackFrameFixtures(),...feedbackFra
 const names=["api-core.mjs","native-compositor-gpu.mjs","native-compositor.wgsl","air-optics.wgsl","native-appearance.wgsl","native-appearance.mjs"];
 const hash=n=>createHash("sha256").update(readFileSync(new URL("../web/"+n,import.meta.url))).digest("hex");
 const sourceSHA256=Object.fromEntries(names.map(n=>[n,hash(n)]));
+const historicalCompositorHash=createHash("sha256").update(readFileSync(new URL("../benchmarks/baselines/ci-execution-session/web-native-compositor-gpu.mjs.prior",import.meta.url))).digest("hex");
 const count=c=>c.stages.length*(c.width??64)*(c.height??4)*4;
 function check(r,expected,native,hashes=sourceSHA256){
  assert.equal(r.native,native);assert.deepEqual(r.cases,expected.map(c=>c.name));assert.equal(r.frames,expected.length);
- assert.equal(r.words,expected.reduce((n,c)=>n+count(c),0));assert.deepEqual(r.residuals,[]);assert.deepEqual(r.sourceSHA256,hashes);
+ assert.equal(r.words,expected.reduce((n,c)=>n+count(c),0));assert.deepEqual(r.residuals,[]);assert.deepEqual(r.sourceSHA256,native?{...hashes,"native-compositor-gpu.mjs":historicalCompositorHash}:hashes);
  if(native){assert.equal(r.adapter.vendor,"apple");assert.equal(r.adapter.isFallbackAdapter,false);}
 }
 const evidence=p=>JSON.parse(readFileSync(new URL("../evidence/qualification/"+p,import.meta.url),"utf8"));

@@ -5389,7 +5389,7 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "host",
       "operations": [
         "material-bind-layout",
@@ -6153,7 +6153,7 @@
     },
     {
       "path": "web/gpu-batch.mjs",
-      "gitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "gitBlob": "b2c6e6f2795fa1f47f6a7bf343a8d57068bdd869",
       "classification": "host",
       "operations": [
         "comp-frame",
@@ -6237,7 +6237,7 @@
     },
     {
       "path": "web/native-appearance-gpu.mjs",
-      "gitBlob": "3d5244f590b74aaf9cf6fdb5af73a78c8ba31fa8",
+      "gitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "classification": "host",
       "operations": [
         "material-tint-graph",
@@ -6275,7 +6275,7 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "host",
       "operations": [
         "comp-c-stage",
@@ -7863,9 +7863,9 @@
       ]
     },
     {
-      "annotationSHA256": "887a3eb5bbd1042b7de5b075a22439d4b07e139d57bc76bba00fcc5d179a947e",
+      "annotationSHA256": "d150260de2bf73cd3a33900a546d2613334d40f01190493544dc803bd3e055f3",
       "path": "web/air-optics-gpu.mjs",
-      "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
+      "anchor": "acquireGpuExecutionDevice(\"air\",()=>new WebGPUUnavailableError()",
       "operations": [
         "material-bind-layout",
         "numeric-derivatives",
@@ -8390,7 +8390,7 @@
       ]
     },
     {
-      "annotationSHA256": "2054d83ff30963f0d2c792b999ff9fd7ab01c2c5c0f960372dc6e8678469a726",
+      "annotationSHA256": "1ec12a715aa419ff1599b96238cf29605f6ec2068168292dab121889aa8835ef",
       "path": "web/native-appearance-gpu.mjs",
       "anchor": "export async function createNativeAppearanceEvaluator",
       "operations": [
@@ -8456,7 +8456,7 @@
       ]
     },
     {
-      "annotationSHA256": "dfef325d1090513f3dcd8c095a2266a245fcdfea9a50a3115d1601bf433e3d75",
+      "annotationSHA256": "19ae7b47b9c128ae1936cc833e6017219093105b9d06d2d60639b4eeaf3f204d",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "export async function createNativeCompositorEvaluator",
       "operations": [
@@ -8480,7 +8480,7 @@
       ]
     },
     {
-      "annotationSHA256": "4339fead043db7d2a03b402583e34a978186bd17e1989fe1254f791818d65a85",
+      "annotationSHA256": "55332195372254bc207b8dc9e611ea7acb4cd01ac83e70ba9cb45c4fdcd2518f",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -9178,7 +9178,7 @@
       ]
     },
     {
-      "annotationSHA256": "9661b876c1b99f73241265acb22e91d1669c95652405862b32bbf20568fe73e6",
+      "annotationSHA256": "bd738770ef24becedeea80c65de54f445b816355b8ba39df54240d423005b401",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "q[69]=source.sampling",
       "operations": [
@@ -10467,7 +10467,7 @@
       ]
     },
     {
-      "annotationSHA256": "ced60379187f0386ae289cbb40dcafc46ee68bb53c85a9b327c3d2d26b722827",
+      "annotationSHA256": "fe9f10c412084d78fa7895dde054304d95756b6252fe0a37749179f466316a11",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "operations": [
@@ -11899,7 +11899,7 @@
       ]
     },
     {
-      "annotationSHA256": "ee0effcde6ae35f9390ff253ab25c404ce83db75274f879fcfbe903902deff8b",
+      "annotationSHA256": "fd97db2c8af4d65df449521963c846a82db068dcf01a23627a3eb066e6b68463",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -11932,7 +11932,7 @@
       ]
     },
     {
-      "annotationSHA256": "a30c792c5e57688b4dfc546e5d2dc351111a58872535b4657aa1fc4d05354840",
+      "annotationSHA256": "286b56bb0a740be183b6c7530b428a28548442e8e0c4cf2fa09ca0fc6c024317",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -11960,7 +11960,7 @@
       ]
     },
     {
-      "annotationSHA256": "fcdacddce953125774186f141df8e18ed3db532bf22cfd5ff8e76f57b61784f4",
+      "annotationSHA256": "656470bdc2c66397b412ccdf23ae264d0ce7abce060a3841053b7f40b8a6b134",
       "path": "web/native-appearance-gpu.mjs",
       "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
       "operations": [
@@ -11971,7 +11971,7 @@
       ]
     },
     {
-      "annotationSHA256": "e7041aa4bbf30a499fc68cde568840168ac729e1823c5c8a6dbca77b31c4a803",
+      "annotationSHA256": "4e251e3fc205bda073acf088ef23ab043f4d0deeed58c22bf2511aa4bd06f7dd",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "operations": [
@@ -11995,7 +11995,7 @@
       ]
     },
     {
-      "annotationSHA256": "ba28d6a21338782a265a077891f91c2f8f8a14157e4f49efe047cc6368f5c9f6",
+      "annotationSHA256": "1838f3fbdabf3796b1d459c41bf81b43419f77788b64ddaeb601ca367f8f0bb3",
       "path": "web/gpu-batch.mjs",
       "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
       "operations": [
@@ -13914,7 +13914,7 @@
       ]
     },
     {
-      "annotationSHA256": "38ced90ef0eea719e45e270175c0ce5cef533e5f4a6a39ac3d8bea18a048b3de",
+      "annotationSHA256": "b86c6d53620db63e700b9a04fb850a5c68be4578a5b344e1783bba98b4e56a85",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q?.kind===\"inactiveTint\"",
       "operations": [
@@ -13954,7 +13954,7 @@
       ]
     },
     {
-      "annotationSHA256": "743619873c15415528f6b6dd25580959bd607628148ee601620b4450bbaa7932",
+      "annotationSHA256": "ceac0b545bf7744137d76c51757d3960cc43c498d6ef247ea94db4debe2c01be",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q?.kind===\"inactiveUniformTint\"",
       "operations": [
@@ -14113,7 +14113,7 @@
       ]
     },
     {
-      "annotationSHA256": "fba83e49f614596df0313ec6ea185617afe9a486be275879bcc41dbf7286c6c8",
+      "annotationSHA256": "e1e4f2507ec2b03f1bc591f86e1ce18f97f516d6613c3ecdbb1cdbee25424cce",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "if(a.finiteRefraction&&kind!==1)",
       "operations": [
@@ -14163,7 +14163,7 @@
       ]
     },
     {
-      "annotationSHA256": "1945aa159ad84ed4cdfe9825f4b9a1cdc09b9bd5d943e753b3e0146f7e809d6b",
+      "annotationSHA256": "25b95479c9d3407841683981029a9c8ef3b8e5edc7618bad366454778bd7eae6",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "if(kind!==2)throw RangeError(\"Finite refraction requires native-half or BGRA8 source\")",
       "operations": [
@@ -14233,7 +14233,7 @@
       ]
     },
     {
-      "annotationSHA256": "6ad663b3e45c549f92b22fce9dcd1bf2bb44be2de8ae1c86d36afc338979587d",
+      "annotationSHA256": "714c393edf02274e3e713231e3f0781b232f3aa0f9c2ad79f250d694c04f6337",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "if(a.foreground?.nativeFiniteForeground&&!finiteSource)",
       "operations": [
@@ -14308,7 +14308,7 @@
       ]
     },
     {
-      "annotationSHA256": "b357db0f027170b33741866b313baf99a30e518ed48a7f01a23f85f3a15c5453",
+      "annotationSHA256": "9006dbf51764245fd43d9d194fd5a285f807c306c3ff423403f3947ecec96fad",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "evaluate(points,u,bleed=null,finiteBackground=null)",
       "operations": [
@@ -14383,7 +14383,7 @@
       ]
     },
     {
-      "annotationSHA256": "6907abf099137e5597274f65f77dd20547ac5ea8b9c3e73b7e047a957937db08",
+      "annotationSHA256": "31a31721f82415540f90a61f2af6bf730f5de11fb2773b1d10ff8dfabde4021c",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "async function executor(entryPoint)",
       "operations": [
@@ -14466,7 +14466,7 @@
       ]
     },
     {
-      "annotationSHA256": "81af40e84bca0abe3cbcd15174ec31b09a7cb5b4e183379969ac138502ef1e64",
+      "annotationSHA256": "ace8bc8fd4882ac7b56e1ce78491087a4f06db8f0bda0bb0c90d743de2b65814",
       "path": "web/air-optics-gpu.mjs",
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "operations": [
@@ -14518,7 +14518,7 @@
       ]
     },
     {
-      "annotationSHA256": "fabfe0dc9c45231d0c18729c85b4650bd69d6fcefed39efc847bd7b58cb62e94",
+      "annotationSHA256": "15ec0745ee7900c7df7d4f57b01d0b3b438e442355facba77a07d4acdcec919f",
       "path": "web/native-appearance-gpu.mjs",
       "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
       "operations": [
@@ -14566,7 +14566,7 @@
       ]
     },
     {
-      "annotationSHA256": "71fd2e991a3a87ed58af096108a493b1bdf353c649392b787abaf815dc0bd5eb",
+      "annotationSHA256": "1b12420e8f79244202d0ff026bfb4ca39ab16058089d6c613c2015f3e3d30314",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "if(q.kind===\"blendOver\"||q.kind===\"blendIn\")",
       "operations": [
@@ -14672,7 +14672,7 @@
       ]
     },
     {
-      "annotationSHA256": "b6d9786d6aeacb6a612addc629b3939fa75aeae86e7aa039b8e6476e60bdfd81",
+      "annotationSHA256": "c1c3d43569d9aeca8e6bfcffd0cec88ee87e1e84fd8b2c6f14754fef4cd84a72",
       "path": "web/native-compositor-gpu.mjs",
       "anchor": "finiteCaptureMipSource",
       "operations": [

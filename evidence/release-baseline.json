@@ -784,9 +784,9 @@
     {
       "path": "web/air-optics-gpu.mjs",
       "line": 24,
-      "anchor": "if(!adapter)throw new WebGPUUnavailableError();",
+      "anchor": "acquireGpuExecutionDevice(\"air\",()=>new WebGPUUnavailableError()",
       "scope": "Portable host availability and failure-safe buffer lifecycle; explicit native optical operands unchanged.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1066,7 +1066,7 @@
       "line": 5,
       "anchor": "export async function createNativeAppearanceEvaluator",
       "scope": "Host-owned GPU dispatch, resource lifetime, f32 transport and numerical validation; no native GPU selection.",
-      "gitBlob": "3d5244f590b74aaf9cf6fdb5af73a78c8ba31fa8",
+      "gitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1114,7 +1114,7 @@
       "line": 11,
       "anchor": "export async function createNativeCompositorEvaluator",
       "scope": "Portable GPU transport and resource policy; unit alpha and finite half input; no inferred native capture or graph.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1130,7 +1130,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "GPU transport, batching and lifecycle are portable. Host explicitly selects bleed/foreground operands and source precision; no native route selection or mask inferred.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -1471,10 +1471,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 64,
+      "line": 63,
       "anchor": "q[69]=source.sampling",
       "scope": "Portable WGSL source mode dispatch and explicit buffer representation, no private native dispatch inference.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2275,7 +2275,7 @@
       "anchor": "for(let i=0;i<3;i++)if(a[40+i]===a[41+i]",
       "scope": "Strict f32 transport collapse check except exact observed native active-window terminal step.",
       "classification": "non-native-or-bounded-native",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b"
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4"
     },
     {
       "path": "web/air-optics.wgsl",
@@ -2914,7 +2914,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Upload only the actual shader operand for immutable native source modes; same shader, uniform packing and failure lifecycle.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2930,7 +2930,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Reuse exact-size device-local scratch for sequential AIR batches; read directly from mapped output into independent returned arrays before unmapping; retain all native operands, guards and failure lifecycle.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2946,7 +2946,7 @@
       "line": 1,
       "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
       "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks.",
-      "gitBlob": "3d5244f590b74aaf9cf6fdb5af73a78c8ba31fa8",
+      "gitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2954,7 +2954,7 @@
       "line": 4,
       "anchor": "// Owned explicit native C-stage compatibility evaluator. Native mask, rasterization",
       "scope": "Bounded exact-size device-owned GPU scratch reuse and direct defensive output decoding, unchanged shader, workgroups, numeric operands and failure checks.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -2967,7 +2967,7 @@
     },
     {
       "path": "web/gpu-batch.mjs",
-      "gitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "gitBlob": "b2c6e6f2795fa1f47f6a7bf343a8d57068bdd869",
       "line": 1,
       "anchor": "// Exact-size, device-owned scratch reuse for sequential compute dispatches.",
       "scope": "Portable exact-size device-owned GPU batch scratch lifecycle. At most one bounded idle slot, isolated concurrent dispatches, no cached optical data, and failure-safe destruction.",
@@ -3973,10 +3973,10 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "line": 80,
+      "line": 79,
       "anchor": "if(q?.kind===\"inactiveTint\"",
       "scope": "Pass 16 continuation: verified inactive opaque RGBA16Float center tint over supplied native half4 face, exact public resolved alpha and scheme matrix, bias-first G/R/B fused-half, rounded premultiplication and fused source-over. Host-confirmed inactive capsule at three observed geometries. No active hue, edge coverage, source identity or general native feedback claim.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4005,10 +4005,10 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "line": 64,
+      "line": 63,
       "anchor": "if(q?.kind===\"inactiveUniformTint\"",
       "scope": "Pass 16 continuation: qualified inactive opaque encoded sRGB 1/32 lattice uniform source-to-face-to-positive-tint exact half-word handoff; 128x84 capsule. Spatial paired-face interior exact, boundary residuals retained. Active hue, arbitrary source and edge unresolved.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4125,10 +4125,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 89,
+      "line": 88,
       "anchor": "if(a.finiteRefraction&&kind!==1)",
       "scope": "Pass 18 continuation: bounded explicit native-half refraction with independently resolved finite point state, exact original and held-out readbacks, both mixing selectors and explicit LOD; continuous route preserved. No automatic geometry, nonidentity appearance or resource producer claim.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4165,10 +4165,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 89,
+      "line": 88,
       "anchor": "if(kind!==2)throw RangeError(\"Finite refraction requires native-half or BGRA8 source\")",
       "scope": "Pass 18 encoded BGRA8 continuation: exact finite identity-face refraction on explicit owned four-mip BGRA8 sources using established encoded sampler; half route preserved. No automatic geometry, active appearance or native resource selection claim.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4221,10 +4221,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 87,
+      "line": 86,
       "anchor": "if(a.foreground?.nativeFiniteForeground&&!finiteSource)",
       "scope": "Pass 19 bounded opt-in finite seven-tap foreground on independently resolved field and owned native-half source; unblended half target. Not the original blended BGRA10_XR pairing or universal G14G arithmetic; continuous route preserved.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4269,10 +4269,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 68,
+      "line": 67,
       "anchor": "evaluate(points,u,bleed=null,finiteBackground=null)",
       "scope": "Pass 19 bounded opt-in finite background: resolved straight-field state, explicit native-half owned source and raw inverse heights; independently tested shadow, four-mip bleed/refraction, matrix/face mixing, holding, clamp and EDR. No automatic geometry, capture, active material, resource, runtime color or executed ISA proof; default continuous and Pass 18 routes preserved.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4309,10 +4309,10 @@
     },
     {
       "path": "web/air-optics-gpu.mjs",
-      "line": 41,
+      "line": 40,
       "anchor": "async function executor(entryPoint)",
       "scope": "Portable host-selected, lazy per-route WGSL pipeline compilation, preserving raw decode, unchanged optical arithmetic and bounded single idle batch; no native producer, dispatch or ISA inference.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4360,7 +4360,7 @@
       "line": 1,
       "anchor": "import {WebGPUUnavailableError} from \"./gpu-evaluator.mjs\";",
       "scope": "Direct owned target BGRA8Unorm sampled optical background and foreground into unblended RGBA16Float output; reuse exact encoded source sampler and finite arithmetic. Geometry and resource selection remain explicit.",
-      "gitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4392,7 +4392,7 @@
       "line": 1,
       "anchor": "// Owned explicit appearance evaluator; no automatic native parameter producer.",
       "scope": "Direct owned target QuartzCore appearance selectors 42/43 and 66 with explicitly resolved half uniforms, source/destination and quad-constant-normal derivative. Curved varying-normal residuals and automatic layer selection remain open.",
-      "gitBlob": "3d5244f590b74aaf9cf6fdb5af73a78c8ba31fa8",
+      "gitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4429,10 +4429,10 @@
     },
     {
       "path": "web/native-compositor-gpu.mjs",
-      "line": 88,
+      "line": 87,
       "anchor": "if(q.kind===\"blendOver\"||q.kind===\"blendIn\")",
       "scope": "Pass 20 explicit finite RGBA16Float source-over/destination-in, ordered secondary pass-through and scissor; owned capture rectangle and power-of-two diamond stages. Automatic crop, original draw operands, memoryless attachments and display equivalence remain unqualified.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -4512,7 +4512,7 @@
       "line": 2,
       "anchor": "finiteCaptureMipSource",
       "scope": "Pass 20 independently qualified explicit owned straight-strip original-source spatial frames, ordered attachment capture/mip/appearance/blend, and varying-normal resolved derivative candidate. Automatic mounted producers, unrestricted geometry and format, tile-local state, active display and the three density counterexample cases remain unqualified; default continuous path unchanged.",
-      "gitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
       "classification": "non-native-or-bounded-native"
     },
     {
@@ -10751,6 +10751,40 @@
       "baselineSource": "benchmarks/baselines/native-control-declarations-v1/web-native-controls.mjs.prior",
       "reviewedSource": "benchmarks/baselines/native-control-declarations-v1/web-native-controls.mjs.reviewed",
       "scope": "Pass 29 bounded public AppKit idle assignment, authorized ordinary segmented choice, explicit fitted half-point segment widths and 2x resting horizontal slider cell geometry; continuous default retained; no native pointer, accessibility dispatch, masks, dynamic timing or optical identity proof."
+    }
+  ],
+  "ciExecutionSessionChanges": [
+    {
+      "path": "web/gpu-batch.mjs",
+      "priorGitBlob": "d2ca7fdb4b71601f921b365d16699444e86f8408",
+      "gitBlob": "b2c6e6f2795fa1f47f6a7bf343a8d57068bdd869",
+      "baselineSource": "benchmarks/baselines/ci-execution-session/web-gpu-batch.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/ci-execution-session/web-gpu-batch.mjs.reviewed",
+      "scope": "Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained."
+    },
+    {
+      "path": "web/air-optics-gpu.mjs",
+      "priorGitBlob": "53f702f3e324f44a56f9f5d9628aeb67e3742d9b",
+      "gitBlob": "93897ccabcec2aef04a8000295a64d6b1b8e2cd4",
+      "baselineSource": "benchmarks/baselines/ci-execution-session/web-air-optics-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/ci-execution-session/web-air-optics-gpu.mjs.reviewed",
+      "scope": "Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained."
+    },
+    {
+      "path": "web/native-compositor-gpu.mjs",
+      "priorGitBlob": "4a12a375b48ad3b41d19d6f6c9b202fc3330e7bc",
+      "gitBlob": "2a2c42d8c9b5a8de4a9d1eab45593db039668bd9",
+      "baselineSource": "benchmarks/baselines/ci-execution-session/web-native-compositor-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/ci-execution-session/web-native-compositor-gpu.mjs.reviewed",
+      "scope": "Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained."
+    },
+    {
+      "path": "web/native-appearance-gpu.mjs",
+      "priorGitBlob": "3d5244f590b74aaf9cf6fdb5af73a78c8ba31fa8",
+      "gitBlob": "98a9a04c43953df9b4fed8381e9263b929a43683",
+      "baselineSource": "benchmarks/baselines/ci-execution-session/web-native-appearance-gpu.mjs.prior",
+      "reviewedSource": "benchmarks/baselines/ci-execution-session/web-native-appearance-gpu.mjs.reviewed",
+      "scope": "Opt-in diagnostic WebGPU execution session shares only the device and immutable shader/pipeline infrastructure; the ordinary cold API path, independent source/buffer ownership, complete numerical transport, errors and native proof scope are retained."
     }
   ]
 }

@@ -1,5 +1,5 @@
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
-import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad,acquireGpuExecutionDevice} from "./gpu-batch.mjs";
 import {AirMipSource,gpuTransport} from "./air-mip-source.mjs";
 import {validateAirUniforms,validateAirBleed,windowBlurStep,validateFiniteRefraction,validateFiniteBackground} from "./air-optics.mjs";
 import {decodeNativeBindingV1,unpackNativeBindingV1} from "./native-filter.mjs";
@@ -20,14 +20,13 @@ export function packAirQuery(p,u){
 }
 export async function createAirOpticsEvaluator(source){
  if(!(source instanceof AirMipSource))throw TypeError("Explicit AirMipSource required");
- const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
- if(!adapter)throw new WebGPUUnavailableError();
- const shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});
- const device=await adapter.requestDevice(),owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map();let batchEntry=null;
+ let shaderSource;
+ const acquisition=acquireGpuExecutionDevice("air",()=>new WebGPUUnavailableError(),()=>{shaderSource=startShaderLoad(async()=>{const response=await fetch(new URL("./air-optics.wgsl",import.meta.url));if(!response.ok)throw Error("AIR shader unavailable");return response.text();});});
+ const lease=await acquisition,{adapter,device}=lease,owned=[],errors=[];let disposed=false,lost=false,batch=null;const pipelines=new Map();let batchEntry=null;
  const onError=e=>errors.push(e.error?.message??"GPU error");device.addEventListener("uncapturederror",onError);
  device.lost.then(()=>{lost=true;});
- const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
- const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();pipelines.clear();device.destroy();}};
+ const check=()=>{lease.check();if(disposed||lost||errors.length)throw Error(errors.join("; ")||"AIR evaluator unavailable");};
+ const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",onError);owned.forEach(b=>b.destroy());batch?.dispose();pipelines.clear();lease.release();}};
  const limit=Math.min(device.limits.maxBufferSize,device.limits.maxStorageBufferBindingSize);
  function buffer(a,usage,track=true){
   if(a.byteLength>limit)throw RangeError("AIR GPU buffer budget");
@@ -35,12 +34,12 @@ export async function createAirOpticsEvaluator(source){
   try{new Uint8Array(b.getMappedRange()).set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));b.unmap();}catch(e){b.destroy();throw e;}if(track)owned.push(b);return b;
  }
  try{
-  const module=device.createShaderModule({code:await shaderSource()});
+  const module=lease.module(await shaderSource());
   const info=await module.getCompilationInfo();const err=info.messages.filter(m=>m.type==="error");if(err.length)throw Error(err.map(m=>m.lineNum+":"+m.linePos+" "+m.message).join("\n"));
   const {texels,meta,words}=source[gpuTransport](),values=buffer(words??texels,GPUBufferUsage.STORAGE),levels=buffer(meta,GPUBufferUsage.STORAGE);
   async function executor(entryPoint){
     check();let pending=pipelines.get(entryPoint);
-    if(!pending){pending=device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint}});pipelines.set(entryPoint,pending);}
+    if(!pending){pending=lease.pipeline(module,entryPoint);pipelines.set(entryPoint,pending);}
     const pipeline=await pending;check();
     if(batchEntry!==entryPoint){batch?.dispose();batch=createBatchExecutor(device,pipeline,(input,out)=>[input,values,levels,out],check);batchEntry=entryPoint;}
     return batch;

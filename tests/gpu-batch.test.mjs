@@ -64,3 +64,43 @@ test("dispatch and sparse integration receipts bind the reviewed source",async()
  assert.equal(a.results.length,5);for(const q of a.results){assert.equal(q.oldSamples.length,9);assert.equal(q.newSamples.length,9);}
  assert.equal(r.queries,8192);assert.equal(r.oldNs.length,9);assert.equal(r.newNs.length,9);
 });
+
+test("diagnostic GPU execution leases preserve cold starts, isolation, loss and cleanup",async()=>{
+ const {startGpuExecutionSession,acquireGpuExecutionDevice}=await import("../web/gpu-batch.mjs");
+ const saved=Object.getOwnPropertyDescriptor(globalThis,"navigator"),devices=[];
+ let adapterRequests=0,missing=false;
+ Object.defineProperty(globalThis,"navigator",{configurable:true,value:{gpu:{async requestAdapter(){
+  adapterRequests++;if(missing)return null;
+  return {async requestDevice(){
+   let lose,listener;
+   const d={destroyed:0,modules:0,pipelines:0,lost:new Promise(r=>lose=r),
+    destroy(){assert.equal(++this.destroyed,1);lose();},
+    addEventListener(name,f){assert.equal(name,"uncapturederror");listener=f;},
+    lose(){lose();},error(message){listener({error:{message}});},
+    createShaderModule({code}){this.modules++;return {code};},
+    async createComputePipelineAsync({compute}){this.pipelines++;return {compute};}
+   };devices.push(d);return d;
+  }};
+ }}}});
+ let s;
+ try{
+  const get=(k="air",onAdapter)=>acquireGpuExecutionDevice(k,()=>Error("no adapter"),onAdapter);
+  const a=await get(),b=await get();assert.notEqual(a.device,b.device);a.release();b.release();
+  missing=true;let load=0;await assert.rejects(get("air",()=>load++),/no adapter/);assert.equal(load,0);missing=false;
+  s=startGpuExecutionSession();assert.throws(startGpuExecutionSession,/already active/);
+  const cold1=await get(),cold2=await get();assert.notEqual(cold1.device,cold2.device);cold1.release();cold2.release();
+  const [x,y]=await Promise.all([get(),get()]);assert.equal(x.device,y.device);
+  const m=x.module("same shader"),n=y.module("same shader");assert.equal(m,n);
+  assert.throws(()=>y.module("different shader"),/changed/);
+  const [p,q]=await Promise.all([x.pipeline(m,"one"),y.pipeline(n,"one")]);assert.equal(p,q);
+  assert.notEqual(await y.pipeline(n,"two"),p);
+  assert.equal(x.device.modules,1);assert.equal(x.device.pipelines,2);
+  x.release();assert.throws(()=>x.check(),/lease unavailable/);y.check();assert.equal(y.device.destroyed,0);
+  y.release();y.device.error("between leases");await assert.rejects(get(),/between leases/);
+  const c1=await get("compositor"),c2=await get("compositor");c1.release();c2.release();
+  const c3=await get("compositor");c3.device.lose();await Promise.resolve();assert.throws(()=>c3.check(),/device lost/);c3.release();
+  await s.close();await s.close();assert.ok(devices.every(d=>d.destroyed===1));
+  const fresh=await get();assert.notEqual(fresh.device,y.device);fresh.release();
+  assert.equal(adapterRequests,devices.length+1);
+ }finally{await s?.close();if(saved)Object.defineProperty(globalThis,"navigator",saved);else delete globalThis.navigator;}
+});
