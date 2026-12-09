@@ -1584,6 +1584,7 @@ pub mod native_tint;
 pub mod air_foreground;
 pub mod air_optics;
 pub mod half_sampler;
+pub mod sampled_optics;
 
 #[cfg(test)]
 mod rebased_frame_tests {

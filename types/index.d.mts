@@ -769,3 +769,10 @@ export function normalizeOwnedEDRTarget(request:number):number;
 export function nativeReferenceWhiteToneMap(rgb:ReferenceWhiteToneMapRGB,state:ReferenceWhiteToneMapState):ReferenceWhiteToneMapRGB;
 /** Independent finite integer/dyadic WGSL route; exponent must be in [0.5,1]. No universal native libm identity. */
 export function createReferenceWhiteToneMapEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly {rgb:ReferenceWhiteToneMapRGB;state:ReferenceWhiteToneMapState}[]):Promise<ReferenceWhiteToneMapRGB[]>;dispose():void}>;
+
+/** Explicit sampled geometry image candidate; no automatic native control producer. */
+export function createExplicitSdfImageEvaluatorV1():Promise<{
+ readonly adapter:AdapterInfo;
+ evaluate(rows:readonly {op:20|21|22;point:Vec2;halfExtents:Vec2;shapeLanes:[number,number,number,number];normalMatrix:[number,number,number,number];normalBlend:number}[]):Promise<Uint16Array>;
+ dispose():void;
+}>;

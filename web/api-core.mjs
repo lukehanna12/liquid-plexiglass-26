@@ -1369,3 +1369,5 @@ export {normalizeOwnedEDRTarget,nativeReferenceWhiteToneMap,createReferenceWhite
 export {evaluateSampledSdfBackgroundV1} from "./sampled-sdf-background-v1.mjs";
 
 export {evaluateSampledSdfForegroundV1} from "./sampled-sdf-foreground-v1.mjs";
+
+export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs";
