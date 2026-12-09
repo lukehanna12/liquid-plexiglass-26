@@ -1,0 +1,247 @@
+{
+  "details": [
+    {
+      "baseline": [
+        9934,
+        11741,
+        11240,
+        12655
+      ],
+      "case": "discovery-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        9933,
+        11740,
+        11239,
+        12654
+      ],
+      "x": 129,
+      "y": 0,
+      "zero": [
+        9934,
+        11741,
+        11240,
+        12655
+      ]
+    },
+    {
+      "baseline": [
+        10627,
+        12235,
+        11372,
+        12721
+      ],
+      "case": "discovery-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        10626,
+        12234,
+        11371,
+        12720
+      ],
+      "x": 129,
+      "y": 2,
+      "zero": [
+        10627,
+        12235,
+        11372,
+        12721
+      ]
+    },
+    {
+      "baseline": [
+        11353,
+        11811,
+        10285,
+        12663
+      ],
+      "case": "heldout-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        11352,
+        11811,
+        10285,
+        12662
+      ],
+      "x": 129,
+      "y": 0,
+      "zero": [
+        11353,
+        11811,
+        10285,
+        12663
+      ]
+    },
+    {
+      "baseline": [
+        11514,
+        11563,
+        10544,
+        12437
+      ],
+      "case": "heldout-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        11513,
+        11563,
+        10543,
+        12436
+      ],
+      "x": 129,
+      "y": 4,
+      "zero": [
+        11514,
+        11563,
+        10544,
+        12437
+      ]
+    },
+    {
+      "baseline": [
+        11858,
+        10830,
+        9712,
+        12027
+      ],
+      "case": "heldout-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        11856,
+        10829,
+        9710,
+        12026
+      ],
+      "x": 129,
+      "y": 9,
+      "zero": [
+        11858,
+        10830,
+        9712,
+        12027
+      ]
+    },
+    {
+      "baseline": [
+        11722,
+        10532,
+        9741,
+        11879
+      ],
+      "case": "heldout-feedback-3-density4",
+      "stage": 0,
+      "want": [
+        11722,
+        10531,
+        9741,
+        11878
+      ],
+      "x": 129,
+      "y": 10,
+      "zero": [
+        11722,
+        10532,
+        9741,
+        11879
+      ]
+    }
+  ],
+  "scope": "Retained finite candidate neighborhood comparisons: no runtime replacement inferred from finite candidate selection.",
+  "stats": {
+    "alphaCoverageLast": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "alphaDivide7": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "alphaHalfCoverageProduct": {
+      "discoveryResiduals": 77,
+      "discoveryWords": 912,
+      "heldoutResiduals": 73,
+      "heldoutWords": 912
+    },
+    "alphaSeparateHalf": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "analytic": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "attenuationSeparate": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "baseline": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "exactZeroAtZero": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "halfCoverage": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "halfTaps": {
+      "discoveryResiduals": 15,
+      "discoveryWords": 912,
+      "heldoutResiduals": 31,
+      "heldoutWords": 912
+    },
+    "halfWidth": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "reciprocalCoverage": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "separateAcc": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 12,
+      "heldoutWords": 912
+    },
+    "separateCenter": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "separateUV": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    },
+    "separateUV2": {
+      "discoveryResiduals": 8,
+      "discoveryWords": 912,
+      "heldoutResiduals": 11,
+      "heldoutWords": 912
+    }
+  }
+}

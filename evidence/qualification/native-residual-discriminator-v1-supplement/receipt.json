@@ -1,0 +1,1149 @@
+{
+  "constant": {
+    "discovery": {
+      "coveredWords": 5184,
+      "residuals": 0
+    },
+    "heldout": {
+      "coveredWords": 5184,
+      "residuals": 0
+    }
+  },
+  "density": {
+    "conditionalResidualPixels": [
+      {
+        "case": "discovery-feedback-1-density4",
+        "native": [
+          13494,
+          14811,
+          14783,
+          15360
+        ],
+        "predicted": [
+          13494,
+          14810,
+          14783,
+          15360
+        ],
+        "stage": 4,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "case": "discovery-feedback-3-density4",
+        "native": [
+          11525,
+          12864,
+          12102,
+          14510
+        ],
+        "predicted": [
+          11526,
+          12864,
+          12102,
+          14510
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 0
+      },
+      {
+        "case": "discovery-feedback-3-density4",
+        "native": [
+          11787,
+          13103,
+          12213,
+          14518
+        ],
+        "predicted": [
+          11788,
+          13104,
+          12214,
+          14518
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 2
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          11776,
+          13689,
+          11836,
+          14510
+        ],
+        "predicted": [
+          11778,
+          13689,
+          11836,
+          14511
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 0
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          13347,
+          12584,
+          12418,
+          14921
+        ],
+        "predicted": [
+          13347,
+          12584,
+          12419,
+          14922
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 4
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          13042,
+          12466,
+          11874,
+          13647
+        ],
+        "predicted": [
+          13043,
+          12466,
+          11875,
+          13647
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 9
+      }
+    ],
+    "counts": {
+      "conditionalModelResiduals": 11,
+      "historicalCaptureWords": 53760,
+      "historicalStageWords": 376832,
+      "outsideNonzeroWords": 9888,
+      "rawReblendResiduals": 0,
+      "unblendedCoveredWords": 157056,
+      "unblendedOutsideWords": 39552,
+      "unblendedResiduals": 20
+    },
+    "fragmentResidualPixels": [
+      {
+        "case": "discovery-feedback-1-density4",
+        "native": [
+          13494,
+          14811,
+          14783,
+          15360
+        ],
+        "predicted": [
+          13494,
+          14810,
+          14783,
+          15360
+        ],
+        "stage": 4,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "case": "discovery-feedback-3-density4",
+        "native": [
+          9933,
+          11740,
+          11239,
+          12654
+        ],
+        "predicted": [
+          9934,
+          11741,
+          11240,
+          12655
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 0
+      },
+      {
+        "case": "discovery-feedback-3-density4",
+        "native": [
+          10626,
+          12234,
+          11371,
+          12720
+        ],
+        "predicted": [
+          10627,
+          12235,
+          11372,
+          12721
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 2
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          11352,
+          11811,
+          10285,
+          12662
+        ],
+        "predicted": [
+          11353,
+          11811,
+          10285,
+          12663
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 0
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          11513,
+          11563,
+          10543,
+          12436
+        ],
+        "predicted": [
+          11514,
+          11563,
+          10544,
+          12437
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 4
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          11856,
+          10829,
+          9710,
+          12026
+        ],
+        "predicted": [
+          11858,
+          10830,
+          9712,
+          12027
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 9
+      },
+      {
+        "case": "heldout-feedback-3-density4",
+        "native": [
+          11722,
+          10531,
+          9741,
+          11878
+        ],
+        "predicted": [
+          11722,
+          10532,
+          9741,
+          11879
+        ],
+        "stage": 0,
+        "x": 129,
+        "y": 10
+      }
+    ],
+    "historicalResiduals": 29,
+    "propagatedResiduals": 18
+  },
+  "inputs": {
+    "constant-observations.json.gz": "fb6e9b012299eddf3d505ebe841893e3c0b08c4c890b355f5d3b0068fc9a1351",
+    "density-candidates.json": "193816b63765da309357a64c357363b02a2a5c433960b49bec5b239eb23aa64e",
+    "density-index.json": "54ff880d19e6f3e135ef7f2e6dfa15979d2f4593f3249614d5eae2319bb4b6a4",
+    "density-raw.json.gz": "57a9f566d3b1ae16e60468b3f72e54ca64601fde713c0cd71bf46b8c1589da7d",
+    "p3-arithmetic.json": "15b06170601a18ee43d9cec27dd0501cefcd433d77d72ccc2c3a92e8f0b06517",
+    "p3-controls.json.gz": "f0577400deca1fbdc5db9751b2813ea5cd0e2ebe4b01f2ae7acba9adec0ff70d",
+    "p3-factor-intervals.json": "6faad5b21b95a7f983d86b57bdf3ee7ed11d5ffadc9441d616620b33fb91050b",
+    "p3-matrices.json": "7998a04faaa40d72e380615f9037facfda1bd52f62f27e53afe3e1461d921eb1",
+    "repeat-receipt.json": "41a14870273b54d13417f92ae45a27fcdba0cd20f6e4fab14ac6a653f51f2f39",
+    "tap-report.json.gz": "c72a2c42690c657f3a5df8684e2ab429e3e1393f43c0a2cc8a3bce53ba9a562c"
+  },
+  "p3": {
+    "changedSecondFrames": [
+      [
+        0,
+        2,
+        0,
+        12
+      ],
+      [
+        0,
+        2,
+        1,
+        12
+      ],
+      [
+        0,
+        2,
+        2,
+        12
+      ],
+      [
+        0,
+        2,
+        3,
+        12
+      ],
+      [
+        0,
+        2,
+        4,
+        12
+      ],
+      [
+        0,
+        2,
+        5,
+        12
+      ],
+      [
+        0,
+        2,
+        6,
+        12
+      ],
+      [
+        0,
+        4,
+        0,
+        12
+      ],
+      [
+        0,
+        4,
+        1,
+        12
+      ],
+      [
+        0,
+        4,
+        2,
+        12
+      ],
+      [
+        0,
+        4,
+        3,
+        12
+      ],
+      [
+        0,
+        4,
+        4,
+        12
+      ],
+      [
+        0,
+        4,
+        5,
+        12
+      ],
+      [
+        0,
+        4,
+        6,
+        12
+      ],
+      [
+        1,
+        2,
+        0,
+        12
+      ],
+      [
+        1,
+        2,
+        1,
+        12
+      ],
+      [
+        1,
+        2,
+        2,
+        12
+      ],
+      [
+        1,
+        2,
+        3,
+        12
+      ],
+      [
+        1,
+        2,
+        4,
+        12
+      ],
+      [
+        1,
+        2,
+        5,
+        12
+      ],
+      [
+        1,
+        2,
+        6,
+        12
+      ],
+      [
+        1,
+        4,
+        0,
+        12
+      ],
+      [
+        1,
+        4,
+        1,
+        12
+      ],
+      [
+        1,
+        4,
+        2,
+        12
+      ],
+      [
+        1,
+        4,
+        3,
+        12
+      ],
+      [
+        1,
+        4,
+        4,
+        12
+      ],
+      [
+        1,
+        4,
+        5,
+        12
+      ],
+      [
+        1,
+        4,
+        6,
+        12
+      ],
+      [
+        2,
+        2,
+        0,
+        20
+      ],
+      [
+        2,
+        2,
+        1,
+        20
+      ],
+      [
+        2,
+        2,
+        2,
+        20
+      ],
+      [
+        2,
+        2,
+        3,
+        20
+      ],
+      [
+        2,
+        2,
+        4,
+        20
+      ],
+      [
+        2,
+        2,
+        5,
+        20
+      ],
+      [
+        2,
+        2,
+        6,
+        20
+      ],
+      [
+        2,
+        4,
+        0,
+        20
+      ],
+      [
+        2,
+        4,
+        1,
+        20
+      ],
+      [
+        2,
+        4,
+        2,
+        20
+      ],
+      [
+        2,
+        4,
+        3,
+        20
+      ],
+      [
+        2,
+        4,
+        4,
+        20
+      ],
+      [
+        2,
+        4,
+        5,
+        20
+      ],
+      [
+        2,
+        4,
+        6,
+        20
+      ],
+      [
+        3,
+        2,
+        0,
+        20
+      ],
+      [
+        3,
+        2,
+        1,
+        20
+      ],
+      [
+        3,
+        2,
+        2,
+        20
+      ],
+      [
+        3,
+        2,
+        3,
+        20
+      ],
+      [
+        3,
+        2,
+        4,
+        20
+      ],
+      [
+        3,
+        2,
+        5,
+        20
+      ],
+      [
+        3,
+        2,
+        6,
+        20
+      ],
+      [
+        3,
+        4,
+        0,
+        20
+      ],
+      [
+        3,
+        4,
+        1,
+        20
+      ],
+      [
+        3,
+        4,
+        2,
+        20
+      ],
+      [
+        3,
+        4,
+        3,
+        20
+      ],
+      [
+        3,
+        4,
+        4,
+        20
+      ],
+      [
+        3,
+        4,
+        5,
+        20
+      ],
+      [
+        3,
+        4,
+        6,
+        20
+      ]
+    ],
+    "counts": {
+      "0/1": {
+        "heldoutResiduals": 0,
+        "heldoutWords": 128,
+        "historicalResiduals": 0,
+        "historicalWords": 128
+      },
+      "0/2": {
+        "heldoutResiduals": 80,
+        "heldoutWords": 128,
+        "historicalResiduals": 48,
+        "historicalWords": 128
+      },
+      "1/1": {
+        "heldoutResiduals": 13,
+        "heldoutWords": 128,
+        "historicalResiduals": 15,
+        "historicalWords": 128
+      },
+      "1/2": {
+        "heldoutResiduals": 86,
+        "heldoutWords": 128,
+        "historicalResiduals": 59,
+        "historicalWords": 128
+      },
+      "2/1": {
+        "heldoutResiduals": 26,
+        "heldoutWords": 128,
+        "historicalResiduals": 21,
+        "historicalWords": 128
+      },
+      "2/2": {
+        "heldoutResiduals": 89,
+        "heldoutWords": 128,
+        "historicalResiduals": 61,
+        "historicalWords": 128
+      },
+      "3/1": {
+        "heldoutResiduals": 13,
+        "heldoutWords": 128,
+        "historicalResiduals": 15,
+        "historicalWords": 128
+      },
+      "3/2": {
+        "heldoutResiduals": 86,
+        "heldoutWords": 128,
+        "historicalResiduals": 59,
+        "historicalWords": 128
+      },
+      "4/1": {
+        "heldoutResiduals": 13,
+        "heldoutWords": 128,
+        "historicalResiduals": 15,
+        "historicalWords": 128
+      },
+      "4/2": {
+        "heldoutResiduals": 86,
+        "heldoutWords": 128,
+        "historicalResiduals": 59,
+        "historicalWords": 128
+      },
+      "5/1": {
+        "heldoutResiduals": 0,
+        "heldoutWords": 128,
+        "historicalResiduals": 0,
+        "historicalWords": 128
+      },
+      "5/2": {
+        "heldoutResiduals": 80,
+        "heldoutWords": 128,
+        "historicalResiduals": 48,
+        "historicalWords": 128
+      },
+      "6/1": {
+        "heldoutResiduals": 84,
+        "heldoutWords": 128,
+        "historicalResiduals": 84,
+        "historicalWords": 128
+      },
+      "6/2": {
+        "heldoutResiduals": 104,
+        "heldoutWords": 128,
+        "historicalResiduals": 96,
+        "historicalWords": 128
+      },
+      "7/1": {
+        "heldoutResiduals": 19,
+        "heldoutWords": 128,
+        "historicalResiduals": 16,
+        "historicalWords": 128
+      },
+      "7/2": {
+        "heldoutResiduals": 19,
+        "heldoutWords": 128,
+        "historicalResiduals": 16,
+        "historicalWords": 128
+      },
+      "8/1": {
+        "heldoutResiduals": 19,
+        "heldoutWords": 128,
+        "historicalResiduals": 16,
+        "historicalWords": 128
+      },
+      "8/2": {
+        "heldoutResiduals": 19,
+        "heldoutWords": 128,
+        "historicalResiduals": 16,
+        "historicalWords": 128
+      },
+      "bitmap": {
+        "heldoutResiduals": 13,
+        "heldoutWords": 128,
+        "historicalResiduals": 15,
+        "historicalWords": 128
+      }
+    },
+    "patterns": [
+      {
+        "bitmap": [
+          14455,
+          14869,
+          15356,
+          15360
+        ],
+        "index": 1,
+        "mounted": [
+          14455,
+          14870,
+          15356,
+          15360
+        ],
+        "seed": 0,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          14462,
+          14878,
+          15364,
+          15360
+        ],
+        "index": 2,
+        "mounted": [
+          14462,
+          14879,
+          15364,
+          15360
+        ],
+        "seed": 0,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          44035,
+          13332,
+          15349,
+          15360
+        ],
+        "index": 3,
+        "mounted": [
+          44036,
+          13333,
+          15349,
+          15360
+        ],
+        "seed": 0,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          12026,
+          13424,
+          14418,
+          15360
+        ],
+        "index": 0,
+        "mounted": [
+          12026,
+          13424,
+          14417,
+          15360
+        ],
+        "seed": 0,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          43632,
+          12940,
+          14946,
+          15360
+        ],
+        "index": 3,
+        "mounted": [
+          43633,
+          12940,
+          14946,
+          15360
+        ],
+        "seed": 0,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          12197,
+          14114,
+          15096,
+          15360
+        ],
+        "index": 0,
+        "mounted": [
+          12196,
+          14115,
+          15096,
+          15360
+        ],
+        "seed": 1,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          45204,
+          15157,
+          12476,
+          15360
+        ],
+        "index": 3,
+        "mounted": [
+          45204,
+          15157,
+          12477,
+          15360
+        ],
+        "seed": 1,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          11783,
+          12756,
+          14867,
+          14848
+        ],
+        "index": 4,
+        "mounted": [
+          11782,
+          12757,
+          14867,
+          14848
+        ],
+        "seed": 1,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          10405,
+          8675,
+          12137,
+          12288
+        ],
+        "index": 6,
+        "mounted": [
+          10404,
+          8675,
+          12137,
+          12288
+        ],
+        "seed": 1,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          11688,
+          13639,
+          14632,
+          15360
+        ],
+        "index": 0,
+        "mounted": [
+          11687,
+          13639,
+          14632,
+          15360
+        ],
+        "seed": 1,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          44726,
+          14664,
+          12017,
+          15360
+        ],
+        "index": 3,
+        "mounted": [
+          44725,
+          14664,
+          12017,
+          15360
+        ],
+        "seed": 1,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          11993,
+          12625,
+          13194,
+          13312
+        ],
+        "index": 5,
+        "mounted": [
+          11994,
+          12625,
+          13194,
+          13312
+        ],
+        "seed": 1,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          13487,
+          14610,
+          15296,
+          15360
+        ],
+        "index": 0,
+        "mounted": [
+          13487,
+          14609,
+          15296,
+          15360
+        ],
+        "seed": 2,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          13841,
+          11524,
+          14611,
+          14592
+        ],
+        "index": 1,
+        "mounted": [
+          13840,
+          11523,
+          14611,
+          14592
+        ],
+        "seed": 2,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          11803,
+          13400,
+          14343,
+          14336
+        ],
+        "index": 4,
+        "mounted": [
+          11802,
+          13400,
+          14343,
+          14336
+        ],
+        "seed": 2,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          11013,
+          10510,
+          12186,
+          12288
+        ],
+        "index": 5,
+        "mounted": [
+          11013,
+          10511,
+          12186,
+          12288
+        ],
+        "seed": 2,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          13158,
+          14337,
+          14879,
+          15360
+        ],
+        "index": 0,
+        "mounted": [
+          13158,
+          14336,
+          14879,
+          15360
+        ],
+        "seed": 2,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          13724,
+          11427,
+          14514,
+          14592
+        ],
+        "index": 1,
+        "mounted": [
+          13723,
+          11427,
+          14514,
+          14592
+        ],
+        "seed": 2,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          14550,
+          15035,
+          12593,
+          15360
+        ],
+        "index": 3,
+        "mounted": [
+          14549,
+          15035,
+          12594,
+          15360
+        ],
+        "seed": 2,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          11898,
+          14124,
+          13268,
+          14336
+        ],
+        "index": 5,
+        "mounted": [
+          11899,
+          14124,
+          13268,
+          14336
+        ],
+        "seed": 3,
+        "tag": 2
+      },
+      {
+        "bitmap": [
+          12886,
+          13260,
+          13721,
+          13824
+        ],
+        "index": 1,
+        "mounted": [
+          12886,
+          13260,
+          13720,
+          13824
+        ],
+        "seed": 3,
+        "tag": 4
+      },
+      {
+        "bitmap": [
+          12977,
+          13592,
+          15087,
+          15360
+        ],
+        "index": 6,
+        "mounted": [
+          12976,
+          13592,
+          15086,
+          15360
+        ],
+        "seed": 3,
+        "tag": 4
+      }
+    ],
+    "scalarIntervals": {
+      "convertedFloatBitmapFactorOutside": 9,
+      "convertedFloatCases": 56,
+      "convertedFloatImpossibleScalar": 13,
+      "unmappedHalfBitmapFactorOutside": 27,
+      "unmappedHalfCases": 56
+    }
+  },
+  "scope": "Owned explicitly bound optical fragment versus blend; conditional reblend uses native fragments and prior attachments, not an unconditional independent frame solution. Explicit sampler replay is not actual internal tap lineage. Tagged P3 public native interventions are not independent tone-map prediction. All historical residuals retained. No status promotion or runtime correction.",
+  "sourceSHA256": {
+    "evidence/qualification/native-display-edr-v1/receipt.json": "b40bb4bbbf502174122fb3430f6fd4dfcd4bf696ee03c131292607964e555076",
+    "evidence/qualification/native-spatial-density-v1/readbacks.json.gz": "c2f8aaff026284a488c84d1865685cc29cd7fe0fde2b69512aad393878de8a5c",
+    "evidence/qualification/native-spatial-density-v1/receipt.json": "ff3fbabfd823228cd6b3becdb7a2b6bcf7b0c8d03670a1d015adac725ef973d9",
+    "native/background-v1/replay.py": "95b1e7f62702aa1c871be9b1bb8c0c3270ecddb5c5e1bfb936442757b8b1160d",
+    "native/background-v1/spatial.py": "a496787c505b71638f048fb08b80fcc977431cec1b79ad6553d0dfb413b288ed",
+    "native/compositor-lineage-v1/Blend.swift": "7bc9e0672f905fb1673ee344604b068791341ee35074c8a657de278e0b0a2246",
+    "native/compositor-lineage-v1/Sample.swift": "0321f607ade83740e53e6a5c5d416123eb576397f9051c389fcc2001930466d6",
+    "native/compositor-lineage-v1/blend.py": "48dfd3edcd4d3475ba3fb57c8465df7ffa4aa71dfd1c7e0808db61b6f19f0665",
+    "native/compositor-lineage-v1/mip_stages.py": "23ffad9db94fd375fad98a65abe3573b259acc40016f09b9685b03b1e75ecfef",
+    "native/compositor-lineage-v1/sample.py": "1f88a4b9fb80b872380bcb6b29632497db9a427a562114cefc26aa9c3cd3caf5",
+    "native/foreground-v1/edge.py": "36650004d007e9d5e6aafaa05485330ddf1f2ca2403a88fa17c63be9a4daa41f",
+    "native/residual-discriminator-v1-supplement/Density.swift": "a2c05279f36ecc34292c5f6fecf80ffa395dd8099cfe46e55f214326b4e28175",
+    "native/residual-discriminator-v1-supplement/P3.m": "540c1f62cc1920698f45e3555bb195e51037ccf65bf753482fa19bb6ee2cf30d",
+    "native/residual-discriminator-v1-supplement/capture.py": "0d702867337ac921a94fd7f5b2504a280c1f9fb85be18308a3040378b5b52819",
+    "native/residual-discriminator-v1-supplement/density_candidates.py": "4fd0181136fd9ecaa4f79b5359761c4beb12c575f0bc3cb16b4a44b706d06466",
+    "native/residual-discriminator-v1-supplement/p3_arithmetic.py": "098449e7d2d65c961c521cff9c10e019a022aff0ce1c46d0fcfc84bea218536f",
+    "native/residual-discriminator-v1-supplement/p3_intervals.py": "4ba47ef08bc24f7c27bdbe3fe765734ef87e4b2fc383050f71c9673f516c68f8",
+    "native/residual-discriminator-v1-supplement/p3_matrices.py": "3c1332fec686e5dfe72f799bf536f2fe7f3d2f7b888b781e3e29bd6207131c73",
+    "native/residual-discriminator-v1-supplement/verify.py": "02592beb8e8fcf94c18538ab0956d13e37161814d095439ed4f01ae14e0c3ea3",
+    "native/source-v1/arithmetic.py": "694d839271afd5f88f5b1c9e47fd9988a1e4899c6bd182cded71923679be4055",
+    "native/spatial-frame-v1/Capture.h": "dcd70d1cb2375aa613ac8d67c78221b53ecd9a0992001ea7d9f8b654ab23337a",
+    "native/spatial-frame-v1/Capture.m": "8e371ce19e794c2de5f7649791ef392826403d9cc11edb0bd37afc40ffd4ec5e",
+    "native/spatial-frame-v1/Feedback.swift": "fc8e6dc1be1be46f957f49eb97166e671fcb21ec0a9b67a3fcf79593b2bd4837",
+    "native/spatial-frame-v1/density.py": "1d14e92e5e714c657dd576d62fd0131bbf89f5faa18df9a846b66ec7ca658f90",
+    "native/spatial-frame-v1/feedback.py": "d77d78de2da67b6f876cbbc71207cfedb6e511a9730fa807996f060eaf5c6d1c",
+    "native/spatial-frame-v1/spatial_replay.py": "b7562d9fd6aaa8015478a29689e555f6073e096800d46817dd91ce548aed72eb"
+  },
+  "taps": {
+    "residuals": 0,
+    "words": 528
+  },
+  "target": "25F80 / Apple M2 / G14G"
+}
