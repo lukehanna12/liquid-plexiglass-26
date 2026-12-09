@@ -1,0 +1,4816 @@
+{
+  "joins": [
+    {
+      "case": "discovery-g0-o0-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4480,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g0-o0-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4696,
+              4704,
+              4774,
+              0
+            ],
+            "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+            "pixels": 4828
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g0-o0-v2",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              21,
+              0,
+              140,
+              99
+            ],
+            "lanes": [
+              2124,
+              1951,
+              1130,
+              0
+            ],
+            "maskHash": "7747e86b4e9ed523802e3c5d503561e72892ee789b8f1648c0e681be838613a7",
+            "pixels": 4409
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu",
+                "com.apple.coreanimation.PRGhAXm_A2S1Xhfcu"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhAXm_TimgA2S1Xhfcu_Isrc",
+                "com.apple.coreanimation.PRGhAXm_TimgA2S1Xhfcu_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TimgA2S1Xhfcu_IsrcM0",
+                "com.apple.coreanimation.PRGhAXm_A2Xghfc"
+              ],
+              "programEqual": false,
+              "samplersEqual": false,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "slot": "('fragment', 10)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 11)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 12)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 13)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 14)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      1,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "slot": "('fragment', 4)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 5)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 6)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 7)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 8)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 9)",
+                  "status": "binding mismatch"
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhAXm_TdfgBbcmA2Xhfcu_Iscd",
+                "com.apple.coreanimation.PRGhAXm_A2Xghfc"
+              ],
+              "programEqual": false,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "slot": "('fragment', 10)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 11)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 12)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 13)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 14)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      1,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      null,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 4)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "slot": "('fragment', 5)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 6)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 7)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 8)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 9)",
+                  "status": "binding mismatch"
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhAXm_TdfgBbcmA2Xhfcu_Irsd",
+                "com.apple.coreanimation.PRGhAXm_A2Xghfc"
+              ],
+              "programEqual": false,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "slot": "('fragment', 10)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 11)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 12)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 13)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 14)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      1,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      null,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 4)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "slot": "('fragment', 5)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 6)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 7)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 8)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 9)",
+                  "status": "binding mismatch"
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABdinXm_TcimA2Xhfcu_Isrc",
+                "com.apple.coreanimation.PRGhAXm_A2Xghfc"
+              ],
+              "programEqual": false,
+              "samplersEqual": false,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "slot": "('fragment', 10)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 11)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 12)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 13)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 14)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same"
+                  ]
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      null,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 4)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "slot": "('fragment', 5)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 6)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 7)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 8)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 9)",
+                  "status": "binding mismatch"
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABdinXm_A2Xhfcu",
+                "com.apple.coreanimation.PRGhAXm_A2Xghfc"
+              ],
+              "programEqual": false,
+              "samplersEqual": false,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "slot": "('fragment', 10)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 11)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 12)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 13)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 14)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      1,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "descriptorEqual": false,
+                  "frames": [
+                    [
+                      null,
+                      null
+                    ]
+                  ],
+                  "slot": "('fragment', 4)",
+                  "status": [
+                    "unobserved"
+                  ]
+                },
+                {
+                  "slot": "('fragment', 5)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 6)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 7)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 8)",
+                  "status": "binding mismatch"
+                },
+                {
+                  "slot": "('fragment', 9)",
+                  "status": "binding mismatch"
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 14,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 11,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": false
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g0-o1-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4480,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g0-o1-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4636,
+              4621,
+              4787,
+              0
+            ],
+            "maskHash": "a7d4a858515af2ddaa8300956cabd9897fa31264bba989c81e8f2ccaeddbab33",
+            "pixels": 4826
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g0-o1-v2",
+      "comparison": {
+        "aligned": true,
+        "exact": 23,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g1-o0-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4461,
+              4469,
+              4466,
+              0
+            ],
+            "maskHash": "777f5625a474f066d2b35b49ee41d23e9ff1e889a453155ee9cb46b944e36812",
+            "pixels": 4479
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g1-o0-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4560,
+              4608,
+              4773,
+              0
+            ],
+            "maskHash": "a3f8af29704c26741154f84d8dfb111930eb73a1a7313ebfcc15e6acf122c620",
+            "pixels": 4823
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g1-o0-v2",
+      "comparison": {
+        "aligned": true,
+        "exact": 23,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g1-o1-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4480,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g1-o1-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4683,
+              4724,
+              4814,
+              0
+            ],
+            "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+            "pixels": 4828
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g1-o1-v2",
+      "comparison": {
+        "aligned": true,
+        "exact": 23,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g2-o0-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4480,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g2-o0-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4660,
+              4677,
+              4784,
+              0
+            ],
+            "maskHash": "8245b26e9b13b0c7b180dfd9fc598dbd61291d2cd7d07242616d7e7c3b69cc79",
+            "pixels": 4823
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g2-o0-v2",
+      "comparison": {
+        "aligned": true,
+        "exact": 23,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g2-o1-v0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4480,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "discovery-g2-o1-v1",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              14,
+              44,
+              104,
+              98
+            ],
+            "lanes": [
+              4828,
+              4828,
+              4828,
+              0
+            ],
+            "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+            "pixels": 4828
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 6,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 5,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "heldout-g2-o1-v2",
+      "comparison": {
+        "aligned": true,
+        "exact": 23,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "identity-g0",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "identity-g1",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "identity-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "20"
+    },
+    {
+      "case": "s0-d0-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4462,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s0-d0-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s0-d1-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4474,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s0-d1-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s0-d2-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4478,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s0-d2-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d0-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4479,
+              4480,
+              4479,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d0-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d1-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4335,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d1-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d2-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4165,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s1-d2-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d0-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4421,
+              4480,
+              4469,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d0-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d1-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4401,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d1-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d2-g0",
+      "comparison": {
+        "aligned": true,
+        "first": {
+          "diff": {
+            "bbox": [
+              62,
+              10,
+              146,
+              72
+            ],
+            "lanes": [
+              4466,
+              4480,
+              4480,
+              0
+            ],
+            "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+            "pixels": 4480
+          },
+          "draws": [
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            },
+            {
+              "label": [
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc",
+                "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+              ],
+              "programEqual": true,
+              "samplersEqual": true,
+              "scissorEqual": true,
+              "textures": [
+                {
+                  "descriptorEqual": true,
+                  "frames": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "slot": "('fragment', 3)",
+                  "status": [
+                    "same",
+                    "same"
+                  ]
+                }
+              ],
+              "viewportEqual": true
+            }
+          ],
+          "exactEarlier": 13,
+          "frame": 1,
+          "kind": "render",
+          "level": 0,
+          "ordinal": 10,
+          "priorTarget": "same",
+          "slot": 0,
+          "target": true
+        }
+      },
+      "corpus": "31B"
+    },
+    {
+      "case": "s2-d2-g2",
+      "comparison": {
+        "aligned": true,
+        "exact": 2,
+        "first": null
+      },
+      "corpus": "31B"
+    }
+  ],
+  "masks": {
+    "equalCountMaskOverlap": [
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s0-d0-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s0-d1-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s0-d2-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s1-d0-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s1-d1-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s1-d2-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s2-d0-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s2-d1-g0"
+      },
+      {
+        "equal": true,
+        "intersection": 4480,
+        "pass20": "discovery-g2-o1-v0",
+        "pass31b": "s2-d2-g0"
+      }
+    ],
+    "pass20": [
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4480,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "discovery-g0-o0-v0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          5280,
+          5280
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            4842,
+            3425,
+            4663,
+            0
+          ],
+          "maskHash": "08bd63a6064f147c0544f86509709e98a0e836d23fbd3039b9c08cb29a3d7000",
+          "pixels": 6048
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6705,
+            6932,
+            7465,
+            0
+          ],
+          "maskHash": "2900d66c4414ece6317b8c6604f3509b2e23cc3d7dcc3eeb45f9ce48ce58aa8f",
+          "pixels": 8070
+        },
+        "name": "discovery-g0-o0-v1",
+        "snapshots": {
+          "lengths": [
+            32,
+            32
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          6874,
+          8148
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": [
+            41,
+            0,
+            160,
+            99
+          ],
+          "lanes": [
+            1832,
+            1481,
+            996,
+            0
+          ],
+          "maskHash": "192a6a0774627b08915be12e757540a0af6bf16b21f3bb8e1f509c59e67700e5",
+          "pixels": 3773
+        },
+        "name": "heldout-g0-o0-v2",
+        "snapshots": {
+          "lengths": [
+            23,
+            23
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          1496,
+          5263
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6850,
+            6985,
+            7010,
+            0
+          ],
+          "maskHash": "e31639275934f0c12a25c6898f6a5c7dafc649e798ced0b317d0adebe366d478",
+          "pixels": 7456
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6400,
+            6389,
+            6584,
+            0
+          ],
+          "maskHash": "c3f3522f810abc3c7b447d5ffbe452facee1f1cc0147f5b43d963a56e7c68d50",
+          "pixels": 6931
+        },
+        "name": "discovery-g0-o1-v0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/compute": 3,
+            "1/render": 7,
+            "2/compute": 3,
+            "2/render": 7
+          },
+          "exactSnapshots": 12,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4480,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          7625,
+          7373
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4440,
+            4369,
+            4751,
+            0
+          ],
+          "maskHash": "ce08b849145463f2ede02b3eabd677fb0c3514e2f971d93e2def678ca804f6f7",
+          "pixels": 4819
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4616,
+            4618,
+            4787,
+            0
+          ],
+          "maskHash": "a7d4a858515af2ddaa8300956cabd9897fa31264bba989c81e8f2ccaeddbab33",
+          "pixels": 4826
+        },
+        "name": "discovery-g0-o1-v1",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/render": 3
+          },
+          "exactSnapshots": 21,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                14,
+                44,
+                104,
+                98
+              ],
+              "lanes": [
+                4636,
+                4621,
+                4787,
+                0
+              ],
+              "maskHash": "a7d4a858515af2ddaa8300956cabd9897fa31264bba989c81e8f2ccaeddbab33",
+              "pixels": 4826
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          5106,
+          5106
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "name": "heldout-g0-o1-v2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 23,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          1506,
+          1506
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4474,
+            4469,
+            4474,
+            0
+          ],
+          "maskHash": "bbb65c5a61eed152e9d304ec60b54a12f79f2aa9a9702a73cc7e4aac13c3f255",
+          "pixels": 4478
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4460,
+            4468,
+            4466,
+            0
+          ],
+          "maskHash": "777f5625a474f066d2b35b49ee41d23e9ff1e889a453155ee9cb46b944e36812",
+          "pixels": 4479
+        },
+        "name": "discovery-g1-o0-v0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/render": 3
+          },
+          "exactSnapshots": 21,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4461,
+                4469,
+                4466,
+                0
+              ],
+              "maskHash": "777f5625a474f066d2b35b49ee41d23e9ff1e889a453155ee9cb46b944e36812",
+              "pixels": 4479
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          5280,
+          5280
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            7039,
+            6277,
+            7212,
+            0
+          ],
+          "maskHash": "b6083ac21cd20fa874f9509ba532f0857c7c9815633bb2d459e1fce0bd9c3378",
+          "pixels": 7882
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6851,
+            5939,
+            6841,
+            0
+          ],
+          "maskHash": "dc04ebf13dcef00ae92b42dd89d6aec59c3529a54e970247f350a99d84bab165",
+          "pixels": 7771
+        },
+        "name": "discovery-g1-o0-v1",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/compute": 3,
+            "1/render": 7,
+            "2/compute": 3,
+            "2/render": 7
+          },
+          "exactSnapshots": 12,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                14,
+                44,
+                104,
+                98
+              ],
+              "lanes": [
+                4560,
+                4608,
+                4773,
+                0
+              ],
+              "maskHash": "a3f8af29704c26741154f84d8dfb111930eb73a1a7313ebfcc15e6acf122c620",
+              "pixels": 4823
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          8029,
+          8050
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "name": "heldout-g1-o0-v2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 23,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          1162,
+          1162
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6908,
+            7127,
+            7104,
+            0
+          ],
+          "maskHash": "130a069caa231b723ef1bbf905ab444e6fe585bd4fd28efdd782d3101b65a9f2",
+          "pixels": 7542
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6559,
+            6569,
+            6752,
+            0
+          ],
+          "maskHash": "7e60c57a6d55f51bb18443fc2c60a6b10f1df5823591848c262bcc194a145099",
+          "pixels": 7140
+        },
+        "name": "discovery-g1-o1-v0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/compute": 3,
+            "1/render": 7,
+            "2/compute": 3,
+            "2/render": 7
+          },
+          "exactSnapshots": 12,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4480,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          7635,
+          7372
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4668,
+            4655,
+            4788,
+            0
+          ],
+          "maskHash": "14d40514379a5be0d9e04b388632433bcd4532a754f7c3c40282c40fd8ad54e9",
+          "pixels": 4827
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4705,
+            4725,
+            4811,
+            0
+          ],
+          "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+          "pixels": 4828
+        },
+        "name": "discovery-g1-o1-v1",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/render": 3
+          },
+          "exactSnapshots": 21,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                14,
+                44,
+                104,
+                98
+              ],
+              "lanes": [
+                4683,
+                4724,
+                4814,
+                0
+              ],
+              "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+              "pixels": 4828
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          5181,
+          5182
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "name": "heldout-g1-o1-v2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 23,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          1549,
+          1549
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6846,
+            7023,
+            7102,
+            0
+          ],
+          "maskHash": "54d43b25a64b3417c6b5cb1817f3811ebb0512f42490bb184692cd41e9e35a73",
+          "pixels": 7501
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            6591,
+            6701,
+            6868,
+            0
+          ],
+          "maskHash": "57746e08b0b1aa917fbf2e6b85ea59244e0def30e05f5e23caab5670a228102d",
+          "pixels": 7216
+        },
+        "name": "discovery-g2-o0-v0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/compute": 3,
+            "1/render": 7,
+            "2/compute": 3,
+            "2/render": 7
+          },
+          "exactSnapshots": 12,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4480,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          7551,
+          7710
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4523,
+            4538,
+            4701,
+            0
+          ],
+          "maskHash": "14d40514379a5be0d9e04b388632433bcd4532a754f7c3c40282c40fd8ad54e9",
+          "pixels": 4827
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            44,
+            104,
+            98
+          ],
+          "lanes": [
+            4664,
+            4670,
+            4781,
+            0
+          ],
+          "maskHash": "8245b26e9b13b0c7b180dfd9fc598dbd61291d2cd7d07242616d7e7c3b69cc79",
+          "pixels": 4823
+        },
+        "name": "discovery-g2-o0-v1",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/render": 3
+          },
+          "exactSnapshots": 21,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                14,
+                44,
+                104,
+                98
+              ],
+              "lanes": [
+                4660,
+                4677,
+                4784,
+                0
+              ],
+              "maskHash": "8245b26e9b13b0c7b180dfd9fc598dbd61291d2cd7d07242616d7e7c3b69cc79",
+              "pixels": 4823
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          5180,
+          5176
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "name": "heldout-g2-o0-v2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 23,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          1550,
+          1550
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4480,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4480,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "discovery-g2-o1-v0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/render": 3
+          },
+          "exactSnapshots": 21,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4480,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          5281,
+          5281
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            8708,
+            8706,
+            8712,
+            0
+          ],
+          "maskHash": "2f5ee197102982f9b2cfc6d92599c020646dbcb84127310058a5d0759ac38206",
+          "pixels": 8717
+        },
+        "firstPopulated": {
+          "bbox": [
+            14,
+            10,
+            146,
+            98
+          ],
+          "lanes": [
+            8711,
+            8708,
+            8717,
+            0
+          ],
+          "maskHash": "2f5ee197102982f9b2cfc6d92599c020646dbcb84127310058a5d0759ac38206",
+          "pixels": 8717
+        },
+        "name": "discovery-g2-o1-v1",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/compute": 3,
+            "1/render": 7,
+            "2/compute": 3,
+            "2/render": 7
+          },
+          "exactSnapshots": 12,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                14,
+                44,
+                104,
+                98
+              ],
+              "lanes": [
+                4828,
+                4828,
+                4828,
+                0
+              ],
+              "maskHash": "12f05fbc70d0c4c80f6ab1c6dfb29bbcc64d8cb5dc3e43b31071ec0513424955",
+              "pixels": 4828
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          8052,
+          8662
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "69d03b1809e87b2b41cf3a4e8af1771305bca1534249119f5a1a7cb2e90a1b9a",
+          "pixels": 0
+        },
+        "name": "heldout-g2-o1-v2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 23,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          1164,
+          1164
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "identity-g0",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          0,
+          0
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "identity-g1",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          0,
+          0
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "identity-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          0,
+          0
+        ]
+      }
+    ],
+    "pass31b": [
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4350,
+            4480,
+            4464,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4439,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s0-d0-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8122,
+          8122
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s0-d0-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4459,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4476,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s0-d1-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8283,
+          8283
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s0-d1-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4423,
+            4480,
+            4459,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4475,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s0-d2-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8195,
+          8195
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s0-d2-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4480,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4479,
+            4480,
+            4479,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s1-d0-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8242,
+          8242
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s1-d0-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4392,
+            4480,
+            4476,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4401,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s1-d1-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8122,
+          8122
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s1-d1-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4312,
+            4479,
+            4479,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4307,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s1-d2-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8236,
+          8236
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s1-d2-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4316,
+            4480,
+            4335,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4425,
+            4480,
+            4472,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s2-d0-g0",
+        "snapshots": {
+          "lengths": [
+            27,
+            27
+          ],
+          "sameSignature": false
+        },
+        "withinRun": [
+          8181,
+          8181
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s2-d0-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4194,
+            4479,
+            4327,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4418,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s2-d1-g0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/compute": 2,
+            "2/render": 7
+          },
+          "exactSnapshots": 15,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4401,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          8235,
+          8235
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s2-d1-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      },
+      {
+        "final": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4441,
+            4480,
+            4478,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "firstPopulated": {
+          "bbox": [
+            62,
+            10,
+            146,
+            72
+          ],
+          "lanes": [
+            4467,
+            4480,
+            4480,
+            0
+          ],
+          "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+          "pixels": 4480
+        },
+        "name": "s2-d2-g0",
+        "snapshots": {
+          "changedSnapshots": {
+            "1/render": 3,
+            "2/compute": 2,
+            "2/render": 7
+          },
+          "exactSnapshots": 15,
+          "firstDifference": {
+            "diff": {
+              "bbox": [
+                62,
+                10,
+                146,
+                72
+              ],
+              "lanes": [
+                4466,
+                4480,
+                4480,
+                0
+              ],
+              "maskHash": "d4b98e7f1dcd5fb3f2f8b31648d2f7535fd634d6c3d0cd1200e63398713089d5",
+              "pixels": 4480
+            },
+            "dims": [
+              160,
+              112
+            ],
+            "frame": 1,
+            "kind": "render",
+            "labels": [
+              "com.apple.coreanimation.PRGhABsovXm_TghzA2Xhf_Isrc"
+            ],
+            "level": 0,
+            "target": true
+          },
+          "sameSignature": true
+        },
+        "withinRun": [
+          8286,
+          8286
+        ]
+      },
+      {
+        "final": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "firstPopulated": {
+          "bbox": null,
+          "lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "maskHash": "7cbfbbb179dc77b97d6442ad947cd93a23a723900a5d15c0d905b2cd16faa243",
+          "pixels": 0
+        },
+        "name": "s2-d2-g2",
+        "snapshots": {
+          "changedSnapshots": {},
+          "exactSnapshots": 2,
+          "firstDifference": null,
+          "sameSignature": true
+        },
+        "withinRun": [
+          8960,
+          8960
+        ]
+      }
+    ],
+    "revision": "d5ef29d5258e52c2ab8dc491dad67912a0388995"
+  }
+}

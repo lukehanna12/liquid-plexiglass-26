@@ -91,6 +91,7 @@ jobs:
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/output-producer-v1/verify.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/spatial-repeat-v1/verify.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py
