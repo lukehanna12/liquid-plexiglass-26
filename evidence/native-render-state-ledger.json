@@ -121,9 +121,11 @@
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
         "native/temporal-frame-v1/replay.py",
         "native/temporal-frame-v1/unmarked.py",
-        "native/temporal-frame-v1/mounted.py"
+        "native/temporal-frame-v1/mounted.py",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged.",
+      "limitation": "Actual native capture crop, scale, texture allocation, format selection and causal source lineage. Observed mounted backdrop model bounds are now reproducible; actual GPU crop/texture allocation and causal source lineage are still unqualified. The separate owned SDF content CGImage metadata and static named model-layer source are qualified in sampled cases, not the native backdrop capture texture/crop or GPU resource lineage. External unrelated OS-window shadow acquisition is excluded; in-scope producers/consumers and observed automatic material residuals remain unwaived. Pass 11: 96 repeated public offscreen observations with two input patterns, separate owned source and destination dimensions, overlap/nesting/clipping and no-glass controls; all 48 paired destination hashes repeat and all 48 seed pairs differ. No actual native capture texture binding or resource join. Public capture destinations unavailable; no bypass. Attempted affine read back identity; all non-key. CPU helper padding is resolved only, not the actual internal capture crop. Actual origin, allocation, format, density, timing and same-event identity remain open. Continuation: exact retained local grid snap and Surface caller field transport; 773 independent arithmetic controls, 160 retained dimension/scale/flag joins, independent +0x18 raw and +0x1c pre-mip scales. 1536 held-out public owned destination readbacks including 1280 confirmed nonidentity affines, 768 seed discriminations, 760/768 repeated destination hashes; eight anisotropic residuals. Zero actual source identity and capture-time joins; public destination format, allocation and resource ID not native source evidence. Actual upstream producer, timing, density, working format and all alternative writer/scene policies remain unresolved. Pass 20: observed actual stored RGBA16Float capture textures and 108 capture-to-mip same-frame joins. Independent direct copy probes use explicit independently selected finite clamp rectangles from those textures, not the original mounted crop uniforms. Original crop/scale/allocation producer remains open. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 31B: actual mounted owned resource IDs and snapshot-to-bind joins establish 54 capture-to-mip, 180 mip-to-glass (126 same-frame, 54 prior-frame), and 51 offscreen-to-target same-frame edges; no general private scene source or system compositor claim.",
       "qualification": " Independent prospective 56-frame corpus, 229376 exact attachments and 602112 exact original/recapture mip words; 1374 public transaction visits / 6870 checkpoints; 224 mounted frame observations, 156 same-frame and 78 prior-frame descriptor writer joins. See precise named scope and counterexamples in docs/PASS21_STRENGTHENING.md."
     },
     {
@@ -2758,9 +2760,11 @@
         "docs/OUTPUT_COLOR.md",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
-        "docs/PASS31_HANDOFF.md"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open."
+      "limitation": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open."
     },
     {
       "id": "display-transfer",
@@ -2773,9 +2777,11 @@
         "docs/OUTPUT_COLOR.md",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
-        "docs/PASS31_HANDOFF.md"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order."
+      "limitation": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order. Pass 31B: actual owned CoreGraphics converted destination operands followed by Float32 premultiplication and half conversion match 576 first-draw words. The independently probed CGColor nonlinear transfer differs from SwiftUI on 8,681 of 16,643 words; no private transfer or system ordering claim."
     },
     {
       "id": "display-edr",
@@ -2818,9 +2824,11 @@
         "native/numeric/verify.py",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
-        "docs/PASS31_HANDOFF.md"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open."
+      "limitation": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open. Pass 31B: 36 actual owned mounted final-attachment-to-fixed-format joins, 12,902,400 exact words, including glass draws. The native optical frames themselves were not independently regenerated and nine glass repeat pairs differ over the lens. Actual system presentation resource remains unobserved."
     },
     {
       "id": "display-present",
@@ -4227,9 +4235,11 @@
         "evidence/native-environment-contract.json",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
-        "docs/PASS31_HANDOFF.md"
+        "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open. Pass 31 6,144 public color rows, 24,576 exact resolved words with independently measured target powf; 9,968 primitive inputs, 56 mathematical primitive residuals and 67 resolved mathematical residuals, including 2,048 near-zero cancellation controls. Conditional one-word primitive envelope; no universal host power equivalence.",
+      "limitation": "Explicit signed Float32 reciprocal low branch and separate rounded affine nonlinear branch match target public color in retained and new controls using target powf. Host transcendental implementation is not universal; exact integer interval reference bounds observed powers by one word; arbitrary input/exceptional domain and automatic palette selection open. Pass 31 6,144 public color rows, 24,576 exact resolved words with independently measured target powf; 9,968 primitive inputs, 56 mathematical primitive residuals and 67 resolved mathematical residuals, including 2,048 near-zero cancellation controls. Conditional one-word primitive envelope; no universal host power equivalence. Pass 31B: public libm owned instruction/constant recovery; 9,968 historical and 101,944 fresh positive-normal primitive words exact, 24,576 original resolved color words exact (all 67 prior residuals eliminated); 16,642 signed inverse transfer words exact. Exceptional powf paths and arbitrary palette selection remain open.",
       "qualification": "11928 new direct color contexts (3976 each discovery, heldout, post-selection confirmation); 23751 retained nonlinear sRGB target powf joins and 825 exact low-branch lanes. New direct explicit colors match target Rust words; conditional portable envelopes independently verified."
     },
     {
@@ -4247,9 +4257,11 @@
         "evidence/qualification/native-environment/receipt.json",
         "native/environment/verify.py",
         "docs/NATIVE_ENVIRONMENT.md",
-        "evidence/native-environment-contract.json"
+        "evidence/native-environment-contract.json",
+        "evidence/qualification/native-output-producer-v1/receipt.json",
+        "native/output-producer-v1/verify.py"
       ],
-      "limitation": "Sparse separate Float32 P3 matrix preserves signed zero by omitting the zero blue terms in first two rows. All new native decoded operand joins exact; unrestricted private matrix instruction body and output color-space selection unproved.",
+      "limitation": "Sparse separate Float32 P3 matrix preserves signed zero by omitting the zero blue terms in first two rows. All new native decoded operand joins exact; unrestricted private matrix instruction body and output color-space selection unproved. Pass 31B: the distinct CoreGraphics linear sRGB to linear Display P3 matrix uses rounded green product followed by fused red and blue additions (24,576 held-out words exact). Not a substitute for the SwiftUI P3 to sRGB matrix or the separate ColorSync nonlinear transfer.",
       "qualification": "Prior 24576 exact paired native matrix channels plus 10008 new exact output channels; 15 negative-zero lanes distinguish sparse order from artificial zero-term addition."
     },
     {
@@ -4559,7 +4571,7 @@
     },
     {
       "path": "rust/backdrop_feedback.rs",
-      "gitBlob": "d75df36b05891f8d7660ea43edd713c14d0384e2",
+      "gitBlob": "2877a63e4825eeb9d2191acc2f70194aec054d29",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -5974,7 +5986,7 @@
     },
     {
       "path": "web/backdrop-feedback.mjs",
-      "gitBlob": "eb5b83ba3ef7b35998fb3d07c38d9843329a7272",
+      "gitBlob": "f6683c0bf6e9968b554be3a46c38a215520d0672",
       "classification": "bounded-native",
       "operations": [
         "env-color-modifiers-resolved",
@@ -12783,7 +12795,7 @@
       ]
     },
     {
-      "annotationSHA256": "dc1c9053342e137a7e6979b11bf10ab1506091914bd0f66e4aea3ddac87980ee",
+      "annotationSHA256": "f60d3a49a3fcd7fa2e7cd80f5efdbd9cf0a171d5ced3431e63bf88ff0b749caa",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "//! Native 25F80 resolved callback arithmetic and default FluidSpring recurrence.",
       "operations": [
@@ -12837,7 +12849,7 @@
       ]
     },
     {
-      "annotationSHA256": "a171073c67633c0f35d71bf35d0870aaf09b99b4277e4b5bd2ee6fd2f07aea8f",
+      "annotationSHA256": "fbb9b1a502047eddfd9d11328ae30432dafcd2948534cfe338a430cdfd81cc4c",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "// Native 25F80 callback arithmetic and default FluidSpring step; upstream",
       "operations": [
@@ -13764,7 +13776,7 @@
       ]
     },
     {
-      "annotationSHA256": "e19f3fd88d95af7bfb4b5ba5c3958a1b31dff9ed77e812000037283db19a0823",
+      "annotationSHA256": "e858cd5e0fc8963fb8cff2eff1739ce289e4fc974301cdc53d1fe13a56214858",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function nativeResolvedBackdropReduction",
       "operations": [
@@ -13772,7 +13784,7 @@
       ]
     },
     {
-      "annotationSHA256": "050df681fee8b47cef955758dbdd5c63a2b19c1e8dc603fcdf4be60fc424174d",
+      "annotationSHA256": "5995ef1a1ca8f895729f6d66e37833f64166f260219bf9cb2548003a167b5a7b",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function nativeBackdropObserverTarget",
       "operations": [
@@ -13781,7 +13793,7 @@
       ]
     },
     {
-      "annotationSHA256": "efcae38270cf82d59940ba6b04ee7576ed463ee83d8027884e7c0fe10688ffe7",
+      "annotationSHA256": "37ddcef7f997c6c5bb6adbb0c588fcaf62282b1faaaef3e369c966cfebf53c7f",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function resolvedBackdropDelivery",
       "operations": [
@@ -13790,7 +13802,7 @@
       ]
     },
     {
-      "annotationSHA256": "cd6da47f17c7545b4f4433e166d5077c3355644df20dbdc9e667bb65e0638ffa",
+      "annotationSHA256": "baf37e311217bb7ef4661b78bf04ec7797ff0d2e7a45cce474371e1166c36122",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn native_resolved_backdrop_reduction",
       "operations": [
@@ -13798,7 +13810,7 @@
       ]
     },
     {
-      "annotationSHA256": "a3a786721e8e1b6d817fea808de426761c0a48355435643097f38f39ef0ef13e",
+      "annotationSHA256": "dad0fc3ee73f527973b315b73f794020167a707a35648ca633e4aed8031fee20",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn native_backdrop_observer_target",
       "operations": [
@@ -13807,7 +13819,7 @@
       ]
     },
     {
-      "annotationSHA256": "e33af2aa66e858a875767405b2b19a1b50790bb617510127073a1524dd77688a",
+      "annotationSHA256": "fdb38f10b29ec08780c10e857236b12fbc348ade2c15e294085a50c45e01a526",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn resolved_backdrop_delivery",
       "operations": [
@@ -14838,7 +14850,7 @@
       ]
     },
     {
-      "annotationSHA256": "50ef4c64d45825153a388245632b70bc8e2a09504be1eea776f106407e1f703e",
+      "annotationSHA256": "2892fab2cd79cc92353a62a8004dca46d13b73cbf2eabfe7042c7131be33fa47",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub fn resolved_animation_stack_zero()",
       "operations": [
@@ -14864,7 +14876,7 @@
       ]
     },
     {
-      "annotationSHA256": "a62953f87f6a0af81419bff8020aefa8dba2b33d1184e03db9d153e05ced6f06",
+      "annotationSHA256": "820372611aa0c3350c05b37c1b306ed89b3b6eafca306cd38d344f4116dd979e",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function resolvedAnimationStackZero()",
       "operations": [
@@ -15253,7 +15265,7 @@
       ]
     },
     {
-      "annotationSHA256": "0c5c71b77463cded3bb92edce3455b89cb15614f83eb9a8d7cc14bcd7c148549",
+      "annotationSHA256": "7b103733a24c3713dbac89c6d557b2ca81dbe3751782b84ed7fa64004a9cda72",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub struct ResolvedMaterialVector {",
       "operations": [
@@ -15295,7 +15307,7 @@
       ]
     },
     {
-      "annotationSHA256": "4935578f473949f79c9ccf0070feb952c8e4c03fbe388e4219dcbcae5eb1236f",
+      "annotationSHA256": "9d60db68032c30bb2131dda4d9db9300bf8bcee92214948fcac97c35c8515436",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function resolvedMaterialVectorFromResolved(",
       "operations": [
@@ -15400,7 +15412,7 @@
       ]
     },
     {
-      "annotationSHA256": "7c44cd964c141c19ef020238c24aa6f00122bc4f07ba7145f664c89723998b50",
+      "annotationSHA256": "e0eed96d7e9a4eef2db16825454ab81655e2d3b6494944be62a570634db282c0",
       "path": "rust/backdrop_feedback.rs",
       "anchor": "pub struct ResolvedMaterialSpringState {",
       "operations": [
@@ -15436,7 +15448,7 @@
       ]
     },
     {
-      "annotationSHA256": "b3545e85e0fd881484d2d035ffcb846efe372b7b0677e804ec069be373f8e693",
+      "annotationSHA256": "f8a436dec7c2a0f1b40fa2c9bf7954221ac76183d4120896d4619b850aedbd0b",
       "path": "web/backdrop-feedback.mjs",
       "anchor": "export function resolvedMaterialSpringAdvance(",
       "operations": [
@@ -16261,6 +16273,22 @@
         "numeric-gpu",
         "optics-envelope",
         "optics-shadow"
+      ]
+    },
+    {
+      "annotationSHA256": "98416019d63a0025b58c767cd9ef65def81eb07b4633071c390c569415e77c18",
+      "path": "web/backdrop-feedback.mjs",
+      "anchor": "function nativePositiveNormalPowf",
+      "operations": [
+        "env-color-rgb-resolved"
+      ]
+    },
+    {
+      "annotationSHA256": "8dd09901e142c57e349613e731818e72fba69468531d4c9f23ed9c7bf4ee0922",
+      "path": "rust/backdrop_feedback.rs",
+      "anchor": "fn native_positive_normal_powf",
+      "operations": [
+        "env-color-rgb-resolved"
       ]
     }
   ],

@@ -11,6 +11,7 @@ const physical=JSON.parse(read(root+(strengthening?"physical-frames.json":"physi
 assert.equal(physical.native,true);
 assert.equal(physical.adapter.vendor,"apple");assert.equal(physical.adapter.isFallbackAdapter,false);
 const expected=["web/api-rendering-frame.mjs","web/api-core.mjs","web/backdrop-feedback.mjs","web/native-compositor-gpu.mjs","web/native-compositor.wgsl","web/air-optics.wgsl","web/native-appearance.wgsl",root+(strengthening?"frames.json":"fixture.json")];
+const pass31Reducer="benchmarks/baselines/native-output-producer-v1/web-backdrop-feedback.mjs.prior";
 const priorReducer="benchmarks/baselines/native-material-vector-v2/web-backdrop-feedback.mjs.prior";
 const pass23Reducer="benchmarks/baselines/native-mixed-spring-v1/web-backdrop-feedback.mjs.prior";
 const priorCore="benchmarks/baselines/native-container-transfer-v1/web-api-core.mjs.prior";
@@ -20,7 +21,7 @@ const preSessionCompositor="benchmarks/baselines/ci-execution-session/web-native
 function check(r,historical=false){
  assert.deepEqual(r.residuals,[]);
  assert.deepEqual(Object.keys(r.sourceSHA256).sort(),expected.sort());
- for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(r.native&&p==="web/native-compositor-gpu.mjs"?preSessionCompositor:historical&&p==="web/api-core.mjs"?(historical==="pass25b"?preOutputCore:historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:p),h,p);
+ for(const [p,h] of Object.entries(r.sourceSHA256))assert.equal(hash(r.native&&p==="web/native-compositor-gpu.mjs"?preSessionCompositor:historical&&p==="web/api-core.mjs"?(historical==="pass25b"?preOutputCore:historical==="pass25"?pass25Core:priorCore):p==="web/backdrop-feedback.mjs"&&historical===true?priorReducer:p==="web/backdrop-feedback.mjs"&&historical==="pass23"?pass23Reducer:r.native&&p==="web/backdrop-feedback.mjs"?pass31Reducer:p),h,p);
 }
 check(physical,true);assert.deepEqual(physical.stats,stats);
 const newDir="evidence/qualification/native-material-vector-v2/";

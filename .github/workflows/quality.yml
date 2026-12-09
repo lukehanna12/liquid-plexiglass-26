@@ -90,6 +90,7 @@ jobs:
       - run: python3 native/shell-v1/verify.py
       - run: python3 native/shell-v2/verify.py
       - run: python3 native/verify-render-state-ledger.py
+      - run: python3 native/output-producer-v1/verify.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py

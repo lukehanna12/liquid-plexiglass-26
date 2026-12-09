@@ -4,7 +4,8 @@ import {createHash} from "node:crypto";
 const hash=p=>createHash("sha256").update(readFileSync(new URL("../"+p,import.meta.url))).digest("hex");
 const archived="benchmarks/baselines/native-material-vector-v2/";
 const oldRuntime=p=>p==="web/backdrop-feedback.mjs"||p==="rust/backdrop_feedback.rs"?archived+p.replaceAll("/","-")+".prior":p;
-const performancePrior=p=>p==="web/control-gpu.mjs"?"benchmarks/baselines/package-performance/web-control-gpu.mjs.prior":p;
+const pass31Prior=p=>p==="web/backdrop-feedback.mjs"||p==="rust/backdrop_feedback.rs"?"benchmarks/baselines/native-output-producer-v1/"+p.replaceAll("/","-")+".prior":p;
+const performancePrior=p=>p==="web/control-gpu.mjs"?"benchmarks/baselines/package-performance/web-control-gpu.mjs.prior":pass31Prior(p);
 const pass23=p=>["web/backdrop-feedback.mjs","rust/backdrop_feedback.rs","web/index.mjs"].includes(p)?"benchmarks/baselines/native-mixed-spring-v1/"+p.replaceAll("/","-")+".prior":performancePrior(p);
 const check=(r,native,historical=false)=>{
  assert.equal(r.native,native);
@@ -12,7 +13,7 @@ const check=(r,native,historical=false)=>{
  assert.deepEqual(r.counts,{N:448,S:12762,R:384,A:8123,T:171,V:2161,Q:148,W:1404,D:680});
  assert.equal(r.rows,4431);assert.equal(r.words,35448);assert.deepEqual(r.residuals,[]);
  assert.equal(r.fixtureSHA256,hash("evidence/qualification/native-time-scheduling-v1/replay.tsv"));
- assert.equal(r.reducerSHA256,hash(historical==="pass23"?pass23("web/backdrop-feedback.mjs"):historical?oldRuntime("web/backdrop-feedback.mjs"):"web/backdrop-feedback.mjs"));
+ assert.equal(r.reducerSHA256,hash(historical==="pass23"?pass23("web/backdrop-feedback.mjs"):historical?oldRuntime("web/backdrop-feedback.mjs"):native?pass31Prior("web/backdrop-feedback.mjs"):"web/backdrop-feedback.mjs"));
  assert.equal(r.shaderSHA256,hash("web/native-compositor.wgsl"));
 };
 check(JSON.parse(readFileSync(new URL("../evidence/qualification/native-time-scheduling-v1/physical-gpu.json",import.meta.url))),true,true);
