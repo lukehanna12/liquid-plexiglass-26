@@ -1,0 +1,7 @@
+vertex fixed_vert_lph_spc [["position", "0", "6", "true"], ["texcoord0", "1", "4", "true"], ["texcoord1", "2", "4", "false"], ["color", "3", "19", "true"]]
+pipeline 20 [["uniforms", "1", "true"]] [["vertexBuffer.0", "30", "true"], ["mvp_matrix", "2", "true"], ["texture_matrix", "3", "true"]]
+done 20
+pipeline 21 [["uniforms", "1", "true"]] [["vertexBuffer.0", "30", "true"], ["mvp_matrix", "2", "true"], ["texture_matrix", "3", "true"]]
+done 21
+pipeline 22 [["uniforms", "1", "true"]] [["vertexBuffer.0", "30", "true"], ["mvp_matrix", "2", "true"], ["texture_matrix", "3", "true"]]
+done 22
