@@ -776,3 +776,7 @@ export function createExplicitSdfImageEvaluatorV1():Promise<{
  evaluate(rows:readonly {op:20|21|22;point:Vec2;halfExtents:Vec2;shapeLanes:[number,number,number,number];normalMatrix:[number,number,number,number];normalBlend:number}[]):Promise<Uint16Array>;
  dispose():void;
 }>;
+
+export interface SampledControlAssemblyInputsV1 {rect:Rect;radius:number;style:"regular"|"clear";scheme:Scheme}
+export function planSampledControlAssemblyV1(q:SampledControlAssemblyInputsV1):Readonly<{rect:Readonly<Rect>;integerExtent:Readonly<Vec2>;textureSize:Readonly<Vec2>;radius:number;cornerExtent:number;route:"whole"|"split";draws:readonly Readonly<{program:"Iscd"|"Irsd";indexCount:number}>[];material:NativeMaterialScalars}>;
+export function resolveSampledControlBackgroundBindingV1(binding:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[0],inputs:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],geometry:SampledControlAssemblyInputsV1):ReturnType<typeof resolveNativeMaterialBackgroundBindingV1>;
