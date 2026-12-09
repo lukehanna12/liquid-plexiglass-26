@@ -57,7 +57,14 @@ got = Counter(c for k in LANES for c in runs(new[k]) if c != setup)
 for extra in ["python3 scripts/fixtures.py prepare", "python3 scripts/check-ci-coverage.py"]:
     assert got[extra] >= 1
     got[extra] -= 1
-assert all(got[c] >= n for c,n in want.items()), want-got
+# The exact historical cross-stage verifier hashes its own source and the
+# predecessor API aggregator. Execute it on the pinned historical tree.
+historical_cross_stage = "PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"
+pinned_cross_stage = "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify-historical-pass35.py --cross-stage"
+assert got[pinned_cross_stage] == 1 and got[historical_cross_stage] == 0
+logical_got = got.copy()
+logical_got[historical_cross_stage] += logical_got.pop(pinned_cross_stage)
+assert all(logical_got[c] >= n for c,n in want.items()), want-logical_got
 assert uploads(old["portable"]) == sum((uploads(new[k]) for k in LANES), Counter())
 # Restore the one-to-one logical group assignment of each original WebGPU
 # command. The only permitted condition changes are the four declared splits.
@@ -101,7 +108,7 @@ assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py"]=
 assert steps(after).count("- run: node scripts/native-display-present-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py"]==1
 assert steps(after).count("- run: node scripts/native-cross-stage-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
-assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/cross-stage-v1/verify.py"]==1
+assert logical_got[historical_cross_stage]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/residual-discriminator-v1-supplement/verify.py"]==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/observation/cross_stage_audit.py"]==1

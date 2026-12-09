@@ -1,10 +1,15 @@
 """Replay unchanged Pass 35 audit on its exact historical commit."""
 from pathlib import Path
+import argparse
 import subprocess
 import sys
 import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "2be8f7e7e810f72c800381d626a297ad052f379e"
+parser = argparse.ArgumentParser()
+parser.add_argument("--cross-stage", action="store_true")
+args = parser.parse_args()
+entry = "native/cross-stage-v1/verify.py" if args.cross_stage else "native/observation/final_audit.py"
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
 assert git("rev-parse", "--is-shallow-repository") == "false"
@@ -15,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix="lp26-pass35-") as td:
     try:
         assert subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip() == PIN
         assert not subprocess.check_output(["git", "-C", str(checkout), "status", "--porcelain"], text=True).strip()
-        subprocess.run([sys.executable, str(checkout / "native/observation/final_audit.py")], cwd=checkout, check=True)
+        subprocess.run([sys.executable, str(checkout / entry)], cwd=checkout, check=True)
     finally:
         subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", str(checkout)], check=True)
-print("Historical Pass 35 non-certification audit replayed on " + PIN)
+print("Historical verifier " + entry + " replayed on " + PIN)
