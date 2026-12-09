@@ -1,0 +1,9845 @@
+{
+  "storage": {
+    "cases": 39,
+    "words": 832512,
+    "changed": [
+      80197,
+      77879,
+      83147,
+      910
+    ],
+    "max": [
+      13.25,
+      0.12451171875,
+      0.125,
+      0.0625
+    ],
+    "alphaOvershoot": 910
+  },
+  "counts": {
+    "cases": 60,
+    "resources": 100,
+    "frames": 280,
+    "joins": 300,
+    "mips": 200,
+    "losslessMips": 20,
+    "vertexWords": 7488,
+    "indexWords": 3084,
+    "shapeWords": 264
+  },
+  "totals": {
+    "assembly": {
+      "cases": 20,
+      "words": 507904,
+      "exact": 16,
+      "independentResiduals": 10,
+      "genericResiduals": 10,
+      "genericExact": 16,
+      "losslessResiduals": 57822,
+      "independentToGeneric": 0,
+      "independentLosslessToGeneric": 0,
+      "independentLosslessToGenericZero": 0,
+      "firstUpResiduals": 1842,
+      "bottomResiduals": 1842,
+      "firstIndependentResiduals": 1771,
+      "initialClearResiduals": 100219,
+      "fixedClearResiduals": 6482,
+      "positiveZeroResiduals": 1882
+    },
+    "held": {
+      "cases": 40,
+      "words": 1196032,
+      "exact": 29,
+      "independentResiduals": 187,
+      "genericResiduals": 147,
+      "genericExact": 31,
+      "losslessResiduals": 111006,
+      "independentToGeneric": 40,
+      "independentLosslessToGeneric": 6,
+      "independentLosslessToGenericZero": 0,
+      "firstUpResiduals": 11353,
+      "bottomResiduals": 3450,
+      "firstIndependentResiduals": 4520,
+      "initialClearResiduals": 0,
+      "fixedClearResiduals": 0,
+      "positiveZeroResiduals": 0
+    },
+    "prior": {
+      "cases": 6,
+      "words": 245760,
+      "exact": 4,
+      "independentResiduals": 47,
+      "genericResiduals": 0,
+      "genericExact": 0,
+      "losslessResiduals": 19964,
+      "independentToGeneric": 0,
+      "independentLosslessToGeneric": 0,
+      "independentLosslessToGenericZero": 0,
+      "firstUpResiduals": 0,
+      "bottomResiduals": 0,
+      "firstIndependentResiduals": 0,
+      "initialClearResiduals": 0,
+      "fixedClearResiduals": 0,
+      "positiveZeroResiduals": 0
+    }
+  },
+  "details": [
+    {
+      "name": "assembly-00-rect",
+      "nativeHash": "985f842e85e6b1eda463422076db61898043dcac2a378782695651b80405569e",
+      "generatedHash": "985f842e85e6b1eda463422076db61898043dcac2a378782695651b80405569e",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-01-clear-rect",
+      "nativeHash": "985f842e85e6b1eda463422076db61898043dcac2a378782695651b80405569e",
+      "generatedHash": "985f842e85e6b1eda463422076db61898043dcac2a378782695651b80405569e",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-02-rect",
+      "nativeHash": "ace4e5e1350a0d5d0125284dc619205b3a18a63f57c470c9820e2c07fed0bac9",
+      "generatedHash": "ace4e5e1350a0d5d0125284dc619205b3a18a63f57c470c9820e2c07fed0bac9",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-03-clear-rect",
+      "nativeHash": "ace4e5e1350a0d5d0125284dc619205b3a18a63f57c470c9820e2c07fed0bac9",
+      "generatedHash": "ace4e5e1350a0d5d0125284dc619205b3a18a63f57c470c9820e2c07fed0bac9",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-04-rect",
+      "nativeHash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "generatedHash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-05-clear-rect",
+      "nativeHash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "generatedHash": "7e07a0771539fcce492da5cc24f23e6486178cf330df34570efa46ce273038d1",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-06-rect",
+      "nativeHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+      "generatedHash": "792efed5c83cb7c2ef26000ba1676c5aa87f9124ccf38e11c4408e65b4934d73",
+      "native": {
+        "words": 32768,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            11600,
+            33728,
+            33792
+          ],
+          [
+            12112,
+            33728,
+            33792
+          ],
+          [
+            12624,
+            33736,
+            33800
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            11600,
+            33728,
+            33792
+          ],
+          [
+            12112,
+            33728,
+            33792
+          ],
+          [
+            12624,
+            33736,
+            33800
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-07-clear-rect",
+      "nativeHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+      "generatedHash": "792efed5c83cb7c2ef26000ba1676c5aa87f9124ccf38e11c4408e65b4934d73",
+      "native": {
+        "words": 32768,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            11600,
+            33728,
+            33792
+          ],
+          [
+            12112,
+            33728,
+            33792
+          ],
+          [
+            12624,
+            33736,
+            33800
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            11600,
+            33728,
+            33792
+          ],
+          [
+            12112,
+            33728,
+            33792
+          ],
+          [
+            12624,
+            33736,
+            33800
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-08-rect",
+      "nativeHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "generatedHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-09-clear-rect",
+      "nativeHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "generatedHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-10-rect",
+      "nativeHash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+      "generatedHash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-11-clear-rect",
+      "nativeHash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+      "generatedHash": "356aaf89fb2b4ddd32829f5fdd0d38b55b180ad180b0ca4fa8b51c97b4a80a0d",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-12-rect",
+      "nativeHash": "f8061fa1cfbdbbd6d9e0cf185d059f671accc41fda03c583871a75434bdfa86d",
+      "generatedHash": "777544d2001a40456ca8b7a10c5e040942d59f3bd243545053cd4959e85bd3d4",
+      "native": {
+        "words": 32768,
+        "count": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          12,
+          0,
+          1,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            11392,
+            51712,
+            0
+          ],
+          [
+            11394,
+            15360,
+            0
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          12,
+          0,
+          1,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            11392,
+            51712,
+            0
+          ],
+          [
+            11394,
+            15360,
+            0
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-13-clear-rect",
+      "nativeHash": "f8061fa1cfbdbbd6d9e0cf185d059f671accc41fda03c583871a75434bdfa86d",
+      "generatedHash": "777544d2001a40456ca8b7a10c5e040942d59f3bd243545053cd4959e85bd3d4",
+      "native": {
+        "words": 32768,
+        "count": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          12,
+          0,
+          1,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            11392,
+            51712,
+            0
+          ],
+          [
+            11394,
+            15360,
+            0
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          12,
+          0,
+          1,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            11392,
+            51712,
+            0
+          ],
+          [
+            11394,
+            15360,
+            0
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-14-rect",
+      "nativeHash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "generatedHash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-15-clear-rect",
+      "nativeHash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "generatedHash": "5a85a7c1125f70dfebe460a23ed7244806ebf22801b63c6fbdfa700464447b39",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-16-button",
+      "nativeHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "generatedHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-17-clear",
+      "nativeHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "generatedHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-18-prominent",
+      "nativeHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "generatedHash": "cc8b0159419a4754ef9258effc5e4dc5689d18b5bbea2b80e153ab76d70209f0",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "assembly-19-toggle",
+      "nativeHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "generatedHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-00-clear-rect",
+      "nativeHash": "a66e4a80355283ea70ba886ad019b798b081d59744bc49758c8457e03f872127",
+      "generatedHash": "2773ec12adfff2506c021307ceee469981d85378315a8bf3a59d9e7adea951ad",
+      "native": {
+        "words": 16384,
+        "count": [
+          40,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 40,
+        "residuals": [
+          [
+            3204,
+            5897,
+            5896
+          ],
+          [
+            3460,
+            5897,
+            5896
+          ],
+          [
+            3716,
+            5897,
+            5896
+          ],
+          [
+            3972,
+            5897,
+            5896
+          ],
+          [
+            4228,
+            5897,
+            5896
+          ],
+          [
+            4484,
+            5897,
+            5896
+          ],
+          [
+            4740,
+            5897,
+            5896
+          ],
+          [
+            4996,
+            5897,
+            5896
+          ],
+          [
+            5252,
+            5897,
+            5896
+          ],
+          [
+            5508,
+            5897,
+            5896
+          ],
+          [
+            5764,
+            5897,
+            5896
+          ],
+          [
+            6020,
+            5897,
+            5896
+          ],
+          [
+            6276,
+            5897,
+            5896
+          ],
+          [
+            6532,
+            5897,
+            5896
+          ],
+          [
+            6788,
+            5897,
+            5896
+          ],
+          [
+            7044,
+            5897,
+            5896
+          ],
+          [
+            7300,
+            5897,
+            5896
+          ],
+          [
+            7556,
+            5897,
+            5896
+          ],
+          [
+            7812,
+            5897,
+            5896
+          ],
+          [
+            8068,
+            5897,
+            5896
+          ],
+          [
+            8496,
+            5897,
+            5896
+          ],
+          [
+            8500,
+            5897,
+            5896
+          ],
+          [
+            8504,
+            5897,
+            5896
+          ],
+          [
+            8508,
+            5897,
+            5896
+          ],
+          [
+            8512,
+            5897,
+            5896
+          ],
+          [
+            8516,
+            5897,
+            5896
+          ],
+          [
+            8520,
+            5897,
+            5896
+          ],
+          [
+            8524,
+            5897,
+            5896
+          ],
+          [
+            8528,
+            5897,
+            5896
+          ],
+          [
+            8532,
+            5897,
+            5896
+          ],
+          [
+            8536,
+            5897,
+            5896
+          ],
+          [
+            8540,
+            5897,
+            5896
+          ],
+          [
+            8544,
+            5897,
+            5896
+          ],
+          [
+            8548,
+            5897,
+            5896
+          ],
+          [
+            8552,
+            5897,
+            5896
+          ],
+          [
+            8556,
+            5897,
+            5896
+          ],
+          [
+            8560,
+            5897,
+            5896
+          ],
+          [
+            8564,
+            5897,
+            5896
+          ],
+          [
+            8568,
+            5897,
+            5896
+          ],
+          [
+            8572,
+            5897,
+            5896
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          40,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 40,
+        "residuals": [
+          [
+            3204,
+            5897,
+            5896
+          ],
+          [
+            3460,
+            5897,
+            5896
+          ],
+          [
+            3716,
+            5897,
+            5896
+          ],
+          [
+            3972,
+            5897,
+            5896
+          ],
+          [
+            4228,
+            5897,
+            5896
+          ],
+          [
+            4484,
+            5897,
+            5896
+          ],
+          [
+            4740,
+            5897,
+            5896
+          ],
+          [
+            4996,
+            5897,
+            5896
+          ],
+          [
+            5252,
+            5897,
+            5896
+          ],
+          [
+            5508,
+            5897,
+            5896
+          ],
+          [
+            5764,
+            5897,
+            5896
+          ],
+          [
+            6020,
+            5897,
+            5896
+          ],
+          [
+            6276,
+            5897,
+            5896
+          ],
+          [
+            6532,
+            5897,
+            5896
+          ],
+          [
+            6788,
+            5897,
+            5896
+          ],
+          [
+            7044,
+            5897,
+            5896
+          ],
+          [
+            7300,
+            5897,
+            5896
+          ],
+          [
+            7556,
+            5897,
+            5896
+          ],
+          [
+            7812,
+            5897,
+            5896
+          ],
+          [
+            8068,
+            5897,
+            5896
+          ],
+          [
+            8496,
+            5897,
+            5896
+          ],
+          [
+            8500,
+            5897,
+            5896
+          ],
+          [
+            8504,
+            5897,
+            5896
+          ],
+          [
+            8508,
+            5897,
+            5896
+          ],
+          [
+            8512,
+            5897,
+            5896
+          ],
+          [
+            8516,
+            5897,
+            5896
+          ],
+          [
+            8520,
+            5897,
+            5896
+          ],
+          [
+            8524,
+            5897,
+            5896
+          ],
+          [
+            8528,
+            5897,
+            5896
+          ],
+          [
+            8532,
+            5897,
+            5896
+          ],
+          [
+            8536,
+            5897,
+            5896
+          ],
+          [
+            8540,
+            5897,
+            5896
+          ],
+          [
+            8544,
+            5897,
+            5896
+          ],
+          [
+            8548,
+            5897,
+            5896
+          ],
+          [
+            8552,
+            5897,
+            5896
+          ],
+          [
+            8556,
+            5897,
+            5896
+          ],
+          [
+            8560,
+            5897,
+            5896
+          ],
+          [
+            8564,
+            5897,
+            5896
+          ],
+          [
+            8568,
+            5897,
+            5896
+          ],
+          [
+            8572,
+            5897,
+            5896
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-01-rect",
+      "nativeHash": "86e757d62c249e611eb2a87effb3fa3db2f3ef35da80e3022d8d861511460df3",
+      "generatedHash": "36b84aa9ef7f1023b6d40ffe95c89943a8931972e0dbdcbd8ece08edb2ef272b",
+      "native": {
+        "words": 16384,
+        "count": [
+          20,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            8496,
+            3468,
+            3464
+          ],
+          [
+            8500,
+            3468,
+            3464
+          ],
+          [
+            8504,
+            3468,
+            3464
+          ],
+          [
+            8508,
+            3468,
+            3464
+          ],
+          [
+            8512,
+            3468,
+            3464
+          ],
+          [
+            8516,
+            3468,
+            3464
+          ],
+          [
+            8520,
+            3468,
+            3464
+          ],
+          [
+            8524,
+            3468,
+            3464
+          ],
+          [
+            8528,
+            3468,
+            3464
+          ],
+          [
+            8532,
+            3468,
+            3464
+          ],
+          [
+            8536,
+            3468,
+            3464
+          ],
+          [
+            8540,
+            3468,
+            3464
+          ],
+          [
+            8544,
+            3468,
+            3464
+          ],
+          [
+            8548,
+            3468,
+            3464
+          ],
+          [
+            8552,
+            3468,
+            3464
+          ],
+          [
+            8556,
+            3468,
+            3464
+          ],
+          [
+            8560,
+            3468,
+            3464
+          ],
+          [
+            8564,
+            3468,
+            3464
+          ],
+          [
+            8568,
+            3468,
+            3464
+          ],
+          [
+            8572,
+            3468,
+            3464
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          20,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            8496,
+            3468,
+            3464
+          ],
+          [
+            8500,
+            3468,
+            3464
+          ],
+          [
+            8504,
+            3468,
+            3464
+          ],
+          [
+            8508,
+            3468,
+            3464
+          ],
+          [
+            8512,
+            3468,
+            3464
+          ],
+          [
+            8516,
+            3468,
+            3464
+          ],
+          [
+            8520,
+            3468,
+            3464
+          ],
+          [
+            8524,
+            3468,
+            3464
+          ],
+          [
+            8528,
+            3468,
+            3464
+          ],
+          [
+            8532,
+            3468,
+            3464
+          ],
+          [
+            8536,
+            3468,
+            3464
+          ],
+          [
+            8540,
+            3468,
+            3464
+          ],
+          [
+            8544,
+            3468,
+            3464
+          ],
+          [
+            8548,
+            3468,
+            3464
+          ],
+          [
+            8552,
+            3468,
+            3464
+          ],
+          [
+            8556,
+            3468,
+            3464
+          ],
+          [
+            8560,
+            3468,
+            3464
+          ],
+          [
+            8564,
+            3468,
+            3464
+          ],
+          [
+            8568,
+            3468,
+            3464
+          ],
+          [
+            8572,
+            3468,
+            3464
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-02-clear-rect",
+      "nativeHash": "9f2f5b7609a696879e4ad69cae3e361d4066e2ad2cf142f84194bb555ac9b2ff",
+      "generatedHash": "2a0b2ab252e54dc7c1aa0c84d3dbe218b200ca3443882cba6b40ad9d3721b3b7",
+      "native": {
+        "words": 16384,
+        "count": [
+          20,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            3204,
+            5345,
+            5344
+          ],
+          [
+            3460,
+            5345,
+            5344
+          ],
+          [
+            3716,
+            5345,
+            5344
+          ],
+          [
+            3972,
+            5345,
+            5344
+          ],
+          [
+            4228,
+            5345,
+            5344
+          ],
+          [
+            4484,
+            5345,
+            5344
+          ],
+          [
+            4740,
+            5345,
+            5344
+          ],
+          [
+            4996,
+            5345,
+            5344
+          ],
+          [
+            5252,
+            5345,
+            5344
+          ],
+          [
+            5508,
+            5345,
+            5344
+          ],
+          [
+            5764,
+            5345,
+            5344
+          ],
+          [
+            6020,
+            5345,
+            5344
+          ],
+          [
+            6276,
+            5345,
+            5344
+          ],
+          [
+            6532,
+            5345,
+            5344
+          ],
+          [
+            6788,
+            5345,
+            5344
+          ],
+          [
+            7044,
+            5345,
+            5344
+          ],
+          [
+            7300,
+            5345,
+            5344
+          ],
+          [
+            7556,
+            5345,
+            5344
+          ],
+          [
+            7812,
+            5345,
+            5344
+          ],
+          [
+            8068,
+            5345,
+            5344
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          20,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            3204,
+            5345,
+            5344
+          ],
+          [
+            3460,
+            5345,
+            5344
+          ],
+          [
+            3716,
+            5345,
+            5344
+          ],
+          [
+            3972,
+            5345,
+            5344
+          ],
+          [
+            4228,
+            5345,
+            5344
+          ],
+          [
+            4484,
+            5345,
+            5344
+          ],
+          [
+            4740,
+            5345,
+            5344
+          ],
+          [
+            4996,
+            5345,
+            5344
+          ],
+          [
+            5252,
+            5345,
+            5344
+          ],
+          [
+            5508,
+            5345,
+            5344
+          ],
+          [
+            5764,
+            5345,
+            5344
+          ],
+          [
+            6020,
+            5345,
+            5344
+          ],
+          [
+            6276,
+            5345,
+            5344
+          ],
+          [
+            6532,
+            5345,
+            5344
+          ],
+          [
+            6788,
+            5345,
+            5344
+          ],
+          [
+            7044,
+            5345,
+            5344
+          ],
+          [
+            7300,
+            5345,
+            5344
+          ],
+          [
+            7556,
+            5345,
+            5344
+          ],
+          [
+            7812,
+            5345,
+            5344
+          ],
+          [
+            8068,
+            5345,
+            5344
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-03-rect",
+      "nativeHash": "9cedb5f26226076bccc3b8a946002b156b9bd811a7e17061290f1adf697b556c",
+      "generatedHash": "d056b8a05a4760e8dc0b1250c27ec0c9265620b3073de50c391c405ed62a60d4",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          4,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0.0234375,
+          2.0625,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 5,
+        "residuals": [
+          [
+            5213,
+            15368,
+            15392
+          ],
+          [
+            5457,
+            48136,
+            48160
+          ],
+          [
+            5462,
+            15392,
+            48160
+          ],
+          [
+            5465,
+            15368,
+            15392
+          ],
+          [
+            5469,
+            15368,
+            15392
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          4,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0.0234375,
+          2.0625,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 5,
+        "residuals": [
+          [
+            5213,
+            15368,
+            15392
+          ],
+          [
+            5457,
+            48136,
+            48160
+          ],
+          [
+            5462,
+            15392,
+            48160
+          ],
+          [
+            5465,
+            15368,
+            15392
+          ],
+          [
+            5469,
+            15368,
+            15392
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-04-clear-rect",
+      "nativeHash": "e14f1ced40300d66ebf1c2b74e97e800653d15c5f6816834dadfceecd4d80bd1",
+      "generatedHash": "17a5c54c076d36478085487e56a10a8476ce2ffbde7528864738614a73be8fc2",
+      "native": {
+        "words": 16384,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            5524,
+            37562,
+            37564
+          ],
+          [
+            5780,
+            37562,
+            37564
+          ],
+          [
+            6036,
+            37562,
+            37564
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          9.5367431640625e-7,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            5524,
+            37562,
+            37564
+          ],
+          [
+            5780,
+            37562,
+            37564
+          ],
+          [
+            6036,
+            37562,
+            37564
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-05-rect",
+      "nativeHash": "9b318c9d9ecb2140bbfd675b2c3cae51daec03cb1770a24576e370253c0fcfb9",
+      "generatedHash": "9b318c9d9ecb2140bbfd675b2c3cae51daec03cb1770a24576e370253c0fcfb9",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-06-clear-rect",
+      "nativeHash": "ae6666692aa2c5b51faf861923ad648e772a41f3980f2e928c5162102d35d886",
+      "generatedHash": "ae6666692aa2c5b51faf861923ad648e772a41f3980f2e928c5162102d35d886",
+      "native": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-07-rect",
+      "nativeHash": "1d6508772202664023f3ea0a868bb36473c223ffb38a5110699539ff442721be",
+      "generatedHash": "1d6508772202664023f3ea0a868bb36473c223ffb38a5110699539ff442721be",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-08-clear-rect",
+      "nativeHash": "d3e24e703f3ba894ce65822860d43f493740a179fcc89862fa8dc530db015514",
+      "generatedHash": "d3e24e703f3ba894ce65822860d43f493740a179fcc89862fa8dc530db015514",
+      "native": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-09-rect",
+      "nativeHash": "6315f57bec00844e654ff2a8e815926210cf315fc88bc11edaf2da1eec7e98de",
+      "generatedHash": "7f77ffcf6f5a37dae223c3375dd516ac7d6d19495a0a51990a6d063aadaac7f1",
+      "native": {
+        "words": 32768,
+        "count": [
+          8,
+          7,
+          5,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          20,
+          0.078125,
+          0.09375,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            7792,
+            52224,
+            52288
+          ],
+          [
+            7793,
+            47872,
+            48032
+          ],
+          [
+            7794,
+            13568,
+            13632
+          ],
+          [
+            7796,
+            52224,
+            52416
+          ],
+          [
+            7797,
+            47872,
+            47904
+          ],
+          [
+            7798,
+            14080,
+            14144
+          ],
+          [
+            7800,
+            52224,
+            52416
+          ],
+          [
+            7801,
+            47360,
+            47520
+          ],
+          [
+            7802,
+            14592,
+            14784
+          ],
+          [
+            7804,
+            52480,
+            52544
+          ],
+          [
+            7806,
+            15360,
+            15424
+          ],
+          [
+            8048,
+            52224,
+            52288
+          ],
+          [
+            8049,
+            48128,
+            48160
+          ],
+          [
+            8052,
+            52224,
+            52416
+          ],
+          [
+            8053,
+            48128,
+            48160
+          ],
+          [
+            8056,
+            52480,
+            52544
+          ],
+          [
+            8057,
+            48128,
+            48160
+          ],
+          [
+            8060,
+            52480,
+            0
+          ],
+          [
+            8061,
+            32256,
+            0
+          ],
+          [
+            8062,
+            32256,
+            0
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          8,
+          7,
+          5,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          20,
+          0.078125,
+          0.09375,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            7792,
+            52224,
+            52288
+          ],
+          [
+            7793,
+            47872,
+            48032
+          ],
+          [
+            7794,
+            13568,
+            13632
+          ],
+          [
+            7796,
+            52224,
+            52416
+          ],
+          [
+            7797,
+            47872,
+            47904
+          ],
+          [
+            7798,
+            14080,
+            14144
+          ],
+          [
+            7800,
+            52224,
+            52416
+          ],
+          [
+            7801,
+            47360,
+            47520
+          ],
+          [
+            7802,
+            14592,
+            14784
+          ],
+          [
+            7804,
+            52480,
+            52544
+          ],
+          [
+            7806,
+            15360,
+            15424
+          ],
+          [
+            8048,
+            52224,
+            52288
+          ],
+          [
+            8049,
+            48128,
+            48160
+          ],
+          [
+            8052,
+            52224,
+            52416
+          ],
+          [
+            8053,
+            48128,
+            48160
+          ],
+          [
+            8056,
+            52480,
+            52544
+          ],
+          [
+            8057,
+            48128,
+            48160
+          ],
+          [
+            8060,
+            52480,
+            0
+          ],
+          [
+            8061,
+            32256,
+            0
+          ],
+          [
+            8062,
+            32256,
+            0
+          ]
+        ]
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          21,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            8060,
+            52544,
+            0
+          ],
+          [
+            8061,
+            32256,
+            0
+          ],
+          [
+            8062,
+            32256,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "held-10-clear-rect",
+      "nativeHash": "88da5036b480c65963874db97d311e703f46beed9ba0ee70210e4af926ae6e6e",
+      "generatedHash": "88da5036b480c65963874db97d311e703f46beed9ba0ee70210e4af926ae6e6e",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-11-rect",
+      "nativeHash": "0ae0b416cb26d23d414b54aaa042216120e2c74c93fadc5d1bb21249599d23d5",
+      "generatedHash": "0ae0b416cb26d23d414b54aaa042216120e2c74c93fadc5d1bb21249599d23d5",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-12-clear-rect",
+      "nativeHash": "d9ba8a66a538a45c54d573de54ed3c31fbb47585c4aa4e007b36ebea49182912",
+      "generatedHash": "d9ba8a66a538a45c54d573de54ed3c31fbb47585c4aa4e007b36ebea49182912",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-13-rect",
+      "nativeHash": "87386659d375da443bc2fd0a2b7aecfe51d0d8f73ed2d73acc584605e0fe5087",
+      "generatedHash": "87386659d375da443bc2fd0a2b7aecfe51d0d8f73ed2d73acc584605e0fe5087",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-14-clear-rect",
+      "nativeHash": "29c42c541c1839bf1b10fa12c26f3b6da3a73dabec0c67bdeca3d93dc6cde559",
+      "generatedHash": "29c42c541c1839bf1b10fa12c26f3b6da3a73dabec0c67bdeca3d93dc6cde559",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-15-rect",
+      "nativeHash": "fcb8c6404dbf7bd132cd0c7532b807f0eb57c946370606556057b6cc46d088e3",
+      "generatedHash": "fcb8c6404dbf7bd132cd0c7532b807f0eb57c946370606556057b6cc46d088e3",
+      "native": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-16-clear-rect",
+      "nativeHash": "ce510bb40abd0502ee831a9e11be62cc33f87ea2f59c858a44aa9c465bc0b46c",
+      "generatedHash": "ce510bb40abd0502ee831a9e11be62cc33f87ea2f59c858a44aa9c465bc0b46c",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-17-rect",
+      "nativeHash": "339541bd8651b5b0bb222a3bd61a0285401a61b6d664f84e91ca97b79e7ad83b",
+      "generatedHash": "339541bd8651b5b0bb222a3bd61a0285401a61b6d664f84e91ca97b79e7ad83b",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-18-clear-rect",
+      "nativeHash": "cacc5f1e5db4fe4c73839fb87a061eb0ef514cedd0f510f932c2532c281f777d",
+      "generatedHash": "cacc5f1e5db4fe4c73839fb87a061eb0ef514cedd0f510f932c2532c281f777d",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-19-rect",
+      "nativeHash": "eb843d6fff97e18ea13eb75192b46d45b454e3ea6d53a6651593c1a151f6de1f",
+      "generatedHash": "aa2af4b4e8216338665e84f516cc8b864dd16a7b6ac34d791bdae0837c91d209",
+      "native": {
+        "words": 16384,
+        "count": [
+          28,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.0078125,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 28,
+        "residuals": [
+          [
+            2688,
+            47096,
+            47104
+          ],
+          [
+            2692,
+            47096,
+            47104
+          ],
+          [
+            2696,
+            3380,
+            3372
+          ],
+          [
+            2700,
+            15352,
+            15360
+          ],
+          [
+            2944,
+            48632,
+            48640
+          ],
+          [
+            2948,
+            48120,
+            48128
+          ],
+          [
+            2952,
+            3384,
+            3376
+          ],
+          [
+            2956,
+            15352,
+            15360
+          ],
+          [
+            3208,
+            3376,
+            3372
+          ],
+          [
+            3464,
+            3376,
+            3372
+          ],
+          [
+            3720,
+            3376,
+            3372
+          ],
+          [
+            3976,
+            3376,
+            3372
+          ],
+          [
+            4232,
+            3376,
+            3372
+          ],
+          [
+            4488,
+            3376,
+            3372
+          ],
+          [
+            4744,
+            3376,
+            3372
+          ],
+          [
+            5000,
+            3376,
+            3372
+          ],
+          [
+            5256,
+            3376,
+            3372
+          ],
+          [
+            5512,
+            3376,
+            3372
+          ],
+          [
+            5768,
+            3376,
+            3372
+          ],
+          [
+            6024,
+            3376,
+            3372
+          ],
+          [
+            6280,
+            3376,
+            3372
+          ],
+          [
+            6536,
+            3376,
+            3372
+          ],
+          [
+            6792,
+            3376,
+            3372
+          ],
+          [
+            7048,
+            3376,
+            3372
+          ],
+          [
+            7304,
+            3376,
+            3372
+          ],
+          [
+            7560,
+            3376,
+            3372
+          ],
+          [
+            7816,
+            3376,
+            3372
+          ],
+          [
+            8072,
+            3376,
+            3372
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          28,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.0078125,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 28,
+        "residuals": [
+          [
+            2688,
+            47096,
+            47104
+          ],
+          [
+            2692,
+            47096,
+            47104
+          ],
+          [
+            2696,
+            3380,
+            3372
+          ],
+          [
+            2700,
+            15352,
+            15360
+          ],
+          [
+            2944,
+            48632,
+            48640
+          ],
+          [
+            2948,
+            48120,
+            48128
+          ],
+          [
+            2952,
+            3384,
+            3376
+          ],
+          [
+            2956,
+            15352,
+            15360
+          ],
+          [
+            3208,
+            3376,
+            3372
+          ],
+          [
+            3464,
+            3376,
+            3372
+          ],
+          [
+            3720,
+            3376,
+            3372
+          ],
+          [
+            3976,
+            3376,
+            3372
+          ],
+          [
+            4232,
+            3376,
+            3372
+          ],
+          [
+            4488,
+            3376,
+            3372
+          ],
+          [
+            4744,
+            3376,
+            3372
+          ],
+          [
+            5000,
+            3376,
+            3372
+          ],
+          [
+            5256,
+            3376,
+            3372
+          ],
+          [
+            5512,
+            3376,
+            3372
+          ],
+          [
+            5768,
+            3376,
+            3372
+          ],
+          [
+            6024,
+            3376,
+            3372
+          ],
+          [
+            6280,
+            3376,
+            3372
+          ],
+          [
+            6536,
+            3376,
+            3372
+          ],
+          [
+            6792,
+            3376,
+            3372
+          ],
+          [
+            7048,
+            3376,
+            3372
+          ],
+          [
+            7304,
+            3376,
+            3372
+          ],
+          [
+            7560,
+            3376,
+            3372
+          ],
+          [
+            7816,
+            3376,
+            3372
+          ],
+          [
+            8072,
+            3376,
+            3372
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-20-clear-rect",
+      "nativeHash": "7b6ec91487743d321f89d38b2bb25c2262e0987d48186124d67d00b3b2f2eace",
+      "generatedHash": "7b6ec91487743d321f89d38b2bb25c2262e0987d48186124d67d00b3b2f2eace",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-21-rect",
+      "nativeHash": "b8bd74d35fa9e55b6303018cc44ca7a5a476888d4b1e9f8fccd60bf53c608c39",
+      "generatedHash": "b8bd74d35fa9e55b6303018cc44ca7a5a476888d4b1e9f8fccd60bf53c608c39",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-22-clear-rect",
+      "nativeHash": "71cdf95b8fca0ac7ebf5ca92ae9590f5e967408e9f32c4026598fd255f7a19e9",
+      "generatedHash": "71cdf95b8fca0ac7ebf5ca92ae9590f5e967408e9f32c4026598fd255f7a19e9",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-23-rect",
+      "nativeHash": "86233fcbfd661d48293aeccaf9fa7f787a4c70fa13cb98230d9b0b135797d531",
+      "generatedHash": "0dbd56bfd6d7c814494f22631683ae2023b95d038dae0c74ee8785647a8e38d3",
+      "native": {
+        "words": 16384,
+        "count": [
+          8,
+          7,
+          5,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          10,
+          0.09375,
+          0.125,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            5712,
+            51200,
+            51392
+          ],
+          [
+            5713,
+            48128,
+            48192
+          ],
+          [
+            5716,
+            51456,
+            51520
+          ],
+          [
+            5717,
+            48128,
+            48192
+          ],
+          [
+            5720,
+            51456,
+            0
+          ],
+          [
+            5721,
+            32256,
+            0
+          ],
+          [
+            5722,
+            32256,
+            0
+          ],
+          [
+            5724,
+            51456,
+            51520
+          ],
+          [
+            5725,
+            15360,
+            15424
+          ],
+          [
+            5968,
+            51200,
+            51392
+          ],
+          [
+            5969,
+            47872,
+            47936
+          ],
+          [
+            5970,
+            46848,
+            46976
+          ],
+          [
+            5972,
+            51456,
+            51520
+          ],
+          [
+            5973,
+            47360,
+            47552
+          ],
+          [
+            5974,
+            47360,
+            47488
+          ],
+          [
+            5976,
+            51456,
+            51520
+          ],
+          [
+            5978,
+            48128,
+            48256
+          ],
+          [
+            5980,
+            51456,
+            51520
+          ],
+          [
+            5981,
+            14592,
+            14784
+          ],
+          [
+            5982,
+            47360,
+            47488
+          ]
+        ]
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          8,
+          7,
+          5,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          10,
+          0.09375,
+          0.125,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 20,
+        "residuals": [
+          [
+            5712,
+            51200,
+            51392
+          ],
+          [
+            5713,
+            48128,
+            48192
+          ],
+          [
+            5716,
+            51456,
+            51520
+          ],
+          [
+            5717,
+            48128,
+            48192
+          ],
+          [
+            5720,
+            51456,
+            0
+          ],
+          [
+            5721,
+            32256,
+            0
+          ],
+          [
+            5722,
+            32256,
+            0
+          ],
+          [
+            5724,
+            51456,
+            51520
+          ],
+          [
+            5725,
+            15360,
+            15424
+          ],
+          [
+            5968,
+            51200,
+            51392
+          ],
+          [
+            5969,
+            47872,
+            47936
+          ],
+          [
+            5970,
+            46848,
+            46976
+          ],
+          [
+            5972,
+            51456,
+            51520
+          ],
+          [
+            5973,
+            47360,
+            47552
+          ],
+          [
+            5974,
+            47360,
+            47488
+          ],
+          [
+            5976,
+            51456,
+            51520
+          ],
+          [
+            5978,
+            48128,
+            48256
+          ],
+          [
+            5980,
+            51456,
+            51520
+          ],
+          [
+            5981,
+            14592,
+            14784
+          ],
+          [
+            5982,
+            47360,
+            47488
+          ]
+        ]
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          11.4375,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            5720,
+            51640,
+            0
+          ],
+          [
+            5721,
+            32256,
+            0
+          ],
+          [
+            5722,
+            32256,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "held-24-button",
+      "nativeHash": "37a3c655762cde58972f8a6a3f7048dd1ae708ab14bf886cfc0139c00a7f33d7",
+      "generatedHash": "37a3c655762cde58972f8a6a3f7048dd1ae708ab14bf886cfc0139c00a7f33d7",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-25-clear",
+      "nativeHash": "e86b6e97f550cde2e59a69e2b0c5eca41509d6842fc2c92697f172a464477b9e",
+      "generatedHash": "e86b6e97f550cde2e59a69e2b0c5eca41509d6842fc2c92697f172a464477b9e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-26-prominent",
+      "nativeHash": "e82f66f3bcddd84109bf271f5adb724e231be44c3d3bd32014f974a7737a742d",
+      "generatedHash": "e82f66f3bcddd84109bf271f5adb724e231be44c3d3bd32014f974a7737a742d",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-27-button",
+      "nativeHash": "6841701d61c7379a4d8d20fa52bd2ff31354d48031fac84282fbf8b27af90d6b",
+      "generatedHash": "bccd6a5d2c1c7fafc475c4bc4fdb86f285d48b612a53efc98643588c5b89465a",
+      "native": {
+        "words": 32768,
+        "count": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            10280,
+            4440,
+            4432
+          ],
+          [
+            10792,
+            4440,
+            4432
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 2,
+        "residuals": [
+          [
+            10280,
+            4440,
+            4432
+          ],
+          [
+            10792,
+            4440,
+            4432
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-28-clear",
+      "nativeHash": "d9841e9a6022335b5b88d11b649f042e8544c74029e8386f415d6d25190dec51",
+      "generatedHash": "d9841e9a6022335b5b88d11b649f042e8544c74029e8386f415d6d25190dec51",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-29-prominent",
+      "nativeHash": "f2858a48d5cf5daa01f8f7fd1d192420ee5175050545f32965b34415807ba2f0",
+      "generatedHash": "f2858a48d5cf5daa01f8f7fd1d192420ee5175050545f32965b34415807ba2f0",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-30-button",
+      "nativeHash": "4f2e1d8ebdcd87d356f24f7d736131722e336f5b113148fab9441dd3613fbd71",
+      "generatedHash": "4f2e1d8ebdcd87d356f24f7d736131722e336f5b113148fab9441dd3613fbd71",
+      "native": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-31-clear",
+      "nativeHash": "d8c0eb1b8fb531461261b702915e400b6006199091d4f21db740ae68280fbe1c",
+      "generatedHash": "d8c0eb1b8fb531461261b702915e400b6006199091d4f21db740ae68280fbe1c",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-32-prominent",
+      "nativeHash": "bdd0ae6f76ae8412d454d3e8cb7bbbd9605a78eb8e97e2fd57bc6efc332a7794",
+      "generatedHash": "bdd0ae6f76ae8412d454d3e8cb7bbbd9605a78eb8e97e2fd57bc6efc332a7794",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-33-button",
+      "nativeHash": "e5d7efd2b540360451bf0b0427e54a7a2dad416d272c7dd3d7c837cd32b3383a",
+      "generatedHash": "e5d7efd2b540360451bf0b0427e54a7a2dad416d272c7dd3d7c837cd32b3383a",
+      "native": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 16384,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-34-clear",
+      "nativeHash": "db1c6c06353d8243096989d18b5ebecfd6548228f3160305cc89e6e7fd2f89c3",
+      "generatedHash": "fd8d430a52bdeaf2d0201e13cb97a40a186889dc3724621efe945763aa4c67ed",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          24,
+          2,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0.000003814697265625,
+          0.00048828125,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 26,
+        "residuals": [
+          [
+            2337,
+            674,
+            673
+          ],
+          [
+            2849,
+            711,
+            709
+          ],
+          [
+            3361,
+            752,
+            750
+          ],
+          [
+            3390,
+            15213,
+            15214
+          ],
+          [
+            3873,
+            797,
+            795
+          ],
+          [
+            4385,
+            850,
+            842
+          ],
+          [
+            6433,
+            1146,
+            1138
+          ],
+          [
+            6945,
+            1254,
+            1250
+          ],
+          [
+            7457,
+            1386,
+            1378
+          ],
+          [
+            8481,
+            1754,
+            1746
+          ],
+          [
+            8993,
+            2022,
+            2018
+          ],
+          [
+            10017,
+            2486,
+            2482
+          ],
+          [
+            11553,
+            4170,
+            4162
+          ],
+          [
+            13089,
+            4170,
+            4162
+          ],
+          [
+            14625,
+            2486,
+            2482
+          ],
+          [
+            15649,
+            2022,
+            2018
+          ],
+          [
+            16161,
+            1754,
+            1746
+          ],
+          [
+            17185,
+            1386,
+            1378
+          ],
+          [
+            17697,
+            1254,
+            1250
+          ],
+          [
+            18209,
+            1146,
+            1138
+          ],
+          [
+            20257,
+            850,
+            842
+          ],
+          [
+            20769,
+            797,
+            795
+          ],
+          [
+            21281,
+            752,
+            750
+          ],
+          [
+            21310,
+            47981,
+            47982
+          ],
+          [
+            21793,
+            711,
+            709
+          ],
+          [
+            22305,
+            674,
+            673
+          ]
+        ]
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          24,
+          2,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0.000003814697265625,
+          0.00048828125,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 26,
+        "residuals": [
+          [
+            2337,
+            674,
+            673
+          ],
+          [
+            2849,
+            711,
+            709
+          ],
+          [
+            3361,
+            752,
+            750
+          ],
+          [
+            3390,
+            15213,
+            15214
+          ],
+          [
+            3873,
+            797,
+            795
+          ],
+          [
+            4385,
+            850,
+            842
+          ],
+          [
+            6433,
+            1146,
+            1138
+          ],
+          [
+            6945,
+            1254,
+            1250
+          ],
+          [
+            7457,
+            1386,
+            1378
+          ],
+          [
+            8481,
+            1754,
+            1746
+          ],
+          [
+            8993,
+            2022,
+            2018
+          ],
+          [
+            10017,
+            2486,
+            2482
+          ],
+          [
+            11553,
+            4170,
+            4162
+          ],
+          [
+            13089,
+            4170,
+            4162
+          ],
+          [
+            14625,
+            2486,
+            2482
+          ],
+          [
+            15649,
+            2022,
+            2018
+          ],
+          [
+            16161,
+            1754,
+            1746
+          ],
+          [
+            17185,
+            1386,
+            1378
+          ],
+          [
+            17697,
+            1254,
+            1250
+          ],
+          [
+            18209,
+            1146,
+            1138
+          ],
+          [
+            20257,
+            850,
+            842
+          ],
+          [
+            20769,
+            797,
+            795
+          ],
+          [
+            21281,
+            752,
+            750
+          ],
+          [
+            21310,
+            47981,
+            47982
+          ],
+          [
+            21793,
+            711,
+            709
+          ],
+          [
+            22305,
+            674,
+            673
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-35-prominent",
+      "nativeHash": "9fde20883e10b5e7b80508a41ef2b054d866fde168e9843c4305c1c84545e6d9",
+      "generatedHash": "ddf6909ceb1de645127cd10be345cb1e781927c0b59bb445420d82656881f5d6",
+      "native": {
+        "words": 49152,
+        "count": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.0009765625,
+          0,
+          0.00390625,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            9712,
+            49014,
+            49013
+          ],
+          [
+            21242,
+            47907,
+            47915
+          ],
+          [
+            25120,
+            8571,
+            8570
+          ]
+        ]
+      },
+      "generic": {
+        "words": 49152,
+        "count": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.0009765625,
+          0,
+          0.00390625,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            9712,
+            49014,
+            49013
+          ],
+          [
+            21242,
+            47907,
+            47915
+          ],
+          [
+            25120,
+            8571,
+            8570
+          ]
+        ]
+      },
+      "independentToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-36-button",
+      "nativeHash": "5a95cf392d44e4fecc65d833a176048e5b170130d39990358edae98dac6aaf25",
+      "generatedHash": "5a95cf392d44e4fecc65d833a176048e5b170130d39990358edae98dac6aaf25",
+      "native": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-37-clear",
+      "nativeHash": "0ab5065c4f3ecbb75bed17a36b0f38447026a665b96675fdd6f5a5caf009c621",
+      "generatedHash": "0ab5065c4f3ecbb75bed17a36b0f38447026a665b96675fdd6f5a5caf009c621",
+      "native": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-38-prominent",
+      "nativeHash": "d2302f3b7987be1b9699f57360099d7a7e3fbdc82a07307ded1b4d11d39f8605",
+      "generatedHash": "d2302f3b7987be1b9699f57360099d7a7e3fbdc82a07307ded1b4d11d39f8605",
+      "native": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "held-39-toggle",
+      "nativeHash": "dec5965618ea891c0817310340165069621538d1ab270eb2e65c2497763fe037",
+      "generatedHash": "dec5965618ea891c0817310340165069621538d1ab270eb2e65c2497763fe037",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "generic": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      },
+      "independentLosslessToGeneric": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "prior-clear-regular",
+      "nativeHash": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+      "generatedHash": "792efed5c83cb7c2ef26000ba1676c5aa87f9124ccf38e11c4408e65b4934d73",
+      "native": {
+        "words": 32768,
+        "count": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.000003814697265625,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 3,
+        "residuals": [
+          [
+            11600,
+            33728,
+            33792
+          ],
+          [
+            12112,
+            33728,
+            33792
+          ],
+          [
+            12624,
+            33736,
+            33800
+          ]
+        ]
+      }
+    },
+    {
+      "name": "prior-clear-large",
+      "nativeHash": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+      "generatedHash": "4215bbbe9708aa977ea6852617d3af0ddb36e0de98714874028ca23671eba866",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          42,
+          2,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0.00000762939453125,
+          0.00048828125,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 44,
+        "residuals": [
+          [
+            1833,
+            642,
+            638
+          ],
+          [
+            2345,
+            674,
+            671
+          ],
+          [
+            2857,
+            711,
+            707
+          ],
+          [
+            3369,
+            752,
+            748
+          ],
+          [
+            3398,
+            15213,
+            15214
+          ],
+          [
+            3881,
+            797,
+            793
+          ],
+          [
+            4393,
+            850,
+            842
+          ],
+          [
+            4905,
+            906,
+            902
+          ],
+          [
+            5417,
+            974,
+            970
+          ],
+          [
+            5929,
+            1050,
+            1046
+          ],
+          [
+            6441,
+            1146,
+            1138
+          ],
+          [
+            6953,
+            1254,
+            1246
+          ],
+          [
+            7465,
+            1386,
+            1378
+          ],
+          [
+            7977,
+            1546,
+            1538
+          ],
+          [
+            8489,
+            1754,
+            1746
+          ],
+          [
+            9001,
+            2022,
+            2014
+          ],
+          [
+            9513,
+            2218,
+            2214
+          ],
+          [
+            10025,
+            2486,
+            2478
+          ],
+          [
+            10537,
+            2902,
+            2894
+          ],
+          [
+            11049,
+            3362,
+            3358
+          ],
+          [
+            11561,
+            4170,
+            4162
+          ],
+          [
+            12073,
+            5738,
+            5730
+          ],
+          [
+            12585,
+            5738,
+            5730
+          ],
+          [
+            13097,
+            4170,
+            4162
+          ],
+          [
+            13609,
+            3362,
+            3358
+          ],
+          [
+            14121,
+            2902,
+            2894
+          ],
+          [
+            14633,
+            2486,
+            2478
+          ],
+          [
+            15145,
+            2218,
+            2214
+          ],
+          [
+            15657,
+            2022,
+            2014
+          ],
+          [
+            16169,
+            1754,
+            1746
+          ],
+          [
+            16681,
+            1546,
+            1538
+          ],
+          [
+            17193,
+            1386,
+            1378
+          ],
+          [
+            17705,
+            1254,
+            1246
+          ],
+          [
+            18217,
+            1146,
+            1138
+          ],
+          [
+            18729,
+            1050,
+            1046
+          ],
+          [
+            19241,
+            974,
+            970
+          ],
+          [
+            19753,
+            906,
+            902
+          ],
+          [
+            20265,
+            850,
+            842
+          ],
+          [
+            20777,
+            797,
+            793
+          ],
+          [
+            21289,
+            752,
+            748
+          ],
+          [
+            21318,
+            47981,
+            47982
+          ],
+          [
+            21801,
+            711,
+            707
+          ],
+          [
+            22313,
+            674,
+            671
+          ],
+          [
+            22825,
+            642,
+            638
+          ]
+        ]
+      }
+    },
+    {
+      "name": "prior-glass-segment-regular",
+      "nativeHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+      "generatedHash": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+      "native": {
+        "words": 49152,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "prior-glass-segment-large",
+      "nativeHash": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+      "generatedHash": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+      "native": {
+        "words": 65536,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "prior-glass-toggle-regular",
+      "nativeHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "generatedHash": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    },
+    {
+      "name": "prior-glass-toggle-large",
+      "nativeHash": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+      "generatedHash": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+      "native": {
+        "words": 32768,
+        "count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "nonfinite": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "residuals": []
+      }
+    }
+  ],
+  "sourceHashes": {
+    "web/sampled-control-mesh-v1.mjs": "ce12282fe3934b205eb22516068bc7c3dcbe83e77b91104d84c58e2ff17c42b4",
+    "web/sampled-control-allocation-v2.mjs": "980128622211109cb49b5361fc782e4dfdfbb9bd2a7e1f2ae29ef795435ea034",
+    "web/native-field.mjs": "9a985ace6901a04796e59fb1e71e7e427eb29f565f47de7025f29ddd2a8d2cca",
+    "rust/sampled_control_mesh.rs": "d8eaf2b3097e0920ab23d5539f4441be70b2ebf5efa36422436ea01aa9812d28",
+    "tests/control_compressed_mesh_v1.rs": "f5001b38c47850d41505a9f1207b4cb2952aee916fa8dd6101aed4ca70b5601e",
+    "native/compositor-lineage-v1/Trace.m": "bfd459b788474c63bb80ad5c76952e8c40ed733060eec13fa47aa79fe9087f1f",
+    "native/compositor-lineage-v1/Trace.h": "1e32b4d5a9f67ceaa3cba617ef01f9a24ef99ee019a363c3b9668ed87901eb04",
+    "evidence/qualification/control-offscreen-state-lineage-v1/observations.json.gz": "c2a088884eaa7e6259aa46a67d6061f62cf2694451f5aac2ab080a302799c579",
+    "evidence/qualification/control-compressed-mesh-v1/AssemblyCompression.swift": "d473d9bce2189f8e1c558722d24a1a869dcb254237d7d2327c171740413f61ba",
+    "evidence/qualification/control-compressed-mesh-v1/AssemblyCompressionInitial.swift": "75d9aceb9e3da005cb47c4972f7f823df2af6dec563a9ca8a78bcd5b37a8ca41",
+    "evidence/qualification/control-compressed-mesh-v1/AssemblyYUp.swift": "e5794fe68086992cd2ce5b43339915af1797797c3dac71a39b938f47fd9c2276",
+    "evidence/qualification/control-compressed-mesh-v1/CompressionHeld.swift": "0266db2a9982d174c281169a49869bd5951dc5baac211e81b6e68f13a8cbaad3",
+    "evidence/qualification/control-compressed-mesh-v1/CompressionMetadata.swift": "8653eb16c0fe436b7383d550a690de1f16aeff6c0260e6b862a289e4a13547af",
+    "evidence/qualification/control-compressed-mesh-v1/CompressionProbe.swift": "1c2380b736b3518deb6c1d640229cf37b00761a8c9ef3ef2fcfdd14423f0dca1",
+    "evidence/qualification/control-compressed-mesh-v1/IndependentAssembly.swift": "d0c485c90b3fdcdde81485c7bb830704b772385972b973adb375145415ac881f",
+    "evidence/qualification/control-compressed-mesh-v1/IndependentAssemblyMix.swift": "04a6b62e25ff86da5a76a70ae1e0883cea2a3b3307923762dcff1300837bb549",
+    "evidence/qualification/control-compressed-mesh-v1/PlannedAssembly.swift": "e22f9e7e204b73c2e0aa4e45162f7a5f46a39ecab9618e5ce8aaf77ce0d5fbd8",
+    "evidence/qualification/control-compressed-mesh-v1/TraceMetadata.m": "2aeb697d0c2422e312a949af319f6c649dcf6e552c2fb8a259e2dc2210709755",
+    "evidence/qualification/control-compressed-mesh-v1/assembly.json.gz": "ab94b995e90ba490373924f74568a03f901afe3b83123a66ef5098c967bb74b5",
+    "evidence/qualification/control-compressed-mesh-v1/compression.json.gz": "aefde49a76675c69e3aff7883c98465db4ca797b82ee94f7f13d99dfa02c2af0",
+    "evidence/qualification/control-compressed-mesh-v1/mesh.tsv": "dfec017fe7c68d3c531fdd12f09eb0d1181758d5baf47ab35f1c2a0eb43464eb",
+    "evidence/qualification/control-compressed-mesh-v1/native.json.gz": "4e5a6c585a242b511e5e265ea4ca6a5af9cacbb3966759358057f81bfb9c6448"
+  }
+}
