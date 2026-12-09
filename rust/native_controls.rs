@@ -1764,6 +1764,8 @@ fn layout_impl(
         } else {
             native_button_radius(h)?
         }
+    } else if h == 28. {
+        14.
     } else {
         6. * k
     };
@@ -1909,14 +1911,19 @@ fn layout_impl(
                 {
                     continue;
                 }
+                let (dy, dh, dw) = match (s.kind, h) {
+                    (Kind::Segmented, 20.) => (4., 12., 1.),
+                    (Kind::Segmented, 28.) => (5., 18., 1.),
+                    _ => (5. * k, 14. * k, k),
+                };
                 q(
                     &format!("divider-{j}"),
                     if exact_items {
-                        [l.items[left][0] + l.items[left][2], y + 5. * k, 1., 14. * k]
+                        [l.items[left][0] + l.items[left][2], y + dy, 1., dh]
                     } else {
-                        [x + j as f64 * sw, y + 5. * k, k.min(sw * 0.1), 14. * k]
+                        [x + j as f64 * sw, y + dy, dw.min(sw * 0.1), dh]
                     },
-                    k / 2.,
+                    dw / 2.,
                     n(oa),
                     1.,
                 )?;
@@ -1924,10 +1931,35 @@ fn layout_impl(
         }
         Kind::Toggle | Kind::GlassToggle => {
             // Observed normal switch dimensions, continuous logical scaling and fixed travel.
-            let tw = w.min(32. * k) + 18. * k * p.thumb_progress[0];
-            let th = (20. + 11. * p.thumb_progress[1]) * k;
+            let measured = if s.kind == Kind::Toggle || h == 20. || h == 28. {
+                [
+                    (36., 16., 21., 13., 12.),
+                    (44., 20., 26., 16., 14.),
+                    (54., 24., 32., 20., 18.),
+                    (64., 28., 38., 24., 22.),
+                ]
+                .into_iter()
+                .find(|v| v.0 == w && v.1 == h)
+            } else {
+                None
+            };
+            let (rest_w, rest_h, travel) = measured.map(|v| (v.2, v.3, v.4)).unwrap_or((
+                w.min(32. * k),
+                20. * k,
+                (w - 36. * k).max(0.),
+            ));
+            let tw = rest_w + 18. * k * p.thumb_progress[0];
+            let th = if measured.is_some() && h != 24. {
+                rest_h + 11. * k * p.thumb_progress[1]
+            } else {
+                (20. + 11. * p.thumb_progress[1]) * k
+            };
             let ty = y + (h - th) / 2.;
-            let edge = (w / 2.).min(18. * k);
+            let edge = if measured.is_some() {
+                (w - travel) / 2.
+            } else {
+                (w / 2.).min(18. * k)
+            };
             let v = if s.rtl { 1. - p.value } else { p.value };
             let cx = x + edge + (w - 2. * edge) * v;
             let thumb = [cx - tw / 2., ty, tw, th];
@@ -1979,9 +2011,20 @@ fn layout_impl(
         }
         Kind::Slider => {
             let k = h / 16.;
-            let tw = native_slider
-                .map(|(r, _)| r[2])
-                .unwrap_or_else(|| w.min((20. + 5. * p.thumb_progress[0]) * k));
+            let (rest_w, bar_h) = match h {
+                12. => (16., 4.),
+                14. => (18., 4.),
+                16. => (20., 6.),
+                20. => (24., 6.),
+                _ => (20. * k, 6. * k),
+            };
+            let tw = native_slider.map(|(r, _)| r[2]).unwrap_or_else(|| {
+                w.min(if matches!(h, 12. | 14. | 20.) {
+                    rest_w + 5. * k * p.thumb_progress[0]
+                } else {
+                    (20. + 5. * p.thumb_progress[0]) * k
+                })
+            });
             let th = (16. + 4. * p.thumb_progress[1]) * k;
             let tk = th / 16.;
             let ty = y + (h - th) / 2.;
@@ -1989,9 +2032,13 @@ fn layout_impl(
             let cx = native_slider
                 .map(|(r, _)| r[0] + tw / 2.)
                 .unwrap_or_else(|| x + tw / 2. + (w - tw) * v);
-            let track = native_slider
-                .map(|(_, r)| r)
-                .unwrap_or([x, y + 5. * k, w, 6. * k]);
+            let track = native_slider.map(|(_, r)| r).unwrap_or_else(|| {
+                if matches!(h, 12. | 14. | 20.) {
+                    [x, y + (h - bar_h) / 2., w, bar_h]
+                } else {
+                    [x, y + 5. * k, w, 6. * k]
+                }
+            });
             let fill = if s.rtl {
                 [cx, track[1], x + w - cx, track[3]]
             } else {
@@ -2000,11 +2047,7 @@ fn layout_impl(
             let thumb = native_slider
                 .map(|(r, _)| r)
                 .unwrap_or([cx - tw / 2., ty, tw, th]);
-            let radius = if native_slider.is_some() {
-                track[3] / 2.
-            } else {
-                3. * k
-            };
+            let radius = track[3] / 2.;
             l.track = Some(track);
             l.thumb = Some(thumb);
             q("track", track, radius, n(oa), 1.)?;

@@ -629,3 +629,80 @@ fn glass_toolbar_and_toggle_witnesses() {
         );
     }
 }
+
+#[test]
+fn native_control_size_refinement() {
+    for (w, h, kw, kh, travel) in [
+        (36., 16., 21., 13., 12.),
+        (44., 20., 26., 16., 14.),
+        (54., 24., 32., 20., 18.),
+        (64., 28., 38., 24., 22.),
+    ] {
+        for rtl in [false, true] {
+            for value in [0., 1.] {
+                let mut s = State::new(Kind::Toggle);
+                s.rtl = rtl;
+                s.reduce_motion = true;
+                s = s
+                    .advance(
+                        Event::Set,
+                        0.,
+                        Input {
+                            value: Some(value),
+                            ..Input::default()
+                        },
+                    )
+                    .unwrap();
+                let l = layout(&s, 0., LayoutOptions::new([0., 0., w, h])).unwrap();
+                let p = if rtl { 1. - value } else { value };
+                assert_eq!(
+                    l.thumb,
+                    Some([(w - travel - kw) / 2. + travel * p, (h - kh) / 2., kw, kh])
+                );
+                assert_eq!(l.track, Some([0., 0., w, h]));
+            }
+        }
+    }
+    for (h, kw, bh) in [
+        (12., 16., 4.),
+        (14., 18., 4.),
+        (16., 20., 6.),
+        (20., 24., 6.),
+    ] {
+        let s = State::new(Kind::Slider);
+        let l = layout(&s, 0., LayoutOptions::new([0., 0., 240., h])).unwrap();
+        assert_eq!(l.thumb, Some([(240. - kw) * 0.25, 0., kw, h]));
+        assert_eq!(l.track, Some([0., (h - bh) / 2., 240., bh]));
+    }
+}
+
+#[test]
+fn native_segment_and_wrapped_switch_size_refinement() {
+    for (w, h, kw, kh, travel) in [(44., 20., 26., 16., 14.), (64., 28., 38., 24., 22.)] {
+        let s = State::new(Kind::GlassToggle);
+        let l = layout(&s, 0., LayoutOptions::new([0., 0., w, h])).unwrap();
+        assert_eq!(
+            l.thumb,
+            Some([(w - travel - kw) / 2., (h - kh) / 2., kw, kh])
+        );
+    }
+    for (h, radius, dy, dh) in [(20., 5., 4., 12.), (28., 14., 5., 18.)] {
+        for kind in [Kind::Segmented, Kind::Dropdown] {
+            let s = State::new(kind);
+            let l = layout(&s, 0., LayoutOptions::new([0., 0., 240., h])).unwrap();
+            assert_eq!(
+                l.solid.iter().find(|v| v.id == "base").unwrap().radius,
+                radius
+            );
+            if kind == Kind::Segmented {
+                let d = l
+                    .solid
+                    .iter()
+                    .find(|v| v.id.starts_with("divider-"))
+                    .unwrap();
+                assert_eq!(d.radius, 0.5);
+                assert_eq!(d.rect[1..], [dy, 1., dh]);
+            }
+        }
+    }
+}
