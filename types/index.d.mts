@@ -242,6 +242,8 @@ export function renderAirUnionFrame(group:readonly Surface[],spacing:number,sour
 export const AIR_LPH_EPSILON:number;
 export function continuousAirLOD(x:number):number;
 export function airCoverage(distance:number,fwidth:number,opacity?:number):number;
+/** Explicit finite sampled-SDF coverage from resolved half words; not a native geometry or derivative producer. */
+export function sampledSdfCoverageWordV1(distanceWord:number,derivativeWidthWord:number,opacityWord:number):number;
 export function airLPHFace(sample:Vec4,rows:readonly number[],opacity?:number):RGBA;
 export function airLPHBackground(sample:Vec4,rows:readonly number[]):RGBA;
 export function airLPHComposite(shadow:Vec4,face:Vec4,coverage:number,options?:Partial<Pick<AirUniforms,"holdingOpacity"|"holdingStart"|"holdingEnd"|"holdingWhite"|"clampLimit"|"preserveHue"|"edr">>&{distance?:number}):RGBA;

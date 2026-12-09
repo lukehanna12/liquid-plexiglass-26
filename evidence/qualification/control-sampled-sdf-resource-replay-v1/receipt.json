@@ -1,0 +1,189 @@
+{
+  "cases": 12,
+  "coverageTuples": 4258,
+  "details": [
+    {
+      "name": "clear-6-0",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "clear",
+        "seq": 321,
+        "sha256": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+        "texture": 44
+      },
+      "outputHash": "b28203953dfa4ef516fa7a3fca18cbd7605b4886e2205cb40169f3a99ad9e639",
+      "partialSamples": 88,
+      "words": 32768
+    },
+    {
+      "name": "clear-6-1",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "clear",
+        "seq": 321,
+        "sha256": "f365c1e7d3c604ca7d1dffdecafc5febabf8e009cac70628b0fcfadbac8f41d4",
+        "texture": 44
+      },
+      "outputHash": "2a9e068f30731532532d36db77316fc4703a2546836aa420c91b40b34f7a5504",
+      "partialSamples": 88,
+      "words": 32768
+    },
+    {
+      "name": "clear-12-0",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "clear",
+        "seq": 579,
+        "sha256": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+        "texture": 44
+      },
+      "outputHash": "220fb55d6b9c950db0927d5c2ab6ee91fbbd0c73117863a69fd453f94a7f0de9",
+      "partialSamples": 146,
+      "words": 32768
+    },
+    {
+      "name": "clear-12-1",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "clear",
+        "seq": 579,
+        "sha256": "88f34c3b2765be1f194a35f8cf1a349b0d4aa85898b595b742d62ca1c3c587ac",
+        "texture": 44
+      },
+      "outputHash": "e79415bf1df1e472bd7afdf9faca83b3746a64af3677545124479ed392665856",
+      "partialSamples": 146,
+      "words": 32768
+    },
+    {
+      "name": "glass-segment-6-0",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "glass-segment",
+        "seq": 568,
+        "sha256": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+        "texture": 54
+      },
+      "outputHash": "2843553f11bd7f50487387ac2aa9f01b800ef403a1d75812c85a965d4ba21bfd",
+      "partialSamples": 126,
+      "words": 49152
+    },
+    {
+      "name": "glass-segment-6-1",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "glass-segment",
+        "seq": 568,
+        "sha256": "6e8604c726d3dc08535dd6c5b4405d834d7ff038f4339098a4d9cc38487a0fc9",
+        "texture": 54
+      },
+      "outputHash": "62efd5efc02ed7aac96016b25d5e4e6921c63ac0756c8bf4d27f978bba599821",
+      "partialSamples": 126,
+      "words": 49152
+    },
+    {
+      "name": "glass-segment-12-0",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "glass-segment",
+        "seq": 1118,
+        "sha256": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+        "texture": 90
+      },
+      "outputHash": "7e659ea8900482fd862fdc19a85174f7e7cec537ea99032b1c635cf4c9c57ee2",
+      "partialSamples": 146,
+      "words": 65536
+    },
+    {
+      "name": "glass-segment-12-1",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "glass-segment",
+        "seq": 1118,
+        "sha256": "81647918b16f6d04495bc04e4dfe2c81a3f43a1f3bdbf040c3b135ef30bbea31",
+        "texture": 90
+      },
+      "outputHash": "0da387306153cb876aaf1f957a6037d7177e2c0aca0798603cad629faf6aefef",
+      "partialSamples": 146,
+      "words": 65536
+    },
+    {
+      "name": "glass-toggle-6-0",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "glass-toggle",
+        "seq": 498,
+        "sha256": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+        "texture": 54
+      },
+      "outputHash": "4e17b31bbeeb72f11388053db853918423553feca14c9b4828b5dec87b73546e",
+      "partialSamples": 124,
+      "words": 32768
+    },
+    {
+      "name": "glass-toggle-6-1",
+      "origin": {
+        "file": "pass-15.bin",
+        "frame": 6,
+        "kind": "glass-toggle",
+        "seq": 498,
+        "sha256": "fb80e597fd23b69aba06a385091ca62ec178774f1731d97198d4e29d82d6e98e",
+        "texture": 54
+      },
+      "outputHash": "cd268a4cb2fef256a2b234b80ca7a6af26535459c656adba440cfb20c5db4b25",
+      "partialSamples": 124,
+      "words": 32768
+    },
+    {
+      "name": "glass-toggle-12-0",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "glass-toggle",
+        "seq": 884,
+        "sha256": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+        "texture": 54
+      },
+      "outputHash": "817e8880e8a04341839a4e47c8e271eb21a89e64b79690592ba829193b5dba9e",
+      "partialSamples": 148,
+      "words": 32768
+    },
+    {
+      "name": "glass-toggle-12-1",
+      "origin": {
+        "file": "pass-26.bin",
+        "frame": 12,
+        "kind": "glass-toggle",
+        "seq": 884,
+        "sha256": "0c4d3a1bc030287bae64f7c4381f9ca00a780cc2632d4fb8981b72a6dc39a52e",
+        "texture": 54
+      },
+      "outputHash": "fdc6f6484a83e168c3cb88bf73b76343b517d1b9448142c437186f933bbc7557",
+      "partialSamples": 148,
+      "words": 32768
+    }
+  ],
+  "differences": 0,
+  "fixtureSHA256": "6350398baca93372022ce712995e1c1f85a8121dd8af839f7761c02f16132a3d",
+  "geometryResources": 6,
+  "inputAlphaAboveOneSamples": 2456,
+  "maxInputAlpha": 1.0625,
+  "maxOutputCoverage": 1.0,
+  "partialSamples": 1556,
+  "sourceHashes": {
+    "evidence/qualification/control-offscreen-state-lineage-v1/observations.json.gz": "c2a088884eaa7e6259aa46a67d6061f62cf2694451f5aac2ab080a302799c579",
+    "evidence/qualification/control-sampled-sdf-consumer-v1/SampledConsumer.swift": "f4adf869f2ced8bbf63ecccf74332215543c2697377b68ebee8596c85846ad90",
+    "evidence/qualification/control-sampled-sdf-consumer-v1/observations.json.gz": "6c6f6d8dfc37400e21b95aa9cd293884fd8cd0253cc4f2992bcb7c52539ea7a9",
+    "evidence/qualification/control-sampled-sdf-consumer-v1/variable_blur_vert_lph.ll": "9c8cd746db240922a020d998e2b2f9714fe4a0f1d632d1bb65ab4e79b68f3393",
+    "evidence/qualification/control-sampled-sdf-resource-replay-v1/readbacks.json.gz": "a77306d7e01bc3e2d7181866c8e66165fdb23eb958ab9d81c46e9d9ac07f8ca6"
+  },
+  "words": 491520
+}

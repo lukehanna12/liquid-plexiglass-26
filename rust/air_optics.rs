@@ -69,6 +69,41 @@ pub fn coverage(distance: f64, fwidth: f64, opacity: f64) -> Result<f64> {
     }
     Ok(opacity * sat(0.5 - distance / fwidth.max(EPSILON)))
 }
+/// Explicit resolved half-word coverage candidate, verified on retained
+/// sampled-SDF resource/face-only controls; not a sampler or derivative producer.
+pub fn sampled_sdf_coverage_word_v1(distance: u16, width: u16, opacity: u16) -> Result<u16> {
+    fn decode(w: u16) -> f64 {
+        if w & 0x7c00 == 0x7c00 {
+            return f64::NAN;
+        }
+        let a = decode_bgra_half(w & 0x7fff);
+        if w & 0x8000 != 0 {
+            -a
+        } else {
+            a
+        }
+    }
+    let (d, w, a) = (decode(distance), decode(width), decode(opacity));
+    if !finite(&[d, w, a]) || w < 0. || !(0. ..=1.0625).contains(&a) {
+        return Err(Error("outside observed sampled SDF input domain"));
+    }
+    let qword = crate::output_color::half_bits(-d / w.max(decode(0x068e)));
+    let q = if qword & 0x7fff == 0x7c00 {
+        if qword & 0x8000 != 0 {
+            f64::NEG_INFINITY
+        } else {
+            f64::INFINITY
+        }
+    } else {
+        decode(qword)
+    };
+    let c = decode(crate::output_color::half_bits(sat(0.5 + q)));
+    let out = crate::output_color::half_bits(a * c);
+    if decode(out) > 1. {
+        return Err(Error("outside observed sampled SDF coverage domain"));
+    }
+    Ok(if out == 0x8000 { 0 } else { out })
+}
 fn matrix(rows: [[f64; 4]; 3], rgb: [f64; 3], scale: f64) -> [f64; 3] {
     rows.map(|r| scale * (r[0] * rgb[0] + r[1] * rgb[1] + r[2] * rgb[2]) + r[3])
 }

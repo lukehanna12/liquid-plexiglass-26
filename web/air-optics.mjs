@@ -1,7 +1,7 @@
 // Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.
 // Private operands are supplied. Native half/fast-math execution is separate.
 import {half,nativeFma32} from "./native-field.mjs";
-import {decodeBinary16} from "./binary16.mjs";
+import {binary16Bits,decodeBinary16} from "./binary16.mjs";
 import {refractionEnvelope} from "./reference.mjs";
 import {airLPHComposite,AIR_LPH_EPSILON} from "./air-material.mjs";
 const sat=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -20,6 +20,20 @@ export function continuousAirLOD(x){
 export function airCoverage(distance,fwidth,opacity=1){
  if(![distance,fwidth].every(Number.isFinite)||fwidth<0||!unit(opacity))throw RangeError("Invalid AIR coverage");
  return opacity*sat(.5-distance/Math.max(fwidth,AIR_LPH_EPSILON));
+}
+// Explicit sampled-SDF coverage candidate; verified on the retained
+// native auxiliary texture/owned face-only corpus. Inputs are resolved
+// half words, not inferred sampler or hardware derivative execution.
+export function sampledSdfCoverageWordV1(distanceWord,derivativeWidthWord,opacityWord){
+ const words=[distanceWord,derivativeWidthWord,opacityWord];
+ if(!words.every(x=>Number.isInteger(x)&&x>=0&&x<=65535))throw RangeError("Explicit binary16 words required");
+ const [d,w,a]=words.map(decodeBinary16);
+ if(![d,w,a].every(Number.isFinite)||w<0||a<0||a>1.0625)throw RangeError("Outside observed sampled SDF input domain");
+ const q=decodeBinary16(binary16Bits(-d/Math.max(w,decodeBinary16(0x068e))));
+ const c=decodeBinary16(binary16Bits(sat(.5+q)));
+ const out=binary16Bits(a*c);
+ if(decodeBinary16(out)>1)throw RangeError("Outside observed sampled SDF coverage domain");
+ return out===0x8000?0:out;
 }
 // Two observed 25F80 terminal zero-width ramps: active window and clock text.
 // The positive-side limiting step is analytic; exact equality is portable.

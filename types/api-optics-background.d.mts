@@ -4,7 +4,7 @@ export {validateAirUniforms} from "./index.mjs";
 export {validateAirBleed} from "./index.mjs";
 export {decodeAirNoBleedUniforms} from "./index.mjs";
 export {decodeAirBackgroundUniforms} from "./index.mjs";
-export {airCoverage} from "./index.mjs";
+export {airCoverage,sampledSdfCoverageWordV1} from "./index.mjs";
 export {continuousAirLOD} from "./index.mjs";
 export {AIR_LPH_EPSILON} from "./index.mjs";
 export {airLPHFace} from "./index.mjs";
