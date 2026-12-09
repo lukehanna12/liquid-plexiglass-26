@@ -1,5 +1,6 @@
 // Independently authored raster geometry. No native compression emulation,
 // readback of native resources, or default control-renderer selection.
+import {startShaderLoad} from "./gpu-batch.mjs";
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
 import {planSampledControlMeshV1} from "./sampled-control-mesh-v1.mjs";
 export async function createSampledControlMeshEvaluatorV1(){
@@ -13,9 +14,8 @@ export async function createSampledControlMeshEvaluatorV1(){
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Sampled control mesh evaluator unavailable");};
  const dispose=()=>{if(!disposed){disposed=true;device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
-  const response=await fetch(new URL("./sampled-control-mesh-v1.wgsl",import.meta.url));
-  if(!response.ok)throw Error("Sampled control mesh shader unavailable");
-  const module=device.createShaderModule({code:await response.text()}),ci=await module.getCompilationInfo();
+  const source=startShaderLoad(async()=>{const r=await fetch(new URL("./sampled-control-mesh-v1.wgsl",import.meta.url));if(!r.ok)throw Error("Sampled geometry shader unavailable");return r.text();});
+  const module=device.createShaderModule({code:await source()}),ci=await module.getCompilationInfo();
   if(ci.messages.some(m=>m.type==="error"))throw Error(ci.messages.filter(m=>m.type==="error").map(m=>m.message).join("; "));
   const bgl=device.createBindGroupLayout({entries:[{binding:0,visibility:GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}}]});
   const layout=device.createPipelineLayout({bindGroupLayouts:[bgl]}),pipes={};

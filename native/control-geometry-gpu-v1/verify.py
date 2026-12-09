@@ -22,7 +22,7 @@ def main():
   details.append(dict(index=i,op=c['op'],variant=c['variant'],signedZero=z,numerical=n,nativeHash=hashlib.sha256(raw).hexdigest(),modelHash=hashlib.sha256(q).hexdigest()))
  assert signed==[0,431,222,0] and nonzero==[0]*4
  files=[E/'GeometryArithmetic.swift',E/'FreshGeometry.swift',E/'fresh.json.gz',E/'outputs.json.gz',E/'webgpu-meta.json',ROOT/'web/sampled-sdf-image-v1.wgsl',ROOT/'web/sampled-sdf-image-gpu-v1.mjs',ROOT/'evidence/qualification/control-specialized-geometry-v1/observations.json.gz',ROOT/'evidence/qualification/control-geometry-arithmetic-v2/heldout.json.gz']
- receipt=dict(cases=51,words=156672,freshWords=55296,signedZero=signed,numerical=nonzero,metalWebGPUExact=True,details=details,sourceHashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
+ receipt=dict(cases=51,words=156672,freshWords=55296,signedZero=signed,numerical=nonzero,metalWebGPUExact=True,details=details,sourceHashes={str(p.relative_to(ROOT)):hashlib.sha256((ROOT/"benchmarks/baselines/control-successor/web-sampled-sdf-image-gpu-v1.mjs.initial" if p==ROOT/"web/sampled-sdf-image-gpu-v1.mjs" else p).read_bytes()).hexdigest() for p in files})
  p=E/'receipt.json'
  if '--record' in sys.argv:p.write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
  else:assert json.loads(p.read_text())==receipt

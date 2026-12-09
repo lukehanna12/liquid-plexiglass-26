@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "historicalCommit": "2be8f7e7e810f72c800381d626a297ad052f379e",
+  "changes": [
+    {
+      "path": "rust/air_optics.rs",
+      "gitBlob": "f4047b6defd6d5cf268518e05e904b5f262c32f6",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-air_optics.rs.reviewed",
+      "classification": "mixed",
+      "scope": "Add explicit sampled coverage and resolved field arithmetic; no automatic native provider or unrestricted derivative proof.",
+      "evidence": "docs/CONTROL_EXPLICIT_FIELD_PRODUCER.md",
+      "line": 1,
+      "anchor": "//! Explicit no-bleed LPH AIR continuous real arithmetic, not G14G execution.",
+      "priorGitBlob": "cca8bb76a943c1202139cbdde2ebfe472628dedb",
+      "baselineSource": "benchmarks/baselines/control-successor/rust-air_optics.rs.prior"
+    },
+    {
+      "path": "rust/lib.rs",
+      "gitBlob": "12325b873a07ec7a7bd00eacabba7ecdaee330cd",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-lib.rs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "//! Continuous, logical-point CPU implementation. No rasterized geometry.",
+      "priorGitBlob": "94133ff86cb2cb2c09c083d0bed0eada90b83b39",
+      "baselineSource": "benchmarks/baselines/control-successor/rust-lib.rs.prior"
+    },
+    {
+      "path": "rust/native_controls.rs",
+      "gitBlob": "8c78dc85d09d5da83a9038950820e53dc987199b",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-native_controls.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured resting sizes and radii; Rust/JS parity and unmeasured lift behavior remain bounded.",
+      "evidence": "docs/NATIVE_CONTROL_SIZE_REFINEMENT.md",
+      "line": 1,
+      "anchor": "//! Resolution-independent native-evidence control composition. Timing is a measured",
+      "priorGitBlob": "ec392e35aa7189d943fda73f8b45c4c5e69a5a53",
+      "baselineSource": "benchmarks/baselines/control-successor/rust-native_controls.rs.prior"
+    },
+    {
+      "path": "types/api-components-controls.d.mts",
+      "gitBlob": "2f60c1b62a10b9320592b5bcb26443eaded26c18",
+      "reviewedSource": "benchmarks/baselines/control-successor/types-api-components-controls.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "export {CONTROL_EVIDENCE} from \"./index.mjs\";",
+      "priorGitBlob": "cee33b3461870962c952f26be39221ad7a3cf7ae",
+      "baselineSource": "benchmarks/baselines/control-successor/types-api-components-controls.d.mts.prior"
+    },
+    {
+      "path": "types/api-optics-background.d.mts",
+      "gitBlob": "39fd0e64998e08006f66dde730cbbc571ab2a910",
+      "reviewedSource": "benchmarks/baselines/control-successor/types-api-optics-background.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "export {evaluateAirNoBleed} from \"./index.mjs\";",
+      "priorGitBlob": "d6882cb5b3b5dd6675ec7836c99f2089ce52e4b0",
+      "baselineSource": "benchmarks/baselines/control-successor/types-api-optics-background.d.mts.prior"
+    },
+    {
+      "path": "types/index.d.mts",
+      "gitBlob": "fe944b863da69885953463095f99526c7031cdbd",
+      "reviewedSource": "benchmarks/baselines/control-successor/types-index.d.mts.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "/** Portable logical-space renderer. Native compatibility helpers retain bounded contracts. */",
+      "priorGitBlob": "1231dd01f2a78d45c1d26b83a9e2f91ea3d47ad2",
+      "baselineSource": "benchmarks/baselines/control-successor/types-index.d.mts.prior"
+    },
+    {
+      "path": "web/air-optics.mjs",
+      "gitBlob": "9d703fe8e170bbda99eb204b77b71b25872b4260",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-air-optics.mjs.reviewed",
+      "classification": "mixed",
+      "scope": "Add explicit sampled coverage and resolved seed/gradient arithmetic only, with finite-domain guards.",
+      "evidence": "docs/CONTROL_EXPLICIT_FIELD_PRODUCER.md",
+      "line": 1,
+      "anchor": "// Continuous explicit no-bleed LPH AIR base operator, SSA lines 71-698.",
+      "priorGitBlob": "633aa811d5034c50a51425e01ca4899a376bf70e",
+      "baselineSource": "benchmarks/baselines/control-successor/web-air-optics.mjs.prior"
+    },
+    {
+      "path": "web/api-components-controls.mjs",
+      "gitBlob": "b204c39730fa65a83cd30d3cc670f55d981e8112",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-api-components-controls.mjs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "export {CONTROL_EVIDENCE} from \"./native-controls.mjs\";",
+      "priorGitBlob": "790b9764af8785200020a3a5e1750624ac0db81d",
+      "baselineSource": "benchmarks/baselines/control-successor/web-api-components-controls.mjs.prior"
+    },
+    {
+      "path": "web/api-core.mjs",
+      "gitBlob": "51dacef27eb858dd502eac56e6fc524667f52025",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-api-core.mjs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "import {halfDiamond,nativeFixedMipChain} from \"./native-diamond.mjs\";",
+      "priorGitBlob": "0615612fbe13aac2ba015a9a6702226361d3c7d6",
+      "baselineSource": "benchmarks/baselines/control-successor/web-api-core.mjs.prior"
+    },
+    {
+      "path": "web/api-optics-background.mjs",
+      "gitBlob": "210725a298aaaf1cacbb1ccbe0cc775c0d105eb4",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-api-optics-background.mjs.reviewed",
+      "classification": "maintenance",
+      "scope": "Additive bounded control interfaces and declarations; no new implicit native-equivalence guarantee.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "export {evaluateAirNoBleed} from \"./air-optics.mjs\";",
+      "priorGitBlob": "108b04f4c3640ce6b8a9256a78658c047b771f82",
+      "baselineSource": "benchmarks/baselines/control-successor/web-api-optics-background.mjs.prior"
+    },
+    {
+      "path": "web/native-controls.mjs",
+      "gitBlob": "01cb31cc54e7b036f623677d55675f0170d558bc",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-native-controls.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Measured resting sizes and radii, exact bounded geometry; unmeasured lift and active routes retain previous approximations.",
+      "evidence": "docs/NATIVE_CONTROL_SIZE_REFINEMENT.md",
+      "line": 1,
+      "anchor": "// Native graph controls and empirical timing, not the private platform event dispatcher.",
+      "priorGitBlob": "a96716d374928a6b3f35a88ba97c7de2b1f2bd4f",
+      "baselineSource": "benchmarks/baselines/control-successor/web-native-controls.mjs.prior"
+    },
+    {
+      "path": "web/native-field.mjs",
+      "gitBlob": "cf17c7f452f039e147e12df98256a56f11cb8e10",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-native-field.mjs.reviewed",
+      "classification": "mixed",
+      "scope": "Explicit generic geometry candidate; preserved original field behavior, unresolved native storage and mesh origin.",
+      "evidence": "docs/CONTROL_SPECIALIZED_GEOMETRY.md",
+      "line": 1,
+      "anchor": "// Continuous counterpart of retained AIR supercircle algebra, not native execution.",
+      "priorGitBlob": "fb05f0495e79acce15a5642983f7dfe43f7c7e08",
+      "baselineSource": "benchmarks/baselines/control-successor/web-native-field.mjs.prior"
+    }
+  ],
+  "additions": [
+    {
+      "path": "rust/constant_half_storage_block.rs",
+      "gitBlob": "0d82557d56612a376f13cd078f754433339c466a",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-constant_half_storage_block.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Bitwise constant finite 8x4 RGBA16Float block identity; no inference for other compression modes.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "//! Finite constant RGBA16Float block identity; not an adaptive codec selector."
+    },
+    {
+      "path": "rust/explicit_storage_truncation.rs",
+      "gitBlob": "3dc5bdf7de5d7a038fbaa9b79db9bd4d7032b87d",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-explicit_storage_truncation.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit finite truncation suboperator, no automatic high-entropy mode selection.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "//! Observed explicit high-entropy storage suboperator, not adaptive codec selection."
+    },
+    {
+      "path": "rust/hidden_control_material.rs",
+      "gitBlob": "6d80b15c120a8b68eb3240f58beef91e7fa451f5",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-hidden_control_material.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Hidden settled SwiftUI model matrices and explicit binding construction; active source Context unresolved.",
+      "evidence": "docs/CONTROL_GRAPH_SCALE_V1.md",
+      "line": 1,
+      "anchor": "//! Explicit settled hidden SwiftUI material. No active or adaptive appearance selection."
+    },
+    {
+      "path": "rust/sampled_control_allocation.rs",
+      "gitBlob": "4bef1e6af7c9d48577f1b31c388df8034e154932",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-sampled_control_allocation.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Dyadic transformed allocation extent only, not actual texture origin or arbitrary transforms.",
+      "evidence": "docs/CONTROL_TRANSFORMED_ALLOCATION_V2.md",
+      "line": 1,
+      "anchor": "//! Bounded allocation extent, not a native texture origin or vertex payload."
+    },
+    {
+      "path": "rust/sampled_control_assembly.rs",
+      "gitBlob": "872087110f2799fe9024e4a469fae5934a5936a0",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-sampled_control_assembly.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Hidden identity-scale allocation and topology plan from explicit resolved geometry; no native vertex ABI claim.",
+      "evidence": "docs/CONTROL_ASSEMBLY_V1.md",
+      "line": 1,
+      "anchor": "//! Bounded hidden identity-scale sampled control assembly plan."
+    },
+    {
+      "path": "rust/sampled_control_mesh.rs",
+      "gitBlob": "d19c3dd3b8135f742af45b151d83ba0e7d825004",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-sampled_control_mesh.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit reconstructed mesh candidate, native lossy storage remains separate and residuals retained.",
+      "evidence": "docs/CONTROL_COMPRESSED_MESH_V1.md",
+      "line": 1,
+      "anchor": "//! Explicit hidden identity-scale sampled geometry mesh candidate."
+    },
+    {
+      "path": "rust/sampled_optics.rs",
+      "gitBlob": "259caa6bb465630eff3c434693829be0e1ad0fe5",
+      "reviewedSource": "benchmarks/baselines/control-successor/rust-sampled_optics.rs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Resolved sampled optics and sequential composition parity; not automatic native geometry or active operands.",
+      "evidence": "docs/CONTROL_SAMPLED_COMPOSITION_V1.md",
+      "line": 1,
+      "anchor": "//! Explicit sampled-distance optical counterparts, requiring resolved half field"
+    },
+    {
+      "path": "web/constant-half-storage-block-v1.mjs",
+      "gitBlob": "088b9eb55196436061b390b9f9c9caac43ea9b3e",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-constant-half-storage-block-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Bitwise constant finite 8x4 RGBA16Float block identity; no inference for other compression modes.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "// Finite constant RGBA16Float 8x4 block identity candidate."
+    },
+    {
+      "path": "web/explicit-storage-truncation-v1.mjs",
+      "gitBlob": "7f5847c2baf5e9e7a15930e35bc1201521f2e6d8",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-explicit-storage-truncation-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit finite truncation suboperator, no automatic high-entropy mode selection.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "// Explicit observed high-entropy RGBA16Float storage suboperator."
+    },
+    {
+      "path": "web/hidden-control-material-v1.mjs",
+      "gitBlob": "918305a904022de91b16f0d56da100c18e107c8d",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-hidden-control-material-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Hidden settled SwiftUI model matrices and explicit binding construction; active source Context unresolved.",
+      "evidence": "docs/CONTROL_GRAPH_SCALE_V1.md",
+      "line": 1,
+      "anchor": "// Hidden, non-key SwiftUI static profile; not an active adaptive appearance selector."
+    },
+    {
+      "path": "web/native-field-image-v2.mjs",
+      "gitBlob": "5553d6ee47fea976f94d19672b778e40117bf2c7",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-native-field-image-v2.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Resolved explicit geometry arithmetic candidate, retains distance and signed-zero residuals.",
+      "evidence": "docs/CONTROL_GEOMETRY_ARITHMETIC_V2.md",
+      "line": 1,
+      "anchor": "import {half,nativeFma32 as fma} from \"./native-field.mjs\";"
+    },
+    {
+      "path": "web/sampled-control-allocation-v2.mjs",
+      "gitBlob": "c76e283f2fb9b8a2d1e5b0da0f3c8f8f63869654",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-control-allocation-v2.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Dyadic transformed allocation extent only, not actual texture origin or arbitrary transforms.",
+      "evidence": "docs/CONTROL_TRANSFORMED_ALLOCATION_V2.md",
+      "line": 1,
+      "anchor": "// Finite axis-aligned hidden-control resource extent candidate."
+    },
+    {
+      "path": "web/sampled-control-assembly-v1.mjs",
+      "gitBlob": "d58fc704b4cce9c1670232f7de1891166db9f57e",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-control-assembly-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Hidden identity-scale allocation and topology plan from explicit resolved geometry; no native vertex ABI claim.",
+      "evidence": "docs/CONTROL_ASSEMBLY_V1.md",
+      "line": 1,
+      "anchor": "// Bounded identity-scale hidden SwiftUI control geometry plan, not private"
+    },
+    {
+      "path": "web/sampled-control-mesh-gpu-v1.mjs",
+      "gitBlob": "9fcf0c3d9b25fe90bff99e42d96cd8d03f1538f1",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-control-mesh-gpu-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit portable raster geometry on tested nonfallback Apple Metal-3 shader-f16; lossless only, nonfinite outputs rejected.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "// Independently authored raster geometry. No native compression emulation,"
+    },
+    {
+      "path": "web/sampled-control-mesh-v1.mjs",
+      "gitBlob": "3cd5f1f75ec2c2021c029aec45f8d0167e49eb51",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-control-mesh-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit reconstructed mesh candidate, native lossy storage remains separate and residuals retained.",
+      "evidence": "docs/CONTROL_COMPRESSED_MESH_V1.md",
+      "line": 1,
+      "anchor": "// Bounded explicit sampled geometry candidate, not the private writer ABI."
+    },
+    {
+      "path": "web/sampled-control-mesh-v1.wgsl",
+      "gitBlob": "c01a6f84f35b5382b8b54cb282675761990ab0cd",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-control-mesh-v1.wgsl.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit portable raster geometry on tested nonfallback Apple Metal-3 shader-f16; lossless only, nonfinite outputs rejected.",
+      "evidence": "docs/CONTROL_PORTABLE_MESH_AND_STORAGE_V1.md",
+      "line": 1,
+      "anchor": "enable f16;"
+    },
+    {
+      "path": "web/sampled-sdf-background-v1.mjs",
+      "gitBlob": "81f7094d2c29e18bc3c2584658e59630b2b923e1",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-sdf-background-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Resolved supplied sampled geometry and optics, not automatic producer or arbitrary sampling.",
+      "evidence": "docs/CONTROL_SAMPLED_OPTICAL_V1.md",
+      "line": 1,
+      "anchor": "// Separate explicit sampled-SDF background adapter. Retains the pinned"
+    },
+    {
+      "path": "web/sampled-sdf-foreground-v1.mjs",
+      "gitBlob": "c560706f941467878c6f92b610aa8628695a6b43",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-sdf-foreground-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Resolved sampled foreground; geometry and source operands explicit.",
+      "evidence": "docs/CONTROL_SAMPLED_MIP_FOREGROUND_V1.md",
+      "line": 1,
+      "anchor": "// Continuous counterpart of glass_foreground_lph and glass_foreground_sdf_lph."
+    },
+    {
+      "path": "web/sampled-sdf-image-gpu-v1.mjs",
+      "gitBlob": "3877dfd9256c966400f6c5ad4f0a35bfc78c670f",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-sdf-image-gpu-v1.mjs.reviewed",
+      "classification": "bounded-native",
+      "scope": "Explicit geometry compute evaluator on nonfallback Apple Metal-3 shader-f16; shared shader loading; no unrestricted parity.",
+      "evidence": "docs/CONTROL_GEOMETRY_GPU_V1.md",
+      "line": 1,
+      "anchor": "// Explicit sampled image geometry candidate. No native control allocation,"
+    },
+    {
+      "path": "web/sampled-sdf-image-v1.wgsl",
+      "gitBlob": "c5738a0c0ede4bdda071e41c2d1316472df8768d",
+      "reviewedSource": "benchmarks/baselines/control-successor/web-sampled-sdf-image-v1.wgsl.reviewed",
+      "classification": "bounded-native",
+      "scope": "Independent explicit geometry compute arithmetic tested on Apple Metal-3; signed zero residuals preserved.",
+      "evidence": "docs/CONTROL_GEOMETRY_GPU_V1.md",
+      "line": 1,
+      "anchor": "enable f16;"
+    }
+  ]
+}

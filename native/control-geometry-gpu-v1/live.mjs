@@ -9,7 +9,7 @@ const cases=["evidence/qualification/control-specialized-geometry-v1/observation
 const inputs=cases.flatMap(c=>Array.from({length:768},(_,i)=>({op:c.op,point:[i%32-15.5,Math.floor(i/32)-11.5],halfExtents:c.halfExtents,shapeLanes:c.shapeLanes,normalMatrix:c.normalMatrix,normalBlend:c.normalBlend})));
 const server=await startServer();let browser;
 try{
- browser=await chromium.launch({channel:"chromium",headless:false});const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
+ browser=await chromium.launch({channel:"chromium",headless:true,args:["--enable-unsafe-webgpu","--use-angle=metal"]});const page=await browser.newPage();await page.goto(server.url+"/demo/test.html");
  const result=await page.evaluate(async rows=>{
   const {createExplicitSdfImageEvaluatorV1}=await import("/web/index.mjs");
   const e=await createExplicitSdfImageEvaluatorV1();

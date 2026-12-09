@@ -15,10 +15,20 @@ import {specializePointSampling} from "../benchmarks/point-specialization.mjs";
 const root=new URL("../",import.meta.url);
 const record=JSON.parse(await readFile(new URL("evidence/release-baseline.json",root),"utf8"));
 const read=p=>readFile(new URL(p,root));
+const successor=JSON.parse(await read("evidence/control-successor.json"));
+const successorChanges=new Map(successor.changes.map(r=>[r.path,r]));
+const oldRead=p=>read(successorChanges.get(p)?.baselineSource??p);
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 test("pinned runtime bytes or evidence-approved exact transformation only",async()=>{
  const actual=[...await runtimeFiles(fileURLToPath(root),["web","rust","demo"]),"Cargo.toml","Cargo.lock"];
- assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[])].map(r=>r.path).sort());
+ assert.deepEqual(actual.sort(),[...record.runtime,...(record.addedRuntime??[]),...successor.additions.filter(r=>!r.path.startsWith("types/"))].map(r=>r.path).sort());
+ assert.equal(successorChanges.size,successor.changes.length);
+ for(const r of [...successor.changes,...successor.additions]){
+  const raw=await read(r.path);assert.equal(blob(raw),r.gitBlob,r.path);assert.deepEqual(raw,await read(r.reviewedSource),r.path);
+  assert.ok(raw.toString("utf8").split("\n")[r.line-1].includes(r.anchor),r.path);
+  assert.ok(r.scope.length>40);assert.ok((await read(r.evidence)).length>0);
+  if(r.baselineSource)assert.equal(blob(await oldRead(r.path)),r.priorGitBlob,r.path);
+ }
  const intake=new Map((record.oracleIntegrationChanges??[]).map(r=>[r.path,r]));
  assert.equal(intake.size,(record.oracleIntegrationChanges??[]).length);
  const resolved=new Map((record.resolvedFilterChanges??[]).map(r=>[r.path,r]));
@@ -193,7 +203,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  const displayEDRV1=new Map(record.nativeDisplayEDRV1Changes.map(r=>[r.path,r]));
  assert.equal(displayEDRV1.size,record.nativeDisplayEDRV1Changes.length);
  for(const [path,r] of displayEDRV1){
-  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(path)),r.gitBlob,path);assert.deepEqual(await read(path),await read(r.reviewedSource),path);}
+  if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await oldRead(path)),r.gitBlob,path);assert.deepEqual(await oldRead(path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
  const outputProducerV1=new Map(record.nativeOutputProducerV1Changes.map(r=>[r.path,r]));
@@ -205,7 +215,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
   if(path.startsWith("types/")){assert.equal(blob(await read(r.baselineSource)),r.priorGitBlob,path);assert.equal(blob(await read(displayEDRV1.get(path)?.baselineSource??path)),r.gitBlob,path);assert.deepEqual(await read(displayEDRV1.get(path)?.baselineSource??path),await read(r.reviewedSource),path);}
   else assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  }
- const priorContinuousTypes=path=>continuousResolution.get(path)?.baselineSource??displayEDRV1.get(path)?.baselineSource??path;
+ const priorContinuousTypes=path=>continuousResolution.get(path)?.baselineSource??displayEDRV1.get(path)?.baselineSource??successorChanges.get(path)?.baselineSource??path;
  const sharedRustSampling=new Map(record.sharedRustSamplingChanges.map(r=>[r.path,r]));
  assert.equal(sharedRustSampling.size,record.sharedRustSamplingChanges.length);
  for(const path of sharedRustSampling.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
@@ -520,7 +530,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
  assert.equal(springState.size,record.nativeSpringStateChanges.length);
  for(const path of springState.keys())assert.ok([...record.runtime,...record.addedRuntime].some(r=>r.path===path));
  const previous=async(path,current)=>{
-  for(const layer of [crossStageV1,displayEDRV1,outputProducerV1,continuousResolution,sharedRustSampling,sharedIntegerPerformance,opaqueRgbPerformance,fragmentOperands,packagePerformance,portableFragment,outputBoundaryV1,shellV2,shellV1,controlIntegration,ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
+  for(const layer of [successorChanges,crossStageV1,displayEDRV1,outputProducerV1,continuousResolution,sharedRustSampling,sharedIntegerPerformance,opaqueRgbPerformance,fragmentOperands,packagePerformance,portableFragment,outputBoundaryV1,shellV2,shellV1,controlIntegration,ciExecutionPacked,ciExecutionSession,controlDeclarations,windowAppearanceV3,windowAppearance,windowState,ownedHover,ownedActive,interactiveStyle,interactive,ownedEvent,containerTransitionStrengthening,containerTransfer,mixedSpring,materialVectorV2,animationStrengthening,animationSelection,temporalIntegration,timeScheduling,spatialStrengthening,lineageV1,strengthening,foregroundFused,opticalPipelines,backgroundV1,foregroundV1,refractionBGRA,refractionV2,refractionV1,bindingV2,bindingV1,tintV4,tintV3,tintV2,tintV1,materialV1,containerV1,feedbackV1,sourceV1,captureGrid,captureDescriptor,meshV1,prefixV1,publicShapes,publicRects,publicAffine,publicGeometryRefinement,publicGeometry,environment,cpuPrecision,mountedShape,mountedScale,colorResolution,focusCoordinate,styleKey,hdrProducer,materialVector,wrapperTransaction,circularAnalytic,cubicTiming,vectorMerge,springBatch,springState,sdfGrid,sdfDescriptor,sdfBounds,sdfShapeSelector,sdfTransform,sdfMaterializer,sdfFloor,sdfFinal,sdfFrame,sdfPrefix,geometryExpansion,regularGeometryFrontier,clearGeometryFrontier,presentation,mosaicEdge,publicSDKCoverage,mosaic,extensionInfrastructure,backdropFeedback,adaptiveButtonBackdrop,stableInterface,nativeClockField,nativeClockScale,nativeClearHalfFace,nativeGrayWorkingSpace,nativeUniformWorkingSpace,nativeColoredMaterial,bgra8OutputFrontier,xrFrontier,mipDimension,affineBlur,dispatch,transport,nativeClosure,containerUnion,containerAppearance,containerShared,containerNative,sliderFocusedKeys,sliderIncrement,sliderKeys,sliderRelease,sliderTicks,switchDispatch,interruptedMotion,nativeSwitchMotion,bgraLod,windowScale,cacheScale,publicBlit,oracleRefinement,glassControls,interaction,tracking,refinement,controls,windowActivation,shellIntegrated,shellVibrancy,shellMaterial,foreground,shell,offgrid,bgra,automatic,resolved,intake]){
    const r=layer.get(path);if(!r)continue;
    const old=await read(r.baselineSource);
    assert.equal(blob(old),r.priorGitBlob,path);
@@ -706,7 +716,7 @@ test("pinned runtime bytes or evidence-approved exact transformation only",async
 });
 test("known non-native decisions are bound to pinned source and named anchors",async()=>{
  for(const r of record.annotations){
-  const raw=await read(r.path);
+  const raw=await oldRead(r.path);
   assert.equal(blob(raw),r.gitBlob,r.path);
   assert.ok(typeof r.anchor==="string"&&r.anchor.length>0,r.path);{const lines=raw.toString("utf8").split("\n");assert.ok(Number.isInteger(r.line)&&r.line>0&&r.line<=lines.length,r.path);assert.ok(lines[r.line-1].includes(r.anchor),r.path+":"+r.line+" "+r.anchor);}
   assert.ok(r.scope.length>30);

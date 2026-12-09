@@ -1,7 +1,7 @@
 // Explicit sampled image geometry candidate. No native control allocation,
 // mesh assembly, provider selection, or cross-adapter equivalence is inferred.
 import {WebGPUUnavailableError} from "./gpu-evaluator.mjs";
-import {createBatchExecutor} from "./gpu-batch.mjs";
+import {createBatchExecutor,startShaderLoad} from "./gpu-batch.mjs";
 export async function createExplicitSdfImageEvaluatorV1(){
  const adapter=await globalThis.navigator?.gpu?.requestAdapter({powerPreference:"high-performance"});
  if(!adapter||adapter.info.isFallbackAdapter||adapter.info.vendor!=="apple"||adapter.info.architecture!=="metal-3"||!adapter.features.has("shader-f16"))
@@ -13,9 +13,8 @@ export async function createExplicitSdfImageEvaluatorV1(){
  const check=()=>{if(disposed||lost||errors.length)throw Error(errors.join("; ")||"Sampled geometry evaluator unavailable");};
  const dispose=()=>{if(!disposed){disposed=true;batch?.dispose();device.removeEventListener("uncapturederror",listener);device.destroy();}};
  try{
-  const r=await fetch(new URL("./sampled-sdf-image-v1.wgsl",import.meta.url));
-  if(!r.ok)throw Error("Sampled geometry shader unavailable");
-  const module=device.createShaderModule({code:await r.text()}),info=await module.getCompilationInfo();
+  const source=startShaderLoad(async()=>{const r=await fetch(new URL("./sampled-sdf-image-v1.wgsl",import.meta.url));if(!r.ok)throw Error("Sampled geometry shader unavailable");return r.text();});
+  const module=device.createShaderModule({code:await source()}),info=await module.getCompilationInfo();
   if(info.messages.some(m=>m.type==="error"))throw Error(info.messages.filter(m=>m.type==="error").map(m=>m.message).join("; "));
   const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
   batch=createBatchExecutor(device,pipeline,(src,out)=>[src,out],check);

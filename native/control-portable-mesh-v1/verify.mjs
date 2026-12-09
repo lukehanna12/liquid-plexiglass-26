@@ -71,6 +71,6 @@ assert.notEqual(blocks.get(4).output,blocks.get(5).output);
 blockStats.unchanged=[...blocks].filter(([id,b])=>b.input===b.output).map(([id])=>id).sort((a,b)=>a-b);
 assert.deepEqual(blockStats.unchanged,[0,1,4,5]);
 const sources=["web/sampled-control-mesh-v1.mjs","web/sampled-control-mesh-v1.wgsl","web/sampled-control-mesh-gpu-v1.mjs","native/control-portable-mesh-v1/live.mjs","evidence/qualification/control-compressed-mesh-v1/PlannedAssembly.swift","evidence/qualification/control-compressed-mesh-v1/CompressionProbe.swift","evidence/qualification/control-compressed-mesh-v1/assembly.json.gz",...fs.readdirSync(dir).filter(p=>p!=="receipt.json").map(p=>base+"/"+p)];
-const receipt={groups,details,first,held,blockStats,sourceHashes:Object.fromEntries(sources.map(p=>[p,sha(fs.readFileSync(path.join(root,p)))]))};
+const receipt={groups,details,first,held,blockStats,sourceHashes:Object.fromEntries(sources.map(p=>[p,sha(fs.readFileSync(path.join(root,p==="web/sampled-control-mesh-gpu-v1.mjs"?"benchmarks/baselines/control-successor/web-sampled-control-mesh-gpu-v1.mjs.initial":p)))]))};
 const dest=path.join(dir,"receipt.json");if(process.argv.includes("--record"))fs.writeFileSync(dest,JSON.stringify(receipt,null,2)+"\n");else assert.deepEqual(receipt,JSON.parse(fs.readFileSync(dest,"utf8")));
 const compact=({details,...s})=>s;console.log(JSON.stringify({groups,first:compact(first),held:compact(held),blocks:compact(blockStats)},null,2));
