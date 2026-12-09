@@ -785,3 +785,6 @@ export interface HiddenControlMaterialInputsV1 {style:"regular"|"clear";scheme:S
 export function planHiddenControlMaterialV1(q:HiddenControlMaterialInputsV1):Readonly<{material:NativeMaterialScalars;face:ResolvedFilterMatrix;bleed:ResolvedFilterMatrix;shadow:ResolvedFilterMatrix;bleedDarken:boolean;modelShadowOffset:Readonly<Vec2>;modelClamp:number}>;
 export function constructResolvedSampledBackgroundV1(inputs:ResolvedFilterInputs,scalars:Parameters<typeof resolveNativeBackgroundBindingV1>[2],shadowFaceOpacity:number):ReturnType<typeof resolveNativeFilter>;
 export function constructHiddenSampledControlBindingV1(context:Omit<Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],"layout"|"face"|"bleed"|"shadow"|"bleedDarken"|"clamp"|"resolvedAuxiliaryBlurWords">&{shadowFaceOpacity:number},geometry:HiddenControlMaterialInputsV1):ReturnType<typeof resolveNativeFilter>;
+
+export interface SampledControlAssemblyInputsV2 extends HiddenControlMaterialInputsV1 {rect:Rect;axisScale:Vec2;radius:number}
+export function planSampledControlAssemblyV2(q:SampledControlAssemblyInputsV2):Readonly<{textureSize:Readonly<Vec2>;expandedIntegerExtent:Readonly<Vec2>;route:"whole"|"split";radius:number;cornerExtent:number;draws:readonly Readonly<{program:"Iscd"|"Irsd";indexCount:number}>[];appearance:ReturnType<typeof planHiddenControlMaterialV1>}>;
