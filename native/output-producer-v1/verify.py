@@ -96,10 +96,21 @@ def run():
     modes=collections.Counter()
     for line in a['color1.tsv'].decode().splitlines():
         row=line.split('\t');modes[(row[3],row[5],row[6])]+=1
+        r,g,b,alpha=map(f,(int(x,16) for x in row[4].split(':')))
+        expect=16 if int(row[3])==3 or (alpha!=0 and any(x<0 or x>1 for x in (r,g,b))) else 8
+        assert int(row[6])==expect,row
     assert sum(modes.values())==480
     assert a['public1.json']==a['public2.json']
     public={(v['p'],v['s'],v['j']):v for v in j(a['public1.json']) if 'p' in v}
     assert len(public)==24
+    palettes=[[[.25,.5,.75,1],[.9,.2,.1,.625],[.17,.39,.93,.125],[.72,.11,.46,1]],[[.95,.04,.7,.5],[.05,.85,.2,1],[.2,.8,.15,.875],[.42,.17,.63,.25]]]
+    for (p,s,i),v in public.items():
+        ws=list(map(w,palettes[p-1][i]));rgb=ws[:3]
+        if s!=1:
+            rgb=[fmul(x,0x3d9e8391) if (b:=transfer_base(x)) is None else power(b,0x4019999a)|(x&0x80000000) for x in rgb]
+        if s==2:rgb=matrix_words(rgb,P3)
+        assert (*rgb,ws[3])==tuple(v['linear'])
+        assert (*map(encode,rgb),ws[3])==tuple(v['encoded'])
     model_words=attachment_words=0
     for phase,seed in [('discovery',1),('heldout',2)]:
         cases=j(a[f'producer/cases{seed}.json'])
@@ -165,7 +176,7 @@ def run():
     sources={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in sorted((ROOT/'native/output-producer-v1').iterdir()) if p.is_file() and p.suffix in ('.swift','.py','.c')}
     for path in ('native/compositor-lineage-v1/Trace.m','native/compositor-lineage-v1/Trace.h','native/output-boundary-v1/Boundary.swift','native/output-boundary-v1/verify.py','native/environment/OwnedPow.c','native/environment/power_interval.py','evidence/qualification/native-output-boundary-v1/receipt.json','evidence/qualification/native-output-producer-v1/manifest.json','web/backdrop-feedback.mjs','rust/backdrop_feedback.rs'):
         sources[path]=sha((ROOT/path).read_bytes())
-    return {'sources':sources,'target':'25F80 / Apple M2','rawFiles':len(a),'historicalPowerWords':len(historical),'freshPowerWords':len(fresh),'powerResiduals':0,'publicResolutionWords':24576,'publicPremultiplicationWords':24576,'publicResolutionResiduals':0,'inverseTransferWords':len(en),'inverseTransferResiduals':0,'linearP3MatrixHeldOutWords':(len(mi)-5)*3,'linearP3MatrixResiduals':0,'cgColorTransferWords':len(ti),'cgColorVsSwiftUIResiduals':transfer_residual,'imageRendererCases':480,'imageRendererModes':{'/'.join(k):v for k,v in sorted(modes.items())},'publicModelWords':model_words,'ownedAttachmentSampleWords':attachment_words,'ownedWindowSpacePairs':18,'ownedMountedRuns':36,'ownedFixedFormatWords':encoded_words,'ownedFixedFormatResiduals':0,'lineage':dict(joins),'repeatDiagnostics':dict(repeats)}
+    return {'sources':sources,'target':'25F80 / Apple M2','rawFiles':len(a),'historicalPowerWords':len(historical),'freshPowerWords':len(fresh),'powerResiduals':0,'publicResolutionWords':24576,'publicPremultiplicationWords':24576,'publicResolutionResiduals':0,'inverseTransferWords':len(en),'inverseTransferResiduals':0,'linearP3MatrixHeldOutWords':(len(mi)-5)*3,'linearP3MatrixResiduals':0,'cgColorTransferWords':len(ti),'cgColorVsSwiftUIResiduals':transfer_residual,'imageRendererCases':480,'imageRendererSelectionResiduals':0,'originalDeclaredPaletteWords':192,'imageRendererModes':{'/'.join(k):v for k,v in sorted(modes.items())},'publicModelWords':model_words,'ownedAttachmentSampleWords':attachment_words,'ownedWindowSpacePairs':18,'ownedMountedRuns':36,'ownedFixedFormatWords':encoded_words,'ownedFixedFormatResiduals':0,'lineage':dict(joins),'repeatDiagnostics':dict(repeats)}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--record',action='store_true');args=p.parse_args()
     out=run();path=E/'receipt.json'

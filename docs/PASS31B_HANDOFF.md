@@ -27,11 +27,11 @@ Target: macOS 26.5.1 build 25F80, Apple M2 / G14G. Exact starting revision:
   8-bit sRGB and 36 selected 16-bit extended sRGB. Explicit linear mode
   selected the corresponding linear color spaces with the same counts.
   Extended-linear mode selected 16-bit extended linear sRGB for all 120.
-  These are single-solid controls, not a general source-surface format rule.
+  For these 360 default/nonlinear/linear observations, 16-bit storage is selected exactly when alpha is nonzero and at least one resolved linear RGB component is outside [0,1]. Extended-linear mode always selects 16-bit. These are single-solid controls, not a general source-surface format rule.
 - **Public layer color and destination order:** 36 zero-initial identity
   controls cover two independently selected palettes, three public color
   spaces, three CARenderer destination options and two window color spaces.
-  All 576 model-layer words match the independently resolved encoded public
+  The independent recovered forward and inverse transfer and public matrix predict all 192 linear and encoded words of the original 24 declared colors without measured intermediates. All 576 model-layer words match the independently resolved encoded public
   Color in extended sRGB. Conversion of that actual encoded state via the
   public CGColor conversion API, then Float32 premultiplication and half
   rounding, reproduces 576 sampled first-draw words exactly. All 18
