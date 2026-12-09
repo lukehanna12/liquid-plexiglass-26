@@ -1362,3 +1362,5 @@ export {nativePublicBlitBGRA8Downsample,nativePublicBlitBGRA8SRGBDownsample,nati
 export {nativeMaterialScalars,nativeAppKitInactiveMaterial,nativeMaterialBlurChain,nativeBindMaterialBlurWord} from "./public-scalars.mjs";
 
 export {createNativeBindingEvaluatorV1} from "./native-compositor-gpu.mjs";
+
+export {normalizeOwnedEDRTarget,nativeReferenceWhiteToneMap,createReferenceWhiteToneMapEvaluator} from "./native-display-edr.mjs";

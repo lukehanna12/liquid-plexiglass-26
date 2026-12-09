@@ -4619,19 +4619,23 @@
         "comp-frame",
         "numeric-cpu"
       ],
-      "remainingOrProofScope": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open.",
+      "remainingOrProofScope": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
         "docs/PASS31_HANDOFF.md",
         "evidence/qualification/native-output-producer-v1/receipt.json",
-        "native/output-producer-v1/verify.py"
+        "native/output-producer-v1/verify.py",
+        "evidence/qualification/native-display-edr-v1/receipt.json",
+        "native/display-edr-v1/verify.py",
+        "evidence/qualification/native-display-edr-v1/physical-gpu.json",
+        "docs/PASS32_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering."
     },
     {
       "id": "display-transfer",
@@ -4645,39 +4649,47 @@
       "prerequisites": [
         "display-working-space"
       ],
-      "remainingOrProofScope": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order. Pass 31B: actual owned CoreGraphics converted destination operands followed by Float32 premultiplication and half conversion match 576 first-draw words. The independently probed CGColor nonlinear transfer differs from SwiftUI on 8,681 of 16,643 words; no private transfer or system ordering claim.",
+      "remainingOrProofScope": "Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order. Pass 31B: actual owned CoreGraphics converted destination operands followed by Float32 premultiplication and half conversion match 576 first-draw words. The independently probed CGColor nonlinear transfer differs from SwiftUI on 8,681 of 16,643 words; no private transfer or system ordering claim. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering.",
       "evidence": [
         "docs/OUTPUT_COLOR.md",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
         "docs/PASS31_HANDOFF.md",
         "evidence/qualification/native-output-producer-v1/receipt.json",
-        "native/output-producer-v1/verify.py"
+        "native/output-producer-v1/verify.py",
+        "evidence/qualification/native-display-edr-v1/receipt.json",
+        "native/display-edr-v1/verify.py",
+        "evidence/qualification/native-display-edr-v1/physical-gpu.json",
+        "docs/PASS32_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/30",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order. Pass 31B: actual owned CoreGraphics converted destination operands followed by Float32 premultiplication and half conversion match 576 first-draw words. The independently probed CGColor nonlinear transfer differs from SwiftUI on 8,681 of 16,643 words; no private transfer or system ordering claim."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Extended sRGB and standalone ColorSync finite controls; runtime destination lineage. Pass 31 direct native texture read into explicit five fixed render targets; distinct linear versus hardware sRGB quantizers, RGB transfer only, no inferred display-profile matrix, tone-map or EDR order. Pass 31B: actual owned CoreGraphics converted destination operands followed by Float32 premultiplication and half conversion match 576 first-draw words. The independently probed CGColor nonlinear transfer differs from SwiftUI on 8,681 of 16,643 words; no private transfer or system ordering claim. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering."
     },
     {
       "id": "display-edr",
       "family": "display",
       "baseline": true,
-      "status": "open",
+      "status": "bounded-native",
       "ownerPass": 32,
       "relatedPasses": [],
       "prerequisites": [
         "display-working-space",
         "display-transfer"
       ],
-      "remainingOrProofScope": "Active display headroom, runtime tone mapping and EDR application.",
+      "remainingOrProofScope": "Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-display-edr-v1/receipt.json",
+        "native/display-edr-v1/verify.py",
+        "evidence/qualification/native-display-edr-v1/physical-gpu.json",
+        "docs/PASS32_HANDOFF.md"
       ],
       "measurementDomain": "active-display-lineage",
       "precisionContract": "evidence/native-numeric-contract.json",
       "testDomainRef": "evidence/native-pass-ownership.json#/testDomains/31",
-      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Active display headroom, runtime tone mapping and EDR application."
+      "falsifier": "A permitted same-case internal target differs in selected format, ordered transfer, timing or exact word. Evaluate specifically against: Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering."
     },
     {
       "id": "display-dither",

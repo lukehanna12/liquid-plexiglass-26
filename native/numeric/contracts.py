@@ -91,7 +91,7 @@ UNKNOWN = {
 "window-material":"Actual observed state-to-explicit scalar and central 240x48 binding: 31,561 numeric and 1,706 Boolean fields exact; 96 projected frames, 4,992 channels. Adaptive active face, private resource scale and timing unestablished.",
 "optics-program-select":"Target-scoped selector proof remains exactly its existing scope; Pass 17 reproduces all six LPH table entries, separates logical units from physical Metal slots 1/3/4/6, and observes sampled draw state. V2 joins analytic slot 1/3/6 to the same encoder draw and routes the six selector IDs to independent bound continuous WGSL kernels; retained direct bleed/foreground execution is diagnostic only. Not branch-complete producer proof or shader numerical execution.",
 "comp-topology":"Bounded public model graph plus observed same/prior-frame logical resource writer/draw joins. Automatic native resource identity, timing, invalidation and original operand producer remain open.",
-"display-edr":"Actual display headroom consumption and tone-map ordering unestablished.",
+"display-edr":"Owned finite reference-white consumer exact on retained controls; explicit coefficient state. Active compositor headroom consumption, coefficient construction and tagged P3 ordering unestablished.",
 "display-dither":"Native dither, seed/order and quantization unestablished.",
 "display-present":"Actual final internal target, native frame identity and timing unestablished."
 }

@@ -495,3 +495,7 @@ See [Pass 29 handoff](PASS29_HANDOFF.md). 28 owned processes and 1,888 observati
 ### Pass 30: shell surfaces
 
 See [Pass 30 bounded handoff](PASS30_HANDOFF.md). The nine shell operations remain bounded-native. Finite public CoreText alignment, Apps/Dock/notification geometry and owned profile transitions strengthen their evidence; no automatic private shell producer or original system framebuffer identity is asserted.
+
+### Pass 32 | Owned reference-white EDR frontier
+
+See [Pass 32 handoff](PASS32_HANDOFF.md). The explicit owned bitmap consumer is bounded-native: 768 actual ColorSync calls, nine resolved coefficient states and 2,304 exact Float32 words across independent rational Python, Rust, JS, physical Apple Metal WGSL and SwiftShader. The display-edr ledger operation advances from open to bounded-native; display-working-space and display-transfer retain their existing bounded-native statuses. Current headroom values 1 and 1.0490882396697998 were observed; the mapped drawable joins only the explicitly supplied target and pre-presentation bytes. Tagged P3 retains 240 of 2,048 half-word discrepancies. No active compositor source-to-post-compositor numerical witness or causal brightness/headroom transition is established. LG-Q-NUMERICAL remains open; the 116-operation baseline is unchanged.

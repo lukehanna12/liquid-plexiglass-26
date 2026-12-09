@@ -421,3 +421,59 @@ pub fn encode_fixed_attachment(
     }
     Ok(out)
 }
+
+/// Explicit target request normalization for the owned extended-linear bitmap
+/// context; never a physical display selection or implicit default.
+pub fn normalize_owned_edr_target(request: f32) -> Result<f32> {
+    if !request.is_finite() {
+        return Err(Error("nonfinite EDR target"));
+    }
+    Ok(if request <= 0. { 0. } else { request.max(1.) })
+}
+
+/// Reference-white consumer with caller-supplied resolved Float32 state.
+/// Order: scale, slope, source peak, target, extension intercept, extension
+/// slope, exponent, knee, p0, p1, p2, inverse a/b/c/scale, reciprocal, floor.
+/// The independent widened power is exact on the retained controls; no
+/// general identity with target libm's exceptional or midpoint paths.
+pub fn native_reference_white_tone_map(rgb: [f32; 3], state: [f32; 17]) -> Result<[f32; 3]> {
+    let [scale, slope, peak, target, intercept, extension, g, knee, p0, p1, p2, a, b, c, d, inv, floor] =
+        state;
+    if !rgb.iter().chain(state.iter()).all(|x| x.is_finite())
+        || !(scale > 0. && peak >= knee && target > 0. && g > 0. && inv > 0. && floor > 0.)
+    {
+        return Err(Error("invalid resolved tone-map state"));
+    }
+    let x = rgb.map(|v| v * scale);
+    if !x.iter().all(|v| v.is_finite()) {
+        return Err(Error("nonfinite scaled operands"));
+    }
+    let m = x[0].max(x[1]).max(x[2]).max(floor);
+    let mut y = if m <= knee {
+        m * slope
+    } else if m >= peak {
+        extension.mul_add(m, intercept)
+    } else {
+        let radicand = a.mul_add(m, b);
+        if !(radicand >= 0. && radicand.is_finite()) {
+            return Err(Error("invalid resolved tone-map radical"));
+        }
+        let t = (radicand.sqrt() + c) * d;
+        let u = 1. - t;
+        let z = ((u + u) * t) * p1;
+        (t * t).mul_add(p2, (u * u).mul_add(p0, z))
+    };
+    if g != 1. {
+        let z = y * inv;
+        if !(z.is_normal() && z.is_sign_positive()) {
+            return Err(Error("outside positive-normal power domain"));
+        }
+        y = (f64::from(z).powf(f64::from(g)) as f32) * target;
+    }
+    let ratio = y / m;
+    let out = x.map(|v| v * ratio);
+    if !out.iter().all(|v| v.is_finite()) {
+        return Err(Error("nonfinite resolved tone-map output"));
+    }
+    Ok(out)
+}

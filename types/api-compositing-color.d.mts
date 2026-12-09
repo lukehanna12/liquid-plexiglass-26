@@ -7,3 +7,5 @@ export type {RGBA} from "./index.mjs";
 export type {OutputFormat} from "./index.mjs";
 export {encodeFixedAttachment,createFixedAttachmentEncoder} from "./index.mjs";
 export type {AttachmentSourceFormat} from "./index.mjs";
+export {normalizeOwnedEDRTarget,nativeReferenceWhiteToneMap,createReferenceWhiteToneMapEvaluator} from "./index.mjs";
+export type {ReferenceWhiteToneMapState,ReferenceWhiteToneMapRGB} from "./index.mjs";

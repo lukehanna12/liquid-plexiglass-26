@@ -1,0 +1,25 @@
+{
+  "native": true,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "calls": 768,
+  "words": 2304,
+  "residuals": 904,
+  "maxULP": 10,
+  "counts": {
+    "1": 492,
+    "2": 324,
+    "3": 64,
+    "4": 12,
+    "6": 4,
+    "9": 4,
+    "10": 4
+  },
+  "consumerSHA256": "b6089f8b2f3be00601b36c9500a050b2c46414c2d17d93d3e79c7eb79a74f484",
+  "shaderSHA256": "0c2f0afcf7af10be73d2ba8d77bd89168706f69ef58e6fce292b5f5cc6141ada",
+  "runtimeSHA256": "5696fadcb72d48c373e4771c52f7bea6e73b6e8ab5e26d78e6e350b32598fca8",
+  "scope": "Resolved finite ColorSync consumer candidate only; independent WGSL pow/division; not an active display transform."
+}

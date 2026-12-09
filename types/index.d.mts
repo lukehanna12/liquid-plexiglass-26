@@ -753,3 +753,11 @@ export function nativeActiveControlFaceBlack(luminance:number,darkWeight:number)
 
 /** Build-time portable f32 fragment linkage; the host supplies the source sampler. */
 export function linkPortableFragmentKernels(airSource:string,appearanceSource:string,options?:{optimize?:boolean;opaqueOnly?:boolean;opaqueRgbSource?:boolean;packedAppearance?:boolean}):Readonly<{air:string;appearance:string}>;
+
+/** Explicit resolved Float32 state; not automatic display profile or headroom selection. */
+export type ReferenceWhiteToneMapState = readonly [scale:number,slope:number,sourcePeak:number,target:number,extensionIntercept:number,extensionSlope:number,exponent:number,knee:number,p0:number,p1:number,p2:number,inverseA:number,inverseB:number,inverseC:number,inverseScale:number,targetReciprocal:number,floor:number];
+export type ReferenceWhiteToneMapRGB = [number,number,number];
+export function normalizeOwnedEDRTarget(request:number):number;
+export function nativeReferenceWhiteToneMap(rgb:ReferenceWhiteToneMapRGB,state:ReferenceWhiteToneMapState):ReferenceWhiteToneMapRGB;
+/** Independent finite integer/dyadic WGSL route; exponent must be in [0.5,1]. No universal native libm identity. */
+export function createReferenceWhiteToneMapEvaluator():Promise<{adapter:AdapterInfo;evaluate(rows:readonly {rgb:ReferenceWhiteToneMapRGB;state:ReferenceWhiteToneMapState}[]):Promise<ReferenceWhiteToneMapRGB[]>;dispose():void}>;

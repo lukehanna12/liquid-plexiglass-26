@@ -91,6 +91,7 @@ jobs:
       - run: python3 native/shell-v2/verify.py
       - run: python3 native/verify-render-state-ledger.py
       - run: python3 native/output-producer-v1/verify.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py
       - run: python3 native/event-v1/verify.py
       - run: python3 native/event-v1/verify-actions.py
       - run: python3 native/interactive-v1/verify.py
@@ -2416,8 +2417,12 @@ jobs:
         id: task_1_step_7
         if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' && steps.task_1_step_3.outcome == 'success' && steps.task_1_step_4.outcome == 'success' && steps.task_1_step_5.outcome == 'success' && steps.task_1_step_6.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/lp26-webgpu-window-numeric
-      - uses: actions/upload-artifact@v4
+      - run: node scripts/native-display-edr-v1-gpu-check.mjs
         id: task_1_step_8
+        if: ${{ !cancelled() && steps.task_1_prepare.outcome == 'success' && steps.task_1_step_0.outcome == 'success' && steps.task_1_step_1.outcome == 'success' && steps.task_1_step_2.outcome == 'success' && steps.task_1_step_3.outcome == 'success' && steps.task_1_step_4.outcome == 'success' && steps.task_1_step_5.outcome == 'success' && steps.task_1_step_6.outcome == 'success' && steps.task_1_step_7.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/lp26-webgpu-window-numeric
+      - uses: actions/upload-artifact@v4
+        id: task_1_step_9
         if: ${{ always() && steps.task_1_prepare.outcome == 'success' }}
         with:
           name: webgpu-parity-window-numeric
