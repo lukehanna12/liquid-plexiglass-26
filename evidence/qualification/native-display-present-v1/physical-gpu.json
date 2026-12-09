@@ -1,0 +1,22 @@
+{
+  "native": true,
+  "toneAdapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "encoderAdapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "toneWords": 48,
+  "uniqueWords": 40960,
+  "observedWords": 983040,
+  "fixtureSHA256": "9b3e1e84cc5ac89b21b20aa2a0aacfb6a094aa6623667bdbba1297a712ee65cb",
+  "consumerSHA256": "b6089f8b2f3be00601b36c9500a050b2c46414c2d17d93d3e79c7eb79a74f484",
+  "scriptSHA256": "5cab76162a4f4851208e3787ea44e3b768aab6085a160799515de402e9a198eb",
+  "toneShaderSHA256": "a937d0a667afdd85bbbb54c6b2eb18371ee6dc1d619fc25673f55fb1b1f08e40",
+  "encoderShaderSHA256": "fe90c4ef3a4dd2a8b82246e15bcc729bbdd43481f1de81ee6fc1c54e5de9f439",
+  "scope": "20 unique source/format groups repeated in 480 owned drawable submissions; independent WGSL composition of 16 resolved tone rows and fixed encoder. Not physical display pixels."
+}

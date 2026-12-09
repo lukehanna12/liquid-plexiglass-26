@@ -52,6 +52,7 @@
         "evidence/qualification/native-container-transfer-v1/receipt.json",
         "evidence/qualification/native-container-transition-strengthening-v1/optical-receipt.json",
         "evidence/qualification/native-container-transition-strengthening-v1/receipt.json",
+        "evidence/qualification/native-display-present-v1/receipt.json",
         "evidence/qualification/native-sdf-mesh-v1/raster-receipt.json",
         "evidence/qualification/native-spatial-density-v1/receipt.json",
         "evidence/qualification/native-spatial-feedback-v1/receipt.json",
@@ -97,7 +98,7 @@
         "web/precision.mjs",
         "web/presentation.mjs"
       ],
-      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference. Pass 25: actual callback phase to explicit resolved transfer geometry/optical consumer, 20480 independent native owned direct shader words, 2048 separate owned CPU/Apple GPU transfer channels max 1.1920928955078125e-7. User reported partial diagnostic-window occlusion/shadow; mounted graph only, no actual native screen, frame/resource or unobstructed active-window proof. Pass 25 strengthening: 55296 native raw output words independently reproduced by Python, Rust, JS, physical Apple WGSL; automatic morph and transfer owned CPU/GPU 16 branches/2048 channels max 5.960464477539063e-8. Prior user-reported diagnostic window obstruction/shadow retained; no original mounted output, active-window or native compositor source/presentation equivalence. Pass 20C: published Pass 20/31B cross-scene discrepancy masks share 4480 positions; matching most recent observed prior attachment/mip words and public draw descriptors at first differing stored optical stage are not actual private operands. Owner reported Dock overlap in fresh original-position controls. Centered public owned controls are separately replayed; external placement is a material confound, not proof of the historical cause or automatic operand recovery."
+      "residual": "Portable layer composition and final integration; complete native dynamic frame not proved. Pass 20: 84 same-frame final stored-attachment/owned-target readback hash joins, 11182080 words; not independent full-frame reproduction. 108 observed prior-frame mip reuse joins; no assumption of fresh capture each draw. Full original crop, vertex, uniform, fragment, memoryless state, active display and native final frame remain unresolved. Pass 20 strengthening: independently repeated owned original-source optical draws, actual prior-attachment native compute recapture, fixed-fragment appearance and explicit mask composition. 53 independently reproduced complete frames, 334,848 exact qualified ordered half attachment words in Python/Rust/JS/physical Apple WGSL. Eight density interventions retain 29 stage-word discrepancies in three 4x cases; 53,760 recapture words agree. Explicit raw bindings, straight fields and named source generations only; no automatic mounted input producer, general raster/clip, tile-local state or active display claim. Mounted repeated descriptor-only/control corpus: 28 configurations, 112 runs, 560 frames, initial sentinel not output, 368 same-frame and 248 prior-frame logical writer joins; uninstrumented fixed timestamp runs also differ. Logical object identity only, automatic producer and cross-frame invalidation unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 22 strengthening: eight new independent descriptor/solver-to-optical sequences, 73 frames, 299,008 exact ordered attachment words, 392,448 exact original mip and 392,448 recapture words in two native Metal runs; Rust, JS and physical Apple WebGPU reproduce ordered attachments and handoff fields. Explicit authored coverage/EDR projection and frame-local capture only; no automatic mounted optical-state or physical clock inference. Pass 25: actual callback phase to explicit resolved transfer geometry/optical consumer, 20480 independent native owned direct shader words, 2048 separate owned CPU/Apple GPU transfer channels max 1.1920928955078125e-7. User reported partial diagnostic-window occlusion/shadow; mounted graph only, no actual native screen, frame/resource or unobstructed active-window proof. Pass 25 strengthening: 55296 native raw output words independently reproduced by Python, Rust, JS, physical Apple WGSL; automatic morph and transfer owned CPU/GPU 16 branches/2048 channels max 5.960464477539063e-8. Prior user-reported diagnostic window obstruction/shadow retained; no original mounted output, active-window or native compositor source/presentation equivalence. Pass 20C: published Pass 20/31B cross-scene discrepancy masks share 4480 positions; matching most recent observed prior attachment/mip words and public draw descriptors at first differing stored optical stage are not actual private operands. Owner reported Dock overlap in fresh original-position controls. Centered public owned controls are separately replayed; external placement is a material confound, not proof of the historical cause or automatic operand recovery. Pass 33: exact successor of explicitly supplied resolved Float32 source texture (including selected prior reference-white outputs) through five owned drawable encoders and matching presentation notifications. No independently regenerated native optical frame, actual Glass-to-active-output resource join, or general private producer."
     },
     {
       "id": "comp-source-over",
@@ -390,15 +391,16 @@
       "id": "display-dither",
       "ledgerStatus": "open",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Native dither, seed/order and quantization unestablished.",
+      "rule": "Pass 33 observed no spatial/temporal output variation at the owned pre-presentation fixed-format boundary in tested controls; actual active-display dither, seed/order and quantization unestablished.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-display-present-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "rust/output_color.rs",
         "web/output-color.mjs"
       ],
-      "residual": "Native dither, quantization order, temporal sequence and target selection."
+      "residual": "Native dither, quantization order, temporal sequence and target selection. Pass 33: no observable spatial or temporal dither at the owned explicit pre-presentation fixed-format write/readback boundary in tested controls: 61,440 constant-patch pixels, 160 unchanged-source temporal pairs and 20 cross-cadence/source-format repeat groups exact, threshold-neighbor inputs and changed source counterfactuals retained. This rules out nonzero output variation there only; active-display dither order, spatial/temporal sequence, seeds and consumption remain open."
     },
     {
       "id": "display-edr",
@@ -410,6 +412,7 @@
         "docs/PASS32_HANDOFF.md",
         "evidence/qualification/native-display-edr-v1/physical-gpu.json",
         "evidence/qualification/native-display-edr-v1/receipt.json",
+        "evidence/qualification/native-display-present-v1/receipt.json",
         "native/display-edr-v1/verify.py"
       ],
       "registeredSourcePaths": [
@@ -420,7 +423,7 @@
         "web/native-display-edr.mjs",
         "web/reference-white-tone-map.wgsl"
       ],
-      "residual": "Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering."
+      "residual": "Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering. Pass 33: retained 240/2048 tagged P3 half-word residuals (15 distinct). Direct CoreGraphics 16/32-bit destination and original/converted/re-tagged P3 source controls (192 requests per run, two identical runs) each leave 15/128 unique mounted words different; eight Core Image working-space/precision/filter variants (256 requests per run, two identical runs) leave 15/128 Float32-to-half discrepancies each. Direct half output alternatives leave 41 or 57/128. Toward-zero substitution leaves 656/2048. No new automatic coefficient or ordering contract."
     },
     {
       "id": "display-encode",
@@ -430,6 +433,7 @@
       "evidence": [
         "docs/OUTPUT_COLOR.md",
         "docs/PASS31_HANDOFF.md",
+        "evidence/qualification/native-display-present-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
@@ -448,15 +452,16 @@
         "web/precision.mjs",
         "web/presentation.mjs"
       ],
-      "residual": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open. Pass 31B: 36 actual owned mounted final-attachment-to-fixed-format joins, 12,902,400 exact words, including glass draws. The native optical frames themselves were not independently regenerated and nine glass repeat pairs differ over the lens. Actual system presentation resource remains unobserved."
+      "residual": "Fixed target encodings and XR residuals; native active-display complete chain. Pass 31 1,899,520 exact output words across 94,976 pixels and five target formats, including 28 repeated owned native optical final attachments (71,680 exact stage words), all finite half words, Float32 boundary controls and public color controls. Prior XR one-code residuals were eliminated by the retained threshold quantizer. Actual system pre-display target identity and active-display lineage remain open. Pass 31B: 36 actual owned mounted final-attachment-to-fixed-format joins, 12,902,400 exact words, including glass draws. The native optical frames themselves were not independently regenerated and nine glass repeat pairs differ over the lens. Actual system presentation resource remains unobserved. Pass 33: two independently repeated seeds, two source phases, five explicit owned CAMetalDrawable formats and two manual cadences plus automatic public display-link submission on two formats. 983,040 exact pre-presentation words across 480 submissions; 20 distinct source/format groups (40,960 unique words); independent Python/Rust/JS/physical Apple Metal WGSL/SwiftShader replay composes 48 selected resolved tone-map RGB words then the fixed encoder. Actual source texture and same owned drawable readback/callback identity; no automatic destination selection, post-compositor output or physical presentation bytes."
     },
     {
       "id": "display-present",
-      "ledgerStatus": "open",
+      "ledgerStatus": "bounded-native",
       "contract": "unestablished-or-existing-scope",
-      "rule": "Actual final internal target, native frame identity and timing unestablished.",
+      "rule": "Pass 33 actual owned public drawable identity and display-link target/presentation callback timing bounded on retained controls. Explicit skipped update and zero-time notification are distinct. Actual post-compositor internal target, unrestricted scheduling, physical display pixels and drop cause unestablished.",
       "evidence": [
-        "docs/OUTPUT_COLOR.md"
+        "docs/OUTPUT_COLOR.md",
+        "evidence/qualification/native-display-present-v1/receipt.json"
       ],
       "registeredSourcePaths": [
         "demo/index.html",
@@ -468,7 +473,7 @@
         "web/precision.mjs",
         "web/presentation.mjs"
       ],
-      "residual": "Final runtime presentation, frame timing and active-display resource lineage."
+      "residual": "Pass 33: 480 actual owned CAMetalDrawable render/readback/submission-to-matching-callback identities across five manual formats and two display-link formats; 358 positive presentation timestamps and 122 zero-time notifications; 48 deliberately skipped native display-link updates distinct from submissions. Public link supplied the actual drawable and target times; 288 updates, 128 target-presentation intervals each of 33.332ms at requested 30Hz and 16.666ms at requested 60Hz; observed target-to-presentation offset 33.332ms. All 160 positive link times meet/exceed target; 100 positive manual scheduled times meet/exceed requested time. Bounded owned public timing and resource identity only, not a predictive drop/scheduler law or post-compositor active-display pixels. Actual output management, physical dither and scanout lineage remain unestablished."
     },
     {
       "id": "display-transfer",
@@ -510,6 +515,7 @@
         "docs/PASS32_HANDOFF.md",
         "evidence/qualification/native-display-edr-v1/physical-gpu.json",
         "evidence/qualification/native-display-edr-v1/receipt.json",
+        "evidence/qualification/native-display-present-v1/receipt.json",
         "evidence/qualification/native-numeric-contract/receipt.json",
         "evidence/qualification/native-output-boundary-v1/physical-gpu.json",
         "evidence/qualification/native-output-boundary-v1/receipt.json",
@@ -525,7 +531,7 @@
         "web/native-display-edr.mjs",
         "web/reference-white-tone-map.wgsl"
       ],
-      "residual": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering."
+      "residual": "Finite working-space and color matrix controls; actual runtime color space selection. Pass 31 explicit public SwiftUI sRGB/sRGBLinear/P3 resolution into extended linear sRGB and separately owned RGBA16Float/RGBA32Float source transport; actual native renderer working-space selection and display profile lineage remain open. Pass 31B owned public ImageRenderer controls (480 cases), automatic extended-sRGB CALayer background color (576 exact words), omitted versus explicit CARenderer destination option, and 18 repeated owned window-space pairs; actual system compositor source and profile selection remain open. Pass 32: Pass 32 explicit owned ColorSync reference-white consumer and target request normalization; 768 observed calls, 2304 exact finite words across Rust, JS and physical/portable WGSL. Resolved state required; no automatic active-display selection, general coefficient construction or system presentation equivalence. 2560 owned bitmap requests, exact selection on tested finite requests; 8976/9216 mounted words match, 240 tagged P3 residuals; sampled screen state to explicitly mapped drawable 512/512 words. No same-resource post-compositor witness, causal brightness/headroom change or universal profile/transfer ordering. Pass 33: owned actual drawables explicitly select the five supported formats with explicit color tags; no automatic selection. Repeated P3 bitmap and Core Image precision/order controls fail to reproduce all mounted P3 words; prior discrepancies retained."
     },
     {
       "id": "env-color-modifiers-resolved",
@@ -3726,6 +3732,7 @@
         "docs/NATIVE_INTERACTION.md",
         "docs/PASS21_HANDOFF.md",
         "docs/PASS21_STRENGTHENING.md",
+        "evidence/qualification/native-display-present-v1/receipt.json",
         "evidence/qualification/native-spring-batch/receipt.json",
         "evidence/qualification/native-temporal-frame-v1/mounted-receipt.json",
         "evidence/qualification/native-temporal-frame-v1/physical-gpu.json",
@@ -3752,7 +3759,7 @@
         "web/api-rendering-frame.mjs",
         "web/backdrop-feedback.mjs"
       ],
-      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged."
+      "residual": "Internal spring tick/gap reset and resolved public delay/speed wrapper child clock recovered; physical clock source, transaction scheduling and frame time remain open. Pass 21: Public native child elapsed and distinct measurement/display/renderer clocks observed across 56 scenes; 1,061,856 callbacks, 198,531 direct lattice samples, 28 incompatible candidate event-anchor brackets, 168 requested renders with zero within-render child callbacks. Physical graph clock origin/source and actual presentation remain unresolved. Pass 21 strengthening: Pass 21 strengthening: explicit host resolved scalar clock/transaction/wrapper/solver orchestration into existing finite spatial rendering, authored projection and conservative frame-local recapture. No inferred native graph clock, private family/vector selection, automatic invalidation or presentation. Default renderer unchanged. Pass 33: 288 public CAMetalDisplayLink updates across requested 30/60Hz and skipped/non-skipped controls with exact drawable identity; 128 target-presentation intervals at each observed 33.332/16.666ms and 288 observed 33.332ms target-to-presentation offsets. Explicit skip, zero-time callback, positive presentation, GPU completion and native target times distinct. No automatic SwiftUI graph clock origin, OS scheduling or actual physical pixel timing inferred."
     },
     {
       "id": "time-color-hdr-chain",

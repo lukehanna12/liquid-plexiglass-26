@@ -73,6 +73,8 @@ def normalized_webgpu(body):
             continue
         if s == "- run: node scripts/native-display-edr-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'":
             continue
+        if s == "- run: node scripts/native-display-present-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'":
+            continue
         if s == "- run: node scripts/native-output-boundary-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'":
             continue
         if s == "- run: node scripts/ci-gpu-session-check.mjs\n        if: matrix.group == 'window-numeric-appearance'" + COLD_ENV:
@@ -96,6 +98,8 @@ assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/output-boundary-v1/verify.p
 
 assert steps(after).count("- run: node scripts/native-display-edr-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
 assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-edr-v1/verify.py"]==1
+assert steps(after).count("- run: node scripts/native-display-present-v1-gpu-check.mjs\n        if: matrix.group == 'window-numeric'")==1
+assert got["PYTHONDONTWRITEBYTECODE=1 python3 native/display-present-v1/verify.py"]==1
 
 for s in steps(after):
     if "lossless-dispatch-check.mjs" in s or "npm run check:extensions:gpu" in s:

@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "callbacks": 240,
+    "changedOutputPairs": 40,
+    "changedSourcePairs": 40,
+    "crossCadenceRepeatGroups": 20,
+    "crossCadenceRepeatResidualGroups": 0,
+    "positivePresentation": 198,
+    "sameSourceTemporalPairs": 160,
+    "scheduledPositive": 100,
+    "zeroPresentation": 42
+  },
+  "files": {
+    "index.json": "9d4513080a1468f2df4dd877d8dc19d3b11f816bf7a6393b77378170bb9e19c3",
+    "observations.json.gz": "481e2736eb0047829c8965e4079130ba85ebbec7077cbe52d4af52ac46aa710b",
+    "output.bin.gz": "d27dbeefb4b73995459b8efc041492c9eb6c60ec00dcd5a1d896342e68498d94"
+  },
+  "formats": {
+    "bgra10XR": {
+      "constantPatchPixels": 12288,
+      "constantPatchResidualPixels": 0,
+      "frames": 48,
+      "residuals": 0,
+      "words": 98304
+    },
+    "bgra10XR_sRGB": {
+      "constantPatchPixels": 12288,
+      "constantPatchResidualPixels": 0,
+      "frames": 48,
+      "residuals": 0,
+      "words": 98304
+    },
+    "bgra8Unorm": {
+      "constantPatchPixels": 12288,
+      "constantPatchResidualPixels": 0,
+      "frames": 48,
+      "residuals": 0,
+      "words": 98304
+    },
+    "bgra8Unorm_sRGB": {
+      "constantPatchPixels": 12288,
+      "constantPatchResidualPixels": 0,
+      "frames": 48,
+      "residuals": 0,
+      "words": 98304
+    },
+    "rgba16Float": {
+      "constantPatchPixels": 12288,
+      "constantPatchResidualPixels": 0,
+      "frames": 48,
+      "residuals": 0,
+      "words": 98304
+    }
+  },
+  "headroomStates": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1.0490882396697998,
+      2,
+      0
+    ]
+  ],
+  "residualFrames": [],
+  "scope": "Owned public CAMetalDrawable texture before presentation. Callbacks and timestamps are not post-compositor pixels. No private/system state capture.",
+  "sourceSHA256": {
+    "0-0": "be0bbd0fcd10062d0f2bdc52546f5553d8d0b2ef50950315e323674d05312232",
+    "0-1": "ed391f8315fd6494513c35392d1805f56fc0e600587a00f5fc5aa3b40c0c3784",
+    "1-0": "6f3b889a069961f1747029876fdfa2909ef09e70ad7eb6300668807d4f490c19",
+    "1-1": "e326da469da75a1242890afed4820edcde460714e994ef4c0ddabbde0f5caff9"
+  },
+  "target": "25F80 / Apple M2 / G14G"
+}

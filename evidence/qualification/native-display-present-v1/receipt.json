@@ -1,0 +1,259 @@
+{
+  "displayLink": {
+    "callbacks": 240,
+    "cases": 32,
+    "deliberatelySkipped": 48,
+    "observedUpdates": 288,
+    "positive": 160,
+    "submissions": 240,
+    "updates": 288,
+    "words": 491520,
+    "zero": 80
+  },
+  "inputs": {
+    "capture-receipt.json": "9b7cffa9d4b084ffd81fba0712bba87c91ffd306439df15b946dbf7c4e7d33b1",
+    "cg-p3.json.gz": "504c36f76c141d47f5ad6160ee015089d9bda4d8f3900a5411daca5fdb53982b",
+    "ci-p3.json.gz": "d8ea7ad0123ab9c31dc23bd353a72bd7da85fe022ccf2517c4d88acc8a3bc730",
+    "fixture.bin": "9b3e1e84cc5ac89b21b20aa2a0aacfb6a094aa6623667bdbba1297a712ee65cb",
+    "index.json": "9d4513080a1468f2df4dd877d8dc19d3b11f816bf7a6393b77378170bb9e19c3",
+    "link-index.json": "2d31537b886e4fb4af6348327173c8e47d0022bca800fe6e4e8f53854047eb16",
+    "link-observations.json.gz": "5f92887205da6f31e983117872cd9b9de53095df6655878ad21592c9e72c05ba",
+    "link-outputs.bin.gz": "80172c2da8a27e661fc88ba11f490d94ecca272ebd24c91ea6b847e86f1541cc",
+    "link-receipt.json": "472e7bd784653c89ce29b126d5f6fc49461e87a20908683d538e65895d71834a",
+    "observations.json.gz": "481e2736eb0047829c8965e4079130ba85ebbec7077cbe52d4af52ac46aa710b",
+    "output.bin.gz": "d27dbeefb4b73995459b8efc041492c9eb6c60ec00dcd5a1d896342e68498d94",
+    "physical-gpu.json": "55b8cb63961a5b33469afbaefbba6bb2301ac92ea07c322d3a067b7c3f52d7f7",
+    "portable-gpu.json": "0eea9881a943ac420491f9048cdbd20aeb4a49e4167a8aec1fe11dc01d181fb3"
+  },
+  "manual": {
+    "counts": {
+      "callbacks": 240,
+      "changedOutputPairs": 40,
+      "changedSourcePairs": 40,
+      "crossCadenceRepeatGroups": 20,
+      "crossCadenceRepeatResidualGroups": 0,
+      "positivePresentation": 198,
+      "sameSourceTemporalPairs": 160,
+      "scheduledPositive": 100,
+      "zeroPresentation": 42
+    },
+    "formats": {
+      "bgra10XR": {
+        "constantPatchPixels": 12288,
+        "constantPatchResidualPixels": 0,
+        "frames": 48,
+        "residuals": 0,
+        "words": 98304
+      },
+      "bgra10XR_sRGB": {
+        "constantPatchPixels": 12288,
+        "constantPatchResidualPixels": 0,
+        "frames": 48,
+        "residuals": 0,
+        "words": 98304
+      },
+      "bgra8Unorm": {
+        "constantPatchPixels": 12288,
+        "constantPatchResidualPixels": 0,
+        "frames": 48,
+        "residuals": 0,
+        "words": 98304
+      },
+      "bgra8Unorm_sRGB": {
+        "constantPatchPixels": 12288,
+        "constantPatchResidualPixels": 0,
+        "frames": 48,
+        "residuals": 0,
+        "words": 98304
+      },
+      "rgba16Float": {
+        "constantPatchPixels": 12288,
+        "constantPatchResidualPixels": 0,
+        "frames": 48,
+        "residuals": 0,
+        "words": 98304
+      }
+    },
+    "headroomStates": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1.0490882396697998,
+        2,
+        0
+      ]
+    ],
+    "residualFrames": []
+  },
+  "observedOutputWords": 983040,
+  "p3": {
+    "cg-p3.json.gz": {
+      "(0, 16)": {
+        "residuals": 15,
+        "words": 128
+      },
+      "(0, 32)": {
+        "residuals": 15,
+        "words": 128
+      },
+      "(1, 16)": {
+        "residuals": 15,
+        "words": 128
+      },
+      "(1, 32)": {
+        "residuals": 15,
+        "words": 128
+      },
+      "(2, 16)": {
+        "residuals": 15,
+        "words": 128
+      },
+      "(2, 32)": {
+        "residuals": 15,
+        "words": 128
+      }
+    },
+    "ci-p3.json.gz": {
+      "(0, 0, 0)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 41,
+        "words": 128
+      },
+      "(0, 0, 1)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 57,
+        "words": 128
+      },
+      "(0, 1, 0)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 41,
+        "words": 128
+      },
+      "(0, 1, 1)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 57,
+        "words": 128
+      },
+      "(1, 0, 0)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 41,
+        "words": 128
+      },
+      "(1, 0, 1)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 57,
+        "words": 128
+      },
+      "(1, 1, 0)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 41,
+        "words": 128
+      },
+      "(1, 1, 1)": {
+        "floatToHalfResiduals": 15,
+        "halfResiduals": 57,
+        "words": 128
+      }
+    },
+    "historical": {
+      "distinctResiduals": 15,
+      "nearestResiduals": 240,
+      "towardZeroResiduals": 656,
+      "words": 2048
+    }
+  },
+  "scope": "Exact owned pre-presentation attachment quantization and public drawable/link notification joins only. Resolved tone-map outputs explicitly supplied; no automatic system compositor, post-compositor pixel words, physical dither, coefficient selection, or unrestricted scheduling proof.",
+  "sources": {
+    "evidence/qualification/native-bgra8-output-frontier/witness.json": "b1c02cead236f186033fa49a70af1de0c79f0d830ada8864fee0bee351876c6a",
+    "evidence/qualification/native-display-edr-v1/consumer.bin": "b6089f8b2f3be00601b36c9500a050b2c46414c2d17d93d3e79c7eb79a74f484",
+    "evidence/qualification/native-display-edr-v1/receipt.json": "b40bb4bbbf502174122fb3430f6fd4dfcd4bf696ee03c131292607964e555076",
+    "evidence/qualification/native-xr-frontier/witness.json": "7b2f81fbe5f5677a40b1b3be954f8d9cc733f392e9716cbf108a55f49bac08d5",
+    "native/display-edr-v1/verify.py": "f0812b4a675bd85553e7c2dbb981b1f655993b248380038b3885b3463487879c",
+    "native/display-present-v1/BitmapP3.m": "83ced67db5b2754b53fd28234db9220b70234ddf2da2a66eb2b07e33d588369c",
+    "native/display-present-v1/CoreImageP3.m": "24ee5a5e8e0cb37193625e4baa08f86db2366ea4879165fb7cc97f44bc19dfbd",
+    "native/display-present-v1/DisplayLink.m": "fdba7697f7d60cf4b10937f3f88f67d9736c6313f6867dbb9dba3a210119d867",
+    "native/display-present-v1/Owned.m": "4339c8bdd85239e322b0c1c22c16e3802640b7a6fc11ed2b51c5f7436e8f4c56",
+    "native/display-present-v1/capture.py": "3b652d1145091441c225eff04a4b42deafdd0bf5aae8838dfd64fdb27100de1c",
+    "native/display-present-v1/capture_cg_p3.py": "79af4a7eb6be3958af1f41cc5ef88e3d7f68d880d5128686a960a57d87c10347",
+    "native/display-present-v1/capture_ci_p3.py": "749fb3eb924a8e9e24f4b060630b15ee0c7e67fba6a2656422aaa106786290d1",
+    "native/display-present-v1/capture_link.py": "26777bc59b0d77a831eff2fd2a56ab994542eb4be69f682c535991abc0723871",
+    "native/display-present-v1/verify.py": "eb6732654f445b1d327defa53ef91037a513e425dd58db13ae50d612ac958222",
+    "rust/output_color.rs": "e816641df4637fa224b544c655ed726d72666737d36c8a29da2d85c01778b26d",
+    "scripts/native-display-present-v1-gpu-check.mjs": "5cab76162a4f4851208e3787ea44e3b768aab6085a160799515de402e9a198eb",
+    "tests/native-display-present-v1.test.mjs": "a03d2b7a71904e5099910805288bc872d8e8195c8a59ce27c2cd92aabcecc817",
+    "tests/native_display_present.rs": "09fc7ce22f0bc410dc5c7f1fa35618df0bcd656ae67a1507a8d5e212c1b72565",
+    "web/native-display-edr.mjs": "4b607f72df42230eed9c408fe1dbb266d949b50e29833a1f4f3a4524a0a4dc3c",
+    "web/output-color.mjs": "13451558e7a08b2b2dbb6f92019de86daec369174b60677bc0830140c055e43a",
+    "web/output-encoding.wgsl": "fe90c4ef3a4dd2a8b82246e15bcc729bbdd43481f1de81ee6fc1c54e5de9f439",
+    "web/reference-white-tone-map.wgsl": "a937d0a667afdd85bbbb54c6b2eb18371ee6dc1d619fc25673f55fb1b1f08e40"
+  },
+  "target": "25F80 / Apple M2 / G14G",
+  "timing": {
+    "displayLink": {
+      "30/0": {
+        "opportunities": 72,
+        "positive": 56,
+        "submitted": 72,
+        "zero": 16
+      },
+      "30/1": {
+        "opportunities": 72,
+        "positive": 32,
+        "skipped": 24,
+        "submitted": 48,
+        "zero": 16
+      },
+      "60/0": {
+        "opportunities": 72,
+        "positive": 48,
+        "submitted": 72,
+        "zero": 24
+      },
+      "60/1": {
+        "opportunities": 72,
+        "positive": 24,
+        "skipped": 24,
+        "submitted": 48,
+        "zero": 24
+      }
+    },
+    "manual": {
+      "0": {
+        "opportunities": 120,
+        "positive": 98,
+        "submitted": 120,
+        "zero": 22
+      },
+      "1": {
+        "opportunities": 120,
+        "positive": 100,
+        "submitted": 120,
+        "zero": 20
+      }
+    },
+    "targetPresentationIntervalNanoseconds": {
+      "30": {
+        "max": 33332000,
+        "median": 33332000.0,
+        "min": 33332000,
+        "samples": 128
+      },
+      "60": {
+        "max": 16666000,
+        "median": 16666000.0,
+        "min": 16666000,
+        "samples": 128
+      }
+    },
+    "targetToPresentationNanoseconds": {
+      "max": 33332000,
+      "median": 33332000.0,
+      "min": 33332000
+    }
+  },
+  "toneWords": 48,
+  "uniqueOutputWords": 40960
+}

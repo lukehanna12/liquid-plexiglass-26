@@ -92,8 +92,8 @@ UNKNOWN = {
 "optics-program-select":"Target-scoped selector proof remains exactly its existing scope; Pass 17 reproduces all six LPH table entries, separates logical units from physical Metal slots 1/3/4/6, and observes sampled draw state. V2 joins analytic slot 1/3/6 to the same encoder draw and routes the six selector IDs to independent bound continuous WGSL kernels; retained direct bleed/foreground execution is diagnostic only. Not branch-complete producer proof or shader numerical execution.",
 "comp-topology":"Bounded public model graph plus observed same/prior-frame logical resource writer/draw joins. Automatic native resource identity, timing, invalidation and original operand producer remain open.",
 "display-edr":"Owned finite reference-white consumer exact on retained controls; explicit coefficient state. Active compositor headroom consumption, coefficient construction and tagged P3 ordering unestablished.",
-"display-dither":"Native dither, seed/order and quantization unestablished.",
-"display-present":"Actual final internal target, native frame identity and timing unestablished."
+"display-dither":"Pass 33 observed no spatial/temporal output variation at the owned pre-presentation fixed-format boundary in tested controls; actual active-display dither, seed/order and quantization unestablished.",
+"display-present":"Pass 33 actual owned public drawable identity and display-link target/presentation callback timing bounded on retained controls. Explicit skipped update and zero-time notification are distinct. Actual post-compositor internal target, unrestricted scheduling, physical display pixels and drop cause unestablished."
 }
 
 def build():
