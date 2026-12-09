@@ -1584,6 +1584,7 @@ pub mod native_tint;
 pub mod air_foreground;
 pub mod air_optics;
 pub mod half_sampler;
+pub mod hidden_control_material;
 pub mod sampled_control_assembly;
 pub mod sampled_optics;
 

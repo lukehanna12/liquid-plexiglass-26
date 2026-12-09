@@ -1373,3 +1373,4 @@ export {evaluateSampledSdfForegroundV1} from "./sampled-sdf-foreground-v1.mjs";
 export {createExplicitSdfImageEvaluatorV1} from "./sampled-sdf-image-gpu-v1.mjs";
 
 export {planSampledControlAssemblyV1,resolveSampledControlBackgroundBindingV1} from "./sampled-control-assembly-v1.mjs";
+export {planHiddenControlMaterialV1,constructResolvedSampledBackgroundV1,constructHiddenSampledControlBindingV1} from "./hidden-control-material-v1.mjs";

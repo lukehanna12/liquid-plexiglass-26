@@ -780,3 +780,8 @@ export function createExplicitSdfImageEvaluatorV1():Promise<{
 export interface SampledControlAssemblyInputsV1 {rect:Rect;radius:number;style:"regular"|"clear";scheme:Scheme}
 export function planSampledControlAssemblyV1(q:SampledControlAssemblyInputsV1):Readonly<{rect:Readonly<Rect>;integerExtent:Readonly<Vec2>;textureSize:Readonly<Vec2>;radius:number;cornerExtent:number;route:"whole"|"split";draws:readonly Readonly<{program:"Iscd"|"Irsd";indexCount:number}>[];material:NativeMaterialScalars}>;
 export function resolveSampledControlBackgroundBindingV1(binding:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[0],inputs:Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],geometry:SampledControlAssemblyInputsV1):ReturnType<typeof resolveNativeMaterialBackgroundBindingV1>;
+
+export interface HiddenControlMaterialInputsV1 {style:"regular"|"clear";scheme:Scheme;localSize:Vec2;displayScale:number;profile:"settled-hidden-swiftui"}
+export function planHiddenControlMaterialV1(q:HiddenControlMaterialInputsV1):Readonly<{material:NativeMaterialScalars;face:ResolvedFilterMatrix;bleed:ResolvedFilterMatrix;shadow:ResolvedFilterMatrix;bleedDarken:boolean;modelShadowOffset:Readonly<Vec2>;modelClamp:number}>;
+export function constructResolvedSampledBackgroundV1(inputs:ResolvedFilterInputs,scalars:Parameters<typeof resolveNativeBackgroundBindingV1>[2],shadowFaceOpacity:number):ReturnType<typeof resolveNativeFilter>;
+export function constructHiddenSampledControlBindingV1(context:Omit<Parameters<typeof resolveNativeMaterialBackgroundBindingV1>[1],"layout"|"face"|"bleed"|"shadow"|"bleedDarken"|"clamp"|"resolvedAuxiliaryBlurWords">&{shadowFaceOpacity:number},geometry:HiddenControlMaterialInputsV1):ReturnType<typeof resolveNativeFilter>;
